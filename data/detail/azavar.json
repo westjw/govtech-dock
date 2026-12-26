@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "DeKalb County selects Azavar to manage Federal grants",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "selects",
    "url": "https://www.azavar.com/en/blog/federal-grants-consultation-for-local-governments"
@@ -14,6 +15,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Illinois sales tax fluctuations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.azavar.com/en/blog/illinois-sales-tax-fluctuations"
@@ -23,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Developing a short-term rental ordinance",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.azavar.com/en/blog/developing-a-short-term-rental-ordinance"
@@ -32,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Lynwood, Illinois chooses compliance audit partner Azavar",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "chooses",
    "url": "https://www.azavar.com/en/blog/lynwood-illinois-chooses-azavar"
@@ -41,6 +45,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Franchise fee changes in Missouri",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.azavar.com/en/blog/franchise-fee-changes-in-missouri"

@@ -5,69 +5,84 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "What you can do with Bludot in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bludot.io/post/what-you-can-do-with-bludot-2027"
   },
   {
    "date": "2026-10-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Your CRM should track more than businesses",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bludot.io/post/economic-development-stakeholders"
   },
   {
    "date": "2026-10-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Your business survey closed. Now what?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bludot.io/post/business-retention-survey-results-action"
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "How San Luis, Arizona is building a more disciplined approach to economic development",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bludot.io/post/how-san-luis-arizona-is-building-a-more-disciplined-approach-to-economic-development"
   },
   {
    "date": "2026-10-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Economic development data silos: Why business history shouldn\u2019t live across five departments",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bludot.io/post/economic-development-data-silos-why-business-history-shouldn-t-live-across-five-departments"
   },
   {
    "date": "2026-09-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "How Braintree, MA built a proactive BR&E program from the ground up",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bludot.io/post/how-braintree-ma-built-a-proactive-br-e-program-from-the-ground-up"
   },
   {
    "date": "2026-09-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "When an economic developer leaves, does the relationship history leave too?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bludot.io/post/when-an-economic-developer-leaves-does-the-relationship-history-leave-too"
   },
   {
    "date": "2026-09-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "A business database should do more than tell you who is in your community",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bludot.io/post/a-business-database-should-do-more-than-tell-you-who-is-in-your-community"
@@ -92,9 +107,11 @@
   },
   {
    "date": "2026-07-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "From idea to action: How Whitehouse, TX launched a more proactive BR&E program with Bludot",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bludot.io/post/from-idea-to-action-how-whitehouse-tx-launched-a-more-proactive-br-e-program-with-bludot"
@@ -104,6 +121,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Better project tracking for economic development: How SelectCobb moved beyond spreadsheets with Bludot",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bludot.io/post/better-project-tracking-for-economic-development-how-selectcobb-moved-beyond-spreadsheets-with-blud"

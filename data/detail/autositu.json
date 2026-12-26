@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Can It Be Built the Way It's Drawn?",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-10-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Preconstruction Meeting Is Too Late to Start Looking",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-08-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "AutoSitu Joins the Robinhood Ventures Fund II Portfolio",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-04-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Divisions Nobody Had Time to Take Off",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-02-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Hidden Burden: How Carrying Costs Are Quietly Draining Developer Profits",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2025-01-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Accelerating Future of Building",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2025-01-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Tax Base You're Losing to the Next City Over",

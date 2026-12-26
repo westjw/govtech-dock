@@ -20,6 +20,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "TeamPCP Part 2: The Threat Outlived Its Makers",
@@ -41,15 +42,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Inside CanOworms: The 633-Server Proxy Network Hiding Criminal and State-Linked Activity",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://securityscorecard.com/blog/inside-canoworms-the-633-server-proxy-network-hiding-criminal-and-state-linked-activity/"
   },
   {
    "date": "2026-03-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "SecurityScorecard Unveils TITAN AI: A New Era of Threat-Informed Third-Party Risk Management",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Unveils",
    "url": "https://securityscorecard.com/resources/press/securityscorecard-unveils-titan-ai-a-new-era-of-threat-informed-third-party-risk-management/"
@@ -59,6 +63,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How Exposed OpenClaw Deployments Turn Agentic AI Into an Attack Surface",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://securityscorecard.com/blog/how-exposed-openclaw-deployments-turn-agentic-ai-into-an-attack-surface/"
@@ -86,6 +91,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Operation WrtHug Exposed: The Router Hack You Need to Know",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://securityscorecard.com/blog/operation-wrthug-exposed-the-router-hack-you-need-to-know/"

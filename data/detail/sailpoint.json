@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Redis breach shows how far stolen credentials can reach",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "How Specsavers scales identity governance across 2,600+ optical stores with cloud agility",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "NemesIIS (CVE-2026-142748): the patch closes the door, your credentials decide the damage",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "A tale of two maturities: Humans got five years. Agents get one.",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "What SAP\u2019s GitHub incident shows about containing a stolen developer token",
@@ -65,6 +70,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Thailand's AI compliance wave is coming: How identity governance can help",
@@ -74,6 +80,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "The Cursor breach ran on non-human identities from start to finish",
@@ -83,6 +90,7 @@
   },
   {
    "date": "2026-11-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Your identity solution, your way: Introducing Software as a Service (SaaS) UI plug-ins",
@@ -101,6 +109,7 @@
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "The great agentic reckoning: SailPoint\u2019s 2027 identity security predictions",

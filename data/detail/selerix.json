@@ -1,7 +1,18 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Association Health Plans: Greater Buying Power, More Moving\u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://selerix.com/blog/association-health-plans-benefits-administration/"
+  },
+  {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Before You Report: Does Your ACA Data Tell the Whole Story?",
@@ -11,6 +22,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "NJ ACA State Filing: What Employers Need to Send the Divisi\u2026",
@@ -20,15 +32,17 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
-   "headline": "California ACA Reporting: What Employers Need to File with\u2026",
+   "headline": "California ACA Reporting: What Employers Need to File with the FTB",
    "kind": "press",
    "kind_rule": null,
    "url": "https://selerix.com/blog/california-aca-reporting/"
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "ACA Minimum Value: What the 60% Standard Means for Employers",
@@ -38,6 +52,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Rhode Island ACA Reporting for Employers: Who Files, What, and When",
@@ -56,6 +71,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "ACA Codes Cheat Sheet: What Every Employer Needs to Know",
@@ -92,21 +108,13 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Selerix Opens Early Access to ACA Express, a New Solution f\u2026",
    "kind": "press",
    "kind_rule": null,
    "url": "https://selerix.com/blog/selerix-opens-early-access-to-aca-express/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Selerix Launches Build Assist to Transform Setup of Employe\u2026",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://selerix.com/blog/selerix-launches-build-assist-to-transform-setup-of-employer-benefits-programs/"
   }
  ],
  "profile": {

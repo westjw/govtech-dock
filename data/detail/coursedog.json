@@ -1,4 +1,16 @@
 {
+ "news": [
+  {
+   "date": "2026-11-12",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Expert Insights on Transforming AcOps & Student Success",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.coursedog.com/resources/webinars"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Coursedog sells software that colleges and universities use to run academic operations, pulling scheduling, curriculum, catalogs and assessment into one system. The products are grouped into a Curriculum Cloud, a Scheduling Cloud and an Assessment Cloud.",

@@ -68,6 +68,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From the battlefield to civilian skies: Adapting airspace security for public events",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.robinradar.com/blog/from-the-battlefield-to-civilian-skies-adapting-airspace-security-for-public-events"
@@ -77,6 +78,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The main event: How to protect stadiums from the drone threat",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.robinradar.com/blog/the-main-event-how-to-protect-stadiums-from-the-drone-threat"
@@ -86,6 +88,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Robin delivers initial hardware for Europe\u2019s first-of-its-kind advanced weather radar",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.robinradar.com/blog/robin-delivers-initial-hardware-for-europes-first-of-its-kind-advanced-weather-radar"
@@ -95,6 +98,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Does Micro-Doppler Radar Classify Drones?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.robinradar.com/blog/how-micro-doppler-radar-works"

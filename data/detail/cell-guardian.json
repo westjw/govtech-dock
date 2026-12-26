@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-30",
    "headline": "Rahm Sensor Development Named 2026 Startup of the Year by Texas Tech University",
@@ -14,6 +15,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Jeff Smart Joins Cell-Guardian Partners Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cell-guardian.com/news/jeff-smart-joins-cell-guardian-partners-program"
@@ -23,6 +25,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Jeff Cowan Joins Cell-Guardian Partners Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cell-guardian.com/news/jeff-cowan-joins-the-cell-guardian-partners-program"
@@ -77,12 +80,14 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Rich Field Joins Cell-Guardian Partner Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cell-guardian.com/news/rich-field-joins-cell-guardian-partner-program"
   },
   {
    "date": "2025-11-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Tom Grills Joins the Cell-Guardian Partner Program",
@@ -92,6 +97,7 @@
   },
   {
    "date": "2025-11-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "E&J Consulting Joins Cell-Guardian Partner Program",

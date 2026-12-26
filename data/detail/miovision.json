@@ -50,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Automating the Signal Retiming Lifecycle: An End-to-End, HCM-Compliant Architecture for Multimodal Corridor Optimization",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://miovision.com/blog/automating-the-signal-retiming-lifecycle-an-end-to-end-hcm-compliant-architecture-for-multimodal-corridor-optimization/"
@@ -59,6 +60,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Driving Intelligent Mobility: Recapping Miovision at ITS America 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://miovision.com/blog/miovision-at-its-america-2026/"
@@ -68,6 +70,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Reactive to Proactive: Reaching Vision Zero with AI-Powered Near-Miss Safety Studies",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://miovision.com/blog/from-reactive-to-proactive-reaching-vision-zero-with-ai-powered-near-miss-safety-studies/"

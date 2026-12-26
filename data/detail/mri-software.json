@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What is gross rent multiplier? GRM formula, examples, and what a good GRM looks like",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Facilities management: What if maintenance started without something breaking?",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Black Friday boosts US mall traffic as downtowns sustain November growth",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What is effective rent? Meaning, formula, and how to calculate net effective rent",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Right-of-use asset (ROU asset): ASC 842 accounting, calculation, and examples",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-12-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Managing an apartment complex: Responsibilities, costs, and cost-balancing tips",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Pet screening for apartments: How it works, what\u2019s legal, and the top providers",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-03",
    "headline": "Security deposits: A property manager\u2019s guide to laws, deductions and refunds",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Recognizing what matters sooner: The value of connected retail data",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "How to find property management patterns before they decrease your NOI",

@@ -56,6 +56,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Cap daily AI spend so no one day or person maxes out your budget",
@@ -65,6 +66,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Go beyond the diff to catch breaking changes before they merge",
@@ -74,6 +76,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "GitLab Secret Scanning: Redesigned for speed, accuracy, and coverage",
@@ -83,6 +86,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Find and remove risky agent skills with Skill Analyzer",
@@ -101,6 +105,7 @@
   },
   {
    "date": "2026-12-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "GitLab named a Leader in the 2026 Gartner Magic Quadrant for Application Security Testing",

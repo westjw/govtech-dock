@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "CaredFor Launches an SUD Industry First",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://continuumcloud.com/press-releases/caredfor-launches-an-sud-industry-first/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ContinuumCloud Announces Registration is Now Open for ACCELERATE 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://continuumcloud.com/press-releases/continuumcloud-announces-registration-is-now-open-for-accelerate-2026/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Harmony Recovery and CaredFor Celebrate Seven Years of Partnership",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://continuumcloud.com/press-releases/harmony-recovery-and-caredfor-celebrate-seven-years-of-partnership/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "American Addiction Centers Launches AAC Together Alumni App to Strengthen Recovery Support and Reduce Relapse Risk",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://continuumcloud.com/press-releases/american-addiction-centers-launches-aac-together-alumni-app-to-strengthen-recovery-support-and-reduce-relapse-risk/"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ContinuumCloud and Clinically AI Partner to Bring AI-Powered Session Note Documentation & Compliance Auditing to Welligent",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://continuumcloud.com/press-releases/continuumcloud-and-clinically-ai-partner-to-bring-ai-powered-session-note-documentation-compliance-auditing-to-welligent/"

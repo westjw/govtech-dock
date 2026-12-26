@@ -77,6 +77,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Marion County, Florida: Short-Term Rental Registration Growth",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deckard.com/resources/marion-county-florida"
@@ -86,6 +87,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Deckard Technologies Named 2026 \"AI Solution Provider of the Year\"",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deckard.com/resources/deckard-technologies-named-ai-solution-provider-of-the-year-proptech-breakthrough-awards"
@@ -95,6 +97,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Lessons from Our July Webinar with the City of Norman, OK",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deckard.com/resources/lessons-from-our-july-webinar-with-the-city-of-norman-ok"
@@ -104,6 +107,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Florida Short-Term Rental Compliance",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deckard.com/resources/florida-short-term-rental-compliance"

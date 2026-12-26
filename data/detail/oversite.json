@@ -47,15 +47,18 @@
   },
   {
    "date": "2026-09-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Material Certification Tracking with Auto-Withholding",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.addoversite.com/blog/material-certification-tracking-auto-withholding"
   },
   {
    "date": "2026-08-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Pay Request Generation Oversite assembles the pay period, pulls approved inspections, applies withholding and stockpile carryforward, and flags anything missed \u2014 turning an afternoon of Excel work int",
@@ -65,15 +68,18 @@
   },
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Placements Dashboard: Real-Time Quantity Visibility",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.addoversite.com/blog/placements-dashboard-real-time-quantity-visibility"
   },
   {
    "date": "2026-08-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Live Financial Overview Every approval, pay request, and payment updates the dashboard in real time \u2014 so a financial status question takes seconds to answer, from your phone, with no export-and-reconc",
@@ -83,9 +89,11 @@
   },
   {
    "date": "2026-08-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Construction Pay Applications & Contract Financials for Public Agencies",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.addoversite.com/blog/construction-pay-applications-contract-financials"

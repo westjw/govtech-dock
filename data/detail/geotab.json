@@ -2,27 +2,33 @@
  "news": [
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "EV range drops in the cold. How do models with heat pumps compare?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/ev-heat-pump-range-efficiency/"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Geotab's response to .NET Framework vulnerability (CVE-2026-142748)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/nemesiis-vulnerability-response-cve-2026-142748/"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "The electrification answers already in your fleet data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/fleet-electrification-planning-telematics-data/"
@@ -32,6 +38,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "AI agent security: three risks and three controls for governing AI agents",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/ai-agent-security/"
@@ -47,36 +54,44 @@
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Fleet fuel monitoring: How it works and what to track",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/fleet-fuel-monitoring/"
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Fleet software comparison: How to choose the right solution for your business",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/fleet-software-comparison/"
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "GPS vs. Bluetooth asset tracking: How to choose the right one for your fleet",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/asset-tracking-comparison-gps-vs-bluetooth/"
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Top fleet accident prevention software for safer fleets",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/fleet-accident-prevention-software/"
@@ -95,15 +110,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "How can self-hosted AI give organizations more control over data?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/ai-data-control/"
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "CDL pre-trip inspection test: What to study and how to pass",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/pre-trip-inspection-cdl/"

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-08-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Legacy vs Subscription Revenue Software in 2026",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-08-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Softrax BluIQ Platform Ranks Top 5 in MGI Research\u2019s 2026 Agile Billing Buyer\u2019s Guide for Billing Complexity",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-08-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Softrax Platform Ranks Top 5 in MGI Research\u2019s 2026 Agile Billing Buyer\u2019s Guide for Billing Complexity",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-07-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "How Do AI Companies Bill for Token Usage? A Guide to Metering & Rating Infrastructure",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-07-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "How is Revenue Recognized for Usage-Based and AI Pricing Under ASC 606?",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-06-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Billing Is Not The Finish Line",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-06-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "What OMB M-26-10 Actually Requires, and Why Most Agencies Aren\u2019t Ready",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-05-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Why AI Products Leak More Revenue Than Traditional SaaS and How to Stop It in 2026",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-05-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "From Reactive to Real-Time: How AI Is Transforming Revenue Intelligence for Subscription Businesses in 2026",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-05-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Building a Revenue Leakage Prevention Program: A Framework for Telecom Finance Teams",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-05-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Five Things Finance Leaders Should Know About SOFTRAX RMS on Microsoft Marketplace",

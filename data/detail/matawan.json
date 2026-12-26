@@ -32,6 +32,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Paiement en esp\u00e8ces : comment l\u2019ABT facilite la vie des autorit\u00e9s de transport",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://matawan-mobility.com/blog/paiement-especes-account-based-ticketing-economies/"
@@ -50,12 +51,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Comment l\u2019IA r\u00e9volutionne la connaissance client pour PATH dans la r\u00e9gion de New York.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://matawan-mobility.com/blog/comment-lia-revolutionne-letude-origine-destination-pour-le-path-de-new-york/"
   },
   {
    "date": "2026-01-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Beyond the Turnstile: How AI Enables Origin-Destination Estimation Without Exit Gates",
@@ -65,6 +68,7 @@
   },
   {
    "date": "2026-01-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "C\u00f3mo la IA transforma el estudio origen destino para el PATH de Nueva York",
@@ -77,6 +81,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Smart Mobility : la souverainet\u00e9 technologique fran\u00e7aise comme moteur d\u2019influence",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://matawan-mobility.com/blog/smart-mobility-la-souverainete-technologique-francaise-comme-moteur-dinfluence/"
@@ -95,6 +100,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Le digital au service de nos villes : acc\u00e9l\u00e9rer la r\u00e9volution des transports publics",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://matawan-mobility.com/blog/le-digital-au-service-de-nos-villes/"

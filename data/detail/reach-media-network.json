@@ -29,6 +29,7 @@
   },
   {
    "date": "2026-09-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-10",
    "headline": "Microsoft Teams Integration for Digital Signage",

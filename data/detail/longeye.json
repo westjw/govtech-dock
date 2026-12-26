@@ -50,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why I Joined Longeye: AI for Digital Evidence That Holds Up in Court",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.longeye.com/blog/why-i-joined-longeye-carrie-ellis"
@@ -59,6 +60,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What Case Closure Actually Takes in the Age of Big Evidence",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.longeye.com/blog/case-closure-digital-evidence"
@@ -68,6 +70,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "July Product Update \u26bd",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.longeye.com/blog/product-update-jul-2026"
@@ -77,12 +80,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Funding Investigative Technology with FY26 COPS TEP",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.longeye.com/blog/funding-investigative-technology-fy26-cops-tep"
   },
   {
    "date": "2026-06-12",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Can Investigators Use AI Without Breaking CJIS?",
@@ -92,6 +97,7 @@
   },
   {
    "date": "2026-06-05",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Product Update Danielle Man \u00b7 June 4, 2026 June Product Update Summer is here, and so are a few new things: relationship graphs, a dedicated Drafts page for your reports, and sharper CSAM detection.",
@@ -101,6 +107,7 @@
   },
   {
    "date": "2026-06-04",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Product Update Danielle Man \u00b7 May 6, 2026",

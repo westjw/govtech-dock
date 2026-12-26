@@ -59,6 +59,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "How Much Does an EHR Cost? A Guide to EHR Pricing",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://patagoniahealth.com/blog/ehr-cost"
@@ -68,6 +69,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "The Complete EHR Implementation Guide for Public and Behavioral Health",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://patagoniahealth.com/blog/steps-to-a-successful-ehr-implementation"
@@ -77,6 +79,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Vaccine Schedule Changes: What Public Health Teams Are Telling Us",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://patagoniahealth.com/blog/vaccine-schedule-changes-survey-report"

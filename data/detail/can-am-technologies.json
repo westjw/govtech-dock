@@ -59,6 +59,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Teller Cashiering awarded NCTCOG TXShare cooperative purchasing contract",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "awarded NCTCOG TXShare cooperative purchasing contract",
    "url": "https://www.goteller.com/news/teller-cashiering-awarded-nctcog-txshare-cooperative-purchasing-contract"
@@ -68,6 +69,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Santa Fe County, NM Selects Teller Government Cashiering as Part of Countywide Modernization",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.goteller.com/news/santa-fe-county-selects-teller-for-countywide-modernization"
@@ -77,6 +79,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "City of Grand Prairie Selects Teller Government Cashiering to Modernize Revenue Collection Operations",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.goteller.com/news/city-of-grand-prairie-selects-teller-government-cashiering-to-modernize-revenue-collection-operations"
@@ -86,6 +89,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "West Jordan, Utah\u2019s 3rd Largest City, is Modernizing Revenue Collection",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goteller.com/news/city-of-west-jordan-modernizes-revenue-collection"
@@ -95,6 +99,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "City of Boynton Beach Projects Up to $1.4 Million in Annual Savings with New Teller Engagement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goteller.com/news/city-of-boynton-beach-projects-up-to-1-4-million-in-annual-savings-with-new-teller-engagement"

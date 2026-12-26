@@ -5,12 +5,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Western Cape Department of Infrastructure Partners with Bentley Systems to Modernize Roadway Safety in South Africa",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Department of Infrastructure Partners with",
    "url": "https://blyncsy.com/press-releases/western-cape-department-of-infrastructure-partners-with-bentley-systems-to-modernize-roadway-safety-in-south-africa/"
   },
   {
    "date": "2026-02-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Alabama Department of Transportation Enhances Performance-Based Budgeting with Bentley Systems\u2019 AI-Powered Blyncsy Solution",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-01-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hawaii Department of Transportation Creates Safer Roads with Bentley Systems\u2019 Asset Analytics Solution",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2025-07-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Bentley Systems Introduces New Open API and Self-Service Tools in its Blyncsy Roadway Intelligence Offering to Accelerate the Development of Innovative Applications",
@@ -50,6 +54,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Blyncsy Achieves Sustainability Partner Designation in the Google Cloud Partner Advantage Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blyncsy.com/press-releases/blyncsy-achieves-sustainability-partner-designation-in-the-google-cloud-partner-advantage-program/"
@@ -59,6 +64,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Blyncsy Publishes Map of U.S. Interstate Highways Showing Roadway Assets to Enhance Safety, Maintenance, and Accelerate the Digital Infrastructure Movement Nationally",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blyncsy.com/press-releases/blyncsy-map-interstate-highways/"
@@ -68,6 +74,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "City of Fort Worth Partners with Blyncsy on Phase One of Automated, AI-Powered Asset Inventory",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "City of Fort Worth Partners with",
    "url": "https://blyncsy.com/press-releases/city-of-fort-worth-partners-with-blyncsy-on-phase-one-of-automated-ai-powered-asset-inventory/"

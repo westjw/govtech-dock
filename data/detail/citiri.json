@@ -2,15 +2,18 @@
  "news": [
   {
    "date": "2026-03-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why $13 Trillion in Construction Still Runs on 1997 Software \u2014 And Why Better Software Alone Won't Fix It",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.citiri.com/blog/the-missing-chapter"
   },
   {
    "date": "2023-05-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Citiri Partners with New Industry Association to Present Groundbreaking Opconic Awards to Aviation\u2019s Best in the World of ORAT and Operational Readiness",
@@ -20,9 +23,11 @@
   },
   {
    "date": "2021-04-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Fiscal Case for ORAT",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.citiri.com/blog/fiscal-case-for-orat"

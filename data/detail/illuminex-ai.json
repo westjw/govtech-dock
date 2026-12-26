@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-09-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-10",
    "headline": "44 Weeds: The Hidden Value of Non-Hazard Data",
@@ -11,24 +12,29 @@
   },
   {
    "date": "2026-06-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How did we get here?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.illuminex.ai/post/how-did-we-get-here"
   },
   {
    "date": "2026-04-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Airfield Intelligence: Embracing AI on the airfield will play a key role in the pursuit of the intelligent airfield and take FOD detection and proactive maintenance to the next level.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.illuminex.ai/post/airfield-intelligence-embracing-ai-on-the-airfield-will-play-a-key-role-in-the-pursuit-of-the-intell"
   },
   {
    "date": "2026-01-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "When Opportunity Clashes with Philosophy: Choosing Human-Centric AI",
@@ -38,6 +44,7 @@
   },
   {
    "date": "2025-08-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "FOD AI Beta Program: Five Weeks of Failure, Progress, and Partnership",
@@ -47,6 +54,7 @@
   },
   {
    "date": "2025-06-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Surface AI and the Future of Airfield Intelligence",
@@ -56,6 +64,7 @@
   },
   {
    "date": "2025-06-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Real Magic of Data",
@@ -65,6 +74,7 @@
   },
   {
    "date": "2025-06-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Reimagining Airfield Security: How AI based Perimeter Intrusion Detection (PIDS) is bringing Safety, Style, and Smarts to Airports",
@@ -74,6 +84,7 @@
   },
   {
    "date": "2025-05-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How One Email Inspired a Culture of Family First",
@@ -83,6 +94,7 @@
   },
   {
    "date": "2025-04-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "A once in a lifetime macro-opportunity for U.S. investors.",
@@ -92,6 +104,7 @@
   },
   {
    "date": "2025-03-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Advancing Airport Safety: How Airports Can Join the Future of FOD Detection with AI",
@@ -101,6 +114,7 @@
   },
   {
    "date": "2025-02-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Advancing Airport Safety: How AI Can Help Airports Improve FOD Detection & Management",

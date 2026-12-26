@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Moving up the gradient of autonomy: An update to the Sophos AI Threats Taxonomy",
@@ -29,6 +30,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Additional details on Cisco FMC attacks delivering Cyclops Blink",
@@ -56,6 +58,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "NemesIIS (CVE-2026-142748) exploitation targets ASP.NET machine keys",
@@ -65,6 +68,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "The VERDICT is in: Sophos at Black Hat Europe 2026",
@@ -74,6 +78,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "As AI Widens Attacks on Network Devices, Sophos Brings Appliance Integrity Monitoring (AIM) to Linux Appliance Manufacturers",
@@ -83,6 +88,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Agentic AI framework drives web application attack",
@@ -101,6 +107,7 @@
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Sophos named a Leader in the 2026 Gartner\u00ae Magic Quadrant\u2122 for Integrated Security Operations Center Systems",

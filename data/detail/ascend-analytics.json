@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "PLT Energia Signs Financing for 240 MW Texas Battery Project",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "East Coast States Are Searching For The Way Forward on Offshore Wind",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "Ascend Analytics Launches Behind-The-Meter Asset Valuation for Data Center and Large Industrial Loads",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "SoftBank's Billion-Dollar Loss May Have Put a Cap on AI's Natural Gas Ambitions",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-11-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "TechCrunch Interview: Why the Data Center You Dread Might Never Even Be Built",
@@ -56,6 +61,7 @@
   },
   {
    "date": "2026-11-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "What the Midterms Mean for Data Center Developers in PJM",
@@ -86,12 +92,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-15",
    "headline": "NYISO & ISO-NE 6.1 Market Outlook: Is Green-ish Good Enough? | October 15, 2026, 11am MT",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ascendanalytics.com/blog/nyiso-iso-ne-6-1-market-outlook-is-green-is-good-enough-october-15-2026-11am-mt"
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "US Midwest, Southwest Lead Clean Power Purchasing in 2026",
@@ -101,6 +109,7 @@
   },
   {
    "date": "2026-09-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "Will New York's 1GW Storage Contracts Finally Break the State's Big Battery Impasse?",

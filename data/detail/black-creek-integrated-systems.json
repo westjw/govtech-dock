@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-11-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Choosing the Right Security Cameras for a Corrections Facility: It Starts with the Lens",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "2026 | Case Study: Winnebago County Sheriff's Office",
@@ -29,42 +31,51 @@
   },
   {
    "date": "2026-07-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "2026 | eBook: Free Download",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blackcreekisc.com/news/2026-ebook-doing-more-with-less"
   },
   {
    "date": "2026-07-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "2026 | DCJS 2026-2027 LE Tech Grant Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blackcreekisc.com/news/2026-dcjs-2026-2027-le-tech-grant-program"
   },
   {
    "date": "2026-07-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "2026 | Black Creek Selects James Hurley as VP of Software Engineering",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as VP",
    "url": "https://blackcreekisc.com/news/2026-black-creek-announces-james-hurley-as-vp-of-software-engineering"
   },
   {
    "date": "2026-07-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "2026 | New Contracts Q1",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blackcreekisc.com/news/2026-new-contracts-q1"
   },
   {
    "date": "2026-06-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "2026 | DOJ FY 2026 Grant Funding Opportunity",
@@ -74,6 +85,7 @@
   },
   {
    "date": "2026-06-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Technology Roadmap For Correctional Facilities: Where to Start, What to Prioritize",

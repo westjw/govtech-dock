@@ -20,6 +20,7 @@
   },
   {
    "date": "2025-06-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "GovHost Introduces Unified Support Center",
@@ -29,6 +30,7 @@
   },
   {
    "date": "2025-05-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "National Correctional Officers Week",
@@ -38,6 +40,7 @@
   },
   {
    "date": "2025-04-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Celebrating National Public Safety Telecommunicators Week",
@@ -56,6 +59,7 @@
   },
   {
    "date": "2025-02-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "GovHost Announces Kyle Indermuehle as New CEO",

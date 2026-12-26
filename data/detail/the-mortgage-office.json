@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Dr. Akhil Sahai, Chief AI Officer, on TMO Envoy and the Future of Private Lending",
@@ -74,6 +75,7 @@
   },
   {
    "date": "2026-08-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Live Session! A Closer Look at DossDocs in TMO",

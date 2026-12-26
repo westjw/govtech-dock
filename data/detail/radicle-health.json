@@ -2,81 +2,99 @@
  "news": [
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "2026 Midterm Election: Regulatory Impact for Human Services Organizations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicle-health.com/blog/2026-midterm-election-impact/"
   },
   {
    "date": "2026-11-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Work Requirements and Restrictions for SNAP and TANF: How to Support Clients During a Time of Change",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicle-health.com/blog/snap-tanf-work-requirements/"
   },
   {
    "date": "2026-09-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Preparing for the New Wave of Medicaid Oversight",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicle-health.com/blog/preparing-for-the-new-wave-of-medicaid-oversight/"
   },
   {
    "date": "2026-08-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Olmstead Revisited: The 2026 DOJ Opinion & Provider Guidance",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicle-health.com/blog/olmstead-revisited-the-2026-doj-opinion-provider-guidance/"
   },
   {
    "date": "2026-03-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Medicaid Work Requirements for Behavioral Health: Protect Your Relationships & Revenue",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicle-health.com/blog/medicaid-work-requirements-behavioral-health-providers/"
   },
   {
    "date": "2026-02-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Putting Evidence-Based Practices to Work in Behavioral Health",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicle-health.com/blog/evidence-based-practice-behavioral-health/"
   },
   {
    "date": "2025-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Medicaid News & Compliance: States Step Up When the Fed Fails",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicle-health.com/blog/medicaid-news-december-2025/"
   },
   {
    "date": "2025-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Medicaid News & Compliance: One Cliff After Another",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicle-health.com/blog/medicaid-news-november-2025/"
   },
   {
    "date": "2025-10-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Medicaid News & Compliance: Keep Calm, Kill the Clipboard.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicle-health.com/blog/medicaid-news-compliance-updates-2025/"

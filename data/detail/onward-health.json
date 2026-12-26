@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "What's the Difference Between Paratransit, Microtransit, Dial-a-Ride, and NEMT?",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "How is Same-Day WAV Funded?",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "How Onward\u2019s Access for All Same-Day Wheelchair Van Program Works in Marin, Alameda, Santa Clara, and San Mateo Counties",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "The City of Hayward\u2019s HOP Program Gives Wheelchair bound riders a Same-Day Option",
@@ -47,36 +51,44 @@
   },
   {
    "date": "2026-04-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Breaking Down Barriers: Same-Day Wheelchair Transportation is Now More Accessible Across the Bay Area",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.onwardrides.com/post/breaking-down-barriers-same-day-wheelchair-transportation-is-now-more-accessible-across-the-bay-are"
   },
   {
    "date": "2026-04-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Onward Receives $1.9M Access for All Grant to Subsidize WAV Trips Across Four Bay Area Counties",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.onwardrides.com/post/onward-receives-1-9m-access-for-all-grant-to-subsidize-wav-trips-across-four-bay-area-counties"
   },
   {
    "date": "2026-03-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Next Era of Paratransit Innovation is Here with AI and SMS",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.onwardrides.com/post/the-next-era-of-paratransit-innovation-is-here-with-ai-and-sms"
   },
   {
    "date": "2026-02-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Onward Welcomes Dmitriy Vanchugov as Chief Revenue Officer to Scale Accessible Transportation Services Nationwide",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as Chief",
    "url": "https://www.onwardrides.com/post/onward-welcomes-dmitriy-vanchugov-as-chief-revenue-officer-to-scale-accessible-transportation-servic"

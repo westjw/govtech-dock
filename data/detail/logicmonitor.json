@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "LogicMonitor Acquires Openlayer to Put Trusted AI to Work. READ MORE",
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "2026 The Year of Autonomous IT",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.logicmonitor.com/resources/2026-year-of-autonomous-it"

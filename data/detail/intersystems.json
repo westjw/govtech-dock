@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Optimizing Fulfillment to Accelerate Time to Value",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.intersystems.com/resources/optimizing-fulfillment-to-accelerate-time-to-value/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Accelerate Supply\u2013Demand Alignment with InterSystems Supply Chain Orchestrator",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.intersystems.com/resources/accelerate-supply-demand-alignment-supply-chain-orchestrator/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Production Plan Optimization for Repackaging",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.intersystems.com/resources/production-plan-optimization-for-repackaging/"

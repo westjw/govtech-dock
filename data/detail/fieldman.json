@@ -5,6 +5,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Fieldman Selected for AWWA ACE26 Innovation Hub, Showcasing Platform for Smart Meter Deployments",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fieldman.co/news/fieldman-selected-for-awwa-ace26-innovation-hub-showcasing-platform-for-smart-meter-deployments"
@@ -14,6 +15,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Fieldman Introduces Fully Configurable Real-Time Project Dashboard for AMI Field Operations",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
    "url": "https://fieldman.co/news/fieldman-introduces-fully-configurable-real-time-project-dashboard-for-ami-field-operations"
@@ -23,6 +25,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Fieldman and Trimble Collaborate to Streamline High-Accuracy Mapping for Utilities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fieldman.co/news/fieldman-and-trimble-collaborate-to-streamline-high-accuracy-mapping-for-utilities"
@@ -32,6 +35,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Fieldman and Utilities One Group Announce Strategic Partnership to Accelerate Smart Meter Deployment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fieldman.co/news/fieldman-and-utilities-one-group-announce-strategic-partnership-to-accelerate-smart-meter-deployment"

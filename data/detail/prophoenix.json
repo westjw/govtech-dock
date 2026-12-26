@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-21",
    "headline": "Hear It From Our Customers!",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "A great demo should do more than show you what a solution can do.",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-25",
    "headline": "Happy Thanksgiving from ProPhoenix",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-10-26",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-26",
    "headline": "Visit us booth 1175 IACP",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-09-28",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Visit us booth #32 Atlantic APCO Conference",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-09-15",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "Henry County Sheriff\u2019s Office now live with Phoenix software",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-08-31",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-10",
    "headline": "Real-Time Data, Faster Response",
@@ -74,6 +81,7 @@
   },
   {
    "date": "2026-08-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Missouri Sheriffs\u2019 Summer Training & Expo",
@@ -83,6 +91,7 @@
   },
   {
    "date": "2026-07-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hotel block for User\u2019s Conference closing August 26th",
@@ -92,6 +101,7 @@
   },
   {
    "date": "2026-06-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "National User\u2019s Conference September 28th to October 1st, 2026",
@@ -101,6 +111,7 @@
   },
   {
    "date": "2026-06-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Visit us booth 1937 AC Police Security Expo",

@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "New Partnership: Stage CARES and Carahsoft Technology Corp.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://stagecares.com/news/new-partnership-stage-cares-and-carahsoft-technology-corp"
@@ -14,6 +16,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Rural Resilience & Strategic Responses to the Opioid Epidemic",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://stagecares.com/news/rural-resilience-strategic-responses-to-the-opioid-epidemic"
@@ -23,6 +26,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Allocating Opioid Settlement Funds for Lasting Community Benefit: How Counties Use Stage CARES to Strengthen Transparency, Accountability, and Compliance",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://stagecares.com/news/naco-nov-5"
@@ -32,6 +36,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Stage CARES Technologies Mitigate Community Challenges of the Opioid Epidemic",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://stagecares.com/news/mitigate-community-challenges-of-the-opioid-epidemic"
@@ -41,6 +46,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Stage CARES (Community Abatement Resources & Economic Solutions): Patent-Pending, Evidence-Based Tools to Solve the Opioid Epidemic at County and State Levels",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://stagecares.com/news/naco-oct-17"
@@ -50,18 +56,30 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Stage Analytics and SC Attorney General Collaborate on Opioid Solutions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://stagecares.com/news/southcarolina"
   },
   {
    "date": "2020-11-04",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
-   "headline": "Together we can bend the curve and save lives.",
+   "headline": "Effect of reductions in opioid prescribing on OUD and fatal overdose in the United States",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://stagecares.com/news/opioid"
+  },
+  {
+   "date": "2020-11-04",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Together we can bend the curve and save lives.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stagecares.com/news/modeling"
   }
  ],
  "profile": {

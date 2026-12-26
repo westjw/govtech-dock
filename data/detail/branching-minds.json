@@ -14,15 +14,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Branching Minds Acquires IEP&Me, Joining Forces to Expand Student Support Beyond MTSS and Into Special Programs",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Acquires",
    "url": "https://www.branchingminds.com/news/branching-minds-acquires-iepandme"
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "3 Tips for Leading Your District Through Turnover, Budget Cuts, and Mandates",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.branchingminds.com/blog/leading-district-turnover-budget-cuts-mandates"
@@ -50,6 +53,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Branching Minds Names Mitch Benson Chief Executive Officer; Co-Founder Maya Gat Becomes Chief Innovation Officer and Executive Chair",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Names",
    "url": "https://www.branchingminds.com/news/branching-minds-names-mitch-benson-ceo"

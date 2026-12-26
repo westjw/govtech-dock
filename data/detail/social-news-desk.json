@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "Social Media Strategy for Local Newspapers with Small Teams",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "How Newsrooms Handle Corrections on Social Media",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "One Story Card, Every Station\u2019s Logo",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Run Your Newsroom Social Desk Like A Beat",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Year-End Social Media Review for Newsrooms",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "How to Build a Holiday Content Calendar for Your Newsroom",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-11-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "How Newsrooms Can Sustain Disaster Coverage Without Burning Out Their Social Teams",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Social Media Metrics for News Publishers: What to Track Beyond Likes",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Alt Text Is Doing Double Duty. Is Your Newsroom Treating It That Way?",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-10-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "What to Look for in a Social Media Management Tool for News Publishers",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-10-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
    "headline": "Building a Year End News Recap Without Pulling Your Team Off Live Coverage",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-10-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-09",
    "headline": "Turn Facebook and Instagram Comments Into Website Traffic With LinkDM",

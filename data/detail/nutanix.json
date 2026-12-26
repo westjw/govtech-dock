@@ -38,6 +38,7 @@
   },
   {
    "date": "2026-09-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-10",
    "headline": "One Platform. Four Analyst Recognitions across Modern Infrastructure and AI.",
@@ -65,6 +66,7 @@
   },
   {
    "date": "2026-09-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "How to Evaluate Neocloud Risks for Enterprise AI",
@@ -92,6 +94,7 @@
   },
   {
    "date": "2026-09-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "\uc2e4\uc81c \ube44\uc6a9 \ubc0f \uae30\ub2a5 \uac2d \ubd84\uc11d:",

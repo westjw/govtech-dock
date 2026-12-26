@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Why the October Behavior Spike?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://abre.com/resources/blog/why-the-october-behavior-spike/"
@@ -14,6 +15,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Abre Launches \u201cVera,\u201d Analytics Agent Built to Retire Static K-12 Dashboards",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://abre.com/resources/press/abre-launches-vera-analytics-agent/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What Real Transparency Looks Like: El Paso ISD\u2019s Public Budget Dashboard",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://abre.com/resources/blog/what-real-transparency-looks-like-el-paso-isds-public-budget-dashboard/"
@@ -32,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Abre and the Association of Latino Administrators and Superintendents (ALAS) Deepen Partnership Built Around Shared Mission Focused on Student Equity",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://abre.com/resources/press/abre-and-the-association-of-latino-administrators-and-superintendents-alas-partnership/"
@@ -41,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Abre and CALSA Partner to Advance Educational Leadership and Latino Student Success Across California",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://abre.com/resources/press/abre-calsa-partner-educational-leadership-latino-student-success-across-california/"
@@ -50,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Dallas ISD Further Invests in Modernizing Its Data with Abre",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://abre.com/resources/press/dallas-isd-further-invests-in-modernizing-its-data-with-abre/"
@@ -59,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Abre Launches the First Connected K-12 Data Platform to Simplify Technology and Accelerate Outcomes",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://abre.com/resources/press/abre-launches-the-first-connected-k-12-data-platform-to-simplify-technology-and-accelerate-outcomes/"
@@ -68,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Abre Expands Advisory Council with New Esteemed Education Leaders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://abre.com/resources/press/abre-expands-advisory-council-with-new-esteemed-education-leaders/"
@@ -77,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Vetting Solutions Providers: Simple Tips for Finding the Best Data Partner for Your School District",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://abre.com/resources/blog/vetting-solutions-providers-simple-tips-for-finding-the-best-data-partner-for-your-school-district/"
@@ -86,6 +95,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Introducing \u201cOpen Insights\u201d: A Groundbreaking New Podcast by Abre Exploring Ideas in K-12 Education",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://abre.com/resources/press/introducing-open-insights-a-groundbreaking-new-podcast-by-abre-exploring-ideas-in-k-12-education/"
@@ -95,6 +105,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "New Jersey School Creating Equity for Students Through Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://abre.com/resources/press/westfield-schools-data-driven-equity-education/"
@@ -104,6 +115,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Changes to K-12 Funding Could Be Coming: How Data Can Help Districts Survive the Impact",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://abre.com/resources/blog/changes-to-k-12-funding-could-be-coming-how-data-can-help-districts-survive-the-impact/"

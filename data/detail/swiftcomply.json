@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "2026 GovTech Breakthrough Awards SwiftComply named Regulatory Technology Solution Provider of the Year GovTech Breakthrough Award, 2026 Read the announcement \u2192 Read \u2192",
@@ -29,6 +30,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Wastewater compliance: what it actually covers, and why it\u2019s getting harder to manage",

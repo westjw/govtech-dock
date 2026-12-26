@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "How to Talk to Students Suspected of Cheating",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://honorlock.com/blog/how-to-talk-to-students-suspected-of-cheating/"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Is Browser Lockdown Software Worth the Cost? Read This First",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://honorlock.com/blog/browser-lockdown-cost-investment/"
@@ -77,6 +79,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Can Plagiarism Checkers Keep Up With ChatGPT?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://honorlock.com/blog/chatgpt-plagiarism-detection/"

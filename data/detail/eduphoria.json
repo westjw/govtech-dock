@@ -50,6 +50,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "Single Test Analysis: Easily Analyze Student Assessment Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eduphoria.com/resources/single-test-analysis-easily-analyze-student-assessment-data"
@@ -59,6 +60,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "Mutli-Test Analysis: Study Assessment Trends Over Time",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eduphoria.com/resources/mutli-test-analysis-study-assessment-trends-over-time"
@@ -68,6 +70,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "Mastery Tracker: Monitor Student Progress with Assessment Scores and Teacher Observations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eduphoria.com/resources/mastery-tracker-monitor-student-progress-with-assessment-scores-and-teacher-observations"

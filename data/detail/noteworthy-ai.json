@@ -5,6 +5,7 @@
    "date_source": "byline",
    "first_seen": "2026-12-19",
    "headline": "Big Expectations, Small Crews: Keeping Up With System Health as an RUS Borrower",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.noteworthy.ai/blog/keeping-up-with-system-health-as-an-rus-borrower"
@@ -14,6 +15,7 @@
    "date_source": "dateline",
    "first_seen": "2026-12-19",
    "headline": "Noteworthy AI Partners with MEUA to Bring Grid Intelligence to New York State\u2019s 40 Publicly-Owned Municipal Utilities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.noteworthy.ai/blog/noteworthy-ai-partners-with-meua-to-bring-grid-intelligence-to-new-york-states-40-publicly-owned-municipal-utilities"
@@ -23,6 +25,7 @@
    "date_source": "dateline",
    "first_seen": "2026-12-19",
    "headline": "Noteworthy AI Statewide Grid Intelligence Program Now Available to 32 Municipal Utilities",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Now Available",
    "url": "https://www.noteworthy.ai/blog/noteworthy-ai-statewide-grid-intelligence-program-now-available-to-32-municipal-utilities"

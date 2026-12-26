@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-09-08",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-09-09",
    "headline": "Why Traditional Field Service Software Falls Short for Utility Operations",
@@ -14,6 +15,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "6 Ways GIS and Mobile Field Operations Strengthen Telecommunications Network Resilience",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://epochsg.com/blog/6-ways-gis-and-mobile-field-operations-strengthen-telecommunications-network-resilience/"
@@ -23,6 +25,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "A Water Utility\u2019s Guide to GIS-Based Asset Management Software",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://epochsg.com/blog/a-water-utilitys-guide-to-gis-based-asset-management-software/"
@@ -32,6 +35,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "Mobile Workforce Management for Utilities: Delivering Real-Time Safety Intelligence in 72 Hours",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://epochsg.com/blog/mobile-workforce-management-for-utilities-delivering-real-time-safety-intelligence-in-72-hours/"
@@ -41,12 +45,14 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "Utility Network Is the Path Forward: A Practical Approach for Municipal and Co-Op Leaders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://epochsg.com/blog/utility-network-is-the-path-forward-a-practical-approach-for-municipal-and-co-op-leaders/"
   },
   {
    "date": "2025-11-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Epoch Solutions Group Receives Implementation Award at Esri Infrastructure Management and GIS Conference",

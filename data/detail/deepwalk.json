@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Free Sidewalk Mileage: How Cities Use DeepWalk and OpenStreetMap in Preparation for Sidewalk Assessments",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.deepwalk.com/blog/free-sidewalk-mileage-how-cities-can-use-deepwalk-and-openstreetmaps-in-preparation-for-sidewalk-assessments"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Create an Implement Program on DeepWalk",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.deepwalk.com/blog/how-to-create-an-implement-program-on-deepwalk"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Turning Assessment into Action: How Genoa, IL Uses DeepWalk for Sidewalk Inspections",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.deepwalk.com/blog/turning-assessment-into-action-genoa-il-uses-deepwalk-for-sidewalk-inspections"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Edina Proves Smarter Sidewalk Data Drives Better Communities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.deepwalk.com/blog/pilot-program-success-story-edina-minnesota"
@@ -68,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Add and Onboard New Users on DeepWalk",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.deepwalk.com/blog/how-to-add-and-onboard-new-users-on-deepwalk"

@@ -50,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Five Cities, One Corridor: OCTA Expands Transit Signal Priority with LYT",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://lyt.ai/blog/octa-transit-signal-priority-expansion-lyt"
@@ -59,6 +60,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "MBTA Improves Bus Speed and Reliability with Transit Signal Priority",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://lyt.ai/blog/mbta-improves-bus-speed-and-reliability-with-transit-signal-priority"
@@ -68,6 +70,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "City of San Jose, CA Finds Success with LYT",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://lyt.ai/blog/city-of-san-jose-finds-success-with-lyt"
@@ -77,12 +80,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Improving Emergency Response Times in Folsom, Calif.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://lyt.ai/blog/improving-emergency-response-times-in-folsom-calif"
   },
   {
    "date": "2026-06-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Delivering Faster Bus Rides through Downtown San Jose, CA",
@@ -92,6 +97,7 @@
   },
   {
    "date": "2026-06-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Better Transit for a Diverse Neighborhood in East San Jose, CA",
@@ -101,6 +107,7 @@
   },
   {
    "date": "2026-06-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Speeding Up Transit in East Palo Alto",

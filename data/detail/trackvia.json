@@ -83,6 +83,7 @@
   },
   {
    "date": "2026-09-30",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "TrackVia Launches Next Generation of Its AI-Ready Field Operations Platform",

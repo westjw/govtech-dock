@@ -14,6 +14,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "\"GRIDWARE! I just interviewed with you!\": Notes from the Course",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gridware.io/news/gridware-i-just-interviewed-with-you-notes-from-the-course"
@@ -23,6 +24,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Powering Connections with Gridware and AFROTECH",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gridware.io/news/powering-connections"
@@ -32,6 +34,7 @@
    "date_source": "dateline",
    "first_seen": "2026-09-05",
    "headline": "Gridware Raises $55 Million Growth Round to Accelerate U.S. Deployments and Support Global Expansion",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Raises $55 Million",
    "url": "https://www.gridware.io/news/gridware-raises-55-million-growth-round-to-accelerate-u-s-deployments-and-support-global-expansion"
@@ -41,6 +44,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Duquesne Light Co. 2024 Corporate Responsibility Report Features Gridware",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gridware.io/news/duquesne-light-co-dlc-released-its-2024-corporate-responsibility-report"
@@ -50,6 +54,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Gridware Powers Forward with $26.4 Million Series-A Round Led by Sequoia Capital",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "$26.4 Million Series-A Round",
    "url": "https://www.gridware.io/news/gridware-powers-forward-with-26-4-million-series-a-round-led-by-sequoia-capital"

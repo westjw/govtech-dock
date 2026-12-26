@@ -1,55 +1,118 @@
 {
-  "date": "2026-12-25",
-  "previous": "2026-12-24",
+  "date": "2026-12-26",
+  "previous": "2026-12-25",
   "changes": [
     {
-      "company": "City Detect",
-      "id": "city-detect",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 503 for https://jobs.gem.com/api/pu"
-    },
-    {
-      "company": "Token Transit",
-      "id": "token-transit",
+      "company": "Optibus",
+      "id": "optibus",
       "from": "None found",
       "to": "Unknown",
-      "note": "HTTP 503 for https://jobs.gem.com/api/pu"
+      "note": "robots.txt on www.comeet.com answered HT"
     },
     {
-      "company": "Qualifacts",
-      "id": "qualifacts",
+      "company": "Zencity",
+      "id": "zencity",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
+    },
+    {
+      "company": "Cellebrite",
+      "id": "cellebrite",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
+    },
+    {
+      "company": "Cognyte",
+      "id": "cognyte",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.com answered HT"
+    },
+    {
+      "company": "Penlink",
+      "id": "penlink",
       "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.com answered HT"
     },
     {
-      "company": "CourtSmart",
-      "id": "courtsmart",
+      "company": "Iris ID Systems",
+      "id": "iris-id-systems",
       "from": "Yes",
       "to": "Unknown",
-      "note": "network error: robots.txt on www.courtsm"
+      "note": "network error: robots.txt on irisid.com "
     },
     {
-      "company": "Codio",
-      "id": "codio",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Nutrislice",
-      "id": "nutrislice",
+      "company": "Imagry",
+      "id": "imagry",
       "from": "None found",
       "to": "Unknown",
-      "note": "HTTP 503 for https://jobs.gem.com/api/pu"
+      "note": "robots.txt on www.comeet.co answered HTT"
     },
     {
-      "company": "VIA Science",
-      "id": "via-science",
+      "company": "Singlewire Software",
+      "id": "singlewire-software",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page scan found no listings"
+    },
+    {
+      "company": "UVeye",
+      "id": "uveye",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
+    },
+    {
+      "company": "Bond Sports",
+      "id": "bond-sports",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.com answered HT"
+    },
+    {
+      "company": "SuperCom",
+      "id": "supercom",
       "from": "None found",
-      "to": "Yes",
-      "note": "Account Executive, Department of W (Washington, Distri)"
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.com answered HT"
+    },
+    {
+      "company": "GIS WebTech",
+      "id": "gis-webtech",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "network error: robots.txt on giswebtech."
+    },
+    {
+      "company": "Kaltura Inc",
+      "id": "kaltura-inc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
+    },
+    {
+      "company": "SysAid",
+      "id": "sysaid",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.com answered HT"
+    },
+    {
+      "company": "Claroty",
+      "id": "claroty",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.co answered HTT"
+    },
+    {
+      "company": "Exodigo",
+      "id": "exodigo",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "robots.txt on www.comeet.com answered HT"
     }
   ]
 }

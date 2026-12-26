@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "Check Point Certification Path 2026: CCSA, CCSE, CCTE and Where to Practise",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "Virtual Labs vs Physical Labs vs Simulators for IT Training",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-07",
    "headline": "How to Run a Software Proof of Concept, and the Platforms That Host One",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-06",
    "headline": "How to Build a Customer Academy for a SaaS Product",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-05",
    "headline": "Best Hands-On Lab Platforms for Certification Prep",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-04",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-04",
    "headline": "Best Virtual Computer Labs for Universities",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-28",
    "headline": "How to Run a Hands-On Technical Workshop",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-03",
    "headline": "How Universities Give Students Cloud Access Without a Credit Card",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-10-28",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-03",
    "headline": "How to Design a Partner Certification Program",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-10-27",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-28",
    "headline": "What Is a Training Sandbox Environment? 10 Best Platforms for 2026",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-10-20",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "10 Best Cloud Lab Platforms for Education in 2026",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-10-19",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "12 Best LMS for Technical Training in 2026",

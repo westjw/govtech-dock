@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Built with teachers: our 5 favorite new features of 2026",

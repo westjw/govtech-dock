@@ -32,6 +32,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Tapping into the future: University of Illinois student partnership scales up smart card testing",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://genfare.com/blog/tapping-into-the-future-uiuc-partnership/"
@@ -41,6 +42,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Every tap tells a story: Turning transactions into better transit",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://genfare.com/blog/every-tap-tells-a-story-turning-transactions-into-better-transit/"
@@ -50,6 +52,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Open payment: The benefits outweigh the risks",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://genfare.com/blog/open-payment-the-benefits-outweigh-the-risks/"
@@ -59,6 +62,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Train to maintain: Hands-on fare collection system maintenance training",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://genfare.com/blog/maintenance-training/"
@@ -68,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Modernizing fare collection systems: Why fareboxes still matter in a cloud-based future",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://genfare.com/blog/modernizing-fare-collection-why-fareboxes-still-matter/"

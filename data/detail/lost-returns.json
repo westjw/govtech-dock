@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "What Your Lost and Found Data Is Telling You",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lostreturns.com/blog/what-your-lost-and-found-data-is-telling-you"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Summer Travel Is Coming: Is Your Lost and Found Ready?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lostreturns.com/blog/summer-travel-is-coming-is-your-lost-and-found-ready"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Lost at Sea: Why Cruise Lines Need a Better System",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lostreturns.com/blog/lost-found-on-the-high-seas"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Lost Returns Achieves SOC 2 Compliance",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lostreturns.com/blog/lost-returns-achieves-soc-2-compliance"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Lost and Found Insights Are Transforming Guest Experiences",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lostreturns.com/blog/lost-and-found-insights-are-transforming-guest-experiences"

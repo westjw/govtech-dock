@@ -50,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "VURA: A Framework for Trustworthy AI at Scale",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.alteryx.com/blog/vura-a-framework-for-trustworthy-ai-at-scale"
@@ -83,6 +84,7 @@
   },
   {
    "date": "2023-03-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Alteryx Customer Success and Services",

@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "From Prison to Policy: How Jeremy White Is Helping Transform the Future of Reentry",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orijin.works/resources/from-prison-to-policy-how-jeremy-white-is-helping-transform-the-future"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Harley Blakeman's Story and a New Chapter for Second Chances at Work",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orijin.works/resources/harley-blakemans-story-and-a-new-chapter-for-second-chances-at-work"
@@ -14,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "When Hope Becomes a Plan: Dustin\u2019s Full-Circle Journey",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orijin.works/resources/when-hope-becomes-a-plan-dustins-full-circle-journey"
@@ -32,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "2nd Chances @ Work: Dustin\u2019s Story",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orijin.works/resources/2nd-chances-work-dustins-story"
@@ -41,6 +54,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "Introducing Orijin Path to Employment",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://orijin.works/resources/introducing-orijin-path-to-employment"
@@ -50,6 +64,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "Driving Reentry Success: CDL Training for Sustainable Careers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orijin.works/resources/driving-reentry-success-cdl-training"
@@ -59,6 +74,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "Demystifying Opioid Abatement Settlement Funds",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orijin.works/resources/demystifying-opioid-abatement-settlement-funds"
@@ -68,6 +84,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "Unlocking the Benefits of Virtual Skilled Trades Training",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orijin.works/resources/unlocking-benefits-virtual-skilled-trades-training"
@@ -77,6 +94,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "Bridging the Education Gap in Kansas County Jails",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orijin.works/resources/bridging-the-education-gap-in-kansas-county-jails"
@@ -86,6 +104,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Virtual Skilled Trades Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orijin.works/resources/virtual-skilled-trades-guide"
@@ -95,6 +114,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Lessons from the Field: Manufacturing Certification in Corrections",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orijin.works/resources/lessons-from-the-field-manufacturing-certification-in-corrections"

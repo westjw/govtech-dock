@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Build Better Together With Your Teammates",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-07",
    "headline": "Streamline Vendor Procurement and Onboarding With StackAI and Asana",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-01",
    "headline": "StackAI Browser Use: AI Agents That Work on Any Website, No Integration Required",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-11",
    "headline": "Custom Analytics Shows What's Working Across Every AI Project",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-10-28",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-29",
    "headline": "Self-Healing Workflows Automatically Repair Silent Failures to Deliver Higher-Quality Outputs",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-10-20",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "How StackAI Moved from Celery to Temporal",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-10-19",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-27",
    "headline": "How To Build an Offering Memorandum Generator With Approved Data",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-10-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Muse Wonder Enterprise: The HIPAA Question Comes First",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-10-12",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "StackAI Gives You a Team of AI Experts to Deploy Your Most Complex Use Cases",

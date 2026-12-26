@@ -5,6 +5,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Hitachi Rail completes acquisition of Clever Devices, expanding its portfolio of multi-modal transport solutions",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "completes acquisition",
    "url": "https://www.cleverdevices.com/news/hitachi-rail-completes-acquisition-of-clever-devices-expanding-its-portfolio-of-multi-modal-transport-solutions/"
@@ -14,6 +15,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Sacramento Regional Transit District Selects Clever Devices to Deliver a Modernized Real-Time Train Information System",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.cleverdevices.com/news/sacrt-selects-clever-devices-real-time-train-information-system/"
@@ -23,6 +25,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Clever Devices Announces Agreement to Be Acquired by Hitachi Rail, Marking a Powerful New Chapter in Delivering Smarter, More Connected Transit Solutions",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "to Be Acquired",
    "url": "https://www.cleverdevices.com/news/clever-devices-announces-agreement-to-be-acquired-by-hitachi-rail-marking-a-powerful-new-chapter-in-delivering-smarter-more-connected-transit-solutions/"
@@ -32,6 +35,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Clever Devices, APTA Celebrate National Transit Career Day",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cleverdevices.com/news/clever-devices-apta-celebrate-national-transit-career-day/"

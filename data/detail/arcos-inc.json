@@ -11,21 +11,25 @@
   },
   {
    "date": "2026-03-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What\u2019s New in Arcos: Accelerate Line Construction",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.arcos-inc.com/resources/insights/whats-new-in-arcos-accelerate-line-construction?hsLang=en"
   },
   {
    "date": "2026-03-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Arcos Introduces New Construction and Rostering Capabilities to Accelerate Utility Operations",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
-   "url": "https://www.arcos-inc.com/about/news/arcos-introduces-new-construction-and-rostering-capabilities-to-accelerate-utility-operations"
+   "url": "https://www.arcos-inc.com/about/news/arcos-introduces-new-construction-and-rostering-capabilities-to-accelerate-utility-operations?hsLang=en"
   },
   {
    "date": "2026-01-27",
@@ -47,18 +51,22 @@
   },
   {
    "date": "2025-09-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "ARCOS Brings Convoy Tracking to Crew Manager, Giving Utilities Real-Time Visibility into Mutual Aid Crew Location",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.arcos-inc.com/about/news/arcos-brings-convoy-tracking-to-crew-manager-giving-utilities-real-time-visibility-into-mutual-aid-crew-location"
+   "url": "https://www.arcos-inc.com/about/news/arcos-brings-convoy-tracking-to-crew-manager-giving-utilities-real-time-visibility-into-mutual-aid-crew-location?hsLang=en"
   },
   {
    "date": "2025-09-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What\u2019s New In Arcos: Track Crews from Callout to Closeout",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.arcos-inc.com/resources/insights/whats-new-in-arcos-track-crews-from-callout-to-closeout?hsLang=en"
@@ -68,15 +76,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "ARCOS Introduces Native Two-way Crew Communication and Announces Exclusive Integration with HelmsBriscoe's Incident Response Team",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
-   "url": "https://www.arcos-inc.com/about/news/arcos-introduces-native-two-way-crew-communication-and-announces-exclusive-integration-with-helmsbriscoes-incident-response-team"
+   "url": "https://www.arcos-inc.com/about/news/arcos-introduces-native-two-way-crew-communication-and-announces-exclusive-integration-with-helmsbriscoes-incident-response-team?hsLang=en"
   },
   {
    "date": "2025-07-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What\u2019s New in Arcos: Features to Improve Connections with Field Crews",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.arcos-inc.com/resources/insights/whats-new-in-arcos-features-to-improve-connections-with-field-crews?hsLang=en"
@@ -86,9 +97,10 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "ARCOS Announces New Strategic Growth Investment from Bain Capital",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Announces New Strategic Growth Investment from",
-   "url": "https://www.arcos-inc.com/about/news/arcos-announces-new-strategic-growth-investment-from-bain-capital"
+   "url": "https://www.arcos-inc.com/about/news/arcos-announces-new-strategic-growth-investment-from-bain-capital?hsLang=en"
   },
   {
    "date": "2025-03-27",

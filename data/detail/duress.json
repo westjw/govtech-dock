@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-07-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "One in six: the community worker's 9pm problem , Read the story",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-07-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "How people actually call for help , Read the story",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-07-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Retail's danger clock , Read the story",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-07-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Two kinds of danger , Read the story",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-07-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "What seven seconds actually buys , Read the story",
@@ -56,24 +61,29 @@
   },
   {
    "date": "2026-07-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "A year of duress alarms, measured.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.duress.com/en-au/resources/lone-worker-safety-report-2026/"
   },
   {
    "date": "2026-07-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Lone worker safety, in numbers.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.duress.com/en-au/resources/lone-worker-safety-statistics/"
   },
   {
    "date": "2026-07-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "After hours is when alarms get real , Read the story",
@@ -83,6 +93,7 @@
   },
   {
    "date": "2026-07-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "1 in 6 alarms was raised by nobody , Read the story",

@@ -41,6 +41,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Getting started with AI shouldn't take a year.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://codecomply.ai/resources/procurement/"

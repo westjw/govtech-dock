@@ -20,9 +20,11 @@
   },
   {
    "date": "2026-05-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Cybersecurity Is a Whole-School Priority Poster",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.secureschools.com/en-gb/resources/cybersecurity-is-a-whole-school-priority-poster"
@@ -38,9 +40,11 @@
   },
   {
    "date": "2026-04-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Phishing Simulation Awareness Poster",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.secureschools.com/en-gb/resources/phishing-simulation-awareness-poster"
@@ -77,6 +81,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Common Types of Cyber Threats Poster",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.secureschools.com/en-gb/resources/common-types-of-cyber-threats-poster"
@@ -95,6 +100,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Are You Up-to-date? Poster",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.secureschools.com/en-gb/resources/are-you-up-to-date"

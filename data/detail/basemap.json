@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Connectivity Moves Centre Stage: Basemap\u2019s View on the New NPPF",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://basemap.co.uk/news/connectivity-moves-centre-stage-basemaps-view-on-the-new-nppf"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Bus Stop Is Close but Can You Actually Reach It?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://basemap.co.uk/news/the-bus-stop-is-close-but-can-you-actually-reach-it"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Basemap and INRIX Partner to Make High-Precision Transport Data Easier to Access Through DataCutter",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://basemap.co.uk/news/basemap-and-inrix-partner-to-make-high-precision-transport-data-easier-to-access-through-datacutter"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Right Vehicle, Right Route: What We Learned at ACT Expo 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://basemap.co.uk/news/right-vehicle-right-route-what-we-learned-at-act-expo-2026"

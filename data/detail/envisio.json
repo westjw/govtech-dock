@@ -5,6 +5,7 @@
    "date_source": "time",
    "first_seen": "2026-12-24",
    "headline": "What the Strategy Squad Quiz Revealed About City Leadership at ICMA 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://envisio.com/blog/strategy-squad-quiz-results-icma-2026/"
@@ -14,6 +15,7 @@
    "date_source": "time",
    "first_seen": "2026-11-27",
    "headline": "Measure What Matters: 7 Police Performance Measures Local Governments Use to Track Public Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://envisio.com/blog/examples-of-police-department-performance-measures/"
@@ -23,6 +25,7 @@
    "date_source": "time",
    "first_seen": "2026-11-22",
    "headline": "Strategy Doesn\u2019t Run Alone: See Every Active Plan in One Place with Envisio\u2019s New Plan Portfolio Features",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://envisio.com/blog/see-every-active-plan-in-one-place-with-envisios-new-plan-portfolio-features/"
@@ -32,6 +35,7 @@
    "date_source": "time",
    "first_seen": "2026-11-12",
    "headline": "6 Reasons Strategic Plans Fail in Local Government (and How to Fix Them)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://envisio.com/blog/why-strategic-plans-fail/"
@@ -41,6 +45,7 @@
    "date_source": "time",
    "first_seen": "2026-10-14",
    "headline": "Nothing to Hide at ICMA 2026: Transparency Tiger\u2019s Guide to Long Beach",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://envisio.com/blog/envisio-guide-to-2026-icma-conference/"
@@ -50,6 +55,7 @@
    "date_source": "time",
    "first_seen": "2026-09-10",
    "headline": "3 Exceptional Examples of Strategic Planning in Higher Education (And Why They Work)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://envisio.com/blog/3-exceptional-examples-of-strategic-planning-in-higher-education/"
@@ -59,6 +65,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Community Visioning: What It Is, How the Process Works, and Local Government Examples",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://envisio.com/blog/what-is-community-visioning-and-why-should-you-start/"
@@ -68,6 +75,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "How a School Strategic Plan Benefits its Community",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://envisio.com/blog/school-strategic-plan-benefit-community/"
@@ -77,21 +85,25 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "How to Report on Infrastructure Projects to Council and the Public",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://envisio.com/blog/how-to-report-on-infrastructure-projects-to-council-and-the-public/"
   },
   {
    "date": "2026-06-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "The 5 Best Strategic Planning Software Solutions in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://envisio.com/blog/the-5-best-strategic-planning-software-solutions-in-2026/"
   },
   {
    "date": "2026-06-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "9 Local Government Performance Analytics Dashboard Examples",
@@ -101,6 +113,7 @@
   },
   {
    "date": "2026-06-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "ClearPoint Strategy vs Envisio: Comparing Strategy and Performance Management Software for the Public Sector",

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "CRM for Higher Education: 15 Best Options to Consider",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "What AI in Higher Education Actually Means Right Now",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "AI Agents That Answer Prospective Students by Phone and Text, in English and Spanish, at Any Hour",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "AI Procurement for Public Universities: What Leaders Need to Know",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Why 1 in 4 Students Are at Risk of Dropping Out, and What Actually Helps",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "How Bolt Agents Answer International Graduate Applicants at Any Hour, in Their Own Language",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Element451 named to Deloitte's 2026 Technology Fast 500",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Connected Data Doesn't Follow Up. Agents Do.",
@@ -101,6 +109,7 @@
   },
   {
    "date": "2026-10-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "How Colleges Are Fighting Ghost Students, and Where the Gaps Remain",

@@ -1,7 +1,18 @@
 {
  "news": [
   {
+   "date": "2026-05-05",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "See the events where you can meet us",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cyclomedia.com/resources/event-agenda"
+  },
+  {
    "date": "2026-04-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Browse through our case studies",
@@ -11,12 +22,23 @@
   },
   {
    "date": "2026-04-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Browse through our collection of news and blog articles",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cyclomedia.com/resources/news-and-blogs"
+  },
+  {
+   "date": "2024-04-17",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Browse through our collection of video's and webinar recordings",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cyclomedia.com/resources/webinars-and-videos"
   }
  ],
  "profile": {

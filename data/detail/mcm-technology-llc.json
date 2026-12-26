@@ -23,6 +23,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Radios to Readiness: Six Months at MCM",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mcmtechnology.com/blog/radios-to-readiness-six-months-at-mcm/"
@@ -32,6 +33,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Simplify Agency Billing for Public Safety Radio Systems",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mcmtechnology.com/blog/how-to-simplify-agency-billing-for-public-safety-radio-systems/"
@@ -41,6 +43,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Mapping Unlocks Insights to Enhance Site Management in Public Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mcmtechnology.com/blog/mapping-unlocks-insights-to-enhance-site-management-in-public-safety/"
@@ -50,6 +53,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Public Safety Agencies are Integrating Their Radio System with Asset Management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mcmtechnology.com/blog/why-public-safety-agencies-are-integrating-their-radio-system-with-asset-management/"

@@ -11,9 +11,11 @@
   },
   {
    "date": "2026-06-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "VANTIQ and NiSE Insight Sign Strategic Partnership to Bring Real-Time Operational AI to Malaysia",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://vantiq.com/news/vantiq-and-nise-insight-sign-strategic-partnership-to-bring-real-time-operational-ai-to-malaysia/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ePLDT, Vantiq sign strategic collaboration to advance real-time AI applications for \u2018Pilipinas AI\u2019",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://vantiq.com/news/epldt-vantiq-sign-strategic-collaboration-to-advance-real-time-ai-applications-for-pilipinas-ai/"
@@ -74,15 +77,18 @@
   },
   {
    "date": "2025-10-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Vantiq Wins 2025 CODiE Award for Best AI Solution for Healthcare",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://vantiq.com/news/vantiq-wins-2025-codie-award-for-best-ai-solution-for-healthcare/"
   },
   {
    "date": "2025-10-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "\u65e5\u672c\u8a9e ( Japanese )",

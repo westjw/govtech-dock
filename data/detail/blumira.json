@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-23",
    "headline": "Experience Is Worth More When It's Shared",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blumira.com/blog/community-of-practice-backup-session-1"
@@ -14,6 +16,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Blumira - Your year in security",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blumira.com/blog/blumira-your-year-in-security"
@@ -23,15 +26,18 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "NemesIIS and IIS2Bleed: Blumira Sees Active Exploitation of IIS Servers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blumira.com/blog/iis2bleed-cve-2026-145705-blumira-sees-active-exploitation-of-iis-servers"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "The Small Business Myth: Nobody is too small to be hacked",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blumira.com/blog/the-small-business-myth-nobody-is-too-small-to-be-hacked"
@@ -41,15 +47,18 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "November 2026 Release Notes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blumira.com/blog/november-2026-release-notes"
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Speed Over Distance: Rethinking Impossible Travel",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blumira.com/blog/rethinking-impossible-travel-alerts-blumira"
@@ -59,33 +68,40 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "October 2026 Release Notes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blumira.com/blog/october-2026-release-notes"
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "September 2026 Release Notes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blumira.com/blog/september-2026-release-notes"
   },
   {
    "date": "2026-10-16",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "ConnectWise Cloud Backup (SkyKick) compromise: disable this app in every Microsoft 365 tenant you manage",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blumira.com/blog/connectwise-cloud-backup-skykick-compromise"
   },
   {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "By the time ClickFix hits your sign-in logs, the stealer is done. Look here instead.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blumira.com/blog/clickfix-finger-attack"
@@ -95,6 +111,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "ON-DEMAND: Meet Hearth, the Command Center That Knows Your Whole Stack",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blumira.com/blog/meet-hearth-your-command-center"

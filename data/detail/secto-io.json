@@ -2,15 +2,18 @@
  "news": [
   {
    "date": "2026-07-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Why Secure Web Gateways Miss Modern Browser Attacks",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://secto.io/blog/why-secure-web-gateways-miss-modern-browser-attacks/"
   },
   {
    "date": "2026-06-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Why IP-Based Filtering Is No Longer Enough",
@@ -20,6 +23,7 @@
   },
   {
    "date": "2026-04-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "The Email From Yourself: When Routing Mistakes Make Phishing Look Internal",
@@ -29,6 +33,7 @@
   },
   {
    "date": "2026-04-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "The Teams Invite That Wants a Phone Call",
@@ -38,6 +43,7 @@
   },
   {
    "date": "2026-04-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "KONNI, Blockchain Lures, and the Developer as a Phishing Target",
@@ -47,6 +53,7 @@
   },
   {
    "date": "2026-04-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "W3LLSTORE Is Gone. The Phishing Marketplace Model Is Not",
@@ -56,15 +63,18 @@
   },
   {
    "date": "2026-04-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Payroll Pirate Phishing: When Search Ads Lead to Stolen Salaries",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://secto.io/blog/payroll-pirate-phishing-when-search-ads-lead-to-stolen-salaries/"
   },
   {
    "date": "2026-04-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "VENOM and the QR Code That Was Not an Image",
@@ -74,6 +84,7 @@
   },
   {
    "date": "2026-04-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Device Code Phishing After EvilToken: The 15-Minute Window Is Gone",
@@ -83,15 +94,18 @@
   },
   {
    "date": "2026-04-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Tycoon2FA Is Down. The Session-Theft Problem Is Not",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://secto.io/blog/tycoon2fa-is-down-the-session-theft-problem-is-not/"
   },
   {
    "date": "2026-04-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "TA416's New Delivery Chains: State Phishing That Tracks the News Cycle",
@@ -101,6 +115,7 @@
   },
   {
    "date": "2026-03-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Trusted Redirects: OAuth as a Phishing Handoff",

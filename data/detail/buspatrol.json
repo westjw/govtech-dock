@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "BusPatrol, GHSA, and Safe Kids Worldwide Host Inaugural National School Bus Safety Summit, Bringing Together Nation\u2019s Top Safety Leaders to Confront Growing Crisis on America\u2019s Roads",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://buspatrol.com/press/buspatrol-hosts-inaugural-national-school-bus-safety-summit/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "BusPatrol Named to Deloitte Technology Fast 500\u2122 and Inc. 5000 for Advancing School Bus Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://buspatrol.com/press/buspatrol-named-to-deloitte-technology-fast-500-and-inc-5000/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hillsborough Leaders Remind Community to Drive Safely Around School Buses as Back-\u200bto-\u200bSchool Approaches Next Week",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://buspatrol.com/press/hillsborough-leaders-remind-community-to-drive-safely-around-school-buses/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Carson City School District and BusPatrol Pilot Program Reveals Alarming Rate of Illegal School Bus Passings",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://buspatrol.com/press/carson-city-and-buspatrol-pilot-program-reveals-alarming-rate-of-illegal-school-bus-passings/"

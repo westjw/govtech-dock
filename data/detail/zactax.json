@@ -2,51 +2,62 @@
  "news": [
   {
    "date": "2026-08-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Texas local sales tax grew 14% in August 2026, let's unpack it",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://zactax.com/blog/2026/08/unpacking-the-14-sales-tax-increase-in-august-2026"
   },
   {
    "date": "2026-07-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Revisiting our 2025 Southern California sales tax forecast",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://zactax.com/blog/2026/07/revisiting-our-2025-southern-california-sales-tax-forecast"
   },
   {
    "date": "2026-04-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Same Chart, Different Story: Confidence vs. Prediction Intervals",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://zactax.com/blog/2026/04/same-chart-different-story-confidence-vs-prediction-intervals"
   },
   {
    "date": "2026-04-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Forecasting in the fog: why ranges beat point estimates",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://zactax.com/blog/2026/04/forecasting-in-the-fog-why-ranges-beat-point-estimates"
   },
   {
    "date": "2026-04-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The power of a good prompt",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://zactax.com/blog/2026/04/the-power-of-a-good-prompt"
   },
   {
    "date": "2026-04-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How can we prevent LLMs from hallucinating?",
@@ -56,6 +67,7 @@
   },
   {
    "date": "2026-03-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What is a context window?",
@@ -65,6 +77,7 @@
   },
   {
    "date": "2026-02-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why do LLMs hallucinate?",
@@ -74,6 +87,7 @@
   },
   {
    "date": "2026-02-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How do LLMs generate text?",
@@ -83,6 +97,7 @@
   },
   {
    "date": "2026-02-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Our dataviz guide now has interactive examples",

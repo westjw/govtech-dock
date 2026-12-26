@@ -2,96 +2,117 @@
  "news": [
   {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-23",
    "headline": "AI for field service: The 5 most common uses and where to start.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/ai-for-field-service-fleets/"
   },
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-22",
    "headline": "A fleet manager\u2019s guide to lowering total cost of ownership.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/fleet-total-cost-of-ownership/"
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "How can fleet metrics improve fleet efficiency?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/fleet-metrics/"
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Landscaping fleet telematics: What to track beyond GPS.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/landscaping-fleet-telematics-gps-tracking/"
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-16",
    "headline": "Landscaping time tracking software: How to connect crew hours, job types, and fleet activity.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/landscaping-time-tracking-software/"
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "7 strategies to lower fleet operating costs and control spend in 2027.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/lower-fleet-operating-costs/"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "Trucks idle about 30% more in winter in northern states, while fuel economy falls.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/winter-truck-idling/"
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-11",
    "headline": "Diesel prices are volatile. Your fuel spend controls shouldn\u2019t be.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/blog-fuel-fraud-detection/"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-10",
    "headline": "How Prashant Jaiswal built Motive Ask AI to turn fleet data into instant answers.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/team-member-spotlight-prashant-jaiswal/"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Lost or stolen fleet card? What to do next \u2014 and how to prevent unauthorized purchases.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/fleet-card-fraud-prevention-best-practices/"
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "Prevent pedestrian collisions with AI-powered Pedestrian Warning.",
@@ -101,6 +122,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "What 1,000 fleet and operations leaders expect from 2027.",

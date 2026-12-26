@@ -20,6 +20,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How to break up the performance bottleneck with automation at the commit level",
@@ -65,6 +66,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Best Practices for Using AI Coding Agents for Software Testing",
@@ -83,6 +85,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Where Tricentis is taking QE in 2027",

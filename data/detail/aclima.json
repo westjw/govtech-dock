@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2025-04-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Cap-and-Trade in Action: How Aclima and CARB Are Mapping Pollution for Healthier Communities",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aclima.earth/blog/cap-and-trade-in-action-how-aclima-and-carb-are-mapping-pollution-for-healthier-communities?hsLang=en"
+  },
+  {
    "date": "2022-09-13",
    "date_source": "near-h1",
    "first_seen": "2026-12-19",

@@ -32,6 +32,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Emergency SOS Live Video Is Now Available to Emergency Communications Centers in Brazil",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Now Available",
    "url": "https://rapidsos.com/blog/emergency-sos-live-video-is-now-available-to-emergency-communications-centers-in-brazil/"
@@ -41,6 +42,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "How to Choose an Alyssa\u2019s Law Compliant Silent Panic Alarm System",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://rapidsos.com/blog/how-to-choose-an-alyssas-law-compliant-silent-panic-alarm-system/"
@@ -68,6 +70,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Meet the Safety Network",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://rapidsos.com/blog/meet-the-safety-network/"
@@ -77,6 +80,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "From AT&T to North Carolina: The Future of 911 Is Already Here",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://rapidsos.com/blog/from-att-to-north-carolina-the-future-of-911-is-already-here/"

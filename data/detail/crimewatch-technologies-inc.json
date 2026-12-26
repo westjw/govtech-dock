@@ -1,7 +1,41 @@
 {
  "news": [
   {
+   "date": "2026-12-25",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Merry Christmas and a Happy Holiday Season!",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/delaware/brookhaven-boro-pd/379830/post/merry-christmas-and-happy-holiday-season"
+  },
+  {
+   "date": "2026-12-25",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "MERRY CHRISTMAS & HAPPY HOLIDAYS",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/chester/parkesburg-boro-pd/15924/post/merry-christmas-happy-holidays"
+  },
+  {
+   "date": "2026-12-25",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "Thank You Chocolates on Broadway!",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/northampton/bangor-boro-pd/292430/post/thank-you-chocolates-broadway"
+  },
+  {
    "date": "2026-12-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "Daily Blotter. 12.22.26 -12.23.26",
@@ -11,6 +45,7 @@
   },
   {
    "date": "2026-12-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "Flooding and Road Closure Information",
@@ -20,6 +55,7 @@
   },
   {
    "date": "2026-12-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "Theft from Motor Vehicles",
@@ -29,12 +65,24 @@
   },
   {
    "date": "2026-12-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "Theft from Motor Vehicles",
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/pa/york/carroll-twp-pd/8720/post/theft-motor-vehicles"
+  },
+  {
+   "date": "2026-12-24",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Merry Christmas and Happy Holidays from our department to you!",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/allegheny/brentwood-boro-pd/17167/post/merry-christmas-and-happy-holidays-our-department-you-1"
   },
   {
    "date": "2026-12-23",
@@ -71,42 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/sc/charleston/north-charleston-pd/311885/post/ncpd-joins-goodnight-lights-musc"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-22",
-   "headline": "ALLEGED SERIAL SEXUAL PREDATOR EDWARD EISENHARD HELD FOR COURT IN FIVE BELOW CASE AS DA JOE KHAN ANNOUNCES NEW RAPE AND SEXUAL ASSAULT CHARGES",
-   "kind": "product",
-   "kind_rule": "ANNOUNCES NEW",
-   "url": "https://crimewatch.net/us/pa/bucks/da/29567/post/alleged-serial-sexual-predator-edward-eisenhard-held-court-five-below-case-da-joe-khan"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-22",
-   "headline": "Congratulations Jack DaSilva on your Retirement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/pike/eastern-pike-regional-pd/118925/post/congratulations-jack-dasilva-your-retirement"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Welcome Officer Nicholas Pagano",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/lebanon/western-lebanon-county-regional-pd/112443/post/welcome-officer-nicholas-pagano"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Important Parking Notification for Residents on North Penn Street, Lancaster Avenue, and Windsor Avenue for 12/22/2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/montgomery/hatboro-pd/260650/post/important-parking-notification-residents-north-penn-street-lancaster-avenue-and-0"
   }
  ],
  "profile": {

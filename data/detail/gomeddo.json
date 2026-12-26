@@ -32,6 +32,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-10-21",
    "headline": "Ask GoMeddo Anything: Connecting Claude to Your Salesforce Scheduling",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gomeddo.com/blog/ask-gomeddo-anything-connecting-claude-to-your-salesforce-scheduling"
@@ -41,6 +42,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-10-21",
    "headline": "How you can let Claude read the GoMeddo docs for you",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gomeddo.com/blog/how-claude-read-docs"

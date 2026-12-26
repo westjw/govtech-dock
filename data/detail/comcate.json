@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-23",
    "headline": "Why City Managers Have Poor Visibility into Resident Requests: 5 Organizational Barriers",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-05-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Morrow, GA Recoups Backlog of Business License Fees with Comcate",
@@ -20,18 +22,22 @@
   },
   {
    "date": "2026-04-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Enabling Proactive Code Compliance in Littleton, CO",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.comcate.com/blog/littleton-colorado-proactive-code-enforcement"
   },
   {
    "date": "2026-03-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Closing the Loop with Public Requests for Service",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.comcate.com/blog/visibility-important-work-completed-public-service"

@@ -20,6 +20,7 @@
   },
   {
    "date": "2026-05-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Clinical Evidence for Measurement-Based Care",
@@ -29,9 +30,11 @@
   },
   {
    "date": "2026-05-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Therapeutic Alliance in Mental Health: Evidence, Measurement & Outcomes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hiboop.com/insights/therapeutic-alliance-guide/"
@@ -74,6 +77,7 @@
   },
   {
    "date": "2026-03-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "\"We finally had data that matched our care\": how Alongside You made insight matter with HiBoop",

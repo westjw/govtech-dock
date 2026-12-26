@@ -68,6 +68,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "IT Efficiency: 8 Ways to Cut Costs, Improve ROI and Unlock More Value",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.appsanywhere.com/blog/it-efficiency-8-ways-to-cut-costs-improve-roi-and-unlock-more-value"
@@ -77,6 +78,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Insight to Action: A Guide to LabStats Insights",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.appsanywhere.com/blog/from-insight-to-action-a-guide-to-labstats-insights"
@@ -86,6 +88,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Campus IT Beyond the Computer Room: Meet the \u201cAnywhere Lab\u201d",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.appsanywhere.com/blog/campus-it-beyond-the-computer-room-meet-the-everywhere-lab"
@@ -95,6 +98,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Putting the \u201cAuto\u201d Back into Autodesk",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.appsanywhere.com/blog/putting-the-auto-back-into-autodesk"
@@ -104,6 +108,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "AppsAnywhere 3.6: Bringing Software Access Closer to Learning",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.appsanywhere.com/blog/appsanywhere-3-6-bringing-software-access-closer-to-learning"

@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "Read the whats, wheres, whens, whys, and hows about using Emburse for digital transformation of Finance, Procurement, Travel, and AP.",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Would Your Expense Data Survive Autopilot?",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Emburse AI Index: 2026 Year-End Review and 2027 Outlook",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "NDC at 14: What We\u2019ve Learned\u2014and What It Will Take to Make Airline Retailing Work",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Expense Management Has Outgrown the Back Office",

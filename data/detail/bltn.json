@@ -1,4 +1,36 @@
 {
+ "news": [
+  {
+   "date": "2026-06-15",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Introducing Summaries: From 25 Bulletins, One Curated Briefing",
+   "headline_source": "article",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.multitudeinsights.com/blog/introducing-summaries-from-30-bulletins-one-curated-briefing"
+  },
+  {
+   "date": "2025-07-11",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Announcing SmartLink: AI-Powered Pattern Detection for Law Enforcement",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.multitudeinsights.com/blog/announcing-smartlink-ai-powered-pattern-detection-for-law-enforcement"
+  },
+  {
+   "date": "2024-08-05",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Why Is Public Sector Software So Mediocre?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.multitudeinsights.com/blog/why-is-public-sector-software-so-mediocre"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "BLTN is software that police agencies use to write, share and search intelligence bulletins instead of circulating static documents by email. Analysts push out posts with video, photos and audio attached in one standard format, then edit them as a case develops.",

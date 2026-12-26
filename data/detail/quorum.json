@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "Introducing Quincy Hub: The Command Center for AI Agents in Government Affairs",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.quorum.us/blog/introducing-quincy-hub/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "2026 in Review: AI Agents, Election-Year Data and New Ways to Reach Lawmakers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.quorum.us/blog/2026-lookback/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "The 12 Days of GA: Nonprofit & Social Policy in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.quorum.us/blog/12-days-of-ga-2026-nonprofit-social-policy/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "The 12 Days of GA: Manufacturing Policy in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.quorum.us/blog/12-days-of-ga-2026-manufacturing-policy/"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "The 12 Days of GA: Real Estate Policy in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.quorum.us/blog/12-days-of-ga-2026-real-estate-policy/"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "The 12 Days of GA: Oil and Gas Policy in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.quorum.us/blog/12-days-of-ga-2026-oil-and-gas-policy/"

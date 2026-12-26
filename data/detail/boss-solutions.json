@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-09-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "BOSSDesk Introduces Project Management Capabilities to Help Teams Plan, Track, and Deliver Projects More Effectively",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-07-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Navigating Mid-Market IT Support: Why Choosing Between Help Desk and ITSM is a False Dilemma",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "IT Asset Lifecycle Management: Modern Asset Tagging and Labeling Solutions for the Public Sector",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-06-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How Excavators Can Take Control of Locate Requests with BOSSDig\u2122",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-06-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Responding Faster: Why Quick 811 Ticket Turnaround Matters",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-06-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Hospitality Meets ITSM: Enhancing Guest Experience with a Service Desk",

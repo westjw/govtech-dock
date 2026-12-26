@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "How to Prevent Students From Bypassing School Web Filtering",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/prevent-students-from-bypassing-school-web-filtering/"
@@ -14,6 +15,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-20",
    "headline": "Introducing Email Threat Intelligence: A Smarter Way to Understand Phishing Risk in K-12",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://managedmethods.com/blog/email-threat-intelligence-k12-phishing-analytics/"
@@ -23,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "In the News | ManagedMethods Wins Six Platinum Awards in the 2026 T.H.E. Journal and Campus Technology Product of the Year Awards",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/in-the-news-award-the-journal-campus-safety-product-of-the-year-awards-2026/"
@@ -32,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "What\u2019s The Best Content Filter For Schools?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/content-filter-for-schools/"
@@ -41,24 +45,29 @@
    "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "The K\u201312 Buyer\u2019s Guide to Web Filtering and Classroom Management Software",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/k12-web-filtering-classroom-management-buyers-guide/"
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Understanding CIPA Compliance for K-12 Schools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/the-k-12-guide-to-cipa-compliant-content-filters/"
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "What K\u201312 IT Leaders Really Need From a Web Filter",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/k12-web-filtering-it-leaders/"
@@ -68,6 +77,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "Don\u2019t Get Caught By This $400 Xbox Gift Card Scam",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/xbox-gift-card-scam/"
@@ -77,6 +87,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-24",
    "headline": "In the News | ManagedMethods Wins 2026 LTC Alliance Award",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/in-the-news-2026-ltc-alliance-award/"
@@ -86,15 +97,18 @@
    "date_source": "index-text",
    "first_seen": "2026-11-19",
    "headline": "Cybersecurity for Schools: Top Models For K-12 School Districts",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/cybersecurity-models/"
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-19",
    "headline": "In The News | ManagedMethods Launches Cloud Admin to Simplify Google Workspace Management for K-12 IT Teams",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://managedmethods.com/blog/in-the-news-pr-cloud-admin-launch/"
@@ -104,6 +118,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-12",
    "headline": "Cloud Security Checklist For K-12 Schools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/cloud-application-security-checklist/"

@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beyond On-Time Performance: Using Transit Data to Understand What's Driving Results",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.transtracksystems.net/blog/transit-data-beyond-on-time-performance"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "7 Questions Every Transit Agency Should Be Able to Answer With Its Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.transtracksystems.net/blog/transit-business-intelligence-questions"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Get APC Certification for NTD Reporting: A Step-by-Step Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.transtracksystems.net/blog/how-to-get-apc-certification-for-ntd-reporting-a-step-by-step-guide"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why APC Data and Certification Are Essential for Transit Agencies",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.transtracksystems.net/blog/why-apc-data-and-certification-are-essential-for-transit-agencies"
@@ -50,6 +54,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "TransTrack Solutions Group Appoints Leanne Tribe as General Manager",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as General Manager",
    "url": "https://www.transtracksystems.net/blog/transtrack-solutions-group-appoints-leanne-tribe-as-general-manager"

@@ -56,18 +56,22 @@
   },
   {
    "date": "2026-06-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beep & Atlanta Beltline Partner to Launch ATL Spoke: The City's First Autonomous Transit",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launch",
    "url": "https://ridebeep.com/press-releases/beep-atlanta-beltline-partner-to-launch-atl-spoke-the-citys-first-autonomous-transit"
   },
   {
    "date": "2026-04-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "MOIA America to expand into new US markets through strategic partnership with Beep, starting in Orlando",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridebeep.com/press-releases/moia-america-to-expand-into-new-us-markets-through-strategic-partnership-with-beep-starting-in-orlando"
@@ -101,9 +105,11 @@
   },
   {
    "date": "2025-11-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beep announces shared AV deployments set to debut with global and regional impact",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridebeep.com/press-releases/beep-announces-shared-av-deployments-set-to-debut-with-global-and-regional-impact"

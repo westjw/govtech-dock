@@ -1,6 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-04-24",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Three Reasons Why Changing Grid Physics Require Dedicated Teleprotection Communications",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ubiik.com/blog/teleprotection-communication"
+  },
+  {
+   "date": "2026-01-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Ubiik Announces FCC Certification of First LTE Router Supporting Three Bands in a Single Platform",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ubiik.com/news/pyxisduo-rb701d"
+  },
+  {
    "date": "2025-11-04",
    "date_source": "near-h1",
    "first_seen": "2026-12-19",

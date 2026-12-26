@@ -1,19 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Brandt Sponsors Learning and Connection Through NASPD Webinars",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brandtinfo.com/news/brandt-sponsors-learning-and-connection-through-naspd-webinars/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Opening Private Land to Public Hunting",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/resources/opening-private-land-to-public-hunting/"
   },
   {
    "date": "2026-12-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Brandt Brings Online Land Reservations to MDOutdoors",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/news/brandt-brings-online-land-reservations-to-mdoutdoors/"
@@ -23,6 +37,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "Modernization of the Contact Center",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/resources/modernization-of-the-contact-center/"
@@ -32,6 +47,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Inform or Influence? Planning More Effective Communications",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/resources/inform-or-influence-planning-more-effective-communications/"
@@ -41,6 +57,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "From First-Come, First-Served to a Draw: Idaho\u2019s New Approach to Nonresident Tags",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/resources/from-first-come-first-served-to-a-draw-idahos-new-approach-to-nonresident-tags/"
@@ -50,6 +67,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Renewal and Procurement Readiness for Reservation and Licensing Systems",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/resources/renewal-and-procurement-readiness-for-licensing-systems/"
@@ -59,24 +77,29 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Sales Analysis: Do More Hard Card Design Options Increase Sales?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/resources/sales-analysis-do-more-hard-card-design-options-increase-sales/"
   },
   {
    "date": "2026-08-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Colorado Parks and Wildlife Selects Brandt to Help Modernize Integrated Parks and Wildlife System",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.brandtinfo.com/news/colorado-parks-and-wildlife-selects-brandt-to-help-modernize-integrated-parks-and-wildlife-system/"
   },
   {
    "date": "2026-08-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "To Summit All Up: Big Ideas, Stronger Connections, and What Comes Next",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/news/to-summit-all-up-big-ideas-stronger-connections-and-what-comes-next/"
@@ -86,27 +109,21 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Washington Department of Fish and Wildlife Modernizes License Fulfillment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/resources/washington-department-of-fish-and-wildlife-modernizes-license-fulfillment/"
   },
   {
    "date": "2026-07-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Brandt Welcomes Customers to the 2026 Brandt Summit in Oklahoma City",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Welcomes",
    "url": "https://www.brandtinfo.com/news/brandt-welcomes-customers-to-the-2026-brandt-summit-in-oklahoma-city/"
-  },
-  {
-   "date": "2026-07-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Idaho State Parks Expands Opportunities for Group Gatherings with Innovative Reservation Model",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brandtinfo.com/news/idaho-state-parks-expands-opportunities-for-group-gatherings-with-innovative-reservation-model/"
   }
  ],
  "profile": {

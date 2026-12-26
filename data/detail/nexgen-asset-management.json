@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "NEXGEN Launches Data Management Tool: Faster, Smarter Bulk Data Imports",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.nexgenam.com/blog/nexgen-launches-data-management-tool-faster-smarter-bulk-data-imports/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "NEXGEN Launches NAMI Insights: Instant Operational Answers Right Where You Work",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.nexgenam.com/blog/nexgen-launches-nami-insights-instant-operational-answers-right-where-you-work/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "NEXGEN Launches Favorites: Your Most-Used Resources, Just a Tap Away",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.nexgenam.com/blog/nexgen-launches-favorites-your-most-used-resources-just-a-tap-away/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "NEXGEN Launches NAMI Dashboards: The Big Picture View to Spot Savings, Plan Ahead, and Stop Guessing",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.nexgenam.com/blog/nexgen-launches-nami-dashboards-the-big-picture-view-to-spot-savings-plan-ahead-and-stop-guessing/"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "NEXGEN Launches NAMI PM Builder: AI-Powered PM Checklists in Minutes, Not Hours",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.nexgenam.com/blog/nexgen-launches-nami-pm-builder-ai-powered-pm-checklists-in-minutes-not-hours/"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Assets: More Than Pipes, Pumps, and Plants",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nexgenam.com/blog/assets-more-than-pipes-pumps-and-plants/"
@@ -59,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What Are Maintenance Costs? Strategies to Reduce Maintenance Cost",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nexgenam.com/blog/what-are-maintenance-costs/"
@@ -68,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Facility Condition Assessment (FCA) Checklist",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nexgenam.com/blog/facility-condition-assessment-checklist/"
@@ -77,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Stormwater Best Management Practices",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nexgenam.com/blog/stormwater-best-management-practices/"
@@ -86,27 +95,30 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Implementing the Right Maintenance Strategy for Your Organization",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nexgenam.com/blog/implementing-right-maintenance-strategy-organization/"
   },
   {
+   "date": "2025-01-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "What is CMMS Software? Meaning, Benefits, Features",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nexgenam.com/blog/what-is-cmms/"
+  },
+  {
    "date": "2024-07-29",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Proactive monitoring and maintenance",
+   "headline": "What is Proactive Maintenance? Benefits & Examples",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nexgenam.com/blog/what-is-proactive-maintenance/"
-  },
-  {
-   "date": "2024-07-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What is Scheduled Maintenance? Definition & Benefits",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nexgenam.com/blog/what-is-scheduled-maintenance/"
   }
  ],
  "profile": {

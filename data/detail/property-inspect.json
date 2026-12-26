@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "HHSRS 2.0 is here: Is your housing inspection process ready?",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-10-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "\u00a3135m at Risk: Why Category 1 Hazards Should Be on Every Landlord\u2019s Radar",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-06-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Why New-Build Buyers Are Taking Longer to Commit in 2026",
@@ -65,6 +68,7 @@
   },
   {
    "date": "2026-02-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Building Assessment Certificates: Preparing for Regulator Assessment",

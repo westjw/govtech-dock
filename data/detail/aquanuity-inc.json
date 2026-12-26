@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Validation of AquaTwin Sewer 2D Against the UK Environment Agency 2D Hydraulic Model Benchmark Suite",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://aquanuity.com/resources/validation-of-aquatwin-sewer-2d-against-the-uk-environment-agency-2d-hydraulic-model-benchmark-suite/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "COMPARISON OF SWMM5, SWMM6 ALPHA, AND AQUATWIN SEWER ROUTING SCHEMES FOR SEWER NETWORK MODELING",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://aquanuity.com/resources/comparison-of-swmm5-swmm6-alpha-and-aquatwin-sewer-routing-schemes-for-sewer-network-modeling/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "COMPARISON OF FAST-STAGGERED-GRID IMPLICIT AND SWMM5 DYNAMIC WAVE SEWER NETWORK MODELS",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://aquanuity.com/resources/comparison-of-fast-staggered-grid-implicit-and-swmm5-dynamic-wave-sewer-network-models/"

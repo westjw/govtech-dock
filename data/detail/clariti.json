@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "What changed in permitting in 2026, and what to watch in 2027",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Cities Modernize Community Development Processes With Clariti to Speed Up Permitting",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "How Georgia Teams Can Prepare Applications Before Staff Review Them",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "How Ontario Permitting Teams Can Get Cleaner Applications Before Review Starts",
@@ -56,6 +60,7 @@
   },
   {
    "date": "2026-08-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "City of Toronto Launches AI Pre-Check with Clariti to Speed Up Housing Approvals",
@@ -65,6 +70,7 @@
   },
   {
    "date": "2026-05-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Clariti Launches AI Studio to Help Cities Approve Housing Faster",
@@ -83,6 +89,7 @@
   },
   {
    "date": "2026-03-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "City of Denver Selects CivCheck to Improve Permitting Efficiency",

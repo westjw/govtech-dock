@@ -20,45 +20,55 @@
   },
   {
    "date": "2026-06-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "PMWEB Names Former PlanGrid President Bill Smith as CEO",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as CEO",
    "url": "https://pmweb.com/news/pmweb-appoints-bill-smith-former-plangrid-president-as-ceo-to-accelerate-growth"
   },
   {
    "date": "2026-05-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "PMWEB Introduces PMWEB 2026 for AI-Empowered Capital Management",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
    "url": "https://pmweb.com/news/pmweb-introduces-pmweb-2026-a-future-facing-project-information-management-platform-built-for-the-era-of-ai-empowered-capital-management"
   },
   {
    "date": "2026-05-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "PMWEB Unveils AI Strategy and Intelligence Control Framework",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Unveils",
    "url": "https://pmweb.com/news/pmweb-unveils-ai-strategy-for-capital-project-management-introduces-the-intelligence-control-framework-to-empower-ai-innovation-and-establish-responsible-governance"
   },
   {
    "date": "2026-05-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Projections Conference 2026 Unites Capital Project Leaders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pmweb.com/news/projections-conference-2026-brings-capital-project-leaders-together-in-san-diego-to-share-insights-celebrate-excellence-and-shape-the-future-of-capital-prog-1778596983760"
   },
   {
    "date": "2026-05-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Owner-Operators Honored at 2026 Project Empowerment Awards",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pmweb.com/news/owner-operators-redefining-capital-project-excellence-honored-at-2026-project-empowerment-awards"

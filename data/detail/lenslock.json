@@ -5,33 +5,40 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Your Body Camera Line Is Discontinued. The Questions To Ask Before You Sign The Migration.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lenslock.com/post/body-camera-discontinued-questions-to-ask"
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Body Worn Camera Law Changes Effective January 1, 2027, And The Thirty Minutes In December That Keeps Them Off February's Desk",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lenslock.com/post/body-worn-camera-law-changes-january-2027"
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "The Storage Bill Nobody Budgeted For: What Body Camera Cloud Storage Overage Costs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lenslock.com/post/body-camera-cloud-storage-overage-cost"
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Preparing Body Cameras For Holiday Impaired Driving Enforcement: The Two Weeks That Test Your Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lenslock.com/post/preparing-body-cameras-holiday-dui-enforcement"

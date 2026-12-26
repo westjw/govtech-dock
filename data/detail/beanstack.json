@@ -86,12 +86,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Starry Nights and Reading Lights: Beanstack\u2019s 2027 Winter Reading Challenge",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.beanstack.com/blog/2026-winter-reading-challenge"
   },
   {
    "date": "2026-09-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Build Year-Round Community Engagement With Reading Challenges",

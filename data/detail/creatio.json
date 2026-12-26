@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-21",
    "headline": "Creatio and ONE New Experience Partner to Advance AI Adoption Across Romania\u2019s Financial Services Sector",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "Creatio Unveils Always-On AI Experience and Expanded AI Platform and Industry Capabilities in Winter 2027 Release",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-11",
    "headline": "Creatio Brings Enterprise AI to Life at The AI Summit New York 2026",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-10",
    "headline": "Creatio Brings Its Vision for AI-Native Enterprise Transformation to GITEX Global 2026",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-10",
    "headline": "Creatio Named a Leader in Large Enterprise CRM by QKS Group",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-03",
    "headline": "Creatio Showcases Bank.AI and Autonomous AI Agents at FT Global Banking Summit 2026",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-04",
    "headline": "New Year Special Offer: Get 27% Off All Sales\u2019Up Solutions for Creatio",

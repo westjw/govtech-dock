@@ -68,6 +68,7 @@
    "date_source": "dateline",
    "first_seen": "2026-09-09",
    "headline": "Conduent Announces Agreement to Sell Its Tolling Business to Quarterhill Inc. for $70 Million",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.news.conduent.com/news/conduent-announces-agreement-to-sell-its-tolling-business-to-quarterhill-inc-for-70-million"
@@ -77,6 +78,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-28",
    "headline": "Conduent Announces Agreement to Sell Its Public Transit Business to Modaxo for $164 Million",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.news.conduent.com/news/conduent-announces-agreement-to-sell-its-public-transit-business-to-modaxo-for-164-million"
@@ -86,6 +88,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-10-20",
    "headline": "Conduent Again Named to 'GovTech 100' List of Companies for Helping Governments Deliver Effective Solutions and Services",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.news.conduent.com/news/conduent-again-named-to-govtech-100-list-of-companies-for-helping-governments-deliver-effective-solutions-and-services"
@@ -95,6 +98,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Fragmented Journeys, Lost Loyalty: Fixing the Cracks in the Customer Journey",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.conduent.com/insights/fragmented-journeys-lost-loyalty/"

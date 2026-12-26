@@ -41,6 +41,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Future of Dual Credit: Embracing Growth",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://bibliu.com/blog/the-future-of-dual-credit-embracing-growth"
@@ -59,6 +60,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Sushi on Demand & Smarter Campuses: How Student Expectations Are Reshaping Innovation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://bibliu.com/blog/sushi-on-demand-smarter-campuses"
@@ -68,6 +70,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Making the Case for Digital Course Materials in Your Dual Credit Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://bibliu.com/blog/making-the-case-for-digital-course-materials-in-your-dual-credit-program"

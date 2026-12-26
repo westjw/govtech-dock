@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "What the 2026 State of Towing Report Means for Your Tow Business in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.autura.com/insights/what-the-2026-state-of-towing-report-means-for-your-tow-business-in-2027"
@@ -20,9 +21,11 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
-   "headline": "Read the latest news",
+   "headline": "Autura Publishes The 2026 State of Towing Annual Report, a Free Resource Built on What Towing Professionals Shared About Business This Year",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.autura.com/news/autura-publishes-the-2026-state-of-towing-annual-report-a-free-resource-built-on-what-towing-professionals-shared-about-business-this-year"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "What Towing Pros Told Us About 2026: Insurance, Drivers, New Rules, AI and More",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.autura.com/insights/what-towing-pros-told-us-about-2026-insurance-drivers-new-rules-ai-and-more"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "4 Things Top Tow Operators and Business Owners Do Differently",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.autura.com/insights/4-things-top-tow-operators-and-business-owners-do-differently"
@@ -77,6 +82,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-07",
    "headline": "Fall 2026 Towing, Public Safety, and Auto Recycling Events: Where to Find Autura",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.autura.com/insights/fall-2026-towing-public-safety-and-auto-recycling-events-where-to-find-autura"
@@ -95,6 +101,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Autura Welcomes New Leadership Team Members, Strengthening Its Commitment to Operational Excellence, Customer Success, and the Towing and Recovery Community",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Welcomes",
    "url": "https://www.autura.com/news/autura-welcomes-new-leadership-team-members-strengthening-its-commitment-to-operational-excellence-customer-success-and-the-towing-and-recovery-community"
@@ -104,6 +111,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "A Q&A About M&A in the Towing Industry",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.autura.com/insights/a-q-and-a-about-m-and-a-in-the-towing-industry"

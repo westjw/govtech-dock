@@ -2,36 +2,44 @@
  "news": [
   {
    "date": "2026-03-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Kings Mountain Partners with Silverblaze Solutions to Release Mobile App",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.northstarutilities.com/news/kings-mountain-partners-with-silverblaze-solutions-to-release-mobile-app"
   },
   {
    "date": "2026-02-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Personalized Video Engagement: Turning Utility Communication into Action",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.northstarutilities.com/news/driving-action-with-personalized-video"
   },
   {
    "date": "2025-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Fragmented Touchpoints to a Unified Customer Experience: Omnichannel Communications for Utilities & Municipalities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.northstarutilities.com/news/omnichannel"
   },
   {
    "date": "2025-03-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "NorthStar Customers Among Ontario\u2019s Top Utilities Honoured for Outstanding Service",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.northstarutilities.com/news/ontarios-top-utilities-honoured-for-outstanding-service"
@@ -74,6 +82,7 @@
   },
   {
    "date": "2024-03-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Introducing Service-Link: Mobile Workforce Management Solution",

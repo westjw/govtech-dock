@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-08-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Facts Are In: What the Data Really Says About Pavement Preservation",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-07-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "On The Road With Chris Evers: From Cost to Investment \u2014 What 30 Years of Pavement Preservation Taught Us",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-04-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "On The Road With Cape Coral: Kicking Off Our New Client Interview Series",

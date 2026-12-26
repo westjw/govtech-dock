@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "The 3D Model Running Vietnam\u2019s Busiest Port",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.esri.com/about/newsroom/blog/video-the-3d-model-running-vietnams-busiest-port"
@@ -14,12 +15,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "How Utah\u2014America\u2019s Most Urban State\u2014Uses Data to Solve Housing Affordability",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.esri.com/about/newsroom/blog/utah-data-driven-housing-affordability"
   },
   {
    "date": "2025-07-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "Western Governors Map Ways Out of the Housing Crisis with GIS Technology",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2025-05-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "AI-Powered Maps Fuel the New Geography of Business",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2025-03-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "Maps Reveal Hidden Housing Realities in Massachusetts to Address an Affordability Crisis",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2025-03-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "How Marriott Uses Maps to Transform Global Risk Management",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2024-06-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "At NBCUniversal, GIS Powers Large-scale Facilities Management",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2024-05-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "Smart Maps Help Open Tight US Housing Market to Buyers in the Margins",

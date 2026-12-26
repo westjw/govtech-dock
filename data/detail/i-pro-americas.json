@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-10-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-14",
    "headline": "i-PRO Introduces New Remote Head Camera That Extends Edge AI into Space-Constrained and Discreet Environments",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-10-13",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-14",
    "headline": "Five Cybersecurity Questions to Ask Before Buying a Security Camera",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-06",
    "headline": "Your Security Camera Is a Computer. Are You Securing It Like One?",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-09-24",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "i-PRO and Kepler Vision Technologies Partner to Improve Patient Safety Monitoring",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-09-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "How Emerging Technologies Are Shaping Utility Perimeter Protection",
@@ -56,6 +61,7 @@
   },
   {
    "date": "2026-09-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "i-PRO Wins Two 2026 Security Today New Product of the Year Awards",
@@ -65,6 +71,7 @@
   },
   {
    "date": "2026-09-08",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-09-09",
    "headline": "Why Cybers Security Is Just as Critical as Physical Security for Utilities September 8, 2026 LEARN MORE",
@@ -74,6 +81,7 @@
   },
   {
    "date": "2026-09-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Why Cyber Security Is Just as Critical as Physical Security for Utilities",
@@ -92,6 +100,7 @@
   },
   {
    "date": "2026-08-25",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-09-09",
    "headline": "How Edge AI Reduces False Alarms in Utility Security August 25, 2026 LEARN MORE",
@@ -101,6 +110,7 @@
   },
   {
    "date": "2026-08-25",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "How Edge AI Reduces False Alarms in Utility Security",

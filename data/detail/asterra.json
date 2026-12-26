@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "ASTERRA and New Mexico Environment Department\u2019s LeakTracer program saves up to 328 million gallons of water annually",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Not All Satellite Leak Detection Is Created Equal",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-10-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Sewer Leak Detection: Underground Methods for Utilities & Municipalities",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-10-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-16",
    "headline": "Water Main Leak Detection: Methods and Technology Compared",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-09-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Beneath the Surface: Using Satellite Leak Detection Across Different Environments",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-09-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "The ASTERRA US Channel Program Launches With Dynamic Water Concepts and Yentes Associates",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-09-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Where Should We Look First? The Question Every Wastewater Collections Manager Asks",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-06-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-11",
    "headline": "ASTERRA unveils EO Discover 3.0, giving utilities a path from satellite intelligence to optimized field action",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-06-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Your Network Is Losing Water. EO Discover 3.0 Helps Utilities Find Where to Look First",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-06-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Introducing EO Discover 3.0",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-02-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Global Problems, Local Impact: How Utilities Worldwide Used AI to Find, Fix, and Future-Proof Infrastructure",

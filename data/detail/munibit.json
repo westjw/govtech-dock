@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Why Is Munibit So Affordable? Because We're Debt Free",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.munibit.com/blog/why-is-munibit-so-affordable"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Munibit Is Now a Virginia Municipal League Preferred Website Partner",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.munibit.com/blog/munibit-virginia-municipal-league-partnership"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Affordable Website Solutions for Cities and Towns: What Your Budget Can Actually Get You",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.munibit.com/blog/affordable-website-solutions-cities-towns"
@@ -50,6 +53,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Best Website Platforms for Small Municipalities in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.munibit.com/blog/best-website-platforms-small-municipalities"
@@ -59,12 +63,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Built-In vs. Add-On: Why Municipal Website Tools Should Come Standard",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.munibit.com/blog/built-in-vs-add-on-municipal-website-tools"
   },
   {
    "date": "2026-04-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Small Local Governments Should Approach ADA Website Accessibility on a Tight Budget",
@@ -76,31 +82,36 @@
    "date": "2026-04-17",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "The DOJ Extended the ADA Title II Website Deadline. Here's What Your Municipality Needs to Know.",
+   "headline": "Read the full update here",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.munibit.com/blog/doj-extends-ada-title-ii-website-deadline-municipalities"
   },
   {
    "date": "2026-01-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Build an Accessible Government Website That Every Citizen Can Use",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.munibit.com/blog/accessible-government-website-guide"
   },
   {
    "date": "2026-01-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Every City Needs an ADA-Compliant Website",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.munibit.com/blog/ada-compliant-government-websites"
   },
   {
    "date": "2026-01-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What Minnesota\u2019s .gov Compliance Law Means for Your Local Government Website",

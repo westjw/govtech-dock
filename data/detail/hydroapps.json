@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-10",
    "headline": "Aquatic Certifications: What Pool Professionals Need and Why They Matter",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-04-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Lifeguard Decision Making: Mental Models That Improve Safety and On-Deck Performance",

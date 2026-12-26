@@ -23,6 +23,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "MIND 24-7 Chooses Netsmart as Purpose-Built Technology Platform for Behavioral Health and Crisis Services",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Chooses",
    "url": "https://www.ntst.com/company/news/mind-24-7-chooses-netsmart-as-purpose-built-technology-platform-for-behavioral-health"
@@ -32,6 +33,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Pacific Clinics Selects Netsmart to Advance Connected, Community-Based Care Across California",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.ntst.com/company/news/pacific-clinics-selects-netsmart-to-advance-connected-community-based-care-across-california"
@@ -41,6 +43,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "The California Department of State Hospitals Selects Netsmart as Its Modernized, Data-Driven Technology Platform",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.ntst.com/company/news/the-california-department-of-state-hospitals-selects-netsmart-as-its-modernized-data-driven"
@@ -50,6 +53,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Netsmart Collaborates with AWS, Using Kiro to Advance AI-Enabled Healthcare Technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ntst.com/company/news/netsmart-collaborates-with-aws-using-kiro-to-advance-ai"

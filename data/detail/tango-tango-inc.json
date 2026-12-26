@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Is your push-to-talk app really a backup for your radio system?",
@@ -14,12 +15,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Tango Tango 4.1 - hydrant locations, live weather, emergency button & more",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tangotango.net/blog/tango-tango-4-1---hydrant-locations-live-weather-emergency-button-more"
   },
   {
    "date": "2026-05-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Tango Tango 4.0 Release",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-05-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "New in Tango Tango 4.0: Alerts",

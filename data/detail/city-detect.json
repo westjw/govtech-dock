@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-09-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-24",
    "headline": "City Detect Named Finalist in Civic Solutions Challenge",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.citydetect.com/blog/city-detect-named-a-finalist-in-sourcewell-s-civic-solutions-challenge"
@@ -14,6 +16,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Back-to-School Means More than School Zones",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.citydetect.com/blog/back-to-school-means-more-than-school-zones-seasonal-code-enforcement-challenges"
@@ -29,9 +32,11 @@
   },
   {
    "date": "2026-08-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "San Francisco Adds City Detect to Emerging Tech Vendor Pool",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.citydetect.com/blog/san-francisco-adds-city-detect-to-its-emerging-technologies-vendor-pool"
@@ -74,6 +79,7 @@
   },
   {
    "date": "2026-06-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Proactive Code Enforcement ROI: Building the Business Case",
@@ -83,6 +89,7 @@
   },
   {
    "date": "2026-06-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-24",
    "headline": "How the 2026 World Cup Tests Code Enforcement & Public Works",
@@ -92,6 +99,7 @@
   },
   {
    "date": "2026-05-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-12",
    "headline": "City Detect Wins Outstanding Vendor Partner Award at WRITA",
@@ -101,6 +109,7 @@
   },
   {
    "date": "2026-04-27",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-12",
    "headline": "The Documentation Infrastructure Cities Need to Win Grants",

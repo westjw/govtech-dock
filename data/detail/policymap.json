@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Affordability Series, Part 3: New Data on Food, Vehicle, Health Insurance and Tax Costs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/new-data-on-food-vehicle-health-insurance-and-tax-costs"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Same Data, Smarter Questions: How AI Is Changing Library Strategic Planning",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/how-ai-is-changing-library-strategic-planning"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Wherever You Work, You\u2019ll Find PolicyMap",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/wherever-you-work-youll-find-policymap"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Smarter Outreach, Targeting, and Planning with Population Health Data in Salesforce",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/smarter-outreach-targeting-and-planning-with-population-health-data-in-salesforce"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "What Changed in the 2027 Opportunity Zones, State by State",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/what-changed-in-the-2027-opportunity-zones-state-by-state"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Smarter Programs, Grants, & Service Planning with Community Data in Salesforce",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/smarter-programs-grants-service-planning-with-community-data-in-salesforce"
@@ -59,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Smarter Lending, Compliance, & Coverage with Eligibility Data in Salesforce",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/smarter-lending-compliance-coverage-with-eligibility-data-in-salesforce"
@@ -68,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "PolicyMap Office Hours: Population Health Data, Built for AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/policymap-office-hours-population-health-data-built-for-ai"
@@ -77,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Affordability Series, Part 2: Where Homes Got Furthest Out of Reach",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/where-homes-got-furthest-out-of-reach"
@@ -86,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Academic Newsletter: October 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/academic-newsletter-october-2026"
@@ -95,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Where Is It Happening Here? How Journalism Students Are Learning to Report with Data and Maps",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/where-is-it-happening-here"
@@ -104,6 +115,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "California State Libraries PolicyMap Webinar",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/california-state-libraries-policymap-webinar"

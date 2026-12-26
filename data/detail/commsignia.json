@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-09-30",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "A Near-Miss Number That Didn't Add Up",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-09-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Roads That Get Better With Age",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-06-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Commsignia Unveils New Era of Roadway Intelligence at ITS America 2026: Bridging the Data Gap Between Automakers and Smart Cities",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-06-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Commsignia Trust Engine Unlocks System-Level Roadway Intelligence for Road Safety",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-06-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Commsignia Accelerates Automotive V2X Adoption with Production-Proven Hybrid Connectivity at ITS America 2026",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-06-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Commsignia Unveils Emergency Safety Suite at ITS America to Slash Response Times and Protect First Responders",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-03-30",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Calculating the ROI of Transit Signal Priority",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2025-11-27",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Commsignia achieves BABA compliance: V2X hardware accelerates connected infrastructure deployment",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2025-11-04",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "New report: Intersection fatalities persist due to disconnected technologies",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2024-07-24",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Innovation on the road - if done right",

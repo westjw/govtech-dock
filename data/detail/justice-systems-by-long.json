@@ -74,18 +74,22 @@
   },
   {
    "date": "2026-07-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Rauland Nurse Call Systems Help Hospitals Run Better",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.long.com/blog/how-rauland-nurse-call-systems-help-hospitals-run-better/"
   },
   {
    "date": "2026-07-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Commercial Facilities Are Migrating from Legacy DDC to Niagara",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.long.com/blog/why-commercial-facilities-are-migrating-from-legacy-ddc-to-niagara/"
@@ -101,9 +105,11 @@
   },
   {
    "date": "2026-06-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Caring for the Whole Person: How LONG Supports Mental Health",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.long.com/blog/caring-for-the-whole-person-how-long-supports-mental-health/"

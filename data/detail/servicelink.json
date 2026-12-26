@@ -5,6 +5,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "The Technical Debt Nobody Budgets For: Workarounds",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://servicelinksoftware.com/news/technical-debt-workarounds-modernizing-utility-workflows"
@@ -14,6 +15,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Driving Adoption: How Utilities Build Internal Buy-In for ServiceLink",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://servicelinksoftware.com/news/utility-software-adoption-field-service-buy-in"
@@ -23,6 +25,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "New at ServiceLink: A Better Way to Share Product Ideas",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://servicelinksoftware.com/news/servicelink-field-service-customer-ideas-portal"
@@ -32,6 +35,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "ServiceLink Completes SOC 2 Type II Audit",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://servicelinksoftware.com/news/servicelink-field-service-soc-2-type-ii-audit-compliance"
@@ -41,6 +45,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Version 7.6.0 Now Available: Improving Security and Field Operations",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Version 7",
    "url": "https://servicelinksoftware.com/news/servicelink-field-service-7-6-release"

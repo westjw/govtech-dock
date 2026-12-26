@@ -5,6 +5,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "What\u2019s New: Tools & Features",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://help.magicschool.ai/en/articles/12386023-what-s-new-tools-features"
@@ -29,9 +30,11 @@
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-08",
    "headline": "District End of Year Playbook",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://help.magicschool.ai/en/articles/15075315-district-end-of-year-playbook"

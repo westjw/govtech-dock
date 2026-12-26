@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Direct VOIE+ Now Delivers Calculated Income from Both GSEs",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Argyle Launches Integration with Visra Mortgage POS",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Doc VOI Now Supports Fannie Mae's Income Calculator",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "The new standard in verification",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "A 2026 Year-End Update From Our Founder and CEO, Shmulik Fishman",

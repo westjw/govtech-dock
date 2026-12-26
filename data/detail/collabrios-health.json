@@ -23,6 +23,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Built for the People You Serve: Introducing Ambient Scribe for HCBS",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://collabrios.com/blog/introducing-ambient-scribe-for-hcbs/"
@@ -32,6 +33,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "7 Metrics Every PACE Executive Should Be Tracking (But Often Isn\u2019t)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://collabrios.com/blog/7-metrics-every-pace-executive-should-be-tracking-but-often-isnt/"
@@ -41,6 +43,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "5 Common Mistakes PACE Organizations Make When Selecting Technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://collabrios.com/blog/5-common-mistakes-pace-organizations-make-when-selecting-technology/"
@@ -50,6 +53,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "8 Ways Technology Can Strengthen Interdisciplinary Care in PACE",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://collabrios.com/blog/8-ways-technology-can-strengthen-interdisciplinary-care-in-pace/"
@@ -59,6 +63,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Security Is a Non-Negotiable at Collabrios Health",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://collabrios.com/blog/security-non-negotiable-at-collabrios/"

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-12-14",
    "headline": "Proofpoint Launches Offer of $320 million of Additional 8.500% Senior Secured Notes due 2031",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-12-14",
    "headline": "Proofpoint Announces Pricing of $320 million of Additional 8.500% Senior Secured Notes due 2031",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-10-28",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-10-28",
    "headline": "Proofpoint Introduces Flex to Help Customers Invest with Confidence as Security Needs Evolve",

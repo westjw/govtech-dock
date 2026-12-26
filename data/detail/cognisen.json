@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-21",
    "headline": "AI in Probation Reports: How the Courtroom Is Responding",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-12",
    "headline": "PSI Report Format: What Courts Require vs. What You Decide",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-04",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-05",
    "headline": "CJIS Security Policy Compliance for Community Supervision",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-30",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-01",
    "headline": "Probation Officer Workload: The Work Behind Contact Notes and Court Reports",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-19",
    "headline": "What Are Criminogenic Needs? A Guide for Probation Supervision",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-06",
    "headline": "The Work Behind a Presentence Investigation",
@@ -68,6 +74,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Probation Violation Rates: What the Data Shows and What Agencies Can Do",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cognisen.com/blog/probation-violation-rates-what-the-data-shows-and-what-agencies-can-do-about-it"
@@ -77,6 +84,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "AI for Community Supervision: Transforming Workflows While Maintaining Human Oversight",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cognisen.com/blog/ai-for-community-supervision-transforming-workflows-while-maintaining-human-oversight"
@@ -86,6 +94,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Community Supervision Software: What It Is, What to Look for, and Why AI Changes Everything",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cognisen.com/blog/community-supervision-software-what-it-is-what-to-look-for-and-why-ai-changes-everything"

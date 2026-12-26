@@ -2,54 +2,66 @@
  "news": [
   {
    "date": "2026-11-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Real-World TMS Results: Cost, Visibility, and Efficiency Gains",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.enghousetransportation.com/enghouse-resources/blog/real-world-tms-results-cost-visibility-and-efficiency-gains/"
   },
   {
    "date": "2026-08-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Hidden Cost of Late Buses",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.enghousetransportation.com/enghouse-resources/blog/the-hidden-cost-of-late-buses/"
   },
   {
    "date": "2026-08-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Improving Public Transit in Small Cities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.enghousetransportation.com/enghouse-resources/blog/improving-public-transit-in-small-cities/"
   },
   {
    "date": "2026-05-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Reducing Transit Cost Per Passenger with Smart Mobility Technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.enghousetransportation.com/enghouse-resources/blog/reducing-transit-cost-per-passenger/"
   },
   {
    "date": "2026-05-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Digital Tools Improving Transit Efficiency",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.enghousetransportation.com/enghouse-resources/blog/digital-tools-transit-efficiency/"
   },
   {
    "date": "2026-05-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Real-Time Rider Alerts Matter",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.enghousetransportation.com/enghouse-resources/blog/real-time-rider-alerts-transit/"

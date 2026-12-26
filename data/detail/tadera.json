@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Airport Revenue Leakage and FAA Compliance: Why Timely Collections Matter",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "The Complete Guide to Managing Airport Construction Projects From Planning to Closeout",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-12-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Standardizing Airport Capital Project Delivery Across Multiple Departments and Teams",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Managing Airport Budgets: Connecting Capital Planning, Funding, and Real-Time Financial Visibility",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-11-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "How Airports Can Simplify FAA AIP Grant Management and Compliance Reporting",
@@ -56,6 +61,7 @@
   },
   {
    "date": "2026-11-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "How Airports Can Modernize Capital Improvement Program (CIP) Management",
@@ -83,27 +89,33 @@
   },
   {
    "date": "2026-08-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Inside TADERA\u2019s 20+ Year Partnership with the FAA",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tadera.com/blog/inside-taderas-20-year-partnership-with-the-faa"
   },
   {
    "date": "2026-08-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Centralizing Airport Revenue Management at LaGuardia | TADERA",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tadera.com/blog/centralizing-airport-revenue-management-laguardia"
   },
   {
    "date": "2026-08-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "A Closer Look at the Refreshed ASC Experience",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tadera.com/blog/a-closer-look-at-the-refreshed-asc-experience"

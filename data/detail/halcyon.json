@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "We Ran a Ransomware Tabletop for Leaders. Few Were Ready for the Decisions They Had to Make",
@@ -29,6 +30,7 @@
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "After FIFA, Every Cyberattack Is a Continuity Test",
@@ -38,6 +40,7 @@
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Ransom Got Cheaper, The Cleanup Didn't",

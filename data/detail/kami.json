@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Permission to Celebrate: How looking at what went right in Semester 1 can fuel Semester 2 gains and boost teacher morale",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kamiapp.com/blog/boost-teacher-morale-second-semester/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "La profondeur des connaissances (DOK) expliqu\u00e9e : guide pratique pour les enseignants",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kamiapp.com/blog/la-profondeur-des-connaissances-dok-expliquee-guide-pratique-pour-les-enseignants/"
@@ -23,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Comment approfondir la r\u00e9flexion des \u00e9l\u00e8ves gr\u00e2ce au Cycle d\u2019apprentissage",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kamiapp.com/blog/cycle-apprentissage-profondeur-connaissances/"
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "C\u00f3mo profundizar el pensamiento de los estudiantes con el Ciclo de Aprendizaje",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Desmitificando la profundidad del conocimiento (DOK): gu\u00eda pr\u00e1ctica para docentes",
@@ -74,6 +79,7 @@
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "ADA Title II and classroom tools: what school districts need to know",
@@ -101,6 +107,7 @@
   },
   {
    "date": "2026-10-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Author study ideas you can run in a 30-minute block",

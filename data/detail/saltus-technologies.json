@@ -11,45 +11,55 @@
   },
   {
    "date": "2026-07-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Saltus Technologies Partners with Funding Navigator to Help Public Safety Agencies Secure Grant Funding for Technology Projects",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://saltustechnologies.com/press-releases/saltus-technologies-partners-with-funding-navigator-to-help-public-safety-agencies-secure-grant-funding-for-technology-projects/"
   },
   {
    "date": "2025-10-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Saltus Technologies Awarded Sourcewell Cooperative Contract",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Awarded Sourcewell Cooperative Contract",
    "url": "https://saltustechnologies.com/press-releases/saltus-technologies-awarded-sourcewell-cooperative-contract/"
   },
   {
    "date": "2025-05-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Saltus Technologies Celebrates 15 Years of Public Safety Innovation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://saltustechnologies.com/press-releases/saltus-technologies-celebrates-15-years-of-public-safety-innovation/"
   },
   {
    "date": "2023-10-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Saltus Technologies Introduces digiTICKET\u00ae 2.0 \u2013 An Innovative eCitation Platform for Law Enforcement",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
    "url": "https://saltustechnologies.com/press-releases/saltus-technologies-introduces-digiticket-2-0-an-innovative-ecitation-platform-for-law-enforcement/"
   },
   {
    "date": "2020-02-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Saltus Technologies Celebrates 10th Anniversary Serving Public Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://saltustechnologies.com/press-releases/saltus-technologies-celebrates-10th-anniversary-serving-public-safety/"
@@ -83,6 +93,7 @@
   },
   {
    "date": "2017-05-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Growing Number of Illinois Counties Select Court-Approved digiTICKET\u00ae eCitation with Interfaces to Records and Court Systems",

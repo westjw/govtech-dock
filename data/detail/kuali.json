@@ -23,6 +23,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Four Steps to Effective Process Improvement in Higher Education",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kuali.co/post/four-steps-to-effective-process-improvement-in-higher-education"
@@ -32,6 +33,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "How to Build a Business Continuity Program in Higher Education",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kuali.co/post/how-to-build-a-business-continuity-program-in-higher-education"
@@ -41,12 +43,14 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Conflict Management in Research: Defining the Risks and Strengthening Integrity in Today\u2019s Institutions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kuali.co/post/conflict-management-in-research-defining-the-risks-and-strengthening-integrity-in-todays-institutions"
   },
   {
    "date": "2026-03-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Modern Academic Operations Matter in Higher Education Today",
@@ -56,6 +60,7 @@
   },
   {
    "date": "2026-03-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Cloud-Based Tools Your Institution Needs in 2026 (and What to Look for When Choosing Them)",
@@ -65,6 +70,7 @@
   },
   {
    "date": "2026-03-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Modernizing Research Administration: Fixing Forms and Approval Bottlenecks in 2025",
@@ -74,6 +80,7 @@
   },
   {
    "date": "2026-03-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Modernize Your Grant Management Process for Better Outcomes in 2026",

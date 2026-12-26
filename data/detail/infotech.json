@@ -11,9 +11,11 @@
   },
   {
    "date": "2026-07-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Managing Complexity at Scale: Lessons from the Harbor Brook Flood Mitigation Project",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infotechinc.com/blog/managing-complexity-at-scale-lessons-from-the-harbor-brook-flood-mitigation-project/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Build Inspection Worksheets That Match Your Agency\u2019s Workflow: Introducing Custom Worksheets in Appia",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.infotechinc.com/blog/build-inspection-worksheets-that-match-your-agencys-workflow-introducing-custom-worksheets-in-appia/"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Modernizing Inspection Through Customizable Fields and Worksheets",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infotechinc.com/blog/modernizing-inspection-through-customizable-fields-and-worksheets/"
@@ -50,6 +54,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How AI is Changing the Way Contractors Find Work",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infotechinc.com/blog/how-ai-is-changing-the-way-contractors-find-work/"

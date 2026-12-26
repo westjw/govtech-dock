@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "The Delay on Community Engagement Consequences Doesn\u2019t Mean the Work Stops",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Developing Trust: 8 Takeaways CHWs Can Use With Clients Today",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Before and After the Termination Notice: Exemptions, Reapplication, and the Members Most at Risk",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "Open Enrollment Is More Than a Deadline: How CHWs Can Help Clients Get Ready for Medicare and Marketplace Coverage",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "5 Things Rural CBOs Should Know About Getting Paid for CHW Work",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-10-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "What Happens When Medicaid Eligibility Becomes a Monthly Assignment in Most States?",

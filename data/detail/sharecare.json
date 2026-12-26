@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "Sharecare Wins 22 Digital Health Awards, Including Four for AskMD, its New AI-Powered Health Navigation App",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-16",
    "headline": "Sharecare integrates IDMe into AskMD, providing over 100 million Americans a seamless, secure way to access personalized health guidance",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-16",
    "headline": "Sharecare partners with HomeTown Health to bring AskMD, funded through the GREAT Health Program, to more rural hospitals and patients across Georgia",
@@ -29,33 +32,40 @@
   },
   {
    "date": "2026-09-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "NCQA awards Sharecare three-year Health Outcomes Accreditation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://about.sharecare.com/press-releases/ncqa-awards-sharecare-three-year-health-outcomes-accreditation/"
   },
   {
    "date": "2026-08-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Sharecare launches AskMD nationwide to turn any health question into a personalized plan",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launches",
    "url": "https://about.sharecare.com/press-releases/sharecare-launches-askmd-nationwide-to-turn-any-health-question-into-a-personalized-plan/"
   },
   {
    "date": "2026-07-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Sharecare and Flexpa partner to anchor AskMD\u2019s health navigation in patients\u2019 claims history",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://about.sharecare.com/press-releases/sharecare-and-flexpa-partner-to-anchor-askmds-health-navigation-in-patients-claims-history/"
   },
   {
    "date": "2026-07-27",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "HealthEx to help Americans bring their medical records into AskMD by Sharecare",
@@ -65,6 +75,7 @@
   },
   {
    "date": "2026-06-30",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Sharecare teams up with AWS to deliver health navigation through agentic, multi-model AI with AskMD",
@@ -74,6 +85,7 @@
   },
   {
    "date": "2026-06-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Sharecare selected by Georgia Department of Community Health to advance rural health transformation through GREAT Health Program",
@@ -83,6 +95,7 @@
   },
   {
    "date": "2026-06-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Sharecare wins 14 Digital Health Awards in Spring 2026 competition",

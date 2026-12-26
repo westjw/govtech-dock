@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-27",
    "headline": "Elizabeth Holmes Says We Misunderstood Theranos. We Investigated Her Claims with TimePilot.",
@@ -11,27 +12,33 @@
   },
   {
    "date": "2026-09-04",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-09",
    "headline": "Not All AI Is Built for Investigations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tranquility.ai/insights/not-all-ai-is-built-for-investigations"
   },
   {
    "date": "2026-07-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Investigating & Disrupting Transnational Criminal Organizations through OSINT",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tranquility.ai/insights/investigating-disrupting-transnational-criminal-organizations-through-osint"
   },
   {
    "date": "2026-06-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Uncovering Fraud Activity Buried in Thousands of Financial Reports",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tranquility.ai/insights/uncovering-fraud-hidden-in-thousands-of-financial-records"

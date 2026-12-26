@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-08-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The 90 Percent Problem: Why Lean Treasury Teams Never Get to Strategy",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-08-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "A Cash Forecast Is Not a Budget, and Stale Numbers Prove It",

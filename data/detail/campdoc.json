@@ -47,9 +47,11 @@
   },
   {
    "date": "2026-08-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "CampDoc and Daxko Expand Integration to Support Child Care Programs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.campdoc.com/blog/daxko-child-care-campdoc-integration/"
@@ -59,15 +61,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Operational Debt That Comes Due Every June",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.campdoc.com/blog/camp-health-documentation-budget/"
   },
   {
    "date": "2026-05-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Making the Case for Youth Program Technology Before Your Budget Turns Over",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.campdoc.com/blog/parks-rec-youth-program-budget-planning/"
@@ -77,6 +82,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "CampDoc + ACTIVENet: A New Integration for Registration and Health Records",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.campdoc.com/blog/campdoc-activenet-integration/"
@@ -86,6 +92,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Camp Health Records in Late Spring: What\u2019s Still Worth Fixing Before Campers Arrive",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.campdoc.com/blog/camp-health-records-late-spring-checklist/"

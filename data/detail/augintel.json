@@ -5,6 +5,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-16",
    "headline": "How AI Helped Mass DCF Unlock 30 Million Child Welfare Case Records",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.augintel.us/blog/how-ai-helped-mass-dcf-unlock-30-million-child-welfare-case-records"
@@ -14,6 +15,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-11-17",
    "headline": "How Maryland DHS Used AI to Analyze Child Welfare Case Notes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.augintel.us/blog/how-maryland-dhs-used-ai-to-analyze-child-welfare-case-notes"
@@ -23,6 +25,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-11-17",
    "headline": "What Child Welfare IT Leaders Should Ask When Evaluating AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.augintel.us/blog/what-child-welfare-it-leaders-should-ask-when-evaluating-ai"
@@ -32,6 +35,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-11-16",
    "headline": "Allegheny County DHS Uses NLP to Unlock the Data in Case Notes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.augintel.us/resources/allegheny-county-dhs-uses-nlp-to-unlock-the-data-in-case-notes-saving-caseworkers-time-better-serving-families"
@@ -41,6 +45,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-07",
    "headline": "Unlocking the Unstructured: How Narrative Analytics is Completing the Promise of Data Driven Child Welfare",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.augintel.us/blog/unlocking-the-unstructured-how-narrative-analytics-is-completing-the-promise-of-data-driven-child-welfare"
@@ -59,6 +64,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-11-16",
    "headline": "Aspiranet Improves Care Delivery with Augintel's Natural Language Processing Software",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.augintel.us/resources/aspiranet-improves-care-delivery-with-augintels-natural-language-processing-software"
@@ -68,6 +74,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-11-16",
    "headline": "How Illinois DCFS Uses AI to Uncover Bias in Child Welfare Case Notes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.augintel.us/resources/how-illinois-dcfs-uses-ai-to-uncover-bias-in-child-welfare-case-notes"
@@ -77,6 +84,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-11-17",
    "headline": "A Different Approach to CCWIS and Tech Modernization",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.augintel.us/blog/flipping-the-script-on-ccwis-a-different-approach-to-ccwis-and-tech-modernization"

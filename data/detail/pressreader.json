@@ -23,6 +23,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Emerging trends, new technologies: 10 digital tools transforming libraries",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://about.pressreader.com/blog/insights/emerging-trends-new-technologies-10-digital-tools-transforming-libraries/"
@@ -40,7 +41,8 @@
    "date": "2022-10-20",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "ability to translate content into over 60 languages",
+   "headline": "Translate the world, with Auto-Translate",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://about.pressreader.com/blog/news/translate-the-world-with-auto-translate/"

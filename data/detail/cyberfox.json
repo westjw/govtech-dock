@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2025-07-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "THE SIMPLE 7\u2122: Essential Cybersecurity Rules",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cyberfox.com/resources/the-simple-7/"
@@ -14,6 +16,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Join a Group Demo, or Request a One-on-One Demo",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cyberfox.com/resources/demos/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-07",
    "headline": "Connect with the CyberFOX Community at Events",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cyberfox.com/resources/events/"

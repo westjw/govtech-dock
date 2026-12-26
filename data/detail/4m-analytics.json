@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Here's What's New in 4M: November 2026",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Why does a design locate take a week before you see a utility map?",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Why relying on utility records leads to change orders",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Here's What's New in 4M: October 2026",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-10-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Here's What's New in 4M: September 2026",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-09-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Trust But Verify: A Veteran Engineer\u2019s Take on AI in Infrastructure",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2025-08-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Transforming Infrastructure with Advanced Utility Data",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2025-07-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Utility AI Mapping vs Traditional Utility Mapping",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2025-06-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Here's What's New in 4M: May 2025",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2025-05-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Smarter Infrastructure Planning with Utility Intelligence",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2025-04-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Utility AI Mapping: Better Data and Better Decisions with Amir Hofman",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2025-01-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Future of Utility Mapping, AI Innovations, and Winning with 4M",

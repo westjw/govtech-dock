@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Supporting the development of the New Zealand Flood Map",
@@ -83,9 +84,11 @@
   },
   {
    "date": "2026-08-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Award-winning upgrade strengthens Hawaiian island\u2019s water future",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jacobs.com/newsroom/news/award-winning-upgrade-strengthens-hawaiian-islands-water-future"

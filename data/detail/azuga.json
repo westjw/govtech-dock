@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "How Winter Weather Impacts Fleet Operations (and How to Stay Ahead)",
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Major Events Drive Up Fleet Fuel Costs (and How to Cut the Waste)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.azuga.com/blog/fleet-fuel-costs-major-events"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Fleets Can Prepare for Major 2026 Sporting Event Traffic While Keeping Drivers Safe",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.azuga.com/blog/fleet-management-major-sporting-events-2026"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Azuga's Dashcam AI Detects Distracted Driving",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.azuga.com/blog/dashcam-distracted-driving"

@@ -86,6 +86,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "The benefits of battery-free smart locks",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iloq.com/en/insights/the-benefits-of-battery-free-smart-locks/"
@@ -95,6 +96,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "The future of smart cities starts with smarter access",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iloq.com/en/insights/the-future-of-smart-cities-starts-with-smarter-access/"

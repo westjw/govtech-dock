@@ -2,18 +2,22 @@
  "news": [
   {
    "date": "2026-09-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
-   "headline": "What\u2019s new at SportsEngine: September Edition",
+   "headline": "What's new at SportsEngine: September Edition",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sportsengine.com/blog/whats-new-at-sportsengine-september-edition/"
   },
   {
    "date": "2026-08-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "What\u2019s new at SportsEngine: August Edition",
+   "headline": "What's new at SportsEngine: August Edition",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sportsengine.com/blog/whats-new-at-sportsengine-august-edition/"
@@ -47,36 +51,44 @@
   },
   {
    "date": "2026-05-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "SportsEngine and USA Swimming Announce Long-Term Partnership",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sportsengine.com/blog/sportsengine-and-usa-swimming-announce-long-term-partnership/"
   },
   {
    "date": "2026-05-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What's New at SportsEngine: May Edition",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sportsengine.com/blog/whats-new-at-sportsengine-may-edition/"
   },
   {
    "date": "2026-04-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
-   "headline": "What\u2019s New at SportsEngine: April Edition",
+   "headline": "What's New at SportsEngine: April Edition",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sportsengine.com/blog/whats-new-at-sportsengine-april-edition/"
   },
   {
    "date": "2026-04-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Recap: SportsEngine Motion Spring Product Updates",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Updates",
    "url": "https://www.sportsengine.com/blog/webinar-recap-sportsengine-motion-spring-product-updates/"
@@ -86,6 +98,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "SportsEngine and Juniors Volleyball Club Partner To Bolster Team and Tournament Management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sportsengine.com/blog/sportsengine-and-juniors-volleyball-club-partner-to-bolster-team-and-tournament-management/"
@@ -95,6 +108,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "SportsEngine and WIN Reality Partner To Integrate WIN\u2019s AI-Training Platform in Registration Process",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sportsengine.com/blog/sportsengine-win-reality-partner-to-integrate-ai-training-platform-in-registration-process/"
@@ -104,6 +118,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "SportsEngine Play and Puma NXT and Pro16 Circuits Expand Video Coverage of Elite Youth Basketball Talent",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sportsengine.com/blog/sportsengine-play-and-puma-nxt-and-pro16-circuits-expand-video-coverage-of-elite-youth-basketball-talent/"
