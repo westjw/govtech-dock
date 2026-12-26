@@ -26817,6 +26817,148 @@ def check_the_desk_asks_nothing_of_a_site_that_refused_the_crawler() -> int:
     return errors
 
 
+def check_the_desk_sends_no_person_to_a_site_that_refused_the_crawler() -> int:
+    """A PERSON'S BROWSER IS NOT A WAY ROUND A REFUSAL (2026-12-25, the owner's
+    "comply with cloudflare"). The capture extension works the desk's lists in
+    the owner's own browser, and a capture by hand of a site that turned the
+    crawler away is that site asked again. No board found (q_boards) offered
+    seven Gusto boards answering HTTP 403; the extension's worklist offered
+    Blocked boards, every company in it turned away; and act_capture took a
+    capture of any page at all.
+
+    Driven on a sandbox: a Gusto board whose read answered 403 (the last run's
+    record), a Rippling board and a Workday board with no refusal on record
+    (their platforms alone hold them; Workday while the Mac's read is paused
+    and not otherwise), a site the link check recorded answering 403, a site
+    this process holds refused (ats.refused_host), a careers page on a host
+    another company's board refused, a company whose own site is clean and
+    whose openings page (posts_at) is on that host, and a clean company.
+    FAILS if a held one is offered in No board found or in the extension's
+    worklists (its boards and capture queues), if the
+    worklist's Blocked boards queue offers anything, if the clean company is
+    not offered, or if act_capture writes a capture whose page or any job
+    link is on a refused host (manual.json and the journal byte for byte as
+    they were) or refuses the clean one; or if the capture page still sends a
+    person to sites "probed and turned away", or does not say a site that
+    refused the crawler is not captured by hand."""
+    import admin as _admin
+    errors = 0
+    today = dt.date.today().isoformat()
+    unread = "no postings could be read from the board"
+
+    def co(cid, ats_block=None, note="", **more):
+        return {"id": cid, "name": cid.title(), "sector": "Public Works", "category": "Water",
+                "website": f"https://{cid}.com", "description": "",
+                "ats": ats_block or {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "roles": [], "note": note, "checked": today}, **more}
+    gusto_board = "https://jobs.gusto.com/boards/zq-gusto-1234"
+    walled = "https://careers.zq-walled.com/jobs"
+    cos = [co("zq-gusto", {"type": "gusto", "ref": "zq-gusto-1234"}, f"HTTP 403 for {gusto_board}"),
+           co("zq-rippling", {"type": "rippling", "ref": "zq-rippling"}),
+           co("zq-workday", {"type": "workday", "ref": ["zqwd", "wd5", "External"]}),
+           co("zq-linkcheck"), co("zq-process"),
+           co("zq-walled", {"type": "html", "ref": walled}, f"HTTP 403 for {walled}"),
+           co("zq-shared", {"type": "html", "ref": "https://careers.zq-walled.com/zq-shared"},
+              "page scan found no listings"),
+           co("zq-posts", posts_at={"where": "own", "url": "https://careers.zq-walled.com/zq-posts/jobs"}),
+           co("zq-blocked"), co("zq-clean")]
+    board = {"organizations": [
+        {"id": "zq-gusto", "board_url": gusto_board, "unreadable": f"HTTP 403 for {gusto_board}"},
+        {"id": "zq-rippling", "board_url": "https://ats.rippling.com/zq-rippling/jobs", "unreadable": unread},
+        {"id": "zq-workday", "board_url": "https://zqwd.wd5.myworkdayjobs.com/External", "unreadable": unread},
+        {"id": "zq-walled", "board_url": walled, "unreadable": f"HTTP 403 for {walled}"}], "postings": []}
+    held = {"zq-gusto", "zq-rippling", "zq-workday", "zq-linkcheck", "zq-process", "zq-walled", "zq-shared",
+            "zq-posts"}
+    files = {"companies.json": cos, "board.json": board,
+             "discovery_log.json": {"zq-blocked": {"on": today, "found": False, "retry_soon": True,
+                                                   "failed_runs": 1, "note": "blocked at the door (HTTP 403)"}},
+             "link_health.json": {"checked_on": today, "links": {"zq-linkcheck": [
+                 {"kind": "unread", "status": 403, "url": "https://zq-linkcheck.com/"}]}},
+             "manual.json": {"checks": {}, "postings": []}, "admin_dismissed.json": {}, "news.json": {},
+             "schema.json": json.loads((ROOT / "data" / "schema.json").read_text())}
+    keep = (ats.refused_host, _admin._mac_workday_paused)
+    try:
+        ats.refused_host = lambda u: ("HTTP 403 (selftest)" if ats.refusal_key(u) == "zq-process.com"
+                                      else keep[0](u))
+        _admin._mac_workday_paused = lambda: True
+        with _sandbox_admin(files) as tmp:
+            companies = _admin.read_companies()
+            offered = {r["id"] for r in _admin.q_boards(companies, board)}
+            if offered & held or "zq-clean" not in offered:
+                errors += fail(f"No board found offers {sorted(offered & held)} of the sites that refused the "
+                               f"crawler, or not the clean one ({sorted(offered)}): a person's browser is "
+                               f"not a way round a refusal")
+            work = _admin.act_worklist({"queue": "boards", "limit": 50})
+            rows = {r["id"] for r in work.get("rows") or []}
+            if rows & held or "zq-clean" not in rows:
+                errors += fail(f"the extension's boards worklist offers {sorted(rows & held)}, or not the "
+                               f"clean company ({sorted(rows)})")
+            capture = {r["id"] for r in _admin.act_worklist({"queue": "capture", "limit": 50}).get("rows") or []}
+            if "zq-posts" in capture:
+                errors += fail(f"the extension's capture worklist sends a person to zq-posts' openings page, on "
+                               f"a host that refused the last run ({sorted(capture)})")
+            # (a queue row's own page - the scrub queue's careers page - is
+            # asked too, whatever the company's record names)
+            if not _admin._DeskRefusals(companies, board).of_row(
+                    {"id": "zq-clean", "website": "https://zq-clean.com",
+                     "url": "https://careers.zq-walled.com/zq-clean/jobs"}):
+                errors += fail("a queue row whose own page is on a host that refused the crawler is offered: "
+                               "of_row asks only the company's record")
+            blocked = _admin.act_worklist({"queue": "blocked", "limit": 50})
+            if blocked.get("rows") or blocked.get("total") or (blocked.get("counts") or {}).get("blocked"):
+                errors += fail(f"the extension's Blocked boards worklist offers "
+                               f"{[r.get('id') for r in blocked.get('rows') or []]} (counted "
+                               f"{(blocked.get('counts') or {}).get('blocked')}): every company in it "
+                               f"turned the crawler away")
+            _admin._mac_workday_paused = lambda: False
+            if "zq-workday" not in {r["id"] for r in _admin.q_boards(companies, board)}:
+                errors += fail("a Workday board with no refusal on record is held while the Mac's Workday "
+                               "read is NOT paused: the hold is workday_snapshot.PAUSED's")
+            _admin._mac_workday_paused = lambda: True
+
+            def files_now():
+                return {p.name: p.read_bytes() for p in tmp.iterdir()
+                        if p.name in ("manual.json", "admin_journal.jsonl")}
+            job = {"title": "Account Executive", "location": "Austin, TX"}
+            for what, body in (
+                    ("a Gusto board that answered 403",
+                     {"company_id": "zq-gusto", "page_url": gusto_board,
+                      "jobs": [dict(job, url=gusto_board + "/jobs/1")]}),
+                    ("a clean page whose job link is on a host that refused the last run",
+                     {"company_id": "zq-clean", "page_url": "https://zq-clean.com/careers",
+                      "jobs": [dict(job, url="https://careers.zq-walled.com/jobs/1")]}),
+                    ("a page on a host this process holds refused",
+                     {"company_id": "zq-process", "page_url": "https://www.zq-process.com/jobs",
+                      "jobs": [dict(job)]}),
+                    ("a Rippling page, no refusal on record",
+                     {"company_id": "zq-rippling", "page_url": "https://ats.rippling.com/zq-rippling/jobs",
+                      "jobs": [dict(job)]}),
+                    ("an empty-handed report on a site the link check saw refuse",
+                     {"company_id": "zq-linkcheck", "page_url": "https://zq-linkcheck.com", "jobs": [],
+                      "found": False})):
+                before = files_now()
+                r = _admin.act_capture(body)
+                if not r.get("refused") or _admin.DESK_SKIPPED not in (r.get("error") or "") \
+                        or "Nothing was written" not in (r.get("error") or "") or files_now() != before:
+                    errors += fail(f"act_capture of {what}: {r} - it is refused, says so, and writes "
+                                   f"nothing (manual.json and the journal as they were)")
+            r = _admin.act_capture({"company_id": "zq-clean", "page_url": "https://zq-clean.com/careers",
+                                    "jobs": [dict(job, url="https://zq-clean.com/careers/1")]})
+            man = json.loads((tmp / "manual.json").read_text())
+            if r.get("error") or r.get("added") != 1 or "zq-clean" not in man.get("checks", {}):
+                errors += fail(f"a capture of a clean page was not taken: {r}")
+    finally:
+        ats.refused_host, _admin._mac_workday_paused = keep
+    page = _admin.CAPTURE_PAGE
+    if "probed and turned away" in page or "not captured by hand" not in page:
+        errors += fail("the capture page still sends a person to companies 'probed and turned away', or "
+                       "does not say that a site that refused the crawler is not captured by hand")
+    src = (ROOT / "scripts" / "admin.py").read_text()
+    if "or a browser should take" in src:
+        errors += fail("admin.py still says Blocked boards are for a hand board sweep or a browser to take")
+    return errors
+
+
 def check_a_no_web_rival_run_briefs_only_companies_with_an_edge_to_judge() -> int:
     """Without the web, keep/drop on existing edges is all that can land.
 
@@ -99579,18 +99721,22 @@ def check_a_page_that_reads_nothing_is_offered_to_a_person() -> int:
                 "hiring": {"status": status, "note": note, "roles": roles or [],
                            "checked": "2026-09-25"}}
 
-    def html():
-        return {"type": "html", "ref": "https://x.test/careers"}
+    # (each careers page on its own host: since 2026-12-25 a host that refused
+    # the crawler - turnedaway's 403 - takes every row on it out of No board
+    # found, so one shared host would take the whole fixture with it)
+    def html(cid):
+        return {"type": "html", "ref": f"https://{cid}.test/careers"}
 
-    cos = [co("nothing", html(), "Unknown", "page scan found no listings"),
-           co("shell", html(), "Unknown", "page too small - likely JS-rendered"),
-           co("readsyes", html(), "Yes", "Account Executive",
+    cos = [co("nothing", html("nothing"), "Unknown", "page scan found no listings"),
+           co("shell", html("shell"), "Unknown", "page too small - likely JS-rendered"),
+           co("readsyes", html("readsyes"), "Yes", "Account Executive",
               [{"title": "Account Executive", "location": "", "url": ""}]),
-           co("readssales", html(), "Sales (non-AE)", "sales roles, none AE"),
-           co("readsnone", html(), "None found", ""),
-           co("turnedaway", html(), "Unknown", "HTTP 403 for https://x.test/careers"),
-           co("ratelimited", html(), "Unknown", "HTTP 429 rate limited for https://x.test"),
-           co("wrongaddr", html(), "Unknown", "HTTP 404 for https://x.test/careers"),
+           co("readssales", html("readssales"), "Sales (non-AE)", "sales roles, none AE"),
+           co("readsnone", html("readsnone"), "None found", ""),
+           co("turnedaway", html("turnedaway"), "Unknown", "HTTP 403 for https://turnedaway.test/careers"),
+           co("ratelimited", html("ratelimited"), "Unknown",
+              "HTTP 429 rate limited for https://ratelimited.test"),
+           co("wrongaddr", html("wrongaddr"), "Unknown", "HTTP 404 for https://wrongaddr.test/careers"),
            co("noboard", {"type": "unknown", "ref": None}, "Unknown", "no ATS on file"),
            co("api", {"type": "greenhouse", "ref": "api"}, "None found", "")]
     with _sandbox_admin({"companies.json": cos,
@@ -99663,11 +99809,18 @@ def check_a_page_that_reads_nothing_is_offered_to_a_person() -> int:
     pile = [c for c in cos_live if _admin._page_read_nothing(c)]
     offered = {r["id"] for r in _admin.q_boards(cos_live, board_live)}
     offered |= {r["id"] for r in _admin.q_blocked(cos_live, board_live)}
+    # (a page on a site that refused the crawler is held out of No board found
+    # on purpose, and accounted for: a person's browser is not a way round a
+    # refusal - 2026-12-25, the owner's "comply with cloudflare")
+    held = _admin._DeskRefusals(cos_live, board_live)
+    offered |= {c["id"] for c in pile if c["id"] not in offered
+                and held.of_row({"id": c["id"], "website": c.get("website")})}
     if pile and len([c for c in pile if c["id"] in offered]) < len(pile) * 0.8:
         errors += fail(f"{len(pile)} live companies have a careers page that "
                        f"reads nothing and only "
                        f"{len([c for c in pile if c['id'] in offered])} are "
-                       f"offered in No board found or Blocked boards")
+                       f"offered in No board found or Blocked boards, or held out "
+                       f"because their site refused the crawler")
     return errors
 
 
@@ -119645,6 +119798,10 @@ def _fake_sync_playwright(spec, log):
         def route_web_socket(self, pattern, handler):
             log.append(("context sockets", pattern))
 
+        # (and its init script: render_fetch.no_workers)
+        def add_init_script(self, script=None, path=None):
+            log.append(("context init script", script))
+
     class Browser:
         def new_context(self, **kw):
             return Ctx(**kw)
@@ -119917,6 +120074,11 @@ def _refusal_browser(spec, log, aio=False):
 
         def route_web_socket(self, pattern, rule):
             log.append(("context sockets", pattern))
+            return _RefusalDone() if aio else None
+
+        # (and its init script: render_fetch.no_workers)
+        def add_init_script(self, script=None, path=None):
+            log.append(("context init script", script))
             return _RefusalDone() if aio else None
 
     class Browser:
@@ -144014,6 +144176,398 @@ def check_every_crawling_browser_blocks_service_workers_sockets_and_other_window
     return errors
 
 
+def _contexts_not_given_no_workers(src: str) -> list:
+    """(line, what) for every browser context `src` makes that is put to use
+    before it is given render_fetch.no_workers: each `X = [await]
+    ....new_context(...)` must be followed, in its own block and before any
+    other statement that uses X, by no_workers(X) or no_workers_async(X) -
+    only the context's other guards (no_sockets, only_this_page, its route)
+    may come between - and a new_context made any other way (not assigned
+    to a name) is reported, because nothing can follow it."""
+    import ast
+    tree = ast.parse(src)
+    setup = {"no_sockets", "no_sockets_async", "only_this_page", "only_this_page_async",
+             "route", "route_web_socket"}
+    giving = {"no_workers", "no_workers_async"}
+
+    def call_of(stmt):
+        v = stmt.value if isinstance(stmt, ast.Expr) else None
+        v = v.value if isinstance(v, ast.Await) else v
+        return v if isinstance(v, ast.Call) else None
+
+    def name_of(call):
+        f = call.func
+        return f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else None
+
+    def on(call, var):
+        f = call.func
+        return any(isinstance(a, ast.Name) and a.id == var for a in call.args) or (
+            isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name) and f.value.id == var)
+
+    out, followed = [], set()
+    for node in ast.walk(tree):
+        blocks = [getattr(node, f) for f in ("body", "orelse", "finalbody")
+                  if isinstance(getattr(node, f, None), list)]
+        blocks += [h.body for h in getattr(node, "handlers", None) or []]
+        for body in blocks:
+            for i, stmt in enumerate(body):
+                if not (isinstance(stmt, ast.Assign) and len(stmt.targets) == 1
+                        and isinstance(stmt.targets[0], ast.Name)):
+                    continue
+                v = stmt.value.value if isinstance(stmt.value, ast.Await) else stmt.value
+                if not (isinstance(v, ast.Call) and isinstance(v.func, ast.Attribute)
+                        and v.func.attr == "new_context"):
+                    continue
+                followed.add(id(v))
+                var, given = stmt.targets[0].id, False
+                for later in body[i + 1:]:
+                    call = call_of(later)
+                    if call is not None and name_of(call) in giving and on(call, var):
+                        given = True
+                        break
+                    if not any(isinstance(n, ast.Name) and n.id == var for n in ast.walk(later)):
+                        continue
+                    if call is not None and name_of(call) in setup and on(call, var):
+                        continue
+                    break
+                if not given:
+                    out.append((stmt.lineno, f"the context {var} is used before no_workers({var})"))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) \
+                and node.func.attr == "new_context" and id(node) not in followed:
+            out.append((node.lineno, "a context made where the check cannot follow it"))
+    return out
+
+
+def check_every_crawling_browser_context_runs_no_worker() -> int:
+    """NO WORKER OF A PAGE'S, NOR ANYTHING ELSE THE ROUTE NEVER SEES (2026-12-25,
+    the owner's "comply with cloudflare": robots.txt for every request).
+    Measured that day on Playwright 1.62, offline: a SharedWorker's own
+    fetches, an AudioWorklet's module and a WebTransport session never pass
+    through Playwright's route, so robots.txt and the refusals never judged
+    them. Every crawling context is given render_fetch.NO_WORKERS before its
+    first page (no_workers): Worker, SharedWorker and WebTransport undefined
+    for good in every frame, a worklet's addModule refused.
+
+    FAILS if a context made in render_fetch, render_floor, discover_js,
+    find_site_boards or page_reader is put to use before no_workers; if
+    render_fetch's drawing context (sync) or render_floor's (async) is not
+    handed NO_WORKERS when it is made; if NO_WORKERS, run in node over
+    stand-in globals, leaves any of the three constructors defined, lets one
+    be put back, lets a worker be made or lets a worklet load a module; or if
+    the installed Playwright has no add_init_script. (make_og_cards is not a
+    crawler: it draws our own markup with every request aborted - held here
+    to that.)"""
+    import asyncio
+    import render_fetch
+    import render_floor as rfl
+    errors = 0
+    for name in _CRAWLING_BROWSERS:
+        if name == "make_og_cards":
+            og = (ROOT / "scripts" / "make_og_cards.py").read_text()
+            if "ctx.route(NO_REQUESTS" not in og:
+                errors += fail("make_og_cards lets its browser ask for anything, and runs no NO_WORKERS: "
+                               "it is held exempt only while it aborts every request")
+            continue
+        for line, what in _contexts_not_given_no_workers((ROOT / "scripts" / f"{name}.py").read_text()):
+            errors += fail(f"scripts/{name}.py line {line}: {what} - a page's worker would send its "
+                           f"requests round the route (render_fetch.no_workers)")
+    if set(render_fetch.WORKER_NAMES) < {"Worker", "SharedWorker"} or \
+            not all(f"'{n}'" in render_fetch.NO_WORKERS for n in ("Worker", "SharedWorker", "WebTransport")):
+        errors += fail(f"render_fetch.NO_WORKERS does not take away Worker, SharedWorker and WebTransport "
+                       f"({render_fetch.WORKER_NAMES})")
+    # the drawing context, sync (render_fetch) and async (render_floor)
+    spec = {"landed": "https://acmegov.example.invalid/careers/", "status": 200,
+            "text": "Careers\nAnalytics Engineer\n", "text_content": "Careers Analytics Engineer",
+            "links": [["/jobs/1", "Analytics Engineer"]], "frames": []}
+    log: list = []
+    with _fake_sync_playwright(spec, log):
+        try:
+            render_fetch.fetch_page("https://acmegov.example.invalid/open")
+        except Exception as exc:                  # noqa: BLE001
+            errors += fail(f"render_fetch.fetch_page over a plain page raised {exc!r}")
+    if ("context init script", render_fetch.NO_WORKERS) not in log:
+        errors += fail(f"render_fetch's drawing context was given "
+                       f"{[e for e in log if str(e[0]).startswith('context ')]}: no NO_WORKERS")
+    log = []
+    with _refusal_browser({"landed": "https://floor.example.invalid/exhibitors", "status": 200,
+                           "text": "Acme Gov\n"}, log, aio=True):
+        asyncio.run(rfl.render("https://floor.example.invalid/exhibitors"))
+    given = [i for i, e in enumerate(log) if e == ("context init script", render_fetch.NO_WORKERS)]
+    went = [i for i, e in enumerate(log) if e[0] == "goto"]
+    if not given or not went or given[0] > went[0]:
+        errors += fail(f"render_floor's context was not given NO_WORKERS before its page opened: {log[:6]}")
+    try:
+        from playwright.sync_api import BrowserContext
+        from playwright.async_api import BrowserContext as AsyncContext
+    except ImportError:
+        BrowserContext = AsyncContext = None
+    if BrowserContext is not None and not (hasattr(BrowserContext, "add_init_script")
+                                           and hasattr(AsyncContext, "add_init_script")):
+        errors += fail("the installed Playwright has no add_init_script: no_workers would give a "
+                       "context nothing, and a page's workers would go round the route")
+    if not shutil.which("node"):
+        print("  note: node is not installed; NO_WORKERS was not run")
+        return errors
+    runner = r"""
+const vm = require("vm");
+const loaded = [];
+class Worklet { addModule(u) { loaded.push(u); return Promise.resolve("loaded"); } }
+class AudioWorklet extends Worklet {}
+const g = { Worker: function Worker(u) { loaded.push("worker " + u); },
+            SharedWorker: function SharedWorker(u) { loaded.push("shared " + u); },
+            WebTransport: function WebTransport(u) { loaded.push("transport " + u); },
+            Worklet, AudioWorklet, DOMException: class DOMException extends Error {
+              constructor(m, n) { super(m); this.name = n; } } };
+vm.createContext(g);
+vm.runInContext(SCRIPT, g);
+const out = {};
+out.after = vm.runInContext("[typeof Worker, typeof SharedWorker, typeof WebTransport]", g);
+vm.runInContext("try { Worker = function(){}; } catch (e) {} try { delete globalThis.SharedWorker; } catch (e) {}"
+                + " try { globalThis.WebTransport = function(){}; } catch (e) {}", g);
+out.back = vm.runInContext("[typeof Worker, typeof SharedWorker, typeof WebTransport]", g);
+out.made = vm.runInContext("(() => { try { new Worker('https://w.example/w.js'); return 'made'; }"
+                           + " catch (e) { return e.name; } })()", g);
+vm.runInContext("new AudioWorklet().addModule('https://w.example/m.js').then(v => { globalThis.__got = 'loaded'; },"
+                + " e => { globalThis.__got = 'refused'; })", g);
+setTimeout(() => { out.worklet = g.__got; out.loaded = loaded; console.log(JSON.stringify(out)); }, 50);
+"""
+    r = subprocess.run(["node", "-e", "const SCRIPT = " + json.dumps(render_fetch.NO_WORKERS) + ";" + runner],
+                       capture_output=True, text=True, timeout=60)
+    try:
+        got = json.loads(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return errors + fail(f"NO_WORKERS could not be run in node: {r.stderr[-300:]}")
+    gone = ["undefined"] * 3
+    if got.get("after") != gone or got.get("back") != gone or got.get("made") != "TypeError" \
+            or got.get("worklet") != "refused" or got.get("loaded"):
+        errors += fail(f"NO_WORKERS, run over stand-in globals, left {got}: Worker, SharedWorker and "
+                       f"WebTransport undefined and not put back, no worker made, no worklet module "
+                       f"loaded")
+    return errors
+
+
+def check_a_browser_drops_a_request_while_its_hosts_one_probe_is_pending() -> int:
+    """WHEN A 429 HOLD ENDS, ONE REQUEST GOES OUT, AND IT IS NOT A BROWSER'S
+    (2026-12-25, the owner's "comply with cloudflare"). ats lets exactly one
+    request out at a host's gate when its hold ends and holds every other
+    until that one is answered; a drawn page took no part in it, so its
+    requests went out beside the probe. While ats says a host's probe is
+    pending (ats.probe_pending - asked guarded: an ats without it holds no
+    probe), render_fetch.may_ask drops every request to the host, by any
+    address form, and so do the route rule every render_fetch page runs and
+    find_site_boards' one rule. Driven with probe_pending stubbed, robots.txt
+    open on both hosts. FAILS if a request to a host whose probe is pending is
+    let through, if probe_pending is not asked, or if a host with no probe
+    pending - or every host, with no probe_pending at all - is dropped."""
+    import asyncio
+    import ats
+    import find_site_boards as fsb
+    import render_fetch as rf
+    errors = 0
+    pending, free = f"pending.probe.{_CFR}", f"free.probe.{_CFR}"
+    had, keep = hasattr(ats, "probe_pending"), getattr(ats, "probe_pending", None)
+    asked: list = []
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfp-", dir=os.environ.get("TMPDIR") or None))
+    opened = {f"https://{h}/robots.txt": (200, "User-agent: *\nAllow: /\n", {}) for h in (pending, free)}
+    try:
+        with _CfrNet(tmp / "p.json", opened):
+            if had:
+                delattr(ats, "probe_pending")
+            if not rf.may_ask(f"https://{pending}/a", {}):
+                errors += fail("with no ats.probe_pending, may_ask drops a request to a host nothing holds")
+
+            def stub(url):
+                asked.append(url)
+                return ats.refusal_key(url) == pending
+            ats.probe_pending = stub
+            for form in (f"https://{pending}/api/jobs", f"http://www.{pending}:8443/app.js"):
+                if rf.may_ask(form, {}):
+                    errors += fail(f"while {pending}'s probe is pending, a page may still ask {form}")
+            if f"https://{pending}/api/jobs" not in asked:
+                errors += fail(f"may_ask did not ask ats.probe_pending of the request's address ({asked})")
+            if not rf.may_ask(f"https://{free}/b", {}):
+                errors += fail("a host with no probe pending is dropped by may_ask")
+            for kind in ("xhr", "script", "document"):
+                log: list = []
+                rf.route_rule(_HopRoute(f"https://{pending}/x/{kind}", kind, {}, log), {})
+                if [e[0] for e in log] != ["abort"]:
+                    errors += fail(f"render_fetch's route rule sent a {kind} to {pending} while its probe "
+                                   f"was pending: {log}")
+            log = []
+            rf.route_rule(_HopRoute(f"https://{free}/x.js", "script", {}, log), {})
+            if not any(e[0] == "fetch" for e in log):
+                errors += fail(f"render_fetch's route rule dropped a script to {free}, which no probe "
+                               f"holds: {log}")
+            sess = fsb._Session()
+            page = types.SimpleNamespace(main_frame=object(), url=f"https://www.acmegov.{_CFR}/careers")
+            sess.begin(page, f"https://www.acmegov.{_CFR}", None)
+            frame = types.SimpleNamespace(page=page)
+            log = []
+
+            async def walk():
+                for u, kind in ((f"https://{pending}/v1/jobs", "xhr"), (f"https://www.{pending}/app.js", "script")):
+                    await sess.rule(_RefusalRoute(u, kind, log, frame=frame))
+            asyncio.run(walk())
+            if [k for k, _ in log] != ["abort", "abort"]:
+                errors += fail(f"find_site_boards' browser let a request through to a host whose probe was "
+                               f"pending: {log}")
+            ats.probe_pending = lambda url: False
+            if not rf.may_ask(f"https://{pending}/a", {}):
+                errors += fail("with the probe answered (probe_pending says no), may_ask still drops the host")
+    finally:
+        if had:
+            ats.probe_pending = keep
+        elif hasattr(ats, "probe_pending"):
+            delattr(ats, "probe_pending")
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_browser_refusal_check_that_raises_is_a_no() -> int:
+    """A CHECK THAT CANNOT ANSWER IS A NO (2026-12-25, the owner's "comply with
+    cloudflare"). render_fetch.refused_earlier and may_ask asked ats and,
+    where asking raised, answered "not refused" and "may ask": every browser
+    request went out to a host the job may hold refused or held. With
+    ats.refused_host, ats.hold_remaining, ats.probe_pending and
+    ats.refusal_key each made to raise in turn (and a hold that is no
+    number): may_ask drops the request; refused_earlier names a reason - the
+    error's kind, never its words, which can hold a path and a reason can
+    reach a board's note; render_fetch.fetch_page, render_floor.render and
+    discover_js.load open nothing; find_site_boards' rule aborts; and the page
+    reader's Reader.host_refused leaves the host alone. Each check's failure
+    is said on stderr once, not once a request. FAILS if any of them sends,
+    opens or says "may ask" where its check raised, or says it more than once."""
+    import asyncio
+    import io
+    import ats
+    import discover_js as dj
+    import find_site_boards as fsb
+    import page_reader as pr
+    import render_fetch as rf
+    import render_floor as rfl
+    errors = 0
+    host = f"raises.{_CFR}"
+    url = f"https://{host}/careers"
+    words = "selftest-" + "error-words"
+
+    def boom(*a, **k):
+        raise RuntimeError(words)
+
+    def asks(u, refused=None) -> bool:
+        # (a check that raises out of may_ask is no "no" either: the route
+        # rule would raise with the request still waiting)
+        try:
+            return bool(rf.may_ask(u, {} if refused is None else refused))
+        except Exception:                          # noqa: BLE001
+            return True
+
+    def said_of(read, u) -> str:
+        try:
+            return str(read(u) or "")
+        except Exception:                          # noqa: BLE001
+            return ""
+    kept = {n: getattr(ats, n) for n in ("refused_host", "hold_remaining", "refusal_key")}
+    had, keep_pending = hasattr(ats, "probe_pending"), getattr(ats, "probe_pending", None)
+    said = set(rf._CHECKS_FAILED)
+    rf._CHECKS_FAILED.clear()
+    err = io.StringIO()
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfx-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        with _CfrNet(tmp / "x.json"), contextlib.redirect_stderr(err):
+            if not asks(url) or said_of(rf.refused_earlier, url):
+                errors += fail("with every check answering, may_ask drops a host nothing holds")
+            # 1. the run's refusals raise
+            ats.refused_host = boom
+            why = said_of(rf.refused_earlier, url)
+            if "could not answer" not in why or "RuntimeError" not in why or words in why:
+                errors += fail(f"refused_earlier, its check raising, said {why!r}: a reason naming the "
+                               f"error's kind (never its words), so nothing is sent")
+            for _ in range(3):
+                if asks(url):
+                    errors += fail("may_ask lets a request through where the refusal check raised")
+                    break
+            log: list = []
+            with _refusal_browser({"landed": url, "status": 200, "text": "Careers"}, log):
+                _, exc = _cfr_raised(lambda: rf.fetch_page(url))
+            if not isinstance(exc, rf.Refused) or any(k == "goto" for k, _ in log):
+                errors += fail(f"render_fetch.fetch_page opened {url} with its refusal check raising: "
+                               f"{exc!r}, {log}")
+            log = []
+            with _refusal_browser({"landed": url, "status": 200, "text": "Acme"}, log, aio=True):
+                got, exc = _cfr_raised(lambda: asyncio.run(rfl.render(url)))
+            html, why = got or ("", exc)
+            if html or "could not answer" not in str(why) or any(k == "goto" for k, _ in log):
+                errors += fail(f"render_floor drew {url} with its refusal check raising: {why!r}, {log}")
+            log = []
+            with _refusal_browser({"landed": url, "status": 200, "text": "C"}, log, aio=True):
+                async def drive():
+                    from playwright.async_api import async_playwright as ap
+                    async with ap() as p:
+                        browser = await p.chromium.launch()
+                        return await dj.load(await browser.new_context(), url, [])
+                got, exc = _cfr_raised(lambda: asyncio.run(drive()))
+            dom, text, links, why = got or ("", "", [], exc)
+            if dom or text or links or "refused earlier this run" not in str(why) \
+                    or any(k == "goto" for k, _ in log):
+                errors += fail(f"discover_js opened {url} with its refusal check raising: {why!r}, {log}")
+            sess = fsb._Session()
+            page = types.SimpleNamespace(main_frame=object(), url=f"https://www.acmegov.{_CFR}/careers")
+            sess.begin(page, f"https://www.acmegov.{_CFR}", None)
+            log = []
+            _cfr_raised(lambda: asyncio.run(sess.rule(_RefusalRoute(f"https://{host}/v1/jobs", "xhr", log,
+                                                                    frame=types.SimpleNamespace(page=page)))))
+            if [k for k, _ in log] != ["abort"]:
+                errors += fail(f"find_site_boards' rule let a request through with its refusal check "
+                               f"raising: {log}")
+            reader = types.SimpleNamespace(refused_hosts={})
+            got = said_of(lambda u: pr.Reader.host_refused(reader, u), url)
+            if not got or words in got:
+                errors += fail(f"the page reader's host_refused, its check raising, said {got!r}: the host "
+                               f"is left alone, with the error's kind as the reason")
+            ats.refused_host = kept["refused_host"]
+            # 2. the 429 hold raises, or is no number
+            for bad in (boom, lambda u: float("nan"), lambda u: None):
+                ats.hold_remaining = bad
+                for _ in range(2):
+                    if asks(url):
+                        errors += fail(f"may_ask lets a request through where the hold answered {bad}")
+                        break
+            ats.hold_remaining = kept["hold_remaining"]
+            # 3. the one-probe check raises
+            ats.probe_pending = boom
+            for _ in range(2):
+                if asks(url):
+                    errors += fail("may_ask lets a request through where ats.probe_pending raised")
+                    break
+            if had:
+                ats.probe_pending = keep_pending
+            else:
+                delattr(ats, "probe_pending")
+            # 4. the address's key raises, with this page's own refusals to ask
+            ats.refusal_key = boom
+            if asks(url, {f"other.{_CFR}": "HTTP 403"}):
+                errors += fail("may_ask lets a request through where ats.refusal_key raised")
+            ats.refusal_key = kept["refusal_key"]
+    finally:
+        for n, v in kept.items():
+            setattr(ats, n, v)
+        if had:
+            ats.probe_pending = keep_pending
+        elif hasattr(ats, "probe_pending"):
+            delattr(ats, "probe_pending")
+        rf._CHECKS_FAILED.clear()
+        rf._CHECKS_FAILED.update(said)
+        shutil.rmtree(tmp, ignore_errors=True)
+    lines = [ln for ln in err.getvalue().splitlines() if ln.startswith("warning:")]
+    for what in ("refusal", "429 hold", "one-probe"):
+        n = sum(1 for ln in lines if f"browser's {what} check could not answer" in ln)
+        if n != 1:
+            errors += fail(f"the {what} check's failure was said {n} time(s) on stderr: once, for the "
+                           f"run, not once a request ({lines})")
+    return errors
+
+
 def check_every_redirect_hop_a_browser_takes_is_asked_first() -> int:
     """A REDIRECT INSIDE THE BROWSER IS ASKED HOP BY HOP (2026-12-25, the owner's
     "comply with cloudflare"). Playwright's route sees only a request's first
@@ -144269,6 +144823,53 @@ class _CffFinderPage:
 
     async def close(self):
         pass
+
+
+def check_the_board_finders_network_error_answers_the_gates_one_probe() -> int:
+    """NO ANSWER IS AN ANSWER TO THE ONE PROBE (2026-12-25, the owner's "comply
+    with cloudflare"). When a 429's hold ends ats lets one request out at the
+    host's gate and holds every other until it is heard (ats.heard). A
+    request find_site_boards sends itself (_request) that met a network error
+    was never heard, so every other request at that gate waited out
+    ats.PROBE_WAIT. Driven with the gate's hold just ended and the send
+    raising: FAILS if the error is not raised to the caller, or if the probe
+    is left out, unanswered."""
+    import requests
+    import ats
+    import find_site_boards as fsb
+    errors = 0
+    url = f"https://probe-net.{_CFR}/careers"
+    gate = ats._gate_key(url)
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfn-", dir=os.environ.get("TMPDIR") or None))
+    keep = requests.get
+
+    def cut(*a, **k):
+        raise requests.ConnectionError("selftest: the connection was reset")
+    try:
+        with _CfrNet(tmp / "n.json"):
+            with ats._HOST_TABLE:
+                ats._HOLD_PENDING.add(gate)
+                ats._HOST_NOT_BEFORE.pop(gate, None)
+            requests.get = cut
+            _, exc = _cfr_raised(lambda: fsb._request(url))
+            requests.get = keep
+            with ats._HOST_TABLE:
+                p = ats._PROBES.get(gate)
+                left = p is not None and not p["event"].is_set()
+            if not isinstance(exc, requests.ConnectionError):
+                errors += fail(f"find_site_boards._request swallowed a network error: {exc!r}")
+            if left:
+                errors += fail("a network error on the gate's one probe after a hold left the probe out, "
+                               "unanswered: every other request at that gate waits ats.PROBE_WAIT for it")
+    finally:
+        requests.get = keep
+        with ats._HOST_TABLE:
+            ats._HOLD_PENDING.discard(gate)
+            p = ats._PROBES.pop(gate, None)
+            if p is not None:
+                p["event"].set()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
 
 
 def check_the_board_finder_stops_at_a_refused_page_before_it_settles() -> int:
@@ -145669,9 +146270,13 @@ def main() -> int:
     errors += check_no_browser_opens_or_asks_a_host_refused_this_run()
     errors += check_a_browser_counts_an_xhr_403_and_a_siteground_202_as_refusals()
     errors += check_every_crawling_browser_blocks_service_workers_sockets_and_other_windows()
+    errors += check_every_crawling_browser_context_runs_no_worker()
+    errors += check_a_browser_drops_a_request_while_its_hosts_one_probe_is_pending()
+    errors += check_a_browser_refusal_check_that_raises_is_a_no()
     errors += check_every_redirect_hop_a_browser_takes_is_asked_first()
     errors += check_a_429_a_browser_hears_holds_the_host_for_every_door()
     errors += check_the_board_finders_plain_request_notes_what_refuses_it()
+    errors += check_the_board_finders_network_error_answers_the_gates_one_probe()
     errors += check_the_board_finder_stops_at_a_refused_page_before_it_settles()
     errors += check_the_page_reader_leaves_a_refusing_host_alone_for_the_night()
     errors += check_discover_js_leaves_refused_companies_alone_and_runs_on_github()
@@ -145879,6 +146484,7 @@ def main() -> int:
     errors += check_discovery_probes_the_oldest_first()
     errors += check_discovery_counts_failures_in_a_row()
     errors += check_the_desk_asks_nothing_of_a_site_that_refused_the_crawler()
+    errors += check_the_desk_sends_no_person_to_a_site_that_refused_the_crawler()
     errors += check_a_no_web_rival_run_briefs_only_companies_with_an_edge_to_judge()
     errors += check_the_second_reader_never_sees_the_first_answer()
     errors += check_the_gate_shows_the_exceptions_and_rules_on_nothing()

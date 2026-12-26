@@ -309,20 +309,61 @@ def refused_answer(status, headers=None, body: str = "") -> str:
     return f"HTTP {code}: a challenge ({why})" if why else ""
 
 
+# (this folder, found once: resolving it on every call cost the desk's
+# Boards queue a second over its 1,247 rows, 2026-12-25 - every row's note is
+# read by refusal())
+_HERE = str(pathlib.Path(__file__).resolve().parent)
+
+
 def _robots():
-    here = str(pathlib.Path(__file__).resolve().parent)
-    if here not in sys.path:
-        sys.path.insert(0, here)
+    if _HERE not in sys.path:
+        sys.path.insert(0, _HERE)
     import robots
     return robots
 
 
 def _ats():
-    here = str(pathlib.Path(__file__).resolve().parent)
-    if here not in sys.path:
-        sys.path.insert(0, here)
+    if _HERE not in sys.path:
+        sys.path.insert(0, _HERE)
     import ats
     return ats
+
+
+# A CHECK THAT CANNOT ANSWER IS A NO (2026-12-25, the owner's "comply with
+# cloudflare"). refused_earlier and may_ask asked ats and, where asking raised
+# - an ats that would not import, a refusal record or a hold table that
+# raised - answered "not refused" and "may ask": every browser request went
+# out to a host the job may hold refused or held. Now a check that raises
+# drops what it governs (the address is not opened, the request is not sent)
+# and says so on stderr once per check, not once per request
+# (_check_failed): the page reader's own check of its hosts does the same
+# (page_reader.Reader.host_refused).
+_CHECKS_FAILED: set = set()
+
+
+def _check_failed(what: str, exc: BaseException) -> str:
+    """Why nothing is sent where the check `what` raised `exc` - the reason a
+    caller gives as a refusal's - said on stderr the first time `what` fails.
+    (The reason names the error's kind only: it can end up in a board's
+    note, and an error's own words can hold a path of this machine's.)"""
+    why = (f"the browser's {what} check could not answer ({type(exc).__name__}), "
+           f"so nothing is sent there")
+    if what not in _CHECKS_FAILED:
+        _CHECKS_FAILED.add(what)
+        said = " ".join(str(exc).split())[:160]
+        print(f"warning: {why}{f' - {said}' if said else ''}; every request this check "
+              f"governs is dropped the same way (said once)", file=sys.stderr)
+    return why
+
+
+def _said_host(url) -> str:
+    """The host a refusal of `url` is said under (ats.refusal_key), or its
+    plain host where that cannot be asked - a refusal is raised whatever
+    the check that found it can still answer."""
+    try:
+        return str(_ats().refusal_key(url) or "") or host_of(url)
+    except Exception:                              # noqa: BLE001 - the plain host then
+        return host_of(url)
 
 
 def refused_earlier(url) -> str:
@@ -330,11 +371,14 @@ def refused_earlier(url) -> str:
     a 401, 403, challenge or lasting 429 seen by any step of this job), or "".
     Every browser reader asks this before it opens an address, and of every
     request a drawn page makes (2026-12-25, the owner's "comply with
-    cloudflare": a refused target is not asked again by any door)."""
-    try:
-        return str(_ats().refused_host(url) or "") if isinstance(url, str) and url else ""
-    except Exception:                              # noqa: BLE001 - no ats to ask
+    cloudflare": a refused target is not asked again by any door). Where
+    asking raises, that is the reason: nothing is sent (_check_failed)."""
+    if not isinstance(url, str) or not url:
         return ""
+    try:
+        return str(_ats().refused_host(url) or "")
+    except Exception as exc:                       # noqa: BLE001 - fails closed: a no
+        return _check_failed("refusal", exc)
 
 
 def note_run_refusal(url: str, why: str) -> None:
@@ -429,18 +473,46 @@ def may_ask(url: str, refused=None) -> bool:
     host's 429 hold runs - one this page heard (hold_browser_429), one a
     plain request heard, or one an earlier step of the job wrote into its
     file - every request the page makes to that host is dropped, not sent
-    early (ats.hold_remaining)."""
-    if refused:
-        key = _ats().refusal_key(url)
-        if host_of(url) in refused or (key and key in {_ats().refusal_key(h) for h in refused}):
-            return False
+    early (ats.hold_remaining).
+
+    NOR WHILE THAT HOST'S ONE PROBE IS PENDING (2026-12-25, the same words).
+    When a hold ends ats lets exactly one request out at the gate and holds
+    every other until its answer (ats._probe_claim, _probe_wait); a drawn
+    page takes no part in that, so its requests went out beside the probe -
+    the "ask once more" was the probe and the page. So while ats says the
+    host's probe is pending (ats.probe_pending: the hold has ended and the
+    probe has not gone, or has gone and is not yet answered) the page's
+    requests there are dropped too; the probe is a plain request's. (An ats
+    without probe_pending holds no probe to wait for.)
+
+    A CHECK THAT RAISES IS A NO (_check_failed): the request is dropped."""
+    try:
+        a = _ats()
+        if refused:
+            key = a.refusal_key(url)
+            if host_of(url) in refused or (key and key in {a.refusal_key(h) for h in refused}):
+                return False
+    except Exception as exc:                       # noqa: BLE001 - fails closed: a no
+        _check_failed("refusal", exc)
+        return False
     if refused_earlier(url):
         return False
     try:
-        held = float(_ats().hold_remaining(url))
-    except Exception:                              # noqa: BLE001 - an ats with no gate to ask
-        held = 0.0
-    return held <= 0
+        held = float(a.hold_remaining(url))
+    except Exception as exc:                       # noqa: BLE001 - fails closed: a no
+        _check_failed("429 hold", exc)
+        return False
+    if not held <= 0:                              # (and a hold that is no number: a no)
+        return False
+    pending = getattr(a, "probe_pending", None)
+    if callable(pending):
+        try:
+            if pending(url):
+                return False
+        except Exception as exc:                   # noqa: BLE001 - fails closed: a no
+            _check_failed("one-probe", exc)
+            return False
+    return True
 
 
 # What a drawn page asks for that is the site's data, not its furniture: a
@@ -738,6 +810,54 @@ async def only_this_page_async(ctx) -> None:
     await ctx.route("**/*", _abort_stray)
 
 
+# AND NO WORKER OF THE PAGE'S, NOR ANYTHING ELSE THE ROUTE NEVER SEES
+# (2026-12-25, the owner's "comply with cloudflare": robots.txt for every
+# request). MEASURED that day on Playwright 1.62 (Chromium 151 headless shell,
+# every request fulfilled by the route and every host name resolving to
+# nothing, so nothing left the machine): a dedicated Worker's script and its
+# fetches pass the route; a SharedWorker's script does, but ITS OWN fetches
+# never did - they went to the network unasked; nor did an AudioWorklet's
+# module or a WebTransport session. So every crawling context is given
+# NO_WORKERS before its first page (no_workers): in every frame of every page
+# - measured: the top document, a srcdoc frame, an empty frame a script made,
+# another site's frame, a window the page opened - Worker, SharedWorker and
+# WebTransport are undefined for good (not writable, not configurable:
+# assigning or deleting them back does nothing, redefining them throws), and a
+# worklet's addModule refuses without loading anything. A page that needs one
+# draws without it. selftest reads every new_context in the crawling files for
+# it, and runs the script (check_every_crawling_browser_context_runs_no_worker).
+# NOT COVERED, measured the same day: a speculation-rules prefetch or
+# prerender (measured to the page's own host) goes out unrouted too, and no
+# Chromium switch tried stopped it - open, for the owner.
+NO_WORKERS = (
+    "(() => { const shut = (o, name, value) => {"
+    " try { Object.defineProperty(o, name, {value, writable: false, configurable: false,"
+    " enumerable: false}); }"
+    " catch (e) { try { o[name] = value; } catch (e2) {} } };"
+    " for (const name of ['Worker', 'SharedWorker', 'WebTransport']) shut(globalThis, name, undefined);"
+    " const W = globalThis.Worklet;"
+    " if (typeof W === 'function' && W.prototype) shut(W.prototype, 'addModule',"
+    " function addModule() { return Promise.reject(typeof DOMException === 'function'"
+    " ? new DOMException('not loaded: this crawler runs no worklet', 'NotAllowedError')"
+    " : new Error('not loaded: this crawler runs no worklet')); }); })();")
+WORKER_NAMES = ("Worker", "SharedWorker", "WebTransport")
+
+
+def no_workers(ctx) -> None:
+    """No page of this (sync) context can start a worker or open a
+    connection the route never sees (NO_WORKERS, in every frame)."""
+    add = getattr(ctx, "add_init_script", None)
+    if callable(add):
+        add(script=NO_WORKERS)
+
+
+async def no_workers_async(ctx) -> None:
+    """no_workers for an async context."""
+    add = getattr(ctx, "add_init_script", None)
+    if callable(add):
+        await add(script=NO_WORKERS)
+
+
 def _challenge_why(url: str, title, refused: dict) -> str:
     """Why the page at `url`, titled `title`, is a refusal, or ""."""
     host = host_of(url or "")
@@ -876,12 +996,12 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
     # with cloudflare"): not walked, not drawn - asked before anything leaves
     earlier = refused_earlier(url)
     if earlier:
-        raise Refused(f"refused earlier this run: {ats.refusal_key(url)} ({earlier}); "
+        raise Refused(f"refused earlier this run: {_said_host(url)} ({earlier}); "
                       f"{url} is not opened")
     url = ats.resolve(url, may=may)
     earlier = refused_earlier(url)
     if earlier:
-        raise Refused(f"refused earlier this run: {ats.refusal_key(url)} ({earlier}); "
+        raise Refused(f"refused earlier this run: {_said_host(url)} ({earlier}); "
                       f"{url} is not opened")
     try:
         from playwright.sync_api import sync_playwright
@@ -901,11 +1021,13 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
     text, frames, status, embeds = "", [], 0, {}
     with sync_playwright() as p:
         browser = p.chromium.launch(env=browser_env())    # no secret in its environment
-        # (no service worker, no WebSocket, no other window: no_sockets)
+        # (no service worker, no WebSocket, no other window, no worker:
+        # no_sockets, only_this_page, no_workers)
         ctx = browser.new_context(user_agent=UA, service_workers="block",
                                   viewport={"width": 1280, "height": 1000})
         no_sockets(ctx)
         only_this_page(ctx)
+        no_workers(ctx)
         page = ctx.new_page()
         page.route("**/*", only_allowed)
         if callable(getattr(page, "on", None)):

@@ -1017,9 +1017,24 @@ def q_boards(companies, board) -> list:
     in here made this list look endless and taught nobody to open it. Work
     it one sector at a time (`?sector=`), which is how it was always meant
     to be worked.
+
+    NO ROW FOR A SITE THAT REFUSED THE CRAWLER (2026-12-25, the owner's
+    "comply with cloudflare"). This is the list a person's browser works,
+    with the capture extension, and a refused target is not asked again by
+    any door: a capture by hand of a site that turned the crawler away is
+    that site asked again. So a row is held back where desk_refusal names a
+    reason for the company or for any address its row and record name
+    (_DeskRefusals.of_row): its board refused the last GitHub run, it is in
+    Blocked boards, an address is on a host the board's records hold
+    refused (refusal_records.board_refusals) or this process does
+    (ats.refused_host), or its board is on a platform the desk refuses
+    (Workday while the Mac's read is paused, Rippling, Gusto). Measured on
+    the 2026-12-25 data: 7 Gusto boards answering HTTP 403 were on this
+    list, each one a page the extension would have opened.
     """
-    out = [r for r in _board_rows(companies, board)
-           if r["probe"] != "blocked" and r["website"]]
+    rows = list(_board_rows(companies, board))
+    held = _DeskRefusals(companies, board, rows=rows)
+    out = [r for r in rows if r["probe"] != "blocked" and r["website"] and not held.of_row(r)]
     # by conference first: this list is worked by floor, with the extension,
     # not alphabetically. Companies seen at more floors sort earlier because
     # the owner is likelier to be within reach of them again.
@@ -1043,8 +1058,11 @@ def q_blocked(companies, board) -> list:
     # failed five or more weekly probes in a row by 2026-12-20 and were asked
     # again every Sunday with nothing to tell them from a site having a bad
     # day. From discover_ats.STREAK_SLOW failures in a row the sweep asks every
-    # RETRY_DAYS, and the note (the line the tab prints) carries the count: these
-    # are the ones a hand board sweep or a browser should take.
+    # RETRY_DAYS, and the note (the line the tab prints) carries the count. They
+    # are NOT for a hand board sweep or a person's browser to take (2026-12-25,
+    # the owner's "comply with cloudflare"): a site that turned the crawler
+    # away is asked again only by discovery, on its own schedule; the list
+    # says how long each has been refusing, and that is all it is for.
     for r in out:
         if r["streak"] >= discover_ats.STREAK_SLOW:
             r["probe_note"] = (f"{r['probe_note'] or 'blocked or unreachable'} - failed {r['streak']} "
@@ -4257,72 +4275,157 @@ def _block_address(block: dict) -> str | None:
         return None
 
 
+class _DeskRefusals:
+    """desk_refusal's records, read once, asked of as many companies,
+    addresses and boards as a caller has (2026-12-25, the owner's "comply
+    with cloudflare"). A queue that hands a person's browser its rows -
+    q_boards, the capture extension's act_worklist - asks of every row, and
+    desk_refusal read companies.json's notes, board.json, the discovery log,
+    the Blocked boards sweep and the board's refusal records once a CALL:
+    once a row, for No board found's 1,247 rows on 2026-12-25. Each is read
+    here the first time it is wanted, and only then. The answers are
+    desk_refusal's, word for word."""
+
+    def __init__(self, companies: list | None = None, board: dict | None = None, rows=None):
+        # (`rows`: _board_rows of these, where the caller has them - the
+        # Blocked boards queue is their "blocked" rows, and is not swept again)
+        self.companies = read("companies.json", []) if companies is None else companies
+        self.board = read("board.json", {}) if board is None else board
+        self.byid: dict = {}
+        for x in self.companies:
+            if isinstance(x, dict):
+                self.byid.setdefault(x.get("id"), x)          # (the first, as a search finds it)
+        self.by_co, self.by_host = last_run_refusals(self.companies, self.board)
+        self.platforms = desk_platforms_refused()
+        self._log = None            # discovery_log.json
+        self._blocked = None        # {company id: note} of the Blocked boards queue
+        if rows is not None:
+            self._blocked = {r["id"]: r.get("probe_note") for r in rows if r.get("probe") == "blocked"}
+        self._recorded = None       # refusal_records.board_refusals
+        self._boards = None         # {(type, ref): why} of the boards that refused the last run
+        self._orgs = None           # board.json's organizations, by id
+
+    def _probe(self, cid: str) -> dict:
+        if self._log is None:
+            got = read("discovery_log.json", {})
+            self._log = got if isinstance(got, dict) else {}
+        return _probe(cid, self._log)
+
+    def _blocked_row(self, cid: str):
+        if self._blocked is None:
+            self._blocked = {r["id"]: r.get("probe_note") for r in q_blocked(self.companies, self.board)}
+        return {"note": self._blocked[cid]} if cid in self._blocked else None
+
+    def _refused_board(self, kind: str, ref: str) -> str:
+        if self._boards is None:
+            self._boards = {}
+            for other in self.companies:
+                a = (other.get("ats") or {}) if isinstance(other, dict) else {}
+                r = str(a.get("ref") or "").strip().lower()
+                if isinstance(other, dict) and other.get("id") in self.by_co and r:
+                    self._boards.setdefault(((a.get("type") or "").lower(), r), self.by_co[other["id"]])
+        return self._boards.get((kind, ref), "") if ref else ""
+
+    def recorded(self) -> dict:
+        if self._recorded is None:
+            import refusal_records
+            self._recorded = refusal_records.board_refusals(read, companies=self.companies,
+                                                            board=self.board, last_run=self.by_host)
+        return self._recorded
+
+    def why(self, cid: str | None = None, urls=(), block: dict | None = None) -> str:
+        """desk_refusal's answer for this company, these addresses, this board block."""
+        c = self.byid.get(cid) if cid else None
+        name = (c or {}).get("name") or cid or "this company"
+        if c is not None:
+            pr = self._probe(cid)
+            row = pr if pr["state"] == "blocked" else self._blocked_row(cid)
+            if row is not None:
+                return (f"discovery was turned away from {name}'s site"
+                        + (f" ({str(row['note'])[:120]})" if row.get("note") else "")
+                        + ": a site in Blocked boards is not asked again from this machine, only on "
+                          "discovery's own schedule")
+        if cid and cid in self.by_co:
+            return (f"{name}'s board refused the last GitHub run ({self.by_co[cid][:120]}): a refused site is "
+                    f"not asked again from this machine")
+        kind = ((block or {}).get("type") or "").lower()
+        if kind in self.platforms:
+            return self.platforms[kind]
+        urls = list(urls or ())
+        if block:
+            said = self._refused_board(kind, str(block.get("ref") or "").strip().lower())
+            if said:
+                return (f"that board refused the last GitHub run ({said[:120]}): a refused "
+                        f"site is not asked again from this machine")
+            address = _block_address(block)
+            urls += [address] if address else []
+        for u in urls:
+            if not u:
+                continue
+            plat = _platform_of(u)
+            if plat in self.platforms:
+                return self.platforms[plat]
+            k = ats.refusal_key(u)
+            if k and k in self.by_host:
+                return (f"{k} refused the last GitHub run ({self.by_host[k][:120]}): a refused site is not "
+                        f"asked again from this machine")
+            # (refusal_records.board_refusals - the link check, the scrub's tries, the
+            # Blocked boards queue, the blocked sources - read once if an address is asked about)
+            recorded = self.recorded()
+            if k and k in recorded:
+                return (f"{k} refused the crawler ({recorded[k][:120]}): a refused site is not asked "
+                        f"again from this machine")
+            why = ats.refused_host(u)
+            if why:
+                return f"{k} refused the crawler earlier ({why[:120]}), so nothing more is sent there"
+        return ""
+
+    def of_row(self, r: dict) -> str:
+        """Why a queue row a person's browser would be sent to is held back,
+        or "": the company (its board, its place in Blocked boards), its
+        board block, and every address the row and its record name - the
+        website, the careers page or board on file, where it posts, the
+        board's own address (2026-12-25, the owner's "comply with
+        cloudflare": a person's browser is not a way round a refusal)."""
+        cid = r.get("id")
+        c = self.byid.get(cid) or {}
+        a = c.get("ats") if isinstance(c.get("ats"), dict) else {}
+        block = a if (a.get("type") or "unknown") != "unknown" else None
+        posts = c.get("posts_at") if isinstance(c.get("posts_at"), list) else [c.get("posts_at")]
+        if self._orgs is None:
+            self._orgs = {o.get("id"): o for o in self.board.get("organizations") or [] if isinstance(o, dict)}
+        org = self._orgs.get(cid) or {}
+        urls = [r.get("website"), r.get("url"), c.get("website"),
+                a.get("ref") if isinstance(a.get("ref"), str) and a.get("ref", "").startswith("http") else None,
+                org.get("board_url")]
+        urls += [p.get("url") for p in posts if isinstance(p, dict)]
+        return self.why(cid, [u for u in urls if isinstance(u, str) and u], block)
+
+
 def desk_refusal(cid: str | None = None, urls=(), block: dict | None = None,
                  companies: list | None = None, board: dict | None = None) -> str:
     """Why the desk must send no crawler request for this company, these
     addresses or this board block - a sentence - or "" when it may. See the
     comment above DESK_PLATFORMS_REFUSED. Reads companies.json and board.json
     itself unless handed them (never through read_companies: that is the
-    journal's before-image)."""
-    companies = read("companies.json", []) if companies is None else companies
-    board = read("board.json", {}) if board is None else board
-    c = next((x for x in companies if isinstance(x, dict) and x.get("id") == cid), None) if cid else None
-    name = (c or {}).get("name") or cid or "this company"
-    if c is not None:
-        pr = _probe(cid)
-        row = pr if pr["state"] == "blocked" else next(
-            ({"note": r.get("probe_note")} for r in q_blocked(companies, board) if r["id"] == cid), None)
-        if row is not None:
-            return (f"discovery was turned away from {name}'s site"
-                    + (f" ({str(row['note'])[:120]})" if row.get("note") else "")
-                    + ": a site in Blocked boards is not asked again from this machine, only on "
-                      "discovery's own schedule")
-    by_co, by_host = last_run_refusals(companies, board)
-    if cid and cid in by_co:
-        return (f"{name}'s board refused the last GitHub run ({by_co[cid][:120]}): a refused site is "
-                f"not asked again from this machine")
-    platforms = desk_platforms_refused()
-    kind = ((block or {}).get("type") or "").lower()
-    if kind in platforms:
-        return platforms[kind]
-    if block:
-        ref = str(block.get("ref") or "").strip().lower()
-        for other in companies:
-            a = (other.get("ats") or {}) if isinstance(other, dict) else {}
-            if other.get("id") in by_co and (a.get("type") or "").lower() == kind \
-                    and str(a.get("ref") or "").strip().lower() == ref and ref:
-                return (f"that board refused the last GitHub run ({by_co[other['id']][:120]}): a refused "
-                        f"site is not asked again from this machine")
-        address = _block_address(block)
-        urls = list(urls) + ([address] if address else [])
-    # (refusal_records.board_refusals - the link check, the scrub's tries, the
-    # Blocked boards queue, the blocked sources - read once if an address is asked about)
-    recorded = None
-    for u in urls:
-        if not u:
-            continue
-        plat = _platform_of(u)
-        if plat in platforms:
-            return platforms[plat]
-        k = ats.refusal_key(u)
-        if k and k in by_host:
-            return (f"{k} refused the last GitHub run ({by_host[k][:120]}): a refused site is not asked "
-                    f"again from this machine")
-        if recorded is None:
-            import refusal_records
-            recorded = refusal_records.board_refusals(read, companies=companies, board=board, last_run=by_host)
-        if k and k in recorded:
-            return (f"{k} refused the crawler ({recorded[k][:120]}): a refused site is not asked "
-                    f"again from this machine")
-        why = ats.refused_host(u)
-        if why:
-            return f"{k} refused the crawler earlier ({why[:120]}), so nothing more is sent there"
-    return ""
+    journal's before-image). One call's records (_DeskRefusals); a queue that
+    asks of every row keeps one _DeskRefusals for them all."""
+    return _DeskRefusals(companies, board).why(cid, urls, block)
 
 
 def desk_refused_answer(why: str) -> dict:
     """The error a probing desk action gives when desk_refusal names a reason."""
     return {"error": f"Not checked: {DESK_SKIPPED}. {why[:1].upper()}{why[1:]}. Nothing was asked "
+                     f"(owner, 2026-12-25: \"comply with cloudflare\").",
+            "refused": True}
+
+
+def desk_refused_capture(why: str) -> dict:
+    """The error act_capture gives for a page on a host desk_refusal holds
+    refused: nothing is written (the capture extension sets it aside, with
+    this reason, among its refused captures)."""
+    return {"error": f"Not captured: {DESK_SKIPPED}. {why[:1].upper()}{why[1:]}. Nothing was "
+                     f"written: a site that refused the crawler is not captured by hand either "
                      f"(owner, 2026-12-25: \"comply with cloudflare\").",
             "refused": True}
 
@@ -5958,6 +6061,14 @@ def act_capture(body: dict) -> dict:
     The capture is whatever is on screen when a person clicks, one page at a
     time. It does not crawl, paginate, scroll or run on its own, which is the
     line between reading a page you opened and harvesting a site.
+
+    NOT A SITE THAT REFUSED THE CRAWLER (2026-12-25, the owner's "comply with
+    cloudflare"): a refused target is not asked again by any door, and a
+    person's browser is one. A capture whose page, or any job link in it,
+    sits on a host desk_refusal holds refused - the board's records, this
+    process's refusals, Workday while the Mac's read is paused, Rippling,
+    Gusto - is refused before anything is read or written: manual.json and
+    the company's check are left exactly as they were.
     """
     cid = body.get("company_id")
     companies = read_companies()
@@ -5965,6 +6076,11 @@ def act_capture(body: dict) -> dict:
     if not c:
         return {"error": "pick a company to attribute these to"}
     raw = body.get("jobs") or []
+    asked = [body.get("page_url")] + [j.get("url") for j in raw if isinstance(j, dict)]
+    refused = desk_refusal(None, [u.strip() for u in asked if isinstance(u, str) and u.strip()],
+                           companies=companies)
+    if refused:
+        return desk_refused_capture(refused)
     # "I LOOKED AND THERE IS NOTHING HERE" IS THE COMMONEST OUTCOME ON THIS
     # QUEUE, and until now there was no way to say it. Most of the no-board
     # pile genuinely has no public board - they hire on LinkedIn or by email -
@@ -6452,6 +6568,14 @@ def act_worklist(body: dict) -> dict:
     q_boards in particular sorts by conference floor, most-exhibited first,
     because that list is worked by floor rather than alphabetically - the
     owner is standing on one.
+
+    NO ROW SENDS A PERSON'S BROWSER TO A SITE THAT REFUSED THE CRAWLER
+    (2026-12-25, the owner's "comply with cloudflare"). Every queue's rows
+    are held to desk_refusal (_DeskRefusals.of_row), and its counts with
+    them: the "blocked" queue - every company in it was turned away - hands
+    the extension nothing, and a row on a host the board's records hold
+    refused, or on Workday while the Mac's read is paused, Rippling or
+    Gusto, is not offered from any queue.
     """
     which = (body.get("queue") or "boards").strip().lower()
     try:
@@ -6471,7 +6595,11 @@ def act_worklist(body: dict) -> dict:
 
     companies = read_companies()
     board = json.loads((DATA / "board.json").read_text())
-    rows = builders[which](companies, board)
+    held = _DeskRefusals(companies, board)
+
+    def offered(got: list) -> list:
+        return [r for r in got if not held.of_row(r)]
+    rows = offered(builders[which](companies, board))
 
     out = []
     for r in rows[:limit]:
@@ -6496,7 +6624,8 @@ def act_worklist(body: dict) -> dict:
             "category": r.get("category"),
         })
     return {"queue": which, "total": len(rows), "rows": out,
-            "counts": {k: len(v(companies, board)) for k, v in builders.items()}}
+            "counts": {k: len(rows) if k == which else len(offered(v(companies, board)))
+                       for k, v in builders.items()}}
 
 
 def act_identify(body: dict) -> dict:
@@ -7956,6 +8085,15 @@ CAPTURE_PAGE = """<!doctype html><meta charset=utf-8>
 iframes and sessions ours does not, so if you can see the jobs, this can take
 them. Two ways in: the extension, which sends straight here, and the
 bookmarklet, which goes by the clipboard.</p>
+<div class="note">
+<b>Not a site that refused the crawler.</b> A site that answered the crawler
+with a 401, 403 or 429, a challenge or robots.txt is not captured by hand
+either: a refused site is left alone, and your browser is not a way round it.
+The admin refuses such a capture and writes nothing &mdash; a page, or a job
+link, on a host the board's records hold refused, on Workday while the Mac's
+read is paused, on Rippling or on Gusto (owner, 2026-12-25: &ldquo;comply with
+cloudflare&rdquo;).
+</div>
 
 <h2>The extension &mdash; one click, no copying</h2>
 <ol>
@@ -7996,10 +8134,12 @@ is where this runs, and the clipboard needs no permission anywhere.</p>
 
 <h2>What to point it at</h2>
 <p>The <a href="/#boards">No board found</a> queue is the worklist. Those are
-companies probed and turned away, most of which hire somewhere a fetcher will
-never read. It is sorted for this, not alphabetically, and the green chips are
-the conference floors each company exhibits on &mdash; the fastest way to work
-it is by floor, standing on it.</p>
+companies whose site was read and showed no board a fetcher can use, most of
+which hire somewhere a fetcher will never read. A site that refused the
+crawler is not on it, and Blocked boards is not a list to capture from. It is
+sorted for this, not alphabetically, and the green chips are the conference
+floors each company exhibits on &mdash; the fastest way to work it is by
+floor, standing on it.</p>
 
 <div class="note">
 Captured postings are never deleted by an automated run. Absence from a refresh

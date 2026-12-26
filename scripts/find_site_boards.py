@@ -2179,10 +2179,20 @@ def _request(url: str):
     the same site, or another walk, is not asked it this job; a 429 is held
     at the gate (ats._held), and one that came again after its hold, or
     asked for longer than ats.HOLD_MAX, refuses the host the same way. (The
-    host gate, before the send, sends nothing to a host already refused.)"""
+    host gate, before the send, sends nothing to a host already refused.)
+
+    AND NO ANSWER IS AN ANSWER TO THE GATE'S ONE PROBE (2026-12-25, the same
+    words): where this request was the one ats let out when a 429's hold
+    ended, a network error left that probe unanswered, and every other
+    request at the gate waited out ats.PROBE_WAIT for it. It is heard
+    (ats.heard, None) as ats's own requests and robots.py hear theirs."""
     ats._host_gate(url)
-    resp = requests.get(url, headers=ats.UA, timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
-                        allow_redirects=False, stream=True)
+    try:
+        resp = requests.get(url, headers=ats.UA, timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
+                            allow_redirects=False, stream=True)
+    except Exception:
+        ats.heard(url, None)                 # (no answer: the gate's probe, if this was it)
+        raise
     ats._answer_refuses(url, resp, read=False)
     if getattr(resp, "status_code", None) == 429:
         ats._held(url, resp)
@@ -4236,10 +4246,14 @@ async def sweep(todo: list[dict], a, out: pathlib.Path, results: dict,
                 try:
                     # (no service workers: a request one makes has no page to
                     # its name, and the context's one route refuses whatever
-                    # it cannot trace to the page we opened)
+                    # it cannot trace to the page we opened; and no worker of
+                    # the page's, whose requests go round that route:
+                    # render_fetch.no_workers, 2026-12-25, "comply with
+                    # cloudflare")
                     ctx = await browser.new_context(user_agent=render_fetch.UA,
                                                     viewport={"width": 1280, "height": 1000},
                                                     service_workers="block")
+                    await render_fetch.no_workers_async(ctx)
 
                     async def read(url, website, deadline=None, landed=None):
                         return await read_rendered(ctx, url, website, deadline, landed)
