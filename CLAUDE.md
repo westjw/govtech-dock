@@ -965,8 +965,8 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     answering 401, 403, 429 or a challenge; any challenge (`robots.challenge`:
     a cf-mitigated header at any status, SiteGround's 202 sgcaptcha, a known
     challenge page; in a browser also a challenge title,
-    `render_fetch.CHALLENGE_TITLE`, and a 401/403 to the page or its XHR or
-    fetch). `ats.note_refused` keeps the host under `ats.refusal_key` (lower
+    `render_fetch.CHALLENGE_TITLE`, and a 401/403 to any request but an
+    image, media or font, `render_fetch.PASSIVE_KINDS`, since 2026-12-25). `ats.note_refused` keeps the host under `ats.refusal_key` (lower
     case, no port, no trailing dot, no leading 'www.': the www/apex twin and
     http are one target) in memory and in the file `GOVTECH_DOCK_REFUSED_HOSTS`
     names - `${{ runner.temp }}/refused_hosts.json`, set on every crawling step
@@ -975,14 +975,28 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     build_board.py among them); from then nothing is sent there - not
     robots.txt, another path, endpoint, API or method, nor a browser request
     (`render_fetch.may_ask`, `refused_earlier`) - for the rest of that job.
-    THE MEMORY IS THE JOB'S (decided 2026-12-25, "comply with cloudflare"): it
-    is not kept across workflows or days, so a later scheduled run, from the
-    same GitHub network, may ask once more the same way; that is not another
-    machine or network. Do not build cross-workflow persistence for it.
-    (`ats.REFUSED_FOR` only ends the memory of a process that outlives a job,
-    such as the desk's server; /crawler states no hours.) A 429's hold is the
-    job's too: written into the same file ("holds"), so a later step waits it
-    out and a 429 after it is "429 again". No other machine, network,
+    AND FOR 20 HOURS ACROSS JOBS AND WORKFLOWS (2026-12-25, "comply with
+    cloudflare"; this replaces the same morning's "the memory is the job's"):
+    every crawling workflow runs `scripts/refusals_ledger.py --merge
+    "$RUNNER_TEMP/refused_hosts.json" --workflow <name>` (if: always(), a
+    failure only a warning) before its commit step, which stages
+    `data/refusals/` - the public ledger, one file per workflow
+    (`data/refusals/<workflow>.json`: {"hosts": {refusal key: {why, at}}},
+    hosts and short reasons only, 14 days kept, `--check` in the suite). ats
+    seeds its refused hosts at first use, and hourly after
+    (`ats._seed_refusals`, kept apart in `_SEEDED`, never written back into a
+    job's file), from every ledger entry younger than `ats.REFUSED_FOR` (20 h)
+    on GitHub and off it, and OFF GITHUB also from the board's records
+    whatever their age (`scripts/refusal_records.py` `board_refusals`:
+    board.json unreadable refusals, refusing hiring notes, link_health, the
+    scrub's resting tries, the Blocked boards queue, blocked_sources), which
+    `admin.desk_refusal` reads too. /crawler states those 20 hours. After
+    them a scheduled job, from the same GitHub network, may ask once more the
+    same way. A 429's hold is the
+    job's: written into the same file ("holds", never the ledger), so a later
+    step waits it out and a 429 after it is "429 again"; when a hold ends
+    exactly one request goes out at that gate and the other workers wait for
+    its answer (`ats._probe_claim`, `_probe_wait`, `heard`). No other machine, network,
     browser, address form or door is tried: `workday_snapshot.py` refuses to run (`PAUSED`); `bot_auth.py --try`
     runs on GitHub Actions only; the desk asks nothing `admin.desk_refusal`
     names (a company in Blocked boards, a board or host the last GitHub run
@@ -994,13 +1008,23 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     page's requests to that host (a browser cannot honour Retry-After) and is
     handed to ats's gate (`render_fetch.hold_browser_429` ->
     `ats.hold_429`), so the plain requests wait it out and a 429 after it
-    refuses the host for the job. Known gaps, the owner's to rule: the key is
-    the host name, so a refusal at careers.example.com does not cover
-    api.example.com; a browser page drawn while a 429 hold runs does not wait
-    for its other hosts' requests (/crawler says the hold of the plain
-    requests only); and a person's hand run on the Mac (a sweep) reads no
-    record of what the last job was refused unless it says so itself - never
-    run one at a host that refused.
+    refuses the host for the job; while any hold on a host runs the browser
+    drops what it would send there (`may_ask`, `ats.hold_remaining`). Known
+    gaps (open problem `co-refusal-ledger-gaps-2026-12-25`), the owner's to
+    rule: the key is the host name, so a refusal at careers.example.com does
+    not cover api.example.com; a refusal reaches the ledger only when its
+    workflow's commit runs - a job that fails before its commit step, the
+    board sweep's machines and the page-read trial (their ledgers leave as
+    artifacts, entering data/ only by a person), and an add-company pull
+    request until merged keep their refusals to the job, so board-sweep shards
+    and concurrent workflows never see each other's; a job sees only what was
+    committed before its checkout; a 429 hold is never shared across jobs or
+    machines; the browser drops requests to a held host but takes no part in
+    the one probe once the hold ends; a person's hand run honours the ledger
+    as its copy has it (pull first) and its own refusals reach no ledger (set
+    `GOVTECH_DOCK_REFUSED_HOSTS` to carry them between hand-run scripts); and
+    a page's Web Workers are unmeasured (not yet measured to pass
+    `page.route`).
   - **R3, one honest identity.** Plain requests send `ats.UA` (robots.py's `UA`
     is the same string, kept in step by selftest); every headless browser
     (render_fetch, render_floor, discover_js, find_site_boards, page_reader)
@@ -1025,15 +1049,23 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     `co-data-obtained-around-a-refusal-on-the-site`.
   - /crawler (functions/crawler.js) says only what the code keeps:
     `check_the_crawler_page_says_what_the_crawler_does` pins its words and its
-    numbers (`ats.HOLD_MAX`, `ats.HOST_PAUSE`, both user agents; that
-    `ats.REFUSED_FOR` outlasts any job, and that no workflow keeps the job's
-    file); `check_the_crawler_asks_robots_before_every_request`, the
+    numbers (`ats.HOLD_MAX`, `ats.HOST_PAUSE`, both user agents,
+    `ats.REFUSED_FOR` as the page's one "20 hours", the ledger folder,
+    `render_fetch.PASSIVE_KINDS`, `ats._seed_refusals` reading the ledger and,
+    off GitHub, the board's records; that only the ledger step names the job's
+    file outside its env); `check_the_crawler_asks_robots_before_every_request`, the
     `check_a_refused_host_*`, `check_a_refusal_is_shared_by_every_step_of_the_run`,
     `check_a_429_hold_is_honoured_by_the_jobs_later_steps`,
     `check_a_long_retry_after_is_never_asked_early`, the browser's
     `check_every_redirect_hop_a_browser_takes_is_asked_first` and
     `check_every_crawling_browser_blocks_service_workers_sockets_and_other_windows`,
-    and `check_a_refusal_is_the_jobs_and_is_not_kept_for_good` the
+    `check_a_refusal_is_the_jobs_and_is_not_kept_for_good`, and since
+    2026-12-25 `check_a_refusal_in_the_ledger_is_honoured_for_twenty_hours_by_every_job`,
+    `check_off_github_the_boards_records_refuse_a_host`,
+    `check_every_crawling_workflow_keeps_its_refusals_in_the_ledger`,
+    `check_a_refusals_ledger_holds_hosts_and_short_reasons_only`,
+    `check_one_request_goes_out_when_a_429_hold_ends` and
+    `check_a_browser_refused_on_a_script_leaves_the_host_and_waits_out_a_hold` the
     behaviour. Change the code, the page and the checks together.
 - **The crawler honours robots.txt, and says who it is (owner, 2026-10-09).**
   Every PAGE read asks first (`scripts/robots.py`), AT EVERY REDIRECT HOP:

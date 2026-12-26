@@ -2481,5 +2481,25 @@
       "data/conferences.json"
     ],
     "work_in": "sweeps"
+  },
+  {
+    "id": "co-refusal-ledger-gaps-2026-12-25",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "Where a refusal still does not reach every job: the ledger's honest gaps",
+    "says": "Since 2026-12-25 a refusal is honoured at once within its job and, through the public ledger data/refusals/, for 20 hours by every job that starts after its workflow commits; a hand run off GitHub also honours the board's recorded refusals. Still open: a refusal reaches the ledger only when its workflow's commit runs (a job that fails first, the board sweep's machines and the page-read trial, whose ledgers leave as artifacts, and an add-company pull request until merged keep theirs to the job, so sweep shards and concurrent workflows never see each other's); a job sees only what was committed before its checkout; a 429 hold is never shared across jobs; the browser takes no part in the one request after a hold; a hand run's own refusals reach no ledger; a refusal is keyed by host name; and a page's Web Workers are not measured against the browser's robots.txt route.",
+    "next": "Owner rules which to close. Candidates: commit the ledger on failure too (a small always-run commit of data/refusals/ alone), fold the board sweep's and page-read trial's ledger artifacts into data/ in a follow-up job, share a 429 hold through the ledger, and measure Web Workers against a local page. Until then nothing gets round a refusal: no other machine, network, browser or person's hand run.",
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open",
+    "evidence": [
+      "scripts/refusals_ledger.py",
+      "scripts/refusal_records.py",
+      "scripts/ats.py",
+      "scripts/render_fetch.py",
+      "https://sledjobs.com/crawler"
+    ],
+    "subject_ids": []
   }
 ]

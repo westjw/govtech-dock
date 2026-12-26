@@ -27,6 +27,18 @@ python scripts/refresh.py       # re-check every company's job board (~2 min)
 python scripts/export_xlsx.py   # regenerate the classic 6-tab spreadsheet
 ```
 
+A run by hand honours every refusal the crawler has on record (2026-12-25,
+the owner: "comply with cloudflare"). Off GitHub Actions, every script that
+crawls reads the public ledger `data/refusals/` (the sites any workflow was
+refused in the last 20 hours) and the board's recorded refusals, whatever
+their age (`board.json`'s unreadable refusals, refusing hiring notes,
+`link_health.json`, the conference scrub's resting tries, the Blocked boards
+queue, `blocked_sources.json`), and never asks a refused site again: not by
+another address form, endpoint or browser. Pull first, so the ledger is the
+latest. To carry a refusal one hand-run script meets to the next, point
+`GOVTECH_DOCK_REFUSED_HOSTS` at one file for the session (a hand run's own
+refusals are not folded into the ledger).
+
 The site is 100% static — it reads `data/*.json` client-side. Serve the repo
 root (any static server works); opening `index.html` via `file://` won't load
 data because of browser fetch rules.
@@ -48,20 +60,29 @@ public page is `functions/crawler.js`, served at `/crawler`):
 
 - It asks `robots.txt` before **every** request, the JSON APIs and feeds above
   included, a POST search included, and at every redirect hop.
-- It paces each host and honours a 429's `Retry-After` (up to five minutes)
-  once, from the same machine; the hold is shared by the job's later steps.
+- It paces each host and honours a 429's `Retry-After` (up to five minutes),
+  from the same machine; when the wait ends exactly one request asks again
+  and no other goes before its answer. The hold is shared by the job's later
+  steps.
 - A refusal (a 401/403, a 429 again after its wait, a `Retry-After` longer
   than five minutes, `robots.txt` itself answering 401/403/429, a bot
-  challenge) leaves that host alone for the rest of the GitHub Actions job:
-  its steps share one list (`GOVTECH_DOCK_REFUSED_HOSTS`), which is not kept
-  after the job, so a later scheduled run may ask again. No other machine,
+  challenge) leaves that host alone at once for the rest of the GitHub Actions
+  job: its steps share one list (`GOVTECH_DOCK_REFUSED_HOSTS`). Before the
+  workflow commits, `scripts/refusals_ledger.py --merge` folds the list's
+  hosts and short reasons into the public ledger
+  `data/refusals/<workflow>.json`, and each GitHub Actions job that starts after that leaves
+  the host alone for 20 hours (`ats.REFUSED_FOR`); a job that commits nothing
+  (a failed run, a board-sweep machine, the page-read trial, an add-company
+  pull request until merged) keeps its refusals to itself. No other machine,
   network, browser or address form is tried, and the company reads
   **Unknown**, never "None found". A host is its name: the www twin, http and
   a port are the same host. A `robots.txt` `Disallow` is not a refusal of the
   host: it closes only the addresses it names.
 - A page is rendered in a headless browser only when it answered normally but
   draws its jobs with JavaScript; the browser asks `robots.txt` for every
-  request and redirect hop it makes, and runs no service worker or WebSocket.
+  request and redirect hop it makes, drops requests to a refused host or one
+  under a 429 wait, treats a 401/403 to any request but an image, media or
+  font as the host refusing, and runs no service worker or WebSocket.
 - Workday refuses GitHub's runners. Its read from the owner's Mac is **paused**
   (since 2026-12-25) until Cloudflare authorizes the crawler, so Workday boards
   read Unknown until then.

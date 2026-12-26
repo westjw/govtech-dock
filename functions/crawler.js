@@ -23,43 +23,58 @@
  *     ats.refusal_key; Workday's tenants share one gate);
  *   - a 429 holds that host's gate for its Retry-After (ats.RATE_LIMIT_PAUSE
  *     where it names none), written into the job's file so the job's later
- *     steps wait it out too (ats._hold, "holds"); a 429 after that hold, or
- *     a Retry-After longer than ats.HOLD_MAX (300 s, "five minutes"), refuses
- *     the host for the job;
+ *     steps wait it out too (ats._hold, "holds"); when the hold ends exactly
+ *     one request goes out at that gate and every other waits for its answer
+ *     (ats._probe_claim, _probe_wait, heard); a 429 to it, or a Retry-After
+ *     longer than ats.HOLD_MAX (300 s, "five minutes"), is a refusal. The
+ *     hold is the job's: it is not in the ledger below, and it is said of the
+ *     crawler's plain requests (the browser drops, while a hold runs, what it
+ *     would send that host - render_fetch.may_ask, ats.hold_remaining - and
+ *     takes no part in the one probe);
  *   - a refusal - a 401 or 403, that lasting 429, robots.txt itself
  *     answering 401/403/429 (robots.py), a challenge at any status
  *     (robots.challenge) - is noted for the host (ats.note_refused, keyed by
  *     ats.refusal_key: the host name, so www/apex, http and a port are one,
- *     another host name another) in the file GOVTECH_DOCK_REFUSED_HOSTS
- *     names in the job's runner temp directory, which that job's steps
- *     share; and (2026-12-25) folded before each workflow's commit
- *     into the committed ledger data/refusals/<workflow>.json
- *     (scripts/refusals_ledger.py --merge), which every job and workflow
- *     reads at first use (ats._seed_refusals): a host one of them noted
- *     within ats.REFUSED_FOR (20 hours) is asked nothing by any of them.
- *     Nothing is sent to a noted host (ats.refused_host, at the gate,
- *     robots.txt included). THE PAGE'S SENTENCE "The list belongs to that
- *     one job and is not kept after it ends" IS NOW NARROWER THAN THE CODE
- *     (it keeps the refusal 20 hours across jobs): re-word it with the page;
+ *     another host name another) at once, in memory and in the file
+ *     GOVTECH_DOCK_REFUSED_HOSTS names in the job's runner temp directory,
+ *     which that job's steps share ("within a job at once"). Before the
+ *     workflow's commit step (2026-12-25) refusals_ledger.py --merge folds
+ *     that file's hosts and short reasons into the public ledger
+ *     data/refusals/<workflow>.json, one file per workflow, staged by that
+ *     commit; every process of the crawler reads the ledger at first use (and
+ *     hourly after: ats._seed_refusals, refusal_records.ledger_refusals) and
+ *     sends nothing to a host noted there within ats.REFUSED_FOR ("20
+ *     hours"), on GitHub and off it. The page's qualifier is the code's: only
+ *     a job that STARTS after its workflow committed sees it, and a job that
+ *     commits nothing (a failed run whose commit step is skipped, the board
+ *     sweep's machines and the page-read trial, whose ledgers leave as
+ *     artifacts, an add-company pull request until it is merged) keeps its
+ *     refusals for that job alone ("A job that saves nothing ...");
+ *   - off GitHub (GITHUB_ACTIONS is not 'true': a person's hand-run) the same
+ *     seeding takes in the board's last records too, whatever their age
+ *     (refusal_records.board_refusals: board.json unreadable refusals,
+ *     refusing hiring notes, link_health, the scrub's tries still resting,
+ *     the Blocked boards queue, blocked sources), and the desk refuses the
+ *     same records (admin.desk_refusal). Nothing is sent to a noted or seeded
+ *     host (ats.refused_host, at the gate, robots.txt included);
  *   - no other machine, network, browser, endpoint, address form or hand-run
- *     is used to get round a refusal (workday_snapshot.py reads nothing at
- *     all while PAUSED, on GitHub or off it; bot_auth --try and
- *     blocked_sources --check refuse off GitHub; off GitHub every script
- *     seeds its refused hosts from the board's records whatever their age,
- *     refusal_records.board_refusals, and the desk refuses the same records:
- *     admin.desk_refusal);
+ *     is used to get round a refusal: workday_snapshot.py always refuses to
+ *     run (PAUSED, on GitHub or off it); bot_auth --try and blocked_sources
+ *     --check run on GitHub Actions only (and --try reads its answer as every
+ *     crawler answer is read, ats._answer_refuses); discover_js runs on
+ *     GitHub only unless a person passes --local-ok, and then seeds as above;
  *   - the headless browser opens only a page that answered normally and was
  *     not refused (render_fetch.refusal, refused_earlier), asks robots.txt
  *     for each request and each redirect hop it makes (route_rule,
- *     pass_through), drops every request to a refused host (may_ask), runs
- *     no service worker, opens no WebSocket and loads no other window
- *     (service_workers="block", no_sockets, only_this_page); a 401/403 to
- *     the page or its data requests or a challenge refuses the host for the
- *     job (note_run_refusal); a 429 stops the page's requests to that host
- *     and holds the host at ats's gate (hold_browser_429 -> ats.hold_429) -
- *     it cannot wait out a Retry-After itself, and a page drawn while a
- *     hold runs is not made to wait for its other hosts' requests, so the
- *     429 sentence is said of the crawler's plain requests;
+ *     pass_through), drops every request to a refused host or one under a
+ *     429 hold (may_ask), runs no service worker, opens no WebSocket and
+ *     loads no other window (service_workers="block", no_sockets,
+ *     only_this_page); a 401/403 to any request but an image, media or font
+ *     (render_fetch.PASSIVE_KINDS), or a challenge (a Cloudflare one on any
+ *     request at all), refuses the host for the job and so for the ledger
+ *     (note_refusal -> note_run_refusal -> ats.note_refused); a 429 stops the
+ *     page's requests to that host and holds the host at ats's gate
+ *     (hold_browser_429 -> ats.hold_429);
  *   - every browser reader sends render_fetch.UA.
  * Change the code and this page together
  * (check_the_crawler_page_says_what_the_crawler_does pins the words and the
@@ -68,7 +83,13 @@
  * check_a_refusal_is_shared_by_every_step_of_the_run,
  * check_a_429_hold_is_honoured_by_the_jobs_later_steps,
  * check_a_long_retry_after_is_never_asked_early,
+ * check_one_request_goes_out_when_a_429_hold_ends,
+ * check_a_refusal_in_the_ledger_is_honoured_for_twenty_hours_by_every_job,
+ * check_off_github_the_boards_records_refuse_a_host,
+ * check_every_crawling_workflow_keeps_its_refusals_in_the_ledger,
+ * check_a_refusals_ledger_holds_hosts_and_short_reasons_only,
  * check_every_redirect_hop_a_browser_takes_is_asked_first,
+ * check_a_browser_refused_on_a_script_leaves_the_host_and_waits_out_a_hold,
  * check_every_crawling_browser_blocks_service_workers_sockets_and_other_windows
  * and check_a_refusal_is_the_jobs_and_is_not_kept_for_good the behaviour).
  * The "Who runs it" paragraph waits on the owner's own facts: add nothing
@@ -155,33 +176,45 @@ address <code>robots.txt</code> closes is never requested. A <code>Disallow</cod
 addresses it names; it is not a refusal of the whole site.</li>
 <li>It paces its requests to each site: its plain requests (all but the headless browser's, below)
 to one site start at least half a second apart, longer for a few sites that have asked for it.</li>
-<li>When a site answers HTTP 429, the crawler's plain requests to it wait until the wait the site's <code>Retry-After</code> asks has passed, and then it may ask
-once more, from the same machine. The wait holds for the whole job: a later step of the same job
-waits it out too. A site that still answers 429 after that wait has refused the crawler. A
-<code>Retry-After</code> longer than five minutes is not waited out: the crawler leaves that site
-alone for the rest of the job instead.</li>
+<li>When a site answers HTTP 429, the crawler's plain requests to it wait until the wait the site's
+<code>Retry-After</code> asks has passed, and then exactly one request asks once more, from the same
+machine; no other request goes to that site until its answer is known. The wait holds for the whole
+job: a later step of the same job waits it out too. A site that still answers 429 to that one request
+has refused the crawler. A <code>Retry-After</code> longer than five minutes is not waited out: that
+too is a refusal.</li>
 <li>When a site refuses it (it answers 401 or 403, it still answers 429 after that wait, it asks for
 a wait longer than five minutes, its <code>robots.txt</code> itself answers 401, 403 or 429, or it
-shows a challenge or CAPTCHA at any status) the crawler leaves that site alone for the rest of the
-job. The refusal goes on a list that every step of that GitHub Actions job shares, and no step of
-the job sends the site anything more: no page, feed, API, POST or <code>robots.txt</code>. The list
-belongs to that one job and is not kept after it ends, so a later scheduled run, from the same
-GitHub network, may ask the site again, in the same way. It never solves a challenge and never
-tries another way in: not from another machine or network, not in a browser, not through another
-endpoint or another form of the site's address, and not by a person running it by hand or opening
-the site in their own browser. Jobs from a site that refused show on the board as not read, never
-as no jobs.</li>
+shows a challenge or CAPTCHA at any status) the crawler leaves that site alone:
+<ul>
+<li>Within the job that met the refusal, at once: every step of that GitHub Actions job shares one
+list of refused sites, and no step sends the site anything more: no page, feed, API, POST or
+<code>robots.txt</code>.</li>
+<li>Across jobs, for 20 hours: when that job's workflow saves its work, it saves the refused sites
+with it, by host name, reason and time only, in a public ledger in the project's repository
+(<code>data/refusals/</code>, one file per workflow). Every job of every workflow of the crawler that
+starts after that reads the ledger before its first request and sends nothing to a site refused there
+in the last 20 hours. A job that saves nothing (a run that failed before saving, or one that only
+hands its findings to a person) keeps its refusals for that job alone.</li>
+<li>Run by hand, off GitHub, the crawler reads the same ledger, and also leaves alone every site the
+board's last records show refusing it, however long ago.</li>
+</ul>
+Once those 20 hours have passed (or once the job has ended, where it saved nothing), a scheduled job,
+from the same GitHub network, may ask the site again, in the same way. It never solves a challenge and never tries another way in: not from another machine or
+network, not in a browser, not through another endpoint or another form of the site's address, and not
+by a person running it by hand or opening the site in their own browser. Jobs from a site that refused
+show on the board as not read, never as no jobs.</li>
 <li>A site, to the crawler, is a host name. <code>www.example.com</code> and
 <code>example.com</code> are one site, by http or https and at any port; a different host name,
 such as <code>jobs.example.com</code>, is a different site.</li>
 <li>Some pages answer normally but only show their jobs once their JavaScript runs. Only such a
 page is opened in a headless browser, never one that refused. The browser asks
 <code>robots.txt</code> for every request it makes, the page's scripts, data requests and frames
-included, and again at every redirect hop of each, and drops each one <code>robots.txt</code> closes
-and each one to a site that has refused the crawler. It runs no service worker, opens no WebSocket
-and loads nothing in a window the page opens. A 401 or 403 to the page or its data requests, or a
-challenge, is a refusal like any other; a 429 stops that page's requests to that site, which the
-crawler's plain requests then wait out as above.</li>
+included, and again at every redirect hop of each, and drops each one <code>robots.txt</code> closes,
+each one to a site that has refused the crawler, and each one to a site whose 429 wait has not passed.
+It runs no service worker, opens no WebSocket and loads nothing in a window the page opens. A 401 or
+403 to any request it makes, other than for an image, a sound or video, or a font, is a refusal like
+any other, and so is a challenge (a Cloudflare challenge on any request at all); a 429 stops that
+page's requests to that site, which the crawler's plain requests then wait out as above.</li>
 </ul>
 
 <h2>How to recognise it</h2>
