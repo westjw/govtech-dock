@@ -594,6 +594,41 @@ SALARY_CASES = [
     ("$250,000 - $300,000 (base + commission OTE). Salary Description $250,000 - $300,000", None),
     ("$200k – $220k / year. Total compensation for the role is between $200k and $220k. "
      "Salary Description $200k – $220k / year", None),
+    # ...as real ads word it (second blind review, 2026-12-25)
+    ("Base salary: $150,000–$165,000 USD annually Total expected compensation (base plus commission): "
+     "$300,000–$330,000 USD annually", (150000, 165000, "USD", "year")),
+    ('Annual OTE Salary $222,400—$278,000 USD',
+     None),
+    ('The total targeted earnings range of $90,000 to $100,000 is for this position.',
+     None),
+    ('On-target earnings for this role are expected to be between $250,000 and $300,000. Salary Description $250,000 - $300,000',
+     None),
+    ('OTE potential of $250,000 - $300,000. Salary Description $250,000 - $300,000',
+     None),
+    ('The total compensation package for this role is $250,000 - $300,000. Salary Description $250,000 - $300,000',
+     None),
+    ('Total target cash compensation: $250,000 - $300,000',
+     None),
+    ('On-target annual earnings: $250,000 - $300,000. Salary Description $250,000 - $300,000',
+     None),
+    ('$250,000 - $300,000+ OTE. Salary Description $250,000 - $300,000',
+     None),
+    ('$140,000 - $160,000 OTE - 50/50 split. Salary Description $140,000 - $160,000',
+     None),
+    ('Total Compensation including Base Salary and Commissions: $140,000 - $160,000. Salary Description $140,000 - $160,000',
+     None),
+    ('The base salary range for this role is $120,000 - $150,000 per year; total compensation may also include a bonus and equity. Salary Description $120,000 - $150,000',
+     (120000, 150000, 'USD', 'year')),
+    ('Base salary: $80,000 - $100,000, on-target earnings (OTE) of $160,000. Salary Description $80,000 - $100,000',
+     (80000, 100000, 'USD', 'year')),
+    ('Salary: $80,000 - $100,000, OTE approximately $160,000. Salary Description $80,000 - $100,000',
+     (80000, 100000, 'USD', 'year')),
+    ('Salary: $80,000 - $100,000 / OTE uncapped. Salary Description $80,000 - $100,000',
+     (80000, 100000, 'USD', 'year')),
+    ('Salary: $120,000 - $150,000 Total Compensation Package: health, dental, vision and a retirement plan for you and yours. Salary Description $120,000 - $150,000',
+     (120000, 150000, 'USD', 'year')),
+    ('Bill clients at a base rate of $150/hour plus travel',
+     None),
     ("Hourly base rate of $17.00 plus tips\nSalary Description\n17.00/hour", (17, 17, "USD", "hour")),
     ("Base salary for the role is between $75,000 and $85,000, based on experience, plus commissions (typically "
      "$160,000 OTE).", (75000, 85000, "USD", "year")),
@@ -56852,7 +56887,7 @@ def check_a_long_location_is_published_short() -> int:
                        f"what fits or an id: {[(x['id'], len(x['location'])) for x in shipped]}")
     src = inspect.getsource(bb.main)
     if '"location": published_location(loc)' not in src \
-            or "rid = posting_id(c[\"id\"], title, url, loc)" not in src \
+            or "rid = kept.get(id(j)) or posting_id(c[\"id\"], title, url, loc)" not in src \
             or "geo = roles.geography(loc, title)" not in src \
             or "us = us_of(loc, title, hint)" not in src \
             or "roles.is_us(loc, title)" not in inspect.getsource(bb.us_of):
@@ -71940,12 +71975,12 @@ def check_a_paylocity_job_links_to_its_own_page_and_keeps_its_id() -> int:
                 errors += fail("a Paylocity row with no job number does not fall back to the board, a preview is not "
                                "flagged, or an empty description is flagged as one")
         # NIGHT AFTER NIGHT an open job never changes id, whatever opens or closes beside it
-        def night(nums, was, extra=()):
+        def night(nums, was, extra=(), ever=()):
             ats._page = lambda url, **_k: types.SimpleNamespace(  # noqa: E731
                 url=url, text="<script>window.pageData = " + json.dumps({"Jobs": [
                     dict(jobs[0], JobId=n) for n in nums] + list(extra)}) + ";</script>")
             got = ats.fetch_paylocity(ref)
-            ids = bb.kept_ids("acme-gov", got, was)
+            ids = bb.kept_ids("acme-gov", got, was, ever)
             return {j["url"][len(own):] if j["url"] != ref else "": ids.get(id(j))
                     or bb.posting_id("acme-gov", j["title"], j["url"], j["location"]) for j in got}
         shared = bb.posting_id("acme-gov", "Account Executive", ref, "Austin, TX")
@@ -71959,6 +71994,20 @@ def check_a_paylocity_job_links_to_its_own_page_and_keeps_its_id() -> int:
                 or late["40"] != shared or late["9"] == shared or anew["77"] != shared:
             errors += fail(f"an open Paylocity job changes id when a job of the same title opens or closes beside it: "
                            f"{both} {high} {back} {late} {anew}")
+        # ...nor after a night the board did not answer, when nothing of it is on the board
+        gone = night([40], {}, ever={both["31"], both["40"]})
+        read = bb.last_links({own + "40": {"ids": [both["40"]], "read_on": "2026-12-26"},
+                              own + "31": {"ids": [shared], "read_on": "2026-12-25"},
+                              own + "77": {"ids": [shared], "read_on": "2026-12-27"},
+                              "https://x.invalid/1": {"ids": ["x"]}, own + "5": None}, [], [])
+        met = night([9, 77, 40], read)
+        if gone["40"] != both["40"] or read != {both["40"]: own + "40", shared: own + "77"} \
+                or met["40"] != both["40"] or met["77"] != shared or met["9"] == shared:
+            errors += fail(f"one night without an answer moves an open Paylocity job's id: {gone} {read} {met}")
+        if jd_store._PAYLOCITY_JOB.pattern != ats._PAYLOCITY_JOB.pattern:
+            errors += fail("jd_store and ats read a Paylocity job's address two ways")
+        if len(night([31, 31], {})) != 1 or len(ats.fetch_paylocity(ref)) != 1:
+            errors += fail("a Paylocity job the board lists twice is two rows")
         bare = night(["31"], {}, [{"JobTitle": "Account Executive", "LocationName": "Austin, TX"}])
         if bare.get("") != shared or bare.get("31") in (None, shared):
             errors += fail(f"a Paylocity job with a number written as text and one with none share an id: {bare}")

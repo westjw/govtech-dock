@@ -131,7 +131,7 @@ ACCEPT_RE = re.compile(
     r"base salary|salary range|salary band|salary|base pay|pay range|pay band|"
     r"pay rate|pay scale|rate of pay|hourly rate|hourly pay|annual rate|"
     r"base compensation|compensation range|compensation|remuneration|"
-    r"base range|base rate|expected pay|starting pay|starting salary|\bwages?\b|"
+    r"base range|hourly base rate|base hourly rate|base rate of pay|expected pay|starting pay|starting salary|\bwages?\b|"
     r"pay for this (role|position|job)|range for this (role|position|job)",
     re.I,
 )
@@ -165,23 +165,32 @@ TAIL_REJECT_RE = re.compile(
     re.I,
 )
 
-# A figure that is base and more together: on-target earnings, or the total.
-_TOGETHER = (r"(?:\bote\b|\bon.target (?:earnings|compensation)|"
-             r"\btotal (?:cash |target |annual )?(?:compensation|earnings))")
-# ...said right BEHIND it: nothing between but a currency, a period or what it is
-# made of, and no figure after it that the words are really about ("base $120,000,
-# OTE $240,000").
+# A figure that is base and more together: on-target earnings, or the total. The
+# words are the ones the 2,482 ads on file use (2026-12-25).
+_TOGETHER = (r"(?:\bote\b(?: (?:salary|pay)\b)?|\bon.target.(?:annual )?(?:earnings|compensation)\b|"
+             r"\btotal (?:(?:annual|target|targeted|expected|cash|direct|on.target) ){0,3}(?:compensation|earnings)\b)")
+AHEAD = 90         # characters after a figure these may read (pay_excerpt keeps as many)
+_THOUSANDS = r"[$£€]?\s?\d{1,3}(?:,\d{3}|(?:\.\d)?\s?k\b)"
+# ...said right BEHIND it ("$250,000 - $300,000 (base + commission OTE)"): only a
+# currency, a period or what it is made of between. A comma, a slash or a dash
+# starts something else ("$120,000, OTE $240,000"), and so do words that go on to
+# a figure of their own ("$120,000 OTE: $240,000").
 _TOGETHER_NEXT = re.compile(
-    r"[\s,;:()/–—-]*(?:(?:usd|cad|gbp|eur|aud|annual|annually|annualized|yearly|per year|a year|year|yr|in|as|is|the|"
-    r"total|target|(?:base|salary|base salary)\s*(?:\+|plus|and|&)\s*(?:commissions?|bonus(?:es)?|variable))\b"
-    r"[\s,;:()/–—-]*){0,5}" + _TOGETHER +
-    r"(?![\s)]*(?:of|is|are|:|=|-|–|—|at|up to|from|between|\s)*[$£€]?\s?\d)", re.I)
+    r"\s*\+?\s*\(?(?:(?:/\s?(?:year|yr)|usd|cad|gbp|eur|aud|annual|annually|annualized|yearly|per year|per annum|a year|"
+    r"in|as|total|target|(?:base|salary|base salary)\s*(?:\+|plus|and|&)\s*(?:commissions?|bonus(?:es)?|variable))"
+    r"(?![a-z])\s*){0,5}" + _TOGETHER +
+    r"(?!\s*(?:package|philosophy|may|also|includes?|consists?)\b)(?!\s*:?\s*uncapped\s*:)"
+    r"(?!(?:\s*\([^()\d]{0,80}\)|\))?\s*(?:(?:of|to|is|are|ranges?|ranging|up|between|from|approximately|about|around|at|"
+    r"[:=~–—-])\s*){1,4}" + _THOUSANDS + ")", re.I)
 # ...or right BEFORE it, with nothing between but the words that join them: a
-# second figure, "base", "with" or "on top of" in between is about something else.
+# second figure, "base", "with" or "includes" in between is about something else.
 _TOGETHER_BEFORE = re.compile(
-    _TOGETHER + r"(?:\s*\([^()\d]{0,80}\))?[\s:,–—-]*(?:(?:of|is|are|ranges?|from|between|at|up to|for|the|this|role|"
-    r"position|job|will be|target|annual|expected|estimated|approximately|around|in|year|one|first|your|usd)\b"
-    r"[\s:,–—-]*){0,12}$", re.I)
+    _TOGETHER + r"(?:\s*\([^()\d]{0,80}\)| including base(?: salary)? (?:and|plus) (?:commissions?|bonus(?:es)?|variable))?"
+    r"[\s~–—-]*(?:(?:of|is|are|ranges?|ranging|from|between|at|up|to|for|the|this|role|position|job|will|be|package|"
+    r"potential|target|targeted|annual|annually|expected|estimated|anticipated|approximately|about|around|roughly|"
+    r"currently|typically|in|year|one|first|your|our|usd)\b[\s~–—-]*){0,12}(?::\s*)?$", re.I)
+# ...unless the figure itself is called the base: "OTE is $120,000 base plus ..."
+_BASE_NEXT = re.compile(r"\s*\(?base\b", re.I)
 
 PERIOD_RE = re.compile(
     r"/\s?(?P<slash>hrs?|hours?|yrs?|years?|mos?|months?|wks?|weeks?|days?)\b|"
@@ -417,8 +426,9 @@ def _called_together(text: str) -> set[tuple]:
             elif any(s <= m.start("n1") < e for s, e in spans):
                 continue                              # half of a range, not a figure of its own
             start = m.start("c1") if g["c1"] else m.start("n1")
-            if _TOGETHER_NEXT.match(text, m.end()) \
-                    or _TOGETHER_BEFORE.search(text[max(0, start - LOOKBACK):start]):
+            if _TOGETHER_NEXT.match(text[m.end():m.end() + AHEAD]) \
+                    or (_TOGETHER_BEFORE.search(text[max(0, start - LOOKBACK):start])
+                        and not _BASE_NEXT.match(text, m.end())):
                 lo = _amount(g["n1"], g["m1"])
                 out.add((lo, _amount(g["n2"], g["m2"]) if rx is RANGE_RE else lo))
     return out
@@ -547,9 +557,9 @@ def _settled(win: dict, cands: list[dict], abroad: bool) -> dict | None:
 # --- what a stored description may keep -----------------------------------
 
 # Everything parse() reads around one figure: the label window before it, and
-# the reject/period window after it (TAIL is the wider of the two).
+# the reject/period/on-target window after it (AHEAD is the widest).
 _BEFORE = LOOKBACK
-_AFTER = max(TAIL, TRAIL_PERIOD + 12)
+_AFTER = max(TAIL, TRAIL_PERIOD + 12, AHEAD)
 
 
 def _money_spans(hay: str) -> list[tuple[int, int]]:

@@ -9744,11 +9744,11 @@
    "Health & Human Services": 406,
    "Higher Education": 159
   },
-  "pay_stated": 1119,
-  "pay_stated_postings": 1285,
+  "pay_stated": 1107,
+  "pay_stated_postings": 1271,
   "pay_source": {
    "ats": 403,
-   "text": 882
+   "text": 868
   },
   "jd_read_postings": 2508,
   "jd_unread_postings": 594
@@ -206343,14 +206343,7 @@
    "location": "Remote - AZ; Remote - CA; Remote - CO",
    "is_us": null,
    "jd_seen": true,
-   "comp": {
-    "min": 350000,
-    "max": 350000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$350,000\u2014$350,000 USD"
-   },
+   "comp": null,
    "url": "https://www.samsara.com/company/careers/roles/7954575?gh_jid=7954575&gh_board=samsara",
    "sector": "Public Works",
    "category": "Fleet & Asset Mgmt",
@@ -206360,8 +206353,8 @@
    "opening_postings": 1,
    "opening_locations": 1,
    "jd_chars": 8649,
-   "comp_floor": 350000,
-   "comp_period": "year"
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "samsara::Enterprise Core Account Executive - Public Sector::e1eeffe9",
@@ -206384,14 +206377,7 @@
    "location": "Remote - US",
    "is_us": true,
    "jd_seen": true,
-   "comp": {
-    "min": 222400,
-    "max": 278000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$222,400\u2014$278,000 USD"
-   },
+   "comp": null,
    "url": "https://www.samsara.com/company/careers/roles/7423809?gh_jid=7423809&gh_board=samsara",
    "sector": "Public Works",
    "category": "Fleet & Asset Mgmt",
@@ -206401,8 +206387,8 @@
    "opening_postings": 1,
    "opening_locations": 1,
    "jd_chars": 6456,
-   "comp_floor": 222400,
-   "comp_period": "year"
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "samsara::Enterprise Core Account Executive - Public Sector (Arizona)::d44d44b2",
@@ -206429,14 +206415,7 @@
    "location": "Remote - AZ",
    "is_us": true,
    "jd_seen": true,
-   "comp": {
-    "min": 222400,
-    "max": 278000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$222,400\u2014$278,000 USD"
-   },
+   "comp": null,
    "url": "https://www.samsara.com/company/careers/roles/8397457?gh_jid=8397457&gh_board=samsara",
    "sector": "Public Works",
    "category": "Fleet & Asset Mgmt",
@@ -206446,8 +206425,8 @@
    "opening_postings": 1,
    "opening_locations": 1,
    "jd_chars": 6445,
-   "comp_floor": 222400,
-   "comp_period": "year"
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "samsara::Enterprise Core Account Executive - Public Sector (Texas)::8ac19df7",
@@ -206474,14 +206453,7 @@
    "location": "Remote - TX",
    "is_us": true,
    "jd_seen": true,
-   "comp": {
-    "min": 222400,
-    "max": 278000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$222,400\u2014$278,000 USD"
-   },
+   "comp": null,
    "url": "https://www.samsara.com/company/careers/roles/8397679?gh_jid=8397679&gh_board=samsara",
    "sector": "Public Works",
    "category": "Fleet & Asset Mgmt",
@@ -206491,8 +206463,8 @@
    "opening_postings": 1,
    "opening_locations": 1,
    "jd_chars": 6443,
-   "comp_floor": 222400,
-   "comp_period": "year"
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "samsara::Enterprise Customer Success Manager - Public Sector::8196a942",
@@ -206515,14 +206487,7 @@
    "location": "Remote - CA; Remote - TX; Remote - WA",
    "is_us": null,
    "jd_seen": true,
-   "comp": {
-    "min": 97877.5,
-    "max": 148050,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$97,877.50\u2014$148,050 USD"
-   },
+   "comp": null,
    "url": "https://www.samsara.com/company/careers/roles/8227725?gh_jid=8227725&gh_board=samsara",
    "sector": "Public Works",
    "category": "Fleet & Asset Mgmt",
@@ -206532,8 +206497,8 @@
    "opening_postings": 1,
    "opening_locations": 1,
    "jd_chars": 9237,
-   "comp_floor": 97877.5,
-   "comp_period": "year"
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "samsara::Enterprise Sales Engineer - Public Sector - West::b6b779a5",
@@ -206556,14 +206521,7 @@
    "location": "Remote - US",
    "is_us": true,
    "jd_seen": true,
-   "comp": {
-    "min": 198050,
-    "max": 233000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$198,050\u2014$233,000 USD"
-   },
+   "comp": null,
    "url": "https://www.samsara.com/company/careers/roles/8353150?gh_jid=8353150&gh_board=samsara",
    "sector": "Public Works",
    "category": "Fleet & Asset Mgmt",
@@ -206573,8 +206531,8 @@
    "opening_postings": 1,
    "opening_locations": 1,
    "jd_chars": 10737,
-   "comp_floor": 198050,
-   "comp_period": "year"
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "samsara::Mid-Market Account Executive - Public Sector (Southwest)::efdb3b21",
@@ -206597,14 +206555,7 @@
    "location": "Remote - AZ; Remote - CO; Remote - NV; Remote - UT",
    "is_us": null,
    "jd_seen": true,
-   "comp": {
-    "min": 152000,
-    "max": 190000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$152,000\u2014$190,000 USD"
-   },
+   "comp": null,
    "url": "https://www.samsara.com/company/careers/roles/8205198?gh_jid=8205198&gh_board=samsara",
    "sector": "Public Works",
    "category": "Fleet & Asset Mgmt",
@@ -206614,8 +206565,8 @@
    "opening_postings": 1,
    "opening_locations": 1,
    "jd_chars": 7843,
-   "comp_floor": 152000,
-   "comp_period": "year"
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "samsara::Public Sector Major Account Executive::4061165e",
@@ -206638,14 +206589,7 @@
    "location": "Remote - AZ; Remote - CA; Remote - NY; Remote - TX",
    "is_us": null,
    "jd_seen": true,
-   "comp": {
-    "min": 350000,
-    "max": 350000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$350,000\u2014$350,000 USD"
-   },
+   "comp": null,
    "url": "https://www.samsara.com/company/careers/roles/8325481?gh_jid=8325481&gh_board=samsara",
    "sector": "Public Works",
    "category": "Fleet & Asset Mgmt",
@@ -206655,8 +206599,8 @@
    "opening_postings": 3,
    "opening_locations": 3,
    "jd_chars": 7951,
-   "comp_floor": 350000,
-   "comp_period": "year"
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "samsara::Public Sector Major Account Executive::ea900783",
@@ -206679,14 +206623,7 @@
    "location": "Remote - CA; Remote - FL; Remote - OH; Remote - TX",
    "is_us": null,
    "jd_seen": true,
-   "comp": {
-    "min": 350000,
-    "max": 350000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$350,000\u2014$350,000 USD"
-   },
+   "comp": null,
    "url": "https://www.samsara.com/company/careers/roles/8325483?gh_jid=8325483&gh_board=samsara",
    "sector": "Public Works",
    "category": "Fleet & Asset Mgmt",
@@ -206696,8 +206633,8 @@
    "opening_postings": 3,
    "opening_locations": 3,
    "jd_chars": 7951,
-   "comp_floor": 350000,
-   "comp_period": "year"
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "samsara::Public Sector Major Account Executive::24085a71",
@@ -206720,14 +206657,7 @@
    "location": "Remote - US",
    "is_us": true,
    "jd_seen": true,
-   "comp": {
-    "min": 350000,
-    "max": 350000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$350,000\u2014$350,000 USD"
-   },
+   "comp": null,
    "url": "https://www.samsara.com/company/careers/roles/7612978?gh_jid=7612978&gh_board=samsara",
    "sector": "Public Works",
    "category": "Fleet & Asset Mgmt",
@@ -206737,8 +206667,8 @@
    "opening_postings": 3,
    "opening_locations": 3,
    "jd_chars": 7912,
-   "comp_floor": 350000,
-   "comp_period": "year"
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "samsara::Sales Engineer, Mid Market - Public Sector::2a0c4b1a",
@@ -206761,14 +206691,7 @@
    "location": "",
    "is_us": null,
    "jd_seen": true,
-   "comp": {
-    "min": 112700,
-    "max": 144900,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$112,700\u2014$144,900 USD"
-   },
+   "comp": null,
    "url": "https://www.samsara.com/company/careers/roles/8036863?gh_jid=8036863&gh_board=samsara",
    "sector": "Public Works",
    "category": "Fleet & Asset Mgmt",
@@ -206778,8 +206701,8 @@
    "opening_postings": 1,
    "opening_locations": 0,
    "jd_chars": 10391,
-   "comp_floor": 112700,
-   "comp_period": "year"
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "samsara::Strategic Customer Success Manager - US Public Sector::b0444de1",
@@ -206802,14 +206725,7 @@
    "location": "",
    "is_us": true,
    "jd_seen": true,
-   "comp": {
-    "min": 111562.5,
-    "max": 150000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$111,562.50\u2014$150,000 USD"
-   },
+   "comp": null,
    "url": "https://www.samsara.com/company/careers/roles/8220469?gh_jid=8220469&gh_board=samsara",
    "sector": "Public Works",
    "category": "Fleet & Asset Mgmt",
@@ -206819,8 +206735,8 @@
    "opening_postings": 1,
    "opening_locations": 0,
    "jd_chars": 9436,
-   "comp_floor": 111562.5,
-   "comp_period": "year"
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "geotab::Government Security Operations Architect::4df14c4d",
@@ -219788,16 +219704,9 @@
    "location": "United States",
    "is_us": true,
    "jd_seen": true,
-   "comp": {
-    "min": 90000,
-    "max": 100000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$90,000 to $100,000"
-   },
-   "comp_floor": 90000,
-   "comp_period": "year",
+   "comp": null,
+   "comp_floor": null,
+   "comp_period": null,
    "posted": "2026-12-03",
    "url": "https://job-boards.greenhouse.io/goguardian/jobs/4733602006",
    "sector": "K-12 Schools",
@@ -219830,16 +219739,9 @@
    "location": "United States",
    "is_us": true,
    "jd_seen": true,
-   "comp": {
-    "min": 90000,
-    "max": 100000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$90,000 to $100,000"
-   },
-   "comp_floor": 90000,
-   "comp_period": "year",
+   "comp": null,
+   "comp_floor": null,
+   "comp_period": null,
    "posted": "2026-11-12",
    "url": "https://job-boards.greenhouse.io/goguardian/jobs/4729226006",
    "sector": "K-12 Schools",
@@ -314184,7 +314086,7 @@
   "unchecked": 122
  },
  "redrawn": {
-  "at": "2026-12-26T01:42:36Z",
+  "at": "2026-12-26T01:55:52Z",
   "inputs": "1ad909abec231f4754b518a9308f616d79f51f0906f6434e602dffb12e3b5307"
  }
 }

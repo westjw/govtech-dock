@@ -1813,5 +1813,22 @@
       "data/jd/",
       "scripts/page_ad.py"
     ]
+  },
+  {
+    "id": "co-pay-field-holds-on-target-pay",
+    "area": "companies",
+    "topic": "process",
+    "kind": "pile",
+    "count": 5,
+    "status": "open",
+    "subject": "Five roles show on-target pay as base pay, from the pay field the employer filled in",
+    "says": "The ad calls the figure on-target earnings or total compensation, but the job board's own pay field (comp source 'ats') carries it bare, so the board shows it as pay: Rec (Enterprise Account Executive), Clearview AI (three roles) and Pathify (Sales Account Manager, SMB). A figure read from an ad's text is refused since 2026-12-25 (salary._called_together); a pay field is published as given.",
+    "next": "The owner decides whether a pay field is taken off when the ad itself calls the same figure on-target or total. If so, an agent applies salary._called_together where the crawl takes a board's pay field and the ad is on file, with a selftest case.",
+    "filed_by": "agent:paylocity-links-2026-12-25",
+    "filed_on": "2026-12-25",
+    "evidence": [
+      "scripts/salary.py",
+      "scripts/build_board.py"
+    ]
   }
 ]

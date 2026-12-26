@@ -890,10 +890,12 @@ def posting_id(company_id: str, title: str, url: str | None, location: str) -> s
     return f"{opening_id(company_id, title)}::{posting_disc(url, location)}"
 
 
-def kept_ids(cid: str, jobs: list, was: dict) -> dict:
+def kept_ids(cid: str, jobs: list, was: dict, ever=()) -> dict:
     """{id(row): posting id} for the rows whose link is not what their id is
-    hashed from (`_id_url`, ats.fetch_paylocity). `was` is {id: url} of last
-    night's board and the roles waiting to be read.
+    hashed from (`_id_url`, ats.fetch_paylocity). `was` is {id: url} as last seen
+    (last_links), `ever` the ids first snapped since LINKS_MOVED: a board that does not
+    answer publishes no rows, and one such night must not make us forget which
+    job had which id (second blind review, 2026-12-25).
 
     SEVERAL JOBS, ONE TITLE, ONE PLACE: the board's address gives them all one
     id, and one of them can have it. AN OPEN JOB NEVER CHANGES ID (blind review,
@@ -918,11 +920,29 @@ def kept_ids(cid: str, jobs: list, was: dict) -> dict:
         shared = posting_id(cid, title, board, loc)
         own = {id(j): posting_id(cid, title, j["url"], loc) for j in rows}
         out.update(own)
-        free = [j for j in rows if own[id(j)] not in was]
+        free = [j for j in rows if own[id(j)] not in was and own[id(j)] not in ever]
         holder = [j for j in free if shared in was and job(was[shared]) == job(j["url"])]
         if free and shared not in plainly:
             num = lambda j: (len(str(job(j["url"]))), str(job(j["url"])))            # noqa: E731
             out[id((holder or sorted(free, key=num))[0])] = shared
+    return out
+
+
+# the night Paylocity's rows took links of their own. An id first snapped before it
+# was hashed from an address the board stated then, and says nothing of who has which
+# id now: counted, it moved one of the 148 roles on the board (measured 2026-12-25).
+LINKS_MOVED = "2026-12-25"
+
+
+def last_links(cache: dict, notes: list, board: list) -> dict:
+    """{posting id: the link it last had}: last night's board, else the roles
+    waiting to be read, else the latest page an ad was read from (jd_cache)."""
+    out: dict = {}
+    read = [(str(e.get("read_on") or ""), url.split("#", 1)[0], e) for url, e in (cache or {}).items()
+            if isinstance(e, dict) and ats.paylocity_job(url.split("#", 1)[0])]
+    for _on, url, e in sorted(read, key=lambda r: r[:2]):
+        out.update((i, url) for i in e.get("ids") or () if isinstance(i, str))
+    out.update((r["id"], r.get("url")) for r in [*notes, *board] if r.get("id"))
     return out
 
 
@@ -1217,6 +1237,19 @@ def shared_addresses(c: dict, jobs: list) -> set:
     return {u for u, titles in titles_at.items() if len(titles) > 1 or jd_store.at(u) in own}
 
 
+def read_cache() -> dict:
+    """data/jd_cache.json, read once ({} where it will not read)."""
+    global _JD_CACHE
+    if _JD_CACHE is None:
+        try:
+            _JD_CACHE = json.loads((DATA / "jd_cache.json").read_text())
+        except (OSError, json.JSONDecodeError):
+            _JD_CACHE = {}
+        if not isinstance(_JD_CACHE, dict):
+            _JD_CACHE = {}
+    return _JD_CACHE
+
+
 def jd_backfilled(row: dict, url: str, rid: str | None = None, shared: bool = False) -> dict:
     """`row`, with a cached description filled in if it has none of its own.
 
@@ -1227,20 +1260,13 @@ def jd_backfilled(row: dict, url: str, rid: str | None = None, shared: bool = Fa
     only the postings it was made for (`ids`). It used to reach every posting
     there, so a job that opened beside another was published with the other's
     pay until it was read itself (blind review, 2026-12-24)."""
-    global _JD_CACHE
-    if _JD_CACHE is None:
-        try:
-            _JD_CACHE = json.loads((DATA / "jd_cache.json").read_text())
-        except (OSError, json.JSONDecodeError):
-            _JD_CACHE = {}
-        if not isinstance(_JD_CACHE, dict):
-            _JD_CACHE = {}
+    cache = read_cache()
     jd = row.get("jd")
     if isinstance(jd, str) and jd.strip():
         return row
-    hit = _JD_CACHE.get(f"{url}#{rid}") if rid else None
+    hit = cache.get(f"{url}#{rid}") if rid else None
     if not hit:
-        hit = _JD_CACHE.get(url)
+        hit = cache.get(url)
         if shared and not (isinstance(hit, dict) and rid in (hit.get("ids") or ())):
             hit = None
     # THE CACHE HOLDS PAY EXCERPTS, NOT ADS (salary.pay_excerpt, 2026-10-08):
@@ -4162,7 +4188,9 @@ def main() -> int:
     # {company id: postings its board listed on that board} (listed_last_night)
     had = listed_last_night(prev_board)
     # {posting id: the link it had} last night, waiting roles too (kept_ids)
-    last_url = {r["id"]: r.get("url") for r in [*prev_let, *prev_notes, *(prev_board.get("postings") or [])] if r.get("id")}
+    last_url = last_links(read_cache(), prev_let + prev_notes, prev_board.get("postings") or [])
+    snapped = history_first_seen()
+    snapped_own = {i for i, day in snapped[0].items() if day >= LINKS_MOVED}
 
     fetched = []
     with cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
@@ -4445,7 +4473,7 @@ def main() -> int:
                 if isinstance(t, str) and t == t.strip() and isinstance(jd, str) and jd:
                     opening_ad.setdefault(opening_id(c["id"], t), jd)
         no_ones = shared_addresses(c, jobs)
-        kept = kept_ids(c["id"], jobs, last_url)
+        kept = kept_ids(c["id"], jobs, last_url, snapped_own)
         for j in jobs:
             title = (j.get("title") or "").strip()
             if roles.not_a_listing(title, c.get("name")):
@@ -4667,7 +4695,7 @@ def main() -> int:
     # rule 7 (carry_waited_since). A NOTE set aside tonight is dated by the board (the
     # earliest night it read the row, first_read), the snapshots, the notes and `let_in`,
     # so a role that showed until tonight waits under the date it was first seen.
-    nights, read_from = history_first_seen()
+    nights, read_from = snapped
     on_board = prev_board.get("postings") or []
     # (`boards`: the same job link under a new id keeps its dates, same_link)
     boards = board_addresses(companies)

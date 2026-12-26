@@ -347,12 +347,16 @@ def at(url) -> str:
     return re.sub(r"\A(?:https?://)?(?:www\.)?", "", str(url or "").strip(), flags=re.I).rstrip("/")
 
 
-def _another_job(key: str, url: str) -> bool:
+# ats._PAYLOCITY_JOB again, not imported: this file runs with the standard library
+# alone after a rebase (settle), where ats's own imports may not be there
+_PAYLOCITY_JOB = re.compile(r"https://recruiting\.paylocity\.com/recruiting/jobs/details/(\d+)/?(?:[?#].*)?", re.I)
+
+
+def _another_job(key: str, url) -> bool:
     """Do an ad's key and a posting's address each name a Paylocity job, and not
     the same one?"""
-    import ats                                              # noqa: E402 - ats is heavy, and only this asks it
-    a, b = ats.paylocity_job(key.split("#", 1)[0]), ats.paylocity_job(url)
-    return bool(a and b and a != b)
+    a, b = (_PAYLOCITY_JOB.fullmatch(x.strip()) if isinstance(x, str) else None for x in (key, url))
+    return bool(a and b and a.group(1) != b.group(1))
 
 
 def hand_over(old: dict[str, dict], postings: list, keys=()) -> tuple[dict[str, dict], int]:

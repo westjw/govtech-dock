@@ -2450,7 +2450,7 @@ def fetch_paylocity(ref: str) -> list[dict]:
         data = json.loads(m.group(1))
     except json.JSONDecodeError as exc:
         raise AtsError(f"paylocity pageData did not parse: {exc}") from exc
-    out = []
+    out, seen = [], set()
     for j in data.get("Jobs", []) or []:
         title = (j.get("JobTitle") or "").strip()
         if not title:
@@ -2470,6 +2470,9 @@ def fetch_paylocity(ref: str) -> list[dict]:
         if row["jd"]:
             row["_jd_is_teaser"] = True
         if num:
+            if row["url"] in seen:
+                continue                          # one job listed twice is one job
+            seen.add(row["url"])
             row["_id_url"] = ref
         out.append(row)
     return out
