@@ -332,17 +332,30 @@ def served(path: str, params: bool = True) -> str:
 # is not one.
 _CHALLENGE_PAGE = re.compile(r"window\._cf_chl_opt\b|/\.well-known/sgcaptcha\b|\bsgcaptcha\b|"
                              r"\bcf-browser-verification\b|"
-                             r"<title>\s*Attention Required! \| Cloudflare\s*</title>", re.I)
+                             r"<title>\s*Attention Required! \| Cloudflare\s*</title>|"
+                             # OTHER VENDORS' CHALLENGE PAGES (2026-12-26, "comply with cloudflare"):
+                             # Imperva/Incapsula's, PerimeterX's, DataDome's, Sucuri's and DDoS-Guard's
+                             # own markers - the page they serve in place of the site (Incapsula's
+                             # challenge frame, not the script it adds to ordinary pages), never a
+                             # script tag an ordinary protected page also carries
+                             r"_Incapsula_Resource\?CWUDNSAI=|Incapsula incident ID|\bpx-captcha\b|"
+                             r"geo\.captcha-delivery\.com|\bsucuri_cloudproxy_js\b|"
+                             r"<title>\s*(?:DDoS-Guard|Pardon Our Interruption)\s*</title>", re.I)
 MAX_REDIRECTS = 10
 
 
 def challenge(status, headers, body: str = "") -> str | None:
     """What makes this answer a challenge - "cf-mitigated: challenge",
-    "SiteGround's sgcaptcha", "a known challenge page" - or None."""
+    "x-amzn-waf-action: challenge", "SiteGround's sgcaptcha", "a known
+    challenge page" - or None."""
     h = {str(k).lower(): str(v) for k, v in (dict(headers or {})).items()}
     said = h.get("cf-mitigated", "").strip()
     if said:
         return f"cf-mitigated: {said[:40]}"
+    # AWS WAF's challenge or CAPTCHA (a 202 or 405 with this header): its own word (2026-12-26)
+    waf = h.get("x-amzn-waf-action", "").strip().lower()
+    if waf in ("challenge", "captcha"):
+        return f"x-amzn-waf-action: {waf}"
     if status == 202 and ("sgcaptcha" in " ".join(h.values()).lower()
                           or "sgcaptcha" in (body or "")[:65536].lower()):
         return "SiteGround's sgcaptcha"

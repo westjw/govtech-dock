@@ -967,8 +967,11 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     answering 403, a challenge, or a 429 again after its hold (a 401, 404,
     410 or any other 4xx but 403 and 429 is no rules: the owner's Ashby
     ruling, 2026-12-25, "yes keep ashby"); any challenge (`robots.challenge`:
-    a cf-mitigated header at any status, SiteGround's 202 sgcaptcha, a known
-    challenge page; in a browser also a challenge title,
+    a cf-mitigated header at any status, AWS WAF's `x-amzn-waf-action:
+    challenge|captcha`, SiteGround's 202 sgcaptcha, a known challenge page -
+    Cloudflare's, Imperva's challenge frame, PerimeterX's, DataDome's, Sucuri's,
+    DDoS-Guard's, since 2026-12-26; fetch_logos' bot wall and discover_ats'
+    bot-check page are noted refused too; in a browser also a challenge title,
     `render_fetch.CHALLENGE_TITLE`, and a 401/403 to any request but an
     image, media or font, `render_fetch.PASSIVE_KINDS`, since 2026-12-25). `ats.note_refused` keeps the host under `ats.refusal_key` (lower
     case, no port, no trailing dot, no leading 'www.': the www/apex twin and
@@ -994,15 +997,35 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     kept apart in `_SEEDED`, never written back into a job's file): on GitHub
     from every ledger entry younger than `ats.REFUSED_FOR` (20 h); OFF GITHUB
     from every entry within `refusals_ledger.KEEP_DAYS` (14 days), origin/main's
-    beside the working tree's (no fetch is made: a person fetches first), and
+    beside the working tree's (no fetch is made: a person fetches first -
+    README's Quickstart and every slash command start with `git pull
+    --ff-only`), and
     from the board's records whatever their age (`scripts/refusal_records.py`
     `board_refusals`: board.json unreadable refusals, refusing hiring notes,
-    link_health, the scrub's resting tries, the profile reader's pages, the
+    link_health, the scrub's tries whatever their rest (a try filed "robots" -
+    a path Disallow or a robots.txt error - refuses its host here, stricter
+    than the crawler's own reading, and /crawler says so), the profile reader's
+    pages, the
     logo log, the supplier check, the Blocked boards queue where its note says
     a refusal, blocked_sources), records that will not read failing closed
-    (`RefusalsUnread`); and off GitHub `ats.mac_refused` refuses every Workday
-    host while `workday_snapshot.PAUSED` holds, and ats.rippling.com and
-    jobs.gusto.com. `admin.desk_refusal` reads the same. A board sweep's
+    (`RefusalsUnread`); and off GitHub `ats.mac_refused` refuses Workday's
+    job-board hosts (*.myworkdayjobs.com, *.myworkdaysite.com) while
+    `workday_snapshot.PAUSED` holds, and ats.rippling.com and jobs.gusto.com.
+    HAND RUNS ON ONE MACHINE SHARE ONE FILE (2026-12-26): off GitHub, with no
+    `GOVTECH_DOCK_REFUSED_HOSTS` set, ats reads and writes
+    `ats.HAND_RUN_REFUSALS` (`$XDG_CACHE_HOME` or `~/.cache`, then
+    `govtech-dock/refused-hosts.json`, outside the checkout), pruned to
+    `ats.REFUSED_FOR` on every write - never on GitHub, never in the suite
+    (`GOVTECH_DOCK_SELFTEST_NO_SEED`). `admin.desk_refusal` reads the same.
+    A LEDGER CHANGED ON BOTH SIDES OF A REBASE IS SETTLED HOST BY HOST
+    (2026-12-26): `merge_data.merge_text` hands `data/refusals/*.json` to
+    `refusals_ledger.union_text` (every host, the newest "at", past KEEP_DAYS
+    dropped), so a workflow's push neither crashes nor stops on it. THE SLASH
+    COMMANDS READ ONLY THROUGH THE CRAWLER (2026-12-26): `.claude/commands/`
+    may tell a session to run `discover_ats.py`, `add_company.py` or
+    `refresh.py`, never to open a company's site, careers page or job board
+    with WebFetch, curl or a browser, and each starts with `git pull
+    --ff-only` (`check_the_slash_commands_read_only_through_the_crawler`). A board sweep's
     machines run one at a time and each folds in the earlier machines'
     refusals before it reads (`--seed-job`), failing closed. /crawler states
     those 20 hours. After them a later GitHub job may ask once more the same

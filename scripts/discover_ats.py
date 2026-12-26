@@ -462,6 +462,9 @@ def get(url: str) -> Fetch:
     # inside a Turnstile widget on its contact form. Only a small body that is
     # *mostly* the challenge counts.
     if len(body) < 2048 and BLOCK_PAT.search(body):
+        # a bot-check page is the site refusing the crawler (2026-12-26,
+        # "comply with cloudflare"): noted as find_site_boards.land notes it
+        ats._note_seen(str(r.url), "a bot-check page, served as HTTP 200")
         return Fetch(status=r.status_code, url=str(r.url), outcome="blocked")
     if r.status_code == 404:
         return Fetch(status=404, url=str(r.url), outcome="notfound")

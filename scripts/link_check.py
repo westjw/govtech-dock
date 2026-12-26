@@ -58,8 +58,10 @@ another door. A liveness check was exempt from robots.txt; it is not any
 more: each link is walked through ats._page, robots.txt asked before every
 hop is sent. A link robots.txt refuses is `unread` with why "robots.txt asks
 us not to" (ROBOTS_REFUSED), and one the site refused in any other way with no
-status to show for it - robots.txt itself answering 401/403/429 or a challenge,
-a challenge at any status, a host the run already holds refused - with why
+status to show for it - robots.txt itself answering 403, a challenge, or a 429
+again after its wait (a robots.txt 401 or 404 is no rules, RFC 9309's
+"unavailable": the owner's Ashby ruling, 2026-12-26), a challenge at any
+status, a host the run already holds refused - with why
 "refused" (REFUSED): both are refusals in their pile, never "no answer" and
 never a dead site. A refused link (those, a 401/403/429, or a connection the
 site hung up) is never asked again over plain http or at its other spelling:

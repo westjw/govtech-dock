@@ -98649,6 +98649,49 @@ def check_the_small_readers_ask_robots_first() -> int:
     return errors
 
 
+def check_the_slash_commands_read_only_through_the_crawler() -> int:
+    """The repository's slash commands (.claude/commands/, which README tells a
+    person to run in a Claude Code session on their own machine) send no
+    request around the crawler: each one that reads a site or a job board
+    says to read it only through the repo's scripts - which ask robots.txt,
+    honour the ledger and the board's records, send the crawler's one
+    User-Agent and nothing to Workday, Rippling or Gusto from the Mac - and
+    never with WebFetch, curl or a browser, and says to pull main first, so
+    the ledger is main's (2026-12-26, the owner: "comply with cloudflare";
+    Cloudflare's review: "Do not retry refused targets from another machine
+    or network"). FAILS on a command that tells a session to fetch, probe or
+    confirm a site or an API itself, or that lacks the rule."""
+    errors = 0
+    folder = ROOT / ".claude" / "commands"
+    cmds = sorted(folder.glob("*.md")) if folder.is_dir() else []
+    if not cmds:
+        return fail(".claude/commands/ holds no command: this check reads nothing")
+    told = re.compile(r"fetch the careers page|probe the matching|probe (?:its|their|the) (?:public )?api|"
+                      r"confirm the public api|check the careers page source|its own site plus|"
+                      r"search its html|open (?:the|their|its) careers page|curl https?://", re.I)
+    reads = re.compile(r"refresh\.py|discover_ats\.py|add_company\.py|careers|job board|ats", re.I)
+    for f in cmds:
+        text = f.read_text()
+        flat = " ".join(text.split())
+        m = told.search(flat)
+        if m:
+            errors += fail(f".claude/commands/{f.name} tells a session to {m.group(0)!r} itself: a request around "
+                           f"robots.txt, the ledger and the crawler's User-Agent")
+        if not reads.search(flat):
+            continue
+        if not re.search(r"never open .{0,80}?with WebFetch, curl, a browser", flat):
+            errors += fail(f".claude/commands/{f.name} reads sites but does not say never to open one with "
+                           f"WebFetch, curl or a browser")
+        if "git pull --ff-only" not in flat:
+            errors += fail(f".claude/commands/{f.name} reads sites but does not pull main first, so a stale "
+                           f"checkout's ledger is honoured, not main's")
+    readme = (ROOT / "README.md").read_text()
+    for f in cmds:
+        if f"/{f.stem}" not in readme:
+            errors += fail(f"README.md does not list /{f.stem}")
+    return errors
+
+
 def check_a_refused_target_is_not_asked_from_the_mac() -> int:
     """The desk's blocked retry and the Mac's Workday read ask nothing (owner,
     2026-12-25: "comply with cloudflare, pause the mac workday read until we
@@ -141320,9 +141363,13 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "https and at any port; a different host name, such as jobs.example.com, is a different site, and a "
              "refusal from one does not cover the other", "a site is a host name (ats.refusal_key)"),
             ("It paces its plain requests (all but the headless browser's, below): each crawling program starts "
-             "its requests to one site at least half a second apart, longer where a site has asked for it, and "
-             "the boards Workday hosts share one pace",
+             "its requests to one site at least half a second apart, longer where a site's 429 has asked for it "
+             "(below) and 30 seconds apart on Jobvite's feed host, and the boards Workday hosts share one pace",
              "one process's requests to one site start ats.HOST_PAUSE apart, Workday's tenants at one gate"),
+            ("It does not read a Crawl-delay line, which RFC 9309 does not define",
+             "robots.parse keeps no Crawl-delay (2026-12-26: the page said 'longer where a site has asked')"),
+            ("following RFC 9309 except where it is stricter: RFC 9309 would let a crawler in after a 403 or a "
+             "429, and this one does not", "robots.py is stricter than RFC 9309 on a 403 and a 429"),
             ("Jobs that run at the same time keep their paces apart", "the pace is a process's, not every job's"),
             ("wait out the Retry-After the site sends (15 seconds where it sends none), up to five minutes",
              "a 429's Retry-After is honoured (ats.RATE_LIMIT_PAUSE where it names none) up to ats.HOLD_MAX"),
@@ -141337,7 +141384,8 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             ("Another job, running at the same time, does not know of the wait",
              "a hold is not shared across jobs"),
             ("A site refuses the crawler when it answers 401 or 403, when it shows a challenge or CAPTCHA the "
-             "crawler recognises (Cloudflare's, SiteGround's or another known challenge page) at any status, "
+             "crawler recognises (Cloudflare's, SiteGround's, AWS WAF's, or another known challenge page: "
+             "Imperva's, PerimeterX's, DataDome's, Sucuri's or DDoS-Guard's) at any status, "
              "when it answers 429 again once its wait has passed or asks for a wait longer than five minutes, or "
              "when its robots.txt answers 403, a challenge or a 429 again (above)",
              "what a refusal is, as ats and robots.py read it"),
@@ -141366,9 +141414,11 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             ("Once those 20 hours have passed (or, for a refusal that stayed with its job, once that job has "
              "ended), a later GitHub Actions job may ask the site again, in the same way",
              "after ats.REFUSED_FOR a later job may ask the same way"),
-            ("It never solves a challenge. While a refusal holds, it tries no other way in: no other address or "
-             "endpoint on that host name, no other form of its address, and not the headless browser",
-             "no other address form, endpoint or browser is tried"),
+            ("It never tries to get past a challenge it recognises; a challenge it does not recognise is read like "
+             "any other page (in the headless browser, that page's own scripts run). While a refusal holds, it "
+             "tries no other way in: no other address or endpoint on that host name, no other form of its "
+             "address, and not the headless browser",
+             "no other address form, endpoint or browser is tried; an unrecognised challenge is said plainly"),
             ("A run on another machine leaves the site alone as far as that machine's copy of the records reaches",
              "a run elsewhere honours only what its copy of the records holds"),
             ("Run by hand, off GitHub, it reads the person's copy of the repository: the ledger's entries from the "
@@ -141379,7 +141429,19 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             ("It sends nothing to Workday's job-board hosts (that read is paused until Cloudflare authorizes the "
              "crawler), nor to Rippling's or Gusto's hosted boards (ats.rippling.com, jobs.gusto.com)",
              "a hand run asks no Workday, Rippling or Gusto host (ats.mac_refused)"),
+            ("It is stricter in one place: a site where the weekly conference scrub found robots.txt closing the "
+             "address it asked for, or answering with an error, a hand run leaves alone entirely",
+             "a scrub try filed 'robots' refuses its host on a hand run (refusal_records.SCRUB_TURNED)"),
             ("A hand run's own refusals do not reach the ledger", "a hand run's refusals reach no ledger"),
+            ("Programs run by hand on one machine share the refusals they meet: a site one of them was refused "
+             "is asked by none of the others for 20 hours", "hand-runs share ats.HAND_RUN_REFUSALS"),
+            ("The project's slash commands, which a person may run in a Claude Code session, tell that session "
+             "to read sites and job boards only through these same programs, never with its own fetch tools",
+             "the slash commands read only through the crawler (.claude/commands/)"),
+            ("robots.txt is read per origin (scheme, host name and port), as RFC 9309 says, so put it in the "
+             "robots.txt of every host name you serve", "robots.txt is asked per origin (robots.verdict's cache)"),
+            ("OpenStreetMap's public geocoder (Nominatim), only when a person runs that program by hand",
+             "the geocoder the crawler's code asks (geocode_cities.py)"),
             ("The board does not take a refused site's pages from a person's browser instead: the work lists its "
              "admin desk hands its capture extension leave such sites out, and its page capture, by which a "
              "person saves a page from their own browser, refuses a page from such a site and keeps nothing of "
@@ -141415,6 +141477,8 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
         if need not in flat:
             errors += fail(f"/crawler does not say {why} ({need!r})")
     for bad in (r"robots\.txt first", r"\bMac\b", r"owner's machine", r"another way round", r"solves challenges",
+                # (2026-12-26: an unrecognised challenge is drawn like a page; Crawl-delay is not read)
+                r"It never solves a challenge", r"longer where a site has asked for it",
                 # (2026-12-25, the page's second review: none of these is what the code does - a robots.txt
                 # Disallow refuses an address, never the site; a Retry-After is waited out only to HOLD_MAX;
                 # every browser reader sends render_fetch.UA; a refusal is keyed by host, so another API on
@@ -141461,6 +141525,13 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     if ats.PROBE_WAIT != 30.0:
         errors += fail(f"ats.PROBE_WAIT is {ats.PROBE_WAIT:g} s, but /crawler says the others wait at most half "
                        f"a minute for the one request after a hold")
+    import refusal_records
+    if "robots" not in refusal_records.SCRUB_TURNED:
+        errors += fail("refusal_records.SCRUB_TURNED no longer holds 'robots', but /crawler says a hand run leaves "
+                       "alone a site where the conference scrub found robots.txt closing an address")
+    if ats._GATE_PAUSES != {"app.jobvite.com": 30.0}:
+        errors += fail(f"ats._GATE_PAUSES is {ats._GATE_PAUSES}, but /crawler names one longer pace, 30 seconds on "
+                       f"Jobvite's feed host")
     if robots.MAX_REDIRECTS != 10:
         errors += fail(f"robots.MAX_REDIRECTS is {robots.MAX_REDIRECTS}, but /crawler says robots.txt's redirects "
                        f"are followed at most ten hops")
@@ -141966,7 +142037,13 @@ def check_a_challenge_is_never_read_as_content() -> int:
                 ("SiteGround's 202, in its body", 202, {},
                  '<meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/?r=%2Fjobs">', lambda u: ats._get(u)),
                 ("a known challenge page at 200", 200, {"Content-Type": "text/html"},
-                 "<html><script>window._cf_chl_opt={cvId: '3'};</script></html>", lambda u: ats._get(u)))):
+                 "<html><script>window._cf_chl_opt={cvId: '3'};</script></html>", lambda u: ats._get(u)),
+                # (other vendors' challenges, 2026-12-26: AWS WAF's header, Incapsula's challenge frame)
+                ("AWS WAF's challenge, by its header", 202, {"x-amzn-waf-action": "challenge"}, "",
+                 lambda u: ats._get(u)),
+                ("another vendor's challenge page at 200", 200, {"Content-Type": "text/html"},
+                 '<iframe id="main-iframe" src="/_Incapsula_Resource?CWUDNSAI=9&xinfo=1"></iframe>',
+                 lambda u: ats._get(u)))):
             host = f"c{n}.{_CFR}"
             url = f"https://{host}/api/jobs"
             with _CfrNet(tmp / f"c{n}.json", {url: (status, body, headers)}) as net:
@@ -141987,12 +142064,18 @@ def check_a_challenge_is_never_read_as_content() -> int:
                 if len(net.sent) != n_sent:
                     errors += fail(f"{why}: the host that answered a challenge was asked again: "
                                    f"{net.sent[n_sent:]}")
-        # NOT a challenge: a page that loads Cloudflare's own scripts, a plain 202
+        # NOT a challenge: a page that loads Cloudflare's own scripts, a plain 202, a page Incapsula
+        # protects that carries only the script it adds to ordinary pages
         with _CfrNet(tmp / "plain.json", {f"https://ok.{_CFR}/p": (200, '<script src="/cdn-cgi/challenge-platform/'
                                                                           'scripts/jsd/main.js"></script>Jobs', {}),
-                                          f"https://ok.{_CFR}/q": (202, "", {})}):
+                                          f"https://ok.{_CFR}/q": (202, "", {}),
+                                          f"https://ok.{_CFR}/r": (200, '<script src="/_Incapsula_Resource?'
+                                                                          'SWJIYLWA=5074a7"></script>Jobs', {})}):
             got, exc = _cfr_raised(lambda: ats._get(f"https://ok.{_CFR}/p"))
             _cfr_raised(lambda: ats._get(f"https://ok.{_CFR}/q"))
+            got_r, _ = _cfr_raised(lambda: ats._get(f"https://ok.{_CFR}/r"))
+            if got_r is None:
+                errors += fail("a page Incapsula protects, carrying only its ordinary script, was read as a challenge")
             if got is None or ats.refused_host(f"ok.{_CFR}"):
                 errors += fail(f"a page that only loads Cloudflare's scripts, or a 202 that is no challenge, was "
                                f"read as a challenge: {exc!r}")
@@ -142000,6 +142083,41 @@ def check_a_challenge_is_never_read_as_content() -> int:
         if not callable(getattr(ats, "_rippling_not_challenged", None)) or "robots.challenge(" not in \
                 inspect.getsource(ats._rippling_not_challenged):
             errors += fail("Rippling's challenge rule is not the shared one (robots.challenge)")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_challenge_page_the_logo_and_board_readers_meet_refuses_the_host() -> int:
+    """fetch_logos reads a known challenge page by its title (DDoS-Guard's, a
+    "Checking your browser" page) or the tiny challenge shell as "bot wall, not
+    the site", and discover_ats reads a small bot-check page served as 200 as
+    "blocked": each now notes the host refused for the job, as every other
+    refusal is, so no later step or job asks it again (2026-12-26, "comply with
+    cloudflare": a challenge is a refusal). FAILS if either leaves the host
+    unrefused."""
+    import ats
+    import discover_ats
+    import fetch_logos
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        for n, wall in enumerate(("<html><head><title>Checking your browser before accessing</title></head><body>"
+                                  + "x" * 2000 + "</body></html>",
+                                  '<html><head><link rel="icon" href="data:;"></head><body></body></html>')):
+            site = f"https://logo{n}.{_CFR}/"
+            with _CfrNet(tmp / f"logo{n}.json", {site: (200, wall, {"Content-Type": "text/html"})}):
+                got = fetch_logos.fetch_one((f"logo-co-{n}", site, "Logo Co", False))
+                if "bot wall" not in str(got.get("note")) or not ats.refused_host(site):
+                    errors += fail(f"fetch_logos met a challenge page ({n}) and did not leave the host alone: "
+                                   f"{got.get('note')!r}, refused: {ats.refused_host(site)!r}")
+        url = f"https://find.{_CFR}/careers"
+        with _CfrNet(tmp / "find.json", {url: (200, "<html><title>Just a moment...</title>Checking your browser",
+                                               {"Content-Type": "text/html"})}):
+            got = discover_ats.get(url)
+            if got.outcome != "blocked" or not ats.refused_host(url):
+                errors += fail(f"discover_ats met a bot-check page and did not leave the host alone: "
+                               f"{got.outcome}, refused: {ats.refused_host(url)!r}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return errors
@@ -142816,6 +142934,95 @@ def check_a_refusals_ledger_holds_hosts_and_short_reasons_only() -> int:
     return errors
 
 
+def check_a_ledger_changed_on_both_sides_of_a_rebase_is_settled_by_host() -> int:
+    """A ledger file of refusals that main and the job both changed is settled
+    by host, the newest time kept, entries past KEEP_DAYS dropped - never by
+    the file's name (data/refusals/news.json is not news.json, whose merge is
+    by company) and never stopping the push (2026-12-26, "comply with
+    cloudflare"): each job's take step stages main's ledger, so a run whose
+    checkout was behind main, rebased onto a main that changed another
+    workflow's ledger again, conflicts on it. Driven as the workflows push:
+    `git pull --rebase origin main || (python scripts/merge_decisions.py
+    --resolve && GIT_EDITOR=true git rebase --continue)` in a clone of a
+    throwaway origin. FAILS on a push that stops, a refusal either side held
+    that is lost, an older time kept over a newer, or a file that would not
+    pass refusals_ledger --check."""
+    import merge_data
+    import refusals_ledger
+    errors = 0
+    now = dt.datetime.now(dt.timezone.utc)
+    at = lambda hours: (now - dt.timedelta(hours=hours)).isoformat(timespec="seconds")   # noqa: E731
+    doc = lambda **hosts: json.dumps({"hosts": {k.replace("_", "."): {"why": w, "at": a}       # noqa: E731
+                                                for k, (w, a) in hosts.items()}}, indent=1, sort_keys=True) + "\n"
+    base = doc(old_invalid=("HTTP 403", at(30)))
+    ours = doc(old_invalid=("HTTP 403", at(2)), mine_invalid=("a challenge", at(1)))
+    theirs = doc(old_invalid=("HTTP 403", at(5)), main_invalid=("HTTP 401", at(3)),
+                 gone_invalid=("HTTP 403", at(24 * (refusals_ledger.KEEP_DAYS + 1))))
+    for path in ("data/refusals/news.json", "data/refusals/refresh.json"):
+        text, conflicts = merge_data.merge_text(path, base, ours, theirs)
+        got = (json.loads(text or "{}").get("hosts") or {}) if not conflicts else {}
+        if conflicts or set(got) != {"old.invalid", "mine.invalid", "main.invalid"}:
+            errors += fail(f"{path}, changed on both sides: settled to {sorted(got)} with {conflicts[:1]}; every "
+                           f"host either side holds is kept, and one past KEEP_DAYS is dropped")
+        elif got["old.invalid"]["at"] != at(2):
+            errors += fail(f"{path}: the older time of a host both sides hold was kept, not the newer")
+        bad = refusals_ledger.file_problems(path, json.loads(text or "{}"))
+        if bad:
+            errors += fail(f"{path}: the settled ledger would not pass --check: {bad[0]}")
+
+    bash = shutil.which("bash")
+    if not bash or not shutil.which("git"):
+        return errors + fail("bash or git is missing here")
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-ledger-rebase-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        shim = tmp / "bin"
+        shim.mkdir()
+        (shim / "python").write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+        (shim / "python").chmod(0o755)
+        origin = tmp / "origin.git"
+        _git(tmp, "init", "-q", "--bare", "-b", "main", str(origin))
+        seed = _git_repo(tmp / "seed")
+        (seed / "data" / "refusals").mkdir(parents=True)
+        (seed / "scripts").mkdir()
+        for f in ("merge_decisions.py", "merge_data.py", "journal.py", "jd_store.py", "ad_contacts.py",
+                  "privacy.py", "brand.py", "refusals_ledger.py"):
+            shutil.copy2(ROOT / "scripts" / f, seed / "scripts" / f)
+        shutil.copy2(ROOT / "data" / "brand.json", seed / "data" / "brand.json")
+        (seed / ".gitignore").write_text("__pycache__/\n")
+        (seed / "data" / "refusals" / "news.json").write_text(base)
+        _git(seed, "add", "-A")
+        _git(seed, "commit", "-q", "-m", "the job's checkout")
+        _git(seed, "push", "-q", str(origin), "main")
+        runner = tmp / "runner"
+        _git(tmp, "clone", "-q", str(origin), str(runner))
+        for k, v in (("user.name", "selftest"), ("user.email", "selftest@localhost"), ("commit.gpgsign", "false")):
+            _git(runner, "config", k, v)
+        # main moves on: news.yml folds its refusals in twice while the job runs
+        (seed / "data" / "refusals" / "news.json").write_text(theirs)
+        _git(seed, "commit", "-qam", "news: a sweep")
+        _git(seed, "push", "-q", str(origin), "main")
+        # the job took main's ledger when it started (here: its own copy of it), and commits it
+        (runner / "data" / "refusals" / "news.json").write_text(ours)
+        _git(runner, "commit", "-qam", "chore: daily hiring refresh")
+        r = subprocess.run([bash, "-c", "set -e\ngit pull -q --rebase origin main \\\n"
+                            "  || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)\n"
+                            "git push -q origin HEAD:main\n"],
+                           cwd=str(runner), capture_output=True, text=True, timeout=120,
+                           env={**os.environ, "PATH": f"{shim}:{os.environ.get('PATH', '')}"})
+        if r.returncode != 0:
+            errors += fail(f"a ledger changed on both sides of the rebase stopped the push: "
+                           f"{(r.stderr or r.stdout).strip()[-300:]}")
+        else:
+            got = json.loads(_git(runner, "--git-dir", str(origin), "show", "main:data/refusals/news.json")).get("hosts")
+            if set(got or {}) != {"old.invalid", "mine.invalid", "main.invalid"}:
+                errors += fail(f"what reached origin holds {sorted(got or {})}: both sides' refusals were not kept")
+    except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired) as exc:
+        errors += fail(f"the rebase of a ledger changed on both sides did not run: {type(exc).__name__}: {exc}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
 def check_a_hand_run_sends_nothing_to_workday_rippling_or_gusto() -> int:
     """Off GitHub (a person's hand-run: GITHUB_ACTIONS is not 'true') a Workday
     board read sends NOTHING to a Workday host - not its robots.txt, not a
@@ -142881,6 +143088,74 @@ def check_a_hand_run_sends_nothing_to_workday_rippling_or_gusto() -> int:
         workday_snapshot.PAUSED = keep_paused
         if keep_mod is not None:
             sys.modules["workday_snapshot"] = keep_mod
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_hand_runs_on_one_machine_share_their_refusals() -> int:
+    """Off GitHub, a process that is given no file of refusals shares one with
+    every other hand-run on the machine (ats.HAND_RUN_REFUSALS, under
+    XDG_CACHE_HOME or ~/.cache, never in the checkout): a host one process was
+    refused is refused by the next before anything is sent, as refresh.py
+    --company run once per company, or a re-run after a fix, would otherwise
+    ask it again (2026-12-26, "comply with cloudflare": a refused target is not
+    asked again). What is no longer held is dropped when the file is written.
+    On GitHub, and in a process the suite runs, no such file is read or
+    written. FAILS on a second hand-run that would ask a host the first was
+    refused, on a file in the checkout, on a stale entry kept, or on the file
+    used on GitHub or by the suite."""
+    import ats
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="share-", dir=os.environ.get("TMPDIR") or None))
+    cache = tmp / "cache"
+    want = cache / "govtech-dock" / "refused-hosts.json"
+    base = {k: v for k, v in os.environ.items()
+            if k not in ("GOVTECH_DOCK_SELFTEST_NO_SEED", ats.REFUSED_HOSTS_ENV, "GITHUB_ACTIONS")}
+    base.update(XDG_CACHE_HOME=str(cache), PYTHONDONTWRITEBYTECODE="1")
+
+    def child(code: str, **extra) -> str:
+        env = dict(base, **extra)
+        r = subprocess.run([sys.executable, "-c",
+                            "import sys; sys.path.insert(0, %r); import ats; ats.SEED_REFUSALS = False; "
+                            "ats.NOTE_REFUSALS_SEEN = True\n" % str(ROOT / 'scripts') + code],
+                           env=env, capture_output=True, text=True, timeout=60, cwd=str(tmp))
+        if r.returncode != 0:
+            raise RuntimeError(r.stderr.strip()[-400:])
+        return r.stdout.strip()
+
+    try:
+        old = (dt.datetime.now(dt.timezone.utc) - ats.REFUSED_FOR - dt.timedelta(hours=1)).isoformat(timespec="seconds")
+        want.parent.mkdir(parents=True)
+        want.write_text(json.dumps({"hosts": {"stale.invalid": {"why": "HTTP 403", "at": old}}, "holds": {}}))
+        child("ats.note_refused('https://share-one.invalid/careers', 'HTTP 403')")
+        if not want.exists():
+            errors += fail("a hand-run's refusal was written to no file the next hand-run reads "
+                           f"(expected {want.name} under XDG_CACHE_HOME)")
+        else:
+            got = json.loads(want.read_text()).get("hosts") or {}
+            if "share-one.invalid" not in got:
+                errors += fail(f"the machine's file of refusals lacks the host a hand-run was refused: {sorted(got)}")
+            if "stale.invalid" in got:
+                errors += fail("the machine's file of refusals kept an entry older than ats.REFUSED_FOR: "
+                               "it would grow without end")
+        said = child("print(ats.refused_host('https://www.share-one.invalid/jobs') or '')")
+        if not said:
+            errors += fail("a second hand-run asks a host the first was refused: the machine's file was not read")
+        where = pathlib.Path(child("print(ats.HAND_RUN_REFUSALS)")).resolve()
+        if ROOT.resolve() in where.parents:
+            errors += fail(f"the machine's file of refusals is inside the checkout ({where.name}): it could be committed")
+        before = want.read_text()
+        for label, extra in (("on GitHub", {"GITHUB_ACTIONS": "true"}),
+                             ("in a process the suite runs", {"GOVTECH_DOCK_SELFTEST_NO_SEED": "1"})):
+            said = child("print(ats.refused_host('https://share-one.invalid/jobs') or ''); "
+                         "ats.note_refused('https://share-two.invalid/', 'HTTP 403')", **extra)
+            if said:
+                errors += fail(f"{label}, the machine's file of hand-run refusals was read")
+            if want.read_text() != before:
+                errors += fail(f"{label}, the machine's file of hand-run refusals was written")
+    except (RuntimeError, subprocess.TimeoutExpired, OSError, ValueError) as exc:
+        errors += fail(f"the hand-run refusal processes did not run: {type(exc).__name__}: {exc}")
+    finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return errors
 
@@ -145876,6 +146151,7 @@ def main() -> int:
     errors += check_the_small_readers_ask_robots_first()
     errors += check_the_redirect_sweep_asks_nothing_unless_told_which_set()
     errors += check_a_refused_target_is_not_asked_from_the_mac()
+    errors += check_the_slash_commands_read_only_through_the_crawler()
     errors += check_a_title_is_not_a_city()
     errors += check_two_rows_cannot_promote_the_same_exhibitor_url()
     errors += check_a_chapter_listed_without_a_floor_is_held_to_the_page()
@@ -146398,6 +146674,7 @@ def main() -> int:
     errors += check_a_refused_host_is_asked_nothing_more_this_run()
     errors += check_a_refusal_is_shared_by_every_step_of_the_run()
     errors += check_a_challenge_is_never_read_as_content()
+    errors += check_a_challenge_page_the_logo_and_board_readers_meet_refuses_the_host()
     errors += check_a_long_retry_after_is_never_asked_early()
     errors += check_a_robots_txt_that_refuses_lets_nothing_out()
     errors += check_resolve_never_hands_a_refusal_on_as_an_address()
@@ -146408,7 +146685,9 @@ def main() -> int:
     errors += check_off_github_the_boards_records_refuse_a_host()
     errors += check_every_crawling_workflow_keeps_its_refusals_in_the_ledger()
     errors += check_a_refusals_ledger_holds_hosts_and_short_reasons_only()
+    errors += check_a_ledger_changed_on_both_sides_of_a_rebase_is_settled_by_host()
     errors += check_a_hand_run_sends_nothing_to_workday_rippling_or_gusto()
+    errors += check_hand_runs_on_one_machine_share_their_refusals()
     errors += check_a_hand_run_reads_mains_ledger_without_fetching()
     errors += check_the_board_sweep_machines_run_one_at_a_time_and_hand_on_their_refusals()
     errors += check_a_rescue_step_keeps_the_jobs_refusals()

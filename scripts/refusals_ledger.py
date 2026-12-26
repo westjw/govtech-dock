@@ -202,6 +202,33 @@ def merge(job_file, workflow: str, *, ledger_dir=None, now=None) -> tuple[int, i
     return len(keep), fresh
 
 
+def union_text(*texts, now=None) -> str:
+    """One ledger file's text from several copies of it (None or text that
+    will not read: nothing): every host any copy holds, the newest time kept,
+    entries older than KEEP_DAYS dropped, every reason its kind's phrase -
+    what merge() writes, so a ledger two jobs changed on both sides of a
+    rebase is settled by host and never stops a push (2026-12-26, "comply
+    with cloudflare": merge_data.merge_text settles data/refusals/ with it).
+    A refusal is a fact about a host at a time, so no copy's entry is lost
+    while it is kept."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    hosts: dict = {}
+    for text in texts:
+        try:
+            got = json.loads(text) if text else {}
+        except ValueError:
+            got = {}
+        have = got.get("hosts") if isinstance(got, dict) else None
+        for k, e in (have.items() if isinstance(have, dict) else ()):
+            k, at = _key(k), _when((e or {}).get("at") if isinstance(e, dict) else None)
+            if not k or not HOST.match(k) or at is None or now - at > dt.timedelta(days=KEEP_DAYS):
+                continue
+            old = hosts.get(k)
+            if old is None or at > _when(old["at"]):
+                hosts[k] = {"why": phrase(e.get("why")), "at": at.isoformat(timespec="seconds")}
+    return json.dumps({"hosts": dict(sorted(hosts.items()))}, indent=1, sort_keys=True) + "\n"
+
+
 def seed_job(ledger_dir, job_file) -> tuple[int, int]:
     """Fold every ledger file under `ledger_dir` (searched to any depth: an
     artifact download keeps its own folders) into `job_file`, a job's file of

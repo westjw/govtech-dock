@@ -1013,6 +1013,18 @@ _PROBES: dict[str, dict] = {}
 # crawl would.
 REFUSED_HOSTS_ENV = "GOVTECH_DOCK_REFUSED_HOSTS"
 REFUSED_FOR = dt.timedelta(hours=20)
+# HAND-RUNS ON ONE MACHINE SHARE ONE FILE (2026-12-26, "comply with
+# cloudflare": a refused target is not asked again). With no file named in
+# the environment, a process OFF GitHub, and not one the suite runs
+# (GOVTECH_DOCK_SELFTEST_NO_SEED), shares the file below with every other
+# hand-run on this machine: refresh.py --company run once per company, a
+# re-run after a fix, the desk's server. A host one of them was refused is
+# asked by none of the others for REFUSED_FOR. Outside the checkout, so never
+# committed; entries older than REFUSED_FOR are dropped when it is written.
+# On GitHub every crawling step names its job's file, and a step that names
+# none shares nothing, as before.
+HAND_RUN_REFUSALS = pathlib.Path(os.environ.get("XDG_CACHE_HOME") or pathlib.Path.home() / ".cache") \
+    / "govtech-dock" / "refused-hosts.json"
 NOTE_REFUSALS_SEEN = True
 _REFUSED: dict[str, dict] = {}
 _REFUSED_LOCK = threading.RLock()
@@ -1131,13 +1143,25 @@ def refusal_key(url_or_host) -> str:
     return host[4:] if host.startswith("www.") and len(host) > 4 else host
 
 
+def _refused_path() -> str:
+    """The file of refusals this process shares: the one REFUSED_HOSTS_ENV
+    names; else, off GitHub and outside the suite, HAND_RUN_REFUSALS (one
+    per machine, above); else none ('')."""
+    path = os.environ.get(REFUSED_HOSTS_ENV, "")
+    if path:
+        return path
+    if os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("GOVTECH_DOCK_SELFTEST_NO_SEED", "") == "1":
+        return ""
+    return str(HAND_RUN_REFUSALS) if HAND_RUN_REFUSALS else ""
+
+
 def _refused_read() -> None:
     """Take in what the run's file holds, where it changed since it was last
     read (a stat a request: a step running beside this one is seen too).
     Under _REFUSED_LOCK. A file that will not read keeps what memory holds,
     and says so."""
     global _REFUSED_READ
-    path = os.environ.get(REFUSED_HOSTS_ENV, "")
+    path = _refused_path()
     if not path:
         return
     try:
@@ -1201,7 +1225,7 @@ def _refused_write() -> None:
     a reader never sees half a file. Under _REFUSED_LOCK (other threads). A
     write that fails keeps the refusal in memory, and says so."""
     global _REFUSED_READ
-    path = os.environ.get(REFUSED_HOSTS_ENV, "")
+    path = _refused_path()
     if not path:
         return
     import fcntl
@@ -1216,8 +1240,15 @@ def _refused_write() -> None:
         _refused_read()
         tmp_fd, tmp = tempfile.mkstemp(prefix=p.name + ".", suffix=".tmp", dir=str(p.parent))
         try:
+            hosts, holds = dict(sorted(_REFUSED.items())), dict(sorted(_HOLDS.items()))
+            if path != os.environ.get(REFUSED_HOSTS_ENV, ""):
+                # (the machine's own file outlives any run: what is no
+                # longer held is dropped, so it never grows without end)
+                hosts = {k: e for k, e in hosts.items() if _held_still(e)}
+                holds = {k: e for k, e in holds.items()
+                         if float((e or {}).get("until") or 0.0) > time.time()}
             with os.fdopen(tmp_fd, "w", encoding="utf-8") as fh:
-                json.dump({"hosts": dict(sorted(_REFUSED.items())), "holds": dict(sorted(_HOLDS.items()))},
+                json.dump({"hosts": hosts, "holds": holds},
                           fh, indent=1, sort_keys=True)
                 fh.write("\n")
                 fh.flush()
@@ -1611,7 +1642,7 @@ def _hold(url, wait: float | None, what: str = "") -> float | None:
         ends = max(until or 0.0, now + min(hold or 0.0, HOLD_MAX))
         _HOST_429_UNTIL[key] = ends
         ends_at = time.time() + (ends - now)
-    if key and os.environ.get(REFUSED_HOSTS_ENV, ""):
+    if key and _refused_path():
         with _REFUSED_LOCK:
             have = _HOLDS.get(key)
             if have is None or ends_at > float(have.get("until") or 0.0) or have.get("gate") != host:

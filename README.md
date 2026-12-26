@@ -21,6 +21,7 @@ than quoting a number from a document.
 ```bash
 pip install -r requirements.txt
 
+git pull --ff-only              # first: main's ledger of refusals (data/refusals/)
 python scripts/selftest.py      # offline sanity check (data + classifier)
 python -m http.server 8000      # then open http://localhost:8000  <- the site
 python scripts/refresh.py       # re-check every company's job board (~2 min)
@@ -31,18 +32,23 @@ A run by hand honours every refusal the crawler has on record (2026-12-25,
 the owner: "comply with cloudflare"). Off GitHub Actions, every script that
 crawls reads the public ledger `data/refusals/` - every entry of the last 14
 days, your checkout's copy and `origin/main`'s as your last fetch left it
-(nothing is fetched for you: run `git fetch` first) - and the board's recorded
-refusals, whatever their age (`board.json`'s unreadable refusals, refusing
-hiring notes, `link_health.json`, the conference scrub's resting tries, the
+(nothing is fetched for you: run `git fetch` first, or `git pull --ff-only` as
+above) - and the board's recorded refusals, whatever their age (`board.json`'s
+unreadable refusals, refusing hiring notes, `link_health.json`, the conference
+scrub's tries whatever their rest, the
 profile reader's pages, the logo log, the supplier check, the Blocked boards
 queue where its note says a refusal, `blocked_sources.json`), and never asks a
 refused site again: not by another address form, endpoint or browser. Records
 that will not read stop every request until they do. It sends nothing at all
-to Workday's hosts (the Mac's Workday read is paused until Cloudflare
-authorizes the crawler), `ats.rippling.com` or `jobs.gusto.com`. To carry a
-refusal one hand-run script meets to the next, point
-`GOVTECH_DOCK_REFUSED_HOSTS` at one file for the session (a hand run's own
-refusals are not folded into the ledger).
+to Workday's job-board hosts (`*.myworkdayjobs.com`, `*.myworkdaysite.com`:
+the Mac's Workday read is paused until Cloudflare authorizes the crawler),
+`ats.rippling.com` or `jobs.gusto.com`. Hand-run scripts on one machine share
+the refusals they meet through one file outside the checkout
+(`govtech-dock/refused-hosts.json` in your cache folder, `~/.cache` or
+`$XDG_CACHE_HOME`), kept 20 hours: a site one script was refused is asked by
+none of the next. A hand run's own refusals are not folded into the public
+ledger. The slash commands below read only through these scripts, never with
+WebFetch, curl or a browser.
 
 The site is 100% static — it reads `data/*.json` client-side. Serve the repo
 root (any static server works); opening `index.html` via `file://` won't load
@@ -107,9 +113,10 @@ public page is `functions/crawler.js`, served at `/crawler`):
   401/403 to any request but an image, media or font as the host refusing,
   and runs no service worker, Web Worker, worklet, WebSocket or WebTransport
   session.
-- Workday refuses GitHub's runners. Its read from the owner's Mac is **paused**
-  (since 2026-12-25) until Cloudflare authorizes the crawler, so Workday boards
-  read Unknown until then.
+- Workday is asked from GitHub like any other board, and has been refusing
+  GitHub's runners; a board it refuses reads Unknown. Its read from the
+  owner's Mac is **paused** (since 2026-12-25) until Cloudflare authorizes the
+  crawler.
 - The desk's capture extension is handed no site that refused the crawler, and
   a capture from one is refused, nothing written.
 
@@ -141,13 +148,16 @@ door.*
 ## Working on this repo with Claude Code
 
 Open the folder and run `claude`. `CLAUDE.md` gives it the house rules, and
-three slash commands are included:
+three slash commands are included. Each reads sites and job boards only
+through the crawler's own scripts (robots.txt first, every recorded refusal
+honoured), never with the session's own fetch tools:
 
 - `/refresh` — run the refresh, then summarize what changed in plain English
-- `/add-company <name or URL>` — research a company, verify facts, add it to
-  the right sector/category, find its ATS
-- `/discover-ats` — work through the companies marked `unknown`/`html` and
-  upgrade them to structured ATS entries
+- `/add-company <name or URL>` — propose a company through
+  `scripts/add_company.py`, verify facts, add it to the right
+  sector/category
+- `/discover-ats` — work through the companies marked `unknown`/`html` with
+  `scripts/discover_ats.py` and upgrade them to structured ATS entries
 
 ## Data model (`data/companies.json`)
 

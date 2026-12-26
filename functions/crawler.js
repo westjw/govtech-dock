@@ -201,6 +201,8 @@ platforms publish for them</li>
 <li>Company newsrooms and press pages</li>
 <li>Conference and trade-show sites</li>
 <li>Company websites, to learn what a company does</li>
+<li>OpenStreetMap's public geocoder (Nominatim), only when a person runs that program by hand, to place
+the cities roles name; its <code>robots.txt</code> is asked first, like any other</li>
 </ul>
 <p>Only what is public. It never signs in, never fills in forms and never reads anything behind a login.</p>
 
@@ -213,7 +215,8 @@ and JSON feeds as much as for pages, for a search sent by POST, and at every red
 address is checked before it is requested. An address <code>robots.txt</code> closes is not
 requested. A <code>Disallow</code> closes only the addresses it names; it is not a refusal of the
 whole site.</li>
-<li>It reads the answer to <code>robots.txt</code> itself as RFC 9309 does. A 200 gives the site's
+<li>It reads the answer to <code>robots.txt</code> itself, following RFC 9309 except where it is
+stricter: RFC 9309 would let a crawler in after a 403 or a 429, and this one does not. A 200 gives the site's
 rules. A 401, 404, 410 or any other 4xx but 403 and 429 means the file is unavailable: the site has
 no rules for the crawler. A 403, or a challenge or CAPTCHA it recognises at any status, is the site
 refusing it. A first 429 is waited out as below, and then <code>robots.txt</code> is asked once more;
@@ -226,8 +229,9 @@ are one site, by http or https and at any port; a different host name, such as
 <code>jobs.example.com</code>, is a different site, and a refusal from one does not cover the
 other.</li>
 <li>It paces its plain requests (all but the headless browser's, below): each crawling program
-starts its requests to one site at least half a second apart, longer where a site has asked for it,
-and the boards Workday hosts share one pace. Jobs that run at the same time keep their paces
+starts its requests to one site at least half a second apart, longer where a site's 429 has asked
+for it (below) and 30 seconds apart on Jobvite's feed host, and the boards Workday hosts share one
+pace. It does not read a <code>Crawl-delay</code> line, which RFC 9309 does not define. Jobs that run at the same time keep their paces
 apart.</li>
 <li>When a site answers HTTP 429, the crawler's plain requests to it wait out the
 <code>Retry-After</code> the site sends (15 seconds where it sends none), up to five minutes. When the
@@ -238,7 +242,8 @@ job: a later step of the same job waits it out too, and while it runs, or while 
 unanswered, the headless browser sends the site nothing. Another job, running at the same time, does
 not know of the wait.</li>
 <li>A site refuses the crawler when it answers 401 or 403, when it shows a challenge or CAPTCHA the
-crawler recognises (Cloudflare's, SiteGround's or another known challenge page) at any status, when it
+crawler recognises (Cloudflare's, SiteGround's, AWS WAF's, or another known challenge page:
+Imperva's, PerimeterX's, DataDome's, Sucuri's or DDoS-Guard's) at any status, when it
 answers 429 again once its wait has passed or asks for a wait longer than five minutes, or when its
 <code>robots.txt</code> answers 403, a challenge or a 429 again (above); the headless browser reads
 the answer to an image, a sound or video, or a font more narrowly (below). Then the crawler leaves
@@ -262,7 +267,9 @@ without committing (some failed runs), or whose fold into the ledger fails, neve
 they stay with the job that met them.</li>
 </ul>
 Once those 20 hours have passed (or, for a refusal that stayed with its job, once that job has ended),
-a later GitHub Actions job may ask the site again, in the same way. It never solves a challenge. While
+a later GitHub Actions job may ask the site again, in the same way. It never tries to get past a
+challenge it recognises; a challenge it does not recognise is read like any other page (in the headless
+browser, that page's own scripts run). While
 a refusal holds, it tries no other way in: no other address or endpoint on that host name, no other
 form of its address, and not the headless browser. A run on another machine leaves the site alone as
 far as that machine's copy of the records reaches (next).</li>
@@ -271,7 +278,13 @@ the last 14 days (the main branch's, as that copy last fetched it from GitHub, b
 the refusals the board's own records show, however old, and it leaves all those sites alone. It
 sends nothing to Workday's job-board hosts (that read is paused until Cloudflare authorizes the
 crawler), nor to Rippling's or Gusto's hosted boards (<code>ats.rippling.com</code>,
-<code>jobs.gusto.com</code>). A hand run's own refusals do not reach the ledger.</li>
+<code>jobs.gusto.com</code>). It is stricter in one place: a site where the weekly conference scrub
+found <code>robots.txt</code> closing the address it asked for, or answering with an error, a hand run
+leaves alone entirely. A hand run's own refusals do not reach the ledger. Programs run by hand on
+one machine share the refusals they meet: a site one of them was refused is asked by none of the others
+for 20 hours. The project's slash commands, which a person may run in a Claude Code session, tell that
+session to read sites and job boards only through these same programs, never with its own fetch
+tools.</li>
 <li>The board does not take a refused site's pages from a person's browser instead: the work lists
 its admin desk hands its capture extension leave such sites out, and its page capture, by which a
 person saves a page from their own browser, refuses a page from such a site and keeps nothing of
@@ -312,6 +325,9 @@ either, so an unsigned request with that User-Agent can still be ours.</p>
 <p>Add this to your site's <code>robots.txt</code> and the crawler will stop reading it:</p>
 <pre>User-agent: ${TOKEN}
 Disallow: /</pre>
+<p><code>robots.txt</code> is read per origin (scheme, host name and port), as RFC 9309 says, so put
+it in the <code>robots.txt</code> of every host name you serve, the <code>www</code> one and the bare one
+alike.</p>
 
 <h2>Questions</h2>
 <p>Open an issue on the project's public repository:

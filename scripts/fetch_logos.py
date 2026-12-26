@@ -583,6 +583,12 @@ def fetch_one(row: tuple[str, str, str, bool]) -> dict:
     if looks_blocked(status, page):
         # We are looking at a challenge page, not the company's site.
         res["note"] = f"bot wall, not the site ({status}, {len(page)}b)"
+        if status not in (401, 403, 429):
+            # A CHALLENGE IS A REFUSAL (2026-12-26, "comply with cloudflare"):
+            # a known challenge page by its title, or the tiny challenge shell,
+            # leaves the site alone for the job like any other refusal (a
+            # 401/403/429 was noted where it was answered).
+            ats._note_seen(base or site, "a challenge (a known challenge page)")
         return res
 
     tried, oversize = 0, ""
