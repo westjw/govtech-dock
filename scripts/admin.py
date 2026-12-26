@@ -1052,7 +1052,24 @@ def q_blocked(companies, board) -> list:
     desk's "Retry now" button is gone (owner, 2026-12-25: "comply with
     cloudflare"): a site that turned the crawler away is not asked again from
     the owner's machine, only by discovery's own schedule (act_retry_board).
+
+    NOR OPENED IN A PERSON'S BROWSER (2026-12-26, "comply with cloudflare"):
+    each row says why the desk holds its site (`refused`, desk_refusal's
+    reason for the row, _DeskRefusals.of_row - "" only where it holds
+    nothing), and the tab shows a held site's website as plain text, never
+    a link (admin.html RENDER.blocked). Every company here is held today: a
+    site in Blocked boards is asked again only by discovery.
     """
+    out = _blocked_rows(companies, board)
+    held = _DeskRefusals(companies, board, rows=out)
+    for r in out:
+        r["refused"] = held.of_row(r)
+    return out
+
+
+def _blocked_rows(companies, board) -> list:
+    """q_blocked's rows, without the desk's refusal reason on them (what
+    _DeskRefusals reads the Blocked boards queue from)."""
     out = [r for r in _board_rows(companies, board) if r["probe"] == "blocked"]
     # THE LONGEST WALL FIRST, AND THE ROW SAYS SO. 128 boardless companies had
     # failed five or more weekly probes in a row by 2026-12-20 and were asked
@@ -1615,7 +1632,7 @@ def act_identity_ruling(body: dict) -> dict:
             # (never of a site that refused the crawler: desk_refusal, 2026-12-25)
             refused = desk_refusal(cid, [body.get("url") or c.get("website") or ""], companies=companies)
             if refused:
-                return {"error": f"The page was not read, {DESK_SKIPPED}: {refused}. Type the name "
+                return {"error": f"The page was not read, {desk_skipped(refused)}: {refused}. Type the name "
                                  f"it uses.", "refused": True}
             try:
                 r = add_company.fetch(body.get("url") or c.get("website") or "")
@@ -2160,7 +2177,7 @@ def act_board_proposal(body: dict) -> dict:
     held = desk_refusal(cid, block=block, companies=companies)
     if held:
         return dict(desk_refused_answer(held), error=f"Not accepted: the board was not checked, "
-                    f"{DESK_SKIPPED}. {held[:1].upper()}{held[1:]}. Nothing was asked and nothing was "
+                    f"{desk_skipped(held)}. {held[:1].upper()}{held[1:]}. Nothing was asked and nothing was "
                     f"written (owner, 2026-12-25: \"comply with cloudflare\").")
     with ats.one_ask_a_board():
         ok, detail = add_company.verify(block)
@@ -4063,7 +4080,7 @@ def act_save_website(body: dict) -> dict:
     crashed = ""
     refused = desk_refusal(cid, [url], companies=read("companies.json", []))
     if refused:
-        steps.append(f"board probe {DESK_SKIPPED}: {refused}")
+        steps.append(f"board probe {desk_skipped(refused)}: {refused}")
         return {"ok": True, "message": " \u00b7 ".join(steps), "logo": got_logo, "board": None,
                 "probe_skipped": refused}
     try:
@@ -4074,7 +4091,7 @@ def act_save_website(body: dict) -> dict:
         if held:
             # (and no discovery entry: "no board found" would be false, and the
             # board was not checked, so there is nothing else to record)
-            steps.append(f"board found ({ats_block.get('type')}) and not checked, {DESK_SKIPPED}: "
+            steps.append(f"board found ({ats_block.get('type')}) and not checked, {desk_skipped(held)}: "
                          f"{held}; left unknown")
             return {"ok": True, "message": " \u00b7 ".join(steps), "logo": got_logo, "board": None,
                     "probe_skipped": held}
@@ -4206,6 +4223,35 @@ _PLATFORM_HOST = (("workday", re.compile(r"(^|\.)(myworkdayjobs|myworkdaysite)\.
                   ("gusto", re.compile(r"(^|\.)gusto\.com$")))
 _REFUSED_SAID = re.compile(r"refused earlier this run|refused our crawler|the site refused", re.I)
 DESK_SKIPPED = "skipped, because the site refused the crawler"
+# RECORDS THAT WILL NOT READ HOLD THE DESK TOO (2026-12-26, "comply with
+# cloudflare"). ats.refused_host raises ats.RefusalsUnread when the crawler's
+# record of the sites that turned it away cannot be read (the ledger, or on
+# this machine the board's records), and the crawler then sends nothing. The
+# desk fails closed the same way: _DeskRefusals.why answers that as a reason
+# that begins DESK_UNREAD_WHY, so a queue lists no row it could not check, a
+# probe or a write is refused in plain words with nothing written, and no
+# request answers a 500. desk_skipped() picks the words an answer leads with:
+# "the site refused the crawler" would be false when only the record is
+# unread.
+DESK_UNREAD = "skipped, because it could not be checked against the sites that refused the crawler"
+DESK_UNREAD_WHY = "the crawler's record of the sites that turned it away could not be read"
+
+
+def desk_skipped(why) -> str:
+    """The words a desk answer leads with for a reason desk_refusal gave:
+    DESK_SKIPPED, or DESK_UNREAD where the reason is that the crawler's
+    record of refused sites would not read."""
+    return DESK_UNREAD if str(why or "").startswith(DESK_UNREAD_WHY) else DESK_SKIPPED
+
+
+def _unread_reason(exc) -> str:
+    """desk_refusal's reason for an ats.RefusalsUnread: DESK_UNREAD_WHY, then
+    what would not read, as ats said it (its "nothing is sent:" lead and its
+    closing clause left off, so the sentence is not said twice)."""
+    said = " ".join(str(exc).split()).removeprefix("nothing is sent: ")
+    m = re.match(re.escape(DESK_UNREAD_WHY) + r" \((.+)\), and a request\b", said)
+    inner = m.group(1) if m else f"{type(exc).__name__}: {said}"
+    return f"{DESK_UNREAD_WHY} ({inner[:200]})"
 
 
 def _mac_workday_paused() -> bool:
@@ -4304,6 +4350,9 @@ class _DeskRefusals:
         self._recorded = None       # refusal_records.board_refusals
         self._boards = None         # {(type, ref): why} of the boards that refused the last run
         self._orgs = None           # board.json's organizations, by id
+        # (the reason, once ats.refused_host raised RefusalsUnread for an address
+        # asked here: the queue that kept this says why its rows were held)
+        self.unread = ""
 
     def _probe(self, cid: str) -> dict:
         if self._log is None:
@@ -4313,7 +4362,7 @@ class _DeskRefusals:
 
     def _blocked_row(self, cid: str):
         if self._blocked is None:
-            self._blocked = {r["id"]: r.get("probe_note") for r in q_blocked(self.companies, self.board)}
+            self._blocked = {r["id"]: r.get("probe_note") for r in _blocked_rows(self.companies, self.board)}
         return {"note": self._blocked[cid]} if cid in self._blocked else None
 
     def _refused_board(self, kind: str, ref: str) -> str:
@@ -4375,7 +4424,13 @@ class _DeskRefusals:
             if k and k in recorded:
                 return (f"{k} refused the crawler ({recorded[k][:120]}): a refused site is not asked "
                         f"again from this machine")
-            why = ats.refused_host(u)
+            try:
+                why = ats.refused_host(u)
+            except ats.RefusalsUnread as exc:
+                # FAIL CLOSED (2026-12-26, "comply with cloudflare"): records that
+                # will not read clear nothing - the row is held, the write refused
+                self.unread = self.unread or _unread_reason(exc)
+                return self.unread
             if why:
                 return f"{k} refused the crawler earlier ({why[:120]}), so nothing more is sent there"
         return ""
@@ -4415,7 +4470,7 @@ def desk_refusal(cid: str | None = None, urls=(), block: dict | None = None,
 
 def desk_refused_answer(why: str) -> dict:
     """The error a probing desk action gives when desk_refusal names a reason."""
-    return {"error": f"Not checked: {DESK_SKIPPED}. {why[:1].upper()}{why[1:]}. Nothing was asked "
+    return {"error": f"Not checked: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. Nothing was asked "
                      f"(owner, 2026-12-25: \"comply with cloudflare\").",
             "refused": True}
 
@@ -4423,9 +4478,30 @@ def desk_refused_answer(why: str) -> dict:
 def desk_refused_capture(why: str) -> dict:
     """The error act_capture gives for a page on a host desk_refusal holds
     refused: nothing is written (the capture extension sets it aside, with
-    this reason, among its refused captures)."""
-    return {"error": f"Not captured: {DESK_SKIPPED}. {why[:1].upper()}{why[1:]}. Nothing was "
-                     f"written: a site that refused the crawler is not captured by hand either "
+    this reason, among its refused captures). Where the reason is that the
+    crawler's record of refused sites would not read, it says that instead
+    (2026-12-26)."""
+    tail = ("a capture is taken only once it can be checked against that record"
+            if desk_skipped(why) == DESK_UNREAD else
+            "a site that refused the crawler is not captured by hand either")
+    return {"error": f"Not captured: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. Nothing was "
+                     f"written: {tail} (owner, 2026-12-25: \"comply with cloudflare\").",
+            "refused": True}
+
+
+def desk_refused_board(why: str, page_read: bool = False) -> dict:
+    """The error the page belt's Add board (page_belt.act_board) gives when
+    desk_refusal names the company, the pasted address or the board it names
+    (2026-12-26, "comply with cloudflare": a board read off a refused site by
+    a person's browser is that site asked again). Nothing is written, and
+    "Wire it anyway" is not offered: no `mismatch`. `page_read`: the pasted
+    page was read before the board it names was found refused."""
+    asked = ("The page was read, and the board it names was not asked. Nothing was written"
+             if page_read else "Nothing was asked and nothing was written")
+    tail = ("a board is wired only once it can be checked against that record"
+            if desk_skipped(why) == DESK_UNREAD else
+            "a board read off a site that refused the crawler is not wired by hand either")
+    return {"error": f"Not wired: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. {asked}: {tail} "
                      f"(owner, 2026-12-25: \"comply with cloudflare\").",
             "refused": True}
 
@@ -5027,12 +5103,47 @@ def act_logo_refuse(body: dict) -> dict:
                                    f"looks once more on their site"}
 
 
+def scrub_split(companies, board) -> tuple[list, list, str]:
+    """(offered, held back, unread) of the Scrub tab: page_belt.q_scrub's rows
+    split by desk_refusal (_DeskRefusals.of_row), as act_worklist splits its
+    queues. `unread` is the reason when the crawler's record of refused sites
+    would not read (then no row with an address is offered), else "".
+
+    THE SCRUB TAB SENDS NO PERSON TO A SITE THAT REFUSED THE CRAWLER
+    (2026-12-26, "comply with cloudflare"). The tab lists every careers page
+    that reads nothing, and a refused page reads nothing; each row offered
+    "open their careers page" in a new tab and an Add board box, so a person's
+    browser became the way round the refusal. A row whose company, page,
+    website, board or openings page desk_refusal names is held back: not
+    listed, not in the tab's badge (badge_count counts what QUEUES["scrub"]
+    gives), and counted only in the one line /api/queue/scrub sends as
+    `held`."""
+    rows = _page_belt().q_scrub(companies, board)
+    held = _DeskRefusals(companies, board)
+    offered, kept_back = [], []
+    for r in rows:
+        (kept_back if held.of_row(r) else offered).append(r)
+    return offered, kept_back, held.unread
+
+
+def q_scrub(companies, board) -> list:
+    """The Scrub tab as the desk lists it: page_belt.q_scrub less every row on
+    a site that refused the crawler (scrub_split)."""
+    return scrub_split(companies, board)[0]
+
+
+# The queues whose route also says how many rows it held back for a refusal:
+# {queue: splitter(companies, board) -> (offered, held back, unread)}, where
+# the splitter's offered rows are QUEUES[queue]'s
+HELD_SPLIT = {"scrub": scrub_split}
+
+
 QUEUES = {"users": q_users, "profiles": q_profiles, "proposals": q_proposals, "leads": q_leads, "boardfound": _q_board_proposals, "founded": q_founded, "miscategorized": q_miscategorized, "vendors": q_vendor_scope, "scope": q_scope, "submissions": q_submissions, "duplicates": q_duplicates, "websites": q_websites, "boards": q_boards, "blocked": q_blocked, "sources": q_blocked_sources, "problems": q_problems,
           "placement": q_placement, "unclassified": q_unclassified,
           "acquisitions": q_acquisitions, "review": q_review,
           "calendar": _q_calendar, "sweeps": q_sweeps, "floornames": q_floornames, "sitemedium": q_sitemedium,
           "signedoff": lambda companies, board: _page_belt().q_signedoff(companies, board),
-          "scrub": lambda companies, board: _page_belt().q_scrub(companies, board),
+          "scrub": q_scrub,
           "suppliers": q_supplier_sites, "logos": q_logos}
 
 
@@ -6069,6 +6180,14 @@ def act_capture(body: dict) -> dict:
     process's refusals, Workday while the Mac's read is paused, Rippling,
     Gusto - is refused before anything is read or written: manual.json and
     the company's check are left exactly as they were.
+
+    AND THE COMPANY, AND A PAGE IT CAN NAME (2026-12-26, "comply with
+    cloudflare"): the company is asked too, so a company-level refusal (in
+    Blocked boards, or its board refused the last GitHub run) refuses a
+    capture from any page; a capture that names no web page it was taken
+    from (no page_url, or one with no host) cannot be checked at all, and is
+    refused the same way, nothing written; and where the crawler's record
+    of refused sites will not read, nothing is taken (desk_refused_capture).
     """
     cid = body.get("company_id")
     companies = read_companies()
@@ -6076,8 +6195,14 @@ def act_capture(body: dict) -> dict:
     if not c:
         return {"error": "pick a company to attribute these to"}
     raw = body.get("jobs") or []
-    asked = [body.get("page_url")] + [j.get("url") for j in raw if isinstance(j, dict)]
-    refused = desk_refusal(None, [u.strip() for u in asked if isinstance(u, str) and u.strip()],
+    page = body.get("page_url").strip() if isinstance(body.get("page_url"), str) else ""
+    if not (re.match(r"https?://", page, re.I) and ats.refusal_key(page)):
+        return {"error": "Not captured: it names no web page it was taken from (page_url, an http or "
+                         "https address), so it cannot be checked against the sites that refused the "
+                         "crawler. Nothing was written (2026-12-26: \"comply with cloudflare\").",
+                "refused": True}
+    asked = [page] + [j.get("url") for j in raw if isinstance(j, dict)]
+    refused = desk_refusal(cid, [u.strip() for u in asked if isinstance(u, str) and u.strip()],
                            companies=companies)
     if refused:
         return desk_refused_capture(refused)
@@ -6778,7 +6903,7 @@ def _ask_probe(url: str) -> dict:
     # (never of a site that refused the crawler: desk_refusal, 2026-12-25)
     refused = desk_refusal(None, [clean])
     if refused:
-        return dict(out, error=f"the page was not read, {DESK_SKIPPED}: {refused}")
+        return dict(out, error=f"the page was not read, {desk_skipped(refused)}: {refused}")
     try:
         html, _note = add_company.fetch(clean)
     except Exception as exc:
@@ -8720,9 +8845,22 @@ class Handler(http.server.BaseHTTPRequestHandler):
             companies, board = read_companies(), read("board.json", {})
             want = (urllib.parse.parse_qs(
                 urllib.parse.urlparse(self.path).query).get("sector") or [""])[0]
-            items = QUEUES[name](companies, board)
+            held_back, unread = None, ""
+            if name in HELD_SPLIT:
+                # (the queue and the rows it holds back for a refusal, from one read)
+                items, held_back, unread = HELD_SPLIT[name](companies, board)
+                held_back, _ = in_sector(name, held_back, want, companies)
+            else:
+                items = QUEUES[name](companies, board)
             items, did_filter = in_sector(name, items, want, companies)
             return self._json({
+                # ROWS HELD BACK FOR A REFUSAL (2026-12-26, "comply with
+                # cloudflare"): on no row and in no count of this reply, and
+                # said in one line on the tab: how many, how many of them are
+                # due, and whether it was the record of refused sites that
+                # would not read
+                "held": (None if held_back is None else
+                         {"n": len(held_back), "due": badge_count(name, held_back), "unread": bool(unread)}),
                 # a claim row's words come from KV, for this response only; an
                 # extra group's roles on the placement card, for the rows sent
                 "items": (_claim_words(items[:400]) if name == "proposals"
@@ -8938,6 +9076,18 @@ class Handler(http.server.BaseHTTPRequestHandler):
             # the wrong shape, which is a 400 that names it.
             return self._json({"error": f"a field has the wrong type ({type(exc).__name__}: "
                                         f"{exc}); nothing was written"}, 400)
+        except ats.RefusalsUnread as exc:
+            # RECORDS THAT WILL NOT READ ARE NO 500 (2026-12-26, "comply with
+            # cloudflare"): desk_refusal answers them as a reason before an
+            # action asks anything, and this is the net for a request an action
+            # sent after it (the crawler's gate stopped it, so nothing went out).
+            # Whether anything was written before it is said from the journal.
+            why, done = _unread_reason(exc), len(journal.WRITTEN)
+            wrote = (f"what this action wrote before that stands ({done} journal "
+                     f"entr{'y' if done == 1 else 'ies'})" if done else "nothing was written")
+            return self._json({"error": f"Not done: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. "
+                                        f"Nothing was sent to the site, and {wrote}.",
+                               "refused": True}, 400)
         except Exception as exc:
             return self._json({"error": f"{type(exc).__name__}: {exc}"}, 500)
         finally:

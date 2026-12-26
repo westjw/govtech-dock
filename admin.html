@@ -761,7 +761,8 @@ const INTRO = {
   blocked: 'Probed and turned away: a 403, a timeout, an SSL failure. Not evidence of '
     + 'anything except that the fetcher was refused - these re-probe themselves after '
     + 'seven days. A read-only list: a site that turned the crawler away is left alone, '
-    + 'never retried from this machine.',
+    + 'never retried from this machine, and not opened from here in your browser either: '
+    + 'its website is shown, not linked.',
   sources: 'Websites we would like to cite that turn our readers away: the review and '
     + 'comparison sites a buyer actually uses. This is not the Blocked boards pile, which '
     + 'is companies; nothing here is retried for you. Each row says what the site answered, '
@@ -1846,6 +1847,24 @@ function penguin(which, alt) {
 let QINFO = null;          // the queue payload on screen: state, agree, total
 const MODE = {};           // queue -> 'belt' | 'list', remembered while open
 
+/* ROWS HELD BACK FOR A REFUSAL, in one line (2026-12-26, "comply with
+   cloudflare"). A queue that would send a person's browser to a site that
+   refused the crawler - the Scrub tab - leaves those rows out of its list and
+   out of every count; the server says how many (`held`: n, due, and whether
+   the record of refused sites would not read) and this says so, so a short
+   list is never read as the whole job. Nothing when none is held. */
+function heldNote(res) {
+  const h = res && res.held;
+  if (!h || !h.n) return null;
+  const rows = `${h.n.toLocaleString()} ${h.n === 1 ? 'row is' : 'rows are'} held back`
+    + (h.due ? ` (${h.due.toLocaleString()} due)` : '');
+  return el('p', 'intro', h.unread
+    ? `${rows} and in no count here: the crawler\u2019s record of the sites that refused it `
+      + 'could not be read, so no row it cannot check is listed.'
+    : `${rows} and in no count here: each is on a site that turned the crawler away, `
+      + 'and a person\u2019s browser is not a way round that.');
+}
+
 async function show(key) {
   TAB = key;
   beltOff();
@@ -1934,6 +1953,8 @@ async function show(key) {
     v.appendChild(el('p', 'intro',
       `showing the first ${items.length.toLocaleString()} of `
       + `${res.total.toLocaleString()} - the rest load as these are ruled`));
+  const held = heldNote(res);
+  if (held) v.appendChild(held);
   /* What this queue is holding up. Only duplicates reports a number: every
      other queue asks about a record on its own terms, but a duplicate pair
      asks whether one of the two should stop existing, and every decision
@@ -4172,10 +4193,23 @@ RENDER.blocked = c => {
   if (c.probe_note)
     n.appendChild(el('div', 'kv', `${c.probe_note} — last tried ${c.probed_on || '?'}`));
   if (c.website) {
+    /* SHOWN, NOT LINKED (2026-12-26, "comply with cloudflare"): a site that
+       turned the crawler away is not opened in a person's browser either.
+       The row says why the desk holds it (q_blocked's `refused`); only a row
+       the server says it holds nothing for (refused === '') is a link, and a
+       row that says nothing is not. Every row here is held today. */
     const w = el('div', 'kv');
-    const a = el('a', null, c.website.replace(/^https?:\/\//, ''));
-    a.href = c.website; a.target = '_blank'; a.rel = 'noopener';
-    w.appendChild(a); n.appendChild(w);
+    const shown = c.website.replace(/^https?:\/\//, '');
+    if (c.refused === '') {
+      const a = el('a', null, shown);
+      a.href = c.website; a.target = '_blank'; a.rel = 'noopener';
+      w.appendChild(a);
+    } else {
+      w.append(el('span', null, shown), document.createTextNode(
+        ' — not linked: a site that turned the crawler away is not opened from the desk, '
+        + 'in a person\u2019s browser either'));
+    }
+    n.appendChild(w);
   }
   // READ-ONLY (owner, 2026-12-25: "comply with cloudflare"). The "Retry now"
   // button re-probed from this machine a site that had turned the crawler

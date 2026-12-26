@@ -696,6 +696,18 @@ def act_board(body: dict) -> dict:
     A LinkedIn, Indeed or government-portal link is recorded as where they
     post. A page that reads nothing is not wired at all: it goes to the
     scrub list, which is what a page only a person can read is for.
+
+    NEVER A BOARD READ OFF A SITE THAT REFUSED THE CRAWLER (2026-12-26,
+    "comply with cloudflare"). The Scrub tab's Add board box posts here,
+    and a board a person read off a refused page in their own browser is
+    that site asked again. So before anything is read or written, and
+    whatever `force` says, admin.desk_refusal is asked of the company (in
+    Blocked boards, or its board refused the last GitHub run), the pasted
+    address and the board it names; then of the board or page the pasted
+    page names, before that is asked. Where it names a reason - or the
+    crawler's record of refused sites will not read - nothing is written,
+    no sweep is stamped, and the answer is admin.desk_refused_board's
+    (DESK_SKIPPED, refused: true, no "wire anyway").
     """
     import add_company
     import discover_ats
@@ -708,6 +720,9 @@ def act_board(body: dict) -> dict:
     c = _find(companies, body.get("id"))
     if not c:
         return {"error": "company not found"}
+    held = admin.desk_refusal(c["id"], [url], block=_block_from_url(url), companies=companies)
+    if held:
+        return admin.desk_refused_board(held)
     force = bool(body.get("force"))
     by = _by(body)
     anyway = " (wired anyway by a person)" if force else ""
@@ -737,6 +752,13 @@ def act_board(body: dict) -> dict:
             block, note, _ = add_company.find_ats(url)
         except Exception as exc:                        # noqa: BLE001
             return {"error": f"could not read that page: {type(exc).__name__}"}
+        # (the board or careers page the pasted page names, before it is asked)
+        if block and block.get("type") not in (None, "unknown"):
+            ref = block.get("ref")
+            held = admin.desk_refusal(None, [ref] if isinstance(ref, str) and ref.startswith("http") else [],
+                                      block=block, companies=companies)
+            if held:
+                return admin.desk_refused_board(held, page_read=True)
     if block and block.get("type") not in (None, "html", "unknown"):
         ok, detail = add_company.verify(block)
         if not ok:

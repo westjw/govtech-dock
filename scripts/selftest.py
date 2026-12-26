@@ -26959,6 +26959,531 @@ def check_the_desk_sends_no_person_to_a_site_that_refused_the_crawler() -> int:
     return errors
 
 
+def check_the_scrub_and_blocked_tabs_send_no_person_to_a_refused_site() -> int:
+    """THE SCRUB AND BLOCKED TABS ARE NO WAY ROUND A REFUSAL EITHER (2026-12-26,
+    "comply with cloudflare"). After No board found, the extension's
+    worklists and the capture page were closed to refused sites
+    (check_the_desk_sends_no_person_to_a_site_that_refused_the_crawler), a
+    review found four doors still open. The Scrub tab (QUEUES["scrub"],
+    page_belt.q_scrub through /api/queue/scrub) listed every careers page
+    that reads nothing - a refused page reads nothing - each with "open
+    their careers page" in a new tab and an Add board box whose
+    page_belt.act_board asked nothing of the refusal records (and "wire it
+    anyway" skipped what little it checked); Blocked boards linked every
+    company's website; and act_capture asked about the page's host but not
+    the company, and took a capture that named no page at all, unchecked.
+
+    Driven on a sandbox, through the real admin handler on loopback where a
+    tab reads it, with every fetcher stubbed (nothing leaves this machine):
+    a careers page whose board refused the last GitHub run, a careers page
+    and an openings page on that host, a site the link check saw answer 403,
+    a site this process holds refused (ats.refused_host), a company in
+    Blocked boards, and two clean companies. FAILS if the Scrub tab lists or
+    counts a held row (its badge and /api/queue/scrub's total are the rows
+    offered, the one `held` line the rest), if its page (show(), heldNote,
+    run under node) does not say how many were held back; if Add board
+    writes, asks or offers "wire it anyway" for a company held, a pasted
+    address on a refused host, or a board the pasted page names on one, or
+    does not say DESK_SKIPPED, or refuses a clean board; if a Blocked boards
+    row carries no reason (`refused`) or RENDER.blocked (run under node)
+    links a held company's website; or if act_capture takes a capture from
+    a company held at company level, or one that names no web page, or
+    refuses a clean one."""
+    import http.server
+    import urllib.error
+    import urllib.request
+    import add_company
+    import verify_boards
+    import admin as _admin
+    import page_belt as pb
+    errors = 0
+    today = dt.date.today().isoformat()
+
+    def co(cid, ats_block=None, note_="", **more):
+        return {"id": cid, "name": cid.title(), "sector": "Public Works", "category": "Water",
+                "website": f"https://{cid}.com", "description": "",
+                "ats": ats_block or {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "roles": [], "note": note_, "checked": today}, **more}
+    walled = "https://careers.zs-walled.com/jobs"
+    cos = [co("zs-walled", {"type": "html", "ref": walled}, f"HTTP 403 for {walled}"),
+           co("zs-shared", {"type": "html", "ref": "https://careers.zs-walled.com/zs-shared"},
+              "page scan found no listings"),
+           co("zs-posts", posts_at={"where": "own", "url": "https://careers.zs-walled.com/zs-posts/jobs"}),
+           co("zs-linkcheck"), co("zs-process"), co("zs-blocked"),
+           co("zs-clean", {"type": "html", "ref": "https://zs-clean.com/careers"}, "page scan found no listings"),
+           co("zs-sent")]
+    board = {"organizations": [{"id": "zs-walled", "board_url": walled, "unreadable": f"HTTP 403 for {walled}"},
+                               {"id": "zs-shared", "enumerable": False},
+                               {"id": "zs-clean", "enumerable": False}], "postings": []}
+    held = {"zs-walled", "zs-shared", "zs-posts", "zs-linkcheck", "zs-process", "zs-blocked"}
+    offered = {"zs-clean", "zs-sent"}
+    sent = {"sent_on": today, "sent_by": "owner", "from": "page belt"}
+    # (swept today, so not due: the badge counts what is due, held rows never)
+    files = {"companies.json": cos, "board.json": board,
+             "scrub.json": {"zs-linkcheck": sent, "zs-process": sent, "zs-blocked": dict(sent, swept_on=today),
+                            "zs-sent": dict(sent, swept_on=today)},
+             "discovery_log.json": {"zs-blocked": {"on": today, "found": False, "retry_soon": True,
+                                                   "failed_runs": 1, "note": "blocked at the door (HTTP 403)"}},
+             "link_health.json": {"checked_on": today, "links": {"zs-linkcheck": [
+                 {"kind": "unread", "status": 403, "url": "https://zs-linkcheck.com/"}]}},
+             "manual.json": {"checks": {}, "postings": []}, "admin_dismissed.json": {}, "news.json": {},
+             "schema.json": json.loads((ROOT / "data" / "schema.json").read_text())}
+    asked: list = []
+    found: dict = {"block": None}
+    keep = (ats.refused_host, add_company.find_ats, add_company.verify, verify_boards.board_says,
+            ats.fetch_html_titles, _admin.outward_url)
+    served: dict = {}
+    blocked_rows: list = []
+    try:
+        ats.refused_host = lambda u: ("HTTP 403 (selftest)" if ats.refusal_key(u) == "zs-process.com"
+                                      else keep[0](u))
+        add_company.find_ats = lambda url, paths=None: (asked.append(("find_ats", url)),
+                                                        (found["block"], None, []))[1]
+        add_company.verify = lambda block: (asked.append(("verify", block.get("type"))), (True, "3 posting(s)"))[1]
+        verify_boards.board_says = lambda kind, ref: (asked.append(("board_says", kind)), {"name": "Zs-Sent"})[1]
+        ats.fetch_html_titles = lambda url: (asked.append(("titles", url)), [{"title": "Water Engineer"}])[1]
+        _admin.outward_url = lambda raw: ((raw or "").strip() or None, None)
+        with _sandbox_admin(files) as tmp:
+            companies = _admin.read_companies()
+
+            def on_disk():
+                return {p.name: p.read_bytes() for p in tmp.iterdir()
+                        if p.name in ("companies.json", "scrub.json", "manual.json", "discovery_log.json",
+                                      "admin_journal.jsonl")}
+            # 1. THE SCRUB TAB: listed, counted and badged without a held row
+            rows = _admin.QUEUES["scrub"](companies, board)
+            if {r["id"] for r in rows} != offered:
+                errors += fail(f"the Scrub tab lists {sorted({r['id'] for r in rows})}: of these, "
+                               f"{sorted({r['id'] for r in rows} & held)} are on sites that refused the crawler "
+                               f"(a person's browser is not a way round a refusal), and it should list "
+                               f"{sorted(offered)}")
+            got, kept, unread = _admin.scrub_split(companies, board)
+            if {r["id"] for r in kept} != held or unread:
+                errors += fail(f"scrub_split held back {sorted(r['id'] for r in kept)} ({unread!r}), not the "
+                               f"{sorted(held)} on refused sites")
+            work = _admin.act_worklist({"queue": "scrub", "limit": 50})
+            if {r["id"] for r in work.get("rows") or []} & held:
+                errors += fail(f"the extension's scrub worklist offers {sorted({r['id'] for r in work['rows']} & held)}")
+
+            class Quiet(_admin.Handler):
+                def log_message(self, *a):
+                    pass
+            srv = http.server.HTTPServer(("127.0.0.1", 0), Quiet)
+            base = f"http://127.0.0.1:{srv.server_address[1]}"
+            threading.Thread(target=srv.serve_forever, args=(0.005,), daemon=True).start()
+            hdr = {"X-Admin-Token": _admin.TOKEN, "X-Admin-Code": _admin.CONSOLE_CODE,
+                   "Content-Type": "application/json"}
+
+            def ask(path, body=None):
+                req = urllib.request.Request(base + path, method="POST" if body is not None else "GET",
+                                             data=json.dumps(body).encode() if body is not None else None,
+                                             headers=hdr)
+                try:
+                    with urllib.request.urlopen(req, timeout=60) as resp:
+                        return resp.status, json.loads(resp.read())
+                except urllib.error.HTTPError as e:
+                    return e.code, json.loads(e.read() or b"{}")
+            try:
+                code, served = ask("/api/queue/scrub")
+                ids = {r.get("id") for r in served.get("items") or []}
+                if code != 200 or ids != offered or served.get("total") != len(offered) \
+                        or served.get("held") != {"n": len(held), "due": len(held) - 1, "unread": False}:
+                    errors += fail(f"/api/queue/scrub answered {code}: rows {sorted(ids)}, total "
+                                   f"{served.get('total')}, held {served.get('held')} - the rows offered, counted "
+                                   f"without the held ones, and one line saying {len(held)} were held back "
+                                   f"({len(held) - 1} due)")
+                code, counts = ask("/api/queues")
+                if code != 200 or (counts.get("counts") or {}).get("scrub") != 1:
+                    errors += fail(f"the Scrub tab's badge is {(counts.get('counts') or {}).get('scrub')} ({code}): "
+                                   f"it is the one row offered and due, never a held one")
+                code, r = ask("/api/page-board", {"id": "zs-blocked", "url": "https://boards.greenhouse.io/zsb",
+                                                  "by": "owner"})
+                if code != 400 or not r.get("refused") or _admin.DESK_SKIPPED not in (r.get("error") or ""):
+                    errors += fail(f"through the handler, Add board for a company in Blocked boards answered "
+                                   f"{code} {r}")
+                code, r = ask("/api/capture", {"company_id": "zs-sent", "by": "owner",
+                                               "jobs": [{"title": "Account Executive"}]})
+                if code != 400 or not r.get("refused"):
+                    errors += fail(f"through the handler, a capture naming no page answered {code} {r}")
+            finally:
+                srv.shutdown()
+                srv.server_close()
+            asked.clear()
+            # 2. ADD BOARD (page_belt.act_board): nothing asked, nothing written, no "wire it anyway"
+            for what, body, block in (
+                    ("a company in Blocked boards, pasting a board on a clean host",
+                     {"id": "zs-blocked", "url": "https://boards.greenhouse.io/zsblocked"}, None),
+                    ("a company in Blocked boards, pasting where it posts",
+                     {"id": "zs-blocked", "url": "https://www.linkedin.com/company/zs-blocked/jobs/"}, None),
+                    ("a company whose board refused the last run, pasting a new board",
+                     {"id": "zs-walled", "url": "https://jobs.lever.co/zswalled"}, None),
+                    ("a page on a host that refused the last run",
+                     {"id": "zs-clean", "url": "https://careers.zs-walled.com/zs-clean"}, None),
+                    ("a page on a host that refused the last run, wired anyway",
+                     {"id": "zs-clean", "url": "https://careers.zs-walled.com/zs-clean", "force": True}, None),
+                    ("a page on a host this process holds refused",
+                     {"id": "zs-sent", "url": "https://www.zs-process.com/jobs"}, None),
+                    ("a clean page that names a careers page on a refused host",
+                     {"id": "zs-clean", "url": "https://zs-clean.com/jobs", "force": True},
+                     {"type": "html", "ref": "https://careers.zs-walled.com/zs-clean"}),
+                    ("a clean page that names a Rippling board",
+                     {"id": "zs-clean", "url": "https://zs-clean.com/jobs"}, {"type": "rippling", "ref": "zs-clean"})):
+                found["block"] = block
+                before = on_disk()
+                r, exc = _cfr_raised(lambda: pb.act_board(dict(body, by="owner")))
+                r = r or {"error": f"raised {exc!r}"}
+                read_first = [("find_ats", body["url"])] if block else []
+                if not r.get("refused") or "mismatch" in r or _admin.DESK_SKIPPED not in (r.get("error") or "") \
+                        or "Nothing was" not in (r.get("error") or "") or on_disk() != before or asked != read_first:
+                    errors += fail(f"Add board for {what}: {r}; asked {asked} - it is refused before anything "
+                                   f"more is asked, says {_admin.DESK_SKIPPED!r}, offers no 'wire it anyway', and "
+                                   f"writes nothing (companies.json, scrub.json and the journal as they were)")
+                asked.clear()
+            found["block"] = None
+            r, exc = _cfr_raised(lambda: pb.act_board({"id": "zs-sent", "url": "https://boards.greenhouse.io/zssent",
+                                                       "by": "owner"}))
+            rec = next((x for x in _admin.read_companies() if x["id"] == "zs-sent"), {})
+            if exc is not None or (r or {}).get("outcome") != "wired" or rec.get("ats", {}).get("type") != "greenhouse":
+                errors += fail(f"Add board of a clean board for a clean company did not wire it: {r or exc!r}")
+            asked.clear()
+            # 3. BLOCKED BOARDS: every row says why it is held, and the tab draws no link to it
+            blocked_rows = _admin.q_blocked(companies, board)
+            if "zs-blocked" not in {r["id"] for r in blocked_rows} \
+                    or not all(r.get("refused") for r in blocked_rows):
+                errors += fail(f"Blocked boards rows carry no reason the desk holds them: "
+                               f"{[(r['id'], r.get('refused')) for r in blocked_rows]}")
+            # 4. ACT_CAPTURE: the company is asked too, and a capture names its page
+            job = {"title": "Account Executive", "location": "Austin, TX"}
+            for what, body, says in (
+                    ("a company in Blocked boards, from a page on a clean host",
+                     {"company_id": "zs-blocked", "page_url": "https://jobs.zs-elsewhere.com/zs-blocked",
+                      "jobs": [dict(job, url="https://jobs.zs-elsewhere.com/zs-blocked/1")]}, _admin.DESK_SKIPPED),
+                    ("an empty-handed report from a company in Blocked boards",
+                     {"company_id": "zs-blocked", "page_url": "https://jobs.zs-elsewhere.com/zs-blocked",
+                      "jobs": [], "found": False}, _admin.DESK_SKIPPED),
+                    ("a company whose board refused the last run, from a page on a clean host",
+                     {"company_id": "zs-walled", "page_url": "https://jobs.zs-elsewhere.com/zs-walled",
+                      "jobs": [dict(job)]}, _admin.DESK_SKIPPED),
+                    ("a capture that names no page", {"company_id": "zs-sent", "jobs": [dict(job)]},
+                     "names no web page"),
+                    ("an empty-handed report that names no page",
+                     {"company_id": "zs-sent", "jobs": [], "found": False}, "names no web page"),
+                    ("a capture whose page is blank", {"company_id": "zs-sent", "page_url": "  ", "jobs": [dict(job)]},
+                     "names no web page"),
+                    ("a capture whose page is no web address",
+                     {"company_id": "zs-sent", "page_url": "zs-sent.com/careers", "jobs": [dict(job)]},
+                     "names no web page"),
+                    ("a capture whose page is not text",
+                     {"company_id": "zs-sent", "page_url": 42, "jobs": [dict(job)]}, "names no web page")):
+                before = on_disk()
+                r, exc = _cfr_raised(lambda: _admin.act_capture(dict(body, by="owner")))
+                r = r or {"error": f"raised {exc!r}"}
+                if not r.get("refused") or says not in (r.get("error") or "") \
+                        or "Nothing was written" not in (r.get("error") or "") or on_disk() != before:
+                    errors += fail(f"act_capture of {what}: {r} - it is refused, says {says!r}, and writes "
+                                   f"nothing (manual.json and the journal as they were)")
+            r = _admin.act_capture({"company_id": "zs-sent", "page_url": "https://zs-sent.com/careers", "by": "owner",
+                                    "jobs": [dict(job, url="https://zs-sent.com/careers/1")]})
+            if r.get("error") or r.get("added") != 1:
+                errors += fail(f"a capture of a clean page for a clean company was not taken: {r}")
+            if asked:
+                errors += fail(f"the desk asked {asked} while refusing")
+    finally:
+        (ats.refused_host, add_company.find_ats, add_company.verify, verify_boards.board_says,
+         ats.fetch_html_titles, _admin.outward_url) = keep
+    # 5. THE PAGE, RUN UNDER NODE: show() says how many were held back, RENDER.blocked links nothing held
+    if not shutil.which("node"):
+        note("node is not installed: the Scrub and Blocked boards tabs' own script was not run")
+        return errors
+    src = (ROOT / "admin.html").read_text()
+
+    def piece(start, end="\n}\n"):
+        i = src.find(start)
+        j = src.find(end, i) if i >= 0 else -1
+        return src[i:j + len(end)] if j > i else None
+    el_line = re.search(r"^const el = \(t, cls, txt\) => \{.*?\};$", src, re.M | re.S)
+    parts = [el_line.group(0) if el_line else None, piece("function heldNote(res) {"),
+             piece("async function show(key) {"), piece("RENDER.blocked = c => {", "\n};\n")]
+    if None in parts:
+        return errors + fail("admin.html no longer defines el, heldNote, show or RENDER.blocked as this check "
+                             "reads them")
+    feed = {"scrub": served, "blocked": blocked_rows,
+            "held": [{"held": served.get("held")}, {"held": {"n": 1, "due": 0, "unread": True}},
+                     {"held": {"n": 0, "due": 0, "unread": False}}, {}]}
+    # (a stand-in document: elements keep their children, words and attributes; `links` reads back
+    # every link drawn)
+    dom = r"""
+const mk = tag => ({tagName: String(tag).toUpperCase(), className: '', children: [], style: {}, dataset: {},
+  attrs: {}, _t: '', parent: null,
+  appendChild(c) { this.children.push(c); c.parent = this; return c; },
+  append(...cs) { cs.forEach(c => this.appendChild(typeof c === 'string' ? document.createTextNode(c) : c)); },
+  remove() { if (this.parent) this.parent.children = this.parent.children.filter(x => x !== this); },
+  after() {}, setAttribute(k, v) { this.attrs[k] = String(v); },
+  querySelector() { return null; }, querySelectorAll() { return []; },
+  set innerHTML(v) { this.children = []; this._t = ''; },
+  get textContent() { return this._t + this.children.map(c => c.textContent).join(''); },
+  set textContent(v) { this._t = String(v); this.children = []; }});
+const document = {createElement: mk, querySelectorAll: () => [],
+  createTextNode: s => ({nodeType: 3, textContent: String(s), children: []})};
+const links = n => (n.tagName === 'A' ? [String(n.href)] : []).concat(...(n.children || []).map(links));
+"""
+    js = dom + r"""
+const RENDER = {};
+const withLogo = h => h;
+let TAB = null, QINFO = null, LAST_ITEMS = [], VTHEME = null, SWEEP_KIND = '', RES = null, DRAWN = null;
+const INTRO = {};
+const beltOff = () => {}, queueHead = () => mk('div'), usersForm = () => mk('div'), secQ = p => p;
+const drawQueue = (k, items) => { DRAWN = items.map(i => i.id); };
+const api = async () => RES;
+const VIEW = mk('div');
+const $ = () => VIEW;
+""" + "\n".join(parts) + "\nconst IN = " + json.dumps(feed) + r""";
+(async () => {
+  const out = {blocked: IN.blocked.map(c => { const n = RENDER.blocked(c);
+                                              return {id: c.id, links: links(n), text: n.textContent}; })};
+  const bare = Object.assign({}, IN.blocked[0] || {website: 'https://zs-bare.com', name: 'Zs-Bare'});
+  delete bare.refused;
+  out.bare = links(RENDER.blocked(bare));
+  out.notes = IN.held.map(h => { const n = heldNote(h); return n === null ? null : n.textContent; });
+  RES = IN.scrub; await show('scrub'); out.shown = VIEW.textContent; out.drawn = DRAWN;
+  RES = Object.assign({}, IN.scrub, {held: null}); await show('scrub'); out.plain = VIEW.textContent;
+  console.log(JSON.stringify(out));
+})().catch(e => { console.error(String(e && e.stack || e)); process.exit(1); });
+"""
+    r = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        return errors + fail(f"admin.html's Scrub and Blocked boards script did not run under node: "
+                             f"{r.stderr.strip()[-400:]}")
+    out = json.loads(r.stdout.strip().splitlines()[-1])
+    for row in out["blocked"]:
+        if row["links"] or "not linked" not in row["text"]:
+            errors += fail(f"Blocked boards links {row['id']}'s website ({row['links']}) or does not say it is not "
+                           f"linked: a site that turned the crawler away is not opened in a person's browser")
+    if out["bare"]:
+        errors += fail(f"a Blocked boards row that says nothing of a refusal is drawn as a link ({out['bare']}): "
+                       f"only a row the server holds nothing for may be")
+    n_held = len(held)
+    want = [f"{n_held} rows are held back", "1 row is held back"]
+    if not (out["notes"][0] or "").startswith(want[0]) or f"({n_held - 1} due)" not in (out["notes"][0] or "") \
+            or "turned the crawler away" not in (out["notes"][0] or "") \
+            or not (out["notes"][1] or "").startswith(want[1]) \
+            or "could not be read" not in (out["notes"][1] or "") or out["notes"][2:] != [None, None]:
+        errors += fail(f"heldNote says {out['notes']}: how many rows were held back and why, and nothing "
+                       f"when none was")
+    if want[0] not in out["shown"] or "held back" in out["plain"] or set(out["drawn"] or []) != offered:
+        errors += fail(f"the Scrub tab (show) drew {out['drawn']} and said {out['shown'][:300]!r}: the rows "
+                       f"offered, and the line saying how many were held back")
+    return errors
+
+
+def check_records_that_will_not_read_hold_the_desk() -> int:
+    """RECORDS THAT WILL NOT READ HOLD THE DESK, AND ANSWER NO 500 (2026-12-26,
+    "comply with cloudflare"). Off GitHub ats.refused_host raises
+    ats.RefusalsUnread when a record of the sites that refused the crawler
+    is there and will not read - a request it cannot check is not made -
+    and desk_refusal let it out: every queue a tab or the capture extension
+    reads would have answered 500, or dropped the connection, and every
+    desk write that asks first would have died with a Python error instead
+    of saying why it stopped.
+
+    Driven on a sandbox, with ats seeding its refusals from a record file
+    that is not JSON (and every request answered by a stand-in that records
+    it): records that read clear both companies (the control); then No
+    board found, the extension's worklists and the Scrub tab offer no row
+    with an address, and the Scrub tab's `held` line says the record would
+    not read; act_capture, Add board (wired anyway too), Check a website,
+    Check a board, a submission's inspection, an identity ruling's read and
+    the Ask box's probe each say DESK_UNREAD and write nothing; the board
+    probe after a website is saved is skipped, the website kept; accepting
+    a found board is held (desk_refusal of its block). Through the real
+    handler on loopback no route answers 500, and an action the crawler's
+    gate stops after desk_refusal (the POST net) answers 400 with refused:
+    true and says nothing was written. FAILS if any of these raises, answers
+    500, writes, offers a row it could not check, or sends anything,
+    robots.txt included."""
+    import http.server
+    import urllib.error
+    import urllib.request
+    import add_company
+    import verify_boards
+    import admin as _admin
+    import page_belt as pb
+    errors = 0
+    today = dt.date.today().isoformat()
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    led, rec = tmp / "refusals", tmp / "records"
+    led.mkdir()
+    rec.mkdir()
+    (rec / "logo_log.json").write_text("{}")
+    clean, sent = f"zr-clean.{_CFR}", f"zr-sent.{_CFR}"
+
+    def co(cid, host, ats_block=None):
+        return {"id": cid, "name": cid.title(), "sector": "Public Works", "category": "Water",
+                "website": f"https://{host}", "description": "",
+                "ats": ats_block or {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "roles": [], "note": "", "checked": today}}
+    files = {"companies.json": [co("zr-clean", clean, {"type": "html", "ref": f"https://{clean}/careers"}),
+                                co("zr-sent", sent)],
+             "board.json": {"organizations": [{"id": "zr-clean", "enumerable": False}], "postings": []},
+             "scrub.json": {"zr-sent": {"sent_on": today, "sent_by": "owner", "from": "page belt"}},
+             "discovery_log.json": {}, "manual.json": {"checks": {}, "postings": []},
+             "admin_dismissed.json": {}, "news.json": {},
+             "schema.json": json.loads((ROOT / "data" / "schema.json").read_text())}
+    both = {"zr-clean", "zr-sent"}
+    asked: list = []
+    keep = (add_company.fetch, add_company.find_ats, add_company.verify, verify_boards.board_says,
+            ats.fetch_html_titles, ats.fetch, _admin.outward_url, _admin.ACTIONS["verify-website"])
+    try:
+        add_company.fetch = lambda url, hops=None: (asked.append(("fetch", url)), ("<html></html>", ""))[1]
+        add_company.find_ats = lambda url, paths=None: (asked.append(("find_ats", url)), (None, None, []))[1]
+        add_company.verify = lambda block: (asked.append(("verify", block.get("type"))), (True, "3 posting(s)"))[1]
+        verify_boards.board_says = lambda kind, ref: (asked.append(("board_says", kind)), {"name": None})[1]
+        ats.fetch_html_titles = lambda url: (asked.append(("titles", url)), [])[1]
+        ats.fetch = lambda block: (asked.append(("fetch_board", block.get("type"))), [])[1]
+        _admin.outward_url = lambda raw: ((raw or "").strip() or None, None)
+        with _sandbox_admin(files) as data:
+            companies, board = _admin.read_companies(), _admin.read("board.json", {})
+            # THE CONTROL: records that read clear both companies
+            with _CfrNet(tmp / "ok.json"), _CfrSeed(led, rec, False):
+                scrub_ok = {r["id"] for r in _admin.QUEUES["scrub"](companies, board)}
+                boards_ok = {r["id"] for r in _admin.q_boards(companies, board)}
+            if scrub_ok != both or "zr-sent" not in boards_ok:
+                errors += fail(f"with records that read, the Scrub tab lists {sorted(scrub_ok)} and No board found "
+                               f"{sorted(boards_ok)}: the fixture holds nothing, so both should be offered")
+            (rec / "logo_log.json").write_text("{not json")
+            with _CfrNet(tmp / "bad.json") as net, _CfrSeed(led, rec, False):
+                _, exc = _cfr_raised(lambda: ats.refused_host(f"https://{clean}/"))
+                if not isinstance(exc, ats.RefusalsUnread):
+                    errors += fail(f"the fixture's records read after all ({exc!r}): this check tests nothing")
+
+                def quiet(what, call):
+                    nonlocal errors
+                    got, exc = _cfr_raised(call)
+                    if exc is not None:
+                        errors += fail(f"{what} raised {exc!r} where the record of refused sites would not read: "
+                                       f"it fails closed, with a reason, and never raises")
+                    return got if got is not None else {}
+                # 1. THE QUEUES: no row with an address is offered, and the Scrub tab says why
+                if quiet("the Scrub tab", lambda: _admin.QUEUES["scrub"](companies, board)):
+                    errors += fail("the Scrub tab offers rows it could not check against the refused sites")
+                got = quiet("scrub_split", lambda: _admin.scrub_split(companies, board)) or ([], [], "")
+                if got[0] or {r["id"] for r in got[1]} != both or not got[2].startswith(_admin.DESK_UNREAD_WHY):
+                    errors += fail(f"scrub_split offered {[r['id'] for r in got[0]]}, held "
+                                   f"{[r['id'] for r in got[1]]} for {got[2]!r}: every row held, and why")
+                if {r["id"] for r in quiet("No board found", lambda: _admin.q_boards(companies, board)) or []} & both:
+                    errors += fail("No board found offers a row it could not check against the refused sites")
+                for q in ("boards", "capture", "scrub"):
+                    w = quiet(f"the extension's {q} worklist", lambda: _admin.act_worklist({"queue": q, "limit": 50}))
+                    if w.get("rows") or w.get("total"):
+                        errors += fail(f"the extension's {q} worklist offers {[r.get('id') for r in w['rows']]}")
+
+                def on_disk():
+                    return {p.name: p.read_bytes() for p in data.iterdir()
+                            if p.is_file() and p.name != ".admin.lock"}
+                before = on_disk()
+                job = {"title": "Account Executive", "location": "Austin, TX"}
+                # 2. EVERY DESK WRITE AND PROBE THAT ASKS desk_refusal: refused, said plainly, nothing written
+                for what, call in (
+                        ("act_capture", lambda: _admin.act_capture({
+                            "company_id": "zr-clean", "page_url": f"https://{clean}/careers", "by": "owner",
+                            "jobs": [dict(job, url=f"https://{clean}/careers/1")]})),
+                        ("Add board", lambda: pb.act_board({"id": "zr-clean", "url": "https://boards.greenhouse.io/zrc",
+                                                            "by": "owner"})),
+                        ("Add board, wired anyway", lambda: pb.act_board({
+                            "id": "zr-clean", "url": f"https://{clean}/jobs", "force": True, "by": "owner"})),
+                        ("Check a website", lambda: _admin.act_verify_website({"id": "zr-clean",
+                                                                               "url": f"https://{clean}"})),
+                        ("Check a board", lambda: _admin.act_verify_board({"id": "zr-clean",
+                                                                           "url": f"https://{clean}/careers"})),
+                        ("a submission's inspection", lambda: _admin.act_inspect_submission(
+                            {"url": f"https://zr-sub.{_CFR}"})),
+                        ("an identity ruling's read", lambda: _admin.act_identity_ruling(
+                            {"id": "zr-clean", "verdict": "same", "by": "owner"})),
+                        ("the Ask box's probe", lambda: _admin._ask_probe(f"https://{clean}/careers"))):
+                    r = quiet(what, call)
+                    if _admin.DESK_UNREAD not in (r.get("error") or "") or "mismatch" in r:
+                        errors += fail(f"{what}: {r} - it says {_admin.DESK_UNREAD!r}, and offers nothing "
+                                       f"to press past it")
+                if on_disk() != before:
+                    errors += fail(f"a refused desk action wrote "
+                                   f"{sorted(k for k in set(on_disk()) | set(before) if on_disk().get(k) != before.get(k))}")
+                held = quiet("accepting a found board",
+                             lambda: _admin.desk_refusal("zr-clean", block={"type": "greenhouse", "ref": "zrclean"}))
+                if not str(held or "").startswith(_admin.DESK_UNREAD_WHY):
+                    errors += fail(f"accepting a found board would read it: desk_refusal of its block says {held!r}")
+                r = quiet("the board probe after a website is saved", lambda: _admin.act_save_website(
+                    {"id": "zr-sent", "url": f"https://zr-new.{_CFR}", "by": "owner"}))
+                saved = next((x for x in _admin.read_companies() if x["id"] == "zr-sent"), {})
+                if not str(r.get("probe_skipped") or "").startswith(_admin.DESK_UNREAD_WHY) \
+                        or _admin.DESK_UNREAD not in (r.get("message") or "") \
+                        or saved.get("website") != f"https://zr-new.{_CFR}":
+                    errors += fail(f"saving a website: {r} - the website is saved, the board probe skipped, "
+                                   f"and the answer says it could not be checked")
+                # 3. THROUGH THE HANDLER: no 500, and the POST net for a request the gate stopped
+                _admin.ACTIONS["verify-website"] = lambda body: ats._get(f"https://zr-net.{_CFR}/jobs")
+
+                class Quiet(_admin.Handler):
+                    def log_message(self, *a):
+                        pass
+                srv = http.server.HTTPServer(("127.0.0.1", 0), Quiet)
+                base = f"http://127.0.0.1:{srv.server_address[1]}"
+                threading.Thread(target=srv.serve_forever, args=(0.005,), daemon=True).start()
+                hdr = {"X-Admin-Token": _admin.TOKEN, "X-Admin-Code": _admin.CONSOLE_CODE,
+                       "Content-Type": "application/json"}
+
+                def ask(path, body=None):
+                    req = urllib.request.Request(base + path, method="POST" if body is not None else "GET",
+                                                 data=json.dumps(body).encode() if body is not None else None,
+                                                 headers=hdr)
+                    try:
+                        with urllib.request.urlopen(req, timeout=60) as resp:
+                            return resp.status, json.loads(resp.read())
+                    except urllib.error.HTTPError as e:
+                        return e.code, json.loads(e.read() or b"{}")
+                    except Exception as e:                       # noqa: BLE001 - a dropped connection is the defect
+                        return 0, {"error": repr(e)}
+                try:
+                    before = on_disk()
+                    for path, body, want in (
+                            ("/api/queue/scrub", None, 200), ("/api/queue/boards", None, 200),
+                            ("/api/queue/blocked", None, 200), ("/api/queues", None, 200),
+                            ("/api/worklist", {"queue": "scrub"}, 200),
+                            ("/api/capture", {"company_id": "zr-clean", "page_url": f"https://{clean}/careers",
+                                              "jobs": [dict(job)], "by": "owner"}, 400),
+                            ("/api/page-board", {"id": "zr-clean", "url": "https://boards.greenhouse.io/zrc",
+                                                 "by": "owner"}, 400),
+                            ("/api/verify-website", {"id": "zr-clean", "url": f"https://{clean}"}, 400)):
+                        code, r = ask(path, body)
+                        if code != want or (want == 400 and not r.get("refused")):
+                            errors += fail(f"{'POST' if body is not None else 'GET'} {path} answered {code} {r}: "
+                                           f"{want}, and a refusal says so (refused: true)")
+                        elif path == "/api/queue/scrub" and (r.get("items") or not (r.get("held") or {}).get("unread")
+                                                             or (r.get("held") or {}).get("n") != len(both)):
+                            errors += fail(f"/api/queue/scrub offered {[i.get('id') for i in r.get('items') or []]} "
+                                           f"and said {r.get('held')}: every row held, and that the record would "
+                                           f"not read")
+                        elif path == "/api/queues" and ((r.get("counts") or {}).get("scrub")
+                                                        or (r.get("counts") or {}).get("boards")):
+                            errors += fail(f"the badges count rows that could not be checked: {r.get('counts')}")
+                        elif path == "/api/verify-website" and ("nothing was written" not in (r.get("error") or "")
+                                                                or _admin.DESK_UNREAD not in (r.get("error") or "")):
+                            errors += fail(f"the POST net's answer does not say why it stopped or that nothing was "
+                                           f"written: {r}")
+                    if on_disk() != before:
+                        errors += fail("a request through the handler wrote while the records would not read")
+                finally:
+                    srv.shutdown()
+                    srv.server_close()
+                if asked or net.sent:
+                    errors += fail(f"with the records unread the desk asked {asked} and sent {net.sent}: nothing "
+                                   f"it cannot check is asked")
+    finally:
+        (add_company.fetch, add_company.find_ats, add_company.verify, verify_boards.board_says,
+         ats.fetch_html_titles, ats.fetch, _admin.outward_url, _admin.ACTIONS["verify-website"]) = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
 def check_a_no_web_rival_run_briefs_only_companies_with_an_edge_to_judge() -> int:
     """Without the web, keep/drop on existing edges is all that can land.
 
@@ -147506,6 +148031,8 @@ def main() -> int:
     errors += check_discovery_counts_failures_in_a_row()
     errors += check_the_desk_asks_nothing_of_a_site_that_refused_the_crawler()
     errors += check_the_desk_sends_no_person_to_a_site_that_refused_the_crawler()
+    errors += check_the_scrub_and_blocked_tabs_send_no_person_to_a_refused_site()
+    errors += check_records_that_will_not_read_hold_the_desk()
     errors += check_a_no_web_rival_run_briefs_only_companies_with_an_edge_to_judge()
     errors += check_the_second_reader_never_sees_the_first_answer()
     errors += check_the_gate_shows_the_exceptions_and_rules_on_nothing()
