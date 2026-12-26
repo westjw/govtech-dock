@@ -141803,8 +141803,9 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     a sentence says, that is fine; a sentence that would promise more is
     narrowed and its limit said. The page must say: robots.txt is checked before
     each request, job-board APIs, feeds and POST searches included, and at every
-    redirect, against a copy at most robots.TTL_RULES ("a day") old, with the
-    browser's one known exception named; robots.txt's own answer read as
+    redirect, against a copy at most robots.TTL_RULES ("a day") old, the
+    browser included (it reaches no site by itself: render_fetch.launch_args,
+    2026-12-26); robots.txt's own answer read as
     robots._rules reads it (RFC 9309, the owner's Ashby ruling: 401, 404, 410 or
     any other 4xx but 403 and 429 no rules; 403 or a recognised challenge
     refusing; a first 429 held then asked once more, a 429 again or a
@@ -141834,10 +141835,11 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     font (render_fetch.PASSIVE_KINDS, pinned), runs no service worker, worker,
     worklet, WebSocket, WebSocketStream, WebTransport, WebRTC or other
     unrouted API or other window, takes speculation rules out and refuses a
-    page's scripts adding any, and lets one narrow case out unchecked (a
-    speculation-rules prefetch or prerender from rules a page's script writes
-    into a declarative shadow root of a javascript: page, said as an open
-    exception); and both User-Agents exactly as the code sends them. It may
+    page's scripts adding any, refuses a host on a challenge it recognises
+    before the browser is given the page, and reaches no site by itself (its
+    proxy a loopback address nothing listens on: render_fetch.launch_args, so
+    the old "one known exception" is refused); and both User-Agents exactly as
+    the code sends them. It may
     not keep the old wording that promised more (refused below), nor name the
     Mac as a way in. The catalogue (and so docs/PLATFORMS.md) may not call a
     feed exempt from robots.txt or say the Mac reads Workday, and the role
@@ -141863,9 +141865,9 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     prose = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r"<pre>.*?</pre>", " ", drawn,
                                                                             flags=re.S))))
     for need, why in (
-            ("Before each request it checks that address against the site's robots.txt and obeys the answer, "
-             "with one known exception in the headless browser (below)",
-             "robots.txt is checked before each request, the browser's one exception said"),
+            ("Before each request it checks that address against the site's robots.txt and obeys the answer; "
+             "the copy of robots.txt it checks against is never more than a day old",
+             "robots.txt is checked before each request, the browser included (render_fetch.launch_args)"),
             ("the copy of robots.txt it checks against is never more than a day old",
              "robots.txt is checked against a copy at most robots.TTL_RULES old"),
             ("job-board APIs and JSON feeds as much as for pages", "the job-board APIs and feeds ask too"),
@@ -142007,13 +142009,17 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "Speculation-Rules header) and stops a page's own scripts adding any",
              "the browser's speculation rules taken out and refused (pass_through's without_speculation_rules, "
              "NO_SPECULATION)"),
-            ("with one known exception: rules that a page's own script writes inside a declarative shadow root "
-             "of the page it makes from a javascript: address in its own window (measured going to the page's "
-             "own site); that one is not yet stopped",
-             "the browser's narrowed speculation-rules gap (render_fetch, above NO_SPECULATION)"),
+            ("And the browser cannot reach a site by itself: it is started with its proxy set to an address on "
+             "the same machine where nothing listens, local addresses included, so anything a page finds a way "
+             "to send round the filter fails there, and only the requests the filter has checked, which it then "
+             "sends itself, reach a site",
+             "the browser reaches no site by itself (render_fetch.launch_args at every launch, 2026-12-26)"),
             ("A 401 or 403 to any request it makes, other than for an image, a sound or video, or a font, is a "
-             "refusal like any other, and so is a challenge (a Cloudflare challenge on any request at all)",
-             "a browser's 401/403 on anything but render_fetch.PASSIVE_KINDS refuses the host"),
+             "refusal like any other, and so is a challenge it recognises: a Cloudflare challenge on any request "
+             "at all, and any other on the page, one of its frames, or a data request answered with a web page, "
+             "which the browser is then never given, so the challenge's own scripts do not run",
+             "a browser's 401/403 on anything but render_fetch.PASSIVE_KINDS refuses the host, and so does a "
+             "challenge pass_through recognises before the browser is given it"),
             ("a 429 stops that page's requests to that site and holds the site as above",
              "a browser's 429 stops the page and holds ats's gate (render_fetch.hold_browser_429)"),
             ("every one of its readers identifies as Chrome with the same name and link added, exactly",
@@ -142029,6 +142035,8 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 # (2026-12-26: the speculation-rules gap is narrowed to one case, and WebRTC and the other
                 # unrouted calls are closed - the old sentences said less than the code now does)
                 r"One kind of request is known to go out without passing the filter",
+                # (2026-12-26: the browser reaches no site by itself, so no request goes round the filter)
+                r"one known exception", r"not yet stopped", r"goes out unchecked",
                 r"opens no WebSocket or WebTransport session",
                 # (2026-12-25, the page's second review: none of these is what the code does - a robots.txt
                 # Disallow refuses an address, never the site; a Retry-After is waited out only to HOLD_MAX;
@@ -142145,12 +142153,14 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     if not _TAKE_MAIN_LEDGER.endswith("|| true"):
         errors += fail("the step that takes main's ledger no longer keeps the checkout's copy when the fetch "
                        "fails: re-word /crawler's 'if that fetch fails, it keeps the copy it checked out'")
-    # (the one request kind the page says leaves the browser unasked is the one render_fetch says is not
-    # covered: once that is stopped, the page may say so - until then it holds back nothing it should)
-    if ("NOT COVERED, measured that day: a page's own script that sends its own\n# top-level window to a "
-            "javascript: address") not in (ROOT / "scripts" / "render_fetch.py").read_text():
-        note("render_fetch.py no longer says rules in a javascript: page's declarative shadow root go out "
-             "unrouted: if that is stopped, say so on /crawler and resolve co-browser-speculation-rules-unchecked")
+    # (the page says the browser reaches no site by itself: that is render_fetch.launch_args, passed at every
+    # launch - the launches themselves are pinned by the browser checks the page's comment names)
+    args = render_fetch.launch_args() if callable(getattr(render_fetch, "launch_args", None)) else []
+    if not any(a.startswith("--proxy-server=http://127.0.0.1:") for a in args) \
+            or "--proxy-bypass-list=<-loopback>" not in args:
+        errors += fail(f"render_fetch.launch_args gives {args}, but /crawler says the browser is started with its "
+                       f"proxy set to an address on the same machine where nothing listens, local addresses "
+                       f"included")
     # (and what the page says of the ledger, the browser and a hand-run is what the code reads)
     import refusal_records
     if refusal_records.LEDGER_DIR != ROOT / "data" / "refusals":
@@ -142246,7 +142256,7 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     for need, why in (("every entry of the last 14 days", "a hand run reads refusals_ledger.KEEP_DAYS of it"),
                       ("`git fetch` first", "a hand run reads main's ledger only as the last fetch left it"),
                       ("`ats.rippling.com`", "a hand run asks no Rippling, Gusto or Workday host"),
-                      ("speculation-rules prefetch or prerender", "the browser's one known exception"),
+                      ("it reaches no site by itself", "the browser reaches no site by itself"),
                       ("a 401, 404, 410 or any other 4xx but 403 and 429 is no rules", "the Ashby ruling")):
         if need not in readme:
             errors += fail(f"README.md does not say {why} ({need!r}), as /crawler does")
@@ -142254,7 +142264,8 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 # (2026-12-26, round 7: page-3, a challenge outside robots.challenge's set is read as a page;
                 # page-6, no Crawl-delay is read and only a 429 or Jobvite's host lengthens the pace; desk F4,
                 # the page belt and the Companies list are work lists that still link a website)
-                "bot challenge anywhere", "longer where a site has asked",
+                "bot challenge anywhere", "longer where a site has asked", "goes out unchecked",
+                "one known exception",
                 "The desk lists no site that refused the crawler",
                 "Pull first, so the ledger is the latest",
                 "when the wait ends exactly one request asks again and no other goes before its answer",

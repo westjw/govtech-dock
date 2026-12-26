@@ -25,8 +25,9 @@
  *   - robots.txt is checked before each request and at every redirect hop,
  *     feeds, APIs and POSTs included (ats._asked, ats.follow), against a copy
  *     a process read at most robots.TTL_RULES ("a day") before; a Disallow
- *     closes that address, never the host. The one known exception is one
- *     narrow case of the browser's speculation rules, below;
+ *     closes that address, never the host. The headless browser is no
+ *     exception: it can reach no site by itself (render_fetch.launch_args,
+ *     below);
  *   - robots.txt itself is read as robots._rules reads it (RFC 9309, and the
  *     owner's Ashby ruling of 2026-12-25, "yes keep ashby"): 200 its rules;
  *     401, 404, 410 or any other 4xx but 403 and 429 no rules; a 403, or a
@@ -104,14 +105,22 @@
  *     (pass_through -> render_fetch.without_speculation_rules); a 401/403 to
  *     any request but
  *     render_fetch.PASSIVE_KINDS, or a challenge (a Cloudflare one on any
- *     request), refuses the host (note_refusal -> note_run_refusal ->
- *     ats.note_refused); a 429 stops the page's requests there and holds
- *     ats's gate (hold_browser_429 -> ats.hold_429). NOT COVERED, and the page
- *     says so: rules a page's own script writes inside a declarative shadow
- *     root of the page a javascript: address makes in its own top-level
- *     window (measured 2026-12-26, to the page's own host: render_fetch's
- *     comment above NO_SPECULATION; open problem
- *     co-browser-speculation-rules-unchecked, narrowed);
+ *     request; any robots.challenge knows on a document, a frame or an HTML
+ *     data answer, tested in pass_through before the browser is given it),
+ *     refuses the host (note_refusal -> note_run_refusal -> ats.note_refused);
+ *     a 429 stops the page's requests there and holds ats's gate
+ *     (hold_browser_429 -> ats.hold_429). BENEATH ALL OF IT (2026-12-26,
+ *     "comply with cloudflare"): every Chromium this repository launches gets
+ *     render_fetch.launch_args() - its proxy a loopback port the process holds
+ *     bound and never listens on, loopback addresses sent there too, WebRTC's
+ *     UDP off - so the browser's own network stack reaches nothing, and the
+ *     only requests that reach a site are the ones pass_through checked and
+ *     sent through route.fetch, Playwright's own client, which takes no proxy
+ *     from a switch. A request a page makes round the route fails on this
+ *     machine: measured 2026-12-26, 22 ways round the stripping (a declarative
+ *     shadow root a javascript: page writes among them) sent 132 connections
+ *     without it and none with it (open problem
+ *     co-browser-speculation-rules-unchecked, resolved);
  *   - every browser reader sends render_fetch.UA.
  * Change the code and this page together
  * (check_the_crawler_page_says_what_the_crawler_does pins the words and the
@@ -220,7 +229,7 @@ the cities roles name; its <code>robots.txt</code> is asked first, like any othe
 <h2>How it behaves</h2>
 <ul>
 <li>Before each request it checks that address against the site's <code>robots.txt</code> and obeys
-the answer, with one known exception in the headless browser (below); the copy of
+the answer; the copy of
 <code>robots.txt</code> it checks against is never more than a day old. That holds for job-board APIs
 and JSON feeds as much as for pages, for a search sent by POST, and at every redirect: each new
 address is checked before it is requested. An address <code>robots.txt</code> closes is not
@@ -316,14 +325,15 @@ plain requests' pace. It runs no service worker, Web Worker, shared worker or wo
 WebSocket, WebSocketStream, WebTransport or WebRTC connection, makes no fetchLater, shared-storage,
 FedCM sign-in or ad-auction request, and loads nothing in a window the page opens. It takes the
 speculation rules out of every page before the browser reads it (the script and the
-Speculation-Rules header) and stops a page's own scripts adding any, so a page cannot have the
-browser prefetch or prerender an address without passing the filter, with one known exception:
-rules that a page's own script writes inside a declarative shadow root of the page it makes from a
-<code>javascript:</code> address in its own window (measured going to the page's own site); that one
-is not yet stopped. A 401 or 403 to any
-request it makes, other than for an image, a sound or video, or a font, is a refusal like any other,
-and so is a challenge (a Cloudflare challenge on any request at all); a 429 stops that page's requests
-to that site and holds the site as above.</li>
+Speculation-Rules header) and stops a page's own scripts adding any. And the browser cannot reach a
+site by itself: it is started with its proxy set to an address on the same machine where nothing
+listens, local addresses included, so anything a page finds a way to send round the filter fails
+there, and only the requests the filter has checked, which it then sends itself, reach a site. A 401
+or 403 to any request it makes, other than for an image, a sound or video, or a font, is a refusal
+like any other, and so is a challenge it recognises: a Cloudflare challenge on any request at all,
+and any other on the page, one of its frames, or a data request answered with a web page, which the
+browser is then never given, so the challenge's own scripts do not run; a 429 stops that page's
+requests to that site and holds the site as above.</li>
 </ul>
 
 <h2>How to recognise it</h2>

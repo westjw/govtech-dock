@@ -71,12 +71,8 @@ public page is `functions/crawler.js`, served at `/crawler`):
 
 - It asks `robots.txt` before **every** request, the JSON APIs and feeds above
   included, a POST search included, and at every redirect hop, against a copy
-  at most a day old - with one known exception, in the headless browser: a
-  speculation-rules prefetch or prerender from rules a page's own script
-  writes inside a declarative shadow root of a page it makes from a
-  `javascript:` address goes out unchecked (open problem
-  `co-browser-speculation-rules-unchecked`, narrowed 2026-12-26: the browser
-  takes every page's own rules out and stops its scripts adding any).
+  at most a day old. The headless browser is no exception: it reaches no site
+  by itself (below).
 - It reads `robots.txt` itself as RFC 9309 does (`scripts/robots.py`; the
   owner's Ashby ruling, 2026-12-25): a 401, 404, 410 or any other 4xx but 403
   and 429 is no rules; a 403 or a challenge is the site refusing us; a first
@@ -113,12 +109,22 @@ public page is `functions/crawler.js`, served at `/crawler`):
 - A page whose content is drawn by JavaScript is opened in a headless browser
   only after a plain request for it came back without a 401, 403, 429 or
   challenge. Its requests go out as the page makes them, not at the plain
-  requests' pace; the browser asks `robots.txt` for every request and redirect
-  hop its route sees, drops requests to a refused host, to one
-  under a 429 wait or whose one request after the wait is still out, treats a
-  401/403 to any request but an image, media or font as the host refusing,
-  and runs no service worker, Web Worker, worklet, WebSocket or WebTransport
-  session.
+  requests' pace; the browser's route asks `robots.txt` for every request and
+  redirect hop, drops requests to a refused host, to one under a 429 wait or
+  whose one request after the wait is still out, treats a 401/403 to any
+  request but an image, media or font as the host refusing, and so a
+  challenge it recognises (a Cloudflare one on any request; any other on the
+  page, a frame or an HTML data answer, which the browser is never given).
+  It runs no service worker, Web Worker, shared worker or worklet, opens no
+  WebSocket, WebSocketStream, WebTransport or WebRTC connection, makes no
+  fetchLater, shared-storage, FedCM or ad-auction request, opens no other
+  window, and takes speculation rules out of every page. Beneath all of that
+  it reaches no site by itself: every Chromium the crawler launches gets
+  `render_fetch.launch_args()`, a proxy on the same machine where nothing
+  listens (local addresses too) and WebRTC's UDP off, so the only requests
+  that reach a site are the ones the route checked and sent itself
+  (measured 2026-12-26: 22 ways round the page-stripping, 132 connections
+  without it, none with it).
 - Workday is asked from GitHub like any other board, and has been refusing
   GitHub's runners; a board it refuses reads Unknown. Its read from the
   owner's Mac is **paused** (since 2026-12-25) until Cloudflare authorizes the

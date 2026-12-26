@@ -945,12 +945,20 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
   - **R1, robots.txt before every request.** Every request to somebody else's
     site - any method (a POST search too), every redirect hop, a retry, a 304
     re-ask, a JSON feed or API, and every request a headless browser's page
-    makes that is not aborted - is asked of that address's robots.txt first
-    (save a speculation-rules prefetch or prerender from rules a page's own
-    script writes into a declarative shadow root of a javascript: page, which
-    Chromium sends round the route: R2's Known gaps; every other way measured
-    is stopped since 2026-12-26 - render_fetch.without_speculation_rules in
-    pass_through, NO_SPECULATION and NO_UNROUTED in no_workers):
+    makes that is not aborted - is asked of that address's robots.txt first.
+    A HEADLESS BROWSER REACHES NO SITE BY ITSELF (2026-12-26, "comply with
+    cloudflare"): every Chromium this repository launches gets
+    `render_fetch.launch_args()` - its proxy a loopback port the process holds
+    bound and never listens on, `<-loopback>` so local addresses go there too,
+    WebRTC's UDP off - so only what `pass_through` checked and sent through
+    `route.fetch` (Playwright's own client, which takes no proxy from a switch)
+    reaches a site, and anything a page sends round the route fails on this
+    machine (measured that day: 22 ways round the page stripping, 132
+    connections without it, none with it; WebRTC STUN and TURN none). The
+    stripping stays as a second layer: `render_fetch.without_speculation_rules`
+    in pass_through, NO_SPECULATION and NO_UNROUTED in no_workers. Never add a
+    `--disable-features` switch to a launch (Playwright passes its own list and
+    a second one replaces it):
     `ats._asked` (for `_get`, `_post_json` and the single-hop helpers),
     `ats.follow` at every hop (no library-followed redirect anywhere),
     `render_fetch.route_rule` for every browser request (`may_ask`, then
@@ -1063,8 +1071,7 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     hands every document over without its speculation rules
     (`render_fetch.without_speculation_rules`). Known gaps, the owner's to
     rule (2026-12-25, "comply with cloudflare"; open problems
-    `co-refusal-gaps-still-open-2026-12-26` and
-    `co-browser-speculation-rules-unchecked`, his questions in
+    `co-refusal-gaps-still-open-2026-12-26`, his questions in
     `co-crawler-owner-decisions-2026-12-26`): the key is the host name, so a
     refusal at careers.example.com does not cover api.example.com; a refusal
     reaches main's ledger only through a commit that lands - a job that
@@ -1075,14 +1082,10 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     job's start, and a fetch that fails leaves the checkout's copy, so jobs
     running at once miss each other's refusals; a 429 hold is never shared
     across jobs or machines; a hand run reads main's ledger only as fresh as
-    the person's last `git fetch`, and its own refusals reach no ledger; and a
-    speculation-rules prefetch or prerender still goes out round the route in
-    one measured case: rules a page's own script writes inside a declarative
-    shadow root (open or closed) of the page a javascript: address makes in
-    its own top-level window (measured 2026-12-26, to the page's own host;
-    Chromium parses that markup itself, no init script runs again, and no
-    script sees into the shadow root; no Chromium switch tried turns
-    speculation rules off). The desk's other views (the Companies list, the
+    the person's last `git fetch`, and its own refusals reach no ledger. (The
+    browser's speculation-rules gap measured 2026-12-26 - rules a javascript:
+    page writes into a declarative shadow root - is closed the same day by
+    `render_fetch.launch_args`, R1: the prefetch fails on this machine.) The desk's other views (the Companies list, the
     page belt, profiles, leads, the conference tabs and others) still link a
     company's website with no refusal check: opening one is a person's own
     visit, and nothing from it is kept unless captured, which is refused
