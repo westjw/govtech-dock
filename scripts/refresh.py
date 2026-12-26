@@ -372,6 +372,19 @@ def main() -> int:
               file=sys.stderr)
         return 1
 
+    # RECORDS THAT WILL NOT READ STOP THE RUN BEFORE IT WRITES (2026-12-26, the
+    # owner: "comply with cloudflare"). While the refusal records will not read,
+    # ats raises RefusalsUnread for every request (nothing is sent unchecked), so
+    # every board would read as refused - Unknown, its roles gone from the day's
+    # snapshot. Ask once here, sending nothing (an unregistered name: ats only
+    # reads its records), and stop before anything is read or written.
+    try:
+        ats.refused_host("https://refresh-start.invalid/")
+    except ats.RefusalsUnread as exc:
+        print(f"the crawler's refusal records will not read, so no board is asked and nothing is "
+              f"written: {exc}", file=sys.stderr)
+        return 1
+
     companies = load_json(DATA / "companies.json")
     prev_name = previous_snapshot(today)
     prev = load_json(HISTORY / f"{prev_name}.json")["companies"] if prev_name else {}

@@ -143092,6 +143092,46 @@ def check_a_hand_run_sends_nothing_to_workday_rippling_or_gusto() -> int:
     return errors
 
 
+def check_the_nightly_stops_before_writing_when_the_refusal_records_will_not_read() -> int:
+    """refresh.py asks ats once, before it loads or writes anything, whether
+    the refusal records read; where they will not (ats.RefusalsUnread), it
+    stops with 1 and reads no company - so a ledger that will not read never
+    turns into a day's snapshot with every board Unknown and its roles gone
+    (2026-12-26, "comply with cloudflare"). Driven with refused_host raising
+    and load_json watched. FAILS if main() goes on to read the companies."""
+    import ats
+    import refresh
+    errors = 0
+    keep = (ats.refused_host, refresh.load_json, sys.argv)
+    read = []
+
+    def unread(url):
+        raise ats.RefusalsUnread("data/refusals/refresh.json: not JSON (a test)")
+
+    def watched(path, *a, **kw):
+        read.append(str(path))
+        raise RuntimeError("refresh read a file after the records would not read")
+    try:
+        ats.refused_host, refresh.load_json = unread, watched
+        for argv in (["refresh.py", "--dry-run"], ["refresh.py", "--company", "nobody-at-all", "--dry-run"]):
+            sys.argv = argv
+            buf = io.StringIO()
+            with contextlib.redirect_stderr(buf):
+                try:
+                    got = refresh.main()
+                except RuntimeError as exc:
+                    got = f"raised: {exc}"
+            if got != 1 or read:
+                errors += fail(f"refresh.main {argv[1:]} did not stop before reading when the refusal records "
+                               f"would not read: returned {got!r}, read {read[:3]}")
+            if "will not read" not in buf.getvalue():
+                errors += fail(f"refresh.main {argv[1:]} stopped without saying the refusal records will not read")
+            read.clear()
+    finally:
+        ats.refused_host, refresh.load_json, sys.argv = keep
+    return errors
+
+
 def check_hand_runs_on_one_machine_share_their_refusals() -> int:
     """Off GitHub, a process that is given no file of refusals shares one with
     every other hand-run on the machine (ats.HAND_RUN_REFUSALS, under
@@ -146688,6 +146728,7 @@ def main() -> int:
     errors += check_a_ledger_changed_on_both_sides_of_a_rebase_is_settled_by_host()
     errors += check_a_hand_run_sends_nothing_to_workday_rippling_or_gusto()
     errors += check_hand_runs_on_one_machine_share_their_refusals()
+    errors += check_the_nightly_stops_before_writing_when_the_refusal_records_will_not_read()
     errors += check_a_hand_run_reads_mains_ledger_without_fetching()
     errors += check_the_board_sweep_machines_run_one_at_a_time_and_hand_on_their_refusals()
     errors += check_a_rescue_step_keeps_the_jobs_refusals()
