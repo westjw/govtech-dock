@@ -1165,7 +1165,7 @@ def probe_news(company: dict, home: str | None = None) -> dict:
             if not own_domain(str(getattr(resp, "url", "") or url), site):
                 return None
             buf = bytearray()
-            quit_at = time.monotonic() + ats.ANSWER_SECONDS
+            quit_at = ats._answer_began(resp) + ats.ANSWER_SECONDS   # (the look at its first bytes inside it)
             try:
                 for chunk in ats._answer_chunks(resp):
                     buf += chunk

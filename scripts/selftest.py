@@ -52657,7 +52657,14 @@ def check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes() -> int:
       - an answer that never finishes raises AtsError saying the seconds, its reason first and its
         address last, after exactly the chunk that passed the limit (never read in part, never a zero);
       - a slow answer that does finish inside the limit is read (the limit is not a hair trigger);
+      - an answer whose first bytes were looked at for a challenge before its reader had it
+        (ats._answer_refuses, the look every sender gives its answer, 2026-12-26) is held to the
+        same one clock, the look inside it: the seventh receive counted from the look's first read
+        is the first past 60 seconds, and it ends the read (ats._answer_began) - never a look's
+        60 seconds and then the reader's own 60;
       - the shipped limit is 60 seconds (a cost rule, raised only with its docs and this pin).
+    FAILS if a dripping answer is read, or stopped without the clock's words, or after any other
+    receive than the first past the limit, the look's included.
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     import ats
@@ -52719,6 +52726,54 @@ def check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes() -> int:
             if not ok:
                 errors += fail(f"{what}: a slow answer that finished in 50 seconds was not read whole "
                                f"(the limit is not a hair trigger): {exc or got!r}")
+        # THE LOOK AT ITS FIRST BYTES IS INSIDE THE CLOCK (2026-12-26, "comply with cloudflare"):
+        # a real urllib3 stream under a requests answer, whose body never ends - 5 bytes a
+        # receive, each 10 seconds of this check's clock after the last - looked at as every
+        # sender's answer is (ats._answer_refuses -> _peeked) before the reader reads it
+        import io
+        import requests
+        import urllib3
+        from requests.structures import CaseInsensitiveDict
+
+        class DripFile(io.BytesIO):
+            """A body that never ends: 5 bytes a receive, each 10 seconds after the last."""
+            receives, shut = 0, False
+
+            def read1(self, n=-1):
+                clock["t"] += 10.0
+                DripFile.receives += 1
+                return b" " * 5
+
+            def read(self, n=-1):
+                return self.read1(n)
+
+            def close(self):
+                DripFile.shut = True
+                super().close()
+
+        def looked(url):
+            heads = {"content-type": "application/json"}
+            resp = requests.Response()
+            resp.raw = urllib3.response.HTTPResponse(body=DripFile(), headers=heads, status=200,
+                                                     preload_content=False, decode_content=False)
+            resp.status_code, resp.url, resp.encoding = 200, url, "utf-8"
+            resp.headers = CaseInsensitiveDict(heads)
+            ats._answer_refuses(url, resp, read=False)      # (the look _one, _ph_send and the rest give it)
+            return resp
+        for what, call in helpers:
+            clock["t"], DripFile.receives, DripFile.shut = 1000.0, 0, False
+            ats.follow = lambda url, one, **kw: looked(url)
+            try:
+                got, exc = call(), None
+            except ats.AtsError as e:
+                got, exc = None, e
+            if exc is None or f"no whole answer in {ats.ANSWER_SECONDS} seconds" not in str(exc) \
+                    or DripFile.receives != 7 or not DripFile.shut:
+                errors += fail(f"{what}: an answer dripping 5 bytes every 10 seconds, its first bytes looked at "
+                               f"for a challenge first, was read, or stopped without the clock saying so, after "
+                               f"{DripFile.receives} receive(s) (the seventh is the first past 60 seconds counted "
+                               f"from the look's first read: the look is inside the one clock, never a second "
+                               f"before it): {exc or got!r}")
     finally:
         ats.follow, ats.time = held
     return errors
@@ -142344,10 +142399,17 @@ class _CfrNet:
     robots.py's real reading (its _ask, its redirects, its challenge rule),
     the run's refusals noted as the nightly notes them, into `path`. Put back,
     the memory emptied and the fixtures' gates and robots answers dropped, on
-    the way out."""
+    the way out.
 
-    def __init__(self, path, routes=None):
+    `streamed` (2026-12-26): every answer handed back as requests' own
+    adapter hands one back - its body still on a stream (urllib3's, over the
+    bytes), read by requests itself where the request was not streamed - so
+    a streamed reader reads it as it reads one off the network. Without it a
+    body is already in memory, as it was."""
+
+    def __init__(self, path, routes=None, *, streamed=False):
         self.path, self.routes, self.sent = str(path), dict(routes or {}), []
+        self.streamed = streamed
 
     def __enter__(self):
         import requests
@@ -142363,8 +142425,16 @@ class _CfrNet:
             r = requests.Response()
             r.request, r.url, r.status_code = request, request.url, status
             r.headers.update(headers or {})
-            r._content = body.encode() if isinstance(body, str) else bytes(body or b"")
-            r._content_consumed = True
+            data = body.encode() if isinstance(body, str) else bytes(body or b"")
+            if net.streamed:
+                import io
+                import urllib3
+                r.raw = urllib3.response.HTTPResponse(
+                    body=io.BytesIO(data), headers=dict(headers or {}), status=status,
+                    preload_content=False, decode_content=False, request_url=request.url)
+            else:
+                r._content = data
+                r._content_consumed = True
             r.encoding = "utf-8"
             return r
         requests.adapters.HTTPAdapter.send = send
@@ -142669,6 +142739,298 @@ def check_a_challenge_page_the_logo_and_board_readers_meet_refuses_the_host() ->
     return errors
 
 
+# SIX VENDORS' CHALLENGE PAGES, EACH AS ITS VENDOR SERVES IT IN PLACE OF THE
+# SITE (2026-12-26, "comply with cloudflare"), for the checks below: served as
+# a 200 with no vendor header, each is known by its own marker alone
+# (robots.challenge, a known challenge page) - Sucuri's cloudproxy script,
+# Imperva's challenge frame, PerimeterX's captcha block, DataDome's captcha
+# frame, DDoS-Guard's title and Imperva's "Pardon Our Interruption" - and
+# Sucuri's once more with its marker past the first 4 KB (the part of a page
+# find_site_boards.land reads before a browser is sent, PEEK) and past
+# discover_ats.BLOCK_PAT's 2 KB size gate.
+_VENDOR_CHALLENGES = {
+    "Sucuri's": "<html><head><title>You are being redirected...</title></head><body><script>"
+                "var s={},u,c,U,r,i,l=0,a,e=eval,w=String.fromCharCode,sucuri_cloudproxy_js='',"
+                "S='cz0iNCIgKyAi';document.cookie='sucuri_cloudproxy_uuid_0=1;path=/';location.reload();"
+                "</script></body></html>",
+    "Imperva's": '<html><head><meta name="robots" content="noindex,nofollow"></head><body>'
+                 '<iframe id="main-iframe" src="/_Incapsula_Resource?CWUDNSAI=24&xinfo=8-1-0" frameborder=0 '
+                 'width="100%" height="100%">Request unsuccessful. Incapsula incident ID: 8-1</iframe>'
+                 '</body></html>',
+    "PerimeterX's": '<html><head><title>Access to this page has been denied</title></head><body>'
+                    '<div id="px-captcha"></div><script>window._pxAppId="PXa1b2c3";</script></body></html>',
+    "DataDome's": "<html><head><title>acme.example</title></head><body><script>var dd={'rt':'c','cid':'x'}"
+                  "</script><iframe src=\"https://geo.captcha-delivery.com/captcha/?initialCid=x\" "
+                  "width=\"100%\" height=\"100%\"></iframe></body></html>",
+    "DDoS-Guard's": "<html><head><title>DDoS-Guard</title></head><body><p>One moment.</p></body></html>",
+    "Imperva's bot page": "<html><head><title>Pardon Our Interruption</title></head><body><p>As you were "
+                          "browsing, something about your browser made us think you were a bot.</p>"
+                          "</body></html>",
+    "Sucuri's, its marker past 4 KB": "<html><head><title>You are being redirected...</title>"
+                                      + "<!-- " + "padding " * 750 + "-->"
+                                      + "<script>var sucuri_cloudproxy_js='';location.reload();</script>"
+                                      "</head><body></body></html>",
+}
+# An ordinary careers page that loads DataDome's and PerimeterX's own client
+# scripts, as protected sites' ordinary pages do - longer than CHALLENGE_SNIFF,
+# so the first bytes looked at must be handed on for it to arrive whole.
+_ORDINARY_PROTECTED_PAGE = ("<html><head><title>Careers at Acme</title><script src=\"https://js.datadome.co/"
+                            "tags.js\" async></script><script>window._pxAppId='PXa1b2c3';</script><script src="
+                            "\"/a1b2c3/init.js\"></script></head><body><h1>Open roles</h1>"
+                            + "".join(f"<p>Role {i}: Account Executive, State and Local</p>" for i in range(2500))
+                            + "</body></html>")
+
+
+def check_a_vendor_challenge_page_refuses_the_host_at_every_plain_door() -> int:
+    """A CHALLENGE PAGE SERVED AS A 200 IS A REFUSAL AT EVERY PLAIN DOOR,
+    STREAMED OR NOT (2026-12-26, "comply with cloudflare"). Each of
+    _VENDOR_CHALLENGES, served as a 200 with no vendor header - its body on a
+    stream as requests' own adapter hands one over (_CfrNet streamed), and
+    already in memory - is refused by one streamed request (ats._one), by the
+    walk before a browser (ats.resolve), by two feed readers (Workday's
+    _wd_take, read by iter_content; Oracle's _ora_take, by _answer_chunks), by
+    the discovery probe's request (discover_ats.get: "blocked") and the probe
+    itself (discover_ats.probe: "blocked at the door"), and by the board
+    finder's walk (find_site_boards.land, with its body and before a browser:
+    "blocked"): each raises ats.Challenged or files the page blocked, the
+    host is refused for the run, the page was asked once, and nothing more
+    is sent to the host - not another page, not the finder's next walk, not
+    the probe's next request. Where the first bytes arrive slower than the
+    answer clock lets them be looked at (ats.ANSWER_SECONDS 0), the doors
+    that read the page themselves - discover_ats.get, the probe, land -
+    refuse it off what they read (robots.challenge beside BLOCK_PAT). And
+    _ORDINARY_PROTECTED_PAGE, which loads DataDome's and PerimeterX's own
+    client scripts and runs past CHALLENGE_SNIFF, is read whole at every
+    door, byte for byte, its host never refused. FAILS if any door reads a
+    vendor's challenge page as the site's, leaves its host unrefused or asks
+    it again, or cuts, refuses or misreads the ordinary page."""
+    import ats
+    import discover_ats
+    import find_site_boards as fsb
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    html = {"Content-Type": "text/html; charset=utf-8"}
+
+    def raised(call):
+        def door(u):
+            got, exc = _cfr_raised(lambda: call(u))
+            if got is not None:
+                return f"read it as content: {str(got)[:60]!r}"
+            if not (isinstance(exc, ats.Challenged) and exc.refusal):
+                return f"raised {str(exc)[:120]!r} ({type(exc).__name__}), not a challenge"
+            return ""
+        return door
+
+    def filed(call, key, want):
+        def door(u):
+            got, exc = _cfr_raised(lambda: call(u))
+            said = got.get(key) if isinstance(got, dict) else getattr(got, key, None)
+            if exc is not None or not str(said or "").startswith(want):
+                return f"filed it {said!r} ({exc!r:.80})"
+            return ""
+        return door
+
+    doors = (
+        ("one streamed request (ats._one)", "/careers", raised(lambda u: ats._one(u, stream=True))),
+        ("the walk before a browser (ats.resolve)", "/careers", raised(ats.resolve)),
+        ("Workday's feed reader (_wd_take, iter_content)", "/wday/cxs/acme/ext/jobs",
+         raised(lambda u: ats._wd_take(u, lambda h: ats._one(h, stream=True)))),
+        ("Oracle's feed reader (_ora_take, _answer_chunks)", "/hcmRestApi/resources/latest/x",
+         raised(lambda u: ats._ora_take(u, 3_000_000))),
+        ("the discovery probe's request (discover_ats.get)", "/careers",
+         filed(discover_ats.get, "outcome", "blocked")),
+        ("the discovery probe (discover_ats.probe)", "/",
+         filed(lambda u: discover_ats.probe({"id": "acme-co", "website": u}), "note", "blocked at the door")),
+        ("the board finder's walk before a browser (land, body=False)", "/careers",
+         filed(lambda u: fsb.land(u, u, body=False), "status", "blocked")),
+        ("the board finder's walk (land)", "/careers", filed(lambda u: fsb.land(u, u, body=True), "status",
+                                                             "blocked")))
+    keep_clock = ats.ANSWER_SECONDS
+    try:
+        # (the third way: the first bytes arrive slower than the answer clock lets the look wait, so
+        # nothing of them is looked at before they are handed on - the doors that read a page
+        # themselves look at what they read: discover_ats.get, land; land before a browser reads
+        # PEEK bytes, so a marker past them is the look's to see, and the browser's after it)
+        for m, (how, streamed, clock) in enumerate((("on a stream", True, None), ("in memory", False, None),
+                                                    ("its first bytes slower than the look", True, 0))):
+            for v, (vendor, page) in enumerate(_VENDOR_CHALLENGES.items()):
+                for d, (where, path, door) in enumerate(doors):
+                    if clock is not None and (d < 4 or (d == 6 and "past 4 KB" in vendor)):
+                        continue
+                    host = f"v{v}d{d}m{m}.{_CFR}"
+                    url = f"https://{host}{path}"
+                    with _CfrNet(tmp / f"{host}.json", {url: (200, page, html)}, streamed=streamed) as net:
+                        try:
+                            if clock is not None:
+                                ats.ANSWER_SECONDS = clock
+                            bad = door(url)
+                        finally:
+                            ats.ANSWER_SECONDS = keep_clock
+                        if bad:
+                            errors += fail(f"{where}, {how}, met {vendor} challenge page at 200 and {bad}")
+                        if not ats.refused_host(url):
+                            errors += fail(f"{where}, {how}: {vendor} challenge page did not refuse {host} "
+                                           f"for the run")
+                        asked = [s for s in net.to(host) if not s.endswith("/robots.txt")]
+                        if asked != [f"GET {url}"]:
+                            errors += fail(f"{where}, {how}: {vendor} challenge page was asked {asked}, not "
+                                           f"once")
+                        n_sent = len(net.to(host))
+                        _cfr_raised(lambda: ats._get(f"https://{host}/next"))
+                        _cfr_raised(lambda: fsb.land(f"https://{host}/next", f"https://{host}/", body=False))
+                        _cfr_raised(lambda: discover_ats.get(f"https://{host}/jobs"))
+                        if len(net.to(host)) != n_sent:
+                            errors += fail(f"{where}, {how}: {host} was asked again after {vendor} challenge "
+                                           f"page: {net.to(host)[n_sent:]}")
+        # AN ORDINARY PAGE IS READ, WHOLE: the first bytes looked at are handed on, never cut
+        whole = _ORDINARY_PROTECTED_PAGE.encode()
+        if len(whole) <= ats.CHALLENGE_SNIFF:
+            errors += fail(f"the ordinary page is {len(whole)} bytes, not past CHALLENGE_SNIFF: it shows nothing")
+
+        def drained(resp, read):
+            try:
+                return read(resp)
+            finally:
+                resp.close()
+        for streamed in (True, False):
+            how = "on a stream" if streamed else "in memory"
+            host = f"plain{'s' if streamed else 'm'}.{_CFR}"
+            url = f"https://{host}/careers"
+            with _CfrNet(tmp / f"{host}.json", {url: (200, _ORDINARY_PROTECTED_PAGE, html)},
+                         streamed=streamed):
+                for where, call, right in (
+                        ("one streamed request, read by iter_content",
+                         lambda: drained(ats._one(url, stream=True), lambda r: b"".join(r.iter_content(65536))),
+                         lambda got: got == whole),
+                        ("one streamed request, read by _answer_chunks",
+                         lambda: drained(ats._one(url, stream=True), lambda r: b"".join(ats._answer_chunks(r))),
+                         lambda got: got == whole),
+                        ("one streamed request, read as .content",
+                         lambda: drained(ats._one(url, stream=True), lambda r: r.content),
+                         lambda got: got == whole),
+                        ("Oracle's feed reader", lambda: ats._ora_take(url, 3_000_000)[0],
+                         lambda got: got == whole),
+                        ("the walk before a browser", lambda: ats.resolve(url), lambda got: got == url),
+                        ("the discovery probe's request", lambda: discover_ats.get(url),
+                         lambda got: got.outcome == "ok" and got.text == _ORDINARY_PROTECTED_PAGE),
+                        ("the board finder's walk", lambda: fsb.land(url, url, body=True),
+                         lambda got: got["status"] == "ok" and got["html"] == _ORDINARY_PROTECTED_PAGE)):
+                    got, exc = _cfr_raised(call)
+                    if exc is not None or not right(got):
+                        errors += fail(f"{where}, {how}: an ordinary page that loads DataDome's and PerimeterX's "
+                                       f"scripts was not read whole: {str(got)[:80]!r} {exc!r:.120}")
+                if ats.refused_host(url):
+                    errors += fail(f"an ordinary page, {how}, refused its host: {ats.refused_host(url)!r}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_streamed_answer_is_looked_at_and_handed_on_whole() -> int:
+    """THE FIRST BYTES OF A STREAMED ANSWER ARE LOOKED AT, THEN HANDED ON
+    (2026-12-26, "comply with cloudflare"). Over a REAL stream - a socket
+    pair, http.client and urllib3 as requests reads an answer, nothing that
+    can reach a host - ats._answer_refuses reads the first CHALLENGE_SNIFF
+    bytes of an answer for a challenge and hands them on: a 300 KB page sent
+    chunked, and sent gzip-encoded and chunked (urllib3 reads a chunked body
+    two ways, and one read partly each way is torn), reaches requests'
+    iter_content, ats._answer_chunks and .content byte for byte, decoded, as
+    it would have arrived unlooked-at; and a chunked gzip page whose
+    challenge marker (Sucuri's) lies 44 KB in, chunks past the first, raises
+    ats.Challenged and refuses the host for the run. FAILS if a handed-on
+    body differs from what was sent by a byte, or the challenge is read as
+    content."""
+    import ats
+    import gzip as gz
+    import hashlib
+    import http.client
+    import socket
+    import requests
+    import urllib3
+    from requests.structures import CaseInsensitiveDict
+    errors = 0
+    ends: list = []
+
+    def answer(body: bytes, gzipped: bool):
+        a, b = socket.socketpair()
+        ends.extend((a, b))
+        data = gz.compress(body) if gzipped else body
+
+        def serve():
+            try:
+                b.sendall(b"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nTransfer-Encoding: chunked\r\n"
+                          + (b"Content-Encoding: gzip\r\n" if gzipped else b"") + b"\r\n")
+                for i in range(0, len(data), 7000):
+                    part = data[i:i + 7000]
+                    b.sendall(b"%x\r\n" % len(part) + part + b"\r\n")
+                b.sendall(b"0\r\n\r\n")
+            except OSError:
+                pass
+        threading.Thread(target=serve, daemon=True).start()
+        hr = http.client.HTTPResponse(a, method="GET")
+        hr.begin()
+        heads = dict(hr.getheaders())
+        raw = urllib3.response.HTTPResponse(body=hr, headers=heads, status=hr.status, preload_content=False,
+                                            decode_content=False, original_response=hr)
+        resp = requests.Response()
+        resp.raw, resp.status_code, resp.headers = raw, hr.status, CaseInsensitiveDict(heads)
+        resp.encoding, resp.url = "utf-8", ""
+        return resp
+
+    page = "".join(f"<p>Role {i}: Account Executive, State and Local Government</p>\n"
+                   for i in range(5000)).encode()
+    pad = "".join(hashlib.sha256(str(i).encode()).hexdigest() for i in range(700))
+    wall = ("<html><head><title>You are being redirected...</title><!-- " + pad + " --></head><body><script>"
+            "var sucuri_cloudproxy_js='';location.reload();</script></body></html>").encode()
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        with _CfrNet(tmp / "stream.json") as net:
+            for gzipped in (False, True):
+                how = "gzip-encoded and chunked" if gzipped else "chunked"
+                for what, read in (("iter_content", lambda r: b"".join(r.iter_content(chunk_size=65536))),
+                                   ("ats._answer_chunks", lambda r: b"".join(ats._answer_chunks(r))),
+                                   (".content", lambda r: r.content)):
+                    url = f"https://whole.{_CFR}/careers"
+                    resp = answer(page, gzipped)
+                    try:
+                        ats._answer_refuses(url, resp, read=False)
+                        got = read(resp)
+                    except Exception as exc:          # noqa: BLE001
+                        got = exc
+                    finally:
+                        resp.close()
+                    if got != page:
+                        errors += fail(f"a {len(page):,}-byte page sent {how}, looked at for a challenge, reached "
+                                       f"{what} as {len(got) if isinstance(got, bytes) else got!r} - not the page "
+                                       f"byte for byte")
+                if ats.refused_host(f"whole.{_CFR}"):
+                    errors += fail(f"an ordinary page sent {how} refused its host")
+            url = f"https://wall.{_CFR}/careers"
+            resp = answer(wall, True)
+            try:
+                ats._answer_refuses(url, resp, read=False)
+                got, exc = resp.content, None
+            except Exception as e:                    # noqa: BLE001 - the refusal is the point
+                got, exc = None, e
+            finally:
+                resp.close()
+            if got is not None or not isinstance(exc, ats.Challenged):
+                errors += fail(f"a challenge page sent gzip-encoded and chunked, its marker 44 KB in, was not "
+                               f"refused: {exc!r}")
+            if not ats.refused_host(url):
+                errors += fail("a streamed challenge page did not refuse its host for the run")
+            if net.sent:
+                errors += fail(f"the streamed answers' check sent a request: {net.sent}")
+    finally:
+        for s in ends:
+            try:
+                s.close()
+            except OSError:
+                pass
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
 def check_a_long_retry_after_is_never_asked_early() -> int:
     """A 429 whose Retry-After (3600 s) is longer than the gate holds a host
     (ats.HOLD_MAX, 300 s) is RateLimited with too_long and .refusal, and the
@@ -142840,20 +143202,31 @@ def check_a_robots_txt_that_refuses_lets_nothing_out() -> int:
 
 def check_resolve_never_hands_a_refusal_on_as_an_address() -> int:
     """ats.resolve says where a walk lands for a browser about to open it. A
-    walk ending in a 401, a 403, a 429 or a challenge raises a refusal
-    (.refusal) and refuses the host for the run, so no browser opens it; a 200
-    (and a 404) is still the address. FAILS if resolve's 403 reaches a caller
-    as a URL."""
+    walk ending in a 401, a 403 or a challenge - a cf-mitigated header, or a
+    known challenge page served as a 200, read off the answer's first bytes
+    (2026-12-26) - raises a refusal (.refusal) and refuses the host for the
+    run, so no browser opens it, and nothing more is sent there. A FIRST 429
+    IS A HOLD, NOT A REFUSAL (2026-12-26, "comply with cloudflare"; R2: a 429
+    again after its wait): it raises RateLimited, not a refusal, so no
+    browser opens it now; the host's gate is held for its Retry-After and
+    the host is not refused. A 429 again once that hold has passed, or one
+    asking longer than ats.HOLD_MAX, raises a refusal and refuses the host,
+    and nothing more is sent. A 200 (and a 404) is still the address. FAILS
+    if resolve's 403 or challenge reaches a caller as a URL, a first 429
+    refuses the host, is handed on as an address or holds nothing, or a 429
+    again after its hold does not refuse."""
     import ats
     errors = 0
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
     try:
-        for n, (status, headers) in enumerate(((403, {}), (401, {}), (429, {"Retry-After": "2"}),
-                                               (200, {"cf-mitigated": "challenge"}))):
+        for n, (status, headers, body) in enumerate((
+                (403, {}, "no"), (401, {}, "no"), (200, {"cf-mitigated": "challenge"}, "no"),
+                (200, {"Content-Type": "text/html"}, _VENDOR_CHALLENGES["Sucuri's"]),
+                (429, {"Retry-After": "3600"}, "slow"))):
             host = f"walk{n}.{_CFR}"
             start, end = f"https://start{n}.{_CFR}/careers", f"https://{host}/jobs"
             with _CfrNet(tmp / f"w{n}.json", {start: (302, "", {"Location": end}),
-                                              end: (status, "no", headers)}) as net:
+                                              end: (status, body, headers)}) as net:
                 got, exc = _cfr_raised(lambda: ats.resolve(start))
                 if got is not None:
                     errors += fail(f"resolve handed a {status} {headers} on as the address {got!r}: a browser "
@@ -142866,6 +143239,34 @@ def check_resolve_never_hands_a_refusal_on_as_an_address() -> int:
                 _cfr_raised(lambda: ats.resolve(end))
                 if len(net.sent) != n_sent:
                     errors += fail(f"after resolve's {status}, {host} was asked again: {net.sent[n_sent:]}")
+        # A FIRST 429 IS A HOLD: raised, not a refusal, the gate held, the host not refused; a 429
+        # again once the hold has passed refuses it, and it is asked nothing more
+        host = f"held.{_CFR}"
+        start, end = f"https://starth.{_CFR}/careers", f"https://{host}/jobs"
+        with _CfrNet(tmp / "held.json", {start: (302, "", {"Location": end}),
+                                         end: (429, "slow", {"Retry-After": "1"})}) as net:
+            got, first = _cfr_raised(lambda: ats.resolve(start))
+            if got is not None:
+                errors += fail(f"resolve handed a first 429 on as the address {got!r}: a browser would open "
+                               f"what the site asked us to wait for")
+            elif not isinstance(first, ats.RateLimited) or first.refusal:
+                errors += fail(f"resolve's first 429 is not raised as a hold (RateLimited, not a refusal): "
+                               f"{first!r}")
+            if ats.refused_host(end):
+                errors += fail(f"resolve's first 429 refused {host} for the run: {ats.refused_host(end)!r}")
+            if not ats._HOST_NOT_BEFORE.get(host, 0.0) > time.monotonic():
+                errors += fail(f"resolve's first 429 did not hold {host}'s gate for its Retry-After")
+            time.sleep(1.1)                              # (the hold honoured: the gate's own wait)
+            got, again = _cfr_raised(lambda: ats.resolve(end))
+            if got is not None or not (isinstance(again, ats.RateLimited) and again.refusal) \
+                    or not ats.refused_host(end):
+                errors += fail(f"a 429 again after resolve's hold was honoured did not refuse {host}: "
+                               f"{got!r} {again!r}, refused: {ats.refused_host(end)!r}")
+            n_sent = len(net.sent)
+            _cfr_raised(lambda: ats.resolve(end))
+            if len(net.sent) != n_sent:
+                errors += fail(f"a host that answered resolve 429 twice was asked a third time: "
+                               f"{net.sent[n_sent:]}")
         for status in (200, 404):
             url = f"https://fine{status}.{_CFR}/jobs"
             with _CfrNet(tmp / f"f{status}.json", {url: (status, "page", {})}):
@@ -145073,6 +145474,204 @@ def check_a_browser_counts_an_xhr_403_and_a_siteground_202_as_refusals() -> int:
     return errors
 
 
+def check_a_challenge_page_a_real_browser_meets_is_refused_before_its_script_runs() -> int:
+    """A REAL BROWSER NEVER RUNS A CHALLENGE PAGE'S SCRIPT (2026-12-26,
+    "comply with cloudflare"). Offline - a listener on this machine answers
+    every request, and Chromium resolves every other name to nothing - a
+    careers page answers our plain request with the site, and the browser
+    (its Chrome user agent) with Sucuri's challenge page at 200, whose script
+    sets a cookie and loads the page again; with the cookie the listener
+    would hand the browser the site. render_fetch.fetch_page, the nightly's
+    browser, raises Refused, and the host is refused for the run; the board
+    sweep's reader (find_site_boards.read_rendered) files the same page
+    "blocked"; and the listener never hears a request carrying the cookie,
+    nor the browser asking for the page a second time. Skipped, with a note,
+    where Playwright or its Chromium is not installed. FAILS if the browser
+    gets past the challenge, the page is read or filed as anything but a
+    refusal, or the host is left unrefused."""
+    import asyncio
+    import http.server
+    import socketserver
+    import ats
+    import find_site_boards as fsb
+    import render_fetch as rf
+    try:
+        from playwright.sync_api._generated import BrowserType
+    except ImportError:
+        note("Playwright is not installed: no real browser met a challenge page")
+        return 0
+    errors = 0
+    cookie = "challenge_passed=1"
+    wall = ("<html><head><title>One moment</title></head><body><p>Checking.</p><script>"
+            "var sucuri_cloudproxy_js='';document.cookie='" + cookie + ";path=/';location.reload();"
+            "</script></body></html>").encode()
+    site = ("<html><head><title>Careers</title></head><body><h1>Open roles</h1><a href='/jobs/7'>Strategic "
+            "Account Executive, SLED</a>" + "<p>We build software for cities and counties.</p>" * 60
+            + "</body></html>").encode()
+    heard: list = []
+
+    class Listener(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            ua, sent = self.headers.get("User-Agent") or "", self.headers.get("Cookie") or ""
+            heard.append(("browser" if "Chrome/" in ua else "plain", self.path, sent))
+            body, code = b"not here", 404
+            if self.path.startswith("/careers"):
+                body, code = (site if "Chrome/" not in ua or cookie in sent else wall), 200
+            self.send_response(code)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), Listener)
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{srv.server_address[1]}"
+    url = f"{base}/careers"
+    resolver = "--host-resolver-rules=MAP * ~NOTFOUND"   # (the listener's address is no name to resolve)
+    keep_launch = BrowserType.launch
+
+    def offline(self, *a, **kw):
+        kw["args"] = [*(kw.get("args") or ()), resolver]
+        return keep_launch(self, *a, **kw)
+
+    def browser_missing(exc) -> bool:
+        if exc is not None and "launch" in str(exc) and not isinstance(exc, rf.Refused):
+            note(f"Playwright's Chromium could not be launched ({str(exc).splitlines()[0][:80]}): no real "
+                 f"browser met a challenge page")
+            return True
+        return False
+
+    def went_past(where: str) -> int:
+        passed = [h for h in heard if cookie in h[2]]
+        again = [h for h in heard if h[0] == "browser" and h[1].startswith("/careers")][1:]
+        if passed or again:
+            return fail(f"{where}: the browser ran Sucuri's challenge page's script - the listener heard "
+                        f"{passed or again}")
+        return 0
+
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    keep = (ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN, os.environ.get(ats.REFUSED_HOSTS_ENV))
+    try:
+        ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN = None, 0.0, True
+        # 1. THE NIGHTLY'S BROWSER (render_fetch.fetch_page)
+        os.environ[ats.REFUSED_HOSTS_ENV] = str(tmp / "page.json")
+        ats._forget_refusals()
+        BrowserType.launch = offline
+        try:
+            got, exc = _cfr_raised(lambda: rf.fetch_page(url))
+        finally:
+            BrowserType.launch = keep_launch
+        if browser_missing(exc):
+            return 0
+        if not isinstance(exc, rf.Refused):
+            errors += fail(f"render_fetch.fetch_page met Sucuri's challenge page at 200 and did not refuse it: "
+                           f"{exc!r} {str(got)[:120]!r}")
+        if not ats.refused_host(url):
+            errors += fail("render_fetch.fetch_page met Sucuri's challenge page and did not refuse the host for "
+                           "the run")
+        errors += went_past("render_fetch.fetch_page")
+        if not any(h[0] == "browser" for h in heard) or not any(h[0] == "plain" for h in heard):
+            errors += fail(f"the nightly's walk and browser did not both ask for the page ({heard}): the check "
+                           f"shows nothing")
+        # 2. THE BOARD SWEEP'S READER (find_site_boards.read_rendered), the host not yet refused
+        heard.clear()
+        os.environ[ats.REFUSED_HOSTS_ENV] = str(tmp / "sweep.json")
+        ats._forget_refusals()
+
+        async def sweep():
+            from playwright.async_api import async_playwright
+            async with async_playwright() as p:
+                browser = await p.chromium.launch(env=rf.browser_env(), args=[resolver])
+                try:
+                    ctx = await browser.new_context(user_agent=rf.UA, viewport={"width": 1280, "height": 1000},
+                                                    service_workers="block")
+                    await rf.no_workers_async(ctx)
+                    try:
+                        return await fsb.read_rendered(ctx, url, f"{base}/")
+                    finally:
+                        await ctx.close()
+                finally:
+                    await browser.close()
+        got, exc = _cfr_raised(lambda: asyncio.run(sweep()))
+        if browser_missing(exc):
+            return errors
+        if exc is not None or not isinstance(got, dict) or got.get("status") != "blocked" or got.get("html"):
+            errors += fail(f"find_site_boards.read_rendered met Sucuri's challenge page at 200 and did not file "
+                           f"it blocked: {exc!r} {dict(got or {}, html=str((got or {}).get('html'))[:40])!r:.200}")
+        elif not str(got.get("final") or "").startswith(base):
+            errors += fail(f"find_site_boards.read_rendered wrote the refused page down at {got.get('final')!r}, "
+                           f"not its address")
+        if not ats.refused_host(url):
+            errors += fail("find_site_boards.read_rendered met Sucuri's challenge page and did not refuse the "
+                           "host for the run")
+        errors += went_past("find_site_boards.read_rendered")
+        if not any(h[0] == "browser" for h in heard):
+            errors += fail("the board sweep's browser never asked for the page: the check shows nothing")
+        # 3. THE FLOOR READER (render_floor.render) AND 4. DISCOVERY'S BROWSER (discover_js.load), each
+        # with the host not yet refused: the page is a refusal, nothing read off it
+        import discover_js
+        import render_floor
+        from playwright.async_api._generated import BrowserType as AsyncBrowserType
+        keep_async = AsyncBrowserType.launch
+
+        async def offline_async(self, *a, **kw):
+            kw["args"] = [*(kw.get("args") or ()), resolver]
+            return await keep_async(self, *a, **kw)
+
+        async def discovery():
+            from playwright.async_api import async_playwright
+            async with async_playwright() as p:
+                browser = await p.chromium.launch(env=rf.browser_env(), args=[resolver])
+                try:
+                    ctx = await browser.new_context(user_agent=rf.UA, service_workers="block")
+                    await rf.no_sockets_async(ctx)
+                    await rf.only_this_page_async(ctx)
+                    await rf.no_workers_async(ctx)
+                    try:
+                        return await discover_js.load(ctx, url, [])
+                    finally:
+                        await ctx.close()
+                finally:
+                    await browser.close()
+        for where, call, read in (
+                ("render_floor.render", lambda: asyncio.run(render_floor.render(url)), lambda got: got[0]),
+                ("discover_js.load", lambda: asyncio.run(discovery()), lambda got: "".join(got[:2]) + str(got[2]))):
+            heard.clear()
+            os.environ[ats.REFUSED_HOSTS_ENV] = str(tmp / f"{where}.json")
+            ats._forget_refusals()
+            AsyncBrowserType.launch = offline_async
+            try:
+                got, exc = _cfr_raised(call)
+            finally:
+                AsyncBrowserType.launch = keep_async
+            why = str(got[-1] if isinstance(got, tuple) else "")
+            if exc is not None or not isinstance(got, tuple) or read(got) not in ("", "[]") \
+                    or "challenge" not in why:
+                errors += fail(f"{where} met Sucuri's challenge page at 200 and did not say it refused us: "
+                               f"{exc!r} {why!r}")
+            if not ats.refused_host(url):
+                errors += fail(f"{where} met Sucuri's challenge page and did not refuse the host for the run")
+            errors += went_past(where)
+            if not any(h[0] == "browser" for h in heard):
+                errors += fail(f"{where}'s browser never asked for the page: the check shows nothing")
+    finally:
+        BrowserType.launch = keep_launch
+        (ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN, env) = keep
+        if env is None:
+            os.environ.pop(ats.REFUSED_HOSTS_ENV, None)
+        else:
+            os.environ[ats.REFUSED_HOSTS_ENV] = env
+        ats._forget_refusals()
+        srv.shutdown()
+        srv.server_close()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
 # THE BROWSER'S OWN BACK DOORS (2026-12-25, the owner's "comply with cloudflare":
 # robots.txt for every request, and a refused target left alone). The files that
 # draw a third-party page in a browser, and make_og_cards, which draws our own.
@@ -146739,6 +147338,182 @@ def check_every_redirect_hop_a_browser_takes_is_asked_first() -> int:
     return errors
 
 
+def check_the_route_never_hands_the_browser_a_challenge() -> int:
+    """A CHALLENGE IS NEVER HANDED TO THE BROWSER (2026-12-26, "comply with
+    cloudflare"). render_fetch.pass_through and pass_through_async (and
+    route_rule before them), over a stand-in route whose fetch answers from
+    a table: a document - the page's own (render_fetch.top_document) or a
+    frame's - and an XHR's or fetch's HTML answer that is any of
+    _VENDOR_CHALLENGES at 200, or that carries cf-mitigated, is aborted
+    ("blockedbyclient"), never fulfilled; why is returned; its host is
+    written into the page's refusals and refused for the run; and the next
+    request to that host (route_rule) is aborted unsent. A script whose body
+    carries a vendor's marker (DataDome's and PerimeterX's own scripts do, on
+    ordinary pages), and a JSON answer to an XHR that does, are handed over
+    as they came, their bodies never read; an ordinary page is handed over.
+    pass_through_async looks at an answer off the event loop
+    (asyncio.to_thread), so one large page does not hold every other page's
+    requests while it is looked at. And once drawn, a page titled as a
+    challenge is one by its title (CHALLENGE_TITLE): Imperva's "Pardon Our
+    Interruption" beside Cloudflare's and DDoS-Guard's. FAILS if a challenge
+    is fulfilled or not said, its host is left unrefused or asked again, a
+    script's or a JSON answer's body is read, pass_through_async looks on
+    the event loop, or a challenge title is not known (or an ordinary one
+    is taken for one)."""
+    import asyncio
+    import ats
+    import render_fetch as rf
+    errors = 0
+    for title, known in (("Just a moment...", True), ("DDoS-Guard", True), ("Pardon Our Interruption", True),
+                         ("  pardon our interruption...  ", True), ("Careers at Acme", False),
+                         ("Pardon our dust: our new careers site", False)):
+        if bool(rf.CHALLENGE_TITLE.match(title)) != known:
+            errors += fail(f"render_fetch.CHALLENGE_TITLE reads {title!r} as {'no ' if known else 'a '}challenge "
+                           f"page's title")
+    top = types.SimpleNamespace(parent_frame=None)
+    inner = types.SimpleNamespace(parent_frame=top)
+
+    class Answer:
+        def __init__(self, url, headers, body, aio):
+            self.url, self.status, self.headers = url, 200, dict(headers)
+            self.given, self.aio, self.reads = body, aio, 0
+
+        def body(self):
+            self.reads += 1
+            if not self.aio:
+                return self.given
+
+            async def now():
+                return self.given
+            return now()
+
+    class Route:
+        def __init__(self, url, kind, answer, aio, frame):
+            self.request = types.SimpleNamespace(url=url, resource_type=kind, method="GET", frame=frame)
+            self.answer, self.aio, self.log = answer, aio, []
+
+        def _give(self, value):
+            if not self.aio:
+                return value
+
+            async def now():
+                return value
+            return now()
+
+        def fetch(self, url=None, max_redirects=None, **kw):
+            self.log.append("fetch")
+            return self._give(self.answer)
+
+        def fulfill(self, response=None, **kw):
+            self.log.append("fulfill")
+            return self._give(None)
+
+        def abort(self, why=None):
+            self.log.append(f"abort {why}")
+            return self._give(None)
+
+        def continue_(self):
+            self.log.append("continue")
+            return self._give(None)
+
+    async def yes(u):
+        return True
+
+    def through(route, refused, aio, rule):
+        if aio:
+            return asyncio.run(rf.pass_through_async(route, refused, allowed=yes))
+        if rule:
+            return rf.route_rule(route, refused)
+        return rf.pass_through(route, refused, allowed=lambda u: True)
+
+    html = {"content-type": "text/html; charset=utf-8"}
+    walls = [(f"{vendor} challenge page", html, page.encode()) for vendor, page in _VENDOR_CHALLENGES.items()]
+    walls.append(("a cf-mitigated answer", {**html, "cf-mitigated": "challenge"}, b"<p>Jobs</p>"))
+    looked_on: list = []                       # (async or not, looked at on the main thread)
+    keep_look = rf._looked_at
+
+    def looked(*a):
+        looked_on.append((asyncio_running(), threading.current_thread() is threading.main_thread()))
+        return keep_look(*a)
+
+    def asyncio_running() -> bool:
+        try:
+            asyncio.get_running_loop()
+            return True
+        except RuntimeError:
+            return False
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    rf._looked_at = looked
+    try:
+        with _CfrNet(tmp / "route.json"):
+            n = 0
+            for aio in (False, True):
+                which = "pass_through_async" if aio else "pass_through"
+                for kind, frame, said in (("document", top, "the page's own document"),
+                                          ("document", inner, "a frame's document"),
+                                          ("xhr", top, "an XHR's HTML answer"),
+                                          ("fetch", top, "a fetch's HTML answer")):
+                    for what, headers, body in walls:
+                        n += 1
+                        host = f"r{n}.{_CFR}"
+                        url = f"https://{host}/careers"
+                        rule = not aio and n % 2 == 0          # (every other one through route_rule)
+                        answer = Answer(url, headers, body, aio)
+                        route = Route(url, kind, answer, aio, frame)
+                        refused: dict = {}
+                        got, exc = _cfr_raised(lambda: through(route, refused, aio, rule))
+                        door = "route_rule" if rule else which
+                        if exc is not None or route.log != ["fetch", "abort blockedbyclient"]:
+                            errors += fail(f"{door} handed the browser {said}, {what}, as {route.log} "
+                                           f"({exc!r}): a challenge is aborted, never fulfilled")
+                        if not (isinstance(got, str) and "challenge" in got):
+                            errors += fail(f"{door} did not say why it refused {said}, {what}: {got!r}")
+                        if host not in refused:
+                            errors += fail(f"{door}: {said}, {what}, is not one of the page's refusals: {refused}")
+                        if not ats.refused_host(url):
+                            errors += fail(f"{door}: {said}, {what}, did not refuse {host} for the run")
+                        if rf.top_document(route) != (kind == "document" and frame is top):
+                            errors += fail(f"render_fetch.top_document reads {said} as "
+                                           f"{'not ' if kind == 'document' and frame is top else ''}the page's own")
+                        again = Route(f"https://{host}/next", "document", Answer(url, html, b"<p>ok</p>", False),
+                                      False, top)
+                        rf.route_rule(again, refused)
+                        if again.log != ["abort blockedbyclient"]:
+                            errors += fail(f"after {said}, {what}, the next request to {host} went {again.log}, "
+                                           f"not aborted unsent")
+                # NOT READ, NOT REFUSED: a script carrying a marker, a JSON answer carrying one, a plain page
+                for kind, headers, body, said in (
+                        ("script", {"content-type": "application/javascript"},
+                         b"var dd={}; document.write('<div id=\"px-captcha\"></div>'); var sucuri_cloudproxy_js='';",
+                         "a script whose body carries vendors' markers"),
+                        ("xhr", {"content-type": "application/json"},
+                         json.dumps({"note": "px-captcha geo.captcha-delivery.com sucuri_cloudproxy_js"}).encode(),
+                         "a JSON answer whose body carries vendors' markers"),
+                        ("document", html, _ORDINARY_PROTECTED_PAGE.encode(), "an ordinary page")):
+                    n += 1
+                    host = f"r{n}.{_CFR}"
+                    url = f"https://{host}/x"
+                    answer = Answer(url, headers, body, aio)
+                    route = Route(url, kind, answer, aio, top)
+                    refused = {}
+                    got, exc = _cfr_raised(lambda: through(route, refused, aio, False))
+                    if exc is not None or route.log != ["fetch", "fulfill"] or got:
+                        errors += fail(f"{which} did not hand over {said} as it came: {route.log} {got!r} {exc!r}")
+                    if kind != "document" and answer.reads:
+                        errors += fail(f"{which} read {said}: a script's or a JSON answer's body is never read "
+                                       f"for a challenge")
+                    if refused or ats.refused_host(url):
+                        errors += fail(f"{which} refused {host} for {said}")
+    finally:
+        rf._looked_at = keep_look
+        shutil.rmtree(tmp, ignore_errors=True)
+    # (pass_through runs on the caller's thread; pass_through_async's look is never on the event loop's)
+    if not looked_on or any(loop and main for loop, main in looked_on):
+        errors += fail(f"pass_through_async looked at an answer on the event loop, not off it (asyncio.to_thread): "
+                       f"{sorted(set(looked_on))}")
+    return errors
+
+
 def check_a_429_a_browser_hears_holds_the_host_for_every_door() -> int:
     """A 429 THE BROWSER IS GIVEN HOLDS THE HOST AT ats's GATE (2026-12-25, the
     owner's "comply with cloudflare"). Before today only the page that heard it held
@@ -148278,6 +149053,8 @@ def main() -> int:
     errors += check_a_refusal_is_shared_by_every_step_of_the_run()
     errors += check_a_challenge_is_never_read_as_content()
     errors += check_a_challenge_page_the_logo_and_board_readers_meet_refuses_the_host()
+    errors += check_a_vendor_challenge_page_refuses_the_host_at_every_plain_door()
+    errors += check_a_streamed_answer_is_looked_at_and_handed_on_whole()
     errors += check_a_long_retry_after_is_never_asked_early()
     errors += check_a_robots_txt_that_refuses_lets_nothing_out()
     errors += check_resolve_never_hands_a_refusal_on_as_an_address()
@@ -148314,6 +149091,7 @@ def main() -> int:
     errors += check_a_board_on_a_host_refused_this_run_is_unread_never_zero()
     errors += check_no_browser_opens_or_asks_a_host_refused_this_run()
     errors += check_a_browser_counts_an_xhr_403_and_a_siteground_202_as_refusals()
+    errors += check_a_challenge_page_a_real_browser_meets_is_refused_before_its_script_runs()
     errors += check_every_crawling_browser_blocks_service_workers_sockets_and_other_windows()
     errors += check_every_crawling_browser_context_runs_no_worker()
     errors += check_every_browser_we_launch_can_reach_no_site_by_itself()
@@ -148324,6 +149102,7 @@ def main() -> int:
     errors += check_a_browser_drops_a_request_while_its_hosts_one_probe_is_pending()
     errors += check_a_browser_refusal_check_that_raises_is_a_no()
     errors += check_every_redirect_hop_a_browser_takes_is_asked_first()
+    errors += check_the_route_never_hands_the_browser_a_challenge()
     errors += check_a_429_a_browser_hears_holds_the_host_for_every_door()
     errors += check_the_board_finders_plain_request_notes_what_refuses_it()
     errors += check_the_board_finders_network_error_answers_the_gates_one_probe()

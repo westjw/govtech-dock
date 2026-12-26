@@ -338,12 +338,16 @@ class RenderUnavailable(RuntimeError):
 #     says of its own errors (.refusal, RefusedEarlier, Challenged) before
 #     their words.
 REFUSING_STATUSES = frozenset({401, 403, 429})
-# The titles bot walls draw, matched whole: Cloudflare's interstitials and
-# DDoS-Guard's. Only the title: a page's markup can carry Cloudflare's
+# The titles bot walls draw, matched whole: Cloudflare's interstitials,
+# DDoS-Guard's, and Imperva's "Pardon Our Interruption" (Distil Networks'
+# bot page before Imperva bought it; added 2026-12-26, "comply with
+# cloudflare": robots.py's known challenge pages had it and this did not).
+# Only the title: a page's markup can carry Cloudflare's
 # /cdn-cgi/challenge-platform/ script without being a challenge at all.
 CHALLENGE_TITLE = re.compile(
     r"^\s*(?:just a moment\W*|attention required!?\s*\|\s*cloudflare|"
-    r"please wait\W*\|\s*cloudflare|checking your browser\b.*|ddos-guard)\s*$", re.I)
+    r"please wait\W*\|\s*cloudflare|checking your browser\b.*|ddos-guard|"
+    r"pardon our interruption\W*)\s*$", re.I)
 _REFUSAL_WORDS = re.compile(r"\bHTTP (?:401|403|429)\b|\bchalleng(?:e|ed|es)\b|cf-mitigated", re.I)
 
 
@@ -529,14 +533,16 @@ def route_rule(route, refused=None) -> None:
     note_refusal) is aborted without asking: that target is left alone.
     robots.py keeps one robots.txt per host, so this costs about one request
     per host the page reaches. A request let through is sent by
-    pass_through, so each of its redirect hops is asked the same way."""
+    pass_through, so each of its redirect hops is asked the same way, and
+    an answer that is a challenge is aborted, not handed over. Returns
+    pass_through's answer: why it refused the answer as a challenge, or ""."""
     robots = _robots()
     req = route.request
     url = getattr(req, "url", "") or ""
     if not may_ask(url, refused) or not robots.allowed(url):
         route.abort("blockedbyclient")
-    else:
-        pass_through(route, refused)
+        return ""
+    return pass_through(route, refused)
 
 
 def may_ask(url: str, refused=None) -> bool:
@@ -1262,15 +1268,118 @@ def _rules_out(resp, body) -> tuple:
     return ("rewritten", resp, kept, new)
 
 
-def pass_through(route, refused=None, allowed=None) -> None:
+# A CHALLENGE IS NEVER HANDED TO THE BROWSER (2026-12-26, the owner's "comply
+# with cloudflare"). A browser saw a challenge only by its status and headers
+# (note_refusal, once the browser had the answer) or by its title once drawn
+# (CHALLENGE_TITLE), so a challenge page served as a 200 - Sucuri's, whose
+# script sets a cookie and loads the page again - ran its script, and the
+# browser asked the site again by itself, passing the challenge for us. Now,
+# before the route hands the browser a DOCUMENT (the page itself, or a frame)
+# or the answer to an XHR or fetch whose content type is HTML, the answer's
+# status, headers and first CHALLENGE_SNIFF bytes (ats's) are read by
+# robots.challenge, the one rule every plain read uses (a cf-mitigated or AWS
+# WAF header, SiteGround's sgcaptcha, a known challenge page: Cloudflare's,
+# Imperva's, PerimeterX's, DataDome's, Sucuri's, DDoS-Guard's). A challenge
+# is aborted, never fulfilled: its host is written down as refusing the page
+# (`refused`) and refused for the run (note_run_refusal), and pass_through
+# returns why, so a reader whose own page it was raises a refusal, not "did
+# not load" (_drawn, find_site_boards' session, render_floor, discover_js:
+# top_document, page_refused). Any other XHR or fetch is read by its status
+# and headers alone. A SCRIPT'S BODY IS NEVER READ FOR IT: DataDome's and
+# PerimeterX's own client scripts carry their markers on ordinary pages.
+# pass_through_async does the reading itself on the event loop and the rest
+# of the look (_looked_at: the challenge test, the speculation rules) off it.
+def _sniff() -> int:
+    """How much of an answer's body is read for a challenge: ats.CHALLENGE_SNIFF."""
+    try:
+        return int(_ats().CHALLENGE_SNIFF)
+    except Exception:                              # noqa: BLE001 - the same 64 KB robots.challenge reads
+        return 65536
+
+
+def _html_answer(resp) -> bool:
+    """The answer says it is an HTML page (text/html or XHTML)."""
+    try:
+        ctype = next((str(v) for k, v in dict(getattr(resp, "headers", None) or {}).items()
+                      if str(k).lower() == "content-type"), "")
+    except Exception:                              # noqa: BLE001 - no headers to read
+        return False
+    return any(one.partition(";")[0].strip().translate(_ASCII_LOWER) in ("text/html", "application/xhtml+xml")
+               for one in ctype.split(","))
+
+
+def _looks_into(route, resp):
+    """What pass_through reads of an answer before the browser has it: True,
+    its status, headers and body (a document whose rules may be in its body,
+    _needs_body; an XHR's or fetch's HTML answer); False, its status and
+    headers (any other document, XHR or fetch); None, nothing (a script, a
+    stylesheet, a picture and the rest are handed over as they came)."""
+    kind = getattr(getattr(route, "request", None), "resource_type", "") or ""
+    if kind == "document":
+        return _needs_body(resp)
+    if kind in ("xhr", "fetch"):
+        return _html_answer(resp)
+    return None
+
+
+def challenge_in(resp, body=None) -> str:
+    """Why an answer the route fetched is a challenge, in refused_answer's
+    words ("a Cloudflare challenge (cf-mitigated: ...)", "HTTP 200: a
+    challenge (a known challenge page)"), or "": robots.challenge of its
+    status, its headers and the first CHALLENGE_SNIFF bytes of `body` (bytes,
+    or None where it was not read)."""
+    try:
+        status = int(getattr(resp, "status", 0) or 0)
+    except (TypeError, ValueError):
+        status = 0
+    try:
+        headers = {str(k).lower(): str(v) for k, v in dict(getattr(resp, "headers", None) or {}).items()}
+    except Exception:                              # noqa: BLE001 - no headers to read
+        headers = {}
+    text = ""
+    if isinstance(body, (bytes, bytearray)) and body:
+        text = bytes(body[:_sniff()]).decode("utf-8", errors="replace")
+    elif isinstance(body, str):
+        text = body[:_sniff()]
+    said = _robots().challenge(status, headers, text)
+    if not said:
+        return ""
+    return f"a Cloudflare challenge ({said})" if said.startswith("cf-mitigated") \
+        else f"HTTP {status}: a challenge ({said})"
+
+
+def _looked_at(document: bool, resp, body) -> tuple:
+    """(why the answer is a challenge, or ""; what to do with it): a challenge
+    is aborted; a document is handed over without its speculation rules
+    (_rules_out); anything else as it came."""
+    no = challenge_in(resp, body)
+    if no:
+        return no, ("abort", "blockedbyclient")
+    if document:
+        return "", _rules_out(resp, body)
+    return "", ("fulfill", resp)
+
+
+def _refused_by_route(route, resp, why: str, refused) -> None:
+    """A challenge the route aborted: its host refuses this page (`refused`)
+    and is refused for the run (note_run_refusal)."""
+    url = getattr(resp, "url", "") or getattr(getattr(route, "request", None), "url", "") or ""
+    host = host_of(url)
+    if host and refused is not None:
+        refused.setdefault(host, why)
+    note_run_refusal(url, why)
+
+
+def pass_through(route, refused=None, allowed=None) -> str:
     """Send a request the rule has let through, every redirect hop asked
     (the walk above), for Playwright's sync route; a document is handed over
-    without its speculation rules (above). `allowed(u)`: robots.txt's
-    answer for a hop (robots.allowed unless given)."""
+    without its speculation rules, and a challenge not at all (above).
+    `allowed(u)`: robots.txt's answer for a hop (robots.allowed unless
+    given). Returns why the answer was refused as a challenge, or ""."""
     fetch = getattr(route, "fetch", None)
     if not callable(fetch):
         route.continue_()                          # (the suite's stand-in: see above)
-        return
+        return ""
     allowed = allowed or _robots().allowed
     walk = _walk_of(route, refused)
     try:
@@ -1286,10 +1395,16 @@ def pass_through(route, refused=None, allowed=None) -> None:
         act = done.value
     except Exception:                              # noqa: BLE001 - the network, or a closed page
         act = ("abort", "failed")
+    no = ""
     try:
-        if act[0] == "fulfill" and _is_document(route):
-            read = getattr(act[1], "body", None) if _needs_body(act[1]) else None
-            act = _rules_out(act[1], read() if callable(read) else None)
+        if act[0] == "fulfill":
+            resp = act[1]
+            look = _looks_into(route, resp)
+            if look is not None:
+                read = getattr(resp, "body", None) if look else None
+                no, act = _looked_at(_is_document(route), resp, read() if callable(read) else None)
+                if no:
+                    _refused_by_route(route, resp, no, refused)
     except Exception:                              # noqa: BLE001 - its body could not be read
         act = ("abort", "failed")
     try:
@@ -1308,18 +1423,21 @@ def pass_through(route, refused=None, allowed=None) -> None:
             route.abort(act[1])
     except Exception:                              # noqa: BLE001 - the page closed meanwhile
         pass
+    return no
 
 
-async def pass_through_async(route, refused=None, allowed=None) -> None:
+async def pass_through_async(route, refused=None, allowed=None) -> str:
     """pass_through for Playwright's async route (render_floor, discover_js,
-    find_site_boards), a document's speculation rules taken out the same way.
-    `allowed(u)`: an async robots.txt answer for a hop (robots.allowed off the
-    event loop unless given)."""
+    find_site_boards), a document's speculation rules taken out and a
+    challenge refused the same way - the body read on the event loop, the
+    look at it (_looked_at) off it. `allowed(u)`: an async robots.txt answer
+    for a hop (robots.allowed off the event loop unless given). Returns why
+    the answer was refused as a challenge, or ""."""
     import asyncio
     fetch = getattr(route, "fetch", None)
     if not callable(fetch):
         await route.continue_()                    # (the suite's stand-in: see above)
-        return
+        return ""
     if allowed is None:
         async def allowed(u):
             return await asyncio.to_thread(_robots().allowed, u)
@@ -1337,10 +1455,20 @@ async def pass_through_async(route, refused=None, allowed=None) -> None:
         act = done.value
     except Exception:                              # noqa: BLE001 - the network, or a closed page
         act = ("abort", "failed")
+    no = ""
     try:
-        if act[0] == "fulfill" and _is_document(route):
-            read = getattr(act[1], "body", None) if _needs_body(act[1]) else None
-            act = _rules_out(act[1], (await read()) if callable(read) else None)
+        if act[0] == "fulfill":
+            resp = act[1]
+            look = _looks_into(route, resp)
+            if look is not None:
+                read = getattr(resp, "body", None) if look else None
+                body = (await read()) if callable(read) else None
+                # (the challenge test and the speculation rules are work, not
+                # waiting: off the loop, so one large page does not hold every
+                # other page's requests while it is looked at - 2026-12-26)
+                no, act = await asyncio.to_thread(_looked_at, _is_document(route), resp, body)
+                if no:
+                    _refused_by_route(route, resp, no, refused)   # (on the loop: `refused` is the page's)
     except Exception:                              # noqa: BLE001 - its body could not be read
         act = ("abort", "failed")
     try:
@@ -1360,6 +1488,7 @@ async def pass_through_async(route, refused=None, allowed=None) -> None:
             await route.abort(act[1])
     except Exception:                              # noqa: BLE001 - the page closed meanwhile
         pass
+    return no
 
 
 # EVERY CRAWLING CONTEXT: NO SERVICE WORKER, NO WEBSOCKET, NO OTHER WINDOW
@@ -1875,6 +2004,30 @@ async def no_workers_async(ctx) -> None:
             await add(script=script)
 
 
+def top_document(route) -> bool:
+    """The route's request is the page's own document - its main frame's
+    navigation - not a frame's, a script's or a data request's."""
+    try:
+        req = route.request
+        if (getattr(req, "resource_type", "") or "") != "document":
+            return False
+        return getattr(req.frame, "parent_frame", None) is None
+    except Exception:                              # noqa: BLE001 - a request with no frame to ask
+        return False
+
+
+def page_refused(url: str, stopped=None, refused=None) -> str:
+    """Why the page at `url` was refused while the browser opened it, or "":
+    the route refused the page's own document as a challenge (`stopped`, as a
+    reader's route rule keeps it: top_document and pass_through's answer),
+    its host answered the page with a refusal (`refused`, note_refusal), or
+    the run holds the host refused (refused_earlier). A page.goto that
+    raised after any of these is the site refusing us (2026-12-26, the
+    owner's "comply with cloudflare"), never a page that did not load."""
+    return str((stopped or {}).get("why") or (refused or {}).get(host_of(url))
+               or refused_earlier(url) or "")
+
+
 def _challenge_why(url: str, title, refused: dict) -> str:
     """Why the page at `url`, titled `title`, is a refusal, or ""."""
     host = host_of(url or "")
@@ -1999,7 +2152,10 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
     #      read off it is kept;
     #   4. a document the site answered with a refusal (refused_answer: 401,
     #      403, 429, cf-mitigated) or a challenge page raises Refused, and
-    #      every later request to that host is aborted (2026-12-25).
+    #      every later request to that host is aborted (2026-12-25) - a
+    #      challenge the route recognised in the page's own document is
+    #      aborted before the browser has it, and raises Refused too, not "did
+    #      not load" (pass_through, page_refused; 2026-12-26).
     here = str(__import__("pathlib").Path(__file__).resolve().parent)
     if here not in sys.path:
         sys.path.insert(0, here)
@@ -2028,12 +2184,24 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
     # hosts that answered this page's browser with a refusal (refused_answer):
     # nothing more is asked of them from this page
     refused: dict = {}
+    # the page's own document, aborted by the route as a challenge
+    # (pass_through): the page is a refusal, whatever the browser then shows
+    stopped: dict = {}
 
     def only_allowed(route):
-        route_rule(route, refused)
+        no = route_rule(route, refused)
+        if no and top_document(route):
+            stopped.setdefault("why", no)
 
     def heard(resp):
         note_refusal(resp, refused)
+
+    def refused_page():
+        # (the page's own document refused by the route, then the page as
+        # the browser drew it: challenged)
+        if stopped.get("why"):
+            raise Refused(f"{url} answered the browser with {stopped['why']}; nothing is read off it")
+        challenged(page, refused)
 
     text, frames, status, embeds = "", [], 0, {}
     with sync_playwright() as p:
@@ -2051,11 +2219,21 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
         if callable(getattr(page, "on", None)):
             page.on("response", heard)
         try:
-            reply = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+            try:
+                reply = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+            except Exception:
+                # A DOCUMENT THE ROUTE REFUSED IS THE SITE REFUSING US, NOT A
+                # PAGE THAT DID NOT LOAD (2026-12-26, the owner's "comply with
+                # cloudflare"): an aborted navigation makes goto raise, before
+                # anything below could read the refusal
+                why = page_refused(url, stopped, refused)
+                if why:
+                    raise Refused(f"{url} answered the browser with {why}; nothing is read off it") from None
+                raise
             status = int(getattr(reply, "status", 0) or 0)
             # THE BROWSER'S OWN ANSWER, read before anything else is waited
             # for: a refusal raises here, and the page is not left to run
-            no = browser_refused(url, reply)
+            no = browser_refused(url, reply) or stopped.get("why", "")
             if no:
                 raise Refused(f"{url} answered the browser with {no}; nothing is read off it")
             try:
@@ -2063,7 +2241,7 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
             except Exception:
                 pass                              # some boards never go idle
             page.wait_for_timeout(settle_ms)
-            challenged(page, refused)
+            refused_page()
             robots.check(page.url)
             if may is not None:
                 may(page.url)                     # a script can send a browser on
@@ -2105,7 +2283,7 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
                     except Exception:
                         pass
                     page.wait_for_timeout(SCROLL_SETTLE_MS)
-                    challenged(page, refused)
+                    refused_page()
                     robots.check(page.url)
                     if may is not None:
                         may(page.url)
