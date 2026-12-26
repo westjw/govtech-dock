@@ -143,7 +143,7 @@ REJECT_RE = re.compile(
     r"total (cash |target )?compensation|total target earnings|total rewards|"
     r"\bote\b|on.target (earnings|compensation)|\bquota\b|book of business|"
     r"\bdeals?\b|\bacv\b|\barr\b|\bbookings?\b|\bpipeline\b|\brevenues?\b|"
-    r"\bfunding\b|\braised\b|series [a-e]\b|valuation|\bbudget\b|"
+    r"\bcritical illness\b|\blife (?:assurance|insurance)\b|\bfunding\b|\braised\b|series [a-e]\b|valuation|\bbudget\b|"
     r"\bcontracts?\b|\bstipend\b|reimburs|401\s?\(?k\)?|\bbonus(es)?\b|"
     r"\bcommissions?\b|\bequity\b|\bgrants?\b|\bsav(e|es|ed|ing|ings)\b|"
     r"\bsells?\b|\bsold\b|\bportfolio\b|per diem|\bfees?\b|\binvest",
@@ -157,7 +157,7 @@ REJECT_RE = re.compile(
 TAIL_REJECT_RE = re.compile(
     r"\bsav(e|es|ed|ing|ings)\b|\bin (new )?(business|revenue|arr|acv|bookings)\b|"
     r"book of business|\bdeals?\b|\bquotas?\b|\bcontracts?\b|\bpipeline\b|"
-    r"\bbudgets?\b|\brevenues?\b|\bvaluation\b|\bfunding\b|\bstipend\b|"
+    r"\blump sum\b|\bbudgets?\b|\brevenues?\b|\bvaluation\b|\bfunding\b|\bstipend\b|"
     # Swiftly writes "US Salary Range: $74,000- $124,000 USD OTE". The label
     # before the figure says salary; the word that makes it an OTE sits after
     # it. Found in live data, so the OTE terms are checked on both sides.
@@ -167,7 +167,8 @@ TAIL_REJECT_RE = re.compile(
 
 # A figure that is base and more together: on-target earnings, or the total. The
 # words are the ones the 2,482 ads on file use (2026-12-25).
-_TOGETHER = (r"(?:\bote\b(?: (?:salary|pay)\b)?|\bon.target.(?:annual )?(?:earnings|compensation)\b|"
+_TOGETHER = (r"(?:\bote\b(?: (?:salary|pay)\b)?|\bon.t(?:arget|rack).(?:annual )?(?:earnings|compensation)\b|"
+             r"\bsalary (?:\+|plus|and|&) commissions? (?=range\b)|"
              r"\btotal (?:(?:annual|target|targeted|expected|cash|direct|on.target) ){0,3}(?:compensation|earnings)\b)")
 AHEAD = 90         # characters after a figure these may read (pay_excerpt keeps as many)
 _THOUSANDS = r"[$£€]?\s?\d{1,3}(?:,\d{3}|(?:\.\d)?\s?k\b)"
@@ -185,10 +186,22 @@ _TOGETHER_NEXT = re.compile(
 # ...or right BEFORE it, with nothing between but the words that join them: a
 # second figure, "base", "with" or "includes" in between is about something else.
 _TOGETHER_BEFORE = re.compile(
-    _TOGETHER + r"(?:\s*\([^()\d]{0,80}\)| including base(?: salary)? (?:and|plus) (?:commissions?|bonus(?:es)?|variable))?"
+    _TOGETHER + r"(?:\s*\([^()\d]{0,80}\)|"
+    r",? (?:including|which includes) (?:base salary|base|salary) (?:and|plus) (?:commissions?|bonus(?:es)?|variable|incentive compensation))?"
     r"[\s~–—-]*(?:(?:of|is|are|ranges?|ranging|from|between|at|up|to|for|the|this|role|position|job|will|be|package|"
     r"potential|target|targeted|annual|annually|expected|estimated|anticipated|approximately|about|around|roughly|"
     r"currently|typically|in|year|one|first|your|our|usd)\b[\s~–—-]*){0,12}(?::\s*)?$", re.I)
+# ...or in the sentence that says what the range under it is, the figure standing alone
+# below a pay heading (Verkada: "Below is the annual on-target earnings (OTE) range for
+# ..., comprised of base compensation and commissions. Estimated Annual Pay Range")
+_TOGETHER_BELOW = re.compile(
+    r"\bbelow is (?:the|our|an?) [^.$£€]{0,40}?" + _TOGETHER + r"[^.$£€]{0,170}\.\s*"
+    r"(?:estimated )?(?:annual )?(?:pay|salary|compensation) range:?\s*$", re.I)
+# ...or in the words that say what it includes: "$150,000 to $220,000 for this full-time
+# position, which includes a base salary and commission" (AiDash)
+_TOGETHER_MADE_OF = re.compile(
+    r"[^.;$£€\d]{0,50}\bwhich includes (?:an? |both )?(?:base salary|base|salary) and commissions?\b", re.I)
+BEHIND = 280        # characters before a figure these may read (pay_excerpt keeps as many)
 # ...unless the figure itself is called the base: "OTE is $120,000 base plus ..."
 _BASE_NEXT = re.compile(r"\s*\(?base\b", re.I)
 
@@ -426,7 +439,9 @@ def _called_together(text: str) -> set[tuple]:
             elif any(s <= m.start("n1") < e for s, e in spans):
                 continue                              # half of a range, not a figure of its own
             start = m.start("c1") if g["c1"] else m.start("n1")
-            if _TOGETHER_NEXT.match(text[m.end():m.end() + AHEAD]) \
+            after = text[m.end():m.end() + AHEAD]
+            if _TOGETHER_NEXT.match(after) or _TOGETHER_MADE_OF.match(after) \
+                    or _TOGETHER_BELOW.search(text[max(0, start - BEHIND):start]) \
                     or (_TOGETHER_BEFORE.search(text[max(0, start - LOOKBACK):start])
                         and not _BASE_NEXT.match(text, m.end())):
                 lo = _amount(g["n1"], g["m1"])
@@ -558,7 +573,7 @@ def _settled(win: dict, cands: list[dict], abroad: bool) -> dict | None:
 
 # Everything parse() reads around one figure: the label window before it, and
 # the reject/period/on-target window after it (AHEAD is the widest).
-_BEFORE = LOOKBACK
+_BEFORE = max(LOOKBACK, BEHIND)
 _AFTER = max(TAIL, TRAIL_PERIOD + 12, AHEAD)
 
 

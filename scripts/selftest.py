@@ -597,6 +597,17 @@ SALARY_CASES = [
     # ...as real ads word it (second blind review, 2026-12-25)
     ("Base salary: $150,000–$165,000 USD annually Total expected compensation (base plus commission): "
      "$300,000–$330,000 USD annually", (150000, 165000, "USD", "year")),
+    ("Below is the annual on-target earnings (OTE) range for full-time employees for this position, comprised of base "
+     "compensation and commissions (if applicable). Estimated Annual Pay Range $85,000—$170,000 USD", None),
+    ("Below is the annual base salary range for full-time employees for this position. "
+     "Estimated Annual Pay Range $85,000—$170,000 USD", (85000, 170000, "USD", "year")),
+    ("A reasonable estimate of the on track earnings range for this position is $140,000 - $230,000 USD.", None),
+    ("On Track Earnings, which includes Salary and Incentive Compensation: $125,000-$140,000", None),
+    ("The annual salary + commission range for this position is $150,000 - $225,000*.", None),
+    ("We offer a competitive annual pay range of $150,000 to $220,000 for this full-time position, which includes a "
+     "base salary and commission based on performance.", None),
+    ("Salary: 4x salary tax-free lump sum. Critical Illness Cover – £25,000 lump sum (extendable to dependents).", None),
+    ("Life insurance and 401(k). Salary range: $62,000-$72,000 based on experience", (62000, 72000, "USD", "year")),
     ('Annual OTE Salary $222,400—$278,000 USD',
      None),
     ('The total targeted earnings range of $90,000 to $100,000 is for this position.',
