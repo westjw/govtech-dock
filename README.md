@@ -72,8 +72,11 @@ public page is `functions/crawler.js`, served at `/crawler`):
 - It asks `robots.txt` before **every** request, the JSON APIs and feeds above
   included, a POST search included, and at every redirect hop, against a copy
   at most a day old - with one known exception, in the headless browser: a
-  page's speculation-rules prefetch or prerender goes out unchecked (open
-  problem `co-browser-speculation-rules-unchecked`).
+  speculation-rules prefetch or prerender from rules a page's own script
+  writes inside a declarative shadow root of a page it makes from a
+  `javascript:` address goes out unchecked (open problem
+  `co-browser-speculation-rules-unchecked`, narrowed 2026-12-26: the browser
+  takes every page's own rules out and stops its scripts adding any).
 - It reads `robots.txt` itself as RFC 9309 does (`scripts/robots.py`; the
   owner's Ashby ruling, 2026-12-25): a 401, 404, 410 or any other 4xx but 403
   and 429 is no rules; a 403 or a challenge is the site refusing us; a first
@@ -117,8 +120,13 @@ public page is `functions/crawler.js`, served at `/crawler`):
   GitHub's runners; a board it refuses reads Unknown. Its read from the
   owner's Mac is **paused** (since 2026-12-25) until Cloudflare authorizes the
   crawler.
-- The desk's capture extension is handed no site that refused the crawler, and
-  a capture from one is refused, nothing written.
+- The desk lists no site that refused the crawler for a person to work on:
+  its capture extension's work lists and its Scrub tab leave such sites out,
+  and Blocked boards shows their websites without a link. Add board will not
+  wire a board from one, and a capture from one (or for a company whose site
+  refused the crawler, or one that names no page) is refused, nothing
+  written. Where the crawler's record of refused sites cannot be read, those
+  lists offer no site and the desk takes no page or board.
 
 Titles are classified by `scripts/classify.py` into **Yes** (quota-carrying
 field sales: AE, Sales Executive, Territory Manager, Regional Sales Manager…),

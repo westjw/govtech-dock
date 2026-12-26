@@ -946,8 +946,11 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     site - any method (a POST search too), every redirect hop, a retry, a 304
     re-ask, a JSON feed or API, and every request a headless browser's page
     makes that is not aborted - is asked of that address's robots.txt first
-    (save a speculation-rules prefetch or prerender, which Chromium sends
-    round the route: R2's Known gaps):
+    (save a speculation-rules prefetch or prerender from rules a page's own
+    script writes into a declarative shadow root of a javascript: page, which
+    Chromium sends round the route: R2's Known gaps; every other way measured
+    is stopped since 2026-12-26 - render_fetch.without_speculation_rules in
+    pass_through, NO_SPECULATION and NO_UNROUTED in no_workers):
     `ats._asked` (for `_get`, `_post_json` and the single-hop helpers),
     `ats.follow` at every hop (no library-followed redirect anywhere),
     `render_fetch.route_rule` for every browser request (`may_ask`, then
@@ -1052,8 +1055,13 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     probe is out, the browser drops what it would send there (`may_ask`,
     `ats.hold_remaining`, `ats.probe_pending`), and every crawling context
     runs `render_fetch.NO_WORKERS` (no Worker, SharedWorker, worklet or
-    WebTransport). Known gaps, the owner's to rule (2026-12-25, "comply with
-    cloudflare"; open problems `co-refusal-gaps-still-open-2026-12-26` and
+    WebTransport), `NO_SPECULATION` (no speculation rules a page's scripts
+    add) and `NO_UNROUTED` (no WebRTC, fetchLater, WebSocketStream, shared
+    storage, FedCM or ad auction, and no window.open), and `pass_through`
+    hands every document over without its speculation rules
+    (`render_fetch.without_speculation_rules`). Known gaps, the owner's to
+    rule (2026-12-25, "comply with cloudflare"; open problems
+    `co-refusal-gaps-still-open-2026-12-26` and
     `co-browser-speculation-rules-unchecked`, his questions in
     `co-crawler-owner-decisions-2026-12-26`): the key is the host name, so a
     refusal at careers.example.com does not cover api.example.com; a refusal
@@ -1066,8 +1074,17 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     running at once miss each other's refusals; a 429 hold is never shared
     across jobs or machines; a hand run reads main's ledger only as fresh as
     the person's last `git fetch`, and its own refusals reach no ledger; and a
-    page's speculation-rules prefetch or prerender goes out round the route
-    (measured to the page's own host; no Chromium switch tried stopped it).
+    speculation-rules prefetch or prerender still goes out round the route in
+    one measured case: rules a page's own script writes inside a declarative
+    shadow root (open or closed) of the page a javascript: address makes in
+    its own top-level window (measured 2026-12-26, to the page's own host;
+    Chromium parses that markup itself, no init script runs again, and no
+    script sees into the shadow root; no Chromium switch tried turns
+    speculation rules off). The desk's other views (the Companies list, the
+    page belt, profiles, leads, the conference tabs and others) still link a
+    company's website with no refusal check: opening one is a person's own
+    visit, and nothing from it is kept unless captured, which is refused
+    (open problem `co-refusal-gaps-still-open-2026-12-26`).
   - **R3, one honest identity.** Plain requests send `ats.UA` (robots.py's `UA`
     is the same string, kept in step by selftest); every headless browser
     (render_fetch, render_floor, discover_js, find_site_boards, page_reader)

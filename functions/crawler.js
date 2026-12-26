@@ -25,8 +25,8 @@
  *   - robots.txt is checked before each request and at every redirect hop,
  *     feeds, APIs and POSTs included (ats._asked, ats.follow), against a copy
  *     a process read at most robots.TTL_RULES ("a day") before; a Disallow
- *     closes that address, never the host. The one known exception is the
- *     browser's speculation rules, below;
+ *     closes that address, never the host. The one known exception is one
+ *     narrow case of the browser's speculation rules, below;
  *   - robots.txt itself is read as robots._rules reads it (RFC 9309, and the
  *     owner's Ashby ruling of 2026-12-25, "yes keep ashby"): 200 its rules;
  *     401, 404, 410 or any other 4xx but 403 and 429 no rules; a 403, or a
@@ -82,9 +82,13 @@
  *   - no other door: workday_snapshot.py refuses to run (PAUSED); bot_auth
  *     --try and blocked_sources --check run on GitHub Actions only; discover_js
  *     runs on GitHub only unless a person passes --local-ok, and then seeds as
- *     above; the desk's capture worklist leaves refused sites out
- *     (admin.act_worklist) and a capture from one is refused, nothing written
- *     (admin.act_capture, desk_refused_capture);
+ *     above; the desk's capture worklist and Scrub tab leave refused sites
+ *     out (admin.act_worklist, admin.q_scrub), Blocked boards shows their
+ *     websites unlinked (admin.html RENDER.blocked), Add board refuses a
+ *     board from one (page_belt.act_board, admin.desk_refused_board), and a
+ *     capture from one, for a company held refused, or naming no page is
+ *     refused, nothing written (admin.act_capture, desk_refused_capture);
+ *     records that will not read hold all of these (admin.DESK_UNREAD);
  *   - a refused board is unread / Unknown, never zero (build_board.read_board,
  *     refresh.check_company);
  *   - the headless browser opens an address only once ats.resolve has walked
@@ -92,15 +96,22 @@
  *     and refused_earlier says nothing, before and after; route_rule asks
  *     may_ask and robots.allowed of every request the route sees, and
  *     pass_through each redirect hop; service_workers="block", no_sockets,
- *     only_this_page and NO_WORKERS (no Worker, SharedWorker, worklet or
- *     WebTransport) in every crawling context; a 401/403 to any request but
+ *     only_this_page, NO_WORKERS (no Worker, SharedWorker, worklet or
+ *     WebTransport), NO_SPECULATION (no speculation rules a page's scripts
+ *     add) and NO_UNROUTED (no WebRTC, fetchLater, WebSocketStream, shared
+ *     storage, FedCM or ad auction, no window.open) in every crawling
+ *     context, and every document handed over without its speculation rules
+ *     (pass_through -> render_fetch.without_speculation_rules); a 401/403 to
+ *     any request but
  *     render_fetch.PASSIVE_KINDS, or a challenge (a Cloudflare one on any
  *     request), refuses the host (note_refusal -> note_run_refusal ->
  *     ats.note_refused); a 429 stops the page's requests there and holds
  *     ats's gate (hold_browser_429 -> ats.hold_429). NOT COVERED, and the page
- *     says so: a speculation-rules prefetch or prerender goes out unrouted
- *     (measured 2026-12-25, to the page's own host: render_fetch's comment
- *     above NO_WORKERS; open problem co-browser-speculation-rules-unchecked);
+ *     says so: rules a page's own script writes inside a declarative shadow
+ *     root of the page a javascript: address makes in its own top-level
+ *     window (measured 2026-12-26, to the page's own host: render_fetch's
+ *     comment above NO_SPECULATION; open problem
+ *     co-browser-speculation-rules-unchecked, narrowed);
  *   - every browser reader sends render_fetch.UA.
  * Change the code and this page together
  * (check_the_crawler_page_says_what_the_crawler_does pins the words and the
@@ -285,10 +296,13 @@ one machine share the refusals they meet: a site one of them was refused is aske
 for 20 hours. The project's slash commands, which a person may run in a Claude Code session, tell that
 session to read sites and job boards only through these same programs, never with its own fetch
 tools.</li>
-<li>The board does not take a refused site's pages from a person's browser instead: the work lists
-its admin desk hands its capture extension leave such sites out, and its page capture, by which a
-person saves a page from their own browser, refuses a page from such a site and keeps nothing of
-it.</li>
+<li>The board does not take a refused site's pages from a person's browser instead. The work lists
+its admin desk hands its capture extension, and its list of careers pages to check by hand, leave
+such sites out, and its list of blocked sites shows their addresses without links. Its page capture,
+by which a person saves a page from their own browser, refuses a page from such a site, or for a
+company whose site refused the crawler, and keeps nothing of it; a job board pasted at the desk from
+such a site is not added; and when the crawler's record of the sites that refused it cannot be read,
+those lists offer no site and the desk takes no page or board.</li>
 <li>A company whose job board refused the crawler shows as not read, never as having no jobs.</li>
 <li>Some pages show what the crawler reads only once their JavaScript runs. It opens those in a
 headless browser, and only after a plain request for that address, every redirect hop checked, came
@@ -298,9 +312,14 @@ of each) against <code>robots.txt</code>, and drops each one <code>robots.txt</c
 to a site that has refused the crawler, and each one to a site whose 429 wait has not passed or whose
 one request after the wait is unanswered. Those requests go out as the page makes them, not at the
 plain requests' pace. It runs no service worker, Web Worker, shared worker or worklet, opens no
-WebSocket or WebTransport session, and loads nothing in a window the page opens. One kind of request
-is known to go out without passing the filter: a prefetch or prerender that a page asks for with
-speculation rules (measured going to the page's own site); it is not yet stopped. A 401 or 403 to any
+WebSocket, WebSocketStream, WebTransport or WebRTC connection, makes no fetchLater, shared-storage,
+FedCM sign-in or ad-auction request, and loads nothing in a window the page opens. It takes the
+speculation rules out of every page before the browser reads it (the script and the
+Speculation-Rules header) and stops a page's own scripts adding any, so a page cannot have the
+browser prefetch or prerender an address without passing the filter, with one known exception:
+rules that a page's own script writes inside a declarative shadow root of the page it makes from a
+<code>javascript:</code> address in its own window (measured going to the page's own site); that one
+is not yet stopped. A 401 or 403 to any
 request it makes, other than for an image, a sound or video, or a font, is a refusal like any other,
 and so is a challenge (a Cloudflare challenge on any request at all); a 429 stops that page's requests
 to that site and holds the site as above.</li>

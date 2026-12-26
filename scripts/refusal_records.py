@@ -76,7 +76,7 @@ _REFUSED_SAID = re.compile(r"refused earlier this run|refused our crawler|the si
 # a link check row is a refusal where it answered one of these, or was filed
 # "refused" (a challenge, robots.txt itself refusing, a host the run held
 # refused); a scrub try where a host it names is in the statuses that turn a
-# host away, while its rest has not run out
+# host away, whatever its rest (recorded_refusals)
 LINK_REFUSED_STATUSES = (202, 401, 403, 429)
 SCRUB_TURNED = ("robots", "http_401", "http_403", "http_429", "challenge")
 # A BLOCKED BOARDS ROW IS A REFUSAL WHERE ITS NOTE SAYS ONE (2026-12-25): a

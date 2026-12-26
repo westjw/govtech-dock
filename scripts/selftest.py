@@ -141832,8 +141832,11 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     unrefused, filters the requests its route sees, drops those to a refused or
     held site, refuses a host on a 401/403 to anything but an image, media or
     font (render_fetch.PASSIVE_KINDS, pinned), runs no service worker, worker,
-    worklet, WebSocket, WebTransport or other window, and lets one kind out
-    unchecked (a speculation-rules prefetch or prerender, said as an open
+    worklet, WebSocket, WebSocketStream, WebTransport, WebRTC or other
+    unrouted API or other window, takes speculation rules out and refuses a
+    page's scripts adding any, and lets one narrow case out unchecked (a
+    speculation-rules prefetch or prerender from rules a page's script writes
+    into a declarative shadow root of a javascript: page, said as an open
     exception); and both User-Agents exactly as the code sends them. It may
     not keep the old wording that promised more (refused below), nor name the
     Mac as a way in. The catalogue (and so docs/PLATFORMS.md) may not call a
@@ -141967,10 +141970,16 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "robots.txt of every host name you serve", "robots.txt is asked per origin (robots.verdict's cache)"),
             ("OpenStreetMap's public geocoder (Nominatim), only when a person runs that program by hand",
              "the geocoder the crawler's code asks (geocode_cities.py)"),
-            ("The board does not take a refused site's pages from a person's browser instead: the work lists its "
-             "admin desk hands its capture extension leave such sites out, and its page capture, by which a "
-             "person saves a page from their own browser, refuses a page from such a site and keeps nothing of "
-             "it", "the desk takes no refused page from a person (admin.act_worklist, act_capture)"),
+            ("The board does not take a refused site's pages from a person's browser instead. The work lists its "
+             "admin desk hands its capture extension, and its list of careers pages to check by hand, leave such "
+             "sites out, and its list of blocked sites shows their addresses without links. Its page capture, by "
+             "which a person saves a page from their own browser, refuses a page from such a site, or for a "
+             "company whose site refused the crawler, and keeps nothing of it; a job board pasted at the desk "
+             "from such a site is not added; and when the crawler's record of the sites that refused it cannot "
+             "be read, those lists offer no site and the desk takes no page or board",
+             "the desk takes no refused page or board from a person and lists none for one to check "
+             "(admin.act_worklist, admin.q_scrub, RENDER.blocked, page_belt.act_board, act_capture, "
+             "admin.DESK_UNREAD)"),
             ("A company whose job board refused the crawler shows as not read, never as having no jobs",
              "a refused board reads as not read, never as no jobs"),
             ("Some pages show what the crawler reads only once their JavaScript runs. It opens those in a "
@@ -141985,12 +141994,19 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "unanswered", "the browser drops requests while a hold or its probe is out (render_fetch.may_ask)"),
             ("Those requests go out as the page makes them, not at the plain requests' pace",
              "the browser's requests are not paced at ats's gate"),
-            ("It runs no service worker, Web Worker, shared worker or worklet, opens no WebSocket or WebTransport "
-             "session, and loads nothing in a window the page opens",
-             "no service worker, worker, worklet, socket or other window (NO_WORKERS, no_sockets, only_this_page)"),
-            ("One kind of request is known to go out without passing the filter: a prefetch or prerender that a "
-             "page asks for with speculation rules (measured going to the page's own site); it is not yet "
-             "stopped", "the browser's speculation-rules gap (render_fetch, above NO_WORKERS)"),
+            ("It runs no service worker, Web Worker, shared worker or worklet, opens no WebSocket, "
+             "WebSocketStream, WebTransport or WebRTC connection, makes no fetchLater, shared-storage, FedCM "
+             "sign-in or ad-auction request, and loads nothing in a window the page opens",
+             "no service worker, worker, worklet, socket, WebRTC, other unrouted API or other window "
+             "(NO_WORKERS, NO_UNROUTED, no_sockets, only_this_page)"),
+            ("It takes the speculation rules out of every page before the browser reads it (the script and the "
+             "Speculation-Rules header) and stops a page's own scripts adding any",
+             "the browser's speculation rules taken out and refused (pass_through's without_speculation_rules, "
+             "NO_SPECULATION)"),
+            ("with one known exception: rules that a page's own script writes inside a declarative shadow root "
+             "of the page it makes from a javascript: address in its own window (measured going to the page's "
+             "own site); that one is not yet stopped",
+             "the browser's narrowed speculation-rules gap (render_fetch, above NO_SPECULATION)"),
             ("A 401 or 403 to any request it makes, other than for an image, a sound or video, or a font, is a "
              "refusal like any other, and so is a challenge (a Cloudflare challenge on any request at all)",
              "a browser's 401/403 on anything but render_fetch.PASSIVE_KINDS refuses the host"),
@@ -142004,6 +142020,10 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     for bad in (r"robots\.txt first", r"\bMac\b", r"owner's machine", r"another way round", r"solves challenges",
                 # (2026-12-26: an unrecognised challenge is drawn like a page; Crawl-delay is not read)
                 r"It never solves a challenge", r"longer where a site has asked for it",
+                # (2026-12-26: the speculation-rules gap is narrowed to one case, and WebRTC and the other
+                # unrouted calls are closed - the old sentences said less than the code now does)
+                r"One kind of request is known to go out without passing the filter",
+                r"opens no WebSocket or WebTransport session",
                 # (2026-12-25, the page's second review: none of these is what the code does - a robots.txt
                 # Disallow refuses an address, never the site; a Retry-After is waited out only to HOLD_MAX;
                 # every browser reader sends render_fetch.UA; a refusal is keyed by host, so another API on
@@ -142114,9 +142134,10 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                        "fails: re-word /crawler's 'if that fetch fails, it keeps the copy it checked out'")
     # (the one request kind the page says leaves the browser unasked is the one render_fetch says is not
     # covered: once that is stopped, the page may say so - until then it holds back nothing it should)
-    if "a speculation-rules prefetch or\n# prerender" not in (ROOT / "scripts" / "render_fetch.py").read_text():
-        note("render_fetch.py no longer says a speculation-rules prefetch or prerender goes out unrouted: if it "
-             "is stopped, say so on /crawler and resolve co-browser-speculation-rules-unchecked")
+    if ("NOT COVERED, measured that day: a page's own script that sends its own\n# top-level window to a "
+            "javascript: address") not in (ROOT / "scripts" / "render_fetch.py").read_text():
+        note("render_fetch.py no longer says rules in a javascript: page's declarative shadow root go out "
+             "unrouted: if that is stopped, say so on /crawler and resolve co-browser-speculation-rules-unchecked")
     # (and what the page says of the ledger, the browser and a hand-run is what the code reads)
     import refusal_records
     if refusal_records.LEDGER_DIR != ROOT / "data" / "refusals":
@@ -144724,10 +144745,13 @@ def check_the_desk_holds_the_scheduled_checks_refusals() -> int:
     """admin.desk_refusal names a reason for any address on a host the weekly
     link check (link_health.json: 401, 403, 429, SiteGround's 202, or filed
     'refused') or the conference scrub's tries (a host in its refused list,
-    its rest not run out) recorded refusing GitHub's runner - every address
-    form - so no desk probe asks it from the Mac; a 404 or a timeout there, or
-    a scrub rest run out, holds nothing. FAILS if the desk may probe a host
-    the link check saw refuse."""
+    WHATEVER ITS REST: the rest is how long the scrub leaves the conference,
+    not how long the host's refusal lasts - refusal_records.recorded_refusals,
+    2026-12-25 "comply with cloudflare") recorded refusing GitHub's runner -
+    every address form - so no desk probe asks it from the Mac; a 404 or a
+    timeout there, or a scrub try that found the page thin, holds nothing.
+    FAILS if the desk may probe a host the link check or the scrub saw
+    refuse, or refuses one neither did."""
     import admin
     errors = 0
     health = {"checked_on": "2026-12-23", "links": {
@@ -144749,10 +144773,11 @@ def check_the_desk_holds_the_scheduled_checks_refusals() -> int:
         admin.read = lambda name, default: (health if name == "link_health.json" else tries
                                             if name == "conference_scrub_tries.json" else default)
         for u in ("https://lh403.test/careers", "http://www.lh403.test/", "https://lhref.test/",
-                  "https://www.lh429.test/x", "https://start.test/", "https://fair403.test/agenda"):
+                  "https://www.lh429.test/x", "https://start.test/", "https://fair403.test/agenda",
+                  "https://rested.test/"):
             if not admin.desk_refusal(None, [u], companies=[], board={}):
                 errors += fail(f"the desk may probe {u}, a host the scheduled checks recorded refusing GitHub")
-        for u in ("https://lh404.test/", "https://lhslow.test/", "https://rested.test/", "https://thin.test/"):
+        for u in ("https://lh404.test/", "https://lhslow.test/", "https://thin.test/"):
             why = admin.desk_refusal(None, [u], companies=[], board={})
             if why:
                 errors += fail(f"the desk refuses {u}, which no check recorded refusing: {why!r}")
