@@ -2492,7 +2492,7 @@
     "next": "Owner rules which to close. Candidates: commit the ledger on failure too (a small always-run commit of data/refusals/ alone), fold the board sweep's and page-read trial's ledger artifacts into data/ in a follow-up job, share a 429 hold through the ledger, and measure Web Workers against a local page. Until then nothing gets round a refusal: no other machine, network, browser or person's hand run.",
     "filed_by": "agent:cloudflare-compliance-2026-12-25",
     "filed_on": "2026-12-25",
-    "status": "open",
+    "status": "resolved",
     "evidence": [
       "scripts/refusals_ledger.py",
       "scripts/refusal_records.py",
@@ -2500,6 +2500,63 @@
       "scripts/render_fetch.py",
       "https://sledjobs.com/crawler"
     ],
+    "subject_ids": [],
+    "resolved_on": "2026-12-26",
+    "resolved_by": "agent:cloudflare-compliance-2026-12-25",
+    "resolved_why": "Closed in the 2026-12-25 round (the owner's 'comply with cloudflare'): a board sweep's machines run one at a time and each folds in the earlier machines' refusals before it reads, failing closed (--seed-job); each crawling job takes main's ledger before its first request; rescue steps keep the job's ledger; the browser drops requests while the one probe after a hold is out (ats.probe_pending); Worker, SharedWorker, worklets and WebTransport are blocked in every crawling context (render_fetch.NO_WORKERS, measured); a hand run honours 14 days of the ledger, origin/main's beside its own, and the board's records, failing closed, and never asks Workday, Rippling or Gusto. What is still open is filed as co-refusal-gaps-still-open-2026-12-26 and co-browser-speculation-rules-unchecked, the owner's questions as co-crawler-owner-decisions-2026-12-26."
+  },
+  {
+    "id": "co-refusal-gaps-still-open-2026-12-26",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "Where a refusal still does not reach every job: the gaps left after the 2026-12-25 round",
+    "says": "Closed on 2026-12-25 (the owner's 'comply with cloudflare'): a board sweep's machines run one at a time and hand their refusals on; each crawling job takes main's ledger before its first request; the browser waits out the one request after a 429 hold; workers are blocked; a hand run honours 14 days of the ledger, main's beside its own, and never asks Workday, Rippling or Gusto. Still open: a refusal is keyed by host name; it reaches main only through a commit that lands (not a job that fails before committing, a failed fold, which only warns, the sweep's and page-read trial's artifacts until a person adds them, an add-company pull request until merged); main's ledger is taken once per job, a failed fetch leaving the checkout's copy, so jobs running at once miss each other's; a 429 hold is not shared across jobs; a hand run sees main as of its last fetch, and its refusals reach no ledger.",
+    "next": "Owner rules which to close: questions 3 to 8 in co-crawler-owner-decisions-2026-12-26. /crawler states each limit as it stands, so it promises nothing the code does not keep; a session that closes one changes the code, its check and the page together, then resolves this row.",
+    "evidence": [
+      "scripts/ats.py",
+      "scripts/refusals_ledger.py",
+      "scripts/refusal_records.py",
+      "https://sledjobs.com/crawler"
+    ],
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-26",
+    "status": "open",
+    "subject_ids": []
+  },
+  {
+    "id": "co-browser-speculation-rules-unchecked",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "A page's speculation-rules prefetch or prerender leaves the headless browser unchecked",
+    "says": "Measured on 2026-12-25 (Playwright 1.62, Chromium's headless shell, every host resolving to nothing, so nothing left the machine): a page that declares speculation rules has Chromium prefetch or prerender the addresses they list without the request passing the crawler's route, so neither robots.txt, a refusal nor a 429 hold is asked of it; it was measured going to the page's own host. No Chromium switch tried stopped it. Every other kind measured passes the route or is blocked: service workers, workers, worklets, WebSockets, WebTransport and other windows. /crawler names this as its one known exception.",
+    "next": "Owner: accept it, as /crawler now says it, while a fix is sought, or pause the headless readers (render_fetch, render_floor, discover_js, find_site_boards, page_reader) until one is measured. Candidates for a session, each measured on a local page before it is trusted: strip speculation rules from the documents the route fulfils (the script element and the Speculation-Rules header) and refuse ones a script adds later, or a Chromium feature switch that turns speculation off.",
+    "evidence": [
+      "scripts/render_fetch.py",
+      "https://sledjobs.com/crawler"
+    ],
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-26",
+    "status": "open",
+    "subject_ids": []
+  },
+  {
+    "id": "co-crawler-owner-decisions-2026-12-26",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "Owner questions from the 2026-12-25 crawler round: eight choices the code waits on",
+    "says": "The round answering Cloudflare's review (the owner, 2026-12-25: 'comply with cloudflare') leaves these for the owner: (1) the operator's name on /crawler (co-crawler-page-names-no-operator); (2) the browser's speculation-rules gap: accept as stated, or pause browser reading (co-browser-speculation-rules-unchecked); (3) fail a job closed when main's ledger cannot be fetched or the fold fails, at the cost of a lost run on a GitHub hiccup; (4) commit data/refusals/ even when a job fails, and fold the board sweep's and page-read trial's ledgers in by a job, not a person; (5) share 429 holds across jobs through the ledger; (6) key a refusal by host name, as now, or by the whole domain; (7) let a hand run fetch main's ledger itself and write its own refusals to one; (8) accept that a refusal on a shared job-board host leaves every company on it unread for 20 hours (14 days by hand).",
+    "next": "The owner answers each by number, in his own dated words. A session builds only what he chose, with its checks, and changes /crawler and co-refusal-gaps-still-open-2026-12-26 to match. Until he rules, the code holds as /crawler states it, and no session widens a claim or a door.",
+    "evidence": [
+      "https://sledjobs.com/crawler",
+      "scripts/ats.py",
+      "scripts/render_fetch.py"
+    ],
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-26",
+    "status": "open",
     "subject_ids": []
   }
 ]

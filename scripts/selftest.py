@@ -141223,47 +141223,56 @@ def check_the_crawler_page_says_which_requests_are_signed() -> int:
 
 
 def check_the_crawler_page_says_what_the_crawler_does() -> int:
-    """/crawler, the README and the platform catalogue say what the crawler does
-    (owner, 2026-12-25: "comply with cloudflare", answering Cloudflare's BotBase
-    review, which found /crawler promising robots.txt "first, at every redirect"
-    while the JSON feeds and POST searches asked none, and promising that a site
-    which says no is left alone while Workday boards GitHub was refused were read
-    again from the owner's Mac). The page must say robots.txt is asked before
-    every request, job-board APIs, feeds and POST searches included, and at
-    every redirect; that requests to one site start ats.HOST_PAUSE ("half a
-    second", pinned, and set by no workflow) apart; that a 429's Retry-After is
-    honoured from the same machine, then exactly one request asks again and
-    none other goes before its answer (ats._probe_claim), the hold the job's
-    (its later steps wait it out), and one longer than ats.HOLD_MAX ("five
-    minutes", pinned to the number) is not waited out but is a refusal; that a
-    refusal (401/403, 429 again, robots.txt itself answering 401/403/429, a
-    challenge - never a robots.txt Disallow, which closes an address, not the
-    site) leaves the site alone at once within the job, on a list that job's
-    steps share, and (2026-12-25, the main session's design D1/D2) for
-    ats.REFUSED_FOR ("20 hours", the one number of hours the page states,
-    pinned) by every job that starts after its workflow commits the public
-    ledger data/refusals/ (refusal_records.LEDGER_DIR, one file per workflow;
-    only the ledger step's line names the job's file outside its env), a job
-    that commits nothing keeping its refusals to itself; that a hand-run off
-    GitHub reads the ledger and the board's records whatever their age
-    (ats._seed_refusals, pinned); with no other machine, network, browser,
-    endpoint, address form or person's hand-run or browser tried; that a site
-    is a host name (the www twin, http and a port the same one, another host
-    name another), and shows as not read, never as no jobs; that only a page
-    which answered normally is rendered, the browser asks robots.txt for every
-    request and every redirect hop, drops those to a refused site or one under
-    a 429 hold, refuses a host on a 401/403 to anything but an image, media or
-    font (render_fetch.PASSIVE_KINDS, pinned), and runs no service worker,
-    WebSocket or other window; and both User-Agents exactly as the code sends
-    them, every browser reader the same one. It may not promise anything the code stopped doing, nor name the Mac
-    as a way in (2026-12-25, the owner: "comply with cloudflare": the second
-    review of the page found "(robots.txt says no ...) leaves that site
-    alone", "waits as long as Retry-After asks" and "the Chrome version can
-    differ between its readers" untrue of the code). The catalogue (and so
-    docs/PLATFORMS.md) may not call a feed exempt from robots.txt or say the Mac
-    reads Workday, and the role review's summary may not send the owner to
-    another machine. What the code does is pinned beside this, in
-    check_the_crawler_asks_robots_before_every_request."""
+    """/crawler, the README and the platform catalogue say what the crawler does,
+    and no sentence promises more than the code keeps (owner, 2026-12-25:
+    "comply with cloudflare", answering Cloudflare's BotBase review, which found
+    /crawler promising robots.txt "first, at every redirect" while the JSON feeds
+    and POST searches asked none, and promising that a site which says no is
+    left alone while Workday boards GitHub was refused were read again from the
+    owner's Mac; its second review asked that the page match the crawler's
+    implemented behaviour). CONSERVATIVE, AND TRUE OF THE MERGED CODE
+    (2026-12-25, "comply with cloudflare"): where the code holds back more than
+    a sentence says, that is fine; a sentence that would promise more is
+    narrowed and its limit said. The page must say: robots.txt is checked before
+    each request, job-board APIs, feeds and POST searches included, and at every
+    redirect, against a copy at most robots.TTL_RULES ("a day") old, with the
+    browser's one known exception named; robots.txt's own answer read as
+    robots._rules reads it (RFC 9309, the owner's Ashby ruling: 401, 404, 410 or
+    any other 4xx but 403 and 429 no rules; 403 or a recognised challenge
+    refusing; a first 429 held then asked once more, a 429 again or a
+    Retry-After past ats.HOLD_MAX refusing; 5xx, any other answer or none
+    keeping out; its redirects hop by hop, at most robots.MAX_REDIRECTS, "ten",
+    pinned); a site is a host name; each crawling program paces one site
+    ats.HOST_PAUSE ("half a second", set by no workflow) apart, Workday's
+    tenants at one gate, two jobs at once apart; a 429's Retry-After honoured
+    (ats.RATE_LIMIT_PAUSE, "15 seconds", where none; set by no workflow) up to
+    ats.HOLD_MAX ("five minutes"), then one request and the others waiting at
+    most ats.PROBE_WAIT ("half a minute") for its answer, the hold the job's (its
+    later steps, and the browser while it or its probe is out) and not another
+    job's; what a refusal is; that a refusal is kept at once by the job's steps,
+    for ats.REFUSED_FOR ("20 hours", the one number of hours the page states) by
+    each GitHub job that takes main's ledger data/refusals/
+    (refusal_records.LEDGER_DIR; _TAKE_MAIN_LEDGER, which keeps the checkout's
+    copy where the fetch fails), a board sweep's machines one at a time handing
+    them on, and which refusals reach main late or never; that a hand run off
+    GitHub reads refusals_ledger.KEEP_DAYS ("14 days", the one number of days)
+    of the ledger, main's as its copy last fetched it, and the board's records
+    (ats._seed_refusals, pinned), and sends nothing to Workday, ats.rippling.com
+    or jobs.gusto.com (ats.mac_refused, pinned); that the desk's capture takes
+    no refused site's page; that a refused board shows as not read, never as no
+    jobs; that the browser opens an address only after a plain walk came back
+    unrefused, filters the requests its route sees, drops those to a refused or
+    held site, refuses a host on a 401/403 to anything but an image, media or
+    font (render_fetch.PASSIVE_KINDS, pinned), runs no service worker, worker,
+    worklet, WebSocket, WebTransport or other window, and lets one kind out
+    unchecked (a speculation-rules prefetch or prerender, said as an open
+    exception); and both User-Agents exactly as the code sends them. It may
+    not keep the old wording that promised more (refused below), nor name the
+    Mac as a way in. The catalogue (and so docs/PLATFORMS.md) may not call a
+    feed exempt from robots.txt or say the Mac reads Workday, and the role
+    review's summary may not send the owner to another machine. What the code
+    does is pinned beside this, in check_the_crawler_asks_robots_before_every_request
+    and the checks the page's own comment names."""
     import brand
     import render_fetch
     errors = 0
@@ -141283,68 +141292,122 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     prose = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r"<pre>.*?</pre>", " ", drawn,
                                                                             flags=re.S))))
     for need, why in (
-            ("Before every request it asks the site's robots.txt", "robots.txt is asked before every request"),
+            ("Before each request it checks that address against the site's robots.txt and obeys the answer, "
+             "with one known exception in the headless browser (below)",
+             "robots.txt is checked before each request, the browser's one exception said"),
+            ("the copy of robots.txt it checks against is never more than a day old",
+             "robots.txt is checked against a copy at most robots.TTL_RULES old"),
             ("job-board APIs and JSON feeds as much as for pages", "the job-board APIs and feeds ask too"),
             ("for a search sent by POST", "a POST search asks too"),
-            ("at every redirect: each new address is asked before it is requested", "every redirect hop asks"),
-            ("An address robots.txt closes is never requested", "a robots.txt Disallow closes that address"),
-            ("until the wait the site's Retry-After asks has passed", "a 429's Retry-After is honoured"),
-            ("and then exactly one request asks once more, from the same machine; no other request goes to "
-             "that site until its answer is known", "one probe after a hold, from the same machine "
-             "(ats._probe_claim, _probe_wait, heard)"),
+            ("at every redirect: each new address is checked before it is requested", "every redirect hop asks"),
+            ("An address robots.txt closes is not requested", "a robots.txt Disallow closes that address"),
             ("A Disallow closes only the addresses it names; it is not a refusal of the whole site",
              "a robots.txt Disallow is no host refusal"),
-            ("its plain requests (all but the headless browser's, below) to one site start at least half a "
-             "second apart", "requests to one site start ats.HOST_PAUSE apart"),
-            ("The wait holds for the whole job: a later step of the same job waits it out too",
-             "a 429's hold is the job's (ats._hold, 'holds' in the job's file)"),
-            ("A site that still answers 429 to that one request has refused the crawler",
-             "a 429 to the probe is a refusal"),
-            ("A Retry-After longer than five minutes is not waited out: that too is a refusal",
-             "a Retry-After past the cap is a refusal (RateLimited.too_long)"),
-            ("it answers 401 or 403, it still answers 429 after that wait, it asks for a wait longer than five "
-             "minutes, its robots.txt itself answers 401, 403 or 429, or it shows a challenge or CAPTCHA at any "
-             "status", "what a refusal is, as ats and robots.py read it"),
+            ("A 200 gives the site's rules. A 401, 404, 410 or any other 4xx but 403 and 429 means the file is "
+             "unavailable: the site has no rules for the crawler",
+             "a robots.txt 4xx is no rules, as robots._rules reads it (the owner's Ashby ruling)"),
+            ("A 403, or a challenge or CAPTCHA it recognises at any status, is the site refusing it",
+             "a robots.txt 403 or challenge is the site refusing"),
+            ("A first 429 is waited out as below, and then robots.txt is asked once more; a 429 again, or a "
+             "Retry-After longer than five minutes, is the site refusing it",
+             "a robots.txt 429 is held, then asked once more, and a 429 again refuses"),
+            ("A server error (5xx), any other answer, or no answer at all keeps the crawler off the site until a "
+             "later ask is answered otherwise", "a robots.txt 5xx, any other answer or none keeps out"),
+            ("A redirect of robots.txt is followed one hop at a time, at most ten hops, each at that site's own "
+             "pace and never to a site that has refused the crawler",
+             "robots.txt's redirects are walked hop by hop (robots._ask, MAX_REDIRECTS)"),
+            ("A site, to the crawler, is a host name. www.example.com and example.com are one site, by http or "
+             "https and at any port; a different host name, such as jobs.example.com, is a different site, and a "
+             "refusal from one does not cover the other", "a site is a host name (ats.refusal_key)"),
+            ("It paces its plain requests (all but the headless browser's, below): each crawling program starts "
+             "its requests to one site at least half a second apart, longer where a site has asked for it, and "
+             "the boards Workday hosts share one pace",
+             "one process's requests to one site start ats.HOST_PAUSE apart, Workday's tenants at one gate"),
+            ("Jobs that run at the same time keep their paces apart", "the pace is a process's, not every job's"),
+            ("wait out the Retry-After the site sends (15 seconds where it sends none), up to five minutes",
+             "a 429's Retry-After is honoured (ats.RATE_LIMIT_PAUSE where it names none) up to ats.HOLD_MAX"),
+            ("When the wait ends, one request goes to the site and the others wait for its answer, for at most "
+             "half a minute; after that the next one goes, again alone",
+             "one probe after a hold, the rest waiting at most ats.PROBE_WAIT (_probe_claim, _probe_wait)"),
+            ("A 429 once the wait has passed is a refusal, and so is a Retry-After longer than five minutes, "
+             "which is not waited out", "a 429 after the hold, or a Retry-After past the cap, is a refusal"),
+            ("The wait is kept for the job: a later step of the same job waits it out too, and while it runs, or "
+             "while that one request is unanswered, the headless browser sends the site nothing",
+             "a 429's hold is the job's, and the browser drops while it or the probe is out (may_ask)"),
+            ("Another job, running at the same time, does not know of the wait",
+             "a hold is not shared across jobs"),
+            ("A site refuses the crawler when it answers 401 or 403, when it shows a challenge or CAPTCHA the "
+             "crawler recognises (Cloudflare's, SiteGround's or another known challenge page) at any status, "
+             "when it answers 429 again once its wait has passed or asks for a wait longer than five minutes, or "
+             "when its robots.txt answers 403, a challenge or a 429 again (above)",
+             "what a refusal is, as ats and robots.py read it"),
+            ("the headless browser reads the answer to an image, a sound or video, or a font more narrowly",
+             "the browser's narrower reading of render_fetch.PASSIVE_KINDS"),
             ("Within the job that met the refusal, at once: every step of that GitHub Actions job shares one "
              "list of refused sites", "the job's steps share the refusals at once (GOVTECH_DOCK_REFUSED_HOSTS)"),
             ("no page, feed, API, POST or robots.txt", "nothing at all goes to a refused site, robots.txt included"),
-            ("Across jobs, for 20 hours: when that job's workflow saves its work, it saves the refused sites with "
-             "it, by host name, reason and time only, in a public ledger in the project's repository (data/refusals/, "
-             "one file per workflow)", "the workflow's commit carries the ledger (refusals_ledger.py --merge)"),
-            ("Every job of every workflow of the crawler that starts after that reads the ledger before its "
-             "first request and sends nothing to a site refused there in the last 20 hours",
-             "every job seeds from the ledger within ats.REFUSED_FOR (ats._seed_refusals)"),
-            ("A job that saves nothing (a run that failed before saving, or one that only hands its findings to "
-             "a person) keeps its refusals for that job alone", "a job whose commit never runs, the board "
-                                                                "sweep's machines, the page-read trial and an "
-                                                                "add-company pull request reach no ledger"),
-            ("Run by hand, off GitHub, the crawler reads the same ledger, and also leaves alone every site the "
-             "board's last records show refusing it, however long ago",
-             "off GitHub the board's records are seeded whatever their age (refusal_records.board_refusals)"),
-            ("Once those 20 hours have passed (or once the job has ended, where it saved nothing), a scheduled "
-             "job, from the same GitHub network, may ask the site again, in the same way",
-             "after ats.REFUSED_FOR a scheduled job may ask once more the same way"),
-            ("not from another machine or network, not in a browser, not through another endpoint or another "
-             "form of the site's address, and not by a person running it by hand or opening the site in their "
-             "own browser", "no other machine, network, browser, endpoint, address form or hand-run is tried"),
-            ("A site, to the crawler, is a host name. www.example.com and example.com are one site, by http or "
-             "https and at any port; a different host name, such as jobs.example.com, is a different site",
-             "a site is a host name (ats.refusal_key)"),
-            ("never as no jobs", "a refused site reads as not read, never as no jobs"),
-            ("Only such a page is opened in a headless browser, never one that refused",
-             "only a page that answered normally is rendered"),
-            ("The browser asks robots.txt for every request it makes", "the browser asks for every request"),
-            ("and again at every redirect hop of each", "the browser asks at every redirect hop "
-                                                        "(render_fetch.pass_through)"),
+            ("Across jobs, for 20 hours: when the job's workflow commits its work, the sites refused in that job "
+             "are committed with it to a public ledger in the project's repository (data/refusals/, one file per "
+             "workflow): the host name, a fixed reason and the time, nothing else",
+             "the workflow's commit carries the ledger (refusals_ledger.py --merge, its fixed phrases)"),
+            ("Each GitHub Actions job of the crawler takes that ledger from the main branch before its first "
+             "request (if that fetch fails, it keeps the copy it checked out) and sends nothing to a site noted "
+             "there in the last 20 hours",
+             "each job takes main's ledger (_TAKE_MAIN_LEDGER) and seeds within ats.REFUSED_FOR"),
+            ("A job knows the ledger as main had it when the job began: a refusal that reaches main while it runs "
+             "holds from the next job on", "jobs running at once miss each other's refusals"),
+            ("A board sweep's machines run one at a time, and each takes in, before it sends anything, the "
+             "refusals the machines before it handed back; a machine that cannot take them in reads nothing",
+             "a board sweep's machines hand their refusals on, one at a time, failing closed"),
+            ("Some refusals reach the ledger late, or never: a board sweep's and the page-read trial's only when "
+             "a person adds them, and an add-company pull request's when it is merged; those of a job that ends "
+             "without committing (some failed runs), or whose fold into the ledger fails, never do",
+             "which refusals reach main's ledger late or never"),
+            ("Once those 20 hours have passed (or, for a refusal that stayed with its job, once that job has "
+             "ended), a later GitHub Actions job may ask the site again, in the same way",
+             "after ats.REFUSED_FOR a later job may ask the same way"),
+            ("It never solves a challenge. While a refusal holds, it tries no other way in: no other address or "
+             "endpoint on that host name, no other form of its address, and not the headless browser",
+             "no other address form, endpoint or browser is tried"),
+            ("A run on another machine leaves the site alone as far as that machine's copy of the records reaches",
+             "a run elsewhere honours only what its copy of the records holds"),
+            ("Run by hand, off GitHub, it reads the person's copy of the repository: the ledger's entries from the "
+             "last 14 days (the main branch's, as that copy last fetched it from GitHub, beside its own) and the "
+             "refusals the board's own records show, however old, and it leaves all those sites alone",
+             "a hand run seeds refusals_ledger.KEEP_DAYS of the ledger, origin/main's beside the checkout's, and "
+             "the board's records (refusal_records.board_refusals)"),
+            ("It sends nothing to Workday's job-board hosts (that read is paused until Cloudflare authorizes the "
+             "crawler), nor to Rippling's or Gusto's hosted boards (ats.rippling.com, jobs.gusto.com)",
+             "a hand run asks no Workday, Rippling or Gusto host (ats.mac_refused)"),
+            ("A hand run's own refusals do not reach the ledger", "a hand run's refusals reach no ledger"),
+            ("The board does not take a refused site's pages from a person's browser instead: the work lists its "
+             "admin desk hands its capture extension leave such sites out, and its page capture, by which a "
+             "person saves a page from their own browser, refuses a page from such a site and keeps nothing of "
+             "it", "the desk takes no refused page from a person (admin.act_worklist, act_capture)"),
+            ("A company whose job board refused the crawler shows as not read, never as having no jobs",
+             "a refused board reads as not read, never as no jobs"),
+            ("Some pages show what the crawler reads only once their JavaScript runs. It opens those in a "
+             "headless browser, and only after a plain request for that address, every redirect hop checked, "
+             "came back without a 401, 403, 429 or challenge",
+             "a page is drawn only after ats.resolve's walk came back unrefused"),
+            ("The browser's request filter checks the requests the page makes (the page itself, its frames, "
+             "scripts, styles, images and data requests, and every redirect hop of each) against robots.txt",
+             "the browser's route asks robots.txt of each request and hop (route_rule, pass_through)"),
             ("each one to a site that has refused the crawler", "the browser drops requests to a refused site"),
-            ("each one to a site whose 429 wait has not passed", "the browser drops requests to a host under a "
-                                                                 "429 hold (render_fetch.may_ask)"),
+            ("each one to a site whose 429 wait has not passed or whose one request after the wait is "
+             "unanswered", "the browser drops requests while a hold or its probe is out (render_fetch.may_ask)"),
+            ("Those requests go out as the page makes them, not at the plain requests' pace",
+             "the browser's requests are not paced at ats's gate"),
+            ("It runs no service worker, Web Worker, shared worker or worklet, opens no WebSocket or WebTransport "
+             "session, and loads nothing in a window the page opens",
+             "no service worker, worker, worklet, socket or other window (NO_WORKERS, no_sockets, only_this_page)"),
+            ("One kind of request is known to go out without passing the filter: a prefetch or prerender that a "
+             "page asks for with speculation rules (measured going to the page's own site); it is not yet "
+             "stopped", "the browser's speculation-rules gap (render_fetch, above NO_WORKERS)"),
             ("A 401 or 403 to any request it makes, other than for an image, a sound or video, or a font, is a "
              "refusal like any other, and so is a challenge (a Cloudflare challenge on any request at all)",
              "a browser's 401/403 on anything but render_fetch.PASSIVE_KINDS refuses the host"),
-            ("It runs no service worker, opens no WebSocket and loads nothing in a window the page opens",
-             "no service worker, socket or other window (render_fetch.no_sockets, only_this_page)"),
-            ("a 429 stops that page's requests to that site, which the crawler's plain requests then wait out",
+            ("a 429 stops that page's requests to that site and holds the site as above",
              "a browser's 429 stops the page and holds ats's gate (render_fetch.hold_browser_429)"),
             ("every one of its readers identifies as Chrome with the same name and link added, exactly",
              "every browser reader sends render_fetch.UA"),
@@ -141362,14 +141425,48 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 # ats.REFUSED_FOR's, pinned below - and the job's list is kept after the job now, in the ledger)
                 r"\bnight\b", r"rest of the run\b", r"next night", r"every step of that night",
                 r"not kept after it ends", r"\bmay ask once more\b", r"rest of the job instead",
-                r"to the page or its data requests"):
+                r"to the page or its data requests",
+                # (2026-12-25, "comply with cloudflare": the third pass, each said wider than the code keeps
+                # it - a robots.txt 401 is no rules (the Ashby ruling); the one probe's others wait at most
+                # ats.PROBE_WAIT; a speculation-rules prefetch leaves the browser unasked, so neither "every
+                # request" nor "never requested" holds of it; the browser opens what its plain walk did not
+                # refuse, not only what "answered normally"; a hand run reads 14 days of the ledger and its
+                # copy of main, not "the same ledger", and honours only what its copy holds; a job sees main's
+                # ledger as it began, not every commit "after that"; one site, not "a few", asked for a slower
+                # pace)
+                r"robots\.txt itself answers 401", r"answers 401, 403 or 429",
+                r"exactly one request asks once more",
+                r"no other request goes to that site until its answer is known",
+                r"Before every request it asks the site's robots\.txt",
+                r"The browser asks robots\.txt for every request it makes",
+                r"\bis never requested\b", r"answer(?:s|ed)? normally",
+                r"Only such a page is opened in a headless browser",
+                r"Run by hand, off GitHub, the crawler reads the same ledger",
+                r"not by a person running it by hand",
+                r"Every job of every workflow of the crawler that starts after that",
+                r"a few sites that have asked"):
         if re.search(bad, prose):
             errors += fail(f"/crawler says {bad!r}: the crawler asks before every request and tries no other door")
+    # (the page's own comment says what the code keeps too: the browser waits out the one probe now)
+    if "takes no part in the one probe" in src:
+        errors += fail("functions/crawler.js still says the browser takes no part in the one probe: "
+                       "render_fetch.may_ask drops a request while ats.probe_pending says it is out")
     # the numbers the page states are the code's
     import ats
+    import robots
+    import refusals_ledger
     if ats.HOLD_MAX != 300.0:
         errors += fail(f"ats.HOLD_MAX is {ats.HOLD_MAX:g} s, but /crawler says a Retry-After longer than five "
                        f"minutes is not waited out: re-word the page with the code")
+    if ats.PROBE_WAIT != 30.0:
+        errors += fail(f"ats.PROBE_WAIT is {ats.PROBE_WAIT:g} s, but /crawler says the others wait at most half "
+                       f"a minute for the one request after a hold")
+    if robots.MAX_REDIRECTS != 10:
+        errors += fail(f"robots.MAX_REDIRECTS is {robots.MAX_REDIRECTS}, but /crawler says robots.txt's redirects "
+                       f"are followed at most ten hops")
+    if robots.TTL_RULES != 24 * 3600 or robots.TTL_SERVER > robots.TTL_RULES:
+        errors += fail(f"robots.TTL_RULES is {robots.TTL_RULES} s, but /crawler says the copy of robots.txt "
+                       f"checked against is never more than a day old")
     # (the page says a refusal is honoured for 20 hours, by every job: the one number of hours it states is
     # ats.REFUSED_FOR, which outlasts a GitHub runner's six-hour job, and no other number of hours is said)
     if ats.REFUSED_FOR != dt.timedelta(hours=20):
@@ -141377,6 +141474,53 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     hours = set(re.findall(r"\b(\d+) hours\b", prose))
     if hours != {"20"}:
         errors += fail(f"/crawler states {sorted(hours)} hours; the one it may state is ats.REFUSED_FOR's 20")
+    # (and a hand run's 14 days are the ledger's own, the one number of days the page states)
+    if refusals_ledger.KEEP_DAYS != 14:
+        errors += fail(f"refusals_ledger.KEEP_DAYS is {refusals_ledger.KEEP_DAYS}, but /crawler says a hand run "
+                       f"reads the ledger's entries from the last 14 days")
+    days = set(re.findall(r"\b(\d+) days\b", prose))
+    if days != {"14"}:
+        errors += fail(f"/crawler states {sorted(days)} days; the one it may state is refusals_ledger.KEEP_DAYS's 14")
+    ats_src = (ROOT / "scripts" / "ats.py").read_text()
+    if not re.search(r'^RATE_LIMIT_PAUSE = float\(os\.environ\.get\("GOVTECH_DOCK_429_PAUSE", "15"\)\)$', ats_src,
+                     re.M):
+        errors += fail("ats.RATE_LIMIT_PAUSE's default is not 15 s, but /crawler says a 429 that names no "
+                       "Retry-After is waited out 15 seconds")
+    # (what the page says of robots.txt's own answer is what robots._rules makes of it, the owner's Ashby
+    # ruling included; driven with a stand-in fetcher on an unregistered name, so nothing is asked and,
+    # with NOTE_REFUSALS_SEEN off for the drive, nothing is noted)
+    keep_seen = ats.NOTE_REFUSALS_SEEN
+    try:
+        ats.NOTE_REFUSALS_SEEN = False
+        for status, headers, kind in ((401, {}, "allowed"), (404, {}, "allowed"), (410, {}, "allowed"),
+                                      (418, {}, "allowed"), (403, {}, "refused"),
+                                      (200, {"cf-mitigated": "challenge"}, "refused"),
+                                      (429, {}, "held"), (500, {}, "server"), (503, {}, "server"),
+                                      (204, {}, "server")):
+            ans = robots._rules("https://crawler-page-claims.robots-fixture",
+                                fetch=lambda url, s_=status, h_=headers: (s_, "", h_))
+            if ans.kind != kind or (kind == "allowed" and ans.rules != []) or (kind != "allowed"
+                                                                              and ans.rules is not None):
+                errors += fail(f"robots._rules reads a robots.txt answering {status} {headers or ''} as {ans}, "
+                               f"but /crawler says {kind}: re-word the page with the code")
+    finally:
+        ats.NOTE_REFUSALS_SEEN = keep_seen
+    # (one gate for every Workday tenant, and the two platforms a hand run never asks, as the page names them)
+    if ats._gate_key("https://acme.wd5.myworkdayjobs.com/x") != ats._gate_key("https://beta.wd1.myworkdaysite.com/y"):
+        errors += fail("Workday's tenants no longer share one gate, but /crawler says the boards Workday hosts "
+                       "share one pace")
+    if set(ats.MAC_PLATFORMS_REFUSED) != {"ats.rippling.com", "jobs.gusto.com"}:
+        errors += fail(f"ats.MAC_PLATFORMS_REFUSED is {sorted(ats.MAC_PLATFORMS_REFUSED)}, but /crawler names "
+                       f"ats.rippling.com and jobs.gusto.com as the hosted boards a hand run never asks")
+    # (each job's step that takes main's ledger keeps the checkout's copy where the fetch fails: the page says so)
+    if not _TAKE_MAIN_LEDGER.endswith("|| true"):
+        errors += fail("the step that takes main's ledger no longer keeps the checkout's copy when the fetch "
+                       "fails: re-word /crawler's 'if that fetch fails, it keeps the copy it checked out'")
+    # (the one request kind the page says leaves the browser unasked is the one render_fetch says is not
+    # covered: once that is stopped, the page may say so - until then it holds back nothing it should)
+    if "a speculation-rules prefetch or\n# prerender" not in (ROOT / "scripts" / "render_fetch.py").read_text():
+        note("render_fetch.py no longer says a speculation-rules prefetch or prerender goes out unrouted: if it "
+             "is stopped, say so on /crawler and resolve co-browser-speculation-rules-unchecked")
     # (and what the page says of the ledger, the browser and a hand-run is what the code reads)
     import refusal_records
     if refusal_records.LEDGER_DIR != ROOT / "data" / "refusals":
@@ -141407,6 +141551,9 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
         text = wf.read_text()
         if "GOVTECH_DOCK_HOST_PAUSE" in text:
             errors += fail(f"{wf.name} sets GOVTECH_DOCK_HOST_PAUSE, but /crawler says half a second")
+        if "GOVTECH_DOCK_429_PAUSE" in text:
+            errors += fail(f"{wf.name} sets GOVTECH_DOCK_429_PAUSE, but /crawler says a 429 that names no "
+                           f"Retry-After is waited out 15 seconds")
         for line in text.splitlines():
             # the job's refusals live in its runner temp directory: only the env line names the file, and
             # the one step that folds its hosts and short reasons into the committed ledger
@@ -141464,6 +141611,21 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                        "board's recorded refusals and never asks a refused site again")
     if "which is not kept after the job" in readme:
         errors += fail("README.md still says the job's refusals are not kept after the job: the ledger keeps them")
+    # (2026-12-25, "comply with cloudflare": the README says what /crawler says - a hand run's 14 days and
+    # its copy of main, fetched by the person; the browser's one exception; a robots.txt 401 as no rules)
+    for need, why in (("every entry of the last 14 days", "a hand run reads refusals_ledger.KEEP_DAYS of it"),
+                      ("`git fetch` first", "a hand run reads main's ledger only as the last fetch left it"),
+                      ("`ats.rippling.com`", "a hand run asks no Rippling, Gusto or Workday host"),
+                      ("speculation-rules prefetch or prerender", "the browser's one known exception"),
+                      ("a 401, 404, 410 or any other 4xx but 403 and 429 is no rules", "the Ashby ruling")):
+        if need not in readme:
+            errors += fail(f"README.md does not say {why} ({need!r}), as /crawler does")
+    for bad in ("the sites any workflow was refused in the last 20 hours", "itself answering 401/403/429",
+                "Pull first, so the ledger is the latest",
+                "when the wait ends exactly one request asks again and no other goes before its answer",
+                "A page is rendered in a headless browser only when", "It paces each host and honours"):
+        if bad in readme:
+            errors += fail(f"README.md still says {bad!r}, which the code no longer does")
     rr = (ROOT / "scripts" / "review_roles.py").read_text()
     if "owner's machine can read" in rr or "Workday is read on the owner's machine" in rr:
         errors += fail("scripts/review_roles.py still tells the owner his machine can read Workday")
