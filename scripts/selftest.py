@@ -27643,12 +27643,40 @@ def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
                     ("nothing", "zn-process\u3002com/careers", _admin.DESK_SKIPPED),
                     ("nothing", "zn-process%E3%80%82com", _admin.DESK_SKIPPED),
                     ("nothing", "zn-process.com/careers \u2014 nothing there", _admin.DESK_SKIPPED),
+                    # (review round 12's verifier: _reads_as_address's prefix halves, each alone)
+                    ("nothing", "//", _admin.DESK_UNPLAIN),
+                    ("nothing", "https://", _admin.DESK_UNPLAIN),
+                    # (review round 12's open question: a host its words name, wherever it stands -
+                    # free text that begins with a host and goes on in words has no host for its
+                    # refusal key, and was applied; R4, a refused board is unread, never zero)
+                    ("nothing", "www.zn-process.com answers HTTP 403", _admin.DESK_SKIPPED),
+                    ("nothing", "checked twice: nothing at zn-process.com/careers", _admin.DESK_SKIPPED),
+                    ("nothing", "nothing on web.archive.org/web/2020/https://zn-process.com/careers",
+                     _admin.DESK_SKIPPED),
                     ("nothing", "nothing at zn-clean.com/careers \u2014 checked", "")):
                 why = atn.held_back({"kind": kind, "value": value, "saw": "https://zn-clean.com/careers"},
                                     {"id": "zn-clean"}, held)
                 if (says not in why) if says else bool(why):
                     errors += fail(f"apply_task_notes.held_back of a staged {kind} note {value!r}: {why!r} - "
                                    + (f"held back, saying {says!r}" if says else "applied"))
+            # (review round 12's verifier: the endpoint asked a "nothing here" note's text only where it
+            # began http(s)://, so these were staged and held only when applied; it now asks what
+            # held_back asks - admin.nothing_note_addresses - and free words are still staged)
+            for value, refused in (("//www.zn-process.com/careers", True), ("www.zn-process.com", True),
+                                   ("zn-process.com/careers", True),
+                                   ("www.zn-process.com answers HTTP 403", True),
+                                   ("no careers page \u2014 checked the footer", False),
+                                   ("nothing at zn-clean.com/careers \u2014 checked", False)):
+                before = on_disk()
+                r = _admin.act_task_note({"kind": "nothing", "company_id": "zn-clean", "value": value,
+                                          "page_url": "https://zn-clean.com/careers"})
+                if refused and (not r.get("refused") or _admin.DESK_SKIPPED not in (r.get("error") or "")
+                                or on_disk() != before):
+                    errors += fail(f"act_task_note of a nothing note {value!r}, naming a refused host: {r} - "
+                                   f"refused, saying {_admin.DESK_SKIPPED!r}, nothing written")
+                elif not refused and (r.get("error") or r.get("refused")):
+                    errors += fail(f"act_task_note refused a nothing note {value!r}, naming no refused "
+                                   f"host: {r} - staged")
     finally:
         (ats.refused_host, add_company.find_ats, add_company.verify, sys.argv,
          verify_boards.board_says, ats.fetch_html_titles, _admin.outward_url) = keep
@@ -28051,7 +28079,17 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
                      _admin.DESK_SKIPPED),
                     ("a location read at a host that will not encode", "fact:location:zf-clean2:unplain",
                      fact("zf-clean2", "location", "Austin, TX", "https://zf_clean2.example.com/contact"),
-                     _admin.DESK_UNPLAIN))
+                     _admin.DESK_UNPLAIN),
+                    # (review round 12's verifier: the Proposals accept asked the quote's url alone, so a
+                    # year or a location quoted from an archived copy of a refused site's page, or a
+                    # search for it, was kept here and refused by the belt's Founded editor)
+                    ("a year read on an archived copy of the refused host's page",
+                     "fact:year_founded:zf-clean2:archived",
+                     fact("zf-clean2", "year_founded", 1995,
+                          "https://web.archive.org/web/2020/https://zf-process.com/about"), _admin.DESK_SKIPPED),
+                    ("a location read in a search for the refused host", "fact:location:zf-clean2:searched",
+                     fact("zf-clean2", "location", "Austin, TX", "https://www.google.com/search?q=zf-process.com"),
+                     _admin.DESK_SKIPPED))
                 clean_facts = (("fact:year_founded:zf-clean2", fact("zf-clean2", "year_founded", 2001,
                                                                     "https://zf-clean2.com/about")),
                                ("fact:location:zf-clean2", fact("zf-clean2", "location", "Austin, TX",
@@ -28250,11 +28288,13 @@ def check_an_address_spelt_for_another_host_is_held_at_every_desk_door() -> int:
     clean_of = {"https://%EF%BD%9A%EF%BD%95-process.com/": "https://%EF%BD%9A%EF%BD%97-process.com/",
                 "//ZU-PROCESS.COM/": "//ZW-PROCESS.COM/"}
     # (spellings a browser reads plainly once its first reading step is taken - and, since 2026-12-27,
-    # two slashes read as https: a clean host so spelt is asked as it reads, and refuses nothing)
+    # two slashes read as https: a clean host so spelt is asked as it reads, and refuses nothing. Not
+    # "a backslash and a slash": the desk's host reader finds no host in "\\/host", so off the fast
+    # path its clean twin is held as not written plainly - review round 12's verifier, pinned below)
     reads_plainly = {"a tab inside the scheme", "a control character before the scheme",
                      "a space and a backspace before the scheme", "two slashes and no scheme",
                      "two slashes, www. and a path", "two slashes, in capitals", "a tab between the two slashes",
-                     "a slash and a backslash", "a backslash and a slash"}
+                     "a slash and a backslash"}
     idn_puny = idna.encode("zu-stra\u00dfe.com", uts46=True).decode()     # refused under its punycode
     idn_said = "zu-gr\u00f6\u00dfe.com"                                      # refused as it is written
     refused = {host, idn_puny, idn_said}
@@ -28334,6 +28374,11 @@ def check_an_address_spelt_for_another_host_is_held_at_every_desk_door() -> int:
                                    f"of {host} named, as a browser opens it there")
                 odd = clean_of.get(url, url.replace("zu-", "zw-"))    # (a host that refused nothing)
                 if what in reads_plainly:
+                    # (review round 12's verifier: this branch only went on, so "a clean host so spelt
+                    # refuses nothing" was pinned by nothing)
+                    if _admin.desk_refusal(None, [odd]):
+                        errors += fail(f"a clean host spelt with {what} ({odd!r}), which a browser reads "
+                                       f"plainly, is held as {_admin.desk_refusal(None, [odd])!r}: not held")
                     continue
                 why = _admin.desk_refusal(None, [odd])
                 if why != _admin.DESK_UNPLAIN_WHY or _admin.desk_skipped(why) != _admin.DESK_UNPLAIN \
@@ -101061,8 +101106,11 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     curl or a browser, and says to pull main first, so the ledger is main's
     (2026-12-26, the owner: "comply with cloudflare"; Cloudflare's review:
     "Do not retry refused targets from another machine or network"). FAILS
-    on a command that tells a session to fetch, probe or confirm a site or
-    an API itself; on one that reads sites (its text holds refresh.py,
+    on a command holding one of the phrases by which round 9's commands sent
+    a session to a site itself (fetch the careers page, probe the matching
+    ..., probe or confirm the public API, check the careers page source, its
+    own site plus, search its html, open the careers page, curl https://);
+    on one that reads sites (its text holds refresh.py,
     discover_ats.py, add_company.py, read_page.py, "careers", "job board" or
     "ats" in any word) but lacks "never open ... with WebFetch, curl, a
     browser" or "git pull --ff-only"; on one README does not list; and when
@@ -101077,15 +101125,18 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     words let their neighbours through): press, news or media coverage;
     press releases, reports or articles; a news article, story, report,
     outlet, site or website; another or other site, website or source, one
-    or more; web search, websearch, WebSearch, web_search, web-search;
+    or more; web search, websearch, WebSearch, web_search, web-search, and a
+    tool's name holding it (web_search_20250305);
     searching the web or the internet, or on it; a search engine; search in
     any form ("Search for the founding year"); the web or the internet, open
-    or not ("the web search" and "the web fetch" are those words); internet;
-    online; elsewhere; Crunchbase; LinkedIn; Wikipedia; Bing; google in any
+    or not ("the web search" and "the web fetch" are those words, "the web
+    page" and "the web site" are not the web); internet; online; elsewhere;
+    Crunchbase; LinkedIn or linked in; Wikipedia; Bing; google in any
     form, a verb or a name (googled, googling; Google for Jobs, Google OIDC
     and Google sign-in aside); browse, browsing; a browser, in any phrasing
-    ("the browser tool", "in a headless browser"); WebFetch, web fetch,
-    web_fetch; curl; wget.
+    ("the browser tool", "in a headless browser") and in a tool's name
+    (mcp__Claude_Browser__navigate); WebFetch, web fetch, web_fetch, and a
+    tool's name holding it (WebFetchTool, web_fetch_20250910); curl; wget.
 
     SENTENCES. A blank line ends one, and so does a line that begins a list
     item (-, *, + or a number and "." or ")"), a heading (#), a rule or a
@@ -101105,7 +101156,14 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     whenever, until, because, since, while, though, although, where. A comma
     is no break between two items of a list when the next item is followed
     by a comma, "or", "nor" or "and", or when "nor" and an item follow it;
-    an "and" between two items is none either. An item is a means (a word
+    an "and" between two items is none either - unless the next item is a
+    word above written as a verb in lower case (search, google, browse:
+    "Never read the page, search the web or ask the owner"), or, after
+    "and", an item that "it", "them" or "instead" follows ("Never use curl
+    and WebSearch instead"; review round 12's verifier). And the last comma
+    of a list whose comma before it is none is none either, where the last
+    item ends the sentence or opens an aside ("with WebFetch, curl, a
+    browser."). An item is a means (a word
     above, or a tool), a place (a site, website, page, board, listing, feed,
     API, endpoint, URL, link, address or profile, which may have about,
     careers, home, job, jobs, contact, company, refused or blocked before
@@ -101113,7 +101171,8 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     request, which may have founding or HQ before it), or one, it, them or
     anything; a means, place or fact may have before it an article (a, an,
     the, any, any other, any of, its, their, your, our, my, one's, either,
-    each, every), a possessive (the owner's), "own", and one of headless,
+    each, every), a possessive (the owner's; never a contraction such as
+    it's or that's), "own", and one of headless,
     real, regular, normal, desktop, mobile, web, online, news, press,
     search, external, outside, third-party, public, personal. Backticks,
     asterisks and double quotes count as spaces, and "never, ever" as "never
@@ -101141,8 +101200,12 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     followed by nothing but such a list of means and the word's own article
     and modifiers.
 
-    AND PUTS NO CONDITION ON IT (review round 12: "Never use WebSearch
-    unless the script fails" passed round 11). Past the word and the rest of
+    AND NONE OF THESE FOLLOWS IT (review round 12: "Never use WebSearch
+    unless the script fails" passed round 11). No later clause gives a
+    session or a person leave: "you", "we", "Claude", or a session, agent,
+    reader or person, with may, can, could or might and nothing after it, or
+    "use it" and the like ("A script must never use WebSearch, but a session
+    may."). Past the word and the rest of
     its list, an item's "other than ..." (as in "any tool other than the
     scripts named below") running to the clause break after it, up to the
     next clause break stands none of before, after, once, first, last, till,
@@ -101175,10 +101238,15 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     script fails", "Never use WebSearch, but only for the founding year",
     "No harm in a web search", "Google the company", "Search for the
     founding year" and "Never use WebSearch or" with "Crunchbase has it." in
-    the next paragraph fail. The repeats over a list's items are possessive,
+    the next paragraph fail, and so do "A script must never use WebSearch,
+    but a session may.", "Never read the page, search the web or ask the
+    owner.", "Never use curl and WebSearch instead." and "No it's
+    WebSearch.". Not every condition is seen: after a dash, a colon or a
+    semicolon nothing is read, nor "for anything but ...". The repeats over
+    a list's items are possessive,
     so a list that does not match is given up at once: the ban and
     condition tests take time in step with the list's length (round 11's
-    grew threefold with each item: 6.5 s on a list of fourteen)."""
+    grew about threefold with each item: seconds on a list of fourteen)."""
     errors = 0
     folder = ROOT / ".claude" / "commands"
     cmds = sorted(folder.glob("*.md")) if folder.is_dir() else []
@@ -101190,17 +101258,18 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     words = (r"\b(?:press|news|media) coverage\b|\bpress (?:releases?|reports?|articles?)\b|"
              r"\bnews ?(?:articles?|stories|story|reports?|outlets?|(?:web)?sites?)\b|"
              r"\b(?:an)?other (?:(?:web)?sites?|sources?)\b|"
-             r"\bweb[ _-]?search(?:es|ed|ing)?\b|\bsearch(?:es|ed|ing)? (?:on )?the (?:web|internet)\b|"
+             r"\b(?:[\w-]*_)?web[ _-]?search[\w-]*|\bsearch(?:es|ed|ing)? (?:on )?the (?:web|internet)\b|"
              r"\bsearch engines?\b|\bsearch(?:es|ed|ing)?\b|"
-             r"\bthe (?:open )?(?:web|internet)\b(?![ _-]?(?:search|fetch))|\binternet\b|\bonline\b|"
+             r"\bthe (?:open )?(?:web|internet)\b(?![ _-]?(?:search|fetch|pages?\b|sites?\b))|\binternet\b|\bonline\b|"
              r"\belsewhere\b|\bcrunchbase\b|\blinked ?in\b|\bwikipedia\b|\bbing\b|"
              r"\bgoogl(?:e|es|ed|ing)\b(?!\s+(?:for jobs|oidc|sign-in)\b)|"
-             r"\bbrows(?:e|es|ed|ing)\b|\bbrowsers?\b|"
-             r"\bweb[ _-]?fetch(?:es|ed|ing)?\b|\bcurl\b|\bwget\b")
+             r"\bbrows(?:e|es|ed|ing)\b|\b[\w-]*browser[\w-]*|"
+             r"\b(?:[\w-]*_)?web[ _-]?fetch[\w-]*|\bcurl\b|\bwget\b")
     elsewhere = re.compile(words, re.I)
     link = "\ue000"                         # a list's comma or "and", masked: no break, offsets kept
     det = r"(?:any other|any of|an|a|the|any|its|their|your|our|my|one['\u2019]s|either|each|every)"
-    pre = (rf"(?:\b{det}\s+)?(?:\b[\w-]+['\u2019]s\s+)?(?:\bown\s+)?"
+    pre = (rf"(?:\b{det}\s+)?(?:\b(?!(?:it|that|there|here|what|who|where|he|she|let)['\u2019]s\b)"
+           r"[\w-]+['\u2019]s\s+)?(?:\bown\s+)?"
            r"(?:\b(?:headless|real|regular|normal|desktop|mobile|web|online|news|press|search|external|"
            r"outside|third[- ]party|public|personal)\s+)?")
     means = rf"(?:{pre}(?:{words}|\btools?\b))"
@@ -101208,8 +101277,13 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
              r"\b(?:site|website|page|board|listing|feed|api|endpoint|url|link|address|profile)s?\b)")
     fact = rf"(?:{pre}(?:\b(?:founding|hq)\s+)?\b(?:fact|year|date|city|state|detail|figure|number|request)s?\b)"
     item = rf"(?:{means}|{place}|{fact}|\b(?:one|it|them|anything)\b)"
-    listed = [re.compile(rf"\b({item})(\s*),(?=\s+nor\s+{item}|\s+{item}\s*(?:,|\bor\b|\bnor\b|\band\b))", re.I),
-              re.compile(rf"\b({item})(\s+)and(?=\s+{item})", re.I)]
+    verbal = r"(?-i:search(?:es|ed)?|googl(?:e|es|ed)|brows(?:e|es|ed))\b"
+    listed = [re.compile(rf"\b({item})(\s*),(?!\s+{verbal})(?=\s+nor\s+{item}|\s+{item}\s*(?:,|\bor\b|\bnor\b|\band\b))",
+                         re.I),
+              re.compile(rf"\b({item})(\s+)and(?!\s+{verbal})(?=\s+{item}(?!\s+(?:it|them|instead)\b))", re.I)]
+    # (review round 12's verifier: the last comma of a list whose comma before it was masked, where
+    # the last item ends the sentence or opens an aside - "with WebFetch, curl, a browser.")
+    last_link = re.compile(rf"(?<={link})(\s*{item})(\s*),(?=\s+{item}\s*(?:[.!?()]|$))", re.I)
     ever = re.compile(r"\bnever\s*,\s*ever\b\s*,?", re.I)
     breaks = re.compile(r"[,;:]|\s-{1,2}\s|[\u2014\u2013]|\)|\b(?:and|but|then|instead|otherwise|unless|except|"
                         r"without|besides|apart from|rather than|other than|if|when|whenever|until|because|"
@@ -101253,8 +101327,16 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     cond_but = re.compile(r"\s*(?:only\s+)?(?:for|to|as|on|in|with|from|unless|until|till|except|without|if|when|"
                           r"whenever|while|where|before|after|once)\b", re.I)
 
+    permit = re.compile(r"\b(?:you|we|claude(?:\s+code)?|(?:(?:a|an|the|this|each|every|any|your)\s+)?"
+                        r"(?:sessions?|agents?|readers?|persons?|people))\s+(?:may|can|could|might)\b"
+                        r"(?=\s*(?:[.;:!?,)]|$)|\s+(?:use|do|run|try|read|search|open)\s+(?:it|them|so|that|one)\b)",
+                        re.I)
+
     def plain(after: str) -> bool:
-        """Is the ban left plain after the word: no condition, exception or order on it (above)?"""
+        """Is the ban left plain after the word: no condition, exception or order on it, and no later
+        clause giving a session or a person leave (above)?"""
+        if permit.search(after):                # ("..., but a session may." / "; you may use it")
+            return False
         pos = 0
         while c := contd.match(after, pos):     # (the rest of the word's list)
             pos = c.end()
@@ -101324,6 +101406,8 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
             masked = ever.sub(lambda x: x.group(0).replace(",", " "), masked)
             if "," in masked:                   # (asked only where it can match: each scan is the time)
                 masked = listed[0].sub(lambda x: x.group(1) + x.group(2) + link, masked)
+                if link in masked:
+                    masked = last_link.sub(lambda x: x.group(1) + x.group(2) + link, masked)
             if re.search(r"\band\b", masked, re.I):
                 masked = listed[1].sub(lambda x: x.group(1) + x.group(2) + link * 3, masked)
             for m in elsewhere.finditer(sentence):
@@ -144016,14 +144100,17 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     for later requests, and a challenge known only once drawn (challenged()) is
     found after the page's scripts ran; and of the desk, that Blocked boards and
     Blocked sources show addresses unlinked, that a pasted board from a refused
-    site is neither proposed nor added and none pasted is added for a held
-    company, that an address spelt oddly is held as not plain and each host is
+    site is neither proposed nor added and Set board and Add board wire none
+    for a held company, that an address spelt oddly is held as not plain and each host is
     asked as a browser sends it (admin._desk_reading), and that an agent's year
     or location is not kept for a held company or from a refused site
     (proposal_rulings._accept_fact). The README says the same, and its caveat
     takes a founding year from the owner or one page read through read_page.py,
-    never a web search. CLAUDE.md's Common tasks send a session to /add-company
-    and /discover-ats, never to fetch a page or a board's API by hand. The
+    never a web search. CLAUDE.md's Common tasks hold the Add a company and
+    Discover an ATS recipes' new words (they send a session to /add-company
+    and /discover-ats) and none of their old ones - asked of that section
+    alone, so a rule elsewhere may name the old way to forbid it (review round
+    12's verifier: a new hand-fetch recipe in other words is not caught). The
     catalogue (and so docs/PLATFORMS.md) may not call a feed exempt from
     robots.txt, say the Mac reads Workday, or say a hand run sends nothing to
     any Workday host (ats.mac_refused names the job-board hosts alone), and the
@@ -144119,7 +144206,8 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             ("no page, feed, API, POST or robots.txt", "nothing at all goes to a refused site, robots.txt included"),
             ("Across jobs, for 20 hours: when the job's workflow commits its work, the sites refused in that job "
              "are committed with it to a public ledger in the project's repository (data/refusals/, one file per "
-             "workflow): the host name, a fixed reason and the time, nothing else",
+             "workflow, and for add-company one per submission): the host name, a fixed reason and the time, "
+             "nothing else",
              "the workflow's commit carries the ledger (refusals_ledger.py --merge, its fixed phrases)"),
             ("Each GitHub Actions job of the crawler takes that ledger from the main branch before its first "
              "request (if that fetch fails, it keeps the copy it checked out) and sends nothing to a site noted "
@@ -144132,7 +144220,8 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "a board sweep's machines hand their refusals on, one at a time, failing closed"),
             ("Some refusals reach the ledger late, or never: a board sweep's and the page-read trial's only when "
              "a person adds them, and an add-company pull request's when it is merged; those of a job that ends "
-             "without committing (some failed runs), or whose fold into the ledger fails, never do",
+             "without committing (some failed runs, and an add-company run that opens no pull request, such as "
+             "one whose submitted site refused the crawler), or whose fold into the ledger fails, never do",
              "which refusals reach main's ledger late or never"),
             ("Once those 20 hours have passed (or, for a refusal that stayed with its job, once that job has "
              "ended), a later GitHub Actions job may ask the site again, in the same way",
@@ -144168,8 +144257,17 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "the slash commands read only through the crawler (.claude/commands/)"),
             ("robots.txt is read per origin (scheme, host name and port), as RFC 9309 says, so put it in the "
              "robots.txt of every host name you serve", "robots.txt is asked per origin (robots.verdict's cache)"),
-            ("OpenStreetMap's public geocoder (Nominatim), only when a person runs that program by hand",
-             "the geocoder the crawler's code asks (geocode_cities.py)"),
+            ("OpenStreetMap's public geocoder (Nominatim), only when a person runs that program by hand, to "
+             "place the cities that roles and conferences name",
+             "the geocoder the crawler's code asks (geocode_cities.py: posting cities and conference venues)"),
+            # (review round 12's page audit: run by hand, the crawler also reads single pages a person or a
+            # research session names, and addresses guessed from a company's name)
+            ("Single public pages, picked by a person or by a session a person runs, read one at a time by hand, "
+             "to check a fact about a company (where it is based, when it was founded) or to cite as a source",
+             "read_page.py (through ats._page) and blocked_sources --check"),
+            ("Addresses guessed from a company's name (the name with .com, .io and the like), only when a person "
+             "runs that program by hand, to find which one is the company's website",
+             "find_websites.py (candidates, probe through ats._page)"),
             # (review round 12: Blocked sources is unlinked too, the Ask box proposes no board from a refused
             # site, and Set board and Add board ask the company with own=True)
             ("The board does not take a refused site's pages from a person's browser instead. The work lists its "
@@ -144181,10 +144279,11 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             ("Its page capture, by which a person saves a page from their own browser, refuses a page from such a "
              "site, or for a company whose site refused the crawler, and keeps nothing of it",
              "a capture from a refused site, or for a held company, is refused (act_capture)"),
-            ("a job board pasted at the desk from such a site is neither proposed nor added, and none pasted "
-             "there is added for such a company",
-             "a pasted board is asked before it is proposed or wired, and wired for no held company "
-             "(admin._ask_probe, act_verify_board, act_set_board and page_belt.act_board with own=True)"),
+            ("a job board pasted at the desk from such a site is neither proposed nor added, and its Set board "
+             "and Add board wire none for such a company",
+             "a pasted board is asked before it is proposed or wired, and Set board and Add board wire none for a "
+             "held company (admin._ask_probe, act_verify_board, act_set_board and page_belt.act_board with "
+             "own=True; the Ask box's website save and an agent's board proposal ask own=False)"),
             ("and when the crawler's record of the sites that refused it cannot be read, those lists offer no "
              "site and the desk takes no page or board", "records that will not read hold the desk "
              "(admin.DESK_UNREAD)"),
@@ -144276,14 +144375,16 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             ("Before the browser is given the page, one of its frames, or the answer to a data request (an XHR "
              "or a fetch), the crawler reads that answer's headers for a challenge, and, where the answer says it "
              "is a web page, its first 64 KB for a known challenge page's markings and for a known challenge's "
-             "title as the answer's first title, where that title ends within those 64 KB; such a challenge is a "
-             "refusal and is never given to the browser, so its scripts do not run",
+             "title as the answer's first title (in an XHTML page, as any of its titles), where that title ends "
+             "within those 64 KB; such a challenge is a refusal and is never given to the browser, so its scripts "
+             "do not run",
              "pass_through reads a document's, a frame's and a data answer's status and headers, and a markup "
              "one's first ats.CHALLENGE_SNIFF bytes, for robots.challenge and title_challenge_in before the "
              "browser has it (_looks_into, _looked_at)"),
             ("The answer to any other request, a script, a style sheet, an image, a sound or video or a font "
-             "among them, is handed to the browser as it came; where its headers announce a challenge, the site "
-             "is refused for every later request",
+             "among them, is handed to the browser as it came (unless a redirect led to it and it refused the "
+             "crawler: then it is not handed over at all); where its headers announce a challenge, the site is "
+             "refused for every later request",
              "_looks_into reads nothing of a script, stylesheet, image, media or font; note_refusal refuses the "
              "host on a challenge in its headers"),
             ("A challenge known only by the title a page shows once it is drawn is a refusal too, found only "
@@ -144355,7 +144456,13 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 r"a job board pasted at the desk from such a site is not added",
                 r"at most ten hops, each at that site's own pace",
                 r"by http or https and at any port; a different host name",
-                r"its list of blocked sites shows their addresses without links"):
+                r"its list of blocked sites shows their addresses without links",
+                # (review round 13: the Ask box's website save and an agent's board proposal ask the pasted
+                # address and the board, not the company, so "none pasted there is added" was wider than the
+                # code; one file per workflow left out add-company's one a submission)
+                r"none pasted there is added for such a company",
+                r"one file per workflow\)",
+                r"an occasional single test request"):
         if re.search(bad, prose):
             errors += fail(f"/crawler says {bad!r}: the crawler asks before every request and tries no other door")
     # (the page's own comment says what the code keeps too: the browser waits out the one probe now)
@@ -144577,12 +144684,14 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                        "(note_refusal)"),
                       ("The page, a frame and an XHR's or fetch's answer are read before the browser is given "
                        "them - the headers, and where the answer says it is HTML its first 64 KB, for a known "
-                       "challenge page or a challenge title as its first title, where that title ends within those "
-                       "64 KB - and such a challenge is never given to the browser",
+                       "challenge page or a challenge title as its first title (in an XHTML page, as any of its "
+                       "titles), where that title ends within those 64 KB - and such a challenge is never given to "
+                       "the browser",
                        "the route's read before the browser has an answer (_looks_into, _looked_at, "
                        "title_challenge_in)"),
                       ("any other answer (a script, a style sheet, an image, media, a font) is handed over as it "
-                       "came, a challenge in its headers refusing the host for every later request",
+                       "came (unless a redirect led to it and it refused the crawler: then it is not handed over at "
+                       "all), a challenge in its headers refusing the host for every later request",
                        "any other kind is handed over as it came (_looks_into: None)"),
                       ("a challenge title seen only once the page is drawn refuses it too, after the page's "
                        "scripts ran", "challenged(), challenge_seen()"),
@@ -144636,7 +144745,9 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     # commands, which read only through the crawler, and no longer tell it to look facts up on a company's
     # site or in press coverage, try a board's API addresses or read a careers page's source itself)
     claude = " ".join((ROOT / "CLAUDE.md").read_text().split())
-    tasks = claude[claude.find("## Common tasks"):] if "## Common tasks" in claude else ""
+    start = claude.find("## Common tasks")
+    end = claude.find(" ## ", start + 3) if start >= 0 else -1
+    tasks = "" if start < 0 else claude[start:end] if end > 0 else claude[start:]
     for need, why in (("**Add a company:** SUPERSEDED 2026-12-26", "the old recipe is marked superseded"),
                       ("Run /add-company (`.claude/commands/add-company.md`) instead. A fact comes from the owner "
                        "or from one page read with `python3 scripts/read_page.py <url>`, or is left blank; the "
@@ -144652,7 +144763,7 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             errors += fail(f"CLAUDE.md's Common tasks do not say {why} ({need!r})")
     for bad in ("verify on the company site or funding press", "try the API URL patterns",
                 "Always verify a slug with a real fetch", "style probes with obvious slugs"):
-        if bad in claude:
+        if bad in tasks:
             errors += fail(f"CLAUDE.md still says {bad!r}: a session reads only through the crawler's code")
     # (the page says 64 KB: ats.CHALLENGE_SNIFF, the bytes the browser's route reads too)
     if ats.CHALLENGE_SNIFF != 65536 or render_fetch._sniff() != ats.CHALLENGE_SNIFF:
@@ -150552,6 +150663,16 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
         ("an XHTML title after 5,000 empty CDATA sections (read in one pass, not one a section)", xhtml,
          ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>'
           + "<![CDATA[]]>" * 5000 + f"{jm}</title></head><body/></html>").encode()),
+        # (review round 12's verifier: in XHTML a <TITLE> or another namespace's title before the
+        # page's own passed it over, and an offline Chromium titled the page "Just a moment..." -
+        # found only once drawn; every XHTML title in the route's bytes is now tested)
+        ("an XHTML page whose <TITLE> in capitals comes before its challenge title", xhtml,
+         ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><TITLE>Careers</TITLE>'
+          f'<title>{jm}</title></head><body/></html>').encode()),
+        ("an XHTML page whose svg:title comes before its challenge title", xhtml,
+         ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml" '
+          'xmlns:svg="http://www.w3.org/2000/svg"><head><svg:title>Careers</svg:title>'
+          f'<title>{jm}</title></head><body/></html>').encode()),
         ("a body that ends inside its title", html, f"<html><head><title>{jm}".encode()),
         ("a long page whose challenge title ends within the route's bytes", html,
          long_page(jm, jm + "</title></head><body>")),

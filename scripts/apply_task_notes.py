@@ -118,7 +118,16 @@ def held_back(note: dict, c: dict, held) -> str:
     or https: in any case, or two slashes; or a form the desk asks of it
     has a host name for its refusal key, as "acme.com" and "acme.com/careers
     was empty" have) - such a value at a refused host is still held - and
-    every website, board and founded value is asked as above."""
+    every website, board and founded value is asked as above.
+
+    AND EVERY HOST ITS WORDS NAME (2026-12-27, review round 12's open
+    question; R4: a refused board is unread, never zero): free text that
+    begins with a host and goes on in words ("www.acme.com answers HTTP
+    403") has no host for its refusal key, so round 12 applied it unasked.
+    A nothing note's value is now asked of admin.nothing_note_addresses:
+    the value where it reads as an address, and every address and host
+    name its words name (admin.desk_source_addresses). Free words that name
+    no host are still applied; the endpoint asks the same."""
     saw = str(note.get("saw") or "").strip()
     if not (re.match(r"https?://", saw, re.I) and ats.refusal_key(saw)):
         return ("it names no web page it was taken on, so it cannot be checked against the sites "
@@ -135,9 +144,9 @@ def held_back(note: dict, c: dict, held) -> str:
             return (f"its value is neither an address nor one of the two places taken without a link "
                     f"({posts_at.label('email')}, {posts_at.label('recruiter')})")
     # (past the word rule, a posts-at value that is no address is one of the two words; a nothing
-    # note's value is free text, asked only where it reads as an address)
+    # note's value is free text, asked of the addresses and host names it names)
     if kind == "nothing":
-        asked = [value] if value and admin._reads_as_address(value) else []
+        asked = admin.nothing_note_addresses(value)
     else:
         asked = [value] if value and (address or kind != "posts-at") else []
     why = held.why(c.get("id"), [saw] + asked,

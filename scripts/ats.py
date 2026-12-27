@@ -1005,9 +1005,10 @@ _PROBES: dict[str, dict] = {}
 # records besides). One host is one target whatever
 # form its address takes: the key is the host name (refusal_key), lower case,
 # any port, trailing dot and leading 'www.' dropped, a name with a character
-# outside ASCII by its xn-- form (one that will not encode keeps its
-# lower-cased form), so the www/apex twin, http and a name's two spellings
-# are the same refused host.
+# outside ASCII by its UTS 46 form - its xn-- form, or the plain name it maps
+# to (full-width letters, an ignored character) - and one that will not
+# encode keeps its lower-cased form, so the www/apex twin, http and a name's
+# two spellings are the same refused host.
 # robots.txt saying 'Disallow' is about a path, not the host, and is never
 # noted. NOTE_REFUSALS_SEEN: whether what a response shows is noted (the
 # suite turns it off, since its stand-ins answer 403s on real hosts' names

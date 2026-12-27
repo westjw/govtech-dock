@@ -2561,5 +2561,24 @@
     "filed_on": "2026-12-26",
     "status": "open",
     "subject_ids": []
+  },
+  {
+    "id": "co-crawler-owner-decisions-2026-12-27",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "Owner questions from the 2026-12-27 crawler round: two more choices the code waits on",
+    "says": "Review rounds 12 and 13 (the owner, 2026-12-25: 'comply with cloudflare') leave two choices beside co-crawler-owner-decisions-2026-12-26: (11) the desk's Ask box may propose saving a pasted link as a company's website (any link when it has none, or a same-site page that is no listing), and that save's board probe (admin.act_save_website), like an agent's board proposal (act_board_proposal, proposal_rulings._accept_board), asks only the pasted address and the board it finds - not the company's own addresses, as Set board and Add board do (own=True) - so a company held for its own site can still be given a clean board; (12) an add-company run that opens no pull request (one whose submitted site refused the crawler among them) writes its refusals to data/refusals/add-company-<issue>.json on the runner, and the file is lost when the run ends.",
+    "next": "On (11): ask own=True in act_save_website's two desk_refusal calls and in both agent board doors, refusing more, or keep them as now (/crawler says only Set board and Add board wire none for a held company). On (12): an add-company step that commits that one file to main when no pull request opened (rebasing on push, in the data concurrency group), so a later submission of the same site within 20 hours is not asked again - which has an issue-triggered workflow push to main - or keep it as now (/crawler says such refusals never reach the ledger). The owner answers each by number, in his own dated words; a session builds only what he chose, with its checks, and changes /crawler to match.",
+    "evidence": [
+      "https://sledjobs.com/crawler",
+      "scripts/admin.py",
+      "scripts/proposal_rulings.py",
+      "scripts/refusals_ledger.py"
+    ],
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-27",
+    "status": "open",
+    "subject_ids": []
   }
 ]

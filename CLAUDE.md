@@ -1021,14 +1021,18 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     the title tested at the route, before the browser is given a document, a
     frame or an HTML data answer, on its first `ats.CHALLENGE_SNIFF` bytes
     (`render_fetch.title_challenge_in`: the first title that ends within
-    them, review rounds 10 and 11) and again on the top page once drawn,
+    them, review rounds 10 and 11, and in XHTML every title there in any
+    case or namespace, `_every_xml_title`, review round 12) and again on the top page once drawn,
     after its scripts ran (`challenged()`, `challenge_seen()`); a script,
     stylesheet, image, media or font answer is handed over as it came where
     no redirect came before it, a challenge in its headers refusing the host
     for every later request (`note_refusal`)). `ats.note_refused` keeps the host under `ats.refusal_key` (lower
-    case, no port, no trailing dot, no leading 'www.', a name in another
-    script by its xn-- form: the www/apex twin, http, and a name's U-label
-    and A-label are one target) in memory and in the file `GOVTECH_DOCK_REFUSED_HOSTS`
+    case, no port, no trailing dot, no leading 'www.', a name with a
+    character outside ASCII by its UTS 46 form - its xn-- form, or the plain
+    name it maps to: the www/apex twin, http, and a name's U-label and
+    A-label are one target; `refusals_ledger._key`, where ats will not
+    import, encodes such a name the same way, `idna.encode(uts46=True)`,
+    review round 12) in memory and in the file `GOVTECH_DOCK_REFUSED_HOSTS`
     names - `${{ runner.temp }}/refused_hosts.json`, set on every crawling step
     of every workflow (`_WBA_CRAWLING_STEPS`), so the steps of ONE job share it
     (refresh.yml's refresh.py, fetch_logos.py, read_descriptions.py and
@@ -1041,7 +1045,8 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     "$RUNNER_TEMP/refused_hosts.json" --workflow <name>` (if: always(), a
     failure only a warning) before its commit step, which stages
     `data/refusals/` - the public ledger, one file per workflow
-    (`data/refusals/<workflow>.json`: {"hosts": {refusal key: {why, at}}},
+    (`data/refusals/<workflow>.json`, add-company's one a submission,
+    `add-company-<issue>.json`: {"hosts": {refusal key: {why, at}}},
     hosts and fixed phrases only, 14 days kept, `--check` in the suite).
     Each crawling job takes main's `data/refusals/` before its first request
     (selftest's `_TAKE_MAIN_LEDGER`, which keeps the checkout's copy where the
@@ -1137,8 +1142,12 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     Blocked boards and Blocked sources (their addresses unlinked:
     `RENDER.blocked`, `RENDER.sources`), the board doors - the Ask box
     (`_ask_probe` asks the pasted address and the board a marker names, not
-    the company, so it may propose a clean board for a held company; its
-    proposal is Set board's to write), Paste an ATS (`act_verify_board`,
+    the company, so it may propose a clean board for a held company; a
+    board proposal is Set board's to write, but a website-save proposal -
+    any link for a company with no website, or a same-site page that is no
+    listing (`ask.read`) - is `act_save_website`'s, whose board probe asks
+    only the pasted address and the board it finds (`own=False`), so a held
+    company can be given a clean board that way, review round 12), Paste an ATS (`act_verify_board`,
     then Set board), Set board (`act_set_board`: the company with
     `own=True`, and the board) and Add board (`page_belt.act_board`, the
     same) -, a capture (`act_capture`; an
@@ -1147,18 +1156,26 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     task note (`act_task_note`, `apply_task_notes.held_back`, which since
     review round 11 asks a website, board, posts-at or founded note's value
     however it begins, posts-at's two place words aside, and holds a website
-    or board value that is no http(s) address), a founding year
+    or board value that is no http(s) address; a "nothing here" note's free
+    text is asked, at the endpoint and again when applied, of
+    `admin.nothing_note_addresses` - the text where it reads as an address,
+    and every address and host name its words name - so free words naming
+    no host are applied, review round 12), a founding year
     (`act_set_founded`, `act_patch` - which asks the company as it is on file
     and as patched, review round 11 - and the belt's Founded editor; the
     typed source read by `desk_source_addresses`, odd spellings a browser
-    opens, percent-encoded hosts and the hosts a source's query names
-    included; a source longer than `admin.FOUNDED_SOURCE_MAX`, 300
+    opens, percent-encoded hosts and the hosts each address's query, path
+    and fragment name included - a year read on a copy whose address names
+    a refused site (an archived or cached copy, a search for it) is asked of
+    that site, review round 12; a source longer than `admin.FOUNDED_SOURCE_MAX`, 300
     characters with each run of white space counted as one, is refused
     whole, never cut and the rest read, review round 10) with the Founding
     year tab (`founded_split`), an agent's founding year or location
     accepted at the desk (`proposal_rulings._accept_fact`, through
     `admin.act_proposal_ruling`, review round 11: the company with
-    `own=True` and the quote's url, `DESK_UNPLAIN_WHY` where that url's host
+    `own=True`, the quote's url and, since review round 12, every host its
+    query, path and fragment name (`desk_source_addresses`), as the belt's
+    Founded editor asks a source; `DESK_UNPLAIN_WHY` where that url's host
     will not encode; nothing written, the proposal left pending), and the
     page belt's news and jobs boxes all ask the refusal rule. EVERY ADDRESS
     THE DESK ASKS OF IS READ AS A BROWSER READS IT (`admin._desk_reading`,
@@ -1168,7 +1185,10 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     backslash, '@', '[', '%' or 'xn--' - each host's UTS 46 form
     (`idna.encode(host, uts46=True)`, the form requests sends, a host's
     percent-escapes decoded first as a browser decodes them) and an xn--
-    host's decoded form. A form that names a refused host is held for that;
+    host's decoded form; and since review round 12 an address that begins
+    with two slashes (either may be a backslash) is asked as https:// and
+    what follows them, as a browser opens it, "//" with no host held as not
+    written plainly. A form that names a refused host is held for that;
     otherwise an http(s) reading `ats.plain_address` refuses, or whose
     refusal key is empty or only the scheme, and off the fast path an
     address one of whose forms has a host that will not read or encode, is

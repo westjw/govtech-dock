@@ -4885,6 +4885,26 @@ def _reads_as_address(u) -> bool:
     return any(_HOST_NAME.fullmatch(ats.refusal_key(f)) for f in _desk_reading(typed)[0] if f)
 
 
+def nothing_note_addresses(value) -> list:
+    """The addresses a "nothing here" note's value is asked of, beside the
+    page it was taken on and the company (2026-12-27, review round 12's
+    open questions; R4: a refused board is unread, never zero): the value
+    itself where it reads as an address (_reads_as_address), and every
+    address and host name its words name (desk_source_addresses, its
+    query, path and fragment runs included), wherever in the text it
+    stands - so "www.acme.com answers HTTP 403", "nothing at
+    acme.com/careers, checked twice" and "//acme.com/careers" are each
+    asked of acme.com. Free words that name no host ("no careers page -
+    checked the footer", "100% sure: no jobs page", "Caf\u00e9 site,
+    nothing listed") give none. act_task_note asks these when the note is
+    sent, apply_task_notes.held_back again before it is applied."""
+    value = str(value or "").strip()
+    if not value:
+        return []
+    out = [value] if _reads_as_address(value) else []
+    return out + [a for a in desk_source_addresses(value) if a not in out]
+
+
 def _uts46_char(ch: str) -> str:
     """One code point as UTS 46 maps it (STD3 rules off, non-transitional):
     U+3002, U+FF61 and U+FF0E are ".", an ignored one is "", a letter is
@@ -7495,7 +7515,14 @@ def act_task_note(body: dict) -> dict:
                          "address), so it cannot be checked against the sites that refused the crawler. "
                          "Nothing was written (2026-12-26: \"comply with cloudflare\").",
                 "refused": True}
-    held = desk_refusal(cid, [page] + ([value] if re.match(r"https?://", value, re.I) else []),
+    # A "NOTHING HERE" NOTE'S TEXT AS held_back READS IT (2026-12-27, review
+    # round 12's verifier): it was asked only where it began http(s)://, so
+    # "//refused.example/careers", "www.refused.example" or
+    # "refused.example/careers" was staged and held only when applied. Now
+    # the endpoint asks what held_back asks (nothing_note_addresses).
+    asked = (nothing_note_addresses(value) if kind == "nothing"
+             else [value] if re.match(r"https?://", value, re.I) else [])
+    held = desk_refusal(cid, [page] + asked,
                         block=_page_belt()._block_from_url(value) if kind == "board" else None,
                         companies=companies, own=True)
     if held:

@@ -73,7 +73,8 @@ public page is `functions/crawler.js`, served at `/crawler`):
   included, a POST search included, and at every redirect hop, against a copy
   at most a day old. The headless browser is no exception: it reaches no site
   by itself (below).
-- It reads `robots.txt` itself as RFC 9309 does (`scripts/robots.py`; the
+- It reads `robots.txt` itself, following RFC 9309 except where it is
+  stricter (`scripts/robots.py`; the
   owner's Ashby ruling, 2026-12-25): a 401, 404, 410 or any other 4xx but 403
   and 429 is no rules; a 403 or a challenge is the site refusing us; a first
   429 is held for its wait and then asked once more, a 429 again (or a wait
@@ -119,11 +120,13 @@ public page is `functions/crawler.js`, served at `/crawler`):
   SiteGround's) on any request, images, media and fonts included. The page,
   a frame and an XHR's or fetch's answer are read before the browser is
   given them - the headers, and where the answer says it is HTML its first
-  64 KB, for a known challenge page or a challenge title as its first title,
-  where that title ends within those 64 KB - and such a challenge is never
-  given to the browser; any other answer (a script, a style sheet, an
-  image, media, a font) is handed over as it came, a challenge in its
-  headers refusing the host for every later request; and a challenge title
+  64 KB, for a known challenge page or a challenge title as its first title
+  (in an XHTML page, as any of its titles), where that title ends within
+  those 64 KB - and such a challenge is never given to the browser; any
+  other answer (a script, a style sheet, an image, media, a font) is
+  handed over as it came (unless a redirect led to it and it refused the
+  crawler: then it is not handed over at all), a challenge in its headers
+  refusing the host for every later request; and a challenge title
   seen only once the page is drawn refuses it too, after the page's scripts
   ran. It runs no service worker, Web Worker, shared
   worker or worklet, opens no WebSocket, WebSocketStream, WebTransport or
@@ -191,15 +194,16 @@ The site's "Changes since last run" panel and the diff printed at the end of
 each run are the real signal: *a company that just opened AE reqs is a warm
 door.*
 
-## Putting it on GitHub (site + weekly auto-refresh)
+## Putting it on GitHub (site + daily auto-refresh)
 
 1. Create a new GitHub repo and push this folder to `main`.
 2. **Settings → Pages** → Source: *Deploy from a branch* → `main` / `/ (root)`.
    Your site appears at `https://<you>.github.io/<repo>/`.
 3. **Settings → Actions → General → Workflow permissions** → select
-   *Read and write permissions* (the weekly job commits refreshed data).
-4. Done. `.github/workflows/refresh.yml` runs every Monday morning (and on
-   demand via the Actions tab → *weekly-refresh* → *Run workflow*), refreshes
+   *Read and write permissions* (the daily job commits refreshed data).
+4. Done. `.github/workflows/refresh.yml` is scheduled for 05:23 UTC every day (GitHub
+   often starts it hours later; and on
+   demand via the Actions tab → *daily-refresh* → *Run workflow*), refreshes
    hiring data, regenerates the spreadsheet, and commits the diff.
 
 ## Working on this repo with Claude Code

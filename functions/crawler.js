@@ -100,8 +100,13 @@
  *     act_verify_board, act_set_board, page_belt.act_board,
  *     admin.desk_refused_board), and Set board and Add board none for a
  *     company held (own=True; the Ask box asks the pasted address and the
- *     board it names, not the company, and its proposal is Set board's to
- *     write); an address the desk asks of is read as a browser reads it
+ *     board it names, not the company: a board proposal is Set board's to
+ *     write, but a website-save proposal - any link for a company with no
+ *     website, or a same-site page that is no listing (ask.read) - is
+ *     act_save_website's, whose board probe asks only the pasted address and
+ *     the board it finds, own=False, so a held company can be given a clean
+ *     board that way, as by an agent's board proposal); an address the desk
+ *     asks of is read as a browser reads it
  *     (admin._desk_reading: its UTS 46 form, percent-escapes decoded), and
  *     one spelt so a browser could open another host than it names - the
  *     wrong slashes after http: or https:, a backslash, '@' or '[' in its
@@ -172,7 +177,8 @@
  *     (_html_answer) - any robots.challenge knows in its first
  *     ats.CHALLENGE_SNIFF bytes, or a challenge title there
  *     (render_fetch.title_challenge_in: the first title, read as its comment
- *     says, that ends within those bytes), tested in pass_through:
+ *     says, and in XHTML every title, _every_xml_title, that ends within
+ *     those bytes), tested in pass_through:
  *     _looks_into, _looked_at; the answer to any other kind - a script, a
  *     stylesheet, an image, media, a font, the rest - handed over as it came
  *     (where no redirect hop came before it), a header challenge on it
@@ -318,7 +324,11 @@ platforms publish for them</li>
 <li>Conference and trade-show sites</li>
 <li>Company websites, to learn what a company does</li>
 <li>OpenStreetMap's public geocoder (Nominatim), only when a person runs that program by hand, to place
-the cities roles name; its <code>robots.txt</code> is asked first, like any other</li>
+the cities that roles and conferences name; its <code>robots.txt</code> is asked first, like any other</li>
+<li>Single public pages, picked by a person or by a session a person runs, read one at a time by hand,
+to check a fact about a company (where it is based, when it was founded) or to cite as a source</li>
+<li>Addresses guessed from a company's name (the name with .com, .io and the like), only when a person
+runs that program by hand, to find which one is the company's website</li>
 </ul>
 <p>Only what is public. It never signs in, never fills in forms and never reads anything behind a login.</p>
 
@@ -375,7 +385,7 @@ list of refused sites, and no step sends the site anything more: no page, feed, 
 <code>robots.txt</code>.</li>
 <li>Across jobs, for 20 hours: when the job's workflow commits its work, the sites refused in that
 job are committed with it to a public ledger in the project's repository (<code>data/refusals/</code>,
-one file per workflow): the host name, a fixed reason and the time, nothing else. Each GitHub Actions
+one file per workflow, and for add-company one per submission): the host name, a fixed reason and the time, nothing else. Each GitHub Actions
 job of the crawler takes that ledger from the main branch before its first request (if that fetch
 fails, it keeps the copy it checked out) and sends nothing to a site noted there in the last 20 hours.
 A job knows the ledger as main had it when the job began: a refusal that reaches main while it runs
@@ -384,7 +394,8 @@ holds from the next job on.</li>
 refusals the machines before it handed back; a machine that cannot take them in reads nothing.</li>
 <li>Some refusals reach the ledger late, or never: a board sweep's and the page-read trial's only
 when a person adds them, and an add-company pull request's when it is merged; those of a job that ends
-without committing (some failed runs), or whose fold into the ledger fails, never do. Until they do,
+without committing (some failed runs, and an add-company run that opens no pull request, such as one
+whose submitted site refused the crawler), or whose fold into the ledger fails, never do. Until they do,
 they stay with the job that met them.</li>
 </ul>
 Once those 20 hours have passed (or, for a refusal that stayed with its job, once that job has ended),
@@ -413,7 +424,7 @@ such sites out, and its lists of blocked sites, and of blocked sources (sites it
 turned its readers away), show their addresses without links. Its page capture, by which a person
 saves a page from their own browser, refuses a page from such a site, or for a company whose site
 refused the crawler, and keeps nothing of it; a job board pasted at the desk from such a site is
-neither proposed nor added, and none pasted there is added for such a company; and when the
+neither proposed nor added, and its Set board and Add board wire none for such a company; and when the
 crawler's record of the sites that refused it cannot be read, those lists offer no site and the desk
 takes no page or board. Where the desk checks an address against those sites, it holds back, as not
 typed plainly, an address with the wrong slashes after its http: or https:, with a backslash, an @ or
@@ -460,11 +471,12 @@ SiteGround's) on any request at all, an image, a sound or video, or a font inclu
 browser is given the page, one of its frames, or the answer to a data request (an XHR or a fetch),
 the crawler reads that answer's headers for a challenge, and, where the answer says it is a web page,
 its first 64 KB for a known challenge page's markings and for a known challenge's title as the
-answer's first title, where that title ends within those 64 KB; such a challenge is a refusal and is
+answer's first title (in an XHTML page, as any of its titles), where that title ends within those
+64 KB; such a challenge is a refusal and is
 never given to the browser, so its scripts do not run. The answer to any
 other request, a script, a style sheet, an image, a sound or video or a font among them, is handed to
-the browser as it came; where its headers announce a challenge, the site is refused for every later
-request. A challenge known only by the title a page shows once it is drawn is a refusal too, found
+the browser as it came (unless a redirect led to it and it refused the crawler: then it is not handed
+over at all); where its headers announce a challenge, the site is refused for every later request. A challenge known only by the title a page shows once it is drawn is a refusal too, found
 only after the page's own scripts ran. A 429 stops that page's requests to that site and holds the
 site as above.</li>
 </ul>
@@ -479,7 +491,7 @@ link added, exactly:</p>
 (HTTP Message Signatures, RFC 9421) is set up: the Ed25519 key's public half is published in our
 <a href="${DIRECTORY}">key directory</a>, and a signed request carries <code>Signature-Agent: "${esc(SITE)}"</code>,
 <code>Signature-Input</code> and <code>Signature</code> headers. But requests are not signed until
-Cloudflare has verified the key, apart from an occasional single test request we send on purpose to
+Cloudflare has verified the key, apart from a single test request we may send on purpose to
 check it. Until then an unsigned request with this User-Agent can be ours (anyone can send it).</p>
 <p>The headless browser's requests carry the <code>${TOKEN}</code> name too and are not signed, and
 would not be once signing is turned on, which signs only the plain requests; so an unsigned request

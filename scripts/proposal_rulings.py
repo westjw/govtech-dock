@@ -276,7 +276,14 @@ def _accept_fact(p: dict, by: str, why: str, force: bool) -> dict:
     if c.get(field):
         return {"error": f"{c.get('name')} already reads {field}="
                          f"{c[field]!r}; change it in the admin, not here"}
-    held = admin.desk_refusal(p.get("id"), [url], companies=companies, own=True) or (
+    # THE QUOTE'S URL AS THE BELT'S FOUNDED EDITOR READS A SOURCE (2026-12-27,
+    # review round 12's verifier; R2: a refusal leaves the host alone, and
+    # nothing gets round it): the url, and every host its query, path and
+    # fragment name (admin.desk_source_addresses), so a year or a location
+    # quoted from an archived or cached copy of a refused site's page, or a
+    # search for it, is held here as act_set_founded holds it.
+    held = admin.desk_refusal(p.get("id"), [url] + admin.desk_source_addresses(url),
+                              companies=companies, own=True) or (
         admin.DESK_UNPLAIN_WHY if admin._host_will_not_encode(url) else "")
     if held:
         return (admin.desk_refused_founded(held) if field == "year_founded"

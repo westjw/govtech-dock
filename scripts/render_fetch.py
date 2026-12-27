@@ -1445,8 +1445,11 @@ def challenge_in(resp, body=None) -> str:
 # only refuse a page: closed); and in XHTML a title spelt in capitals
 # (<TITLE>) is taken for it, though it is not Chromium's title element -
 # alone, closed the same way, and before the page's own title it passes
-# that title over, as a title in another namespace does, so a challenge's
-# title so passed over is found only once the page is drawn (challenged()).
+# that title over, as a title in another namespace does. SO IN XHTML EVERY
+# TITLE IS TESTED (2026-12-27, review round 12's verifier): title_challenge_in
+# reads each title element in those bytes, in any case and namespace
+# (_every_xml_title), so a challenge's title so passed over is refused
+# before the browser is given the page, not found once it is drawn.
 # MEASURED 2026-12-27 in an offline Chromium (every page answered from a
 # table): a frameset's "Just a moment..." and a lone <TITLE>Just a
 # moment...</TITLE> gave the page no title, and <TITLE>Careers</TITLE>
@@ -1580,6 +1583,31 @@ def _title_text(text: str, end: int, name: str, xml: bool, cut: bool, work: _Wor
         close = _find(text, "</", at, work)
 
 
+_XML_TITLE_START = re.compile(r"<((?:[^\s<>/!?:=\"']+:)?title)(?=[\s/>])", re.I)
+
+
+def _every_xml_title(text: str, cut: bool, work: _Work) -> list:
+    """The text of every title element in an XML (XHTML) body, wherever it
+    stands - in a comment or a CDATA section too, the strict direction - in
+    any case and with any prefix (above: Chromium takes only the XHTML
+    namespace's lower-case <title> for the page's, so a <TITLE> or another
+    namespace's title before it passed that title over in _first_title).
+    A self-closed one is passed over; where `cut`, one whose end tag is not
+    within `text` is not read (_title_text)."""
+    out = []
+    for m in _XML_TITLE_START.finditer(text):
+        work.step(m.end() - m.start())
+        end = _tag_attrs(text, m.end(), work)[1]
+        if end < 0:
+            break
+        if text.startswith("/>", end - 2):
+            continue
+        got = _title_text(text, end, m.group(1).translate(_ASCII_LOWER), True, cut, work)
+        if got is not None:
+            out.append(got)
+    return out
+
+
 _ASCII_WS_RUN = re.compile(r"[\t\n\f\r ]+")
 
 
@@ -1587,7 +1615,8 @@ def title_challenge_in(resp, body=None) -> str:
     """Why an answer the route read is a challenge by its title (above), in
     refused_answer's words ("HTTP 200: a challenge page by its title ('Just
     a moment...')"), or "": its body (bytes, or None where it was not read)
-    a markup one whose first title CHALLENGE_TITLE matches. Where the body
+    a markup one whose first title CHALLENGE_TITLE matches - in XML
+    (XHTML), any of its titles (_every_xml_title). Where the body
     is longer than the CHALLENGE_SNIFF bytes (_sniff) read here - counted
     in bytes, a UTF-16 body's too (a str body's in characters) - a title
     must end within them (above)."""
@@ -1623,12 +1652,17 @@ def title_challenge_in(resp, body=None) -> str:
         try:
             got = _first_title(text, kind == "xml", _Work(len(text)), cut)
         except _OutOfWork:
-            continue
-        if got is None:
-            continue
-        title = _ASCII_WS_RUN.sub(" ", got).strip(" ")
-        if CHALLENGE_TITLE.match(title):
-            return f"HTTP {status}: a challenge page by its title ({title[:60]!r})"
+            got = None
+        titles = [] if got is None else [got]
+        if kind == "xml":
+            try:
+                titles += _every_xml_title(text, cut, _Work(len(text)))
+            except _OutOfWork:
+                pass
+        for got in titles:
+            title = _ASCII_WS_RUN.sub(" ", got).strip(" ")
+            if CHALLENGE_TITLE.match(title):
+                return f"HTTP {status}: a challenge page by its title ({title[:60]!r})"
     return ""
 
 
