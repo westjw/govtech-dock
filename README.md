@@ -222,6 +222,11 @@ honoured), never with the session's own fetch tools:
 - `/discover-ats` — work through the companies marked `unknown`/`html` with
   `scripts/discover_ats.py` and upgrade them to structured ATS entries
 
+Each command must be the text recorded for it in
+`scripts/approved_commands.json`: `scripts/selftest.py` fails a command that
+is edited, added or removed, printing the change, until a person has read the
+whole command again and recorded its new text there.
+
 ## Data model (`data/companies.json`)
 
 ```jsonc

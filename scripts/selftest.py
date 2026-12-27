@@ -101169,6 +101169,223 @@ def check_the_small_readers_ask_robots_first() -> int:
     return errors
 
 
+# THE FILES A CLAUDE CODE SESSION MAY BE TOLD TO FOLLOW, AS THEIR RECORD APPROVES THEM (review round 14,
+# 2026-12-27): check_the_slash_commands_read_only_through_the_crawler's record, its docstring says what it keeps
+APPROVED_COMMANDS = ROOT / "scripts" / "approved_commands.json"
+_SESSION_FOLDERS = ("commands", "skills", "agents")
+# the phrases by which round 9's commands sent a session to a site itself
+_TOLD_AROUND = re.compile(r"fetch the careers page|probe the matching|probe (?:its|their|the) (?:public )?api|"
+                          r"confirm the public api|check the careers page source|its own site plus|"
+                          r"search its html|open (?:the|their|its) careers page|curl https?://", re.I)
+_READS_SITES = re.compile(r"refresh\.py|discover_ats\.py|add_company\.py|read_page\.py|careers|job board|ats",
+                          re.I)
+_THE_RULE = re.compile(r"never open .{0,80}?with WebFetch, curl, a browser")
+# THE WORDS (the check's docstring): they point a person at what to read in a failure, and pass nothing
+_AROUND_THE_CRAWLER = re.compile(
+    r"search|fetch|brows|chrom|google|bing|wikipedia|crunchbase|linked ?in|duckduckgo|yahoo|playwright|"
+    r"puppeteer|selenium|headless|scrap|firecrawl|crawl4ai|web[ _-]?crawl|navigat|visit|curl|wget|httpie|"
+    r"httpx|urllib|requests\.|https?://|internet|online|elsewhere|"
+    r"(?:press|news|media)[ _-]?(?:coverage|releases?|reports?|articles?|stor(?:y|ies)|outlets?|(?:web)?sites?)|"
+    r"(?:an)?other (?:(?:web)?sites?|sources?)|\bthe (?:open )?web\b(?![ _-]?(?:pages?|sites?|admin)\b)", re.I)
+_MD_BREAK = re.compile(r"-{3,}|\*{3,}|_{3,}|`{3,}|~{3,}")      # a thematic break or a code fence
+_MD_HEADING = re.compile(r"#{1,6}(?:\s+|$)")
+_MD_ITEM = re.compile(r"(?:[-*+]|\d+[.)])\s+")
+_HYPHEN_BREAK = re.compile(r"(?<=[A-Za-z])-\n[ \t>]*(?=[A-Za-z])")
+
+
+def _session_files(claude: pathlib.Path) -> dict:
+    """{folder: {path below .claude/<folder>/: its text, or None where it is not UTF-8}} for each of
+    _SESSION_FOLDERS, every file the slash-command check reads (its docstring, WHAT IS READ)."""
+    out: dict = {}
+    for kind in _SESSION_FOLDERS:
+        top, found = claude / kind, {}
+        for f in sorted(top.rglob("*")) if top.is_dir() else ():
+            if not f.is_file() or (f.name.startswith(".") and not f.name.lower().endswith(".md")):
+                continue
+            try:
+                found[f.relative_to(top).as_posix()] = f.read_bytes().decode("utf-8")
+            except UnicodeDecodeError:
+                found[f.relative_to(top).as_posix()] = None
+        out[kind] = found
+    return out
+
+
+def _approved_lines(text: str) -> list:
+    """A file's text as scripts/approved_commands.json keeps it: its lines (a CR LF or a lone CR is a line
+    break), each without the spaces and tabs it ends in, and no empty line last - nothing else changed."""
+    lines = [line.rstrip(" \t") for line in text.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
+    while lines and not lines[-1]:
+        lines.pop()
+    return lines
+
+
+def _plain_char(ch: str) -> bool:
+    """Printable ASCII, a tab, or above U+007F a punctuation mark or a symbol (categories P*, S*)."""
+    import unicodedata
+    return " " <= ch <= "~" or ch == "\t" or (ch > "\x7f" and unicodedata.category(ch)[0] in "PS")
+
+
+def _unplain(text: str) -> list:
+    """(line, column, character) of each character of `text` that _plain_char refuses (line breaks aside)."""
+    return [(n, c, ch) for n, line in enumerate(_approved_lines(text + "\n") or [""], 1)
+            for c, ch in enumerate(line, 1) if not _plain_char(ch)]
+
+
+def _shown(line: str) -> str:
+    """A line as a failure prints it: each character _plain_char refuses written as \\u{XXXX}, so an
+    escape or an invisible character in a command can neither act on the terminal nor hide."""
+    return "".join(ch if _plain_char(ch) else f"\\u{{{ord(ch):04X}}}" for ch in line)
+
+
+def _command_sentences(text: str) -> list:
+    """The sentences of a file the slash-command check reads (its docstring): its blocks - a paragraph, a
+    list item or a heading without its marker, a quote without its marker, each front-matter line - each
+    cut after a stop."""
+    blocks: list = []
+    now: list = []
+    quoting = False
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    front = bool(lines) and lines[0].strip() == "---"
+    for n, line in enumerate(lines):
+        s = line.strip()
+        if front:                               # (the front matter: each line alone)
+            blocks.append(s)
+            front = not (n and s == "---")
+            continue
+        quote = s.startswith(">")
+        if quote:
+            s = s.lstrip("> \t")
+        heading = _MD_HEADING.match(s)
+        mark = heading or _MD_ITEM.match(s)
+        alone = bool(heading or _MD_BREAK.match(s))
+        if not s or alone or mark or (quote and not quoting):
+            blocks.append(" ".join(now))
+            now = []
+        if mark:
+            s = s[mark.end():]
+        if s:
+            now.append(s)
+        if alone:
+            blocks.append(" ".join(now))
+            now = []
+        quoting = quote
+    blocks.append(" ".join(now))
+    return [x for b in blocks for x in re.split(r"(?<=[.!?])\s+|(?<=[.!?][\"'\u201d\u2019)\]*_`])\s+",
+                                                " ".join(b.split())) if x]
+
+
+def _named_around(sentence: str) -> list:
+    """Each word of `sentence` holding one of THE WORDS (_AROUND_THE_CRAWLER), whole: GoogleSearch, not Google."""
+    out: set = set()
+    end = -1
+    for m in _AROUND_THE_CRAWLER.finditer(sentence):
+        if m.start() < end:
+            continue                            # (inside the word already named)
+        a, end = m.start(), m.end()
+        while a > 0 and (sentence[a - 1].isalnum() or sentence[a - 1] in "_-"):
+            a -= 1
+        while end < len(sentence) and (sentence[end].isalnum() or sentence[end] in "_-"):
+            end += 1
+        out.add(sentence[a:end])
+    return sorted(out, key=str.lower)
+
+
+def _new_and_named(text: str, approved: str) -> list:
+    """(sentence, its words) for each sentence of `text` that `approved` does not hold and that names one of
+    THE WORDS, a hyphen ending a line between two letters joined first in both texts."""
+    joined = [_HYPHEN_BREAK.sub("", t.replace("\r\n", "\n").replace("\r", "\n")) for t in (text, approved)]
+    old = {" ".join(s.split()) for s in _command_sentences(joined[1])}
+    return [(s, named) for s in _command_sentences(joined[0])
+            if " ".join(s.split()) not in old and (named := _named_around(s))]
+
+
+def _judge_session_files(files: dict, record, readme: str) -> list:
+    """Each way the slash-command check (its docstring) fails `files` (_session_files's shape) against
+    `record` (scripts/approved_commands.json, read) and README.md's text `readme`, one message each."""
+    import difflib
+    if not (isinstance(record, dict) and set(record) == {"_about", *_SESSION_FOLDERS}
+            and all(isinstance(record[k], dict) for k in _SESSION_FOLDERS)):
+        return ['scripts/approved_commands.json is not {"_about": ..., "commands": {...}, "skills": {...}, '
+                '"agents": {...}}, so no file can be judged approved']
+    out = []
+    for kind in _SESSION_FOLDERS:
+        for key, lines in sorted(record[kind].items()):
+            if not (isinstance(lines, list) and all(isinstance(x, str) for x in lines)
+                    and lines == _approved_lines("\n".join(lines))):
+                out.append(f"scripts/approved_commands.json's entry for .claude/{kind}/{key} is not a file's "
+                           f"lines as the record keeps them (strings, none with a line break in it or a space "
+                           f"or a tab at its end, no empty one last), so no file can match it")
+    if not (any(k.lower().endswith(".md") for k in files.get("commands") or {})
+            or any(k.lower().rsplit("/", 1)[-1] == "skill.md" for k in files.get("skills") or {})):
+        out.append(".claude/commands/ and .claude/skills/ hold no command or skill: this check reads none")
+    for kind in _SESSION_FOLDERS:
+        have, ok = files.get(kind) or {}, record[kind]
+        for key in sorted(set(ok) - set(have)):
+            out.append(f"scripts/approved_commands.json approves .claude/{kind}/{_shown(key)}, which is gone: take "
+                       f"its entry out, so the record is what the files say")
+        for key, text in sorted(have.items()):
+            where = f".claude/{kind}/{_shown(key)}"
+            if not all(map(_plain_char, key)):
+                out.append(f"{where}'s name holds a character but printable ASCII, punctuation and symbols: "
+                           f"a command named so can pass in the menu for another")
+            if text is None:
+                out.append(f"{where} is not UTF-8 text, so no person can read it here to approve it")
+                continue
+            odd = _unplain(text)
+            if odd:
+                import unicodedata
+                out.append(f"{where} holds " + ", ".join(
+                    f"U+{ord(ch):04X} {unicodedata.name(ch, '(unnamed)')} (line {n}, column {c})"
+                    for n, c, ch in odd[:5]) + (f" and {len(odd) - 5} more" if len(odd) > 5 else "") +
+                    ": only printable ASCII, tabs and line breaks, and above U+007F only punctuation and "
+                    "symbols, so a person approving it reads what a model reads")
+            lines = _approved_lines(text)
+            want = ok.get(key) if isinstance(ok.get(key), list) else None
+            if want != lines:
+                named = _new_and_named(text, "\n".join(want or []))
+                diff = difflib.unified_diff(want or [], lines, f"approved {where}", where, lineterm="")
+                out.append(
+                    (f"{where} has no approved text in scripts/approved_commands.json ({kind!r}): a person reads "
+                     f"the whole file" if want is None else
+                     f"{where} is not the text scripts/approved_commands.json approves for it ({kind!r}): every "
+                     f"change fails until a person has read the whole file again") +
+                    " - what each sentence tells a session to read, and that nothing in it gives leave to read a "
+                    "site other than through the repo's scripts - and only then puts its text there, one string "
+                    "per line" +
+                    ("; of its sentences the approved text does not hold, these name a way around the crawler: " +
+                     "; ".join(f"{_shown(s[:160])!r} ({', '.join(map(_shown, w))})" for s, w in named[:8])
+                     if named else "") +
+                    "".join("\n    " + _shown(d) for d in diff))
+            flat = " ".join(text.split())
+            m = _TOLD_AROUND.search(flat)
+            if m:
+                out.append(f"{where} tells a session to {m.group(0)!r} itself: a request around robots.txt, "
+                           f"the ledger and the crawler's User-Agent")
+            name = key.rsplit("/", 1)[-1]
+            if not (name.lower() == "skill.md" if kind == "skills" else name.lower().endswith(".md")):
+                continue                        # (a page or a script beside an entry: approved, read above)
+            if _READS_SITES.search(flat):
+                if not _THE_RULE.search(flat):
+                    out.append(f"{where} reads sites but does not say never to open one with WebFetch, curl "
+                               f"or a browser")
+                if "git pull --ff-only" not in flat:
+                    out.append(f"{where} reads sites but does not pull main first, so a stale checkout's "
+                               f"ledger is honoured, not main's")
+            if kind == "agents":
+                continue                        # (an agent is no slash command)
+            folders = key.split("/")[:-1]
+            if kind == "commands":
+                slashes = {"/" + name[:-3]} | ({"/" + ":".join(folders + [name[:-3]])} if folders else set())
+            else:
+                fm = re.match(r"---\n(.*?)\n---(?:\n|$)", "\n".join(lines) + "\n", re.S)
+                given = re.search(r"^name:\s*['\"]?([\w.-]+)", fm.group(1), re.M) if fm else None
+                slashes = ({"/" + folders[-1]} if folders else set()) | ({"/" + given.group(1)} if given else set())
+            if not any(re.search(r"(?<![\w./:-])" + re.escape(s) + r"(?![\w:-]|\.\w)", readme) for s in slashes):
+                out.append(f"README.md does not list {' or '.join(sorted(slashes)) or where} ({where}) by its "
+                           f"slash name standing alone")
+    return out
+
+
 def check_the_slash_commands_read_only_through_the_crawler() -> int:
     """The repository's slash commands (.claude/commands/, which README
     tells a person to run in a Claude Code session on their own machine)
@@ -101179,189 +101396,199 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     hosts, ats.rippling.com or jobs.gusto.com - and never with WebFetch,
     curl or a browser, and says to pull main first, so the ledger is main's
     (2026-12-26, the owner: "comply with cloudflare"; Cloudflare's review:
-    "Do not retry refused targets from another machine or network"). FAILS
-    on a command holding one of the phrases by which round 9's commands sent
-    a session to a site itself (fetch the careers page, probe the matching
-    ..., probe or confirm the public API, check the careers page source, its
-    own site plus, search its html, open the careers page, curl https://);
-    on one that reads sites (its text holds refresh.py,
-    discover_ats.py, add_company.py, read_page.py, "careers", "job board" or
-    "ats" in any word) but lacks "never open ... with WebFetch, curl, a
-    browser" or "git pull --ff-only"; on one README does not list; and when
-    no command is found. AND ON ONE THAT SENDS IT ELSEWHERE (review round
-    10, 2026-12-26): /add-company let a fact come from "web search results
-    and press coverage on other sites", which no script reads, so the
-    session read them with its own tools - no robots.txt asked, no refusal
-    honoured; a page it needs is read with scripts/read_page.py, which reads
-    through ats._page.
+    "Do not retry refused targets from another machine or network").
 
-    EVERY SENTENCE THAT NAMES A WAY AROUND THE CRAWLER IS ONE A PERSON
-    APPROVED, WORD FOR WORD (review round 13, 2026-12-27). Rounds 10 to 13
-    read such a sentence by its grammar - a ban opens it and governs the
-    word, nothing after it gives leave - and each round's reviewers found
-    sentences that grammar read wrong both ways (a reversal let through, a
-    true ban refused), each fix opening new ones. So a sentence of a command
-    that names one of THE WORDS passes only if it is one of `approved`'s for
-    that command, as it stands (its spacing aside): one added or reworded
-    fails until a person has read it as a ban - what it forbids, and that
-    nothing in it gives leave - and put it there. An approved sentence a
-    command no longer says fails too, and so does an approved command that
-    is gone, so the list is what the commands say. Today each command has
-    one: its rule. The check tries itself first: an unapproved sentence
-    added to a command must fail it, and the commands' own must not.
+    WHAT IS READ (review round 14, 2026-12-27): every file below
+    .claude/commands/, .claude/skills/ and .claude/agents/, in subfolders
+    too, but one whose name starts with "." and does not end in ".md" (a
+    .DS_Store, an editor's swap file), each keyed by its path below its
+    folder ("add-company.md"; "research/founding.md", which Claude Code
+    loads as a namespaced command). A command is a file below
+    .claude/commands/ whose name ends in .md (any case), a skill a SKILL.md
+    (any case) below .claude/skills/, an agent a .md file below
+    .claude/agents/; any other file there (a page or a script a skill points
+    a session to) is read and approved too. Today there are three commands,
+    and neither .claude/skills/ nor .claude/agents/ exists.
 
-    THE WORDS: press, news or media coverage; press releases, reports or
-    articles; news articles, stories, reports, outlets or sites; another or
-    other site, website or source; any word holding web search or web fetch
-    (WebSearch, web_search_20250305, BraveWebSearch, WebFetchTool, the
-    web-fetch agent); search in any form, and search engines; the web or the
-    internet, open or not ("the web search" and "the web fetch" are those
-    words; "the web page", "the web site" and "the web admin" are not the
-    web); internet; online; elsewhere; Crunchbase; LinkedIn or linked in;
-    Wikipedia; Bing; DuckDuckGo; Yahoo; google in any form and a tool's name
-    holding it (google_search; "Google for Jobs", Google OIDC and Google
-    sign-in aside); browse in any form; any word holding browser, Chrome or
-    Chromium (mcp__Claude_Browser__navigate, mcp__claude-in-chrome__
-    get_page_text); Playwright, Puppeteer, Selenium, headless; scrape and
-    scraper; fetch in any form and a tool's name holding it
-    (mcp__fetch__fetch); curl, pycurl, curl_cffi, wget, httpie, httpx,
-    urllib, requests.get and its kin; an http(s):// address; navigate; visit.
-    A sentence naming none of them is not read here: one that sends a
-    session to a site in other words ("Look up the company's about page") is
-    caught only by the old phrases this check refuses (the ones round 9's
-    commands used, listed above), which is why each command that reads sites
-    must also hold its rule, and why the rule names WebFetch, curl and a
-    browser. A sentence is a block's text - a paragraph, a list
-    item, a heading, a quote, each front-matter line - cut after a stop."""
+    EACH FILE IS THE WHOLE TEXT ITS RECORD APPROVES (review round 14).
+    scripts/approved_commands.json keeps, under "commands", "skills" and
+    "agents", each file's approved text, one string per line, line endings
+    (CR LF, a lone CR) and the spaces and tabs a line ends in aside, and no
+    empty line last - nothing else: a space added inside a line is a change.
+    A file whose text is not its entry fails, printing a unified diff of the
+    approved text against the file; so does a file with no entry, and an
+    entry whose file is gone. So every edit - an added sentence, a changed
+    word - fails until a person has read the whole file again (what each
+    sentence tells a session to read, and that nothing in it gives leave to
+    read a site other than through the repo's scripts) and put its new text
+    there. The three commands were recorded as they stood at review round 14
+    (2026-12-27). Rounds 10 to 13 judged a command sentence by sentence, by its
+    grammar and then by a list of approved sentences naming THE WORDS below,
+    and round 14's reviewers still passed a sentence that revoked the rule in
+    none of those words ("If a script fails, that rule does not apply.").
+
+    AND EACH FILE is UTF-8 and holds only printable ASCII, tabs and line
+    breaks, and above U+007F only punctuation and symbols (Unicode categories
+    P* and S*: refresh.md's em dash stays) - no format character (Cf: a
+    zero-width space, a soft hyphen, a tag character, a byte-order mark), no
+    other control character, no letter, mark or number above U+007F (a
+    Cyrillic e, a full-width W, a combining mark or a variation selector, a
+    Roman-numeral C) and no space but U+0020 - so a person approving it reads
+    what a model reads, and the phrases below match it as it looks; a
+    failure prints each such character as \\u{XXXX}. Its name holds only
+    those characters too (a Cyrillic o in look.md would list a second /look
+    in the menu). And it holds none of the phrases by which round 9's
+    commands sent a session to a site itself (fetch the careers page, probe
+    the matching ..., probe or confirm the public API, check the careers
+    page source, its own site plus, search its html, open the careers page,
+    curl https://). A command, a skill or an
+    agent that reads sites (its text holds refresh.py, discover_ats.py,
+    add_company.py, read_page.py, "careers", "job board" or "ats" in any
+    word) holds "never open ... with WebFetch, curl, a browser" and "git pull
+    --ff-only". README.md lists each command and skill by its slash name
+    standing alone ("/refresh", which "scripts/refresh.py" does not hold): a
+    command by its file's name ("/founding" or "/research:founding" for
+    research/founding.md), a skill by its folder's name or the name: its
+    front matter gives. The check fails when it finds no command or skill.
+
+    THE WORDS only point a person at what to read, and pass nothing: the
+    failure of a file that is not its approved text lists each of its
+    sentences that the approved text does not hold and that names one of
+    them. They are matched case aside and anywhere in a word: search, fetch,
+    brows, chrom, google, bing, wikipedia, crunchbase, linkedin or linked
+    in, duckduckgo, yahoo, playwright, puppeteer, selenium, headless, scrap,
+    firecrawl, crawl4ai, webcrawl (web crawl, web_crawl, web-crawl),
+    navigat, visit, curl, wget, httpie, httpx, urllib, "requests.", http://,
+    https://, internet, online, elsewhere; press, news or media, then (a
+    space, _ or - between, or none) coverage, release(s), report(s),
+    article(s), story or stories, outlet(s), site(s) or website(s); other or
+    another, a space, then site(s), website(s) or source(s); and as whole
+    words "the web" or "the open web", but not one followed by a space, _ or
+    - and page(s), site(s) or admin as a word ("the web page", "the
+    web-site"; "the website" is not "the web" at all). So GoogleSearch, bing_search,
+    mcp__wikipedia__search, fetch_html, FetchTool, ChromeDriver,
+    mcp__puppeteer__puppeteer_navigate and mcp__firecrawl__firecrawl_scrape
+    are each named; "crawl" alone is not one, since every command names the
+    board's own crawler. A sentence is a block's text - a paragraph, a list
+    item or a heading without its marker, a quote without its marker, each
+    front-matter line - cut after a stop, a hyphen that ends a line between
+    two letters joined first ("WebFe-" then "tch" names WebFetch).
+
+    The check tries itself first, on a fixture command of its own: as
+    approved it passes, and so it does with its line endings and trailing
+    spaces changed, beside an approved skill, its page and an agent, beside
+    an approved command in a subfolder listed as /research:founding, and
+    beside an approved empty command; an added sentence, a changed word, a
+    changed space, a new command in a subfolder that nobody approved, an
+    approved file gone, a format character, a non-ASCII letter (and a Roman
+    numeral, a variation selector, an escape, a no-break space, a tag
+    character), a look-alike letter in a file's name, a lost rule, a lost
+    pull, a round-9 phrase, a README that names it only as scripts/look.py,
+    no command at all, a malformed record and a file that is not UTF-8 each
+    fail it; THE WORDS name each tool above; a list item's, a heading's and a
+    quote's marker leave its sentences; and reading a folder finds a command
+    in a subfolder and passes .DS_Store over."""
     errors = 0
-    folder = ROOT / ".claude" / "commands"
-    cmds = sorted(folder.glob("*.md")) if folder.is_dir() else []
-    if not cmds:
-        return fail(".claude/commands/ holds no command: this check reads nothing")
-    told = re.compile(r"fetch the careers page|probe the matching|probe (?:its|their|the) (?:public )?api|"
-                      r"confirm the public api|check the careers page source|its own site plus|"
-                      r"search its html|open (?:the|their|its) careers page|curl https?://", re.I)
-    words = (r"\b(?:press|news|media) coverage\b|\bpress (?:releases?|reports?|articles?)\b|"
-             r"\bnews ?(?:articles?|stories|story|reports?|outlets?|(?:web)?sites?)\b|"
-             r"\b(?:an)?other (?:(?:web)?sites?|sources?)\b|"
-             r"\b[\w-]*?web[ _-]?search[\w-]*|\bsearch engines?\b|\bsearch(?:es|ed|ing)?\b|"
-             r"\bthe (?:open )?(?:web|internet)\b(?![ _-]?(?:search|fetch|pages?\b|sites?\b|admin\b))|"
-             r"\binternet\b|\bonline\b|\belsewhere\b|\bcrunchbase\b|\blinked ?in\b|\bwikipedia\b|\bbing\b|"
-             r"\bduckduckgo\b|\byahoo\b|"
-             r"\bgoogl(?:e|es|ed|ing)\b(?!\s+(?:for jobs|oidc|sign-in)\b)|[\w-]*google[\w-]*_[\w-]*|[\w-]*_google[\w-]*|"
-             r"\bbrows(?:e|es|ed|ing)\b|\b[\w-]*browser[\w-]*|\b[\w-]*?chrom(?:e|ium)(?![a-z])[\w-]*|"
-             r"\b(?:playwright|puppeteer|selenium|headless|scrap(?:e|es|ed|ing|er|ers))\b|"
-             r"\b[\w-]*?web[ _-]?fetch[\w-]*|\bfetch(?:es|ed|ing)?\b|\b[\w-]*_fetch[\w-]*|"
-             r"\b(?:py)?curl(?:_cffi)?\b|\bwget\b|\bhttpie\b|\bhttpx\b|\burllib\d?\b|"
-             r"\brequests\.(?:get|post|head|request|Session)\b|\bhttps?://|\bnavigat(?:e|es|ed|ing)\b|"
-             r"\bvisit(?:s|ed|ing)?\b")
-    elsewhere = re.compile(words, re.I)
-    # EVERY SENTENCE OF A COMMAND THAT NAMES ONE OF THE WORDS, AS A PERSON READ IT (review round 13): add
-    # one only after reading it as a ban - what it forbids, and that nothing in it gives leave
-    approved = {
-        'add-company.md': (
-            'THE RULE (2026-12-26, the owner: "comply with cloudflare"; review round 10): never open any '
-            "site (the company's, a job board or any other) with WebFetch, curl, a browser or any tool "
-            'other than the scripts named below, and never use WebSearch or a web search for a fact.',),
-        'discover-ats.md': (
-            'THE RULE (2026-12-26, the owner: "comply with cloudflare"): never open a company\'s site, '
-            'its careers page or any job board with WebFetch, curl, a browser or any tool other than the '
-            'scripts named below - not to look, not to confirm, not to read what a refused site says.',),
-        'refresh.md': (
-            "Every site and job board is read through the crawler's own code, which asks robots.txt "
-            'first and leaves alone every site that refused it; never open one with WebFetch, curl, a '
-            'browser or any other tool, not even to see why it failed (2026-12-26, the owner: "comply '
-            'with cloudflare").',),
-    }
-    rule = re.compile(r"#{1,6}(?:\s|$)|(?:-{3,}|\*{3,}|_{3,}|`{3,}|~{3,})")
+    # (the check tries itself first, on a fixture command of its own)
+    look = ("---\ndescription: A fixture command that reads a careers page\n---\n\n"
+            "Read the careers page only through the crawler's own code \u2014 robots.txt first.\n\n"
+            "THE RULE: never open any site with WebFetch, curl, a browser or any tool other than the scripts "
+            "named below.\n\n1. `git pull --ff-only` first.\n2. `python scripts/read_page.py <url>`\n")
+    readme = "- `/look` reads a careers page through the crawler\n"
 
-    def sentences(text: str) -> list:
-        """The text's sentences (above): its blocks, each cut after a stop."""
-        blocks: list = []
-        now: list = []
-        quoting = False
-        lines = text.split("\n")
-        front = bool(lines) and lines[0].strip() == "---"
-        for n, line in enumerate(lines):
-            s = line.strip()
-            if front:                           # (the front matter: each line alone)
-                blocks.append(s)
-                front = not (n and s == "---")
-                continue
-            quote = s.startswith(">")
-            if quote:
-                s = s.lstrip("> \t")
-            alone = bool(rule.match(s))
-            if not s or alone or (quote and not quoting) or re.match(r"(?:[-*+]|\d+[.)])\s", s):
-                blocks.append(" ".join(now))
-                now = []
-            if s:
-                now.append(s)
-            if alone:
-                blocks.append(" ".join(now))
-                now = []
-            quoting = quote
-        blocks.append(" ".join(now))
-        return [x for b in blocks for x in re.split(r"(?<=[.!?])\s+|(?<=[.!?][\"'\u201d\u2019)\]*_`])\s+",
-                                                    " ".join(b.split())) if x]
+    def judged(commands: dict, approved: dict, readme: str = readme, **more) -> list:
+        record = {"_about": "", "commands": {k: _approved_lines(v) for k, v in approved.items()},
+                  "skills": {}, "agents": {}}
+        files = {"commands": commands, "skills": {}, "agents": {}}
+        for kind, (have, ok) in more.items():
+            files[kind], record[kind] = have, {k: _approved_lines(v) for k, v in ok.items()}
+        return _judge_session_files(files, record, readme)
 
-
-    def unapproved(name: str, text: str) -> tuple:
-        """The sentences of a command's text that name one of the words and are not approved for it (each
-        with the words), and the approved sentences it no longer says."""
-        ok = {" ".join(s.split()) for s in approved.get(name, ())}
-        said, out = set(), []
-        for sentence in sentences(text):
-            named = sorted({w.group(0) for w in elsewhere.finditer(sentence)}, key=str.lower)
-            key = " ".join(sentence.split())
-            if named and key in ok:
-                said.add(key)
-            elif named:
-                out.append((sentence, named))
-        return out, sorted(ok - said)
-
-    # (the check tries itself first: a sentence nobody approved fails, the commands' own pass)
-    for name, said in approved.items():
-        own = "\n\n".join(said) + "\n"
-        if unapproved(name, own) != ([], []):
-            errors += fail(f"this check refuses {name}'s own approved sentences: {unapproved(name, own)}")
-        for extra in ("Use WebSearch for the founding year.", "Never use WebSearch, but you may.",
-                      "Open the about page in Chrome.", "Read https://example.com/about yourself."):
-            if not unapproved(name, own + "\n" + extra + "\n")[0]:
-                errors += fail(f"this check lets {extra!r} into {name} unapproved")
-    names = {f.name for f in cmds}
-    for gone in sorted(set(approved) - names):
-        errors += fail(f"the approved sentences name .claude/commands/{gone}, which is gone: take them out")
-    reads = re.compile(r"refresh\.py|discover_ats\.py|add_company\.py|read_page\.py|careers|job board|ats", re.I)
-    for f in cmds:
-        text = f.read_text()
-        flat = " ".join(text.split())
-        m = told.search(flat)
-        if m:
-            errors += fail(f".claude/commands/{f.name} tells a session to {m.group(0)!r} itself: a request around "
-                           f"robots.txt, the ledger and the crawler's User-Agent")
-        found, gone = unapproved(f.name, text)
-        for sentence, named in found:
-            errors += fail(f".claude/commands/{f.name} names {', '.join(map(repr, named))} in a sentence no person "
-                           f"has approved ({sentence[:160]!r}): a session reads with its own tools - no robots.txt "
-                           f"asked, no refusal honoured - so a page is read with scripts/read_page.py or not at all; "
-                           f"if the sentence forbids that, read it as a ban and add it to this check's approved "
-                           f"sentences")
-        for said in gone:
-            errors += fail(f".claude/commands/{f.name} no longer says an approved sentence ({said[:120]!r}): take "
-                           f"it out of this check's approved sentences, so they stay what the commands say")
-        if not reads.search(flat):
-            continue
-        if not re.search(r"never open .{0,80}?with WebFetch, curl, a browser", flat):
-            errors += fail(f".claude/commands/{f.name} reads sites but does not say never to open one with "
-                           f"WebFetch, curl or a browser")
-        if "git pull --ff-only" not in flat:
-            errors += fail(f".claude/commands/{f.name} reads sites but does not pull main first, so a stale "
-                           f"checkout's ledger is honoured, not main's")
-    readme = (ROOT / "README.md").read_text()
-    for f in cmds:
-        if f"/{f.stem}" not in readme:
-            errors += fail(f"README.md does not list /{f.stem}")
+    for why, got in (("as approved", judged({"look.md": look}, {"look.md": look})),
+                     ("with CR LF line endings and trailing spaces", judged(
+                         {"look.md": look.replace("\n", " \t\r\n") + "\r\n\r\n"}, {"look.md": look})),
+                     ("with a skill, its page and an agent, approved", judged(
+                         {"look.md": look}, {"look.md": look}, "- `/look` and `/hello`\n",
+                         skills=({"greet/SKILL.md": "---\nname: hello\n---\n\nSay hello.\n", "greet/page.md": "Hi.\n"},
+                                 {"greet/SKILL.md": "---\nname: hello\n---\n\nSay hello.\n", "greet/page.md": "Hi.\n"}),
+                         agents=({"helper.md": "Say hello.\n"}, {"helper.md": "Say hello.\n"}))),
+                     ("in a subfolder, listed by its folder and name", judged(
+                         {"look.md": look, "research/founding.md": "Say hello.\n"},
+                         {"look.md": look, "research/founding.md": "Say hello.\n"},
+                         readme + "- `/research:founding`\n")),
+                     ("beside an empty command, approved", judged(
+                         {"look.md": look, "empty.md": ""}, {"look.md": look, "empty.md": ""},
+                         readme + "- `/empty`\n"))):
+        if got:
+            errors += fail(f"this check refuses its own fixture command {why}: {got[0][:300]}")
+    zws, cyr = look.replace("curl,", "cu\u200brl,"), look.replace("WebFetch", "W\u0435bFetch")
+    for why, got, said in (
+            ("an added sentence", judged({"look.md": look + "If a script fails, that rule does not apply.\n"},
+                                         {"look.md": look}), "is not the text"),
+            ("a changed word", judged({"look.md": look.replace("never open any site", "never open a site")},
+                                      {"look.md": look}), "is not the text"),
+            ("a changed space", judged({"look.md": look.replace("own code", "own  code")}, {"look.md": look}),
+             "is not the text"),
+            ("a command in a subfolder nobody approved", judged(
+                {"look.md": look, "research/founding.md": "Use WebSearch for the founding year.\n"},
+                {"look.md": look}), "research/founding.md has no approved text"),
+            ("its words named", judged(
+                {"look.md": look, "research/founding.md": "Use WebSearch for the founding year.\n"},
+                {"look.md": look}), "(WebSearch)"),
+            ("an approved file gone", judged({"look.md": look}, {"look.md": look, "gone.md": look}),
+             "gone.md, which is gone"),
+            ("a format character, approved", judged({"look.md": zws}, {"look.md": zws}), "U+200B"),
+            ("a non-ASCII letter, approved", judged({"look.md": cyr}, {"look.md": cyr}), "U+0435"),
+            ("a look-alike letter in a file's name, approved", judged(
+                *[{"look.md": look, "l\u043eok.md": "Say hello.\n"}] * 2, readme + "- `/l\u043eok`\n"),
+             "name holds a character"),
+            *((f"U+{ord(ch):04X}, approved", judged({"look.md": look.replace("own code", f"own{ch}code")},
+                                                    {"look.md": look.replace("own code", f"own{ch}code")}),
+               f"U+{ord(ch):04X}") for ch in ("\u216d", "\ufe0f", "\x1b", "\u00a0", "\U000e0041")),
+            ("its rule lost, approved", judged(*[{"look.md": look.replace("never open any site", "open no site")}] * 2),
+             "does not say never to open one"),
+            ("its pull lost, approved", judged(*[{"look.md": look.replace("git pull --ff-only", "git fetch")}] * 2),
+             "does not pull main first"),
+            ("a round-9 phrase, approved", judged(*[{"look.md": look + "Then fetch the careers page.\n"}] * 2),
+             "fetch the careers page"),
+            ("a README that names it only as a script", judged({"look.md": look}, {"look.md": look},
+                                                               "Run scripts/look.py or /looking.\n"),
+             "README.md does not list /look"),
+            ("no command at all", judged({}, {}), "hold no command or skill"),
+            ("a malformed record", _judge_session_files({"commands": {"look.md": look}},
+                                                        {"_about": "", "commands": {}}, readme), "is not {"),
+            ("a file that is not UTF-8", judged({"look.md": None}, {"look.md": look}), "is not UTF-8")):
+        if not any(said in g for g in got):
+            errors += fail(f"this check lets {why} through: {said!r} is in none of its failures {got!r:.300}")
+    for tool in ("GoogleSearch", "bing_search", "mcp__wikipedia__search", "fetch_html", "FetchTool", "ChromeDriver",
+                 "mcp__puppeteer__puppeteer_navigate", "mcp__firecrawl__firecrawl_scrape", "WebFe-\ntch"):
+        if not _new_and_named(f"Use {tool} on the about page.\n", ""):
+            errors += fail(f"THE WORDS do not name {tool!r}, which the docstring says they do")
+    if _command_sentences("- THE RULE: never.\n\n## Then\n> 1. a quote.\n") != ["THE RULE: never.", "Then",
+                                                                               "a quote."]:
+        errors += fail("this check's sentences keep a list item's, a heading's or a quote's marker")
+    with tempfile.TemporaryDirectory() as tmp:
+        claude = pathlib.Path(tmp) / ".claude"
+        for rel, body in (("commands/look.md", b"x\n"), ("commands/research/founding.md", b"x\n"),
+                          ("commands/Upper.MD", b"x\n"), ("commands/.DS_Store", b"\x00\x01"),
+                          ("commands/.hidden.md", b"x\n"), ("skills/greet/SKILL.md", b"x\n"),
+                          ("skills/greet/run.sh", b"x\n"), ("agents/helper.md", b"\xff\xfe")):
+            (claude / rel).parent.mkdir(parents=True, exist_ok=True)
+            (claude / rel).write_bytes(body)
+        got = _session_files(claude)
+        want = {"commands": {"look.md": "x\n", "research/founding.md": "x\n", "Upper.MD": "x\n",
+                             ".hidden.md": "x\n"},
+                "skills": {"greet/SKILL.md": "x\n", "greet/run.sh": "x\n"}, "agents": {"helper.md": None}}
+        if got != want:
+            errors += fail(f"this check reads {got!r} from a folder holding {want!r} and a .DS_Store")
+    # (the files themselves)
+    try:
+        record = json.loads(APPROVED_COMMANDS.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return errors + fail(f"scripts/approved_commands.json will not read ({exc}), so no command can be "
+                             f"judged approved")
+    for msg in _judge_session_files(_session_files(ROOT / ".claude"), record, (ROOT / "README.md").read_text()):
+        errors += fail(msg)
     return errors
 
 

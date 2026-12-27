@@ -1100,10 +1100,19 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     browser, nor to take a fact from WebSearch, a web search or press coverage
     (review round 10: /add-company had let facts come from "web search results
     and press coverage on other sites"), and each starts with `git pull
-    --ff-only` (`check_the_slash_commands_read_only_through_the_crawler`;
-    since review round 13 a sentence naming a search, a fetch tool, a
-    browser, press coverage or another site passes only if it is one a
-    person approved word for word, its `approved` list). A board sweep's
+    --ff-only` (`check_the_slash_commands_read_only_through_the_crawler`).
+    SINCE REVIEW ROUND 14 (2026-12-27) EACH IS THE WHOLE TEXT ITS RECORD
+    APPROVES: every file below `.claude/commands/` (in subfolders too, a
+    namespaced command), `.claude/skills/` and `.claude/agents/` must be the
+    text `scripts/approved_commands.json` keeps for it (the three commands
+    recorded as they stood that day), line endings and the spaces and tabs a
+    line ends in aside, so an edit, a new file or a removed one fails,
+    printing a diff, until a person has read the whole file again and put its
+    new text there (round 13's approved sentences let a sentence
+    naming no tool revoke the rule: "If a script fails, that rule does not
+    apply."); none holds a format character (a zero-width space) or a
+    letter, mark or number above U+007F; README lists each command and skill
+    by its slash name standing alone. A board sweep's
     machines run one at a time and each folds in the earlier machines'
     refusals before it reads (`--seed-job`), failing closed. /crawler states
     those 20 hours. After them a later GitHub job may ask once more the same
