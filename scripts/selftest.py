@@ -143705,8 +143705,9 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     them on, and which refusals reach main late or never; that a hand run off
     GitHub reads refusals_ledger.KEEP_DAYS ("14 days", the one number of days)
     of the ledger, main's as its copy last fetched it, and the board's records
-    (ats._seed_refusals, pinned), and sends nothing to Workday, ats.rippling.com
-    or jobs.gusto.com (ats.mac_refused, pinned); that the desk's capture takes
+    (ats._seed_refusals, pinned), and sends nothing to Workday's job-board hosts
+    (*.myworkdayjobs.com, *.myworkdaysite.com), ats.rippling.com or jobs.gusto.com
+    (ats.mac_refused, pinned); that the desk's capture takes
     no refused site's page; that a refused board shows as not read, never as no
     jobs; that the browser opens an address only after a plain walk came back
     unrefused, filters the requests its route sees, drops those to a refused or
@@ -143720,9 +143721,31 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     the old "one known exception" is refused); and both User-Agents exactly as
     the code sends them. It may
     not keep the old wording that promised more (refused below), nor name the
-    Mac as a way in. The catalogue (and so docs/PLATFORMS.md) may not call a
-    feed exempt from robots.txt or say the Mac reads Workday, and the role
-    review's summary may not send the owner to another machine. What the code
+    Mac as a way in. Since 2026-12-27 (review round 12, "comply with
+    cloudflare") it must also say: each robots.txt redirect hop's address is
+    given to ats.plain_address first (robots._ask), one it refuses sent nothing
+    and no answer; a name in another script and its xn-- form are one site
+    (ats.refusal_key); before the browser is given a document, a frame or a
+    data answer, its headers and, where it says it is HTML, its first
+    ats.CHALLENGE_SNIFF bytes ("64 KB", pinned) are read for a challenge and a
+    challenge title (render_fetch._looks_into, _looked_at, title_challenge_in:
+    a title that does not end within those bytes is not read), any other answer
+    is handed over as it came and a challenge in its headers refuses the host
+    for later requests, and a challenge known only once drawn (challenged()) is
+    found after the page's scripts ran; and of the desk, that Blocked boards and
+    Blocked sources show addresses unlinked, that a pasted board from a refused
+    site is neither proposed nor added and none pasted is added for a held
+    company, that an address spelt oddly is held as not plain and each host is
+    asked as a browser sends it (admin._desk_reading), and that an agent's year
+    or location is not kept for a held company or from a refused site
+    (proposal_rulings._accept_fact). The README says the same, and its caveat
+    takes a founding year from the owner or one page read through read_page.py,
+    never a web search. CLAUDE.md's Common tasks send a session to /add-company
+    and /discover-ats, never to fetch a page or a board's API by hand. The
+    catalogue (and so docs/PLATFORMS.md) may not call a feed exempt from
+    robots.txt, say the Mac reads Workday, or say a hand run sends nothing to
+    any Workday host (ats.mac_refused names the job-board hosts alone), and the
+    role review's summary may not send the owner to another machine. What the code
     does is pinned beside this, in check_the_crawler_asks_robots_before_every_request
     and the checks the page's own comment names."""
     import brand
@@ -143765,12 +143788,21 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "a robots.txt 429 is held, then asked once more, and a 429 again refuses"),
             ("A server error (5xx), any other answer, or no answer at all keeps the crawler off the site until a "
              "later ask is answered otherwise", "a robots.txt 5xx, any other answer or none keeps out"),
-            ("A redirect of robots.txt is followed one hop at a time, at most ten hops, each at that site's own "
-             "pace and never to a site that has refused the crawler",
-             "robots.txt's redirects are walked hop by hop (robots._ask, MAX_REDIRECTS)"),
+            # (review round 12: each hop's address goes to ats.plain_address first, and one it refuses is
+            # sent nothing and is no answer - kept out, not kept)
+            ("A redirect of robots.txt is followed one hop at a time, at most ten hops. Each hop's address is "
+             "checked first: one not written plainly (a backslash or an @ in its host part, a control character, "
+             "a path that climbs) is sent nothing and counts as no answer, which keeps the crawler off the site "
+             "whose robots.txt it was until a later ask is answered otherwise; any other hop is asked at that "
+             "site's own pace, and never of a site that has refused the crawler",
+             "robots.txt's redirects are walked hop by hop, each hop's address given to ats.plain_address "
+             "before its gate (robots._ask, MAX_REDIRECTS; _rules' network answer, TTL_NETWORK 0)"),
+            # (review round 11: a name in another script is keyed by its A-label, idna.encode(host, uts46=True))
             ("A site, to the crawler, is a host name. www.example.com and example.com are one site, by http or "
-             "https and at any port; a different host name, such as jobs.example.com, is a different site, and a "
-             "refusal from one does not cover the other", "a site is a host name (ats.refusal_key)"),
+             "https and at any port, and so are a name written in another script and its xn-- form "
+             "(bücher.example.com and xn--bcher-kva.example.com); a different host name, such as "
+             "jobs.example.com, is a different site, and a refusal from one does not cover the other",
+             "a site is a host name, its U-label and A-label one (ats.refusal_key)"),
             ("It paces its plain requests (all but the headless browser's, below): each crawling program starts "
              "its requests to one site at least half a second apart, longer where a site's 429 has asked for it "
              "(below) and 30 seconds apart on Jobvite's feed host, and the boards Workday hosts share one pace",
@@ -143856,16 +143888,32 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "robots.txt of every host name you serve", "robots.txt is asked per origin (robots.verdict's cache)"),
             ("OpenStreetMap's public geocoder (Nominatim), only when a person runs that program by hand",
              "the geocoder the crawler's code asks (geocode_cities.py)"),
+            # (review round 12: Blocked sources is unlinked too, the Ask box proposes no board from a refused
+            # site, and Set board and Add board ask the company with own=True)
             ("The board does not take a refused site's pages from a person's browser instead. The work lists its "
              "admin desk hands its capture extension, and its list of careers pages to check by hand, leave such "
-             "sites out, and its list of blocked sites shows their addresses without links. Its page capture, by "
-             "which a person saves a page from their own browser, refuses a page from such a site, or for a "
-             "company whose site refused the crawler, and keeps nothing of it; a job board pasted at the desk "
-             "from such a site is not added; and when the crawler's record of the sites that refused it cannot "
-             "be read, those lists offer no site and the desk takes no page or board",
-             "the desk takes no refused page or board from a person and lists none for one to check "
-             "(admin.act_worklist, admin.q_scrub, RENDER.blocked, page_belt.act_board, act_capture, "
-             "admin.DESK_UNREAD)"),
+             "sites out, and its lists of blocked sites, and of blocked sources (sites it would cite that turned "
+             "its readers away), show their addresses without links",
+             "the desk lists no refused site for a person to open (admin.act_worklist, admin.q_scrub, "
+             "RENDER.blocked, RENDER.sources)"),
+            ("Its page capture, by which a person saves a page from their own browser, refuses a page from such a "
+             "site, or for a company whose site refused the crawler, and keeps nothing of it",
+             "a capture from a refused site, or for a held company, is refused (act_capture)"),
+            ("a job board pasted at the desk from such a site is neither proposed nor added, and none pasted "
+             "there is added for such a company",
+             "a pasted board is asked before it is proposed or wired, and wired for no held company "
+             "(admin._ask_probe, act_verify_board, act_set_board and page_belt.act_board with own=True)"),
+            ("and when the crawler's record of the sites that refused it cannot be read, those lists offer no "
+             "site and the desk takes no page or board", "records that will not read hold the desk "
+             "(admin.DESK_UNREAD)"),
+            # (review rounds 10 and 11: an address is read as a browser reads it, and one spelt so a browser
+            # could open another host is held as not written plainly)
+            ("Where the desk checks an address against those sites, it holds back, as not typed plainly, an "
+             "address with the wrong slashes after its http: or https:, with a backslash, an @ or a [ in its "
+             "host part, or with dots from other scripts or invisible characters in its host name, written out "
+             "or percent-encoded, and it checks each site name in the form a browser sends it as well",
+             "the desk reads an address as a browser does and holds an odd spelling (admin._desk_reading, "
+             "DESK_UNPLAIN_WHY)"),
             # (review rounds 8 and 9: what the desk holds back of a person's typing, and what it does not)
             ("A job sent in through the board, by anyone or by the company itself, is not read from the "
              "company's site: it is refused when its own link is on such a site, when the company is in that "
@@ -143882,6 +143930,11 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "a founding year for a held company, or with an address on a refused site as its source, is not "
              "kept (admin.act_set_founded, act_patch, page_belt.act_founded, desk_source_addresses, "
              "founded_split, QUEUES['founded'])"),
+            # (review round 11: an agent's year or location asks the company, own=True, and the quote's url)
+            ("a founding year or location an agent proposed is not kept either when a person accepts it at the "
+             "desk for such a company, or when it was quoted from such a site",
+             "an agent's founding year or location is not kept for a held company or from a refused site "
+             "(proposal_rulings._accept_fact)"),
             ("a note the capture extension brings back from such a site, or for such a company, is neither "
              "taken nor applied", "a task note from a refused site is refused (admin.act_task_note, "
              "apply_task_notes.held_back)"),
@@ -143933,14 +143986,27 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "sends itself, reach a site",
              "the browser reaches no site by itself (render_fetch.launch_args at every launch, 2026-12-26)"),
             ("A 401 or 403 to any request it makes, other than for an image, a sound or video, or a font, is a "
-             "refusal like any other, and so is a challenge it recognises: one the answer's headers announce "
-             "(Cloudflare's, AWS WAF's or SiteGround's) on any request at all, an image, a sound or video, or a "
-             "font included, and any other on the page, one of its frames, or a data request answered with a web "
-             "page, which the browser is then never given, so the challenge's own scripts do not run",
-             "a browser's bare 401/403 on anything but render_fetch.PASSIVE_KINDS refuses the host, a header "
-             "challenge on any request (note_refusal), and a challenge pass_through recognises before the "
-             "browser is given it"),
-            ("a 429 stops that page's requests to that site and holds the site as above",
+             "refusal like any other, and so is a challenge the answer's headers announce (Cloudflare's, AWS "
+             "WAF's or SiteGround's) on any request at all, an image, a sound or video, or a font included",
+             "a browser's bare 401/403 on anything but render_fetch.PASSIVE_KINDS refuses the host, and a header "
+             "challenge on any request (note_refusal)"),
+            # (review round 12: what the route reads before the browser has an answer, and which title)
+            ("Before the browser is given the page, one of its frames, or the answer to a data request (an XHR "
+             "or a fetch), the crawler reads that answer's headers for a challenge, and, where the answer says it "
+             "is a web page, its first 64 KB for a known challenge page's markings and for a known challenge's "
+             "title as the answer's first title, where that title ends within those 64 KB; such a challenge is a "
+             "refusal and is never given to the browser, so its scripts do not run",
+             "pass_through reads a document's, a frame's and a data answer's status and headers, and a markup "
+             "one's first ats.CHALLENGE_SNIFF bytes, for robots.challenge and title_challenge_in before the "
+             "browser has it (_looks_into, _looked_at)"),
+            ("The answer to any other request, a script, a style sheet, an image, a sound or video or a font "
+             "among them, is handed to the browser as it came; where its headers announce a challenge, the site "
+             "is refused for every later request",
+             "_looks_into reads nothing of a script, stylesheet, image, media or font; note_refusal refuses the "
+             "host on a challenge in its headers"),
+            ("A challenge known only by the title a page shows once it is drawn is a refusal too, found only "
+             "after the page's own scripts ran", "the drawn page's title (challenged(), challenge_seen())"),
+            ("A 429 stops that page's requests to that site and holds the site as above",
              "a browser's 429 stops the page and holds ats's gate (render_fetch.hold_browser_429)"),
             ("every one of its readers identifies as Chrome with the same name and link added, exactly",
              "every browser reader sends render_fetch.UA"),
@@ -143998,7 +144064,16 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 r"no job board of such a company",
                 # (review round 11: a source is asked of the addresses it gives, and a site named in free
                 # words - "G2" - gives none, so a year read there is kept)
-                r"named as where it was read"):
+                r"named as where it was read",
+                # (review round 12: a script, style sheet, image, sound or video, or font is handed over as it
+                # came, so "never given" said of every challenge was wider than the code; a pasted board is
+                # neither proposed nor added, and none for a held company; robots.txt's hops are checked plain
+                # first; a site's two spellings are one; Blocked sources is unlinked too)
+                r"which the browser is then never given",
+                r"a job board pasted at the desk from such a site is not added",
+                r"at most ten hops, each at that site's own pace",
+                r"by http or https and at any port; a different host name",
+                r"its list of blocked sites shows their addresses without links"):
         if re.search(bad, prose):
             errors += fail(f"/crawler says {bad!r}: the crawler asks before every request and tries no other door")
     # (the page's own comment says what the code keeps too: the browser waits out the one probe now)
@@ -144172,8 +144247,10 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
         if e.get("status") == "read" and re.search(r"\bexempt\b|^Not asked|reader does not ask", said):
             errors += fail(f"data/platforms.json: {kind}'s robots.txt line says the reader does not ask")
     blob = json.dumps(cat)
+    # (review round 12: ats.mac_refused refuses Workday's job-board hosts, *.myworkdayjobs.com and
+    # *.myworkdaysite.com, while PAUSED holds - not every host Workday runs)
     for bad in ("Read from the owner's Mac (his ruling", "exempt under the owner's ruling of 2026-10-09",
-                "which asks none)"):
+                "which asks none)", "sends nothing to any Workday host"):
         if bad in blob or bad.replace("_", "\\_") in doc or bad in doc:
             errors += fail(f"data/platforms.json or docs/PLATFORMS.md still says {bad!r}")
     if "pause the mac workday read until we are authorized" not in doc:
@@ -144207,7 +144284,42 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                        "checked only against the company's own addresses)",
                        "the Founding year tab and the company view send no source"),
                       ("the daily run applies the founding years sent from the phone admin without asking it "
-                       "either", "apply_web_rulings.apply_founded asks nothing (CLAUDE.md R2, Known gaps)")):
+                       "either", "apply_web_rulings.apply_founded asks nothing (CLAUDE.md R2, Known gaps)"),
+                      # (review round 12: the README says what /crawler says of a host's two spellings, the
+                      # browser's challenges, the desk's board doors, odd spellings and agents' facts, and
+                      # where a founding year comes from now)
+                      ("A host is its name: the www twin, http, a port, and a name in another script and its "
+                       "`xn--` form are the same host", "a host's U-label and A-label are one (ats.refusal_key)"),
+                      ("a challenge the answer's headers announce (Cloudflare's, AWS WAF's, SiteGround's) on any "
+                       "request, images, media and fonts included", "a header challenge refuses on any request "
+                       "(note_refusal)"),
+                      ("The page, a frame and an XHR's or fetch's answer are read before the browser is given "
+                       "them - the headers, and where the answer says it is HTML its first 64 KB, for a known "
+                       "challenge page or a challenge title as its first title, where that title ends within those "
+                       "64 KB - and such a challenge is never given to the browser",
+                       "the route's read before the browser has an answer (_looks_into, _looked_at, "
+                       "title_challenge_in)"),
+                      ("any other answer (a script, a style sheet, an image, media, a font) is handed over as it "
+                       "came, a challenge in its headers refusing the host for every later request",
+                       "any other kind is handed over as it came (_looks_into: None)"),
+                      ("a challenge title seen only once the page is drawn refuses it too, after the page's "
+                       "scripts ran", "challenged(), challenge_seen()"),
+                      ("Blocked boards and Blocked sources show such sites' addresses without a link",
+                       "RENDER.blocked, RENDER.sources"),
+                      ("The Ask box proposes no board from one, and Add board and Set board (which Paste an ATS "
+                       "saves through) wire none from one or for a company whose site refused the crawler",
+                       "admin._ask_probe, act_set_board and page_belt.act_board with own=True"),
+                      ("Where the desk asks of an address it checks each host name in the form a browser sends "
+                       "it, and holds one with the wrong slashes after `http:` or `https:`, a backslash, `@` or "
+                       "`[` in its host part, or dots from other scripts or invisible characters in its host, "
+                       "written out or percent-encoded, as not typed plainly",
+                       "admin._desk_reading, DESK_UNPLAIN_WHY"),
+                      ("nor is an agent's founding year or location accepted at the desk for such a company or "
+                       "quoted from such a site", "proposal_rulings._accept_fact"),
+                      ("Founding years for the youngest startups are best-effort. Since 2026-12-26 a session "
+                       "adding a company takes one from the owner or from one page read with "
+                       "`scripts/read_page.py`, never from a web search (/add-company), or leaves it blank",
+                       "/add-company's step 3 (.claude/commands/add-company.md)")):
         if need not in readme:
             errors += fail(f"README.md does not say {why} ({need!r}), as /crawler does")
     for bad in ("the sites any workflow was refused in the last 20 hours", "itself answering 401/403/429",
@@ -144228,9 +144340,99 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 "a founding year read at one, or for such a company, is not kept",
                 "no board of such a company",
                 # (review round 11: a site named in free words gives no address, so a year read there is kept)
-                "named as where it was read"):
+                "named as where it was read",
+                # (review round 12: a script, an image and the rest are handed over as they came; the board
+                # doors ask the company too; a founding year comes from the owner or one page read through
+                # read_page.py, never from press coverage found by a search)
+                "which the browser is never given)", "Add board will not wire a board from one",
+                "Blocked boards shows such sites' websites without a link",
+                "the www twin, http and a port are the same host",
+                "best-effort from press coverage"):
         if bad in readme:
             errors += fail(f"README.md still says {bad!r}, which the code no longer does")
+    # (review round 12, "comply with cloudflare": CLAUDE.md's Common tasks send a session to the slash
+    # commands, which read only through the crawler, and no longer tell it to look facts up on a company's
+    # site or in press coverage, try a board's API addresses or read a careers page's source itself)
+    claude = " ".join((ROOT / "CLAUDE.md").read_text().split())
+    tasks = claude[claude.find("## Common tasks"):] if "## Common tasks" in claude else ""
+    for need, why in (("**Add a company:** SUPERSEDED 2026-12-26", "the old recipe is marked superseded"),
+                      ("Run /add-company (`.claude/commands/add-company.md`) instead. A fact comes from the owner "
+                       "or from one page read with `python3 scripts/read_page.py <url>`, or is left blank; the "
+                       "board is found by `scripts/add_company.py` or `scripts/discover_ats.py`, never with "
+                       "WebFetch, curl or a browser", "a company is added through /add-company"),
+                      ("**Discover an ATS (plain):** SUPERSEDED 2026-12-26", "the plain discovery recipe is "
+                       "marked superseded"),
+                      ("Run /discover-ats (`.claude/commands/discover-ats.md`) instead",
+                       "a board is discovered through /discover-ats"),
+                      ("never checked with WebFetch, curl or a browser", "a slug discover_js prints is read by "
+                       "the crawler's own code before it is written")):
+        if need not in tasks:
+            errors += fail(f"CLAUDE.md's Common tasks do not say {why} ({need!r})")
+    for bad in ("verify on the company site or funding press", "try the API URL patterns",
+                "Always verify a slug with a real fetch", "style probes with obvious slugs"):
+        if bad in claude:
+            errors += fail(f"CLAUDE.md still says {bad!r}: a session reads only through the crawler's code")
+    # (the page says 64 KB: ats.CHALLENGE_SNIFF, the bytes the browser's route reads too)
+    if ats.CHALLENGE_SNIFF != 65536 or render_fetch._sniff() != ats.CHALLENGE_SNIFF:
+        errors += fail(f"ats.CHALLENGE_SNIFF is {ats.CHALLENGE_SNIFF} and the route reads {render_fetch._sniff()} "
+                       f"bytes, but /crawler says the first 64 KB")
+    # (a name in another script and its xn-- form are one site, as the page says)
+    if not (ats.refusal_key("https://b\u00fccher.example.com/jobs")
+            == ats.refusal_key("http://xn--bcher-kva.example.com:8443/") == "xn--bcher-kva.example.com"):
+        errors += fail("ats.refusal_key keys bücher.example.com and xn--bcher-kva.example.com apart, but /crawler "
+                       "says they are one site")
+    # (each kind of hop the page names as not written plainly is one ats.plain_address refuses, and robots._ask
+    # gives it every hop before its gate)
+    # (an '@' is joined in, as elsewhere here, so no line of this file reads as an address)
+    for hop in ("https://refused.example\\" + "@" + "other.example/robots.txt",
+                "https://a" + "@" + "other.example/robots.txt",
+                "https://other.example/\x01robots.txt", "https://other.example/a/../robots.txt"):
+        try:
+            ats.plain_address(hop)
+            errors += fail(f"ats.plain_address lets {hop!r} through, but /crawler says such a robots.txt hop is "
+                           f"sent nothing")
+        except ats.AtsError:
+            pass
+    asked = inspect.getsource(robots._ask)
+    if "ats.plain_address(url)" not in asked or "ats._host_gate(url)" not in asked \
+            or asked.index("ats.plain_address(url)") > asked.index("ats._host_gate(url)") \
+            or asked.index("ats._host_gate(url)") > asked.index("requests.get("):
+        errors += fail("robots._ask no longer gives each hop to ats.plain_address, then its gate, before it sends")
+    # (what the route reads before the browser has an answer, and which title: one that ends within the
+    # bytes read)
+    def _route(kind):
+        return type("_Route", (), {"request": type("_Req", (), {"resource_type": kind})()})()
+
+    def _answer(ctype):
+        return type("_Answer", (), {"status": 200, "headers": {"content-type": ctype}})()
+    for kind in ("script", "stylesheet", "image", "media", "font"):
+        if render_fetch._looks_into(_route(kind), _answer("text/html")) is not None:
+            errors += fail(f"pass_through reads a {kind} answer, but /crawler says it is handed over as it came")
+    if render_fetch._looks_into(_route("document"), _answer("text/html")) is not True \
+            or render_fetch._looks_into(_route("xhr"), _answer("application/json")) is not False \
+            or render_fetch._looks_into(_route("fetch"), _answer("text/html")) is not True:
+        errors += fail("pass_through no longer reads a page's or an HTML data answer's body, and a data answer's "
+                       "headers, before the browser has it, as /crawler says")
+    # (an unclosed title is padded with spaces, which the title's reading collapses, so only the bytes read
+    # decide it: read to the end of them, it would match)
+    pad = b" " * (ats.CHALLENGE_SNIFF + 10)
+    if not render_fetch.title_challenge_in(_answer("text/html"), b"<title>Just a moment...</title>" + pad) \
+            or render_fetch.title_challenge_in(_answer("text/html"), b"<title>Just a moment..." + pad + b"</title>"):
+        errors += fail("render_fetch.title_challenge_in no longer reads the first title that ends within the bytes "
+                       "read, and only that one, as /crawler says")
+    # (and the desk's reading of an odd spelling, as the page says it)
+    import admin
+    for odd in ("https:/odd-spelling.example.com/", "https://odd-spelling.example.com\\careers",
+                "https://a" + "@" + "odd-spelling.example.com/", "https://a[" + "@" + "odd-spelling.example.com/",
+                "https://odd-spelling\u3002example.com/", "https://odd-spel\u00adling.example.com/",
+                "https://odd-spelling%E3%80%82example.com/"):
+        if not admin._desk_reading(odd)[1]:
+            errors += fail(f"admin._desk_reading does not hold {odd!r} as not written plainly, but /crawler says "
+                           f"the desk holds such a spelling")
+    if "https://xn--bcher-kva.example.com/" not in admin._desk_reading("https://b\u00fccher.example.com/")[0] \
+            or admin._desk_reading("https://plain-spelling.example.com/")[1]:
+        errors += fail("admin._desk_reading no longer asks a host in the form a browser sends it, or holds a plain "
+                       "address, against what /crawler says")
     rr = (ROOT / "scripts" / "review_roles.py").read_text()
     if "owner's machine can read" in rr or "Workday is read on the owner's machine" in rr:
         errors += fail("scripts/review_roles.py still tells the owner his machine can read Workday")

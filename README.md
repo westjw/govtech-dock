@@ -103,7 +103,8 @@ public page is `functions/crawler.js`, served at `/crawler`):
   and a job that commits nothing, or whose fold fails (only a warning), keeps
   its refusals to itself. No other address form, endpoint or browser is
   tried, and the company reads **Unknown**, never "None found". A host is its
-  name: the www twin, http and a port are the same host. A `robots.txt`
+  name: the www twin, http, a port, and a name in another script and its
+  `xn--` form are the same host. A `robots.txt`
   `Disallow` is not a refusal of the host: it closes only the addresses it
   names.
 - A page whose content is drawn by JavaScript is opened in a headless browser
@@ -114,10 +115,17 @@ public page is `functions/crawler.js`, served at `/crawler`):
   redirect hop, drops requests to a refused host, to one under a 429 wait or
   whose one request after the wait is still out, treats a 401/403 to any
   request but an image, media or font as the host refusing, and so a
-  challenge it recognises (one the answer's headers announce - Cloudflare's,
-  AWS WAF's, SiteGround's - on any request, images, media and fonts
-  included; any other on the page, a frame or an HTML data answer, which the
-  browser is never given). It runs no service worker, Web Worker, shared
+  challenge the answer's headers announce (Cloudflare's, AWS WAF's,
+  SiteGround's) on any request, images, media and fonts included. The page,
+  a frame and an XHR's or fetch's answer are read before the browser is
+  given them - the headers, and where the answer says it is HTML its first
+  64 KB, for a known challenge page or a challenge title as its first title,
+  where that title ends within those 64 KB - and such a challenge is never
+  given to the browser; any other answer (a script, a style sheet, an
+  image, media, a font) is handed over as it came, a challenge in its
+  headers refusing the host for every later request; and a challenge title
+  seen only once the page is drawn refuses it too, after the page's scripts
+  ran. It runs no service worker, Web Worker, shared
   worker or worklet, opens no WebSocket, WebSocketStream, WebTransport or
   WebRTC connection, makes no fetchLater, shared-storage, FedCM or
   ad-auction request, opens no other window, and takes the speculation rules
@@ -137,20 +145,27 @@ public page is `functions/crawler.js`, served at `/crawler`):
   owner's Mac is **paused** (since 2026-12-25) until Cloudflare authorizes the
   crawler.
 - The desk's capture extension's work lists and its Scrub tab leave a site
-  that refused the crawler out, and Blocked boards shows such sites' websites
-  without a link. Add board will not
-  wire a board from one, and a capture from one (or for a company whose site
-  refused the crawler, or one that names no page) is refused, nothing
-  written; a job sent in through the board, or a company's own claim, is
-  refused for its link, Blocked boards or a refused board, not for the
-  company's website. A task note from such a site (or for such a company)
-  is neither taken nor applied; a founding year entered at the desk for such
-  a company, or with an address on such a site given as where it was read,
-  is not kept (the Founding year tab and the company view take no source,
-  so a year typed there is checked only against the company's own
-  addresses), and the
-  Founding year tab lists no such company; the page belt links no news item
-  from one, and no board that is on one, belongs to a company in Blocked
+  that refused the crawler out, and Blocked boards and Blocked sources show
+  such sites' addresses without a link. The Ask box proposes no board from
+  one, and Add board and Set board (which Paste an ATS saves through) wire
+  none from one or for a company whose site refused the crawler; a capture
+  from one (or for such a company, or one that names no page) is refused,
+  nothing written; a job sent in through the board, or a company's own
+  claim, is refused for its link, Blocked boards or a refused board, not for
+  the company's website. Where the desk asks of an address it checks each
+  host name in the form a browser sends it, and holds one with the wrong
+  slashes after `http:` or `https:`, a backslash, `@` or `[` in its host
+  part, or dots from other scripts or invisible characters in its host,
+  written out or percent-encoded, as not typed plainly. A task note from such
+  a site (or for such a company) is neither taken nor applied; a founding
+  year entered at the desk for such a company, or with an address on such a
+  site given as where it was read, is not kept (the Founding year tab and
+  the company view take no source, so a year typed there is checked only
+  against the company's own addresses), nor is an agent's founding year or
+  location accepted at the desk for such a company or quoted from such a
+  site, and the Founding year tab lists no such company; the page belt
+  links no news item from one, and no board that is on one, belongs to a
+  company in Blocked
   boards or refused the last GitHub run (a company held for another of its
   addresses, its website or where it posts, can keep a link to a board that
   refused nothing).
@@ -225,7 +240,10 @@ enforces consistency.
 
 ## Caveats
 
-- Founding years for the youngest startups are best-effort from press coverage.
+- Founding years for the youngest startups are best-effort. Since 2026-12-26
+  a session adding a company takes one from the owner or from one page read
+  with `scripts/read_page.py`, never from a web search (/add-company), or
+  leaves it blank.
 - `html`-type checks are text scans, not structured data — treat their "Yes"
   as a lead, not a fact, until upgraded via `/discover-ats`.
 - A page scan can only prove *presence*. Finding no AE role on an `html` page

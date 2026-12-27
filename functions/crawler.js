@@ -37,8 +37,14 @@
  *     any other answer, or none keeps the host out (TTL_SERVER, the hour; no
  *     answer is not kept, so the next request asks again); robots.txt's own
  *     redirects followed hop by hop, at most robots.MAX_REDIRECTS ("ten"),
- *     each at its own gate, which sends nothing to a refused host;
- *   - a site is ats.refusal_key's host name (www/apex, http and a port one);
+ *     each hop's address first given to ats.plain_address (robots._ask: one
+ *     it refuses - a backslash or '@' in its host part, a control character,
+ *     a path that climbs - is no answer, which keeps the host asked out, and
+ *     nothing is sent to it), then each at its own gate, which sends nothing
+ *     to a refused host;
+ *   - a site is ats.refusal_key's host name (www/apex, http and a port one,
+ *     and a name in another script and its xn-- form one: idna.encode(host,
+ *     uts46=True));
  *   - plain requests at one gate start at least ats.HOST_PAUSE (0.5 s, "half
  *     a second") apart within one process (_HOST_LAST is the process's: "each
  *     crawling program"), longer where a site asked (_GATE_PAUSES:
@@ -88,23 +94,41 @@
  *     runs on GitHub only unless a person passes --local-ok, and then seeds as
  *     above; the desk's capture worklist and Scrub tab leave refused sites
  *     out (admin.act_worklist, admin.q_scrub), Blocked boards shows their
- *     websites unlinked (admin.html RENDER.blocked), Add board refuses a
- *     board from one (page_belt.act_board, admin.desk_refused_board), and a
- *     capture from one, for a company held refused, or naming no page is
+ *     websites unlinked (admin.html RENDER.blocked) and Blocked sources the
+ *     pages it tried (RENDER.sources); the Ask box, Paste an ATS, Set board
+ *     and Add board propose or wire no board from one (admin._ask_probe,
+ *     act_verify_board, act_set_board, page_belt.act_board,
+ *     admin.desk_refused_board), and Set board and Add board none for a
+ *     company held (own=True; the Ask box asks the pasted address and the
+ *     board it names, not the company, and its proposal is Set board's to
+ *     write); an address the desk asks of is read as a browser reads it
+ *     (admin._desk_reading: its UTS 46 form, percent-escapes decoded), and
+ *     one spelt so a browser could open another host than it names - the
+ *     wrong slashes after http: or https:, a backslash, '@' or '[' in its
+ *     host part, a dot from another script or a character UTS 46 ignores,
+ *     escaped or not - is held (DESK_UNPLAIN_WHY); a capture from one, for
+ *     a company held refused, or naming no page is
  *     refused, nothing written (admin.act_capture, desk_refused_capture; an
  *     approved submission and a company's own claim ask own=False: their
  *     link, Blocked boards and the company's refused board, not its
  *     website's refusal); a task note from one, or for a company held, is
  *     neither taken nor applied (admin.act_task_note, apply_task_notes.
- *     held_back; a posts-at note is an address or one of the two place words,
- *     posts_at.from_note); a founding year entered for a company held, or
- *     with a source giving an address on one, is not kept
- *     (admin.act_set_founded, act_patch, page_belt.act_founded: own=True,
- *     and desk_source_addresses reads the addresses in the typed source -
- *     free words such as "G2" give none - which only the belt's Founded
- *     editor sends; the Founding year tab and the company view take none,
- *     so a year typed there is asked of the company's own addresses alone)
- *     and the Founding year tab
+ *     held_back, which asks a website, board, posts-at or founded note's
+ *     value however it begins and holds a website or board value that is no
+ *     http(s) address; a posts-at note is an address or one of the two place
+ *     words, posts_at.from_note); a founding year entered for a company held,
+ *     or with a source giving an address on one, is not kept
+ *     (admin.act_set_founded, act_patch - the company asked as on file and
+ *     as patched - page_belt.act_founded: own=True, and
+ *     desk_source_addresses reads the addresses in the typed source, the
+ *     hosts its query names included - free words such as "G2" give none -
+ *     which only the belt's Founded editor sends; the Founding year tab and
+ *     the company view take none, so a year typed there is asked of the
+ *     company's own addresses alone), nor is an agent's founding year or
+ *     location accepted at the desk for a company held or quoted from one
+ *     (proposal_rulings._accept_fact, through admin.act_proposal_ruling:
+ *     own=True, the quote's url asked, DESK_UNPLAIN_WHY where its host will
+ *     not encode), and the Founding year tab
  *     lists no held company (admin.founded_split, QUEUES['founded']); the
  *     page belt links no news item from one (page_belt.news_box), and no
  *     board that is on one, refused the last GitHub run or belongs to a
@@ -142,9 +166,18 @@
  *     401/403 to any request but render_fetch.PASSIVE_KINDS, or a challenge
  *     (one the answer's headers carry - cf-mitigated, x-amzn-waf-action,
  *     SiteGround's sgcaptcha 202 - on any request, those kinds and every
- *     redirect hop included, note_refusal; any robots.challenge knows on a
- *     document, a frame or a data answer, its body read where it is HTML,
- *     tested in pass_through before the browser is given it: _looks_into),
+ *     redirect hop included, note_refusal; on a document, a frame or a data
+ *     answer, before the browser is given it, one in its status and headers
+ *     and, where it is markup - a data answer only where it says it is HTML
+ *     (_html_answer) - any robots.challenge knows in its first
+ *     ats.CHALLENGE_SNIFF bytes, or a challenge title there
+ *     (render_fetch.title_challenge_in: the first title, read as its comment
+ *     says, that ends within those bytes), tested in pass_through:
+ *     _looks_into, _looked_at; the answer to any other kind - a script, a
+ *     stylesheet, an image, media, a font, the rest - handed over as it came
+ *     (where no redirect hop came before it), a header challenge on it
+ *     refusing the host for every later request; and the top page's title
+ *     once drawn, after its scripts ran: challenged(), challenge_seen()),
  *     refuses the host (note_refusal -> note_run_refusal -> ats.note_refused);
  *     a 429 stops the page's requests there and holds ats's gate
  *     (hold_browser_429 -> ats.hold_429). BENEATH ALL OF IT (2026-12-26,
@@ -306,9 +339,14 @@ refusing it. A first 429 is waited out as below, and then <code>robots.txt</code
 a 429 again, or a <code>Retry-After</code> longer than five minutes, is the site refusing it. A server
 error (5xx), any other answer, or no answer at all keeps the crawler off the site until a later ask is
 answered otherwise. A redirect of <code>robots.txt</code> is followed one hop at a time, at most ten
-hops, each at that site's own pace and never to a site that has refused the crawler.</li>
+hops. Each hop's address is checked first: one not written plainly (a backslash or an @ in its host
+part, a control character, a path that climbs) is sent nothing and counts as no answer, which keeps
+the crawler off the site whose <code>robots.txt</code> it was until a later ask is answered otherwise;
+any other hop is asked at that site's own pace, and never of a site that has refused the crawler.</li>
 <li>A site, to the crawler, is a host name. <code>www.example.com</code> and <code>example.com</code>
-are one site, by http or https and at any port; a different host name, such as
+are one site, by http or https and at any port, and so are a name written in another script and its
+<code>xn--</code> form (<code>b&uuml;cher.example.com</code> and
+<code>xn--bcher-kva.example.com</code>); a different host name, such as
 <code>jobs.example.com</code>, is a different site, and a refusal from one does not cover the
 other.</li>
 <li>It paces its plain requests (all but the headless browser's, below): each crawling program
@@ -371,19 +409,26 @@ session to read sites and job boards only through these same programs, never wit
 tools.</li>
 <li>The board does not take a refused site's pages from a person's browser instead. The work lists
 its admin desk hands its capture extension, and its list of careers pages to check by hand, leave
-such sites out, and its list of blocked sites shows their addresses without links. Its page capture,
-by which a person saves a page from their own browser, refuses a page from such a site, or for a
-company whose site refused the crawler, and keeps nothing of it; a job board pasted at the desk from
-such a site is not added; and when the crawler's record of the sites that refused it cannot be read,
-those lists offer no site and the desk takes no page or board. A job sent in through the board, by
-anyone or by the company itself, is not read from the company's site: it is refused when its own link
-is on such a site, when the company is in that list of blocked sites, or when its job board refused
-the crawler. The desk holds back some of what a person types, too: a founding year entered at the
-desk for a company whose site refused the crawler, or with an address on such a site given as where it
-was read, is not kept (its Founding year tab and its company view take no source, so a year typed there is checked
-only against the company's own addresses), and the desk's list of founding years to look up leaves
-those companies out; a note the capture extension brings back from such a site, or for such a company,
-is neither taken nor applied; and a company's card at the desk links no news item from such a site,
+such sites out, and its lists of blocked sites, and of blocked sources (sites it would cite that
+turned its readers away), show their addresses without links. Its page capture, by which a person
+saves a page from their own browser, refuses a page from such a site, or for a company whose site
+refused the crawler, and keeps nothing of it; a job board pasted at the desk from such a site is
+neither proposed nor added, and none pasted there is added for such a company; and when the
+crawler's record of the sites that refused it cannot be read, those lists offer no site and the desk
+takes no page or board. Where the desk checks an address against those sites, it holds back, as not
+typed plainly, an address with the wrong slashes after its http: or https:, with a backslash, an @ or
+a [ in its host part, or with dots from other scripts or invisible characters in its host name,
+written out or percent-encoded, and it checks each site name in the form a browser sends it as well.
+A job sent in through the board, by anyone or by the company itself, is not read from the company's
+site: it is refused when its own link is on such a site, when the company is in that list of blocked
+sites, or when its job board refused the crawler. The desk holds back some of what a person types,
+too: a founding year entered at the desk for a company whose site refused the crawler, or with an
+address on such a site given as where it was read, is not kept (its Founding year tab and its company
+view take no source, so a year typed there is checked only against the company's own addresses), and
+the desk's list of founding years to look up leaves those companies out; a founding year or location
+an agent proposed is not kept either when a person accepts it at the desk for such a company, or when
+it was quoted from such a site; a note the capture extension brings back from such a site, or for
+such a company, is neither taken nor applied; and a company's card at the desk links no news item from such a site,
 and no job board that is on such a site, belongs to a company in that list of blocked sites, or refused
 the crawler when it last ran (a company whose website, or the place it posts its jobs, refused the
 crawler can keep a link to a job board that refused nothing). What a person types into the desk's
@@ -410,11 +455,18 @@ site by itself: it is started with its proxy set to an address on the same machi
 listens, local addresses included, so anything a page finds a way to send round the filter fails
 there, and only the requests the filter has checked, which it then sends itself, reach a site. A 401
 or 403 to any request it makes, other than for an image, a sound or video, or a font, is a refusal
-like any other, and so is a challenge it recognises: one the answer's headers announce (Cloudflare's,
-AWS WAF's or SiteGround's) on any request at all, an image, a sound or video, or a font included, and
-any other on the page, one of its frames, or a data request answered with a web page, which the
-browser is then never given, so the challenge's own scripts do not run; a 429 stops that page's
-requests to that site and holds the site as above.</li>
+like any other, and so is a challenge the answer's headers announce (Cloudflare's, AWS WAF's or
+SiteGround's) on any request at all, an image, a sound or video, or a font included. Before the
+browser is given the page, one of its frames, or the answer to a data request (an XHR or a fetch),
+the crawler reads that answer's headers for a challenge, and, where the answer says it is a web page,
+its first 64 KB for a known challenge page's markings and for a known challenge's title as the
+answer's first title, where that title ends within those 64 KB; such a challenge is a refusal and is
+never given to the browser, so its scripts do not run. The answer to any
+other request, a script, a style sheet, an image, a sound or video or a font among them, is handed to
+the browser as it came; where its headers announce a challenge, the site is refused for every later
+request. A challenge known only by the title a page shows once it is drawn is a refusal too, found
+only after the page's own scripts ran. A 429 stops that page's requests to that site and holds the
+site as above.</li>
 </ul>
 
 <h2>How to recognise it</h2>
