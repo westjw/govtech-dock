@@ -177,9 +177,11 @@
  *     (_html_answer) - any robots.challenge knows in its first
  *     ats.CHALLENGE_SNIFF bytes, or a challenge title there
  *     (render_fetch.title_challenge_in: the first title, read as its comment
- *     says, and in XML - XHTML, SVG, a feed - every title,
- *     _every_xml_title, that ends within
- *     those bytes), tested in pass_through:
+ *     says, and in XML - XHTML, SVG, a feed - every title, as written,
+ *     _every_xml_title, that ends within those bytes, and as Chromium takes
+ *     its text, _xml_title_texts, as it stood at each node in them too -
+ *     read as each charset the answer names and as UTF-16 with no
+ *     byte-order mark), tested in pass_through:
  *     _looks_into, _looked_at; the answer to any other kind - a script, a
  *     stylesheet, an image, media, a font, the rest - handed over as it came
  *     (where no redirect hop came before it), a header challenge on it

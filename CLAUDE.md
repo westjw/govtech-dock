@@ -1024,7 +1024,15 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     them, review rounds 10 and 11, and in XML - XHTML, SVG, a feed - every
     title there in any case or namespace, `_every_xml_title`, review round
     12; a reading past its budget hands the browser nothing, `_OutOfWork`,
-    round 13) and again on the top page once drawn,
+    round 13; round 14, 2026-12-27, each measured in an offline Chromium:
+    each title read as written only to the next title start, a prefix in
+    any name, each internal entity's value read for titles, every title
+    also read as Chromium takes its text - its child text, as it stood at
+    each node in it, an SVG document's at its last child, the page's own
+    entities where it uses them, `_xml_title_texts` - and the bytes read as
+    each charset the answer names and as UTF-16 with no byte-order mark,
+    every reading on one budget; `CHALLENGE_TITLE` no longer backtracks
+    over a padded title) and again on the top page once drawn,
     after its scripts ran (`challenged()`, `challenge_seen()`); a script,
     stylesheet, image, media or font answer is handed over as it came where
     no redirect came before it, a challenge in its headers refusing the host
