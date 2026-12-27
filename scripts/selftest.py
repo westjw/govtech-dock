@@ -1486,11 +1486,14 @@ def check_the_approval_screen_can_actually_send() -> int:
 
     # act_patch: a typed year lands as an int, blank clears, junk is refused
     saved = []
-    keep = (admin.read_companies, admin.save_companies, admin.validate)
+    keep = (admin.read_companies, admin.save_companies, admin.validate, admin.desk_refusal)
     try:
         admin.read_companies = lambda: [{"id": "acme", "name": "Acme", "year_founded": 1999}]
         admin.save_companies = lambda companies, *a, **k: saved.append(list(companies)) or None
         admin.validate = lambda companies: None
+        # (a year set asks the refusal rule - check_a_founding_year_from_a_refused_site_is_not_kept
+        # drives it; here only the year's reading is in question)
+        admin.desk_refusal = lambda *a, **k: ""
         out = admin.act_patch({"id": "acme", "fields": {"year_founded": "2005"}})
         if out.get("error") or saved[-1][0].get("year_founded") != 2005:
             errors += fail(f"a typed year did not land as an int: {out} {saved[-1:]}")
@@ -1501,7 +1504,7 @@ def check_the_approval_screen_can_actually_send() -> int:
         if not out.get("error"):
             errors += fail("junk in the year field was accepted")
     finally:
-        admin.read_companies, admin.save_companies, admin.validate = keep
+        admin.read_companies, admin.save_companies, admin.validate, admin.desk_refusal = keep
 
     for action in ("proposal-accept", "proposal-reject", "board-proposal"):
         if action not in admin.JOURNAL_RULINGS:
@@ -27695,13 +27698,37 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
                         ("the company view's Year founded field (/api/patch) for a company in Blocked boards",
                          lambda: ask("/api/patch", {"id": "zf-blocked", "fields": {"year_founded": "2004"}})[1]),
                         ("the company view's Year founded field for a company whose own website refused",
-                         lambda: _admin.act_patch({"id": "zf-linkcheck", "fields": {"year_founded": 2004}}))):
+                         lambda: _admin.act_patch({"id": "zf-linkcheck", "fields": {"year_founded": 2004}})),
+                        # (review round 9: spellings a browser still opens - no scheme but "//", one
+                        # slash, another scheme, a dash run on, "[.]", full-width letters, a zero-width
+                        # space, a percent-encoded letter - reached the refused host)
+                        *((f"a year read at the refused host spelled {spelt!r}",
+                           lambda spelt=spelt: _admin.act_set_founded({"id": "zf-clean", "year": "2004",
+                                                                       "source": spelt}))
+                          for spelt in ("//zf-process.com/about", "https:/zf-process.com/about",
+                                        "ftp://zf-process.com", "zf-process.com\u2014their about page",
+                                        "zf-process[.]com/about",
+                                        "\uff5a\uff46\uff0d\uff50\uff52\uff4f\uff43\uff45\uff53\uff53"
+                                        "\uff0e\uff43\uff4f\uff4d",
+                                        "zf-pro\u200bcess.com/about", "https://zf-%70rocess.com/about"))):
                     before = on_disk()
                     r, exc = _cfr_raised(call)
                     r = r or {"error": f"raised {exc!r}"}
                     if not r.get("refused") or _admin.DESK_SKIPPED not in (r.get("error") or "") \
                             or "Nothing was written" not in (r.get("error") or "") or on_disk() != before:
                         errors += fail(f"{what}: {r} - refused, says {_admin.DESK_SKIPPED!r}, writes nothing")
+                # (and every desk door reads an address as a browser opens it: a percent-encoded,
+                # full-width or zero-width-spaced host is the plain host - review round 9)
+                for spelt in ("https://zf-%70rocess.com/jobs", "https://\uff5a\uff46-process.com/jobs",
+                              "https://zf-pro\u200bcess.com/jobs"):
+                    if not _admin.desk_refusal(None, [spelt]):
+                        errors += fail(f"the desk's refusal rule let {spelt!r} through: a browser opens it "
+                                       f"at zf-process.com, which refused the crawler")
+                # (and free words name no address: nothing is asked of them)
+                for words in ("LinkedIn", "their LinkedIn page", "Crunchbase", "the 2019 annual report"):
+                    if _admin.desk_source_addresses(words):
+                        errors += fail(f"the source {words!r} names no web address, but was read as "
+                                       f"{_admin.desk_source_addresses(words)}")
                 # 4. CLEAN YEARS ARE KEPT, AND "NOT STATED ANYWHERE" IS LEFT AS IT WAS
                 r = pb.act_founded({"id": "zf-clean", "year": "2011", "by": "owner",
                                     "source": "https://www.linkedin.com/company/zf-clean/about/"})
@@ -69633,6 +69660,9 @@ class _FakeResponse:
 
     async def text(self):
         return self._body
+
+    async def body(self):                          # (a real Response has both)
+        return self._body.encode("utf-8")
 
 
 class _FakeRoute:
@@ -143021,6 +143051,25 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "the desk takes no refused page or board from a person and lists none for one to check "
              "(admin.act_worklist, admin.q_scrub, RENDER.blocked, page_belt.act_board, act_capture, "
              "admin.DESK_UNREAD)"),
+            # (review rounds 8 and 9: what the desk holds back of a person's typing, and what it does not)
+            ("A job sent in through the board, by anyone or by the company itself, is not read from the "
+             "company's site: it is refused when its own link is on such a site, when the company is in that "
+             "list of blocked sites, or when its job board refused the crawler",
+             "an approved submission and a company's claim ask own=False (act_resolve_submission, "
+             "proposal_rulings._accept_claim)"),
+            ("a founding year a person enters, read at such a site or for a company whose site refused the "
+             "crawler, is not kept, and the desk's list of founding years to look up leaves those companies out",
+             "a founding year from a refused site is not kept (admin.act_set_founded, act_patch, "
+             "page_belt.act_founded, founded_split, QUEUES['founded'])"),
+            ("a note the capture extension brings back from such a site, or for such a company, is neither "
+             "taken nor applied", "a task note from a refused site is refused (admin.act_task_note, "
+             "apply_task_notes.held_back)"),
+            ("a company's card at the desk links no news item from such a site and no job board of such a "
+             "company", "the page belt holds a refused site's news and a held company's board "
+             "(page_belt.news_box, jobs_box)"),
+            ("What a person types into the desk's other editors (a company's website, where it posts its jobs, "
+             "its description and the like) is kept without asking the crawler's record of refusals",
+             "the desk's other editors ask nothing (CLAUDE.md R2, Known gaps)"),
             ("A company whose job board refused the crawler shows as not read, never as having no jobs",
              "a refused board reads as not read, never as no jobs"),
             ("Some pages show what the crawler reads only once their JavaScript runs. It opens those in a "
@@ -143040,21 +143089,30 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "sign-in or ad-auction request, and loads nothing in a window the page opens",
              "no service worker, worker, worklet, socket, WebRTC, other unrouted API or other window "
              "(NO_WORKERS, NO_UNROUTED, no_sockets, only_this_page)"),
-            ("It takes the speculation rules out of every page before the browser reads it (the script and the "
-             "Speculation-Rules header) and stops a page's own scripts adding any",
-             "the browser's speculation rules taken out and refused (pass_through's without_speculation_rules, "
-             "NO_SPECULATION)"),
+            ("It takes the speculation rules it finds out of each page before the browser reads it (the script "
+             "and the Speculation-Rules header), and stops a page's own scripts adding any through the usual calls",
+             "the browser's speculation rules taken out where found and refused (pass_through's "
+             "without_speculation_rules, NO_SPECULATION)"),
+            # (review round 9: five roads still get rules past both, and a closing page's beacon goes round
+            # the filter - measured, and each fails at launch_args' dead proxy; the page says so plainly)
+            ("A page can still get rules past both (we found five ways), and a page that is closing can still "
+             "send a request round the filter; neither reaches a site",
+             "the measured roads round the stripping (render_fetch's NOT COVERED list) reach no site"),
+            ("what the browser sends round the filter by itself reaches no site (below)",
+             "the filter does not see every request the browser sends, and those reach no site"),
             ("And the browser cannot reach a site by itself: it is started with its proxy set to an address on "
              "the same machine where nothing listens, local addresses included, so anything a page finds a way "
              "to send round the filter fails there, and only the requests the filter has checked, which it then "
              "sends itself, reach a site",
              "the browser reaches no site by itself (render_fetch.launch_args at every launch, 2026-12-26)"),
             ("A 401 or 403 to any request it makes, other than for an image, a sound or video, or a font, is a "
-             "refusal like any other, and so is a challenge it recognises: a Cloudflare challenge on any request "
-             "at all, and any other on the page, one of its frames, or a data request answered with a web page, "
-             "which the browser is then never given, so the challenge's own scripts do not run",
-             "a browser's 401/403 on anything but render_fetch.PASSIVE_KINDS refuses the host, and so does a "
-             "challenge pass_through recognises before the browser is given it"),
+             "refusal like any other, and so is a challenge it recognises: one the answer's headers announce "
+             "(Cloudflare's, AWS WAF's or SiteGround's) on any request at all, an image, a sound or video, or a "
+             "font included, and any other on the page, one of its frames, or a data request answered with a web "
+             "page, which the browser is then never given, so the challenge's own scripts do not run",
+             "a browser's bare 401/403 on anything but render_fetch.PASSIVE_KINDS refuses the host, a header "
+             "challenge on any request (note_refusal), and a challenge pass_through recognises before the "
+             "browser is given it"),
             ("a 429 stops that page's requests to that site and holds the site as above",
              "a browser's 429 stops the page and holds ats's gate (render_fetch.hold_browser_429)"),
             ("every one of its readers identifies as Chrome with the same name and link added, exactly",
@@ -143099,6 +143157,9 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 r"The browser asks robots\.txt for every request it makes",
                 r"\bis never requested\b", r"answer(?:s|ed)? normally",
                 r"Only such a page is opened in a headless browser",
+                # (review round 9: rules still reach the browser by five measured roads, so the stripping is
+                # not "every page"; a header challenge refuses on any request, not Cloudflare's alone)
+                r"speculation rules out of every page", r"a Cloudflare challenge on any request at all",
                 r"Run by hand, off GitHub, the crawler reads the same ledger",
                 r"not by a person running it by hand",
                 r"Every job of every workflow of the crawler that starts after that",
@@ -143304,7 +143365,11 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 "The desk lists no site that refused the crawler",
                 "Pull first, so the ledger is the latest",
                 "when the wait ends exactly one request asks again and no other goes before its answer",
-                "A page is rendered in a headless browser only when", "It paces each host and honours"):
+                "A page is rendered in a headless browser only when", "It paces each host and honours",
+                # (review round 9: the 22-of-31 run measured nothing of the javascript: road; the launches
+                # are the crawler's scripts', not every Chromium the repository starts)
+                "22 ways round", "132 connections", "every Chromium the crawler launches",
+                "takes speculation rules out of every page", "(a Cloudflare one on any request;"):
         if bad in readme:
             errors += fail(f"README.md still says {bad!r}, which the code no longer does")
     rr = (ROOT / "scripts" / "review_roles.py").read_text()

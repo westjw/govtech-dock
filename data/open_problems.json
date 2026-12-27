@@ -2511,8 +2511,8 @@
     "topic": "process",
     "kind": "one",
     "subject": "Where a refusal still does not reach every job or desk view: the gaps left after the 2026-12-25 and 12-26 rounds",
-    "says": "Still open after the two rounds answering Cloudflare (the owner, 2026-12-25: 'comply with cloudflare'): a refusal is keyed by host name, so one at careers.example.com does not cover api.example.com; it reaches main only through a commit that lands (not a job that fails before committing, a failed fold, the board sweep's and page-read trial's artifacts until a person adds them, or an add-company pull request until merged); main's ledger is taken once per job, so jobs running at once miss each other's; a 429 hold is not shared across jobs; a hand run sees main as of its last fetch, and its own refusals reach only the other hand runs on that machine; and the desk's other views (Companies, the page belt, profiles, leads, the conference tabs) still link a company's website unchecked - opening one is a person's own visit, and nothing from it is kept unless captured, which is refused.",
-    "next": "Owner rules which to close: questions 3 to 8 in co-crawler-owner-decisions-2026-12-26. /crawler states each limit as it stands, so it promises nothing the code does not keep; a session that closes one changes the code, its check and the page together, then resolves this row. Smaller, for a session: the capture extension's work list is empty without saying why when the refusal records will not read; approving a desk-entered job submission that names no page is now refused (the public claim form asks for a link).",
+    "says": "Still open after the rounds answering Cloudflare (the owner, 2026-12-25: 'comply with cloudflare'): a refusal is keyed by host name, so one at careers.example.com does not cover api.example.com; it reaches main only through a commit that lands (not a job that fails before committing, a failed fold, the sweep's and trial's artifacts until a person adds them, or an add-company pull request until merged); main's ledger is taken once per job; a 429 hold is not shared across jobs; a hand run sees main as of its last fetch. The desk (task notes, own addresses, founding years, the belt closed 2026-12-26): its Companies list, profiles, leads and conference tabs link websites unchecked, and its other editors (posts_at, website, write-up, buyer, ownership, Confirm founded), apply_web_rulings.apply_founded and desk.py's founded pile keep or link with no check.",
+    "next": "Owner rules which to close: questions 2 to 7 in co-crawler-owner-decisions-2026-12-26. /crawler states each limit as it stands, so it promises nothing the code does not keep; a session that closes one changes the code, its check and the page together, then resolves this row. Smaller, for a session: the desk's other editors could ask desk_refusal of what is typed, as act_set_founded does (desk_source_addresses, odd spellings a browser opens included); the capture extension's work list is empty without saying why when the refusal records will not read.",
     "evidence": [
       "scripts/ats.py",
       "scripts/refusals_ledger.py",
@@ -2538,8 +2538,11 @@
     ],
     "filed_by": "agent:cloudflare-compliance-2026-12-25",
     "filed_on": "2026-12-26",
-    "status": "open",
-    "subject_ids": []
+    "status": "resolved",
+    "subject_ids": [],
+    "resolved_on": "2026-12-26",
+    "resolved_by": "agent:cf-final",
+    "resolved_why": "Closed 2026-12-26 by render_fetch.launch_args, not by stripping: every browser the crawler's scripts launch has its proxy at a loopback port nothing listens on, so what a page sends round the route fails on this machine. Measured that day with the init scripts on: five roads by which speculation rules still reach the browser (a javascript: page's declarative shadow root, open or closed; a document.write left open; ISO-2022-JP named by a meta tag; XSLT; a shadow root cloned from srcdoc, blob: or transformToDocument) and a closing page's sendBeacon or keepalive fetch - 17 road pages and both ways of closing - sent 6 connections each without it and none with it. /crawler says so; check_a_real_browser_we_launch_reaches_no_site_by_itself drives it, check_every_browser_we_launch_can_reach_no_site_by_itself reads every launch."
   },
   {
     "id": "co-crawler-owner-decisions-2026-12-26",
@@ -2547,7 +2550,7 @@
     "topic": "process",
     "kind": "one",
     "subject": "Owner questions from the 2026-12-25 crawler round: ten choices the code waits on",
-    "says": "Cloudflare's review round (the owner, 2026-12-25: 'comply with cloudflare') leaves ten choices: (1) the operator's name on /crawler (co-crawler-page-names-no-operator); (2) the browser's speculation-rules gap, narrowed 2026-12-26: accept as stated, or pause browser reading (co-browser-speculation-rules-unchecked); (3) fail a job closed when main's ledger will not fetch or fold; (4) commit data/refusals/ when a job fails, and fold the sweep's and trial's ledgers in by a job; (5) share 429 holds across jobs; (6) key a refusal by host, as now, or by domain; (7) let a hand run fetch main's ledger itself and write its own to one; (8) accept that a shared board host's refusal leaves every company on it unread 20 hours (14 days by hand); (9) keep not reading Crawl-delay, or honour it as a pace floor (none audited sets one); (10) rename the backup and watchdog API User-Agents to SLED JOBS.",
+    "says": "Cloudflare's review round (the owner, 2026-12-25: 'comply with cloudflare') leaves nine choices: (1) the operator's name on /crawler (co-crawler-page-names-no-operator); (2) fail a job closed when main's ledger will not fetch or fold; (3) commit data/refusals/ when a job fails, and fold the sweep's and trial's ledgers in by a job; (4) share 429 holds across jobs; (5) key a refusal by host, as now, or by domain; (6) let a hand run fetch main's ledger itself and write its own to one; (7) accept that a shared board host's refusal leaves every company on it unread 20 hours (14 days by hand); (8) keep not reading Crawl-delay, or honour it as a pace floor (none audited sets one); (9) rename the backup and watchdog API User-Agents to SLED JOBS. The browser's speculation-rules gap, once a choice here, closed 2026-12-26 (co-browser-speculation-rules-unchecked).",
     "next": "The owner answers each by number, in his own dated words. A session builds only what he chose, with its checks, and changes /crawler and co-refusal-gaps-still-open-2026-12-26 to match. Until he rules, the code holds as /crawler states it, and no session widens a claim or a door.",
     "evidence": [
       "https://sledjobs.com/crawler",

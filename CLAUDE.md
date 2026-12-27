@@ -947,15 +947,28 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     re-ask, a JSON feed or API, and every request a headless browser's page
     makes that is not aborted - is asked of that address's robots.txt first.
     A HEADLESS BROWSER REACHES NO SITE BY ITSELF (2026-12-26, "comply with
-    cloudflare"): every Chromium this repository launches gets
+    cloudflare"): every browser the crawler's scripts launch (render_fetch,
+    render_floor, discover_js, find_site_boards, make_og_cards) gets
     `render_fetch.launch_args()` - its proxy a loopback port the process holds
     bound and never listens on, `<-loopback>` so local addresses go there too,
     WebRTC's UDP off - so only what `pass_through` checked and sent through
     `route.fetch` (Playwright's own client, which takes no proxy from a switch)
     reaches a site, and anything a page sends round the route fails on this
-    machine (measured that day: 22 ways round the page stripping, 132
-    connections without it, none with it; WebRTC STUN and TURN none). The
-    stripping stays as a second layer: `render_fetch.without_speculation_rules`
+    machine (the self-test's own browsers run offline, and its dead-proxy
+    check's control is launched without it on purpose). Measured that day
+    (review round 9), with the init scripts on: five roads by which
+    speculation rules still reach the browser - a `javascript:` page's
+    declarative shadow root (open or closed; its init scripts do run, in a
+    new Window), a `document.write` left open, ISO-2022-JP named by a meta
+    tag, XSLT, and a shadow root cloned from srcdoc, `blob:` or
+    `transformToDocument` - and a sendBeacon or keepalive fetch at pagehide
+    or visibilitychange, from `page.close()` or a navigation: 17 road pages
+    and both ways of closing, 6 connections each without it and none with
+    it, a proxy port that refuses at once included; WebRTC STUN and TURN
+    none (render_fetch's NOT COVERED list). The day's first run (22 of round
+    7's 31 pages) measured nothing of the `javascript:` road: its page was
+    built wrong (review round 8). The
+    stripping stays as a second layer, no guarantee: `render_fetch.without_speculation_rules`
     in pass_through, NO_SPECULATION and NO_UNROUTED in no_workers. Never add a
     `--disable-features` switch to a launch (Playwright passes its own list and
     a second one replaces it):
@@ -1083,13 +1096,28 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     running at once miss each other's refusals; a 429 hold is never shared
     across jobs or machines; a hand run reads main's ledger only as fresh as
     the person's last `git fetch`, and its own refusals reach no ledger. (The
-    browser's speculation-rules gap measured 2026-12-26 - rules a javascript:
-    page writes into a declarative shadow root - is closed the same day by
-    `render_fetch.launch_args`, R1: the prefetch fails on this machine.) The desk's other views (the Companies list, the
-    page belt, profiles, leads, the conference tabs and others) still link a
-    company's website with no refusal check: opening one is a person's own
-    visit, and nothing from it is kept unless captured, which is refused
-    (open problem `co-refusal-gaps-still-open-2026-12-26`).
+    browser's roads round the stripping measured 2026-12-26 - five ways
+    speculation rules still reach the browser and a closing page's beacon or
+    keepalive fetch, R1 - are closed the same day by
+    `render_fetch.launch_args`: each fails on this machine.) THE DESK
+    (2026-12-26, review rounds 8 and 9): the capture worklist, the Scrub tab,
+    Blocked boards (unlinked), Add board, a capture (`act_capture`; an
+    approved submission and a company's own claim ask `own=False`: their
+    link, Blocked boards and a refused board, not the company's website), a
+    task note (`act_task_note`, `apply_task_notes.held_back`), a founding year
+    (`act_set_founded`, `act_patch`, the belt's Founded editor; the typed
+    source read by `desk_source_addresses`, odd spellings a browser opens
+    included) with the Founding year tab (`founded_split`), and the page
+    belt's news and jobs boxes all ask the refusal rule. Still asking
+    nothing: the Companies list, profiles, leads and the conference tabs link
+    a company's website (opening one is a person's own visit); the other
+    editors - `admin.act_posts_at`, the website editors
+    (`page_belt.act_website`, `act_save_website`'s save, the company view's
+    Website field via `act_patch`), the write-up, buyer and ownership
+    editors, Confirm on the Founding year tab (`act_confirm_founded`) - keep
+    typed text unasked, and `apply_web_rulings.apply_founded` and desk.py's
+    founded pile have no check (open problem
+    `co-refusal-gaps-still-open-2026-12-26`).
   - **R3, one honest identity.** Plain requests send `ats.UA` (robots.py's `UA`
     is the same string, kept in step by selftest); every headless browser
     (render_fetch, render_floor, discover_js, find_site_boards, page_reader)

@@ -108,23 +108,30 @@ public page is `functions/crawler.js`, served at `/crawler`):
   names.
 - A page whose content is drawn by JavaScript is opened in a headless browser
   only after a plain request for it came back without a 401, 403, 429 or
-  challenge. Its requests go out as the page makes them, not at the plain
-  requests' pace; the browser's route asks `robots.txt` for every request and
+  challenge (a first 429 holds the host and opens no browser). Its requests
+  go out as the page makes them, not at the plain requests' pace; the
+  browser's route asks `robots.txt` for every request it sees and every
   redirect hop, drops requests to a refused host, to one under a 429 wait or
   whose one request after the wait is still out, treats a 401/403 to any
   request but an image, media or font as the host refusing, and so a
-  challenge it recognises (a Cloudflare one on any request; any other on the
-  page, a frame or an HTML data answer, which the browser is never given).
-  It runs no service worker, Web Worker, shared worker or worklet, opens no
-  WebSocket, WebSocketStream, WebTransport or WebRTC connection, makes no
-  fetchLater, shared-storage, FedCM or ad-auction request, opens no other
-  window, and takes speculation rules out of every page. Beneath all of that
-  it reaches no site by itself: every Chromium the crawler launches gets
+  challenge it recognises (one the answer's headers announce - Cloudflare's,
+  AWS WAF's, SiteGround's - on any request, images, media and fonts
+  included; any other on the page, a frame or an HTML data answer, which the
+  browser is never given). It runs no service worker, Web Worker, shared
+  worker or worklet, opens no WebSocket, WebSocketStream, WebTransport or
+  WebRTC connection, makes no fetchLater, shared-storage, FedCM or
+  ad-auction request, opens no other window, and takes the speculation rules
+  it finds out of each page. Beneath all of that it reaches no site by
+  itself: every browser the crawler's scripts launch gets
   `render_fetch.launch_args()`, a proxy on the same machine where nothing
   listens (local addresses too) and WebRTC's UDP off, so the only requests
-  that reach a site are the ones the route checked and sent itself
-  (measured 2026-12-26: 22 ways round the page-stripping, 132 connections
-  without it, none with it).
+  that reach a site are the ones the route checked and sent itself.
+  Measured 2026-12-26: five ways a page still gets speculation rules to the
+  browser (a `javascript:` page's declarative shadow root, a
+  `document.write` left open, an ISO-2022-JP page, an XSLT page, a cloned
+  shadow root) and a beacon or keepalive fetch a closing page sends - 17
+  pages and both ways of closing - each made 6 connections without it and
+  none with it.
 - Workday is asked from GitHub like any other board, and has been refusing
   GitHub's runners; a board it refuses reads Unknown. Its read from the
   owner's Mac is **paused** (since 2026-12-25) until Cloudflare authorizes the
@@ -134,8 +141,17 @@ public page is `functions/crawler.js`, served at `/crawler`):
   without a link. Add board will not
   wire a board from one, and a capture from one (or for a company whose site
   refused the crawler, or one that names no page) is refused, nothing
-  written. Where the crawler's record of refused sites cannot be read, those
-  lists offer no site and the desk takes no page or board.
+  written; a job sent in through the board, or a company's own claim, is
+  refused for its link, Blocked boards or a refused board, not for the
+  company's website. A task note from such a site (or for such a company)
+  is neither taken nor applied; a founding year read at one, or for such a
+  company, is not kept, and the Founding year tab lists no such company;
+  the page belt links no news item from one and no board of such a company.
+  Where the crawler's record of refused sites cannot be read, those lists
+  offer no site and the desk takes no page or board. The desk's other
+  editors (website, posts-at, write-up, buyer, ownership) keep what a person
+  types without asking it, and its Companies list, profiles, leads and
+  conference tabs still link websites (CLAUDE.md, R2's Known gaps).
 
 Titles are classified by `scripts/classify.py` into **Yes** (quota-carrying
 field sales: AE, Sales Executive, Territory Manager, Regional Sales Manager…),
