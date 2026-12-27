@@ -1248,7 +1248,7 @@ def act_founded(body: dict) -> dict:
     if src:
         companies = admin.read_companies()
         c = _find(companies, body.get("id"))
-        c["founded_source"] = src[:300]
+        c["founded_source"] = src[:admin.FOUNDED_SOURCE_MAX]   # (act_set_founded refused a longer one)
         bad = _save(companies, "page-founded", f"{c['name']}: founded source", body)
         if bad:
             return bad

@@ -27,6 +27,7 @@ import collections
 import contextlib
 import csv
 import datetime as dt
+import functools
 import hashlib
 import http.server
 import io
@@ -1096,7 +1097,10 @@ def q_blocked_sources(companies, board) -> list:
     These are SOURCES, not companies: pages the competitor research would like
     to cite and a script cannot read, so they are not the "Blocked boards"
     retry pile. The rows are read as they stand in data/blocked_sources.json;
-    a person dismisses one when the block does not matter or has lifted.
+    a person dismisses one when the block does not matter to them, which
+    records a desk dismissal and nothing else - only blocked_sources.py
+    --check, on GitHub's runner, asks a site again and can find it answers
+    (review round 10). The tab shows the pages tried as text, not links.
     Not about a company on the board, so it cannot be filtered by sector.
     """
     rows = read("blocked_sources.json", [])
@@ -1832,6 +1836,12 @@ def _founded_rows(companies, board) -> list:
     return unconfirmed + blank
 
 
+# The most of a "where you read it" a founding year is kept with: the page
+# belt keeps no more (page_belt.act_founded), and act_set_founded refuses a
+# longer one rather than cut it (review round 10).
+FOUNDED_SOURCE_MAX = 300
+
+
 def act_set_founded(body: dict) -> dict:
     """Write a founding year somebody read off the company's own page.
 
@@ -1850,7 +1860,16 @@ def act_set_founded(body: dict) -> dict:
     board's platform aside) and of every address `source` names ("where you
     read it", desk_source_addresses; the belt sends it, the tab sends none).
     Where it names a reason, or the crawler's record of refused sites will
-    not read, nothing is written (desk_refused_founded).
+    not read, nothing is written (desk_refused_founded). So too where a
+    host `source` names will not take its UTS 46 form (_host_will_not_encode:
+    DESK_UNPLAIN_WHY, review round 10).
+
+    A SOURCE LONGER THAN FOUNDED_SOURCE_MAX characters (each run of white
+    space counted as one) is refused, writing nothing (review round 10):
+    reading it for addresses grows with the square of a long host-like run,
+    and the page belt keeps no more than that many characters of it. It is
+    never cut and the rest read: a refused host named past the cut would
+    not be asked.
     """
     cid = (body.get("id") or "").strip()
     raw = str(body.get("year") or "").strip()
@@ -1863,11 +1882,19 @@ def act_set_founded(body: dict) -> dict:
     if not (1800 <= year <= this_year):
         return {"error": f"{year} is not a plausible founding year "
                          f"(1800-{this_year})"}
+    source = str(body.get("source") or "")
+    told = len(re.sub(r"\s+", " ", source).strip())
+    if told > FOUNDED_SOURCE_MAX:
+        return {"error": f"Not saved: \"where you read it\" is {told} characters long, and the desk keeps "
+                         f"at most {FOUNDED_SOURCE_MAX}. Give the address you read it at, or a few words "
+                         f"saying where. Nothing was written."}
     companies = read_companies()
     c = next((x for x in companies if x["id"] == cid), None)
     if c is None:
         return {"error": "no such company"}
-    held = desk_refusal(cid, desk_source_addresses(body.get("source")), companies=companies, own=True)
+    named = desk_source_addresses(source)
+    held = desk_refusal(cid, named, companies=companies, own=True) or (
+        DESK_UNPLAIN_WHY if any(_host_will_not_encode(u) for u in named) else "")
     if held:
         return desk_refused_founded(held)
     was = c.get("year_founded")
@@ -4278,13 +4305,29 @@ DESK_SKIPPED = "skipped, because the site refused the crawler"
 # unread.
 DESK_UNREAD = "skipped, because it could not be checked against the sites that refused the crawler"
 DESK_UNREAD_WHY = "the crawler's record of the sites that turned it away could not be read"
+# AN ADDRESS WRITTEN SO A BROWSER COULD OPEN ANOTHER HOST IS HELD TOO (2026-12-26,
+# review round 10, "comply with cloudflare"): where no form of an address names a
+# refusal, _DeskRefusals._addresses still holds one _desk_reading holds for its
+# spelling - an http(s) address the crawler's own rule would not send
+# (ats.plain_address) or whose refusal key is empty or only the scheme, or, off
+# its ASCII fast path, one whose host will not read or encode. The reason ends
+# DESK_UNPLAIN_WHY, and desk_skipped() leads with DESK_UNPLAIN for it: "the site
+# refused the crawler" would be false of a host that refused nothing.
+DESK_UNPLAIN = "skipped, because an address is not written plainly"
+DESK_UNPLAIN_WHY = ("an address is written so a browser could open a different host than the one it "
+                    "names, and should be typed plainly")
 
 
 def desk_skipped(why) -> str:
     """The words a desk answer leads with for a reason desk_refusal gave:
-    DESK_SKIPPED, or DESK_UNREAD where the reason is that the crawler's
-    record of refused sites would not read."""
-    return DESK_UNREAD if str(why or "").startswith(DESK_UNREAD_WHY) else DESK_SKIPPED
+    DESK_SKIPPED; DESK_UNREAD where the reason is that the crawler's record
+    of refused sites would not read; DESK_UNPLAIN where it is that an
+    address is written so a browser could open another host than it names
+    (the reason ends DESK_UNPLAIN_WHY)."""
+    s = str(why or "")
+    if s.startswith(DESK_UNREAD_WHY):
+        return DESK_UNREAD
+    return DESK_UNPLAIN if s.endswith(DESK_UNPLAIN_WHY) else DESK_SKIPPED
 
 
 def desk_hold_kind(why) -> str:
@@ -4295,7 +4338,9 @@ def desk_hold_kind(why) -> str:
     Mac's read is paused, Rippling, Gusto (desk_platforms_refused, the
     reason given word for word): the owner's pause, or the platform's
     answer to every company on it, never a refusal recorded against this
-    company's own site; "refused" for any other reason; "" for none. The
+    company's own site; "unplain" where an address is written so a browser
+    could open another host than it names (DESK_UNPLAIN_WHY, 2026-12-26,
+    review round 10); "refused" for any other reason; "" for none. The
     page belt's jobs box said "a site that turned the crawler away" of a
     Workday board the owner had paused, which turned nothing away."""
     s = str(why or "")
@@ -4303,6 +4348,8 @@ def desk_hold_kind(why) -> str:
         return ""
     if desk_skipped(s) == DESK_UNREAD:
         return "unread"
+    if desk_skipped(s) == DESK_UNPLAIN:
+        return "unplain"
     if s in set(DESK_PLATFORMS_REFUSED.values()) | {DESK_WORKDAY_PAUSED}:
         return "platform"
     return "refused"
@@ -4493,36 +4540,48 @@ class _DeskRefusals:
         """why()'s answer for these addresses alone, or "". `platforms`: an
         address on a platform the desk asks nothing of today (DESK_PLATFORMS_REFUSED,
         Workday while paused) is held for that; False leaves such an address
-        out altogether (why()'s `own`). Each address is asked as typed and
-        as a browser opens it (_as_browsers_open)."""
-        for u in (x for raw in urls for x in _as_browsers_open(raw)):
-            if not u:
-                continue
-            plat = _platform_of(u)
-            if plat in self.platforms:
-                if not platforms:
+        out of the refusal questions (why()'s `own`), though not out of the
+        spelling hold below. Each address is asked in every form
+        _desk_reading gives it - as typed; with its tabs and line breaks
+        taken out and its outer spaces and control characters stripped; in
+        _as_browsers_open's forms; and by its host's UTS 46 form - and the
+        first refusal any form of any address names is the answer. Where
+        none names one, and any address _desk_reading holds for its spelling
+        (an http(s) address the crawler would not send, ats.plain_address,
+        or one whose host does not read or will not encode), the answer is
+        DESK_UNPLAIN_WHY (2026-12-26, review round 10)."""
+        odd = False
+        for raw in urls:
+            forms, unplain = _desk_reading(str(raw or ""))
+            odd = odd or unplain
+            for u in forms:
+                if not u:
                     continue
-                return self.platforms[plat]
-            k = ats.refusal_key(u)
-            if k and k in self.by_host:
-                return (f"{k} refused the last GitHub run ({self.by_host[k][:120]}): a refused site is not "
-                        f"asked again from this machine")
-            # (refusal_records.board_refusals - the link check, the scrub's tries, the
-            # Blocked boards queue, the blocked sources - read once if an address is asked about)
-            recorded = self.recorded()
-            if k and k in recorded:
-                return (f"{k} refused the crawler ({recorded[k][:120]}): a refused site is not asked "
-                        f"again from this machine")
-            try:
-                why = ats.refused_host(u)
-            except ats.RefusalsUnread as exc:
-                # FAIL CLOSED (2026-12-26, "comply with cloudflare"): records that
-                # will not read clear nothing - the row is held, the write refused
-                self.unread = self.unread or _unread_reason(exc)
-                return self.unread
-            if why:
-                return f"{k} refused the crawler earlier ({why[:120]}), so nothing more is sent there"
-        return ""
+                plat = _platform_of(u)
+                if plat in self.platforms:
+                    if not platforms:
+                        continue
+                    return self.platforms[plat]
+                k = ats.refusal_key(u)
+                if k and k in self.by_host:
+                    return (f"{k} refused the last GitHub run ({self.by_host[k][:120]}): a refused site is not "
+                            f"asked again from this machine")
+                # (refusal_records.board_refusals - the link check, the scrub's tries, the
+                # Blocked boards queue, the blocked sources - read once if an address is asked about)
+                recorded = self.recorded()
+                if k and k in recorded:
+                    return (f"{k} refused the crawler ({recorded[k][:120]}): a refused site is not asked "
+                            f"again from this machine")
+                try:
+                    why = ats.refused_host(u)
+                except ats.RefusalsUnread as exc:
+                    # FAIL CLOSED (2026-12-26, "comply with cloudflare"): records that
+                    # will not read clear nothing - the row is held, the write refused
+                    self.unread = self.unread or _unread_reason(exc)
+                    return self.unread
+                if why:
+                    return f"{k} refused the crawler earlier ({why[:120]}), so nothing more is sent there"
+        return DESK_UNPLAIN_WHY if odd else ""
 
     def own_urls(self, cid) -> list:
         """The company's own addresses, as its record and the last run name
@@ -4570,6 +4629,15 @@ def desk_refusal(cid: str | None = None, urls=(), block: dict | None = None,
     return _DeskRefusals(companies, board).why(cid, urls, block, own=own)
 
 
+def _refused_tail(why, unread: str, unplain: str, refused: str) -> str:
+    """The closing words of a refused desk write, by desk_skipped(why):
+    `unread` where the crawler's record of refused sites would not read,
+    `unplain` where an address is written so a browser could open another
+    host than it names (DESK_UNPLAIN), `refused` otherwise."""
+    lead = desk_skipped(why)
+    return unread if lead == DESK_UNREAD else unplain if lead == DESK_UNPLAIN else refused
+
+
 def desk_refused_answer(why: str) -> dict:
     """The error a probing desk action gives when desk_refusal names a reason."""
     return {"error": f"Not checked: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. Nothing was asked "
@@ -4582,10 +4650,11 @@ def desk_refused_capture(why: str) -> dict:
     refused: nothing is written (the capture extension sets it aside, with
     this reason, among its refused captures). Where the reason is that the
     crawler's record of refused sites would not read, it says that instead
-    (2026-12-26)."""
-    tail = ("a capture is taken only once it can be checked against that record"
-            if desk_skipped(why) == DESK_UNREAD else
-            "a site that refused the crawler is not captured by hand either")
+    (2026-12-26); where an address is written so a browser could open
+    another host than it names, that (review round 10)."""
+    tail = _refused_tail(why, "a capture is taken only once it can be checked against that record",
+                         "a capture is taken only from addresses typed plainly",
+                         "a site that refused the crawler is not captured by hand either")
     return {"error": f"Not captured: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. Nothing was "
                      f"written: {tail} (owner, 2026-12-25: \"comply with cloudflare\").",
             "refused": True}
@@ -4596,10 +4665,12 @@ def desk_refused_note(why: str) -> dict:
     was taken on, the address it records, the board that address names or
     the company (2026-12-26, "comply with cloudflare"): nothing is written,
     so apply_task_notes.py has nothing to apply. Where the reason is that
-    the crawler's record of refused sites would not read, it says that."""
-    tail = ("a note is taken only once it can be checked against that record"
-            if desk_skipped(why) == DESK_UNREAD else
-            "what a person read off a site that refused the crawler is not kept either")
+    the crawler's record of refused sites would not read, it says that;
+    where an address is written so a browser could open another host than
+    it names, that (review round 10)."""
+    tail = _refused_tail(why, "a note is taken only once it can be checked against that record",
+                         "a note is taken only with its addresses typed plainly",
+                         "what a person read off a site that refused the crawler is not kept either")
     return {"error": f"Not noted: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. Nothing was "
                      f"written: {tail} (owner, 2026-12-25: \"comply with cloudflare\").",
             "refused": True}
@@ -4612,10 +4683,12 @@ def desk_refused_founded(why: str) -> dict:
     the year was read at (2026-12-26, "comply with cloudflare"): the same
     rule, and the same words, as a founding-year task note
     (desk_refused_note). Nothing is written; where the reason is that the
-    crawler's record of refused sites would not read, it says that."""
-    tail = ("a founding year is kept only once it can be checked against that record"
-            if desk_skipped(why) == DESK_UNREAD else
-            "what a person read off a site that refused the crawler is not kept either")
+    crawler's record of refused sites would not read, it says that; where
+    an address is written so a browser could open another host than it
+    names, that (review round 10)."""
+    tail = _refused_tail(why, "a founding year is kept only once it can be checked against that record",
+                         "a founding year is kept only with its addresses typed plainly",
+                         "what a person read off a site that refused the crawler is not kept either")
     return {"error": f"Not saved: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. Nothing was "
                      f"written: {tail} (owner, 2026-12-25: \"comply with cloudflare\").",
             "refused": True}
@@ -4626,19 +4699,124 @@ _SCHEMELESS = re.compile(r"(?i)[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a
 
 
 def _as_browsers_open(u) -> list:
-    """`u`, and where it differs the address a browser opens for it (review
-    round 9, "comply with cloudflare"): compatibility letters folded (a
-    full-width "zf", U+FF5A U+FF46, is "zf"), zero-width characters dropped and percent-
-    escapes decoded. A browser opens all three at the plain host, which
-    ats.refusal_key, reading the host as typed, would not know - so a note,
-    a capture or a board typed that way reached a refused host past every
-    desk door. The desk asks the refusal rule of both."""
+    """`u`, and where it differs `u` with three of its spellings undone
+    (review round 9, "comply with cloudflare"): compatibility letters folded
+    (a full-width "zf", U+FF5A U+FF46, is "zf"), the six zero-width
+    characters below dropped, and percent-escapes decoded. A browser opens
+    each of the three at the plain host, which ats.refusal_key, reading the
+    host as typed, would not know - so a note, a capture or a board typed
+    that way reached a refused host past every desk door. These are not
+    every way a browser reads an address: _desk_reading asks these forms
+    and more (review round 10)."""
     import unicodedata
     typed = str(u or "")
     plain = unicodedata.normalize("NFKC", typed)
     plain = re.sub(r"[\u200b-\u200d\u2060\ufeff\u00ad]", "", plain)
     plain = urllib.parse.unquote(plain)
     return [typed] if plain == typed else [typed, plain]
+
+
+_C0_OR_SPACE = "".join(map(chr, range(0x21)))      # U+0000 to U+001F, and the space
+
+
+def _host_read(u: str) -> str | None:
+    """The host urlsplit reads in `u` - after '//' where `u` has no '://',
+    as ats.refusal_key reads one - in lower case, "" for none; None where
+    urlsplit raises (a '[' or ']' out of place)."""
+    try:
+        return urllib.parse.urlsplit(u if "://" in u else "//" + u).hostname or ""
+    except ValueError:
+        return None
+
+
+@functools.lru_cache(maxsize=16384)
+def _desk_reading(u: str) -> tuple[tuple, bool]:
+    """(the forms of the address `u` the refusal rule is asked of, whether
+    `u` is held for its spelling) - _DeskRefusals._addresses' reading of
+    one address (2026-12-26, review round 10, "comply with cloudflare").
+    The answer depends on the address alone, so it is worked out once a
+    process: ats.plain_address prepares a request, and one act_worklist
+    call asks of thousands of addresses.
+
+    A browser read `https://acme.com\\careers`, `https:///acme.com`,
+    `https:/acme.com`, a host written with U+3002 or U+FF61 for its dots or
+    with a character UTS 46 ignores (U+034F, U+FE0F, U+180B, U+2063), and
+    `https://a[@acme.com/` all as acme.com, while ats.refusal_key read
+    another host, "https" or "" for each (and "" was taken as clean), so
+    the desk handed such an address to the capture extension and staged a
+    note naming it, though acme.com had refused the crawler.
+
+    So `u` is first read with the two steps a browser takes before it reads
+    an address: ASCII tab, LF and CR taken out anywhere, C0 controls and
+    spaces stripped at both ends. The forms are `u` and that reading, each
+    with _as_browsers_open's forms; then, unless `u` is all ASCII with no
+    tab, LF, CR, backslash, "@", "[" or "xn--" in it (UTS 46 would only
+    lower such a host, as refusal_key does, so it is not put through IDNA),
+    each form's host in its UTS 46 form (idna.encode(host, uts46=True), the
+    encoding requests sends a name in) and, for an xn-- host, its decoded
+    form.
+
+    HELD FOR ITS SPELLING: a reading that begins "http:" or "https:" in any
+    case, whatever slashes follow, that ats.plain_address refuses (the
+    crawler's own rule: it sends nothing to such an address) or whose
+    refusal key is empty or only the scheme; and, off the ASCII fast path,
+    any address one of whose forms has a host that will not read or will
+    not encode."""
+    import idna
+    typed = str(u or "")
+    read = re.sub(r"[\t\n\r]", "", typed).strip(_C0_OR_SPACE)
+    forms = list(dict.fromkeys(_as_browsers_open(typed) + _as_browsers_open(read)))
+    odd = False
+    if re.match(r"https?:", read, re.I):
+        try:
+            ats.plain_address(read)
+        except ats.AtsError:
+            odd = True
+        odd = odd or ats.refusal_key(read) in ("", "http", "https")
+    if typed.isascii() and not re.search(r"[\t\n\r\\@\[]", typed) and "xn--" not in typed.lower():
+        return tuple(forms), odd
+    for f in list(forms):
+        host = _host_read(f)
+        if host is None:
+            odd = True
+            continue
+        if not host:
+            continue
+        try:
+            ace = idna.encode(host, uts46=True).decode("ascii")
+            forms.append(f"https://{ace}/")
+            if "xn--" in ace:
+                forms.append(f"https://{idna.decode(ace)}/")
+        except Exception:                          # noqa: BLE001 - a host that will not encode
+            odd = True
+    return tuple(dict.fromkeys(forms)), odd
+
+
+def _uts46_char(ch: str) -> str:
+    """One code point as UTS 46 maps it (STD3 rules off, non-transitional):
+    U+3002, U+FF61 and U+FF0E are ".", an ignored one is "", a letter is
+    lower case; a code point UTS 46 rejects is kept as it is."""
+    import idna
+    try:
+        return idna.uts46_remap(ch, std3_rules=False, transitional=False)
+    except idna.IDNAError:
+        return ch
+
+
+def _host_will_not_encode(u) -> bool:
+    """Whether the host of `u`, read as ats.refusal_key reads it, does not
+    read or will not take its UTS 46 form (idna.encode(host, uts46=True)
+    raises); False for no host at all."""
+    import idna
+    host = _host_read(str(u or ""))
+    if host is None:
+        return True
+    try:
+        if host:
+            idna.encode(host, uts46=True)
+    except idna.IDNAError:
+        return True
+    return False
 
 
 def desk_source_addresses(text) -> list:
@@ -4658,9 +4836,28 @@ def desk_source_addresses(text) -> list:
     host past this, though a browser opens each. The text is read in its
     compatibility form with zero-width characters taken out and "[.]"
     written ".", every host-like run inside a word is asked as well as the
-    whole word, and an http(s) address is asked percent-decoded too."""
+    whole word, and an http(s) address is asked percent-decoded too. Words
+    in a decoded query are asked as hosts too: a search address whose
+    query names acme.com is asked of acme.com as well - the strict
+    direction (review round 10).
+
+    AS UTS 46 READS IT (review round 10): a host written with U+3002 or
+    U+FF61 for its dots, or with a character UTS 46 ignores (U+034F,
+    U+FE0F, U+180B, U+2063), named the refused host to a browser and
+    another host, or none, here - written with no scheme, such a host
+    named nothing at all. So a text that is not all ASCII has, after its
+    compatibility form, each code point mapped as UTS 46 maps it
+    (idna.uts46_remap, STD3 rules off, non-transitional; a code point it
+    rejects is kept as it is) before it is cut into words: those dots are
+    "." and those characters gone; so is a word's percent-decoded form
+    before the host-like runs inside it are found. Each address found is
+    then asked through desk_refusal, which asks a host that is not plain
+    ASCII in its UTS 46 form (_desk_reading), and act_set_founded refuses
+    the year where a host named will not encode (_host_will_not_encode)."""
     import unicodedata
     text = unicodedata.normalize("NFKC", str(text or ""))
+    if not text.isascii():
+        text = "".join(_uts46_char(ch) for ch in text)
     text = re.sub(r"[\u200b-\u200d\u2060\ufeff\u00ad]", "", text)
     text = re.sub(r"[\[({]\s*(?:\.|dot)\s*[\])}]", ".", text, flags=re.I)
     out = []
@@ -4673,24 +4870,29 @@ def desk_source_addresses(text) -> list:
                 out.append(plain)
         elif _SCHEMELESS.fullmatch(tok):
             out.append("https://" + tok)
-        for m in _SCHEMELESS.finditer(urllib.parse.unquote(tok)):
+        inner = urllib.parse.unquote(tok)
+        if not inner.isascii():                    # (a dot or an ignored character percent-encoded)
+            inner = "".join(_uts46_char(ch) for ch in unicodedata.normalize("NFKC", inner))
+        for m in _SCHEMELESS.finditer(inner):
             if "https://" + m.group(0) not in out and m.group(0) != tok:
                 out.append("https://" + m.group(0).rstrip(".:!?"))
     return out
 
 
 def desk_refused_board(why: str, page_read: bool = False) -> dict:
-    """The error the page belt's Add board (page_belt.act_board) gives when
-    desk_refusal names the company, the pasted address or the board it names
-    (2026-12-26, "comply with cloudflare": a board read off a refused site by
-    a person's browser is that site asked again). Nothing is written, and
-    "Wire it anyway" is not offered: no `mismatch`. `page_read`: the pasted
-    page was read before the board it names was found refused."""
+    """The error the page belt's Add board (page_belt.act_board), and Set
+    board (act_set_board: the No board found tab's Save, the Ask box's
+    proposal), give when desk_refusal names the company, the pasted address
+    or the board it names (2026-12-26, "comply with cloudflare": a board read
+    off a refused site by a person's browser is that site asked again).
+    Nothing is written, and "Wire it anyway" is not offered: no `mismatch`.
+    `page_read`: the pasted page was read before the board it names was
+    found refused."""
     asked = ("The page was read, and the board it names was not asked. Nothing was written"
              if page_read else "Nothing was asked and nothing was written")
-    tail = ("a board is wired only once it can be checked against that record"
-            if desk_skipped(why) == DESK_UNREAD else
-            "a board read off a site that refused the crawler is not wired by hand either")
+    tail = _refused_tail(why, "a board is wired only once it can be checked against that record",
+                         "a board is wired only once its addresses are typed plainly",
+                         "a board read off a site that refused the crawler is not wired by hand either")
     return {"error": f"Not wired: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. {asked}: {tail} "
                      f"(owner, 2026-12-25: \"comply with cloudflare\").",
             "refused": True}
@@ -5923,11 +6125,16 @@ def act_patch(body: dict) -> dict:
     # this file can make - point "prepared" at greenhouse/axon and the next
     # refresh reports Axon's ~500 requisitions as Prepared's, the exact false
     # Yes the proposal flow exists to refuse. Board changes go through
-    # /api/set-board, which verifies, or they do not happen.
+    # /api/set-board - an explicit action, which takes a known board type,
+    # refuses a Workable account number and asks the desk's refusal rule
+    # first (review round 10: it was said to verify the ref live, which it
+    # does not) - or through the proposal flow, which verifies; or they do
+    # not happen.
     if "ats" in fields:
         return {"error": "ats cannot be patched here, with or without other "
                          "fields - board changes go through set-board, which "
-                         "verifies the ref against the live board first. "
+                         "takes a known board type and asks first whether the "
+                         "company or the board refused the crawler. "
                          "Nothing was written."}
     # A YEAR ARRIVES AS TEXT FROM ANY FORM. validate() refuses a string
     # year_founded, so the approval screen's Year field could never land: a
@@ -5947,9 +6154,15 @@ def act_patch(body: dict) -> dict:
         # review round 9): act_set_founded refuses a year for a company the
         # desk holds by its own addresses, and this field saved one with no
         # question. A year set (not cleared, not left as it was) asks the
-        # same desk_refusal, own=True; a refusal writes nothing.
+        # same desk_refusal, own=True; a refusal writes nothing. It asks of the
+        # company AS IT WILL BE (review round 10): the patch's fields applied
+        # to a copy, its website included, so a year sent with a refused
+        # website in one patch is refused too - the record on file was asked,
+        # and passed it.
         if fields["year_founded"] is not None and fields["year_founded"] != c.get("year_founded"):
-            held = desk_refusal(c["id"], [], companies=companies, own=True)
+            after = dict(c, **{k: fields[k] for k in touched})
+            held = desk_refusal(c["id"], [], companies=[after if x is c else x for x in companies],
+                                own=True)
             if held:
                 return desk_refused_founded(held)
     was = dict(c)
@@ -6279,6 +6492,22 @@ def act_verify_board(body: dict) -> dict:
 
 
 def act_set_board(body: dict) -> dict:
+    """Wire a company's board by hand: the No board found tab's Save, and
+    the Ask box's proposal once a person clicks it. It takes a type in
+    ATS_TYPES (one the crawler reads, or "unknown") and refuses a Workable
+    account number; it reads no board itself, so a ref is not verified
+    here.
+
+    NOT ONTO A SITE THAT REFUSED THE CRAWLER (2026-12-26, review round 10,
+    "comply with cloudflare"). The page belt's Add board refused a Rippling
+    board, a Gusto one or a board on a refused host, and this door wrote
+    any of them. It now asks what page_belt.act_board asks, before it
+    writes anything: desk_refusal of the company with its own addresses
+    (`own`) and of the new board block - its platform (Workday while the
+    Mac's read is paused, Rippling, Gusto), a board that refused the last
+    GitHub run, the host the block is read at. Where that names a reason,
+    the crawler's record of refused sites not reading among them, nothing
+    is written (desk_refused_board)."""
     companies = read_companies()
     c = next((x for x in companies if x["id"] == body.get("id")), None)
     if not c:
@@ -6297,7 +6526,11 @@ def act_set_board(body: dict) -> dict:
                          f"Open one of its postings, see where it lands "
                          f"(apply.workable.com/<slug>/j/...), and set the board by that slug. "
                          f"Nothing was written."}
-    c["ats"] = {"type": block["type"], "ref": block.get("ref")}
+    wired = {"type": block["type"], "ref": block.get("ref")}
+    held = desk_refusal(c["id"], [], block=wired, companies=companies, own=True)
+    if held:
+        return desk_refused_board(held)
+    c["ats"] = wired
     c["ats_note"] = body.get("note") or "set by hand in admin"
     err = validate(companies)
     if err:
@@ -7155,6 +7388,14 @@ def _ask_probe(url: str) -> dict:
     page carries that ATS's marker, "html" when our reader can enumerate job
     titles off it, and None when neither - which is an answer, not a failure,
     and the caller says so rather than wiring a page that lists nothing.
+
+    NEVER OF A SITE THAT REFUSED THE CRAWLER (desk_refusal, 2026-12-25), and
+    that is asked FIRST (review round 10): the address is asked before the
+    marker table reads it, so a pasted Rippling or Gusto link, or one on a
+    refused host, comes back as an error saying why and is not proposed as
+    a board; the board a marker names - in the address or in the page - is
+    asked too (desk_refusal of its block). Set board asks the company and
+    the board again before it writes (act_set_board).
     """
     import add_company
     out = {"kind": None, "ref": None, "titles": [], "host": "", "error": None}
@@ -7162,16 +7403,23 @@ def _ask_probe(url: str) -> dict:
     if not clean:
         return dict(out, error=why or "that does not look like a link")
     out["host"] = (urllib.parse.urlsplit(clean).netloc or "").lower()
+    refused = desk_refusal(None, [clean])
+    if refused:
+        return dict(out, error=f"the page was not read, {desk_skipped(refused)}: {refused}")
+
+    def board_named(kindname, ref, read_page):
+        held = desk_refusal(None, [], block={"type": kindname, "ref": ref})
+        if held:
+            return dict(out, error=(f"the page was read, and the {kindname} board it names was not "
+                                    if read_page else f"the {kindname} board was not ")
+                                   + f"proposed, {desk_skipped(held)}: {held}")
+        return dict(out, kind=kindname, ref=ref)
     # the ATS marker table, against the URL itself first - a pasted
     # boards.greenhouse.io link needs no fetch to be recognised
     for kindname, pat in add_company.ATS_MARKERS:
         m = re.search(pat, clean, re.I)
         if m:
-            return dict(out, kind=kindname, ref=m.group(1))
-    # (never of a site that refused the crawler: desk_refusal, 2026-12-25)
-    refused = desk_refusal(None, [clean])
-    if refused:
-        return dict(out, error=f"the page was not read, {desk_skipped(refused)}: {refused}")
+            return board_named(kindname, m.group(1), False)
     try:
         html, _note = add_company.fetch(clean)
     except Exception as exc:
@@ -7181,7 +7429,7 @@ def _ask_probe(url: str) -> dict:
     for kindname, pat in add_company.ATS_MARKERS:
         m = re.search(pat, html, re.I)
         if m:
-            return dict(out, kind=kindname, ref=m.group(1))
+            return board_named(kindname, m.group(1), True)
     try:
         rows = ats.fetch_html_titles(clean)
     except Exception as exc:
