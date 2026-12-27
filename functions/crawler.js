@@ -217,7 +217,24 @@
  *     "five ways"; open problem co-browser-speculation-rules-unchecked,
  *     resolved). No stripping was added for them: launch_args is the
  *     guarantee, the stripping a courtesy;
- *   - every browser reader sends render_fetch.UA.
+ *   - every browser reader sends render_fetch.UA;
+ *   - "What it reads" names every read of a company's site (review round 14,
+ *     2026-12-27: the logo clause named less than fetch_logos asks, and the
+ *     newsroom probe was not named): the logo read asks the address on file,
+ *     its www or bare twin and then plain http only after an error that is no
+ *     refusal (fetch_logos.fetch_one's attempts), at most two web app
+ *     manifests (manifest_icons: the page's own, then /site.webmanifest and
+ *     /manifest.json, the second only when the first named no icon) and at
+ *     most 16 images, BLIND_PATHS last (candidates); a claimant's one logo
+ *     address (logos.install); the careers finders' guesses
+ *     (careers_rules.GUESS_PATHS, discover_ats.HOP_PATHS, the control address
+ *     find_site_boards.CONTROL_PATH); link_check's plain http and www or bare
+ *     twin, of a link that gave no answer and is not in REFUSALS; and the
+ *     readers only a person runs, which no workflow runs: fetch_profiles.py
+ *     --probe-news (PROBE_REQUESTS, PROBE_PATHS, PROBE_SUBDOMAINS,
+ *     PROBE_SITEMAP_READS, PROBE_SITEMAP_PAGES), redirect_sweep.py,
+ *     geocode_cities.py, read_page.py and the guessers find_websites.py,
+ *     supplier_identity.py and resolve_org_sites.py.
  * Change the code and this page together
  * (check_the_crawler_page_says_what_the_crawler_does pins the words and the
  * numbers and refuses the old wording; check_the_crawler_honours_robots_txt,
@@ -327,19 +344,45 @@ so people can find them in one place.</p>
 <ul>
 <li>Public job boards and careers pages, and the public JSON feeds and APIs that job-board
 platforms publish for them</li>
-<li>Company newsrooms and press pages</li>
-<li>Conference and trade-show sites</li>
-<li>Company websites, to learn what a company does and to find its careers page; to take its logo
-(the icons and images its pages name, wherever they are hosted, and if none, a few usual addresses
-such as <code>/favicon.ico</code> and <code>/logo.png</code>); and once a week, to check that each link
-the board publishes for a company (its website, its careers page, where it posts its jobs) still
-leads where it says</li>
+<li>Company newsrooms and press pages, the articles they link to on the same site, and the news feeds
+they name</li>
+<li>Conference and trade-show sites, and the sites of the associations that hold them</li>
+<li>Company websites, to learn what a company does and to find its careers page: its home page and
+some of the pages its own pages link to, its sitemap and the careers pages it lists, usual addresses
+such as <code>/careers</code>, <code>/jobs</code>, <code>/about</code> and <code>/company</code>, and
+one address no site has (<code>/zz-no-such-page-8471</code>), to tell whether a site answers every
+address with a page</li>
+<li>Company websites, to take a company's logo: the page at the address on file as its website (and,
+only if it gives no answer at all or its redirects lead nowhere, the same at its <code>www</code> or
+bare twin, then over plain http; never after a refusal); at most two web app manifests, those that
+page names, wherever they are hosted, and then <code>/site.webmanifest</code> and
+<code>/manifest.json</code> on the site, the second asked only when the first gives no icon; then, one
+at a time until one is an image it can use, at most 16 addresses: the icons, logo images and share
+images that page names and the icons its manifest names, wherever they are hosted, and after them
+usual addresses on the site such as <code>/favicon.ico</code> and <code>/logo.png</code>. For a company
+that has claimed its page on the board, also the one image at the address it gives as its logo</li>
+<li>Once a week, and when a person starts that check by hand, each link the board publishes for a
+company (its website, its careers page, where it posts its jobs), to check that it still leads where
+it says; a link that gave no answer at all, or whose redirects lead nowhere, may be asked again over
+plain http and at its <code>www</code> or bare twin, but never one that was refused or hung up</li>
+<li>The home page of each company with no job board on file, only when a person runs that program by
+hand, to see where its website now leads</li>
+<li>Usual newsroom addresses on a company's site, only when a person runs that program by hand, to
+find the newsroom of a company that has none on file: its sitemaps (those its <code>robots.txt</code>
+names, <code>/sitemap.xml</code>, <code>/sitemap_index.xml</code> and the sitemaps an index lists, at
+most four) and up to three newsroom pages they list; then 18 usual paths such as
+<code>/newsroom</code>, <code>/news</code>, <code>/press</code> and <code>/blog</code>, and the
+<code>blog.</code>, <code>news.</code>, <code>newsroom.</code> and <code>press.</code> subdomains of
+its website; and a news feed a page it tried names. At most 24 requests a company to look (each
+redirect hop one of them, <code>robots.txt</code> apart); a newsroom it finds is then read as
+above</li>
 <li>OpenStreetMap's public geocoder (Nominatim), only when a person runs that program by hand, to place
 the cities that roles and conferences name; its <code>robots.txt</code> is asked first, like any other</li>
 <li>Single public pages, picked by a person or by a session a person runs, read one at a time by hand,
 to check a fact about a company (where it is based, when it was founded) or to cite as a source</li>
-<li>Addresses guessed from a company's name (the name with .com, .io and the like), only when a person
-runs that program by hand, to find which one is the company's website</li>
+<li>Addresses guessed from the name of a company, or of an association that holds a conference (the
+name in a few spellings, or its initials, with .com, .org, .io and the like), only in programs a
+person runs by hand, to find which one is its website</li>
 </ul>
 <p>Only what is public. It never signs in, never fills in forms and never reads anything behind a login.</p>
 
