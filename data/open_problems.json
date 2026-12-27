@@ -2568,13 +2568,31 @@
     "topic": "process",
     "kind": "one",
     "subject": "Owner questions from the 2026-12-27 crawler round: two more choices the code waits on",
-    "says": "Review rounds 12 and 13 (the owner, 2026-12-25: 'comply with cloudflare') leave two choices beside co-crawler-owner-decisions-2026-12-26: (11) the desk's Ask box may propose saving a pasted link as a company's website (any link when it has none, or a same-site page that is no listing), and that save's board probe (admin.act_save_website), like an agent's board proposal (act_board_proposal, proposal_rulings._accept_board), asks only the pasted address and the board it finds - not the company's own addresses, as Set board and Add board do (own=True) - so a company held for its own site can still be given a clean board; (12) an add-company run that opens no pull request (one whose submitted site refused the crawler among them) writes its refusals to data/refusals/add-company-<issue>.json on the runner, and the file is lost when the run ends.",
-    "next": "On (11): ask own=True in act_save_website's two desk_refusal calls and in both agent board doors, refusing more, or keep them as now (/crawler says only Set board and Add board wire none for a held company). On (12): an add-company step that commits that one file to main when no pull request opened (rebasing on push, in the data concurrency group), so a later submission of the same site within 20 hours is not asked again - which has an issue-triggered workflow push to main - or keep it as now (/crawler says such refusals never reach the ledger). The owner answers each by number, in his own dated words; a session builds only what he chose, with its checks, and changes /crawler to match.",
+    "says": "Review rounds 12 and 13 (the owner, 2026-12-25: 'comply with cloudflare') leave two choices beside co-crawler-owner-decisions-2026-12-26: (11) the desk's Ask box may propose saving a pasted link as a company's website (any link when it has none, or a same-site page that is no listing), and that save's board probe (admin.act_save_website) and the desk's accept of an agent's board (act_board_proposal) ask only the pasted address and the board found, not the company's own addresses as Set board and Add board do (own=True); proposal_rulings._accept_board asks the desk's rule nothing; so a company held for its own site can still get a clean board; (12) an add-company run that opens no pull request (one whose submitted site refused the crawler among them) writes its refusals to data/refusals/add-company-<issue>.json on the runner, and the file is lost when the run ends.",
+    "next": "On (11): own=True in act_save_website's two desk_refusal calls and act_board_proposal's, and a new desk_refusal(cid, block=block, own=True) in proposal_rulings._accept_board, refusing more, or keep them as now (/crawler says only Set board and Add board wire none for a held company). On (12): an add-company step that commits that one file to main when no pull request opened (rebasing on push, in the data concurrency group), so a later submission of the same site within 20 hours is not asked again - which has an issue-triggered workflow push to main - or keep it as now (/crawler says such refusals never reach the ledger). The owner answers each by number, in his own dated words; a session builds only what he chose, with its checks, and changes /crawler to match.",
     "evidence": [
       "https://sledjobs.com/crawler",
       "scripts/admin.py",
       "scripts/proposal_rulings.py",
       "scripts/refusals_ledger.py"
+    ],
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-27",
+    "status": "open",
+    "subject_ids": []
+  },
+  {
+    "id": "co-desk-address-reader-limits-2026-12-27",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "The desk's address reader misses a host in another script typed without its scheme, and reads a very long word slowly",
+    "says": "Found by review round 13's verifiers (the owner, 2026-12-25: 'comply with cloudflare'). admin.desk_source_addresses finds a host typed without https:// through an ASCII-only pattern, so a host with letters outside ASCII written inside other words is missed and a fragment of it asked instead: 'nothing at zn-stra\u00dfe.com/careers' asks https://e.com, so with that host's xn-- form refused such a nothing note, a founding year's source naming it, or a search for it is kept. Typed alone or with https:// it is held. No refused host outside ASCII is in the data today. Also, the reader is quadratic on one long word (8,000 characters, 1.4 s) and a nothing note's text has no length cap, though the capture extension sends none and the endpoint needs the desk's token.",
+    "next": "For a session: in desk_source_addresses, also take a word outside ASCII whose host encodes (idna, uts46) to the ASCII pattern's form - tried in memory by the verifier: it finds https://zn-stra\u00dfe.com/careers and https://www.zn-stra\u00dfe.com, while 'Caf\u00e9 site, nothing listed' still gives none - with cases in check_a_founding_year_from_a_refused_site_is_not_kept and check_a_note_from_a_refused_site_is_neither_taken_nor_applied; and cap a nothing note's text as FOUNDED_SOURCE_MAX caps a founded source, refusing anything longer. Then resolve this row.",
+    "evidence": [
+      "scripts/admin.py",
+      "scripts/apply_task_notes.py",
+      "https://sledjobs.com/crawler"
     ],
     "filed_by": "agent:cloudflare-compliance-2026-12-25",
     "filed_on": "2026-12-27",

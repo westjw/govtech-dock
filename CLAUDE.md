@@ -1021,8 +1021,10 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     the title tested at the route, before the browser is given a document, a
     frame or an HTML data answer, on its first `ats.CHALLENGE_SNIFF` bytes
     (`render_fetch.title_challenge_in`: the first title that ends within
-    them, review rounds 10 and 11, and in XHTML every title there in any
-    case or namespace, `_every_xml_title`, review round 12) and again on the top page once drawn,
+    them, review rounds 10 and 11, and in XML - XHTML, SVG, a feed - every
+    title there in any case or namespace, `_every_xml_title`, review round
+    12; a reading past its budget hands the browser nothing, `_OutOfWork`,
+    round 13) and again on the top page once drawn,
     after its scripts ran (`challenged()`, `challenge_seen()`); a script,
     stylesheet, image, media or font answer is handed over as it came where
     no redirect came before it, a challenge in its headers refusing the host
@@ -1046,7 +1048,8 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     failure only a warning) before its commit step, which stages
     `data/refusals/` - the public ledger, one file per workflow
     (`data/refusals/<workflow>.json`, add-company's one a submission,
-    `add-company-<issue>.json`: {"hosts": {refusal key: {why, at}}},
+    `add-company-<issue>.json`, a board sweep's one a machine,
+    `board-sweep-<part>.json`: {"hosts": {refusal key: {why, at}}},
     hosts and fixed phrases only, 14 days kept, `--check` in the suite).
     Each crawling job takes main's `data/refusals/` before its first request
     (selftest's `_TAKE_MAIN_LEDGER`, which keeps the checkout's copy where the
@@ -1089,7 +1092,10 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     browser, nor to take a fact from WebSearch, a web search or press coverage
     (review round 10: /add-company had let facts come from "web search results
     and press coverage on other sites"), and each starts with `git pull
-    --ff-only` (`check_the_slash_commands_read_only_through_the_crawler`). A board sweep's
+    --ff-only` (`check_the_slash_commands_read_only_through_the_crawler`;
+    since review round 13 a sentence naming a search, a fetch tool, a
+    browser, press coverage or another site passes only if it is one a
+    person approved word for word, its `approved` list). A board sweep's
     machines run one at a time and each folds in the earlier machines'
     refusals before it reads (`--seed-job`), failing closed. /crawler states
     those 20 hours. After them a later GitHub job may ask once more the same

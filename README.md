@@ -119,10 +119,11 @@ public page is `functions/crawler.js`, served at `/crawler`):
   challenge the answer's headers announce (Cloudflare's, AWS WAF's,
   SiteGround's) on any request, images, media and fonts included. The page,
   a frame and an XHR's or fetch's answer are read before the browser is
-  given them - the headers, and where the answer says it is HTML its first
-  64 KB, for a known challenge page or a challenge title as its first title
-  (in an XHTML page, as any of its titles), where that title ends within
-  those 64 KB - and such a challenge is never given to the browser; any
+  given them - the headers, and where the answer says it is HTML (for the
+  page or a frame, HTML or any XML, an SVG image or a feed among them) its
+  first 64 KB, for a known challenge page or a challenge title as its first
+  title (in an XML document, XHTML or not, as any of its titles), where that
+  title ends within those 64 KB - and such a challenge is never given to the browser; any
   other answer (a script, a style sheet, an image, media, a font) is
   handed over as it came (unless a redirect led to it and it refused the
   crawler: then it is not handed over at all), a challenge in its headers
