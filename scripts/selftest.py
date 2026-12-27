@@ -107689,7 +107689,9 @@ def check_the_link_check_remembers_and_files_its_piles() -> int:
                     register=reg5, dismissed=set())
     said = L.keep_register({"gone": [], "refused": [], "names": []}, day(0), register=reg5, dismissed=set(),
                            history=False)
-    state5 = {r["id"].rsplit("-20", 1)[0]: (r.get("status"), r.get("count")) for r in reg5}
+    # (a row's id is its pile's name and the day it was filed: cut the day off whole - cutting at the last
+    # "-20" took "-2026-12-20" for "-2026-12" plus a day, so this failed on every 27th, day(1) a 20th)
+    state5 = {re.sub(r"-\d{4}-\d{2}-\d{2}$", "", r["id"]): (r.get("status"), r.get("count")) for r in reg5}
     if state5.get(L.REGISTER["gone"]) != ("open", 2) or state5.get(L.REGISTER["refused"]) != ("open", 2):
         errors += fail(f"with no history to count from, the counted piles' rows were touched: {state5} ({said})")
     if state5.get(name_base, ("", 0))[0] != "resolved":
