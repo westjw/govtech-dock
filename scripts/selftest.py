@@ -100944,57 +100944,134 @@ def check_the_small_readers_ask_robots_first() -> int:
 
 
 def check_the_slash_commands_read_only_through_the_crawler() -> int:
-    """The repository's slash commands (.claude/commands/, which README tells a
-    person to run in a Claude Code session on their own machine) send no
-    request around the crawler: each one that reads a site or a job board
-    says to read it only through the repo's scripts - which ask robots.txt,
-    honour the ledger and the board's records, send the crawler's one
-    User-Agent and nothing from the Mac to Workday's job-board hosts,
-    ats.rippling.com or jobs.gusto.com - and never with WebFetch, curl or a
-    browser, and says to pull main first, so the ledger is main's
+    """The repository's slash commands (.claude/commands/, which README
+    tells a person to run in a Claude Code session on their own machine)
+    send no request around the crawler: each one that reads a site or a job
+    board says to read it only through the repo's scripts - which ask
+    robots.txt, honour the ledger and the board's records, send the
+    crawler's one User-Agent and nothing from the Mac to Workday's job-board
+    hosts, ats.rippling.com or jobs.gusto.com - and never with WebFetch,
+    curl or a browser, and says to pull main first, so the ledger is main's
     (2026-12-26, the owner: "comply with cloudflare"; Cloudflare's review:
     "Do not retry refused targets from another machine or network"). FAILS
     on a command that tells a session to fetch, probe or confirm a site or
-    an API itself, or that lacks the rule. AND ON ONE THAT SENDS IT
-    ELSEWHERE (review round 10, 2026-12-26): /add-company let a fact come
-    from "web search results and press coverage on other sites", which no
-    script reads, so the session read them with its own tools - no
-    robots.txt asked, no refusal honoured; a page it needs is read with
-    scripts/read_page.py, which reads through ats._page.
+    an API itself; on one that reads sites (its text holds refresh.py,
+    discover_ats.py, add_company.py, read_page.py, "careers", "job board" or
+    "ats" in any word) but lacks "never open ... with WebFetch, curl, a
+    browser" or "git pull --ff-only"; on one README does not list; and when
+    no command is found. AND ON ONE THAT SENDS IT ELSEWHERE (review round
+    10, 2026-12-26): /add-company let a fact come from "web search results
+    and press coverage on other sites", which no script reads, so the
+    session read them with its own tools - no robots.txt asked, no refusal
+    honoured; a page it needs is read with scripts/read_page.py, which reads
+    through ats._page.
 
-    THE WORDS (review round 11, 2026-12-26: round 10's let their neighbours
-    through): press, news or media coverage; another site, other sites, any
-    other site (or website); web search, websearch, WebSearch; search(ing)
-    the web or the internet; a search engine; Crunchbase; google in any
+    THE WORDS (review rounds 11 and 12, 2026-12-26 and 27: each round's
+    words let their neighbours through): press, news or media coverage;
+    press releases, reports or articles; a news article, story, report,
+    outlet, site or website; another or other site, website or source, one
+    or more; web search, websearch, WebSearch, web_search, web-search;
+    searching the web or the internet, or on it; a search engine; search in
+    any form ("Search for the founding year"); the web or the internet, open
+    or not ("the web search" and "the web fetch" are those words); internet;
+    online; elsewhere; Crunchbase; LinkedIn; Wikipedia; Bing; google in any
     form, a verb or a name (googled, googling; Google for Jobs, Google OIDC
-    and Google sign-in aside); browse, browsing; in, with, through, using,
-    via or on a (the, your, their...) browser; WebFetch, web fetch; curl;
-    wget. ONLY A BAN EXCUSES ONE, in the clause it opens. A word's clause is
-    what stands before it in its sentence (cut after ".", "!" or "?" and a
-    space) and in the aside it stands in (from that aside's "("), after the
-    last clause break; an aside closed before the word is passed over. A
-    clause break is ",", ";" or ":", " - ", " -- ", an em or en dash, a ")"
-    that closes nothing, or one of the words and, but, then, instead,
-    otherwise, unless, except, without, besides, apart from, rather than,
-    other than, if, when, whenever, until, because, since, while, though,
-    although, where. A comma is no break between two items of a plain list
-    of one kind, the next item followed by a comma, "or" or "nor": the
-    means a ban names (each word above, a browser, a web search, any tool)
-    or the places it names (a company's site, its careers page, any job
-    board, a page...). The word is excused only when its clause opens -
-    after spaces, the marks * _ ` and quotes, and an "or" or "nor" - with
-    "never", "do not" or "don't" not followed (after an "ever") by
-    hesitate, forget, fail, skip, neglect, omit, miss, ignore, overlook,
-    disregard, avoid, stop, cease or refuse; or with "no" followed by
-    nothing but such a list of means up to the word. So "never open any
-    site (the company's, a job board or any other) with WebFetch, curl, a
-    browser", ", and never use WebSearch or a web search", "Do not use
-    WebSearch for a fact." and "No web search is run." pass; "Never guess a
-    year: take it from press coverage", "Never invent a year, take it from
-    web search results", "Never leave a fact blank, but look it up with
-    WebSearch", "Never guess a year and use WebSearch", "Never hesitate to
-    search the web", "No harm in a web search" and "Google the company"
-    fail."""
+    and Google sign-in aside); browse, browsing; a browser, in any phrasing
+    ("the browser tool", "in a headless browser"); WebFetch, web fetch,
+    web_fetch; curl; wget.
+
+    SENTENCES. A blank line ends one, and so does a line that begins a list
+    item (-, *, + or a number and "." or ")"), a heading (#), a rule or a
+    code fence, or a quote (>, its marks dropped) after a line that is not
+    one; a heading, rule or fence also ends at its line's end, and each line
+    of the front matter stands alone. Within what is left, its spaces run
+    together, a sentence is cut after ".", "!" or "?", or one of them and a
+    closing quote, bracket or mark, and a space. So a ban that ends its line
+    without a stop excuses nothing in the next paragraph or list item.
+
+    CLAUSES. A word's clause is what stands before it in its sentence (and
+    in the aside it stands in, from that aside's "("), after the last clause
+    break; an aside closed before the word is passed over. A clause break is
+    ",", ";" or ":", " - ", " -- ", an em or en dash, a ")" that closes
+    nothing, or one of the words and, but, then, instead, otherwise, unless,
+    except, without, besides, apart from, rather than, other than, if, when,
+    whenever, until, because, since, while, though, although, where. A comma
+    is no break between two items of a list when the next item is followed
+    by a comma, "or", "nor" or "and", or when "nor" and an item follow it;
+    an "and" between two items is none either. An item is a means (a word
+    above, or a tool), a place (a site, website, page, board, listing, feed,
+    API, endpoint, URL, link, address or profile, which may have about,
+    careers, home, job, jobs, contact, company, refused or blocked before
+    it), a fact (a fact, year, date, city, state, detail, figure, number or
+    request, which may have founding or HQ before it), or one, it, them or
+    anything; a means, place or fact may have before it an article (a, an,
+    the, any, any other, any of, its, their, your, our, my, one's, either,
+    each, every), a possessive (the owner's), "own", and one of headless,
+    real, regular, normal, desktop, mobile, web, online, news, press,
+    search, external, outside, third-party, public, personal. Backticks,
+    asterisks and double quotes count as spaces, and "never, ever" as "never
+    ever".
+
+    A BAN GOVERNS ITS VERB (review round 12, 2026-12-27: round 11's list of
+    turned verbs let "Do not wait to use WebSearch" through). The word is
+    excused only when its clause opens - after spaces, the marks _ > # + -
+    and quotes, an "or" or "nor", and before "never" a subject (session,
+    agent, reader, person, people, script or command, one or more, after an
+    optional a, an, the, this, each, every, any or your and "Claude" or
+    "Claude Code"; or you, we, Claude, Claude Code) and a modal (must,
+    should, shall, will, may, can, is to, are to) - with "never", "do not"
+    or "don't", an "ever" allowed after it, and what stands from there to
+    the word is, in order: one of the verbs use, open, read, take, run,
+    fetch, try, visit, search, search for, ask, send, call, load, query,
+    consult, check, look, look up, look at, look for, rely on, turn to, go
+    to, alone or with an object (a list of items) and one of the
+    prepositions with, through, using, via, in, on, from, off, by, at, to
+    after it, or such a preposition alone, or neither (the word its own
+    verb: "never google it"); then any items, each followed by a list's
+    comma, "and", "or" or "nor"; then the word's own article and modifiers.
+    "online" and "elsewhere" may also follow the verb's object with no
+    preposition ("never read a page online"). Or the clause opens with "no"
+    followed by nothing but such a list of means and the word's own article
+    and modifiers.
+
+    AND PUTS NO CONDITION ON IT (review round 12: "Never use WebSearch
+    unless the script fails" passed round 11). Past the word and the rest of
+    its list, an item's "other than ..." (as in "any tool other than the
+    scripts named below") running to the clause break after it, up to the
+    next clause break stands none of before, after, once, first, last, till,
+    only, alone, twice, more, less, much, enough, often, sparingly,
+    unchecked, blindly, uncritically, by itself, on its own, too much (too
+    often, many, little, soon, early, late), unless "even" or "any" stands
+    right before it; that break is not unless, until, except, without, if,
+    when, whenever, while, where, other than or apart from; after a comma,
+    what follows does not open with one of those, till, before, after, once
+    or save for (a "but" or "only" before it allowed), nor with "but",
+    "only" or "but only" and for, to, as, on, in, with or from; after "but",
+    it does not open (an "only" allowed) with one of those prepositions, nor
+    with unless, until, till, except, without, if, when, whenever, while,
+    where, before, after or once. And a sentence that asks (its last mark a
+    "?", closing quotes, brackets and marks aside) bans nothing.
+
+    So "never open any site (the company's, a job board or any other) with
+    WebFetch, curl, a browser", ", and never use WebSearch or a web search",
+    "Never use WebFetch, curl and wget.", "A session must never use
+    WebSearch.", "Never, ever use WebSearch.", "Never use curl, nor
+    WebSearch.", "- Never use WebSearch for a fact.", "Never open a page in
+    a headless browser.", "but never with WebFetch", "Never use WebSearch,
+    even if a fact is missing.", "Do not use WebSearch for a fact." and "No
+    web search is run." pass; "Never guess a year: take it from press
+    coverage", "Never invent a year, take it from web search results",
+    "Never leave a fact blank, but look it up with WebSearch", "Never guess
+    a year and use WebSearch", "Do not wait to use WebSearch", "Don't be shy
+    with WebSearch", "Never take a year that WebSearch does not confirm",
+    "Never hesitate to search the web", "Never use WebSearch unless the
+    script fails", "Never use WebSearch, but only for the founding year",
+    "No harm in a web search", "Google the company", "Search for the
+    founding year" and "Never use WebSearch or" with "Crunchbase has it." in
+    the next paragraph fail. The repeats over a list's items are possessive,
+    so a list that does not match is given up at once: the ban and
+    condition tests take time in step with the list's length (round 11's
+    grew threefold with each item: 6.5 s on a list of fourteen)."""
     errors = 0
     folder = ROOT / ".claude" / "commands"
     cmds = sorted(folder.glob("*.md")) if folder.is_dir() else []
@@ -101003,34 +101080,128 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     told = re.compile(r"fetch the careers page|probe the matching|probe (?:its|their|the) (?:public )?api|"
                       r"confirm the public api|check the careers page source|its own site plus|"
                       r"search its html|open (?:the|their|its) careers page|curl https?://", re.I)
-    words = (r"\b(?:press|news|media) coverage\b|\b(?:an)?other (?:web)?sites?\b|"
-             r"\bweb[ -]?search(?:es|ed|ing)?\b|\bsearch(?:es|ed|ing)? (?:on )?the (?:web|internet)\b|"
-             r"\bsearch engines?\b|\bcrunchbase\b|\bgoogl(?:e|es|ed|ing)\b(?!\s+(?:for jobs|oidc|sign-in)\b)|"
-             r"\bbrows(?:e|es|ed|ing)\b|"
-             r"\b(?:in|with|through|using|via|on) (?:a|the|your|their|its|one's|my|our) (?:own )?(?:web )?browser\b|"
-             r"\bweb[ -]?fetch(?:es|ed|ing)?\b|\bcurl\b|\bwget\b")
+    words = (r"\b(?:press|news|media) coverage\b|\bpress (?:releases?|reports?|articles?)\b|"
+             r"\bnews ?(?:articles?|stories|story|reports?|outlets?|(?:web)?sites?)\b|"
+             r"\b(?:an)?other (?:(?:web)?sites?|sources?)\b|"
+             r"\bweb[ _-]?search(?:es|ed|ing)?\b|\bsearch(?:es|ed|ing)? (?:on )?the (?:web|internet)\b|"
+             r"\bsearch engines?\b|\bsearch(?:es|ed|ing)?\b|"
+             r"\bthe (?:open )?(?:web|internet)\b(?![ _-]?(?:search|fetch))|\binternet\b|\bonline\b|"
+             r"\belsewhere\b|\bcrunchbase\b|\blinked ?in\b|\bwikipedia\b|\bbing\b|"
+             r"\bgoogl(?:e|es|ed|ing)\b(?!\s+(?:for jobs|oidc|sign-in)\b)|"
+             r"\bbrows(?:e|es|ed|ing)\b|\bbrowsers?\b|"
+             r"\bweb[ _-]?fetch(?:es|ed|ing)?\b|\bcurl\b|\bwget\b")
     elsewhere = re.compile(words, re.I)
-    means = rf"(?:(?:a|an|the|any|any other)\s+)?(?:{words}|\bbrowser\b|\btool\b)"
-    place = (r"(?:(?:a|an|the|its|their|any|every)\s+)?(?:company's\s+)?(?:own\s+)?"
-             r"\b(?:site|careers page|job board|board|page)s?\b")
-    listed = [re.compile(rf"({kind}),(?=\s+{kind}\s*(?:,|\bor\b|\bnor\b))", re.I) for kind in (means, place)]
+    link = "\ue000"                         # a list's comma or "and", masked: no break, offsets kept
+    det = r"(?:any other|any of|an|a|the|any|its|their|your|our|my|one['\u2019]s|either|each|every)"
+    pre = (rf"(?:\b{det}\s+)?(?:\b[\w-]+['\u2019]s\s+)?(?:\bown\s+)?"
+           r"(?:\b(?:headless|real|regular|normal|desktop|mobile|web|online|news|press|search|external|"
+           r"outside|third[- ]party|public|personal)\s+)?")
+    means = rf"(?:{pre}(?:{words}|\btools?\b))"
+    place = (rf"(?:{pre}(?:\b(?:about|careers|home|jobs?|contact|company|refused|blocked)\s+)?"
+             r"\b(?:site|website|page|board|listing|feed|api|endpoint|url|link|address|profile)s?\b)")
+    fact = rf"(?:{pre}(?:\b(?:founding|hq)\s+)?\b(?:fact|year|date|city|state|detail|figure|number|request)s?\b)"
+    item = rf"(?:{means}|{place}|{fact}|\b(?:one|it|them|anything)\b)"
+    listed = [re.compile(rf"\b({item})(\s*),(?=\s+nor\s+{item}|\s+{item}\s*(?:,|\bor\b|\bnor\b|\band\b))", re.I),
+              re.compile(rf"\b({item})(\s+)and(?=\s+{item})", re.I)]
+    ever = re.compile(r"\bnever\s*,\s*ever\b\s*,?", re.I)
     breaks = re.compile(r"[,;:]|\s-{1,2}\s|[\u2014\u2013]|\)|\b(?:and|but|then|instead|otherwise|unless|except|"
                         r"without|besides|apart from|rather than|other than|if|when|whenever|until|because|"
                         r"since|while|though|although|where)\b", re.I)
-    opens = re.compile(r"^[\s*_`\"'\u201c\u201d\u2018\u2019]*(?:(?:or|nor)\s+)?(never|do not|don['\u2019]t|no)\b(.*)$",
+    subject = (r"(?:(?:(?:a|an|the|this|each|every|any|your)\s+)?(?:claude(?:\s+code)?\s+)?"
+               r"(?:sessions?|agents?|readers?|persons?|people|scripts?|commands?)|you|we|claude(?:\s+code)?)"
+               r"\s+(?:must|should|shall|will|may|can|is\s+to|are\s+to)\s+")
+    opens = re.compile(r"[\s*_`\"'\u201c\u201d\u2018\u2019>#+\-]*+(?:(?:or|nor)\s++)?+"
+                       rf"(?:{subject}(?=never\b))?(?P<ban>never|do\s+not|don['\u2019]t|no)\b(?P<rest>.*)",
                        re.I | re.S)
-    turned = re.compile(r"^\s+(?:ever\s+)?(?:hesitate|forget|fail|skip|neglect|omit|miss|ignore|overlook|"
-                        r"disregard|avoid|stop|cease|refuse)\b", re.I)
-    only_means = re.compile(rf"(?:\s*{means}\s*(?:\bor\b|\bnor\b)?)*\s*", re.I)
+    conn = rf"(?:\s*+{link}++\s*+(?:(?:or|nor)\s++)?+|\s++(?:or|nor)\s++)"
+    items = rf"(?:{item}{conn})*+"
+    verb = (r"\b(?:use|open|read|take|run|fetch|try|visit|search(?:\s+for)?|ask|send|call|load|query|consult|"
+            r"check|look(?:\s+(?:up|at|for))?|rely\s+on|turn\s+to|go\s+to)\b")
+    prep = r"\b(?:with|through|using|via|in|on|from|off|by|at|to)\b"
+    obj = rf"{item}(?:{conn}{item})*+"
+    governed = re.compile(rf"\s++(?:ever\s++)?(?:{verb}\s++(?:{obj}\s*+{prep}\s++)?|{prep}\s++)?{items}{pre}", re.I)
+    adverb = re.compile(r"online|elsewhere", re.I)
+    governed_adv = re.compile(rf"\s++(?:ever\s++)?(?:{verb}\s++(?:{obj}\s*+(?:{prep}\s++)?)?|{prep}\s++)?", re.I)
+    only_means = re.compile(rf"\s*+(?:{means}{conn})*+{pre}", re.I)
 
-    def banned(clause: str) -> bool:
+    def banned(clause: str, word: str) -> bool:
         """Does a ban open this clause and govern the word after it (above)?"""
-        o = opens.match(clause)
+        o = opens.fullmatch(clause)
         if not o:
             return False
-        if o.group(1).lower() == "no":
-            return bool(only_means.fullmatch(o.group(2)))
-        return not turned.match(o.group(2))
+        rest = o.group("rest")
+        if o.group("ban").lower() == "no":
+            return bool(only_means.fullmatch(rest))
+        return bool(governed.fullmatch(rest) or (adverb.fullmatch(word) and governed_adv.fullmatch(rest)))
+
+    contd = re.compile(rf"{conn}{item}", re.I)
+    other_than = re.compile(r"\s+other\s+than\b", re.I)
+    inline = re.compile(r"(?<!even )(?<!any )\b(?:before|after|once|first|last|till|only|alone|twice|more|"
+                        r"less|much|enough|often|sparingly|unchecked|blindly|uncritically|by\s+itself|on\s+its\s+own|"
+                        r"too\s+(?:much|often|many|little|soon|early|late))\b", re.I)
+    cond = re.compile(r"unless|until|except|without|if|when|whenever|while|where|other\s+than|apart\s+from", re.I)
+    cond_comma = re.compile(r"\s*(?:but\s+)?(?:only\s+)?(?:unless|until|till|except|without|if|when|whenever|while|"
+                            r"where|before|after|once|other\s+than|apart\s+from|save\s+for)\b|"
+                            r"\s*(?:but\s+only|but|only)\s+(?:for|to|as|on|in|with|from)\b", re.I)
+    cond_but = re.compile(r"\s*(?:only\s+)?(?:for|to|as|on|in|with|from|unless|until|till|except|without|if|when|"
+                          r"whenever|while|where|before|after|once)\b", re.I)
+
+    def plain(after: str) -> bool:
+        """Is the ban left plain after the word: no condition, exception or order on it (above)?"""
+        pos = 0
+        while c := contd.match(after, pos):     # (the rest of the word's list)
+            pos = c.end()
+            o = other_than.match(after, pos)     # ("any tool other than the scripts": that item's own)
+            if o:
+                b = breaks.search(after, o.end())
+                pos = b.start() if b else len(after)
+                if inline.search(after, o.end(), pos):
+                    return False
+        rest = after[pos:]
+        b = breaks.search(rest)
+        if inline.search(rest[:b.start()] if b else rest):
+            return False
+        if not b:
+            return True
+        if cond.fullmatch(b.group(0)):
+            return False
+        if b.group(0) == ",":
+            return not cond_comma.match(rest, b.end())
+        if b.group(0).lower() == "but":
+            return not cond_but.match(rest, b.end())
+        return True
+
+    rule = re.compile(r"#{1,6}(?:\s|$)|(?:-{3,}|\*{3,}|_{3,}|`{3,}|~{3,})")
+
+    def sentences(text: str) -> list:
+        """The text's sentences (above): its blocks, each cut after a stop."""
+        blocks: list = []
+        now: list = []
+        quoting = False
+        lines = text.split("\n")
+        front = bool(lines) and lines[0].strip() == "---"
+        for n, line in enumerate(lines):
+            s = line.strip()
+            if front:                           # (the front matter: each line alone)
+                blocks.append(s)
+                front = not (n and s == "---")
+                continue
+            quote = s.startswith(">")
+            if quote:
+                s = s.lstrip("> \t")
+            alone = bool(rule.match(s))
+            if not s or alone or (quote and not quoting) or re.match(r"(?:[-*+]|\d+[.)])\s", s):
+                blocks.append(" ".join(now))
+                now = []
+            if s:
+                now.append(s)
+            if alone:
+                blocks.append(" ".join(now))
+                now = []
+            quoting = quote
+        blocks.append(" ".join(now))
+        return [x for b in blocks for x in re.split(r"(?<=[.!?])\s+|(?<=[.!?][\"'\u201d\u2019)\]*_`])\s+",
+                                                    " ".join(b.split())) if x]
 
     reads = re.compile(r"refresh\.py|discover_ats\.py|add_company\.py|read_page\.py|careers|job board|ats", re.I)
     for f in cmds:
@@ -101040,10 +101211,14 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
         if m:
             errors += fail(f".claude/commands/{f.name} tells a session to {m.group(0)!r} itself: a request around "
                            f"robots.txt, the ledger and the crawler's User-Agent")
-        for sentence in re.split(r"(?<=[.!?])\s+", flat):
-            masked = sentence                       # (a plain list's commas made spaces: offsets kept)
-            for pat in listed:
-                masked = pat.sub(r"\1 ", masked)
+        for sentence in sentences(text):
+            asks = sentence.rstrip(" \"'\u201d\u2019)]*_`").endswith("?")    # (a question bans nothing)
+            masked = re.sub(r"[`*\"\u201c\u201d]", " ", sentence)     # (offsets kept throughout)
+            masked = ever.sub(lambda x: x.group(0).replace(",", " "), masked)
+            if "," in masked:                   # (asked only where it can match: each scan is the time)
+                masked = listed[0].sub(lambda x: x.group(1) + x.group(2) + link, masked)
+            if re.search(r"\band\b", masked, re.I):
+                masked = listed[1].sub(lambda x: x.group(1) + x.group(2) + link * 3, masked)
             for m in elsewhere.finditer(sentence):
                 aside = []
                 for i, ch in enumerate(sentence[:m.start()]):
@@ -101057,8 +101232,8 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
                     if shut == stretch:
                         break
                     stretch = shut
-                if not banned(breaks.split(stretch)[-1]):
-                    errors += fail(f".claude/commands/{f.name} sends a session to {m.group(0)!r} outside a ban "
+                if asks or not (banned(breaks.split(stretch)[-1], m.group(0)) and plain(masked[m.end():])):
+                    errors += fail(f".claude/commands/{f.name} sends a session to {m.group(0)!r} outside a plain ban "
                                    f"({sentence[:120]!r}): read with its own tools, no robots.txt is asked and no "
                                    f"refusal honoured - a page is read with scripts/read_page.py or not at all")
         if not reads.search(flat):
