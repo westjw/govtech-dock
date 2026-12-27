@@ -625,19 +625,24 @@ ASKS_FOR_DATA = frozenset({"document", "xhr", "fetch"})
 # manifest, beacon or event stream is the host answering the crawler with
 # a refusal - only those three are furniture a CDN guards by referrer, as
 # hotlink protection, whoever asks). A 401 or 403 on any other kind refuses
-# the host for the job (note_refusal).
+# the host for the job (note_refusal). A CHALLENGE ON ONE OF THESE THREE
+# REFUSES AS ANYWHERE (2026-12-26, "comply with cloudflare"): only a bare
+# 401 or 403 is let pass on them.
 PASSIVE_KINDS = frozenset({"image", "media", "font"})
 
 
 def note_refusal(resp, refused: dict) -> str:
     """Write down, in `refused` ({host: why}), a host that answered a drawn
-    page with a refusal: a document (the page or a frame), an XHR or a fetch
-    answered 401, 403, 429, a challenge (SiteGround's 202 among them) or a
-    cf-mitigated header - a script, a stylesheet or any other request alike,
-    all but a picture, a sound or a font (PASSIVE_KINDS) - or any answer at
-    all with a cf-mitigated header or a 429. (A 401 or 403 on a picture, a
-    sound or a font is not the site refusing us; a challenge or "slow down"
-    is, whatever was asked.) Every later request to
+    page with a refusal, read off the answer's status and headers alone
+    (refused_answer; no body is read here): a 401 or a 403 to a document
+    (the page or a frame), an XHR, a fetch, a script, a stylesheet or any
+    other request but a picture, a sound or video, or a font
+    (PASSIVE_KINDS); and, to any request at all, those three included, a
+    429 or a challenge its status and headers show (robots.challenge: a
+    cf-mitigated header, AWS WAF's x-amzn-waf-action challenge or captcha,
+    SiteGround's 202 with sgcaptcha in a header). (A 401 or 403 alone on a
+    picture, a sound or a font is not the site refusing us; a challenge or
+    "slow down" is, whatever was asked.) Every later request to
     that host from the page is aborted (may_ask). A 401, a 403 or a challenge
     refuses the host for the run too (note_run_refusal), so no other step or
     door asks it in this job; a 429 is the page's, and is handed to ats's
@@ -648,8 +653,16 @@ def note_refusal(resp, refused: dict) -> str:
         headers = getattr(resp, "headers", None)
         kind = getattr(getattr(resp, "request", None), "resource_type", "")
         no = refused_answer(status, headers)
-        if kind in PASSIVE_KINDS and not (no.startswith("a Cloudflare") or no == "HTTP 429"):
-            no = ""
+        if kind in PASSIVE_KINDS and no in ("HTTP 401", "HTTP 403"):
+            # ONLY A BARE 401 OR 403 IS LET PASS ON FURNITURE (2026-12-26,
+            # "comply with cloudflare"; review round 8). Every reason but
+            # cf-mitigated and a 429 was blanked here, so a picture, a sound
+            # or a font answered 202 with AWS WAF's x-amzn-waf-action:
+            # challenge, or SiteGround's sgcaptcha 202, refused nothing,
+            # against what this said. A 401 or 403 that carries a challenge's
+            # own header is that challenge (challenge_in: robots.challenge of
+            # the status and headers, no body).
+            no = challenge_in(resp)
         url = getattr(resp, "url", "") or ""
         host = host_of(url)
         if no and host:
