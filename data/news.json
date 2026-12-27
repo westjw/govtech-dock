@@ -33376,7 +33376,7 @@
   "checked_on": "2026-12-26",
   "items": [],
   "read_on": "2026-12-26",
-  "state": "none_found"
+  "state": "unread"
  },
  "carmanah-technologies": {
   "checked_on": "2026-12-26",
@@ -37185,6 +37185,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-15",
     "headline": "CIMS Year in Review: Growing Together and Supporting What Matters in 2026",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.cimscemeterysoftware.com/blog/2026-year-in-review/"
@@ -37194,6 +37195,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-23",
     "headline": "The Complete Guide to Cemetery Maintenance (2027)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.cimscemeterysoftware.com/blog/the-complete-guide-to-cemetery-maintenance/"
@@ -37203,6 +37205,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-26",
     "headline": "Introducing Digital Signatures in CIMS: Faster, Easier Cemetery Documentation",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "Introducing",
     "url": "https://www.cimscemeterysoftware.com/blog/digital-signatures-in-cims/"
@@ -37212,6 +37215,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-13",
     "headline": "Guidelines for Master Planning Your Cemetery Addition",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.cimscemeterysoftware.com/blog/master-planning-cemetery-addition/"
@@ -37220,7 +37224,8 @@
     "date": "2026-10-01",
     "date_source": "json-ld",
     "first_seen": "2026-10-05",
-    "headline": "Drone Mapping for Cemeteries: What You Need to Know (2026)",
+    "headline": "Drone Mapping for Cemeteries: What You Need to Know (2027)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.cimscemeterysoftware.com/blog/drone-mapping-for-cemeteries-what-you-need-to-know-2026/"
@@ -37230,6 +37235,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-28",
     "headline": "How to Convince Decision-Makers Cemetery Software Matters",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.cimscemeterysoftware.com/blog/how-to-convince-decision-makers-cemetery-software-matters/"
@@ -37238,7 +37244,8 @@
     "date": "2026-09-19",
     "date_source": "json-ld",
     "first_seen": "2026-09-28",
-    "headline": "Ground Penetrating Radar for Cemeteries: Everything You Need to Know (2026)",
+    "headline": "Ground Penetrating Radar for Cemeteries: Everything You Need to Know (2027)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.cimscemeterysoftware.com/blog/ground-penetrating-radar-for-cemeteries/"
@@ -37248,6 +37255,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-09",
     "headline": "How to Start Digitizing Your Cemetery Records",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.cimscemeterysoftware.com/blog/digitize-paper-cemetery-maps-and-records/"
@@ -37286,7 +37294,7 @@
     "date": "2026-07-29",
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
-    "headline": "Cemetery Software Security: Features & Questions to Ask (2026)",
+    "headline": "Cemetery Software Security: Features & Questions to Ask (2027)",
     "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
@@ -37306,7 +37314,8 @@
     "date": "2026-07-24",
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
-    "headline": "Ready to put families first?",
+    "headline": "The Complete Guide to Cemetery Grants and Funding (2027)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.cimscemeterysoftware.com/blog/grant-funding-for-cemeteries/"
@@ -44058,6 +44067,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Mastering Collective Data\u2019s Request to Retirement Process",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://collectivedata.com/articles/request-to-retirement/"
@@ -44076,6 +44086,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Meet Atlas: Collective Data\u2019s New AI Assistant",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://collectivedata.com/news/meet-atlas-collective-datas-new-ai-assistant/"
@@ -44085,6 +44096,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "4 Ways Fire Department Asset Management Software Saves Time and Reduces Costs",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://collectivedata.com/articles/fire-department-asset-management/"
@@ -44103,6 +44115,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Protecting Your Department with Digitized Asset Management",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://collectivedata.com/articles/protecting-law-enforcement-with-asset-management/"
@@ -44112,6 +44125,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Bringing Order and Efficiency to Asset Management: Chatham County\u2019s Story",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://collectivedata.com/articles/chatham-county-asset-management-success/"
@@ -49282,6 +49296,7 @@
     "date_source": "time",
     "first_seen": "2026-12-21",
     "headline": "Creatio and ONE New Experience Partner to Advance AI Adoption Across Romania\u2019s Financial Services Sector",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.creatio.com/company/news/25134"
@@ -49292,6 +49307,7 @@
     "date_source": "time",
     "first_seen": "2026-12-15",
     "headline": "Creatio Unveils Always-On AI Experience and Expanded AI Platform and Industry Capabilities in Winter 2027 Release",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "Unveils",
     "url": "https://www.creatio.com/company/news/25130"
@@ -49302,6 +49318,7 @@
     "date_source": "time",
     "first_seen": "2026-12-11",
     "headline": "Creatio Brings Enterprise AI to Life at The AI Summit New York 2026",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.creatio.com/company/news/25124"
@@ -49312,6 +49329,7 @@
     "date_source": "time",
     "first_seen": "2026-12-10",
     "headline": "Creatio Brings Its Vision for AI-Native Enterprise Transformation to GITEX Global 2026",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.creatio.com/company/news/25120"
@@ -49322,6 +49340,7 @@
     "date_source": "time",
     "first_seen": "2026-12-10",
     "headline": "Creatio Named a Leader in Large Enterprise CRM by QKS Group",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.creatio.com/company/news/25121"
@@ -49332,6 +49351,7 @@
     "date_source": "time",
     "first_seen": "2026-12-03",
     "headline": "Creatio Showcases Bank.AI and Autonomous AI Agents at FT Global Banking Summit 2026",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.creatio.com/company/news/25108"
@@ -49444,6 +49464,7 @@
     "date_source": "time",
     "first_seen": "2026-12-15",
     "headline": "Creatio Releases AI Accelerator as Part of Its Platform to Take Ideas to Go-Live in Record Time",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "Releases",
     "url": "https://www.creatio.com/company/news/25128"
@@ -49619,6 +49640,28 @@
  "crimewatch-technologies-inc": {
   "checked_on": "2026-12-26",
   "items": [
+   {
+    "date": "2026-12-26",
+    "date_printed": true,
+    "date_source": "json-ld",
+    "first_seen": "2026-12-26",
+    "headline": "POLICE ACTIVITY DECEMBER 24 & 25, 2026!!!",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-24-25-2026"
+   },
+   {
+    "date": "2026-12-26",
+    "date_printed": true,
+    "date_source": "json-ld",
+    "first_seen": "2026-12-26",
+    "headline": "THANK YOU MAMA RUSSO'S",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/bucks/bensalem-pd/15488/post/thank-you-mama-russos-1"
+   },
    {
     "date": "2026-12-25",
     "date_printed": true,
@@ -49849,26 +49892,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://crimewatch.net/us/co/montezuma/cortez-pd/178700/post/holiday-closure-safety-reminder"
-   },
-   {
-    "date": "2026-12-21",
-    "date_printed": true,
-    "date_source": "json-ld",
-    "first_seen": "2026-12-25",
-    "headline": "Merry Christmas & Happy Holidays from the Williamsport Bureau of Police!",
-    "headline_source": "article",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://crimewatch.net/us/pa/lycoming/williamsport-bp/15317/post/merry-christmas-happy-holidays-williamsport-bureau-police"
-   },
-   {
-    "date": "2026-12-20",
-    "date_source": "json-ld",
-    "first_seen": "2026-12-20",
-    "headline": "ROAD CLOSED: the intersection of Garfield Ave. and Hwy 92 will be closed for the next several hours due to a motor vehicle accident",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://crimewatch.net/us/fl/volusia/deland-pd/42614/post/road-closed-intersection-garfield-ave-and-hwy-92-will-be-closed-next-several-hours-due-0"
    }
   ],
   "read_on": "2026-12-26",
@@ -60405,6 +60428,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-22",
     "headline": "Intelic and partners demonstrate breakthrough in mobile defence interoperability",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.droneshield.com/media/news/intelic-and-partners-demonstrate-breakthrough-in-mobile-defence-interoperability"
@@ -60415,6 +60439,7 @@
     "date_source": "time",
     "first_seen": "2026-12-20",
     "headline": "DroneShield Accelerates Counter-Drone Operational Readiness with Launch of RfUpdate Kit",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "Launch",
     "url": "https://www.droneshield.com/media/press-releases/droneshield-accelerates-counter-drone-operational-readiness-with-rfupdate-kit"
@@ -60425,6 +60450,7 @@
     "date_source": "time",
     "first_seen": "2026-12-14",
     "headline": "DroneShield Delivers Counter-UAS Capability to U.S. Air Forces Central",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.droneshield.com/media/press-releases/droneshield-delivers-counter-uas-capability-us-air-forces-central"
@@ -60435,6 +60461,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-14",
     "headline": "Opinion: \u201cI sensed a feeling of abandonment on my trip to Ukraine\u201d",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.droneshield.com/media/news/o69uvi492900h0dqc5rdaz2y8vznoa"
@@ -60445,6 +60472,7 @@
     "date_source": "time",
     "first_seen": "2026-12-14",
     "headline": "DroneShield Appoints Non-Executive Director",
+    "headline_source": "article",
     "kind": "leadership",
     "kind_rule": "Appoints",
     "url": "https://www.droneshield.com/media/press-releases/droneshield-appoints-non-executive-director-richard-dammery"
@@ -60455,6 +60483,7 @@
     "date_source": "time",
     "first_seen": "2026-12-07",
     "headline": "DroneShield Expands RfRecon for Dismounted, Vehicle and Expeditionary Operations",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.droneshield.com/media/press-releases/droneshield-expands-rfrecon-for-dismounted-vehicle-expeditionary-operations"
@@ -60483,6 +60512,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-11",
     "headline": "Why the Guard Needs Counter-UAS Capabilities",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.droneshield.com/media/news/national-guard-magazine"
@@ -60493,6 +60523,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-11",
     "headline": "Counter-Drone Capability Isn\u2019t Determined by Technology Alone",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.droneshield.com/blog/counter-drone-capability-isnt-determined-by-technology-alone"
@@ -60503,6 +60534,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-06",
     "headline": "The Enemy Gets a Vote: Why Australia\u2019s Counter-Drone Framework Must Keep Pace with Emerging Threats",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.droneshield.com/blog/the-enemy-gets-a-vote-why-australias-counter-drone-framework-must-keep-pace-with-emergingnbspthreats"
@@ -60513,6 +60545,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-03",
     "headline": "Ports Present a Uniquely Rich Target for Unauthorized Drones",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.droneshield.com/blog/ports-present-a-uniquely-rich-target-for-unauthorized-drones"
@@ -70727,6 +70760,7 @@
   "items": [
    {
     "date": "2026-12-23",
+    "date_printed": true,
     "date_source": "time",
     "first_seen": "2026-12-24",
     "headline": "What the Strategy Squad Quiz Revealed About City Leadership at ICMA 2026",
@@ -70737,6 +70771,7 @@
    },
    {
     "date": "2026-11-26",
+    "date_printed": true,
     "date_source": "time",
     "first_seen": "2026-11-27",
     "headline": "Measure What Matters: 7 Police Performance Measures Local Governments Use to Track Public Safety",
@@ -70747,6 +70782,7 @@
    },
    {
     "date": "2026-11-20",
+    "date_printed": true,
     "date_source": "time",
     "first_seen": "2026-11-22",
     "headline": "Strategy Doesn\u2019t Run Alone: See Every Active Plan in One Place with Envisio\u2019s New Plan Portfolio Features",
@@ -70757,6 +70793,7 @@
    },
    {
     "date": "2026-11-10",
+    "date_printed": true,
     "date_source": "time",
     "first_seen": "2026-11-12",
     "headline": "6 Reasons Strategic Plans Fail in Local Government (and How to Fix Them)",
@@ -70767,6 +70804,7 @@
    },
    {
     "date": "2026-10-13",
+    "date_printed": true,
     "date_source": "time",
     "first_seen": "2026-10-14",
     "headline": "Nothing to Hide at ICMA 2026: Transparency Tiger\u2019s Guide to Long Beach",
@@ -70777,6 +70815,7 @@
    },
    {
     "date": "2026-09-03",
+    "date_printed": true,
     "date_source": "time",
     "first_seen": "2026-09-10",
     "headline": "3 Exceptional Examples of Strategic Planning in Higher Education (And Why They Work)",
@@ -70787,6 +70826,7 @@
    },
    {
     "date": "2026-08-31",
+    "date_printed": true,
     "date_source": "time",
     "first_seen": "2026-09-05",
     "headline": "Community Visioning: What It Is, How the Process Works, and Local Government Examples",
@@ -70797,6 +70837,7 @@
    },
    {
     "date": "2026-08-24",
+    "date_printed": true,
     "date_source": "time",
     "first_seen": "2026-09-05",
     "headline": "How a School Strategic Plan Benefits its Community",
@@ -70807,6 +70848,7 @@
    },
    {
     "date": "2026-07-28",
+    "date_printed": true,
     "date_source": "time",
     "first_seen": "2026-09-05",
     "headline": "How to Report on Infrastructure Projects to Council and the Public",
@@ -72974,6 +73016,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-10",
     "headline": "Understanding the Federal Transit Administration\u2019s 2025 Requirement: Certifying Automated Passenger Counters",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://etatransit.com/resources/blog/understanding-the-federal-transit-administrations-2025-requirement-certifying-automated-passenger-counters/"
@@ -105703,6 +105746,7 @@
    },
    {
     "date": "2026-12-17",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-10-13",
     "headline": "Swift Logistics Fleet Manager Pankaj Yadav Shares His Experience with Intangles on TrucksDekho",
@@ -113264,9 +113308,11 @@
   "items": [
    {
     "date": "2026-12-17",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "A Year of Giving Back: LONG Cares in 2026",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.long.com/blog/long-cares-2026-community-highlights/"
@@ -113300,27 +113346,33 @@
    },
    {
     "date": "2026-11-12",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-11-12",
     "headline": "Industrial Automation and UL 508A Panel Shop Services Built for Alaska",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.long.com/blog/industrial-automation-panel-shop-services-alaska/"
    },
    {
     "date": "2026-10-28",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-10-28",
     "headline": "How Architectural Screens Help Buildings Meet Code",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.long.com/blog/how-architectural-screens-help-buildings-meet-code/"
    },
    {
     "date": "2026-09-15",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-09-28",
     "headline": "Airfoil vs. Eggcrate Sunshades: Which Is Best for Your Building?",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.long.com/blog/airfoil-vs-eggcrate-sunshades-which-is-best-for-your-building/"
@@ -115852,45 +115904,55 @@
   "items": [
    {
     "date": "2026-12-17",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "The Week in Water: The Water This Year (December 2026)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://ketos.co/resources/the-week-in-water-the-water-this-year-december-2026"
    },
    {
     "date": "2026-12-10",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-12-11",
     "headline": "The Week in Water: 26K Pounds of Dioxane Into the Mississippi (December 2026)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://ketos.co/resources/the-week-in-water-26k-pounds-of-dioxane-into-the-mississippi-december-2026"
    },
    {
     "date": "2026-12-01",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-12-01",
     "headline": "The Week in Water: Before and After: Iowa\u2019s Lead Azide Blast (December 2026)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://ketos.co/resources/the-week-in-water-before-and-after-iowas-lead-azide-blast-december-2026"
    },
    {
     "date": "2026-11-19",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-11-21",
     "headline": "The Week in Water: 34 Violations on One Pipeline Reroute (November 2026)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://ketos.co/resources/the-week-in-water-34-violations-on-one-pipeline-reroute-november-2026"
    },
    {
     "date": "2026-11-12",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-11-12",
     "headline": "The Week in Water: 99 Percent of Rivers, Never Sampled (November 2026)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://ketos.co/resources/the-week-in-water-99-percent-of-rivers-never-sampled-november-2026"
@@ -115900,6 +115962,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-06",
     "headline": "The Week in Water: Gallons on the Ballot (November 2026)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://ketos.co/resources/the-week-in-water-gallons-on-the-ballot-november-2026"
@@ -115910,6 +115973,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-03",
     "headline": "Central Valley Nitrate Control Program: Who Must Comply, Deadlines and Free Well Testing",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://ketos.co/resources/central-valley-nitrate-control-program"
@@ -115920,6 +115984,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-03",
     "headline": "Cooling Tower Blowdown Discharge: Permits, Limits and Testing for Data Centers",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://ketos.co/resources/cooling-tower-blowdown-discharge-permits"
@@ -115930,6 +115995,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-03",
     "headline": "California Data Center Water Law (AB 2619 and AB 2469): What Operators Must Report",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://ketos.co/resources/california-data-center-water-law"
@@ -115939,24 +116005,29 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-30",
     "headline": "The Week in Water: Not a Drop to Drink (October 2026)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://ketos.co/resources/the-week-in-water-not-a-drop-to-drink-october-2026"
    },
    {
     "date": "2026-10-21",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-10-24",
     "headline": "The Week in Water: Three Weeks, Zero Chlorine (October 2026)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://ketos.co/resources/the-week-in-water-three-weeks-zero-chlorine-october-2026"
    },
    {
     "date": "2026-10-14",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-10-26",
     "headline": "The Week in Water: Trial by Firewater (October 2026)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://ketos.co/resources/the-week-in-water-trial-by-firewater-october-2026"
@@ -121579,6 +121650,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "LeoSight and CRG Bring Responder-Ready Building Intelligence to Improve Critical Incident Response",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.leosight.com/newsroom/leosight-crg-building-intelligence-improve-critical-incident-response"
@@ -122236,7 +122308,7 @@
    }
   ],
   "read_on": "2026-12-26",
-  "state": "items"
+  "state": "unread"
  },
  "liblime": {
   "checked_on": "2026-12-26",
@@ -137085,6 +137157,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Boonton joins other NJ towns using SafetySticks tech to monitor parking",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://municipalparkingservices.com/press/daily-record-boonton-joins-other-nj-towns-using-safetysticks-tech-to-monitor-parking"
@@ -147771,6 +147844,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-15",
     "headline": "Licensed but Not Taxed: Where Business Records Break",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://opengov.com/resources/blog/licensed-but-not-taxed/"
@@ -147780,6 +147854,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-15",
     "headline": "How Government Procurement Strengthens Grant Compliance",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://opengov.com/resources/blog/government-procurement-grant-compliance/"
@@ -148459,7 +148534,7 @@
    }
   ],
   "read_on": "2026-12-26",
-  "state": "items"
+  "state": "none_found"
  },
  "orlo": {
   "checked_on": "2026-12-26",
@@ -150811,99 +150886,121 @@
   "items": [
    {
     "date": "2026-12-24",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-24",
     "headline": "Seven Themes That Will Shape Cybersecurity in 2027",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.paloaltonetworks.com/blog/2026/12/seven-themes-that-will-shape-cybersecurity-in-2027/"
    },
    {
     "date": "2026-12-16",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-16",
-    "headline": "Defender\u2019s Guide to Frontier AI: How to Accelerate Your Organization\u2019s Move...",
+    "headline": "Defender\u2019s Guide to Frontier AI: How to Accelerate Your Organization\u2019s Move to Post-Quantum Cryptography",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.paloaltonetworks.com/blog/2026/12/defenders-guide-to-frontier-ai-how-to-accelerate-your-organizations-move-to-post-quantum-cryptography/"
    },
    {
     "date": "2026-12-14",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-14",
-    "headline": "Announcing Prisma AIRS in Australia \u2013 AI Security for the Agentic Enterpris...",
+    "headline": "Announcing Prisma AIRS in Australia \u2013 AI Security for the Agentic Enterprise",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.paloaltonetworks.com/blog/2026/12/announcing-prisma-airs-in-australia-ai-security-for-the-agentic-enterprise/"
    },
    {
     "date": "2026-12-14",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-14",
     "headline": "Making AI Governance Enforceable: A 7-Step Roadmap for the Agentic Era",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.paloaltonetworks.com/blog/2026/12/making-ai-governance-enforceable-a-7-step-roadmap-for-the-agentic-era/"
    },
    {
     "date": "2026-12-09",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-09",
     "headline": "UK NCAP: A New Era of Collective Defence",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.paloaltonetworks.com/blog/2026/12/uk-ncap-a-new-era-of-collective-defence/"
    },
    {
     "date": "2026-12-09",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-10",
-    "headline": "When Cyber Shifts at AI Speed: Why Prisma Browser Is a Smart First Step for...",
+    "headline": "When Cyber Shifts at AI Speed: Why Prisma Browser Is a Smart First Step for Education and Now E-Rate Eligible",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.paloaltonetworks.com/blog/2026/12/when-cyber-shifts-at-ai-speed-why-prisma-browser-is-a-smart-first-step-for-education-and-now-e-rate-eligible/"
    },
    {
     "date": "2026-12-08",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-08",
-    "headline": "Built-in Protection: How Australia\u2019s Public Safety Legacy and Proposed New ...",
+    "headline": "Built-in Protection: How Australia\u2019s Public Safety Legacy and Proposed New AI Laws Offer a Global Blueprint for Cyber Defence",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.paloaltonetworks.com/blog/2026/12/built-in-protection-how-australias-public-safety-legacy-and-proposed-new-ai-laws-offer-a-global-blueprint-for-cyber-defence/"
    },
    {
     "date": "2026-12-08",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-08",
     "headline": "The ARTEX Wake-Up Call: Why Response Speed Is Cybersecurity\u2019s New Metric",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.paloaltonetworks.com/blog/2026/12/the-artex-wake-up-call-why-response-speed-is-cybersecuritys-new-metric/"
    },
    {
     "date": "2026-12-03",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-03",
     "headline": "Securing Critical National Infrastructure in the Age of Hybrid Warfare",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.paloaltonetworks.com/blog/2026/12/securing-critical-national-infrastructure-in-the-age-of-hybrid-warfare/"
    },
    {
     "date": "2026-12-01",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-02",
     "headline": "The Mythos moment is coming for Cryptography. Get ready for what\u2019s next.",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.paloaltonetworks.com/blog/2026/12/mythos-moment-coming-for-cryptography/"
    },
    {
     "date": "2026-11-23",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-11-23",
     "headline": "Why AI Makes Identity Security Urgent",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.paloaltonetworks.com/blog/2026/11/why-ai-makes-identity-security-urgent/"
@@ -158496,6 +158593,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Populus Joins IPS Group",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.populus.ai/blog/populus-joins-ips-group"
@@ -165004,6 +165102,7 @@
     "date_source": "index-text",
     "first_seen": "2026-12-11",
     "headline": "The 12 Days of GA: Transportation Policy in 2026",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.quorum.us/blog/12-days-of-ga-2026-transportation-policy/"
@@ -165013,6 +165112,7 @@
     "date_source": "index-text",
     "first_seen": "2026-12-11",
     "headline": "The 12 Days of GA: Education Policy in 2026",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.quorum.us/blog/education-policy-2026/"
@@ -165022,6 +165122,7 @@
     "date_source": "index-text",
     "first_seen": "2026-12-11",
     "headline": "The 12 Days of GA: Pharma Policy in 2026",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.quorum.us/blog/12-days-of-ga-2026-pharma-policy/"
@@ -165031,6 +165132,7 @@
     "date_source": "index-text",
     "first_seen": "2026-12-11",
     "headline": "The 12 Days of GA: Banking Policy in 2026",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.quorum.us/blog/12-days-of-ga-2026-banking-policy/"
@@ -165040,6 +165142,7 @@
     "date_source": "index-text",
     "first_seen": "2026-12-11",
     "headline": "The 12 Days of GA: Health Care Policy in 2026",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.quorum.us/blog/12-days-of-ga-2026-health-care-policy/"
@@ -171581,6 +171684,7 @@
     "date_source": "dateline",
     "first_seen": "2026-09-09",
     "headline": "RideCo and Metropolitan Atlanta Rapid Transit Authority (MARTA) Develop Plan for Modernized Paratransit Service for Atlanta",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.rideco.com/post/rideco-and-metropolitan-atlanta-rapid-transit-authority-marta-develop-plan-for-modernized-paratransit-service-for-atlanta"
@@ -171590,6 +171694,7 @@
     "date_source": "dateline",
     "first_seen": "2026-09-09",
     "headline": "RideCo Partners with New York MTA to Implement the Largest Modernized Paratransit Service in North America",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.rideco.com/post/rideco-new-york-mta-to-implement-the-largest-modernized-paratransit-service-in-north-america"
@@ -171599,6 +171704,7 @@
     "date_source": "dateline",
     "first_seen": "2026-09-09",
     "headline": "RideCo and the City of Albuquerque\u2019s Transit Department Launch Innovative New On-Demand Transit Service",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "Launch",
     "url": "https://www.rideco.com/post/rideco-and-the-city-of-albuquerques-transit-department-launch-innovative-new-on-demand-transit-service"
@@ -171608,6 +171714,7 @@
     "date_source": "dateline",
     "first_seen": "2026-09-09",
     "headline": "RideCo and Regional Transportation Commission of Southern Nevada (RTC) Partner to Transform ADA Paratransit Service in Las Vegas",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.rideco.com/post/rideco-and-regional-transportation-commission-of-southern-nevada-rtc-partner-to-transform-ada-paratransit-service-in-las-vegas"
@@ -171617,6 +171724,7 @@
     "date_source": "dateline",
     "first_seen": "2026-09-09",
     "headline": "RideCo Statement in Response to Via Transportation Press Release",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.rideco.com/post/rideco-statement-in-response-to-via-transportation-press-release"
@@ -171626,6 +171734,7 @@
     "date_source": "dateline",
     "first_seen": "2026-09-09",
     "headline": "RideCo and Riverside Transit Agency Expand Partnership to Launch New Modernized Approach for ADA Origin-to-Destination Paratransit Service",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "Launch",
     "url": "https://www.rideco.com/post/rideco-and-riverside-transit-agency-expand-partnership-to-launch-new-modernized-approach-for-ada-origin-to-destination-paratransit-service"
@@ -171635,6 +171744,7 @@
     "date_source": "dateline",
     "first_seen": "2026-09-09",
     "headline": "RideCo Responds to Verdict in Patent Infringement Case",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.rideco.com/post/rideco-responds-to-verdict-in-patent-infringement-case"
@@ -171650,7 +171760,7 @@
    }
   ],
   "read_on": "2026-12-26",
-  "state": "none_found"
+  "state": "items"
  },
  "rideshark": {
   "checked_on": "2026-12-26",
