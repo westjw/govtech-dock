@@ -98,11 +98,13 @@
  *     neither taken nor applied (admin.act_task_note, apply_task_notes.
  *     held_back; a posts-at note is an address or one of the two place words,
  *     posts_at.from_note); a founding year entered for a company held, or
- *     with a source naming one, is not kept (admin.act_set_founded, act_patch,
- *     page_belt.act_founded: own=True, and desk_source_addresses reads the
- *     typed source, which only the belt's Founded editor sends - the Founding
- *     year tab and the company view take none, so a year typed there is
- *     asked of the company's own addresses alone) and the Founding year tab
+ *     with a source giving an address on one, is not kept
+ *     (admin.act_set_founded, act_patch, page_belt.act_founded: own=True,
+ *     and desk_source_addresses reads the addresses in the typed source -
+ *     free words such as "G2" give none - which only the belt's Founded
+ *     editor sends; the Founding year tab and the company view take none,
+ *     so a year typed there is asked of the company's own addresses alone)
+ *     and the Founding year tab
  *     lists no held company (admin.founded_split, QUEUES['founded']); the
  *     page belt links no news item from one (page_belt.news_box), and no
  *     board that is on one, refused the last GitHub run or belongs to a
@@ -377,8 +379,8 @@ those lists offer no site and the desk takes no page or board. A job sent in thr
 anyone or by the company itself, is not read from the company's site: it is refused when its own link
 is on such a site, when the company is in that list of blocked sites, or when its job board refused
 the crawler. The desk holds back some of what a person types, too: a founding year entered at the
-desk for a company whose site refused the crawler, or with such a site named as where it was read, is
-not kept (its Founding year tab and its company view take no source, so a year typed there is checked
+desk for a company whose site refused the crawler, or with an address on such a site given as where it
+was read, is not kept (its Founding year tab and its company view take no source, so a year typed there is checked
 only against the company's own addresses), and the desk's list of founding years to look up leaves
 those companies out; a note the capture extension brings back from such a site, or for such a company,
 is neither taken nor applied; and a company's card at the desk links no news item from such a site,

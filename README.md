@@ -145,9 +145,10 @@ public page is `functions/crawler.js`, served at `/crawler`):
   refused for its link, Blocked boards or a refused board, not for the
   company's website. A task note from such a site (or for such a company)
   is neither taken nor applied; a founding year entered at the desk for such
-  a company, or with such a site named as where it was read, is not kept
-  (the Founding year tab and the company view take no source, so a year
-  typed there is checked only against the company's own addresses), and the
+  a company, or with an address on such a site given as where it was read,
+  is not kept (the Founding year tab and the company view take no source,
+  so a year typed there is checked only against the company's own
+  addresses), and the
   Founding year tab lists no such company; the page belt links no news item
   from one, and no board that is on one, belongs to a company in Blocked
   boards or refused the last GitHub run (a company held for another of its

@@ -75206,9 +75206,10 @@ def check_shared_board_links_open_the_board() -> int:
 # arm because no job word appears in the path at all.
 CAPTURE_HREF_CASES = [
     # Wellfound, the startup default, added when Spout turned up on it. Its
-    # company page is per-company so the link really is only their openings -
-    # but the domain sits behind a Cloudflare bot check that 403s every
-    # fetcher, which is why capture is the only way these get counted.
+    # company page is per-company so the link really is only their openings.
+    # There is no Wellfound reader, so capture is how these get counted; what
+    # the page answers the crawler is the weekly link check's record
+    # (posts_at.py).
     ("https://wellfound.com/jobs/3994536-founding-full-stack-engineer", True),
     ("https://wellfound.com/company/spout-1/jobs/3145678-account-exec", True),
     ("https://wellfound.com/company/spout-1/jobs", False),   # the board itself
@@ -100694,21 +100695,52 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     request around the crawler: each one that reads a site or a job board
     says to read it only through the repo's scripts - which ask robots.txt,
     honour the ledger and the board's records, send the crawler's one
-    User-Agent and nothing to Workday, Rippling or Gusto from the Mac - and
-    never with WebFetch, curl or a browser, and says to pull main first, so
-    the ledger is main's (2026-12-26, the owner: "comply with cloudflare";
-    Cloudflare's review: "Do not retry refused targets from another machine
-    or network"). FAILS on a command that tells a session to fetch, probe or
-    confirm a site or an API itself, or that lacks the rule. AND ON ONE THAT
-    SENDS IT TO OTHER SITES (review round 10, 2026-12-26): /add-company let a
-    fact come from "web search results and press coverage on other sites",
-    which no script reads, so the session read them with its own tools - no
-    robots.txt asked, no refusal honoured. A command may name web search,
-    WebSearch, WebFetch, press coverage or other sites only in a clause a
-    "never" opens (within 90 characters before the words, with no ";" or
-    ", and" between: "never open any site ... with WebFetch", "and never use
-    WebSearch"); a page it needs is read with scripts/read_page.py, which
-    reads through ats._page."""
+    User-Agent and nothing from the Mac to Workday's job-board hosts,
+    ats.rippling.com or jobs.gusto.com - and never with WebFetch, curl or a
+    browser, and says to pull main first, so the ledger is main's
+    (2026-12-26, the owner: "comply with cloudflare"; Cloudflare's review:
+    "Do not retry refused targets from another machine or network"). FAILS
+    on a command that tells a session to fetch, probe or confirm a site or
+    an API itself, or that lacks the rule. AND ON ONE THAT SENDS IT
+    ELSEWHERE (review round 10, 2026-12-26): /add-company let a fact come
+    from "web search results and press coverage on other sites", which no
+    script reads, so the session read them with its own tools - no
+    robots.txt asked, no refusal honoured; a page it needs is read with
+    scripts/read_page.py, which reads through ats._page.
+
+    THE WORDS (review round 11, 2026-12-26: round 10's let their neighbours
+    through): press, news or media coverage; another site, other sites, any
+    other site (or website); web search, websearch, WebSearch; search(ing)
+    the web or the internet; a search engine; Crunchbase; google in any
+    form, a verb or a name (googled, googling; Google for Jobs, Google OIDC
+    and Google sign-in aside); browse, browsing; in, with, through, using,
+    via or on a (the, your, their...) browser; WebFetch, web fetch; curl;
+    wget. ONLY A BAN EXCUSES ONE, in the clause it opens. A word's clause is
+    what stands before it in its sentence (cut after ".", "!" or "?" and a
+    space) and in the aside it stands in (from that aside's "("), after the
+    last clause break; an aside closed before the word is passed over. A
+    clause break is ",", ";" or ":", " - ", " -- ", an em or en dash, a ")"
+    that closes nothing, or one of the words and, but, then, instead,
+    otherwise, unless, except, without, besides, apart from, rather than,
+    other than, if, when, whenever, until, because, since, while, though,
+    although, where. A comma is no break between two items of a plain list
+    of one kind, the next item followed by a comma, "or" or "nor": the
+    means a ban names (each word above, a browser, a web search, any tool)
+    or the places it names (a company's site, its careers page, any job
+    board, a page...). The word is excused only when its clause opens -
+    after spaces, the marks * _ ` and quotes, and an "or" or "nor" - with
+    "never", "do not" or "don't" not followed (after an "ever") by
+    hesitate, forget, fail, skip, neglect, omit, miss, ignore, overlook,
+    disregard, avoid, stop, cease or refuse; or with "no" followed by
+    nothing but such a list of means up to the word. So "never open any
+    site (the company's, a job board or any other) with WebFetch, curl, a
+    browser", ", and never use WebSearch or a web search", "Do not use
+    WebSearch for a fact." and "No web search is run." pass; "Never guess a
+    year: take it from press coverage", "Never invent a year, take it from
+    web search results", "Never leave a fact blank, but look it up with
+    WebSearch", "Never guess a year and use WebSearch", "Never hesitate to
+    search the web", "No harm in a web search" and "Google the company"
+    fail."""
     errors = 0
     folder = ROOT / ".claude" / "commands"
     cmds = sorted(folder.glob("*.md")) if folder.is_dir() else []
@@ -100717,8 +100749,35 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     told = re.compile(r"fetch the careers page|probe the matching|probe (?:its|their|the) (?:public )?api|"
                       r"confirm the public api|check the careers page source|its own site plus|"
                       r"search its html|open (?:the|their|its) careers page|curl https?://", re.I)
-    elsewhere = re.compile(r"press coverage|\bother sites?\b|\bweb ?search(?:es)?\b|\bWebSearch\b|\bWebFetch\b",
-                           re.I)
+    words = (r"\b(?:press|news|media) coverage\b|\b(?:an)?other (?:web)?sites?\b|"
+             r"\bweb[ -]?search(?:es|ed|ing)?\b|\bsearch(?:es|ed|ing)? (?:on )?the (?:web|internet)\b|"
+             r"\bsearch engines?\b|\bcrunchbase\b|\bgoogl(?:e|es|ed|ing)\b(?!\s+(?:for jobs|oidc|sign-in)\b)|"
+             r"\bbrows(?:e|es|ed|ing)\b|"
+             r"\b(?:in|with|through|using|via|on) (?:a|the|your|their|its|one's|my|our) (?:own )?(?:web )?browser\b|"
+             r"\bweb[ -]?fetch(?:es|ed|ing)?\b|\bcurl\b|\bwget\b")
+    elsewhere = re.compile(words, re.I)
+    means = rf"(?:(?:a|an|the|any|any other)\s+)?(?:{words}|\bbrowser\b|\btool\b)"
+    place = (r"(?:(?:a|an|the|its|their|any|every)\s+)?(?:company's\s+)?(?:own\s+)?"
+             r"\b(?:site|careers page|job board|board|page)s?\b")
+    listed = [re.compile(rf"({kind}),(?=\s+{kind}\s*(?:,|\bor\b|\bnor\b))", re.I) for kind in (means, place)]
+    breaks = re.compile(r"[,;:]|\s-{1,2}\s|[\u2014\u2013]|\)|\b(?:and|but|then|instead|otherwise|unless|except|"
+                        r"without|besides|apart from|rather than|other than|if|when|whenever|until|because|"
+                        r"since|while|though|although|where)\b", re.I)
+    opens = re.compile(r"^[\s*_`\"'\u201c\u201d\u2018\u2019]*(?:(?:or|nor)\s+)?(never|do not|don['\u2019]t|no)\b(.*)$",
+                       re.I | re.S)
+    turned = re.compile(r"^\s+(?:ever\s+)?(?:hesitate|forget|fail|skip|neglect|omit|miss|ignore|overlook|"
+                        r"disregard|avoid|stop|cease|refuse)\b", re.I)
+    only_means = re.compile(rf"(?:\s*{means}\s*(?:\bor\b|\bnor\b)?)*\s*", re.I)
+
+    def banned(clause: str) -> bool:
+        """Does a ban open this clause and govern the word after it (above)?"""
+        o = opens.match(clause)
+        if not o:
+            return False
+        if o.group(1).lower() == "no":
+            return bool(only_means.fullmatch(o.group(2)))
+        return not turned.match(o.group(2))
+
     reads = re.compile(r"refresh\.py|discover_ats\.py|add_company\.py|read_page\.py|careers|job board|ats", re.I)
     for f in cmds:
         text = f.read_text()
@@ -100728,11 +100787,24 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
             errors += fail(f".claude/commands/{f.name} tells a session to {m.group(0)!r} itself: a request around "
                            f"robots.txt, the ledger and the crawler's User-Agent")
         for sentence in re.split(r"(?<=[.!?])\s+", flat):
+            masked = sentence                       # (a plain list's commas made spaces: offsets kept)
+            for pat in listed:
+                masked = pat.sub(r"\1 ", masked)
             for m in elsewhere.finditer(sentence):
-                before = sentence[max(0, m.start() - 90):m.start()]
-                k = before.lower().rfind("never")
-                if k < 0 or re.search(r";|, and ", before[k:]):
-                    errors += fail(f".claude/commands/{f.name} sends a session to {m.group(0)!r} "
+                aside = []
+                for i, ch in enumerate(sentence[:m.start()]):
+                    if ch == "(":
+                        aside.append(i)
+                    elif ch == ")" and aside:
+                        aside.pop()
+                stretch = masked[aside[-1] + 1 if aside else 0:m.start()]
+                while True:                         # (an aside closed before the word is passed over)
+                    shut = re.sub(r"\([^()]*\)", lambda x: " " * len(x.group(0)), stretch)
+                    if shut == stretch:
+                        break
+                    stretch = shut
+                if not banned(breaks.split(stretch)[-1]):
+                    errors += fail(f".claude/commands/{f.name} sends a session to {m.group(0)!r} outside a ban "
                                    f"({sentence[:120]!r}): read with its own tools, no robots.txt is asked and no "
                                    f"refusal honoured - a page is read with scripts/read_page.py or not at all")
         if not reads.search(flat):
@@ -143511,7 +143583,8 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "the board's records (refusal_records.board_refusals)"),
             ("It sends nothing to Workday's job-board hosts (that read is paused until Cloudflare authorizes the "
              "crawler), nor to Rippling's or Gusto's hosted boards (ats.rippling.com, jobs.gusto.com)",
-             "a hand run asks no Workday, Rippling or Gusto host (ats.mac_refused)"),
+             "a hand run asks none of Workday's job-board hosts, ats.rippling.com or jobs.gusto.com "
+             "(ats.mac_refused)"),
             ("It is stricter than that in places: a hand run also leaves alone, however old the record, a site "
              "where the weekly conference scrub found robots.txt closing the address it asked for or answering "
              "with an error, and a site the board's records show answering it a 429 even once, a 202 to its link "
@@ -143546,14 +143619,15 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "an approved submission and a company's claim ask own=False (act_resolve_submission, "
              "proposal_rulings._accept_claim)"),
             # (review round 10: only the belt's Founded editor sends a source; the tab and the company
-            # view send none, so a year typed there is asked of the company's own addresses alone)
-            ("a founding year entered at the desk for a company whose site refused the crawler, or with such a "
-             "site named as where it was read, is not kept (its Founding year tab and its company view take no "
-             "source, so a year typed there is checked only against the company's own addresses), and the "
-             "desk's list of founding years to look up leaves those companies out",
-             "a founding year for a held company, or with a refused site as its source, is not kept "
-             "(admin.act_set_founded, act_patch, page_belt.act_founded, desk_source_addresses, founded_split, "
-             "QUEUES['founded'])"),
+            # view send none, so a year typed there is asked of the company's own addresses alone. Review
+            # round 11: a source is asked of the addresses it gives - free words such as "G2" give none)
+            ("a founding year entered at the desk for a company whose site refused the crawler, or with an "
+             "address on such a site given as where it was read, is not kept (its Founding year tab and its "
+             "company view take no source, so a year typed there is checked only against the company's own "
+             "addresses), and the desk's list of founding years to look up leaves those companies out",
+             "a founding year for a held company, or with an address on a refused site as its source, is not "
+             "kept (admin.act_set_founded, act_patch, page_belt.act_founded, desk_source_addresses, "
+             "founded_split, QUEUES['founded'])"),
             ("a note the capture extension brings back from such a site, or for such a company, is neither "
              "taken nor applied", "a task note from a refused site is refused (admin.act_task_note, "
              "apply_task_notes.held_back)"),
@@ -143667,13 +143741,22 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 # addresses alone, never of where it was read; a company held for another address keeps a
                 # clean board's link)
                 r"a founding year a person enters, read at such a site",
-                r"no job board of such a company"):
+                r"no job board of such a company",
+                # (review round 11: a source is asked of the addresses it gives, and a site named in free
+                # words - "G2" - gives none, so a year read there is kept)
+                r"named as where it was read"):
         if re.search(bad, prose):
             errors += fail(f"/crawler says {bad!r}: the crawler asks before every request and tries no other door")
     # (the page's own comment says what the code keeps too: the browser waits out the one probe now)
     if "takes no part in the one probe" in src:
         errors += fail("functions/crawler.js still says the browser takes no part in the one probe: "
                        "render_fetch.may_ask drops a request while ats.probe_pending says it is out")
+    # (review round 11: and of a founding year's source, what desk_source_addresses reads - the addresses
+    # it gives, never a site it only names)
+    if "with a source naming one" in src:
+        errors += fail("functions/crawler.js's comment still says a founding year with a source naming a refused "
+                       "site is not kept: desk_source_addresses reads only the addresses a source gives "
+                       "(\"G2\" gives none)")
     # the numbers the page states are the code's
     import ats
     import robots
@@ -143855,9 +143938,22 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     # its copy of main, fetched by the person; the browser's one exception; a robots.txt 401 as no rules)
     for need, why in (("every entry of the last 14 days", "a hand run reads refusals_ledger.KEEP_DAYS of it"),
                       ("`git fetch` first", "a hand run reads main's ledger only as the last fetch left it"),
-                      ("`ats.rippling.com`", "a hand run asks no Rippling, Gusto or Workday host"),
+                      ("`ats.rippling.com`", "a hand run asks none of Workday's job-board hosts, "
+                                             "ats.rippling.com or jobs.gusto.com"),
                       ("it reaches no site by itself", "the browser reaches no site by itself"),
-                      ("a 401, 404, 410 or any other 4xx but 403 and 429 is no rules", "the Ashby ruling")):
+                      ("a 401, 404, 410 or any other 4xx but 403 and 429 is no rules", "the Ashby ruling"),
+                      # (review rounds 10 and 11: the desk's founding year as /crawler says it - a source asked
+                      # of the addresses it gives, the tab and the company view sending none, and the phone
+                      # admin's years applied unasked)
+                      ("a founding year entered at the desk for such a company, or with an address on such a "
+                       "site given as where it was read, is not kept",
+                       "a founding year with an address on a refused site as its source is not kept "
+                       "(desk_source_addresses)"),
+                      ("(the Founding year tab and the company view take no source, so a year typed there is "
+                       "checked only against the company's own addresses)",
+                       "the Founding year tab and the company view send no source"),
+                      ("the daily run applies the founding years sent from the phone admin without asking it "
+                       "either", "apply_web_rulings.apply_founded asks nothing (CLAUDE.md R2, Known gaps)")):
         if need not in readme:
             errors += fail(f"README.md does not say {why} ({need!r}), as /crawler does")
     for bad in ("the sites any workflow was refused in the last 20 hours", "itself answering 401/403/429",
@@ -143876,7 +143972,9 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 "takes speculation rules out of every page", "(a Cloudflare one on any request;",
                 # (review round 10: the founding year and the page belt's board, said wider than the code)
                 "a founding year read at one, or for such a company, is not kept",
-                "no board of such a company"):
+                "no board of such a company",
+                # (review round 11: a site named in free words gives no address, so a year read there is kept)
+                "named as where it was read"):
         if bad in readme:
             errors += fail(f"README.md still says {bad!r}, which the code no longer does")
     rr = (ROOT / "scripts" / "review_roles.py").read_text()
