@@ -5908,6 +5908,15 @@ def act_patch(body: dict) -> dict:
                 fields["year_founded"] = int(raw)
             else:
                 return {"error": f"year_founded must be a whole year, not {raw!r}"}
+        # THE FOUNDING YEAR TAB'S RULE, AT THE COMPANY VIEW'S FIELD TOO (2026-12-26,
+        # review round 9): act_set_founded refuses a year for a company the
+        # desk holds by its own addresses, and this field saved one with no
+        # question. A year set (not cleared, not left as it was) asks the
+        # same desk_refusal, own=True; a refusal writes nothing.
+        if fields["year_founded"] is not None and fields["year_founded"] != c.get("year_founded"):
+            held = desk_refusal(c["id"], [], companies=companies, own=True)
+            if held:
+                return desk_refused_founded(held)
     was = dict(c)
     for k in touched:
         c[k] = fields[k]
@@ -7043,6 +7052,14 @@ def act_task_note(body: dict) -> dict:
         import posts_at as _pa
         where, url, _note = _pa.from_note(value)
         bad = _pa.check(where, url)
+        # ONLY THE PLACE'S OWN WORDS (2026-12-26, review round 9): from_note
+        # keeps any text that mentions mail, recruit or agency as a free note,
+        # so "recruiter: https://refused.example/jobs" was staged and applied,
+        # a refused site's address kept on the record as text. A word is taken
+        # only when it IS one of the two places (its key or its label), with
+        # nothing beside it.
+        if bad is None and _note:
+            bad = "more than the place's own words"
         if bad:
             return {"error": f"that does not look like an address ({bad}): only \"{_pa.label('email')}\" "
                              f"or \"{_pa.label('recruiter')}\" is taken as a word"}

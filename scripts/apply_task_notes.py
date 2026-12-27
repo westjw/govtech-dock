@@ -96,6 +96,14 @@ def held_back(note: dict, c: dict, held) -> str:
         return ("it names no web page it was taken on, so it cannot be checked against the sites "
                 "that refused the crawler")
     value = str(note.get("value") or "").strip()
+    if note.get("kind") == "posts-at" and not re.match(r"https?://", value, re.I):
+        # (the endpoint's word rule, asked again of a note staged before it:
+        # a word is applied only when it IS one of the two places that take no
+        # link, nothing beside it - so no address rides in as note text)
+        where, url, words = posts_at.from_note(value)
+        if posts_at.check(where, url) or words:
+            return (f"its value is neither an address nor one of the two places taken without a link "
+                    f"({posts_at.label('email')}, {posts_at.label('recruiter')})")
     why = held.why(c.get("id"), [saw] + ([value] if re.match(r"https?://", value, re.I) else []),
                    page_belt._block_from_url(value) if note.get("kind") == "board" else None, own=True)
     return f"{admin.desk_skipped(why)}: {why}" if why else ""

@@ -3093,14 +3093,6 @@ async def read_rendered(ctx, url: str, website: str, deadline: float | None = No
             return {**pr, "status": "error", "final": final, "html": "",
                     "note": f"HTTP {code}, answered to the browser"}
         html = (await page.content())[:2 * PAGE_CAP]
-        # (the size gate is on what the server SENT, as it is without a
-        # browser: a page's drawn markup is swollen by its own scripts)
-        served = html
-        try:
-            if resp is not None and int(resp.headers.get("content-length") or 0) < 2048:
-                served = await resp.text()
-        except Exception:                    # noqa: BLE001 - the body is gone, or was never text
-            pass
         # A CHALLENGE ANY PLAIN READ RECOGNISES TOO, AT ANY SIZE (2026-12-26,
         # "comply with cloudflare": robots.challenge, the one rule - a known
         # challenge page's own marker, which no ordinary page carries), READ
@@ -3110,12 +3102,22 @@ async def read_rendered(ctx, url: str, website: str, deadline: float | None = No
         # page, an ordinary page whose script wrote a vendor's marker into
         # itself (a JSON answer quoting px-captcha) was filed blocked and its
         # host refused, for a refusal that never happened.
-        said = robots.challenge(code or 0, getattr(resp, "headers", None) or {}, await _sent(resp))
+        sent = await _sent(resp)
+        said = robots.challenge(code or 0, getattr(resp, "headers", None) or {}, sent)
         if said:
             ats._note_seen(final, f"HTTP {code or 0}: a challenge ({said}), shown to the browser")
             return {**pr, "status": "blocked", "final": final, "html": "",
                     "note": f"a challenge ({said}), shown to the browser"}
-        if len(served) < 2048 and discover_ats.BLOCK_PAT.search(served):
+        # THE BOT-CHECK WORDS, AND THEIR SIZE GATE, ON WHAT THE SERVER SENT
+        # TOO, as a plain read tests them (review round 9): this fell back to
+        # the page as drawn whenever the server sent 2 KB or more, so an
+        # ordinary page, sent large, whose script drew a small "Just a
+        # moment" view in place of itself was filed blocked and its host
+        # refused for the run and the ledger. `sent` is at most
+        # ats.CHALLENGE_SNIFF bytes, so a page sent larger is never under the
+        # gate; "" (no answer, or a body gone) tests nothing here, and the
+        # route's own test and the challenge title above still stand
+        if len(sent) < 2048 and discover_ats.BLOCK_PAT.search(sent):
             # (a refusal like any other: the host is left alone for the job,
             # and by the ledger after it - 2026-12-25, "comply with cloudflare")
             ats._note_seen(final, "a bot-check page, shown to the browser")

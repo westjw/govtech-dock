@@ -141,16 +141,16 @@ async def load(ctx, url, seen):
     # a host refused this run is not opened (2026-12-25, "comply with cloudflare")
     earlier = render_fetch.refused_earlier(url)
     if earlier:
-        return "", "", [], f"refused earlier this run ({earlier})"[:60]
+        return "", "", [], f"refused earlier this run ({earlier})"[:160]
     try:
         url = await asyncio.to_thread(ats.resolve, url)
     except ats.RobotsRefused:
         return "", "", [], "robots.txt asks crawlers not to read this site"
     except Exception as e:
-        return "", "", [], str(e)[:60]
+        return "", "", [], str(e)[:160]
     earlier = render_fetch.refused_earlier(url)
     if earlier:
-        return "", "", [], f"refused earlier this run ({earlier})"[:60]
+        return "", "", [], f"refused earlier this run ({earlier})"[:160]
     page = await ctx.new_page()
     # hosts that answered this page with a refusal (render_fetch.note_refusal)
     refused: dict = {}
@@ -235,7 +235,7 @@ async def load(ctx, url, seen):
         return dom, text, links, None
     except Exception as e:
         await page.close()
-        return "", "", [], str(e)[:60]
+        return "", "", [], str(e)[:160]
 
 
 async def probe_one(browser, comp, sem):

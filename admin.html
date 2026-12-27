@@ -1855,7 +1855,9 @@ const MODE = {};           // queue -> 'belt' | 'list', remembered while open
    rows due, and whether the record of refused sites would not read) and this
    says so, so a short list is never read as the whole job. A row held for its
    board's platform - Workday while the Mac's read is paused, Rippling, Gusto -
-   was turned away by nothing of its own, and the line says that too.
+   was turned away by nothing of its own, and the line says that too; so is
+   a row in Blocked boards, some of which only timed out or would not fetch
+   (review round 9: the line called every one a refusal).
    Nothing when none is held. */
 function heldNote(res) {
   const h = res && res.held;
@@ -1865,9 +1867,9 @@ function heldNote(res) {
   return el('p', 'intro', h.unread
     ? `${rows} and in no count here: the crawler\u2019s record of the sites that refused it `
       + 'could not be read, so no row it cannot check is listed.'
-    : `${rows} and in no count here: each is on a site that turned the crawler away, or on a `
-      + 'platform the desk opens nothing of today (Workday while the Mac\u2019s read is paused, '
-      + 'Rippling, Gusto), and a person\u2019s browser is not a way round that.');
+    : `${rows} and in no count here: each is in Blocked boards, on a site that turned the crawler `
+      + 'away, or on a platform the desk opens nothing of today (Workday while the Mac\u2019s read is '
+      + 'paused, Rippling, Gusto), and a person\u2019s browser is not a way round that.');
 }
 
 async function show(key) {

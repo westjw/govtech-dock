@@ -27265,7 +27265,9 @@ const $ = () => VIEW;
     n_held = len(held)
     want = [f"{n_held} rows are held back", "1 row is held back"]
     if not (out["notes"][0] or "").startswith(want[0]) or f"({n_held - 1} due)" not in (out["notes"][0] or "") \
-            or "turned the crawler away" not in (out["notes"][0] or "") \
+            or ("each is in Blocked boards, on a site that turned the crawler away, or on a platform the desk "
+                "opens nothing of today (Workday while the Mac\u2019s read is paused, Rippling, Gusto), and a "
+                "person\u2019s browser is not a way round that.") not in (out["notes"][0] or "") \
             or not (out["notes"][1] or "").startswith(want[1]) \
             or "could not be read" not in (out["notes"][1] or "") or out["notes"][2:] != [None, None]:
         errors += fail(f"heldNote says {out['notes']}: how many rows were held back and why, and nothing "
@@ -27512,7 +27514,14 @@ def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
             # 4. WHERE THEY POST: an address, or one of the two words that need no link
             for what, value in (("a refused host typed with no scheme", "www.zn-process.com/jobs"),
                                 ("a clean host typed with no scheme", "zn-clean.com/jobs"),
-                                ("a place that needs a link, named by a word", "LinkedIn")):
+                                ("a place that needs a link, named by a word", "LinkedIn"),
+                                # (review round 9: from_note kept any text naming mail or a recruiter
+                                # as a free note, an address in it unasked)
+                                ("a refused address inside a recruiter note",
+                                 "recruiter: https://www.zn-process.com/jobs"),
+                                ("a host inside an outside-recruiter note",
+                                 "an outside recruiter (zn-process.com/jobs)"),
+                                ("more words than the place's own", "Email only")):
                 before = on_disk()
                 r = _admin.act_task_note({"kind": "posts-at", "company_id": "zn-clean", "value": value,
                                           "page_url": "https://zn-clean.com/careers"})
@@ -27527,6 +27536,16 @@ def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
                 if r.get("error") or last.get("value") != value:
                     errors += fail(f"act_task_note refused where they post as {value!r}, a place that needs "
                                    f"no link: {r}")
+            # (and the apply step asks the same of a note staged before that rule: held back, not applied)
+            held = _admin._DeskRefusals()
+            for value, keep_it in (("recruiter: https://www.zn-process.com/jobs", False),
+                                   ("an outside recruiter (zn-process.com/jobs)", False),
+                                   ("Email only", False), ("by email only", True), ("an outside recruiter", True)):
+                why = atn.held_back({"kind": "posts-at", "value": value, "saw": "https://zn-clean.com/careers"},
+                                    {"id": "zn-clean"}, held)
+                if bool(why) == keep_it:
+                    errors += fail(f"apply_task_notes.held_back of a staged posts-at note {value!r}: {why!r} - "
+                                   f"{'applied' if keep_it else 'held back, as the endpoint refuses it'}")
     finally:
         (ats.refused_host, add_company.find_ats, add_company.verify, sys.argv,
          verify_boards.board_says, ats.fetch_html_titles, _admin.outward_url) = keep
@@ -27671,7 +27690,12 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
                                                  "source": "their about page (zf-process.com/about)"})),
                         ("the page belt's Founded editor, for a company whose own website refused",
                          lambda: pb.act_founded({"id": "zf-linkcheck", "year": "2004", "by": "owner",
-                                                 "source": "LinkedIn"}))):
+                                                 "source": "LinkedIn"})),
+                        # (review round 9: the company view's Year founded field saved one unasked)
+                        ("the company view's Year founded field (/api/patch) for a company in Blocked boards",
+                         lambda: ask("/api/patch", {"id": "zf-blocked", "fields": {"year_founded": "2004"}})[1]),
+                        ("the company view's Year founded field for a company whose own website refused",
+                         lambda: _admin.act_patch({"id": "zf-linkcheck", "fields": {"year_founded": 2004}}))):
                     before = on_disk()
                     r, exc = _cfr_raised(call)
                     r = r or {"error": f"raised {exc!r}"}
@@ -27692,6 +27716,15 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
                 r = pb.act_founded({"id": "zf-linkcheck", "unknown": True, "by": "owner"})
                 if r.get("error") or "zf-linkcheck" not in json.dumps(_admin.read("admin_dismissed.json", {})):
                     errors += fail(f"'not stated anywhere' for a held company was refused: {r}")
+                # (the company view's field: a clean year lands; a held company's description still saves,
+                # its year untouched - only a year being set is asked)
+                code, r = ask("/api/patch", {"id": "zf-clean2", "fields": {"year_founded": "2014"}})
+                if code != 200 or r.get("error") or year("zf-clean2")[0] != 2014:
+                    errors += fail(f"the company view's Year founded field refused a clean year: {code} {r}")
+                r = _admin.act_patch({"id": "zf-linkcheck", "fields": {"description": "Builds dispatch software."}})
+                if r.get("error"):
+                    errors += fail(f"a held company's description was refused at /api/patch: {r} - only a "
+                                   f"founding year being set is asked")
                 # 5. RECORDS THAT WILL NOT READ: nothing kept
                 ats.refused_host = lambda u: (_ for _ in ()).throw(
                     ats.RefusalsUnread("data/refusals/refresh.json: not JSON (selftest)", u))
@@ -146730,7 +146763,7 @@ def check_the_board_finder_in_a_real_browser_refuses_what_the_site_sent_not_what
     REFUSAL THE RUN MET WHILE THE PAGE DREW AS ONE (2026-12-26, "comply
     with cloudflare"; review round 8). Offline - a listener on this machine
     answers every request, and Chromium resolves every other name to
-    nothing - find_site_boards.read_rendered is given four careers pages,
+    nothing - find_site_boards.read_rendered is given six careers pages,
     each in a fresh context with the run's refusals forgotten:
     1. an ordinary page, over 2 KB as sent, whose script fetches a JSON
        answer quoting px-captcha, geo.captcha-delivery.com and
@@ -146749,7 +146782,15 @@ def check_the_board_finder_in_a_real_browser_refuses_what_the_site_sent_not_what
        plain walk (land) refuses the host for the run while the page draws,
        and the page is "blocked", "refused this run: ...". It was filed
        "robots" (robots.txt answers no for a host refused this run), a
-       refusal told as robots.txt closing the page.
+       refusal told as robots.txt closing the page;
+    5. an ordinary page, over 2 KB as sent, whose script draws a small
+       "Just a moment..." view in place of itself (review round 9): read
+       "ok", its host not refused. While the bot-check words were tested on
+       the page as drawn whenever the server sent 2 KB or more, it was filed
+       "blocked" and its host refused;
+    6. a bot-check page under 2 KB sent to the browser ("Just a moment...",
+       words robots.challenge does not know): "blocked" by the size-gated
+       bot-check test of what the server sent, its host refused.
     In none does the listener hear the challenge's cookie, nor the browser
     ask for the slow frame itself. Skipped, with a note, where Playwright or
     its Chromium is not installed. FAILS if the ordinary page is filed
@@ -146786,6 +146827,13 @@ def check_the_board_finder_in_a_real_browser_refuses_what_the_site_sent_not_what
                 else (200, html, site, 0)
         if path == "/slow":
             return 200, html, _OFFLINE_SITE.format(more="<iframe src='/slow-frame'></iframe>").encode(), 0
+        if path == "/wipe":
+            return 200, html, _OFFLINE_SITE.format(
+                more="<script>document.documentElement.innerHTML = '<body><p>Just a ' + 'moment...</p>"
+                     "</body>'</script>").encode(), 0
+        if path == "/small-wall":
+            return (200, html, b"<html><body><p>Just a moment...</p></body></html>", 0) \
+                if browser and not passed else (200, html, site, 0)
         if path == "/slow-frame":
             return 200, html, (b"<html><body><p>frame content</p></body></html>" if passed
                                else _OFFLINE_WALL.encode()), 1.5
@@ -146799,7 +146847,7 @@ def check_the_board_finder_in_a_real_browser_refuses_what_the_site_sent_not_what
         async with async_playwright() as p:
             browser = await p.chromium.launch(env=rf.browser_env(), args=[_OFFLINE_RESOLVER])
             try:
-                for name in ("drawn", "wall", "sent-wall", "slow"):
+                for name in ("drawn", "wall", "sent-wall", "slow", "wipe", "small-wall"):
                     os.environ[ats.REFUSED_HOSTS_ENV] = str(tmp / f"{name}.json")
                     ats._forget_refusals()
                     mark = len(heard)
@@ -146854,6 +146902,21 @@ def check_the_board_finder_in_a_real_browser_refuses_what_the_site_sent_not_what
         if ("plain", "/slow-frame", "") not in asked or any(h[:2] == ("browser", "/slow-frame") for h in asked):
             errors += fail(f"the slow frame was not walked by the plain request alone ({asked}): the check "
                            f"shows nothing")
+        got, refused, asked = read["wipe"]
+        if got.get("status") != "ok" or refused:
+            errors += fail(f"an ordinary page, sent over 2 KB, whose script drew a small 'Just a moment...' view "
+                           f"was filed {got.get('status')!r} ({got.get('note')!r:.120}), its host refused: "
+                           f"{refused!r:.80} - the bot-check words are tested on what the server sent, never the "
+                           f"page as drawn")
+        elif "Just a moment" not in str(got.get("words") or ""):
+            errors += fail(f"the page's script never drew its small view ({str(got.get('words'))[-80:]!r}): the "
+                           f"check shows nothing")
+        got, refused, asked = read["small-wall"]
+        if got.get("status") != "blocked" or got.get("html") or "bot-check" not in str(got.get("note")) \
+                or not refused:
+            errors += fail(f"a bot-check page under 2 KB sent to the browser was filed {got.get('status')!r} "
+                           f"({got.get('note')!r:.120}), its host refused: {refused!r:.80} - blocked as a "
+                           f"bot-check page, its host refused")
     finally:
         (ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN, env) = keep
         if env is None:
@@ -148303,6 +148366,11 @@ def check_a_real_browser_we_launch_reaches_no_site_by_itself() -> int:
                     browser = p.chromium.launch(env=rf.browser_env(), args=args)
                 except Exception as exc:          # noqa: BLE001 - no browser installed
                     why = str(exc).splitlines()[0].split(' at ')[0][:80]
+                    if label == "launch_args":
+                        # (the control launched, so Chromium is here: the crawler's own switches are what
+                        # it would not start with - review round 9 found this passed with the note below)
+                        return fail(f"Chromium launched without render_fetch.launch_args() but not with it "
+                                    f"({why}): every crawling browser is launched with those switches")
                     note(f"Playwright's Chromium could not be launched ({why}): no real browser was run for the "
                          f"dead-proxy check")
                     return 0

@@ -87,8 +87,11 @@ def browser_env(env=None) -> dict:
 # or left, and whatever else a page finds that the init scripts (NO_WORKERS,
 # NO_SPECULATION, NO_UNROUTED) and pass_through's stripping of a document's
 # rules do not stop (NOT COVERED, above NO_SPECULATION: the roads measured,
-# not every road there is). So every browser this repository launches is
-# given launch_args():
+# not every road there is). So every browser the crawler's scripts launch
+# (render_fetch, render_floor, discover_js, find_site_boards, make_og_cards)
+# is given launch_args() - the self-test's own browsers run offline, every
+# name mapped to this machine or to nothing, and its dead-proxy check's
+# control is launched without it on purpose:
 #   --proxy-server=http://127.0.0.1:<port> - every request the browser sends
 #     itself goes to a proxy that is not there: a loopback port this process
 #     holds bound (so no other program can take it) and never listens on. A
@@ -157,7 +160,7 @@ def dead_proxy_port() -> int:
 
 
 def launch_args() -> list:
-    """The switches every browser this repository launches is given (above):
+    """The switches every browser the crawler's scripts launch is given (above):
     its own requests go to a dead proxy on this machine, loopback included,
     and WebRTC sends nothing but through it."""
     return [f"--proxy-server=http://{DEAD_PROXY_HOST}:{dead_proxy_port()}",
