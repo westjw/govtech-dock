@@ -36,15 +36,15 @@ WHAT EACH ANSWER MEANS:
     robots.txt 401 is no rules, never a refusal (from earlier on 2026-12-25
     until the ruling it was read as one);
   - 403, or a CHALLENGE at any status (a cf-mitigated header, SiteGround's
-    202 sgcaptcha: challenge() below): THE SITE REFUSED US (2026-12-25, the
-    owner: "comply with cloudflare"). Kind 'refused': the host is kept out
-    (this answer held for the hour, as a 5xx's is), ats.ask_robots raises
-    it as a refusal (.refusal), and it is noted refused for the whole run
-    (ats.note_refused), so nothing more is sent there - from this step or
-    any later one, by any door. Stricter than RFC 9309, which lets a
-    crawler read a site whose robots.txt answers a 4xx; Cloudflare's
-    verified-bot review asks that a refusal be honoured, and a robots.txt
-    the site forbids us is the site saying no;
+    SG-Captcha header or its 202 sgcaptcha: challenge() below): THE SITE
+    REFUSED US (2026-12-25, the owner: "comply with cloudflare"). Kind
+    'refused': the host is kept out (this answer held for the hour, as a
+    5xx's is), ats.ask_robots raises it as a refusal (.refusal), and it is
+    noted refused for the whole run (ats.note_refused), so nothing more is
+    sent there - from this step or any later one, by any door. Stricter
+    than RFC 9309, which lets a crawler read a site whose robots.txt
+    answers a 4xx; Cloudflare's verified-bot review asks that a refusal be
+    honoured, and a robots.txt the site forbids us is the site saying no;
   - 429: HELD, THEN REFUSED IF IT COMES AGAIN (the same ruling). The first
     is held at the host's gate (ats._held: its Retry-After, at most
     ats.HOLD_MAX, or ats.RATE_LIMIT_PAUSE where it names none) and the host
@@ -60,8 +60,11 @@ WHAT EACH ANSWER MEANS:
     keep out, and ask again within the hour;
   - a redirect: followed, as RFC 9309 2.3.1.2 allows (it asks a crawler
     to follow at least five), up to MAX_REDIRECTS, each hop paced at its
-    own host's gate and never to a host refused this run; past that, or to
-    an address that is not http(s), it is no answer;
+    own host's gate and never to a host refused this run; past that, to
+    an address that is not http(s), or to one ats.plain_address refuses
+    (an '@' or a backslash in its host part, a control character, a path
+    that climbs, a host or port the request library would read another
+    way), it is no answer, and nothing is sent to that address;
   - no answer at all: keep out for THIS request only. It is a network
     failure, not a refusal, and is reported as one ("network error: ..."), so
     the board crawl's one transient retry applies and a site that was down
@@ -326,10 +329,13 @@ def served(path: str, params: bool = True) -> str:
 # cloudflare"). One rule for robots.txt here and for every answer ats reads
 # (ats._answer_refuses): a cf-mitigated header at ANY status (Cloudflare sets
 # it on a challenge it serves, a 200 included: ats.rippling.com, 2026-12-18),
-# SiteGround's 202 whose Location, headers or body name its sgcaptcha, or a
-# body that is one of the known challenge pages. Narrow on purpose: a careers
-# page that merely loads Cloudflare's scripts, or is titled "Just a moment",
-# is not one.
+# SiteGround's own SG-Captcha header at any status (since 2026-12-26, review
+# round 10) and its 202 whose Location, headers or body name its sgcaptcha,
+# or a body that is one of the known challenge pages. Narrow on purpose: a
+# careers page that merely loads Cloudflare's scripts, or is titled "Just a
+# moment", is not one. (A browser's route tests a page's title as well -
+# render_fetch.title_challenge_in, since review round 10 - for there a
+# challenge's own script would run.)
 _CHALLENGE_PAGE = re.compile(r"window\._cf_chl_opt\b|/\.well-known/sgcaptcha\b|\bsgcaptcha\b|"
                              r"\bcf-browser-verification\b|"
                              r"<title>\s*Attention Required! \| Cloudflare\s*</title>|"
@@ -345,6 +351,16 @@ _CHALLENGE_PAGE = re.compile(r"window\._cf_chl_opt\b|/\.well-known/sgcaptcha\b|\
                              r"geo\.captcha-delivery\.com|\bsucuri_cloudproxy_js\b|"
                              r"<title>\s*(?:DDoS-Guard|Pardon Our Interruption)\s*</title>", re.I)
 MAX_REDIRECTS = 10
+# SITEGROUND'S OWN HEADER (2026-12-26, "comply with cloudflare"; review round
+# 10). Its challenge is recorded (data/exhibitors_NAMD_2025.json) as HTTP 202,
+# a header 'SG-Captcha: challenge' and a 210-byte meta refresh to
+# /.well-known/sgcaptcha/, on every request - pages, wp-json, the sitemap,
+# PDFs and images. "sgcaptcha" was looked for only in header VALUES and the
+# body, and a browser reads a picture's, a font's or a script's answer by its
+# status and headers alone: that answer refused nothing there. A header whose
+# name is sg-captcha or sgcaptcha (any case), whatever its value and at any
+# status, is that challenge.
+_SG_CAPTCHA_HEADER = re.compile(r"sg-?captcha")
 
 
 def challenge(status, headers, body: str = "") -> str | None:
@@ -359,6 +375,8 @@ def challenge(status, headers, body: str = "") -> str | None:
     waf = h.get("x-amzn-waf-action", "").strip().lower()
     if waf in ("challenge", "captcha"):
         return f"x-amzn-waf-action: {waf}"
+    if any(_SG_CAPTCHA_HEADER.fullmatch(k) for k in h):
+        return "SiteGround's sgcaptcha"
     if status == 202 and ("sgcaptcha" in " ".join(h.values()).lower()
                           or "sgcaptcha" in (body or "")[:65536].lower()):
         return "SiteGround's sgcaptcha"
@@ -513,7 +531,19 @@ def _ask(url: str) -> tuple[int, str, dict]:
     so each hop queues at its own host's gate - which refuses a host refused
     this run before anything is sent - and a hop answering a challenge
     stops there, read as that challenge. A 429 is held at its host's gate
-    (ats._held), any host's."""
+    (ats._held), any host's.
+
+    EVERY HOP'S ADDRESS IS ASKED TO BE PLAIN FIRST, the first included
+    (2026-12-26, "comply with cloudflare"; review round 10). The gate reads
+    a hop's host as urllib.parse does, and the library sends the request to
+    the host urllib3 reads: a Location of
+    'https://refused.example\\@other.example/robots.txt' (or
+    '...refused.example\\.other.example/...') is other.example to the gate
+    and refused.example to the library, so one GET went, unasked, to a host
+    refused this run - or, from a hand run, to ats.rippling.com. Each hop is
+    now given to ats.plain_address, as ats.follow gives every page hop,
+    before its gate: an address it refuses raises here, as a hop that is not
+    http(s) does, and _rules reads that as no answer. Nothing is sent to it."""
     import requests
     try:
         import ats
@@ -521,6 +551,10 @@ def _ask(url: str) -> tuple[int, str, dict]:
         ats = None
     for _ in range(MAX_REDIRECTS + 1):
         if ats is not None:
+            try:
+                ats.plain_address(url)
+            except Exception as exc:                    # noqa: BLE001 - unplain, or unreadable: sent nowhere
+                raise ValueError(f"robots.txt at {url[:120]!r} is not a plain address: {exc}") from exc
             ats._host_gate(url)
         try:
             r = requests.get(url, headers=UA, timeout=TIMEOUT, stream=True, allow_redirects=False)
@@ -558,10 +592,15 @@ def _ask(url: str) -> tuple[int, str, dict]:
     return r.status_code, raw[:MAX_BYTES].decode("utf-8", errors="replace"), headers
 
 
-# RFC 2606 / RFC 6761 names, which no real site can hold: the suite's
-# fixtures live on them, and there is nobody to ask.
+# RFC 6761 special-use names, which no public site can hold: localhost and
+# every name under .test, .example, .invalid and .localhost. There is nobody
+# to ask there, so no robots.txt is asked for an address on one (verdict
+# says ALLOWED; a host refused this run is still refused). (Until 2026-12-26,
+# review round 10, example.com, example.net and example.org were here too;
+# they are real hosts that serve pages, and are asked like any site. The
+# suite adds them back for its own process: its fixtures live on them.)
 _RESERVED = (".test", ".example", ".invalid", ".localhost")
-_RESERVED_HOSTS = {"localhost", "example.com", "example.net", "example.org"}
+_RESERVED_HOSTS = {"localhost"}
 
 
 def _reserved(host: str) -> bool:
