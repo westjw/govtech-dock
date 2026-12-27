@@ -222,10 +222,13 @@ honoured), never with the session's own fetch tools:
 - `/discover-ats` — work through the companies marked `unknown`/`html` with
   `scripts/discover_ats.py` and upgrade them to structured ATS entries
 
-Each command must be the text recorded for it in
-`scripts/approved_commands.json`: `scripts/selftest.py` fails a command that
-is edited, added or removed, printing the change, until a person has read the
-whole command again and recorded its new text there.
+Each command must be a file (not a link) holding the text recorded for it in
+`scripts/approved_commands.json`, in printable ASCII, tabs, line breaks and,
+above U+007F, only en and em dashes, curly quotes and the ellipsis:
+`scripts/selftest.py` fails a command that is edited or added, printing the
+change, until a person has read the whole command again and recorded its new
+text there, and fails a removed one, naming its entry, until that entry is
+taken out.
 
 ## Data model (`data/companies.json`)
 
