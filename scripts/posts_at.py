@@ -49,9 +49,10 @@ WHERE = {
     # There is no Wellfound reader. The weekly link check asks the page on
     # file (link_check.links_of): it answered HTTP 403 at every check from
     # 2026-10-05 to 2026-11-04 and a page at every check from 2026-11-11 to
-    # 2026-12-23. A 202, 401, 403 or 429 to the link check there again
-    # refuses the host at the desk (refusal_records.LINK_REFUSED_STATUSES),
-    # and the capture list then leaves the company out.
+    # 2026-12-23 (data/link_health.json lists only the links that are not
+    # ok). A 202, 401, 403 or 429 to the link check there again refuses the
+    # host at the desk (refusal_records.LINK_REFUSED_STATUSES), and the
+    # capture list then leaves the company out.
     "wellfound": ("Wellfound", r"wellfound\.com|angel\.co"),
     "govportal": ("a government jobs portal", r"governmentjobs\.com|neogov|"
                                               r"\.gov/|usajobs\.gov"),

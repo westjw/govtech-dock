@@ -1077,7 +1077,7 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     runs on GitHub Actions only; the desk asks nothing `admin.desk_refusal`
     names (a company in Blocked boards, a board or host the last GitHub run
     recorded refused, a host this process holds refused, Rippling and Gusto
-    boards, Workday while PAUSED), hands the capture extension no such site
+    boards, Workday's job-board hosts while PAUSED), hands the capture extension no such site
     (`act_worklist`) and refuses a capture from one, writing nothing
     (`act_capture`); the Blocked queue's "Retry now" is gone and
     `act_retry_board` asks nothing; `blocked_sources.py --check` runs on GitHub
@@ -12728,8 +12728,8 @@ never to do (R2 above). `scripts/workday_snapshot.py` refuses to run
 `GOVTECH_DOCK_WORKDAY_SNAPSHOT`, so the nightly asks Workday live from GitHub
 like any board and a tenant that refuses it is unread (R4); the launch agent's
 plist says the job is paused; the watchdog raises no snapshot fault while it
-is (`watchdog.mac_workday_read_paused`); the desk asks no Workday host
-(`admin.desk_refusal`). `data/workday_snapshot.json` is still in the repo
+is (`watchdog.mac_workday_read_paused`); the desk holds Workday's job-board
+hosts (`admin.desk_refusal`). `data/workday_snapshot.json` is still in the repo
 (open problem `co-data-obtained-around-a-refusal-on-the-site`); the boards
 are `co-workday-boards-unread-mac-read-paused`. It runs again only on the
 owner's word after Cloudflare authorizes the crawler, through a switch of its
