@@ -281,10 +281,15 @@ def _accept_fact(p: dict, by: str, why: str, force: bool) -> dict:
     # nothing gets round it): the url, and every host its query, path and
     # fragment name (admin.desk_source_addresses), so a year or a location
     # quoted from an archived or cached copy of a refused site's page, or a
-    # search for it, is held here as act_set_founded holds it.
+    # search for it, is held here as act_set_founded holds it; and its hold
+    # for a host that will not encode reads the same addresses as there
+    # (review round 13's verifiers - desk_refusal already holds such a host
+    # wherever the url names it; the two twins now read alike).
     held = admin.desk_refusal(p.get("id"), [url] + admin.desk_source_addresses(url),
                               companies=companies, own=True) or (
-        admin.DESK_UNPLAIN_WHY if admin._host_will_not_encode(url) else "")
+        admin.DESK_UNPLAIN_WHY
+        if any(admin._host_will_not_encode(u) for u in [url] + admin.desk_source_addresses(url, within=False))
+        else "")
     if held:
         return (admin.desk_refused_founded(held) if field == "year_founded"
                 else admin.desk_refused_location(held))

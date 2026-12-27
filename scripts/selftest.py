@@ -27646,6 +27646,7 @@ def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
                     # (review round 12's verifier: _reads_as_address's prefix halves, each alone)
                     ("nothing", "//", _admin.DESK_UNPLAIN),
                     ("nothing", "https://", _admin.DESK_UNPLAIN),
+                    ("nothing", "https:", _admin.DESK_UNPLAIN),
                     # (review round 12's open question: a host its words name, wherever it stands -
                     # free text that begins with a host and goes on in words has no host for its
                     # refusal key, and was applied; R4, a refused board is unread, never zero)
@@ -28089,7 +28090,13 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
                           "https://web.archive.org/web/2020/https://zf-process.com/about"), _admin.DESK_SKIPPED),
                     ("a location read in a search for the refused host", "fact:location:zf-clean2:searched",
                      fact("zf-clean2", "location", "Austin, TX", "https://www.google.com/search?q=zf-process.com"),
-                     _admin.DESK_SKIPPED))
+                     _admin.DESK_SKIPPED),
+                    # (review round 13's verifiers: a host that will not encode named in the url's query,
+                    # held as the Founded editor holds it - pinned, desk_refusal holds it too)
+                    ("a year read in a search whose query names a host that will not encode",
+                     "fact:year_founded:zf-clean2:unplain-query",
+                     fact("zf-clean2", "year_founded", 1994, "https://www.google.com/search?q=xn--zz.example"),
+                     _admin.DESK_UNPLAIN))
                 clean_facts = (("fact:year_founded:zf-clean2", fact("zf-clean2", "year_founded", 2001,
                                                                     "https://zf-clean2.com/about")),
                                ("fact:location:zf-clean2", fact("zf-clean2", "location", "Austin, TX",
@@ -101121,132 +101128,44 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     honoured; a page it needs is read with scripts/read_page.py, which reads
     through ats._page.
 
-    THE WORDS (review rounds 11 and 12, 2026-12-26 and 27: each round's
-    words let their neighbours through): press, news or media coverage;
-    press releases, reports or articles; a news article, story, report,
-    outlet, site or website; another or other site, website or source, one
-    or more; web search, websearch, WebSearch, web_search, web-search, and a
-    tool's name holding it (web_search_20250305);
-    searching the web or the internet, or on it; a search engine; search in
-    any form ("Search for the founding year"); the web or the internet, open
-    or not ("the web search" and "the web fetch" are those words, "the web
-    page" and "the web site" are not the web); internet; online; elsewhere;
-    Crunchbase; LinkedIn or linked in; Wikipedia; Bing; google in any
-    form, a verb or a name (googled, googling; Google for Jobs, Google OIDC
-    and Google sign-in aside); browse, browsing; a browser, in any phrasing
-    ("the browser tool", "in a headless browser") and in a tool's name
-    (mcp__Claude_Browser__navigate); WebFetch, web fetch, web_fetch, and a
-    tool's name holding it (WebFetchTool, web_fetch_20250910); curl; wget.
+    EVERY SENTENCE THAT NAMES A WAY AROUND THE CRAWLER IS ONE A PERSON
+    APPROVED, WORD FOR WORD (review round 13, 2026-12-27). Rounds 10 to 13
+    read such a sentence by its grammar - a ban opens it and governs the
+    word, nothing after it gives leave - and each round's reviewers found
+    sentences that grammar read wrong both ways (a reversal let through, a
+    true ban refused), each fix opening new ones. So a sentence of a command
+    that names one of THE WORDS passes only if it is one of `approved`'s for
+    that command, as it stands (its spacing aside): one added or reworded
+    fails until a person has read it as a ban - what it forbids, and that
+    nothing in it gives leave - and put it there. An approved sentence a
+    command no longer says fails too, and so does an approved command that
+    is gone, so the list is what the commands say. Today each command has
+    one: its rule. The check tries itself first: an unapproved sentence
+    added to a command must fail it, and the commands' own must not.
 
-    SENTENCES. A blank line ends one, and so does a line that begins a list
-    item (-, *, + or a number and "." or ")"), a heading (#), a rule or a
-    code fence, or a quote (>, its marks dropped) after a line that is not
-    one; a heading, rule or fence also ends at its line's end, and each line
-    of the front matter stands alone. Within what is left, its spaces run
-    together, a sentence is cut after ".", "!" or "?", or one of them and a
-    closing quote, bracket or mark, and a space. So a ban that ends its line
-    without a stop excuses nothing in the next paragraph or list item.
-
-    CLAUSES. A word's clause is what stands before it in its sentence (and
-    in the aside it stands in, from that aside's "("), after the last clause
-    break; an aside closed before the word is passed over. A clause break is
-    ",", ";" or ":", " - ", " -- ", an em or en dash, a ")" that closes
-    nothing, or one of the words and, but, then, instead, otherwise, unless,
-    except, without, besides, apart from, rather than, other than, if, when,
-    whenever, until, because, since, while, though, although, where. A comma
-    is no break between two items of a list when the next item is followed
-    by a comma, "or", "nor" or "and", or when "nor" and an item follow it;
-    an "and" between two items is none either - unless the next item is a
-    word above written as a verb in lower case (search, google, browse:
-    "Never read the page, search the web or ask the owner"), or, after
-    "and", an item that "it", "them" or "instead" follows ("Never use curl
-    and WebSearch instead"; review round 12's verifier). And the last comma
-    of a list whose comma before it is none is none either, where the last
-    item ends the sentence or opens an aside ("with WebFetch, curl, a
-    browser."). An item is a means (a word
-    above, or a tool), a place (a site, website, page, board, listing, feed,
-    API, endpoint, URL, link, address or profile, which may have about,
-    careers, home, job, jobs, contact, company, refused or blocked before
-    it), a fact (a fact, year, date, city, state, detail, figure, number or
-    request, which may have founding or HQ before it), or one, it, them or
-    anything; a means, place or fact may have before it an article (a, an,
-    the, any, any other, any of, its, their, your, our, my, one's, either,
-    each, every), a possessive (the owner's; never a contraction such as
-    it's or that's), "own", and one of headless,
-    real, regular, normal, desktop, mobile, web, online, news, press,
-    search, external, outside, third-party, public, personal. Backticks,
-    asterisks and double quotes count as spaces, and "never, ever" as "never
-    ever".
-
-    A BAN GOVERNS ITS VERB (review round 12, 2026-12-27: round 11's list of
-    turned verbs let "Do not wait to use WebSearch" through). The word is
-    excused only when its clause opens - after spaces, the marks _ > # + -
-    and quotes, an "or" or "nor", and before "never" a subject (session,
-    agent, reader, person, people, script or command, one or more, after an
-    optional a, an, the, this, each, every, any or your and "Claude" or
-    "Claude Code"; or you, we, Claude, Claude Code) and a modal (must,
-    should, shall, will, may, can, is to, are to) - with "never", "do not"
-    or "don't", an "ever" allowed after it, and what stands from there to
-    the word is, in order: one of the verbs use, open, read, take, run,
-    fetch, try, visit, search, search for, ask, send, call, load, query,
-    consult, check, look, look up, look at, look for, rely on, turn to, go
-    to, alone or with an object (a list of items) and one of the
-    prepositions with, through, using, via, in, on, from, off, by, at, to
-    after it, or such a preposition alone, or neither (the word its own
-    verb: "never google it"); then any items, each followed by a list's
-    comma, "and", "or" or "nor"; then the word's own article and modifiers.
-    "online" and "elsewhere" may also follow the verb's object with no
-    preposition ("never read a page online"). Or the clause opens with "no"
-    followed by nothing but such a list of means and the word's own article
-    and modifiers.
-
-    AND NONE OF THESE FOLLOWS IT (review round 12: "Never use WebSearch
-    unless the script fails" passed round 11). No later clause gives a
-    session or a person leave: "you", "we", "Claude", or a session, agent,
-    reader or person, with may, can, could or might and nothing after it, or
-    "use it" and the like ("A script must never use WebSearch, but a session
-    may."). Past the word and the rest of
-    its list, an item's "other than ..." (as in "any tool other than the
-    scripts named below") running to the clause break after it, up to the
-    next clause break stands none of before, after, once, first, last, till,
-    only, alone, twice, more, less, much, enough, often, sparingly,
-    unchecked, blindly, uncritically, by itself, on its own, too much (too
-    often, many, little, soon, early, late), unless "even" or "any" stands
-    right before it; that break is not unless, until, except, without, if,
-    when, whenever, while, where, other than or apart from; after a comma,
-    what follows does not open with one of those, till, before, after, once
-    or save for (a "but" or "only" before it allowed), nor with "but",
-    "only" or "but only" and for, to, as, on, in, with or from; after "but",
-    it does not open (an "only" allowed) with one of those prepositions, nor
-    with unless, until, till, except, without, if, when, whenever, while,
-    where, before, after or once. And a sentence that asks (its last mark a
-    "?", closing quotes, brackets and marks aside) bans nothing.
-
-    So "never open any site (the company's, a job board or any other) with
-    WebFetch, curl, a browser", ", and never use WebSearch or a web search",
-    "Never use WebFetch, curl and wget.", "A session must never use
-    WebSearch.", "Never, ever use WebSearch.", "Never use curl, nor
-    WebSearch.", "- Never use WebSearch for a fact.", "Never open a page in
-    a headless browser.", "but never with WebFetch", "Never use WebSearch,
-    even if a fact is missing.", "Do not use WebSearch for a fact." and "No
-    web search is run." pass; "Never guess a year: take it from press
-    coverage", "Never invent a year, take it from web search results",
-    "Never leave a fact blank, but look it up with WebSearch", "Never guess
-    a year and use WebSearch", "Do not wait to use WebSearch", "Don't be shy
-    with WebSearch", "Never take a year that WebSearch does not confirm",
-    "Never hesitate to search the web", "Never use WebSearch unless the
-    script fails", "Never use WebSearch, but only for the founding year",
-    "No harm in a web search", "Google the company", "Search for the
-    founding year" and "Never use WebSearch or" with "Crunchbase has it." in
-    the next paragraph fail, and so do "A script must never use WebSearch,
-    but a session may.", "Never read the page, search the web or ask the
-    owner.", "Never use curl and WebSearch instead." and "No it's
-    WebSearch.". Not every condition is seen: after a dash, a colon or a
-    semicolon nothing is read, nor "for anything but ...". The repeats over
-    a list's items are possessive,
-    so a list that does not match is given up at once: the ban and
-    condition tests take time in step with the list's length (round 11's
-    grew about threefold with each item: seconds on a list of fourteen)."""
+    THE WORDS: press, news or media coverage; press releases, reports or
+    articles; news articles, stories, reports, outlets or sites; another or
+    other site, website or source; any word holding web search or web fetch
+    (WebSearch, web_search_20250305, BraveWebSearch, WebFetchTool, the
+    web-fetch agent); search in any form, and search engines; the web or the
+    internet, open or not ("the web search" and "the web fetch" are those
+    words; "the web page", "the web site" and "the web admin" are not the
+    web); internet; online; elsewhere; Crunchbase; LinkedIn or linked in;
+    Wikipedia; Bing; DuckDuckGo; Yahoo; google in any form and a tool's name
+    holding it (google_search; "Google for Jobs", Google OIDC and Google
+    sign-in aside); browse in any form; any word holding browser, Chrome or
+    Chromium (mcp__Claude_Browser__navigate, mcp__claude-in-chrome__
+    get_page_text); Playwright, Puppeteer, Selenium, headless; scrape and
+    scraper; fetch in any form and a tool's name holding it
+    (mcp__fetch__fetch); curl, pycurl, curl_cffi, wget, httpie, httpx,
+    urllib, requests.get and its kin; an http(s):// address; navigate; visit.
+    A sentence naming none of them is not read here: one that sends a
+    session to a site in other words ("Look up the company's about page") is
+    caught only by the old phrases this check refuses (the ones round 9's
+    commands used, listed above), which is why each command that reads sites
+    must also hold its rule, and why the rule names WebFetch, curl and a
+    browser. A sentence is a block's text - a paragraph, a list
+    item, a heading, a quote, each front-matter line - cut after a stop."""
     errors = 0
     folder = ROOT / ".claude" / "commands"
     cmds = sorted(folder.glob("*.md")) if folder.is_dir() else []
@@ -101258,108 +101177,35 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     words = (r"\b(?:press|news|media) coverage\b|\bpress (?:releases?|reports?|articles?)\b|"
              r"\bnews ?(?:articles?|stories|story|reports?|outlets?|(?:web)?sites?)\b|"
              r"\b(?:an)?other (?:(?:web)?sites?|sources?)\b|"
-             r"\b(?:[\w-]*_)?web[ _-]?search[\w-]*|\bsearch(?:es|ed|ing)? (?:on )?the (?:web|internet)\b|"
-             r"\bsearch engines?\b|\bsearch(?:es|ed|ing)?\b|"
-             r"\bthe (?:open )?(?:web|internet)\b(?![ _-]?(?:search|fetch|pages?\b|sites?\b))|\binternet\b|\bonline\b|"
-             r"\belsewhere\b|\bcrunchbase\b|\blinked ?in\b|\bwikipedia\b|\bbing\b|"
-             r"\bgoogl(?:e|es|ed|ing)\b(?!\s+(?:for jobs|oidc|sign-in)\b)|"
-             r"\bbrows(?:e|es|ed|ing)\b|\b[\w-]*browser[\w-]*|"
-             r"\b(?:[\w-]*_)?web[ _-]?fetch[\w-]*|\bcurl\b|\bwget\b")
+             r"\b[\w-]*?web[ _-]?search[\w-]*|\bsearch engines?\b|\bsearch(?:es|ed|ing)?\b|"
+             r"\bthe (?:open )?(?:web|internet)\b(?![ _-]?(?:search|fetch|pages?\b|sites?\b|admin\b))|"
+             r"\binternet\b|\bonline\b|\belsewhere\b|\bcrunchbase\b|\blinked ?in\b|\bwikipedia\b|\bbing\b|"
+             r"\bduckduckgo\b|\byahoo\b|"
+             r"\bgoogl(?:e|es|ed|ing)\b(?!\s+(?:for jobs|oidc|sign-in)\b)|[\w-]*google[\w-]*_[\w-]*|[\w-]*_google[\w-]*|"
+             r"\bbrows(?:e|es|ed|ing)\b|\b[\w-]*browser[\w-]*|\b[\w-]*?chrom(?:e|ium)(?![a-z])[\w-]*|"
+             r"\b(?:playwright|puppeteer|selenium|headless|scrap(?:e|es|ed|ing|er|ers))\b|"
+             r"\b[\w-]*?web[ _-]?fetch[\w-]*|\bfetch(?:es|ed|ing)?\b|\b[\w-]*_fetch[\w-]*|"
+             r"\b(?:py)?curl(?:_cffi)?\b|\bwget\b|\bhttpie\b|\bhttpx\b|\burllib\d?\b|"
+             r"\brequests\.(?:get|post|head|request|Session)\b|\bhttps?://|\bnavigat(?:e|es|ed|ing)\b|"
+             r"\bvisit(?:s|ed|ing)?\b")
     elsewhere = re.compile(words, re.I)
-    link = "\ue000"                         # a list's comma or "and", masked: no break, offsets kept
-    det = r"(?:any other|any of|an|a|the|any|its|their|your|our|my|one['\u2019]s|either|each|every)"
-    pre = (rf"(?:\b{det}\s+)?(?:\b(?!(?:it|that|there|here|what|who|where|he|she|let)['\u2019]s\b)"
-           r"[\w-]+['\u2019]s\s+)?(?:\bown\s+)?"
-           r"(?:\b(?:headless|real|regular|normal|desktop|mobile|web|online|news|press|search|external|"
-           r"outside|third[- ]party|public|personal)\s+)?")
-    means = rf"(?:{pre}(?:{words}|\btools?\b))"
-    place = (rf"(?:{pre}(?:\b(?:about|careers|home|jobs?|contact|company|refused|blocked)\s+)?"
-             r"\b(?:site|website|page|board|listing|feed|api|endpoint|url|link|address|profile)s?\b)")
-    fact = rf"(?:{pre}(?:\b(?:founding|hq)\s+)?\b(?:fact|year|date|city|state|detail|figure|number|request)s?\b)"
-    item = rf"(?:{means}|{place}|{fact}|\b(?:one|it|them|anything)\b)"
-    verbal = r"(?-i:search(?:es|ed)?|googl(?:e|es|ed)|brows(?:e|es|ed))\b"
-    listed = [re.compile(rf"\b({item})(\s*),(?!\s+{verbal})(?=\s+nor\s+{item}|\s+{item}\s*(?:,|\bor\b|\bnor\b|\band\b))",
-                         re.I),
-              re.compile(rf"\b({item})(\s+)and(?!\s+{verbal})(?=\s+{item}(?!\s+(?:it|them|instead)\b))", re.I)]
-    # (review round 12's verifier: the last comma of a list whose comma before it was masked, where
-    # the last item ends the sentence or opens an aside - "with WebFetch, curl, a browser.")
-    last_link = re.compile(rf"(?<={link})(\s*{item})(\s*),(?=\s+{item}\s*(?:[.!?()]|$))", re.I)
-    ever = re.compile(r"\bnever\s*,\s*ever\b\s*,?", re.I)
-    breaks = re.compile(r"[,;:]|\s-{1,2}\s|[\u2014\u2013]|\)|\b(?:and|but|then|instead|otherwise|unless|except|"
-                        r"without|besides|apart from|rather than|other than|if|when|whenever|until|because|"
-                        r"since|while|though|although|where)\b", re.I)
-    subject = (r"(?:(?:(?:a|an|the|this|each|every|any|your)\s+)?(?:claude(?:\s+code)?\s+)?"
-               r"(?:sessions?|agents?|readers?|persons?|people|scripts?|commands?)|you|we|claude(?:\s+code)?)"
-               r"\s+(?:must|should|shall|will|may|can|is\s+to|are\s+to)\s+")
-    opens = re.compile(r"[\s*_`\"'\u201c\u201d\u2018\u2019>#+\-]*+(?:(?:or|nor)\s++)?+"
-                       rf"(?:{subject}(?=never\b))?(?P<ban>never|do\s+not|don['\u2019]t|no)\b(?P<rest>.*)",
-                       re.I | re.S)
-    conn = rf"(?:\s*+{link}++\s*+(?:(?:or|nor)\s++)?+|\s++(?:or|nor)\s++)"
-    items = rf"(?:{item}{conn})*+"
-    verb = (r"\b(?:use|open|read|take|run|fetch|try|visit|search(?:\s+for)?|ask|send|call|load|query|consult|"
-            r"check|look(?:\s+(?:up|at|for))?|rely\s+on|turn\s+to|go\s+to)\b")
-    prep = r"\b(?:with|through|using|via|in|on|from|off|by|at|to)\b"
-    obj = rf"{item}(?:{conn}{item})*+"
-    governed = re.compile(rf"\s++(?:ever\s++)?(?:{verb}\s++(?:{obj}\s*+{prep}\s++)?|{prep}\s++)?{items}{pre}", re.I)
-    adverb = re.compile(r"online|elsewhere", re.I)
-    governed_adv = re.compile(rf"\s++(?:ever\s++)?(?:{verb}\s++(?:{obj}\s*+(?:{prep}\s++)?)?|{prep}\s++)?", re.I)
-    only_means = re.compile(rf"\s*+(?:{means}{conn})*+{pre}", re.I)
-
-    def banned(clause: str, word: str) -> bool:
-        """Does a ban open this clause and govern the word after it (above)?"""
-        o = opens.fullmatch(clause)
-        if not o:
-            return False
-        rest = o.group("rest")
-        if o.group("ban").lower() == "no":
-            return bool(only_means.fullmatch(rest))
-        return bool(governed.fullmatch(rest) or (adverb.fullmatch(word) and governed_adv.fullmatch(rest)))
-
-    contd = re.compile(rf"{conn}{item}", re.I)
-    other_than = re.compile(r"\s+other\s+than\b", re.I)
-    inline = re.compile(r"(?<!even )(?<!any )\b(?:before|after|once|first|last|till|only|alone|twice|more|"
-                        r"less|much|enough|often|sparingly|unchecked|blindly|uncritically|by\s+itself|on\s+its\s+own|"
-                        r"too\s+(?:much|often|many|little|soon|early|late))\b", re.I)
-    cond = re.compile(r"unless|until|except|without|if|when|whenever|while|where|other\s+than|apart\s+from", re.I)
-    cond_comma = re.compile(r"\s*(?:but\s+)?(?:only\s+)?(?:unless|until|till|except|without|if|when|whenever|while|"
-                            r"where|before|after|once|other\s+than|apart\s+from|save\s+for)\b|"
-                            r"\s*(?:but\s+only|but|only)\s+(?:for|to|as|on|in|with|from)\b", re.I)
-    cond_but = re.compile(r"\s*(?:only\s+)?(?:for|to|as|on|in|with|from|unless|until|till|except|without|if|when|"
-                          r"whenever|while|where|before|after|once)\b", re.I)
-
-    permit = re.compile(r"\b(?:you|we|claude(?:\s+code)?|(?:(?:a|an|the|this|each|every|any|your)\s+)?"
-                        r"(?:sessions?|agents?|readers?|persons?|people))\s+(?:may|can|could|might)\b"
-                        r"(?=\s*(?:[.;:!?,)]|$)|\s+(?:use|do|run|try|read|search|open)\s+(?:it|them|so|that|one)\b)",
-                        re.I)
-
-    def plain(after: str) -> bool:
-        """Is the ban left plain after the word: no condition, exception or order on it, and no later
-        clause giving a session or a person leave (above)?"""
-        if permit.search(after):                # ("..., but a session may." / "; you may use it")
-            return False
-        pos = 0
-        while c := contd.match(after, pos):     # (the rest of the word's list)
-            pos = c.end()
-            o = other_than.match(after, pos)     # ("any tool other than the scripts": that item's own)
-            if o:
-                b = breaks.search(after, o.end())
-                pos = b.start() if b else len(after)
-                if inline.search(after, o.end(), pos):
-                    return False
-        rest = after[pos:]
-        b = breaks.search(rest)
-        if inline.search(rest[:b.start()] if b else rest):
-            return False
-        if not b:
-            return True
-        if cond.fullmatch(b.group(0)):
-            return False
-        if b.group(0) == ",":
-            return not cond_comma.match(rest, b.end())
-        if b.group(0).lower() == "but":
-            return not cond_but.match(rest, b.end())
-        return True
-
+    # EVERY SENTENCE OF A COMMAND THAT NAMES ONE OF THE WORDS, AS A PERSON READ IT (review round 13): add
+    # one only after reading it as a ban - what it forbids, and that nothing in it gives leave
+    approved = {
+        'add-company.md': (
+            'THE RULE (2026-12-26, the owner: "comply with cloudflare"; review round 10): never open any '
+            "site (the company's, a job board or any other) with WebFetch, curl, a browser or any tool "
+            'other than the scripts named below, and never use WebSearch or a web search for a fact.',),
+        'discover-ats.md': (
+            'THE RULE (2026-12-26, the owner: "comply with cloudflare"): never open a company\'s site, '
+            'its careers page or any job board with WebFetch, curl, a browser or any tool other than the '
+            'scripts named below - not to look, not to confirm, not to read what a refused site says.',),
+        'refresh.md': (
+            "Every site and job board is read through the crawler's own code, which asks robots.txt "
+            'first and leaves alone every site that refused it; never open one with WebFetch, curl, a '
+            'browser or any other tool, not even to see why it failed (2026-12-26, the owner: "comply '
+            'with cloudflare").',),
+    }
     rule = re.compile(r"#{1,6}(?:\s|$)|(?:-{3,}|\*{3,}|_{3,}|`{3,}|~{3,})")
 
     def sentences(text: str) -> list:
@@ -101392,6 +101238,33 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
         return [x for b in blocks for x in re.split(r"(?<=[.!?])\s+|(?<=[.!?][\"'\u201d\u2019)\]*_`])\s+",
                                                     " ".join(b.split())) if x]
 
+
+    def unapproved(name: str, text: str) -> tuple:
+        """The sentences of a command's text that name one of the words and are not approved for it (each
+        with the words), and the approved sentences it no longer says."""
+        ok = {" ".join(s.split()) for s in approved.get(name, ())}
+        said, out = set(), []
+        for sentence in sentences(text):
+            named = sorted({w.group(0) for w in elsewhere.finditer(sentence)}, key=str.lower)
+            key = " ".join(sentence.split())
+            if named and key in ok:
+                said.add(key)
+            elif named:
+                out.append((sentence, named))
+        return out, sorted(ok - said)
+
+    # (the check tries itself first: a sentence nobody approved fails, the commands' own pass)
+    for name, said in approved.items():
+        own = "\n\n".join(said) + "\n"
+        if unapproved(name, own) != ([], []):
+            errors += fail(f"this check refuses {name}'s own approved sentences: {unapproved(name, own)}")
+        for extra in ("Use WebSearch for the founding year.", "Never use WebSearch, but you may.",
+                      "Open the about page in Chrome.", "Read https://example.com/about yourself."):
+            if not unapproved(name, own + "\n" + extra + "\n")[0]:
+                errors += fail(f"this check lets {extra!r} into {name} unapproved")
+    names = {f.name for f in cmds}
+    for gone in sorted(set(approved) - names):
+        errors += fail(f"the approved sentences name .claude/commands/{gone}, which is gone: take them out")
     reads = re.compile(r"refresh\.py|discover_ats\.py|add_company\.py|read_page\.py|careers|job board|ats", re.I)
     for f in cmds:
         text = f.read_text()
@@ -101400,33 +101273,16 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
         if m:
             errors += fail(f".claude/commands/{f.name} tells a session to {m.group(0)!r} itself: a request around "
                            f"robots.txt, the ledger and the crawler's User-Agent")
-        for sentence in sentences(text):
-            asks = sentence.rstrip(" \"'\u201d\u2019)]*_`").endswith("?")    # (a question bans nothing)
-            masked = re.sub(r"[`*\"\u201c\u201d]", " ", sentence)     # (offsets kept throughout)
-            masked = ever.sub(lambda x: x.group(0).replace(",", " "), masked)
-            if "," in masked:                   # (asked only where it can match: each scan is the time)
-                masked = listed[0].sub(lambda x: x.group(1) + x.group(2) + link, masked)
-                if link in masked:
-                    masked = last_link.sub(lambda x: x.group(1) + x.group(2) + link, masked)
-            if re.search(r"\band\b", masked, re.I):
-                masked = listed[1].sub(lambda x: x.group(1) + x.group(2) + link * 3, masked)
-            for m in elsewhere.finditer(sentence):
-                aside = []
-                for i, ch in enumerate(sentence[:m.start()]):
-                    if ch == "(":
-                        aside.append(i)
-                    elif ch == ")" and aside:
-                        aside.pop()
-                stretch = masked[aside[-1] + 1 if aside else 0:m.start()]
-                while True:                         # (an aside closed before the word is passed over)
-                    shut = re.sub(r"\([^()]*\)", lambda x: " " * len(x.group(0)), stretch)
-                    if shut == stretch:
-                        break
-                    stretch = shut
-                if asks or not (banned(breaks.split(stretch)[-1], m.group(0)) and plain(masked[m.end():])):
-                    errors += fail(f".claude/commands/{f.name} sends a session to {m.group(0)!r} outside a plain ban "
-                                   f"({sentence[:120]!r}): read with its own tools, no robots.txt is asked and no "
-                                   f"refusal honoured - a page is read with scripts/read_page.py or not at all")
+        found, gone = unapproved(f.name, text)
+        for sentence, named in found:
+            errors += fail(f".claude/commands/{f.name} names {', '.join(map(repr, named))} in a sentence no person "
+                           f"has approved ({sentence[:160]!r}): a session reads with its own tools - no robots.txt "
+                           f"asked, no refusal honoured - so a page is read with scripts/read_page.py or not at all; "
+                           f"if the sentence forbids that, read it as a ban and add it to this check's approved "
+                           f"sentences")
+        for said in gone:
+            errors += fail(f".claude/commands/{f.name} no longer says an approved sentence ({said[:120]!r}): take "
+                           f"it out of this check's approved sentences, so they stay what the commands say")
         if not reads.search(flat):
             continue
         if not re.search(r"never open .{0,80}?with WebFetch, curl, a browser", flat):
@@ -144206,8 +144062,8 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             ("no page, feed, API, POST or robots.txt", "nothing at all goes to a refused site, robots.txt included"),
             ("Across jobs, for 20 hours: when the job's workflow commits its work, the sites refused in that job "
              "are committed with it to a public ledger in the project's repository (data/refusals/, one file per "
-             "workflow, and for add-company one per submission): the host name, a fixed reason and the time, "
-             "nothing else",
+             "workflow, for add-company one per submission and for a board sweep one per machine): the host "
+             "name, a fixed reason and the time, nothing else",
              "the workflow's commit carries the ledger (refusals_ledger.py --merge, its fixed phrases)"),
             ("Each GitHub Actions job of the crawler takes that ledger from the main branch before its first "
              "request (if that fetch fails, it keeps the copy it checked out) and sends nothing to a site noted "
@@ -144257,6 +144113,17 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "the slash commands read only through the crawler (.claude/commands/)"),
             ("robots.txt is read per origin (scheme, host name and port), as RFC 9309 says, so put it in the "
              "robots.txt of every host name you serve", "robots.txt is asked per origin (robots.verdict's cache)"),
+            # (review round 13's verifiers: a company's website is read for its logo and its careers page, and
+            # its links checked weekly, as well as for what it does)
+            ("Company websites, to learn what a company does and to find its careers page; to take its logo (the "
+             "icons and images its pages name, wherever they are hosted, and if none, a few usual addresses such "
+             "as /favicon.ico and /logo.png); and once a week, to check that each link the board publishes for a "
+             "company (its website, its careers page, where it posts its jobs) still leads where it says",
+             "fetch_logos.py (BLIND_PATHS) in refresh.yml, link_check.py in links.yml, discover_ats.py"),
+            # (review round 13's verifiers: the signing sentence's exception, held by its need as well as by
+            # the old wording refused below)
+            ("apart from a single test request we may send on purpose to check it",
+             "bot_auth.try_signed (--try) runs only on GitHub Actions, and no workflow runs it"),
             ("OpenStreetMap's public geocoder (Nominatim), only when a person runs that program by hand, to "
              "place the cities that roles and conferences name",
              "the geocoder the crawler's code asks (geocode_cities.py: posting cities and conference venues)"),
@@ -144264,7 +144131,7 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             # research session names, and addresses guessed from a company's name)
             ("Single public pages, picked by a person or by a session a person runs, read one at a time by hand, "
              "to check a fact about a company (where it is based, when it was founded) or to cite as a source",
-             "read_page.py (through ats._page) and blocked_sources --check"),
+             "read_page.py (through ats._page)"),
             ("Addresses guessed from a company's name (the name with .com, .io and the like), only when a person "
              "runs that program by hand, to find which one is the company's website",
              "find_websites.py (candidates, probe through ats._page)"),
@@ -144374,10 +144241,11 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             # (review round 12: what the route reads before the browser has an answer, and which title)
             ("Before the browser is given the page, one of its frames, or the answer to a data request (an XHR "
              "or a fetch), the crawler reads that answer's headers for a challenge, and, where the answer says it "
-             "is a web page, its first 64 KB for a known challenge page's markings and for a known challenge's "
-             "title as the answer's first title (in an XHTML page, as any of its titles), where that title ends "
-             "within those 64 KB; such a challenge is a refusal and is never given to the browser, so its scripts "
-             "do not run",
+             "is a web page (for the page or a frame, any HTML or XML document, an SVG image or a feed among "
+             "them), its first 64 KB for a known challenge page's markings and for a known challenge's title as "
+             "the answer's first title (in an XML document, XHTML or not, as any of its titles), where that title "
+             "ends within those 64 KB; such a challenge is a refusal and is never given to the browser, so its "
+             "scripts do not run",
              "pass_through reads a document's, a frame's and a data answer's status and headers, and a markup "
              "one's first ats.CHALLENGE_SNIFF bytes, for robots.challenge and title_challenge_in before the "
              "browser has it (_looks_into, _looked_at)"),
@@ -144396,6 +144264,27 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             ("public JSON feeds and APIs", "it reads the platforms' public feeds and APIs")):
         if need not in flat:
             errors += fail(f"/crawler does not say {why} ({need!r})")
+    # (review round 13's verifiers: what the page and the README say of logos, links and the daily run,
+    # tied to the code that does it)
+    logos = (ROOT / "scripts" / "fetch_logos.py").read_text()
+    m = re.search(r"^BLIND_PATHS = \[(.*?)\]", logos, re.M | re.S)
+    if not m or '"/favicon.ico"' not in m.group(1) or '"/logo.png"' not in m.group(1):
+        errors += fail("fetch_logos.BLIND_PATHS no longer holds /favicon.ico and /logo.png, the usual addresses "
+                       "/crawler says a logo is tried at")
+    flows = ROOT / ".github" / "workflows"
+    daily = (flows / "refresh.yml").read_text()
+    if "python scripts/fetch_logos.py" not in daily:
+        errors += fail("refresh.yml no longer runs fetch_logos.py: /crawler says a company's website is read for "
+                       "its logo")
+    if not re.search(r'^\s*- cron: "23 5 \* \* \*"', daily, re.M):
+        errors += fail("refresh.yml's cron is not 23 5 * * *: the README says it is scheduled for 05:23 UTC every "
+                       "day")
+    weekly = (flows / "links.yml").read_text()
+    crons = re.findall(r'^\s*- cron: "([^"]*)"', weekly, re.M)
+    if "python scripts/link_check.py --write" not in weekly \
+            or not crons or not all(re.fullmatch(r"\d+ \d+ \* \* \d", c) for c in crons):
+        errors += fail(f"links.yml no longer runs link_check.py once a week ({crons}): /crawler says each link the "
+                       f"board publishes for a company is checked once a week")
     for bad in (r"robots\.txt first", r"\bMac\b", r"owner's machine", r"another way round", r"solves challenges",
                 # (2026-12-26: an unrecognised challenge is drawn like a page; Crawl-delay is not read)
                 r"It never solves a challenge", r"longer where a site has asked for it",
@@ -144683,8 +144572,9 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                        "request, images, media and fonts included", "a header challenge refuses on any request "
                        "(note_refusal)"),
                       ("The page, a frame and an XHR's or fetch's answer are read before the browser is given "
-                       "them - the headers, and where the answer says it is HTML its first 64 KB, for a known "
-                       "challenge page or a challenge title as its first title (in an XHTML page, as any of its "
+                       "them - the headers, and where the answer says it is HTML (for the page or a frame, HTML "
+                       "or any XML, an SVG image or a feed among them) its first 64 KB, for a known challenge page "
+                       "or a challenge title as its first title (in an XML document, XHTML or not, as any of its "
                        "titles), where that title ends within those 64 KB - and such a challenge is never given to "
                        "the browser",
                        "the route's read before the browser has an answer (_looks_into, _looked_at, "
@@ -144707,6 +144597,10 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                        "admin._desk_reading, DESK_UNPLAIN_WHY"),
                       ("nor is an agent's founding year or location accepted at the desk for such a company or "
                        "quoted from such a site", "proposal_rulings._accept_fact"),
+                      # (review round 13's verifiers: the README's round-12 fixes, held by their words)
+                      ("following RFC 9309 except where it is stricter", "robots.py's stricter readings"),
+                      ("`.github/workflows/refresh.yml` is scheduled for 05:23 UTC every day",
+                       "refresh.yml's cron, 23 5 * * *"),
                       ("Founding years for the youngest startups are best-effort. Since 2026-12-26 a session "
                        "adding a company takes one from the owner or from one page read with "
                        "`scripts/read_page.py`, never from a web search (/add-company), or leaves it blank",
@@ -144738,7 +144632,9 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 "which the browser is never given)", "Add board will not wire a board from one",
                 "Blocked boards shows such sites' websites without a link",
                 "the www twin, http and a port are the same host",
-                "best-effort from press coverage"):
+                "best-effort from press coverage",
+                # (review round 13's verifiers: round 12's README fixes, refused in their old words)
+                "as RFC 9309 does", "weekly-refresh", "every Monday morning"):
         if bad in readme:
             errors += fail(f"README.md still says {bad!r}, which the code no longer does")
     # (review round 12, "comply with cloudflare": CLAUDE.md's Common tasks send a session to the slash
@@ -150673,6 +150569,21 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
          ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml" '
           'xmlns:svg="http://www.w3.org/2000/svg"><head><svg:title>Careers</svg:title>'
           f'<title>{jm}</title></head><body/></html>').encode()),
+        # (review round 13's verifiers: a prefixed XHTML title is Chromium's title too, after a <TITLE>
+        # _first_title reads first; a start tag whose quote never closes, in a comment, had ended the
+        # scan; and the challenge's title among 4,000 more had run the reading out, so passed)
+        ("an XHTML page whose prefixed XHTML title (h:title) is its challenge title, after a <TITLE>", xhtml,
+         ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><TITLE>Careers</TITLE>'
+          f'<h:title xmlns:h="http://www.w3.org/1999/xhtml">{jm}</h:title></head><body/></html>').encode()),
+        ("an XHTML page whose comment holds a title start tag that never ends, before its challenge title", xhtml,
+         ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><TITLE>Careers</TITLE>'
+          f'<!-- <title x=" --><title>{jm}</title></head><body/></html>').encode()),
+        ("an XHTML page whose challenge title 4,000 empty titles follow", xhtml,
+         ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><TITLE>Careers</TITLE>'
+          f'<title>{jm}</title></head><body>' + "<title></title>" * 4000 + "</body></html>").encode()),
+        ("an XHTML page whose challenge title 3,000 commented title starts follow", xhtml,
+         ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><TITLE>Careers</TITLE>'
+          f'<title>{jm}</title>' + "<!--<x:title>-->" * 3000 + "</head><body/></html>").encode()),
         ("a body that ends inside its title", html, f"<html><head><title>{jm}".encode()),
         ("a long page whose challenge title ends within the route's bytes", html,
          long_page(jm, jm + "</title></head><body>")),
@@ -150692,6 +150603,66 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
                                  ("DDoS-Guard - Careers", "DDoS-Guard"),
                                  ("Pardon our interruption of your day: we are hiring", "Pardon our interruption"))
            for utf16 in (False, True)]
+    # ...the pages whose titles take more reading than the budget, none of those read a challenge's:
+    # aborted, nothing handed over, no host refused (review round 13's verifiers: _OutOfWork had been
+    # passed over and the page fulfilled) - and an honest page of many icon titles, read and handed over
+    unread = [(f"an XHTML page whose {what} run its reading out before its challenge title", xhtml,
+               ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><TITLE>Careers</TITLE>'
+                + filler + f"<title>{jm}</title></head><body/></html>").encode())
+              for what, filler in (("3,000 title starts in comments", "<!--<x:title>-->" * 3000),
+                                   ("4,000 title starts left open", "<a:title>" * 4000),
+                                   ("5,000 open titles, each decoded to the end", "<title>&amp;" * 5000))]
+    honest = [("an XHTML page of 3,000 svg icon titles", xhtml,
+               ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>Careers at Acme'
+                '</title></head><body><s:svg xmlns:s="http://www.w3.org/2000/svg">'
+                + "<s:title>i</s:title>" * 3000 + "</s:svg></body></html>").encode())]
+    # (and the two costs that keep an honest page inside its budget, pinned where they are spent: each
+    # character a title's text decodes is charged, and a scan looks for a CDATA section once, not once a
+    # title - without the second the page above ran the reading out and was aborted unread)
+    w = rf._Work(0)
+    before = w.left
+    rf._title_text("<title>" + "a&amp;" * 500 + "</title>", 7, "title", False, False, w)
+    if before - w.left < 3000:
+        errors += fail(f"render_fetch._title_text charged {before - w.left} units for a 3,000-character title: "
+                       f"what it decodes (html.unescape) is not charged to the reading's budget")
+    seeks, keep_find = [], rf._find
+
+    def counted_find(text, what, i, work):
+        if what == "<![CDATA[":
+            seeks.append(i)
+        return keep_find(text, what, i, work)
+    rf._find = counted_find
+    try:
+        rf._every_xml_title("<r>" + "<title>i</title>" * 500 + "</r>", False, rf._Work(10000))
+    finally:
+        rf._find = keep_find
+    if len(seeks) > 2:
+        errors += fail(f"render_fetch._every_xml_title looked for a CDATA section {len(seeks)} times in a page "
+                       f"of 500 titles and none: once a scan (its memo), or a page of many icon titles runs its "
+                       f"reading out")
+    for what, headers, body in unread + honest:
+        if len(body) > 65536:
+            errors += fail(f"fixture: {what} is {len(body)} bytes, past the route's 64 KB")
+    # (review round 13's verifiers: the every-title reading runs on any XML document the route reads - a
+    # feed or an SVG image opened as the page or a frame, as /crawler says - and on no data answer but HTML)
+    for ctype, body in (("application/atom+xml",
+                         '<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Acme news</title>'
+                         f'<entry><title>{jm}</title></entry></feed>'),
+                        ("application/rss+xml",
+                         f'<?xml version="1.0"?><rss><channel><title>Acme</title><item><title>{jm}</title></item>'
+                         '</channel></rss>'),
+                        ("image/svg+xml",
+                         '<svg xmlns="http://www.w3.org/2000/svg" xmlns:s="http://www.w3.org/2000/svg">'
+                         f'<desc>logo</desc><s:title>{jm}</s:title></svg>')):
+        no, act = rf._looked_at(True, types.SimpleNamespace(status=200, headers={"content-type": ctype}),
+                                body.encode())
+        if "challenge" not in no or act[0] != "abort":
+            errors += fail(f"a {ctype} document whose later title is a challenge's was {act[0]} ({no!r}): /crawler "
+                           f"says every title of an XML document is tested")
+        xhr = types.SimpleNamespace(request=types.SimpleNamespace(resource_type="xhr"))
+        if rf._looks_into(xhr, types.SimpleNamespace(headers={"content-type": ctype})) is not False:
+            errors += fail(f"an XHR's {ctype} answer is read for its titles: /crawler says a data answer's body is "
+                           f"read only where it says it is HTML")
     looked_on: list = []                       # (async or not, looked at on the main thread)
     keep_look = rf._looked_at
 
@@ -150783,6 +150754,22 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
                         if refused or ats.refused_host(url):
                             errors += fail(f"{which} refused {host} for {said}, {what}: a title the route's "
                                            f"bytes cut is not read")
+                    for what, headers, body in unread + honest:
+                        n += 1
+                        host = f"r{n}.{_CFR}"
+                        url = f"https://{host}/careers"
+                        answer = Answer(url, headers, body, aio)
+                        route = Route(url, kind, answer, aio, frame)
+                        refused = {}
+                        got, exc = _cfr_raised(lambda: through(route, refused, aio, rule))
+                        want = ["fetch", "fulfill"] if (what, headers, body) in honest \
+                            else ["fetch", "abort blockedbyclient"]
+                        if exc is not None or route.log != want or got:
+                            errors += fail(f"{which} gave {said}, {what}, {route.log} {got!r} {exc!r}: "
+                                           f"{'read and handed over' if want[-1] == 'fulfill' else 'aborted unread'}"
+                                           f" was wanted")
+                        if refused or ats.refused_host(url):
+                            errors += fail(f"{which} refused {host} for {said}, {what}: the site said nothing")
     finally:
         rf._looked_at = keep_look
         shutil.rmtree(tmp, ignore_errors=True)

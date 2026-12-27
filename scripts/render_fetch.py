@@ -927,7 +927,12 @@ _FIND_SHARE = 64
 
 
 class _OutOfWork(Exception):
-    """A document's reading ran past its budget (_Work): it is refused."""
+    """A document's reading ran past its budget (_Work): it is refused - not
+    handed to the browser. The rules reader gives None for it
+    (_body_without_rules); a title reading raises it to _looked_at, which
+    aborts the answer (title_challenge_in: a challenge title read before it
+    ran out is refused as one first). No host is refused for it: the site
+    said nothing, the crawler's reading gave up."""
 
 
 class _Work:
@@ -1449,15 +1454,19 @@ def challenge_in(resp, body=None) -> str:
 # TITLE IS TESTED (2026-12-27, review round 12's verifier): title_challenge_in
 # reads each title element in those bytes, in any case and namespace
 # (_every_xml_title), so a challenge's title so passed over is refused
-# before the browser is given the page, not found once it is drawn.
+# before the browser is given the page, not found once it is drawn - and
+# in an XML body that is not XHTML too (an Atom or RSS feed opened as a
+# page is refused by an entry's title, though Chromium gives it no title:
+# the strict direction). A reading of the titles that runs past its budget
+# hands the browser nothing (_OutOfWork, review round 13's verifiers).
 # MEASURED 2026-12-27 in an offline Chromium (every page answered from a
 # table): a frameset's "Just a moment..." and a lone <TITLE>Just a
 # moment...</TITLE> gave the page no title, and <TITLE>Careers</TITLE>
 # before <title>Just a moment...</title> gave it "Just a moment...", which
-# is read here as "Careers". NOT READ HERE: a title past those bytes or not
-# ending within them, one in a body the route hands over unread, and one
-# only a script sets - that last is still found once the page is drawn
-# (challenged()).
+# _first_title reads as "Careers" and _every_xml_title refuses. NOT READ
+# HERE: a title past those bytes or not ending within them, one in a body
+# the route hands over unread, and one only a script sets - that last is
+# still found once the page is drawn (challenged()).
 def _first_title(text: str, xml: bool, work: _Work, cut: bool = False):
     """The text of a markup body's first title element, read as the
     tokenizer reads the body (as _rules_blocks reads it: comments, other
@@ -1551,7 +1560,7 @@ def _first_title(text: str, xml: bool, work: _Work, cut: bool = False):
             i = end
 
 
-def _title_text(text: str, end: int, name: str, xml: bool, cut: bool, work: _Work):
+def _title_text(text: str, end: int, name: str, xml: bool, cut: bool, work: _Work, memo=None):
     """The text of the title element whose start tag `name` ends at
     text[end], as document.title takes it before its whitespace is
     collapsed: its character references decoded (html.unescape) and, in
@@ -1559,26 +1568,48 @@ def _title_text(text: str, end: int, name: str, xml: bool, cut: bool, work: _Wor
     nothing; one the text ends in is no text). It runs to the first end tag
     `name` spells, or where there is none to the end of `text`; None where
     `cut` (`text` is the first bytes of a longer body) and that end tag, or
-    the end of a CDATA section in it, is not within `text`."""
+    the end of a CDATA section in it, is not within `text`. ALL OF IT
+    CHARGED TO `work` (review round 13's verifiers, 2026-12-27): each pass of
+    its loop, and each character it decodes - an unclosed title's text runs
+    to the end of `text`, and _every_xml_title reads one a title start, so
+    a crafted 64 KB XHTML body cost seconds uncharged. `memo` (a dict one
+    reading shares, _every_xml_title's) keeps where the next CDATA section
+    starts, so it is looked for once a scan, not again from every title -
+    a page of thousands of icon titles reads in milliseconds."""
     import html as _html
+
+    def decoded(a: int, b: int) -> str:
+        work.step(b - a)
+        return _html.unescape(text[a:b])
+
+    def section(i: int) -> int:
+        if memo is None:
+            return _find(text, "<![CDATA[", i, work)
+        since, at_ = memo.get("from"), memo.get("at", -1)
+        if since is not None and since <= i and (at_ < 0 or at_ >= i):
+            return at_                             # (no section from `since` on, or the first is past i)
+        k = _find(text, "<![CDATA[", i, work)
+        memo["from"], memo["at"] = i, k
+        return k
     parts, seg, at = [], end, end
-    data = _find(text, "<![CDATA[", end, work) if xml else -1
+    data = section(end) if xml else -1
     close = _find(text, "</", at, work)
     while True:
+        work.step(32)
         if data >= 0 and (close < 0 or data < close):
             stop = _find(text, "]]>", data + 9, work)
             if stop < 0:
-                return None if cut else "".join(parts) + _html.unescape(text[seg:data])
-            parts += [_html.unescape(text[seg:data]), text[data + 9:stop]]
+                return None if cut else "".join(parts) + decoded(seg, data)
+            parts += [decoded(seg, data), text[data + 9:stop]]
             seg = at = stop + 3
-            data = _find(text, "<![CDATA[", at, work)
+            data = section(at)
             if 0 <= close < at:                    # (a '</' inside the section ends nothing)
                 close = _find(text, "</", at, work)
             continue
         if close < 0:
-            return None if cut else "".join(parts) + _html.unescape(text[seg:])
+            return None if cut else "".join(parts) + decoded(seg, len(text))
         if _named(text, close + 2, name):
-            return "".join(parts) + _html.unescape(text[seg:close])
+            return "".join(parts) + decoded(seg, close)
         at = close + 2
         close = _find(text, "</", at, work)
 
@@ -1586,23 +1617,27 @@ def _title_text(text: str, end: int, name: str, xml: bool, cut: bool, work: _Wor
 _XML_TITLE_START = re.compile(r"<((?:[^\s<>/!?:=\"']+:)?title)(?=[\s/>])", re.I)
 
 
-def _every_xml_title(text: str, cut: bool, work: _Work) -> list:
+def _every_xml_title(text: str, cut: bool, work: _Work, out=None) -> list:
     """The text of every title element in an XML (XHTML) body, wherever it
     stands - in a comment or a CDATA section too, the strict direction - in
     any case and with any prefix (above: Chromium takes only the XHTML
     namespace's lower-case <title> for the page's, so a <TITLE> or another
-    namespace's title before it passed that title over in _first_title).
-    A self-closed one is passed over; where `cut`, one whose end tag is not
+    namespace's title before it passed that title over in _first_title),
+    each added to `out` (a list, returned) as it is read, so a reading that
+    runs past `work` (_OutOfWork) leaves the titles it had read there. A
+    self-closed one is passed over; one whose start tag never ends (an
+    unpaired quote in a comment) is passed over too, and the next read
+    (review round 13's verifiers: it had ended the scan, so the page's own
+    title after it went untested); where `cut`, one whose end tag is not
     within `text` is not read (_title_text)."""
-    out = []
+    out = [] if out is None else out
+    memo: dict = {}
     for m in _XML_TITLE_START.finditer(text):
         work.step(m.end() - m.start())
         end = _tag_attrs(text, m.end(), work)[1]
-        if end < 0:
-            break
-        if text.startswith("/>", end - 2):
+        if end < 0 or text.startswith("/>", end - 2):
             continue
-        got = _title_text(text, end, m.group(1).translate(_ASCII_LOWER), True, cut, work)
+        got = _title_text(text, end, m.group(1).translate(_ASCII_LOWER), True, cut, work, memo)
         if got is not None:
             out.append(got)
     return out
@@ -1619,7 +1654,11 @@ def title_challenge_in(resp, body=None) -> str:
     (XHTML), any of its titles (_every_xml_title). Where the body
     is longer than the CHALLENGE_SNIFF bytes (_sniff) read here - counted
     in bytes, a UTF-16 body's too (a str body's in characters) - a title
-    must end within them (above)."""
+    must end within them (above). A reading that runs past its budget
+    raises _OutOfWork (review round 13's verifiers, 2026-12-27: it had been
+    passed over, and the page handed to the browser), once the titles it
+    had read are tested: _looked_at then hands the browser nothing and
+    refuses no host."""
     if not isinstance(body, (bytes, bytearray, str)) or not body:
         return ""
     try:
@@ -1649,20 +1688,20 @@ def title_challenge_in(resp, body=None) -> str:
         if b"\x1b" in raw and codec != "iso2022_jp":
             views.append(_ESCAPES.sub(b"", raw).decode("utf-8", "replace"))
     for text in views:
-        try:
-            got = _first_title(text, kind == "xml", _Work(len(text)), cut)
-        except _OutOfWork:
-            got = None
+        got = _first_title(text, kind == "xml", _Work(len(text)), cut)     # (_OutOfWork: to _looked_at)
         titles = [] if got is None else [got]
+        short = None
         if kind == "xml":
             try:
-                titles += _every_xml_title(text, cut, _Work(len(text)))
-            except _OutOfWork:
-                pass
+                _every_xml_title(text, cut, _Work(len(text)), titles)
+            except _OutOfWork as exc:              # (what it had read is tested first)
+                short = exc
         for got in titles:
             title = _ASCII_WS_RUN.sub(" ", got).strip(" ")
             if CHALLENGE_TITLE.match(title):
                 return f"HTTP {status}: a challenge page by its title ({title[:60]!r})"
+        if short is not None:
+            raise short
     return ""
 
 
@@ -1670,8 +1709,12 @@ def _looked_at(document: bool, resp, body) -> tuple:
     """(why the answer is a challenge, or ""; what to do with it): a challenge
     - by robots.challenge (challenge_in) or by its title (title_challenge_in)
     - is aborted; a document is handed over without its speculation rules
-    (_rules_out); anything else as it came."""
-    no = challenge_in(resp, body) or title_challenge_in(resp, body)
+    (_rules_out); anything else as it came. One whose title reading ran
+    past its budget (_OutOfWork) is aborted too, no host refused for it."""
+    try:
+        no = challenge_in(resp, body) or title_challenge_in(resp, body)
+    except _OutOfWork:                             # (not drawn: the site said nothing, our reading gave up)
+        return "", ("abort", "blockedbyclient")
     if no:
         return no, ("abort", "blockedbyclient")
     if document:

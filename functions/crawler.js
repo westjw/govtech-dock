@@ -177,7 +177,8 @@
  *     (_html_answer) - any robots.challenge knows in its first
  *     ats.CHALLENGE_SNIFF bytes, or a challenge title there
  *     (render_fetch.title_challenge_in: the first title, read as its comment
- *     says, and in XHTML every title, _every_xml_title, that ends within
+ *     says, and in XML - XHTML, SVG, a feed - every title,
+ *     _every_xml_title, that ends within
  *     those bytes), tested in pass_through:
  *     _looks_into, _looked_at; the answer to any other kind - a script, a
  *     stylesheet, an image, media, a font, the rest - handed over as it came
@@ -322,7 +323,11 @@ so people can find them in one place.</p>
 platforms publish for them</li>
 <li>Company newsrooms and press pages</li>
 <li>Conference and trade-show sites</li>
-<li>Company websites, to learn what a company does</li>
+<li>Company websites, to learn what a company does and to find its careers page; to take its logo
+(the icons and images its pages name, wherever they are hosted, and if none, a few usual addresses
+such as <code>/favicon.ico</code> and <code>/logo.png</code>); and once a week, to check that each link
+the board publishes for a company (its website, its careers page, where it posts its jobs) still
+leads where it says</li>
 <li>OpenStreetMap's public geocoder (Nominatim), only when a person runs that program by hand, to place
 the cities that roles and conferences name; its <code>robots.txt</code> is asked first, like any other</li>
 <li>Single public pages, picked by a person or by a session a person runs, read one at a time by hand,
@@ -385,7 +390,7 @@ list of refused sites, and no step sends the site anything more: no page, feed, 
 <code>robots.txt</code>.</li>
 <li>Across jobs, for 20 hours: when the job's workflow commits its work, the sites refused in that
 job are committed with it to a public ledger in the project's repository (<code>data/refusals/</code>,
-one file per workflow, and for add-company one per submission): the host name, a fixed reason and the time, nothing else. Each GitHub Actions
+one file per workflow, for add-company one per submission and for a board sweep one per machine): the host name, a fixed reason and the time, nothing else. Each GitHub Actions
 job of the crawler takes that ledger from the main branch before its first request (if that fetch
 fails, it keeps the copy it checked out) and sends nothing to a site noted there in the last 20 hours.
 A job knows the ledger as main had it when the job began: a refusal that reaches main while it runs
@@ -469,10 +474,11 @@ or 403 to any request it makes, other than for an image, a sound or video, or a 
 like any other, and so is a challenge the answer's headers announce (Cloudflare's, AWS WAF's or
 SiteGround's) on any request at all, an image, a sound or video, or a font included. Before the
 browser is given the page, one of its frames, or the answer to a data request (an XHR or a fetch),
-the crawler reads that answer's headers for a challenge, and, where the answer says it is a web page,
+the crawler reads that answer's headers for a challenge, and, where the answer says it is a web page
+(for the page or a frame, any HTML or XML document, an SVG image or a feed among them),
 its first 64 KB for a known challenge page's markings and for a known challenge's title as the
-answer's first title (in an XHTML page, as any of its titles), where that title ends within those
-64 KB; such a challenge is a refusal and is
+answer's first title (in an XML document, XHTML or not, as any of its titles), where that title ends
+within those 64 KB; such a challenge is a refusal and is
 never given to the browser, so its scripts do not run. The answer to any
 other request, a script, a style sheet, an image, a sound or video or a font among them, is handed to
 the browser as it came (unless a redirect led to it and it refused the crawler: then it is not handed
