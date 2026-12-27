@@ -1422,21 +1422,42 @@ def challenge_in(resp, body=None) -> str:
 # aborted, its host refused as a body marker's is. The bytes are read as
 # the answer names them (a byte-order mark, a UTF-16 or ISO-2022-JP
 # charset), else as UTF-8, and where they hold ISO-2022-JP's escapes,
-# without them as well. An inline SVG's or MathML's markup is read as the
-# page's own, so a title of theirs before the page's is taken for it. NOT
-# READ HERE: a title past those bytes, one in a body the route hands over
-# unread, and one only a script sets - that last is still found once the
-# page is drawn (challenged()).
-def _first_title(text: str, xml: bool, work: _Work):
+# without them as well. SINCE REVIEW ROUND 11 (2026-12-26), as Chromium
+# reads a title: in HTML a title inside a template element is passed over
+# (a template's content is not the page's), template start and end tags
+# counted, until the first svg or math start tag (a template inside those
+# is theirs, closed with them; from that tag on every title is read as the
+# page's, as before); in XML (XHTML) a CDATA section inside the title is
+# its text, as written, not decoded, and an end tag inside one ends
+# nothing; and where the body runs past those bytes, a title whose end
+# tag is not within them is not read - MEASURED that day: a page whose
+# 64 KB cut fell inside "Just a moment of your time - Careers at Acme",
+# after "Just a moment", was refused, though Chromium's title was the whole
+# (a body that ends inside its title is read to its end, as Chromium reads
+# it). READ OTHERWISE THAN CHROMIUM DOES: an inline SVG's or MathML's
+# markup is read as the page's own, so a title of theirs before the
+# page's is taken for it, and from their first start tag on so is a title
+# inside a template; in XHTML a title in any namespace, and one inside a
+# template, is taken for the page's, and a comment, a processing
+# instruction, an element or an entity of the page's own DTD inside the
+# title is read as written. NOT READ HERE: a title past those bytes or not
+# ending within them, one in a body the route hands over unread, and one
+# only a script sets - that last is still found once the page is drawn
+# (challenged()).
+def _first_title(text: str, xml: bool, work: _Work, cut: bool = False):
     """The text of a markup body's first title element, read as the
     tokenizer reads the body (as _rules_blocks reads it: comments, other
     markup declarations and end tags passed over, and in HTML the text of
     script, style and the like): its start tag in any case and with any
-    attributes (in XML any prefix), its text running to its end tag or to
-    the end of `text` - "" for an XML <title/>. None where no title starts."""
+    attributes (in XML any prefix), in HTML one inside a template element
+    passed over until an svg or math start tag is met (above), its text read
+    by _title_text - "" for an XML <title/>. None where no title starts, or
+    where `cut` (`text` is the first bytes of a longer body) and the title
+    does not end within `text`."""
     i, n = 0, len(text)
     bang = (0, -2)                                 # (where '--!>' was looked for from, where it was)
     dash = (0, -2)                                 # (and '-->' the same: as _rules_blocks keeps them)
+    depth, foreign = 0, False                      # (HTML: templates open; an svg or math start tag met)
     while True:
         lt = _find(text, "<", i, work)
         if lt < 0 or lt + 1 >= n:
@@ -1471,6 +1492,8 @@ def _first_title(text: str, xml: bool, work: _Work):
                 while k < n and text[k] not in _TAG_WS + "/>":
                     k += 1
                 work.step(k - lt)
+                if depth and not xml and text[lt + 2:k].translate(_ASCII_LOWER) == "template":
+                    depth -= 1
                 i = _tag_attrs(text, k, work)[1]
             else:
                 k = _find(text, ">", lt + 2, work)
@@ -1489,17 +1512,10 @@ def _first_title(text: str, xml: bool, work: _Work):
         end = _tag_attrs(text, k, work)[1]
         if end < 0:
             return None
-        if (name.rsplit(":", 1)[-1] if xml else name) == "title":
+        if (name.rsplit(":", 1)[-1] if xml else name) == "title" and (xml or foreign or not depth):
             if xml and text.startswith("/>", end - 2):
                 return ""
-            at = end
-            while True:
-                close = _find(text, "</", at, work)
-                if close < 0:
-                    return text[end:]
-                if _named(text, close + 2, name):
-                    return text[end:close]
-                at = close + 2
+            return _title_text(text, end, name, xml, cut, work)
         if xml:
             i = end
         elif name == "script":
@@ -1507,14 +1523,50 @@ def _first_title(text: str, xml: bool, work: _Work):
             if close is None:
                 return None
             i = close[1]
-        elif name in _RAWTEXT:
+        elif name in _RAWTEXT:                     # (a title inside a template too: passed over)
             i = _rawtext_close(text, end, name, work)
             if i < 0:
                 return None
         elif name == "plaintext":
             return None
         else:
+            if name == "template":
+                depth += 1
+            elif name in ("svg", "math"):
+                foreign = True
             i = end
+
+
+def _title_text(text: str, end: int, name: str, xml: bool, cut: bool, work: _Work):
+    """The text of the title element whose start tag `name` ends at
+    text[end], as document.title takes it before its whitespace is
+    collapsed: its character references decoded (html.unescape) and, in
+    XML, each CDATA section in it as written (an end tag inside one ends
+    nothing; one the text ends in is no text). It runs to the first end tag
+    `name` spells, or where there is none to the end of `text`; None where
+    `cut` (`text` is the first bytes of a longer body) and that end tag, or
+    the end of a CDATA section in it, is not within `text`."""
+    import html as _html
+    parts, seg, at = [], end, end
+    data = _find(text, "<![CDATA[", end, work) if xml else -1
+    close = _find(text, "</", at, work)
+    while True:
+        if data >= 0 and (close < 0 or data < close):
+            stop = _find(text, "]]>", data + 9, work)
+            if stop < 0:
+                return None if cut else "".join(parts) + _html.unescape(text[seg:data])
+            parts += [_html.unescape(text[seg:data]), text[data + 9:stop]]
+            seg = at = stop + 3
+            data = _find(text, "<![CDATA[", at, work)
+            if 0 <= close < at:                    # (a '</' inside the section ends nothing)
+                close = _find(text, "</", at, work)
+            continue
+        if close < 0:
+            return None if cut else "".join(parts) + _html.unescape(text[seg:])
+        if _named(text, close + 2, name):
+            return "".join(parts) + _html.unescape(text[seg:close])
+        at = close + 2
+        close = _find(text, "</", at, work)
 
 
 _ASCII_WS_RUN = re.compile(r"[\t\n\f\r ]+")
@@ -1524,8 +1576,10 @@ def title_challenge_in(resp, body=None) -> str:
     """Why an answer the route read is a challenge by its title (above), in
     refused_answer's words ("HTTP 200: a challenge page by its title ('Just
     a moment...')"), or "": its body (bytes, or None where it was not read)
-    a markup one whose first title CHALLENGE_TITLE matches."""
-    import html as _html
+    a markup one whose first title CHALLENGE_TITLE matches. Where the body
+    is longer than the CHALLENGE_SNIFF bytes (_sniff) read here - counted
+    in bytes, a UTF-16 body's too (a str body's in characters) - a title
+    must end within them (above)."""
     if not isinstance(body, (bytes, bytearray, str)) or not body:
         return ""
     try:
@@ -1540,10 +1594,12 @@ def title_challenge_in(resp, body=None) -> str:
     kind, charset = _markup_kind(ctype)
     if kind is None:
         return ""
+    size = _sniff()
+    cut = len(body) > size                         # (review round 11: the body runs past what is read)
     if isinstance(body, str):
-        views = [body[:_sniff()]]
+        views = [body[:size]]
     else:
-        raw = bytes(body[:_sniff()])
+        raw = bytes(body[:size])
         codec, keep = _codec_of(raw, charset)
         rest = raw[keep:]
         if codec.startswith("utf-16"):
@@ -1554,12 +1610,12 @@ def title_challenge_in(resp, body=None) -> str:
             views.append(_ESCAPES.sub(b"", raw).decode("utf-8", "replace"))
     for text in views:
         try:
-            got = _first_title(text, kind == "xml", _Work(len(text)))
+            got = _first_title(text, kind == "xml", _Work(len(text)), cut)
         except _OutOfWork:
             continue
         if got is None:
             continue
-        title = _ASCII_WS_RUN.sub(" ", _html.unescape(got)).strip(" ")
+        title = _ASCII_WS_RUN.sub(" ", got).strip(" ")
         if CHALLENGE_TITLE.match(title):
             return f"HTTP {status}: a challenge page by its title ({title[:60]!r})"
     return ""

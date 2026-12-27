@@ -27911,7 +27911,9 @@ def check_an_address_spelt_for_another_host_is_held_at_every_desk_door() -> int:
     Driven on a sandbox (nothing is fetched: no door here fetches, and the
     address check outward_url is stubbed), with two hosts held refused
     (ats.refused_host) - one plain, one an IDN keyed in punycode - and one
-    IDN keyed as it is written: a company stored with each spelling of the
+    IDN keyed as it is written (by a stand-in that keys a host without
+    ats.refusal_key's IDNA step of review round 11, so the desk's own two
+    forms are what find it): a company stored with each spelling of the
     plain host as its website, and a clean company. FAILS if act_worklist's
     boards, capture or founded queue offers or counts a company stored with
     any spelling, or stops offering the clean one; if act_task_note stages a
@@ -27961,8 +27963,19 @@ def check_an_address_spelt_for_another_host_is_held_at_every_desk_door() -> int:
              "scrub.json": {}, "task_notes.json": [],
              "schema.json": json.loads((ROOT / "data" / "schema.json").read_text())}
     keep = (ats.refused_host, _admin.outward_url)
+
+    def as_written(u):
+        # (review round 11: ats.refusal_key keys a name in another script by its xn-- form, so the
+        # two forms are one refused host there; the stand-in keys a host without that step, so the
+        # desk is still shown to ask a name in both its forms itself)
+        s = str(u or "").strip()
+        try:
+            h = (up.urlsplit(s if "://" in s else "//" + s).hostname or "").lower().rstrip(".")
+        except ValueError:
+            return ""
+        return h[4:] if h.startswith("www.") and len(h) > 4 else h
     try:
-        ats.refused_host = lambda u: ("HTTP 403 (selftest)" if ats.refusal_key(u) in refused else keep[0](u))
+        ats.refused_host = lambda u: ("HTTP 403 (selftest)" if as_written(u) in refused else keep[0](u))
         _admin.outward_url = lambda raw: ((raw or "").strip() or None, None)
         with _sandbox_admin(files) as tmp:
             def on_disk():
@@ -144691,9 +144704,14 @@ def check_a_robots_txt_that_refuses_lets_nothing_out() -> int:
     '\\.' in its host part, which the library sends to another host than
     the gate reads), from which nothing at all is sent - to a host refused
     this run, or from a hand run to ats.rippling.com or a Workday tenant.
-    FAILS if a challenged robots.txt lets the next request out, a 401 keeps
-    a site out, a first 429 refuses the host, a 429 after its wait does not,
-    or a redirect whose address is not plain sends anything."""
+    A NAME IN ANOTHER SCRIPT IS ONE HOST WITH ITS xn-- TWIN (review round
+    11, ats.refusal_key): refused under 'b\u00fccher.<fixture>', a robots.txt
+    redirect to 'xn--bcher-kva.<fixture>' sends it nothing, nor the other
+    way round, and neither spelling's page is asked. FAILS if a challenged
+    robots.txt lets the next request out, a 401 keeps a site out, a first
+    429 refuses the host, a 429 after its wait does not, a redirect whose
+    address is not plain sends anything, or the twin of a refused host is
+    sent anything."""
     import ats
     import robots
     errors = 0
@@ -144788,6 +144806,31 @@ def check_a_robots_txt_that_refuses_lets_nothing_out() -> int:
             robots.allowed(f"https://{host}/open")
             if [u for _, u in net.sent[n_sent:] if f"files.{_CFR}" in u]:
                 errors += fail("a robots.txt redirect was followed to a host refused this run")
+        # A NAME IN ANOTHER SCRIPT AND ITS xn-- TWIN ARE ONE HOST (review round 11): refused under its
+        # U-label, a robots.txt redirect to its A-label twin sent the twin a GET; refused under its
+        # A-label, a redirect to the U-label sends nothing either; and, refused under either spelling,
+        # the other spelling's own page is asked nothing, not its robots.txt (requests sends a name by
+        # its A-label, so a request to either spelling goes to the twin below)
+        u_label, a_label = f"b\u00fccher.{_CFR}", f"xn--bcher-kva.{_CFR}"
+        for n, (refused_as, twin) in enumerate(((u_label, a_label), (a_label, u_label))):
+            host = f"idn{n}.{_CFR}"
+            loc = f"https://{twin}/robots.txt"
+            with _CfrNet(tmp / f"idn{n}.json", {
+                    f"https://{host}/robots.txt": (301, "", {"Location": loc}),
+                    f"https://{a_label}/robots.txt": (200, "User-agent: *\nAllow: /\n", {}),
+                    f"https://{a_label}/jobs": (200, "{}", {})}) as net:
+                ats.note_refused(refused_as, "a refusal noted before")
+                if ats.refusal_key(u_label) != ats.refusal_key(a_label) or not ats.refused_host(loc):
+                    errors += fail(f"refused under {refused_as!r}, its twin {twin!r} is not refused: keys "
+                                   f"{ats.refusal_key(u_label)!r} and {ats.refusal_key(a_label)!r}")
+                robots.allowed(f"https://{host}/open")
+                if net.to(a_label) or net.sent != [("GET", f"https://{host}/robots.txt")]:
+                    errors += fail(f"a robots.txt redirect to {loc!r}, the twin of {refused_as!r} refused this "
+                                   f"run, sent {net.sent[1:]}")
+                _, exc = _cfr_raised(lambda: ats._get(f"https://{twin}/jobs"))
+                if net.to(a_label) or not str(exc).startswith("refused earlier this run:"):
+                    errors += fail(f"refused under {refused_as!r}, its twin's page was asked: {net.to(a_label)} "
+                                   f"({exc!r})")
         # A REDIRECT WHOSE ADDRESS NAMES ITS HOST TWO WAYS (2026-12-26, "comply with cloudflare"; review
         # round 10): a Location of 'https://<A>\\@<B>/robots.txt' or 'https://<A>\\.<B>/robots.txt' is
         # B (or 'A\\.B') to the gate and A to the library, which sent the hop to A - a host refused this
@@ -149518,11 +149561,35 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
     (asyncio.to_thread), so one large page does not hold every other page's
     requests while it is looked at. And once drawn, a page titled as a
     challenge is one by its title (CHALLENGE_TITLE): Imperva's "Pardon Our
-    Interruption" beside Cloudflare's and DDoS-Guard's. FAILS if a challenge
-    is fulfilled or not said, its host is left unrefused or asked again, a
-    script's or a JSON answer's body is read, pass_through_async looks on
-    the event loop, or a challenge title is not known (or an ordinary one
-    is taken for one)."""
+    Interruption" beside Cloudflare's and DDoS-Guard's.
+
+    A CHALLENGE KNOWN BY ITS TITLE ALONE, THE SAME WAY (review round 11):
+    each of these walls, no marker robots.challenge knows in it, through
+    pass_through, pass_through_async and route_rule alike, as the page's own
+    document, a frame's, an XHR's answer and a fetch's: a title in capitals
+    with an attribute and a character reference ("<TITLE id=t>Just a
+    moment&hellip;</TITLE>"), an XHTML page (application/xhtml+xml, a
+    self-closing script before its title), a UTF-16 page with a byte-order
+    mark, an ISO-2022-JP page named by its header with ESC ( B inside the
+    tag, a page whose first title is inside a template (and inside nested
+    ones), one whose svg holds a template closed with it before the page's
+    title, an XHTML title written as CDATA, a body that ends inside its
+    title, and a long page whose challenge title ends within the bytes the
+    route reads (render_fetch._sniff, UTF-8 and UTF-16, one ending at their
+    very edge). And A TITLE THE ROUTE'S BYTES CUT IS NOT READ: a page longer
+    than those bytes, its title starting just before their end and cut
+    there after a challenge-shaped start ("Just a moment of your time -
+    Careers at Acme" after "Just a moment" and after "Just a moment ",
+    "DDoS-Guard - Careers", "Pardon our interruption of your day: we are
+    hiring"), in UTF-8 and in UTF-16, is handed over, its host not refused
+    (Chromium's title is the whole).
+
+    FAILS if a challenge is fulfilled or not said, its host is left
+    unrefused or asked again, a script's or a JSON answer's body is read,
+    pass_through_async looks on the event loop, a challenge title is not
+    known (or an ordinary one is taken for one), a title-only wall is
+    handed over by any door as any kind of answer, or a title the route's
+    bytes cut is refused."""
     import asyncio
     import ats
     import render_fetch as rf
@@ -149592,6 +149659,62 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
     html = {"content-type": "text/html; charset=utf-8"}
     walls = [(f"{vendor} challenge page", html, page.encode()) for vendor, page in _VENDOR_CHALLENGES.items()]
     walls.append(("a cf-mitigated answer", {**html, "cf-mitigated": "challenge"}, b"<p>Jobs</p>"))
+    # TITLE-ONLY WALLS (review round 11): no marker robots.challenge knows, the title alone
+    jm, sniff = "Just a moment...", rf._sniff()
+    xhtml = {"content-type": "application/xhtml+xml"}
+
+    def doc(head: str) -> str:
+        return f"<html><head>{head}</head><body><p>Checking your connection.</p></body></html>"
+
+    def long_page(title: str, prefix: str, utf16: bool = False) -> bytes:
+        """A page longer than the route's bytes, its <title> starting just before their end, which
+        falls right after `prefix` (counted in bytes: a UTF-16 page's are its mark and two a letter)."""
+        lead, rest = "<html><head><!--", "--><title>"
+        room = (sniff - 2) // 2 if utf16 else sniff
+        s = (lead + "x" * (room - len(lead) - len(rest) - len(prefix)) + rest + title
+             + "</title></head><body>" + "<p>Open roles.</p>" * 50 + "</body></html>")
+        return b"\xff\xfe" + s.encode("utf-16-le") if utf16 else s.encode()
+    titled = [
+        ("a title in capitals with an attribute and a character reference", html,
+         doc("<TITLE id=t>Just a moment&hellip;</TITLE>").encode()),
+        ("an XHTML page, a self-closing script before its title", xhtml,
+         ('<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head>'
+          f'<script src="/x.js"/><title>{jm}</title></head><body><p>Checking.</p></body></html>').encode()),
+        ("a UTF-16 page with a byte-order mark", {"content-type": "text/html"},
+         b"\xff\xfe" + doc(f"<title>{jm}</title>").encode("utf-16-le")),
+        ("an ISO-2022-JP page named by its header, ESC ( B inside the tag",
+         {"content-type": "text/html; charset=iso-2022-jp"}, doc(f"<ti\x1b(Btle>{jm}</title>").encode()),
+        ("a page whose first title is inside a template", html,
+         doc(f"<template><title>Hi</title></template><title>{jm}</title>").encode()),
+        ("a page whose first title is inside nested templates", html,
+         doc(f"<template><template></template><title>Hi</title></template><title>{jm}</title>").encode()),
+        ("a page whose svg holds a template, closed with it, before the page's title", html,
+         f"<html><head></head><body><svg><template></svg><title>{jm}</title><p>Checking.</p></body></html>".encode()),
+        ("an XHTML title written as CDATA", xhtml,
+         ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title><![CDATA['
+          f'{jm}]]></title></head><body/></html>').encode()),
+        ("an XHTML title after 5,000 empty CDATA sections (read in one pass, not one a section)", xhtml,
+         ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>'
+          + "<![CDATA[]]>" * 5000 + f"{jm}</title></head><body/></html>").encode()),
+        ("a body that ends inside its title", html, f"<html><head><title>{jm}".encode()),
+        ("a long page whose challenge title ends within the route's bytes", html,
+         long_page(jm, jm + "</title></head><body>")),
+        ("a long page whose challenge title ends at the very edge of the route's bytes", html,
+         long_page(jm, jm + "</title>")),
+        ("a long UTF-16 page whose challenge title ends within the route's bytes", {"content-type": "text/html"},
+         long_page(jm, jm + "</title></head><body>", utf16=True))]
+    for what, headers, body in titled:
+        if rf.challenge_in(types.SimpleNamespace(status=200, headers=headers), body):
+            errors += fail(f"{what}: robots.challenge knows it by its body - the case shows nothing")
+    walls += titled
+    # ...and the pages whose title the route's bytes cut after a challenge-shaped start: not read
+    cut = [(f"a long{' UTF-16' if utf16 else ''} page whose title {title!r} the route's bytes cut after "
+            f"{prefix!r}", {"content-type": "text/html"}, long_page(title, prefix, utf16))
+           for title, prefix in (("Just a moment of your time - Careers at Acme", "Just a moment"),
+                                 ("Just a moment of your time - Careers at Acme", "Just a moment "),
+                                 ("DDoS-Guard - Careers", "DDoS-Guard"),
+                                 ("Pardon our interruption of your day: we are hiring", "Pardon our interruption"))
+           for utf16 in (False, True)]
     looked_on: list = []                       # (async or not, looked at on the main thread)
     keep_look = rf._looked_at
 
@@ -149610,31 +149733,30 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
     try:
         with _CfrNet(tmp / "route.json"):
             n = 0
-            for aio in (False, True):
-                which = "pass_through_async" if aio else "pass_through"
-                for kind, frame, said in (("document", top, "the page's own document"),
-                                          ("document", inner, "a frame's document"),
-                                          ("xhr", top, "an XHR's HTML answer"),
-                                          ("fetch", top, "a fetch's HTML answer")):
+            kinds = (("document", top, "the page's own document"), ("document", inner, "a frame's document"),
+                     ("xhr", top, "an XHR's HTML answer"), ("fetch", top, "a fetch's HTML answer"))
+            # (every door, every kind of answer, every wall: since review round 11 route_rule
+            # as well for each, where it had taken every other one)
+            for which in ("pass_through", "pass_through_async", "route_rule"):
+                aio, rule = which == "pass_through_async", which == "route_rule"
+                for kind, frame, said in kinds:
                     for what, headers, body in walls:
                         n += 1
                         host = f"r{n}.{_CFR}"
                         url = f"https://{host}/careers"
-                        rule = not aio and n % 2 == 0          # (every other one through route_rule)
                         answer = Answer(url, headers, body, aio)
                         route = Route(url, kind, answer, aio, frame)
                         refused: dict = {}
                         got, exc = _cfr_raised(lambda: through(route, refused, aio, rule))
-                        door = "route_rule" if rule else which
                         if exc is not None or route.log != ["fetch", "abort blockedbyclient"]:
-                            errors += fail(f"{door} handed the browser {said}, {what}, as {route.log} "
+                            errors += fail(f"{which} handed the browser {said}, {what}, as {route.log} "
                                            f"({exc!r}): a challenge is aborted, never fulfilled")
                         if not (isinstance(got, str) and "challenge" in got):
-                            errors += fail(f"{door} did not say why it refused {said}, {what}: {got!r}")
+                            errors += fail(f"{which} did not say why it refused {said}, {what}: {got!r}")
                         if host not in refused:
-                            errors += fail(f"{door}: {said}, {what}, is not one of the page's refusals: {refused}")
+                            errors += fail(f"{which}: {said}, {what}, is not one of the page's refusals: {refused}")
                         if not ats.refused_host(url):
-                            errors += fail(f"{door}: {said}, {what}, did not refuse {host} for the run")
+                            errors += fail(f"{which}: {said}, {what}, did not refuse {host} for the run")
                         if rf.top_document(route) != (kind == "document" and frame is top):
                             errors += fail(f"render_fetch.top_document reads {said} as "
                                            f"{'not ' if kind == 'document' and frame is top else ''}the page's own")
@@ -149659,7 +149781,7 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
                     answer = Answer(url, headers, body, aio)
                     route = Route(url, kind, answer, aio, top)
                     refused = {}
-                    got, exc = _cfr_raised(lambda: through(route, refused, aio, False))
+                    got, exc = _cfr_raised(lambda: through(route, refused, aio, rule))
                     if exc is not None or route.log != ["fetch", "fulfill"] or got:
                         errors += fail(f"{which} did not hand over {said} as it came: {route.log} {got!r} {exc!r}")
                     if kind != "document" and answer.reads:
@@ -149667,6 +149789,23 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
                                        f"for a challenge")
                     if refused or ats.refused_host(url):
                         errors += fail(f"{which} refused {host} for {said}")
+                # A TITLE THE ROUTE'S BYTES CUT IS NOT READ (review round 11): handed over as it came,
+                # read (an HTML answer is), its host not refused - Chromium's title is the whole one
+                for kind, frame, said in kinds:
+                    for what, headers, body in cut:
+                        n += 1
+                        host = f"r{n}.{_CFR}"
+                        url = f"https://{host}/careers"
+                        answer = Answer(url, headers, body, aio)
+                        route = Route(url, kind, answer, aio, frame)
+                        refused = {}
+                        got, exc = _cfr_raised(lambda: through(route, refused, aio, rule))
+                        if exc is not None or route.log != ["fetch", "fulfill"] or got or not answer.reads:
+                            errors += fail(f"{which} did not hand over {said}, {what}, read and as it came: "
+                                           f"{route.log} {got!r} {exc!r}, read {answer.reads} times")
+                        if refused or ats.refused_host(url):
+                            errors += fail(f"{which} refused {host} for {said}, {what}: a title the route's "
+                                           f"bytes cut is not read")
     finally:
         rf._looked_at = keep_look
         shutil.rmtree(tmp, ignore_errors=True)
