@@ -1322,7 +1322,14 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     newsroom's host name less www., its subdomains and the domain it is a
     subdomain of, and by the hand-run news_reader at most two
     (`news_reader.SPOT`) on the website's host or its subdomains, as the page
-    now says where it said "on the same site") and refuses the old wording
+    now says where it said "on the same site" - and since review round 16
+    every redirect hop of an article stays on those hosts
+    (`fetch_profiles.newsroom_hop` in visit's hop, the probe's and
+    revisit_news; spot_check's own rule): a hop off them, a wire's for one,
+    is sent nothing, robots.txt included, and the article is skipped, no
+    refusal, pinned on a fake web by `selftest._article_redirects_stay`, where
+    a release on news.acme.com that 301'd to www.prnewswire.com had been read
+    there and filed under the newsroom's address) and refuses the old wording
     that promised more (2026-12-25: every claim conservative, its limits
     said);
     `check_the_crawler_asks_robots_before_every_request`, the

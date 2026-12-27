@@ -233,11 +233,18 @@
  *     newsroom's articles on the hosts fetch_profiles.same_site keeps (the
  *     newsroom's host name less www., its subdomains and the domain it is a
  *     subdomain of: links(), in visit's hop and in revisit_news; review round
- *     15, 2026-12-27: "the same site" said one host name), and the hand-run
- *     newsroom reader's spot check (news_reader.spot_check: at most
- *     news_reader.SPOT articles, on the website's host less www. or a
- *     subdomain of it); and the readers only a person runs, which no workflow
- *     runs: fetch_profiles.py --probe-news (PROBE_REQUESTS, PROBE_PATHS,
+ *     15, 2026-12-27: "the same site" said one host name), at every redirect
+ *     hop too (fetch_profiles.newsroom_hop, asked by hop_articles - visit's
+ *     and the probe's hop - and revisit_news: a hop off them is sent nothing,
+ *     its robots.txt included, and the article is skipped, OFF_NEWSROOM, no
+ *     refusal; review round 16, 2026-12-27: a release that 301'd to a wire
+ *     was read there), and the hand-run newsroom reader's spot check
+ *     (news_reader.spot_check: at most news_reader.SPOT articles, on the
+ *     website's host less www. or a subdomain of it, at every hop too,
+ *     SPOT_OFF_SITE; all three pinned on a fake web,
+ *     selftest._article_redirects_stay); and the readers only a person
+ *     runs, which no workflow runs: fetch_profiles.py --probe-news
+ *     (PROBE_REQUESTS, PROBE_PATHS,
  *     PROBE_SUBDOMAINS, PROBE_SITEMAP_READS, PROBE_SITEMAP_PAGES),
  *     redirect_sweep.py, geocode_cities.py, read_page.py run from the command
  *     line (its read() is the weekly conference scrub's page reader, which
@@ -363,9 +370,12 @@ platforms publish for them</li>
 <li>Company newsrooms and press pages, the articles they link to on the newsroom's own host name
 (less a leading <code>www.</code>), its subdomains and the domain it is a subdomain of (from
 <code>news.example.com</code>, articles on <code>example.com</code> too), and the news feeds they
-name; and, only when a person runs that program by hand, up to two of the articles a company's
-newsroom links to on its website's host name (less a leading <code>www.</code>) or its subdomains,
-to check the dates read off the newsroom</li>
+name. An article is followed through its redirects only while they stay on those hosts: one that
+redirects anywhere else, to a press-release wire's site for one, is not followed there (nothing is
+sent to that site) and is not read. And, only when a person runs that program by hand, up to two of
+the articles a company's newsroom links to on its website's host name (less a leading
+<code>www.</code>) or its subdomains, followed through their redirects only while they stay on those
+hosts, to check the dates read off the newsroom</li>
 <li>Conference and trade-show sites, and the sites of the associations that hold them</li>
 <li>Company websites, to learn what a company does and to find its careers page: its home page and
 some of the pages its own pages link to, its sitemap and the careers pages it lists, usual addresses

@@ -580,16 +580,18 @@ def revisit_news(company: dict, prior: dict, listed: dict | None = None) -> dict
             changed.append(fresh)
         keep.append(fresh)
     # articles only from an index that moved, read off the page just fetched
-    # (grab kept its markup) rather than fetching the same index twice
+    # (grab kept its markup) rather than fetching the same index twice; every
+    # hop of each on the newsroom's site (newsroom_hop: one that redirects off
+    # it is skipped, unread, and is no failed fetch)
     for pg in changed:
         inner = links(pg.get("html") or "", pg["url"])
         for a_ in [x for x in inner
                    if ARTICLE.search(up.urlsplit(x).path or "")][:NEWS_ITEMS]:
             if any(x["url"] == a_ for x in keep):
                 continue
-            art = grab(a_, keep_html=True)
+            art = grab(a_, keep_html=True, may=newsroom_hop(pg["url"]))
             art["from_index"] = pg["url"]
-            if art.get("unread"):
+            if art.get("unread") and art["unread"] != OFF_NEWSROOM:
                 failed[fail_kind(art["unread"])] = failed.get(fail_kind(art["unread"]), 0) + 1
             keep.append(art)
     # unchanged indexes keep the articles already stored behind them
@@ -670,6 +672,35 @@ def article_links(html: str, index_url: str, keep=None) -> list[str]:
             and (keep is None or keep(a))][:NEWS_ITEMS]
 
 
+# AN ARTICLE IS READ ON ITS NEWSROOM'S SITE AT EVERY HOP (review round 16,
+# 2026-12-27; the owner's rule: a company's news comes from its own domain, and
+# a wire's releases - PR Newswire, Business Wire and the like - only with his
+# OK). links() takes an article's link only on the hosts same_site keeps for
+# the newsroom's address, but its redirects were followed anywhere: a release
+# on news.acme.com that 301'd to www.prnewswire.com was asked there and the
+# wire's text stored under the newsroom's address. Now each hop of an article
+# is asked of newsroom_hop before anything is sent to it, its robots.txt
+# included (ats.follow), and a hop off those hosts is not asked at all: the
+# article is skipped, kept unread with this reason. It is no refusal - the
+# site said nothing - so no host is held and the probe does not stop
+# (stop_reason: OffSite), and the watch sweep does not count it as a failed
+# fetch.
+OFF_NEWSROOM = "skipped: it redirects off the newsroom's site"
+
+
+def newsroom_hop(index_url: str, may=None):
+    """`may` (grab, ats.follow) for an article the newsroom at `index_url`
+    links to: a hop off the hosts same_site keeps for `index_url` raises
+    OffSite(OFF_NEWSROOM) before anything is sent to it; `may`, when given,
+    is asked of each hop too."""
+    def stay(u: str):
+        if not same_site(u, index_url):
+            raise OffSite(OFF_NEWSROOM, refusal=False)
+        if may is not None:
+            may(u)
+    return stay
+
+
 def hop_articles(out: dict, u: str, html: str, may=None, keep=None, report=None) -> None:
     """THE SECOND HOP. An index page rarely carries a machine-readable date -
     2 of the first 39 had <time datetime> - and the article itself usually
@@ -679,17 +710,19 @@ def hop_articles(out: dict, u: str, html: str, may=None, keep=None, report=None)
     anywhere is not an item. Read off the markup grab() already kept, not a
     second fetch of the index.
 
+    Every hop of each article is kept on the hosts same_site keeps for `u`
+    (newsroom_hop, OFF_NEWSROOM above), `may` asked of each hop too.
+
     `report`, when given, is passed to every grab; the hop stops at the first
     article whose fetch set report["stop"] through `may` or a refusal."""
+    stay = newsroom_hop(u, may)
     for a_ in article_links(html, u, keep):
         if any(same_page(a_, x["url"]) for x in out["news"]):
             continue
         if report is not None and report.get("stop"):
             break
-        if report is None:
-            art = grab(a_, keep_html=True)
-        else:
-            art = grab(a_, keep_html=True, may=may, report=report)
+        art = grab(a_, keep_html=True, may=stay, report=report)
+        if report is not None:
             report["stop"] = report.get("stop") or stop_reason(report.pop("error", None))
         art["from_index"] = u
         out["news"].append(art)
@@ -924,7 +957,8 @@ HOMEPAGE_REFUSED = re.compile(r"\bHTTP (202|403|429)\b|robots\.txt asks", re.I)
 
 
 class OffSite(ats.AtsError):
-    """A redirect hop off the company's own domain, refused before it is sent."""
+    """A redirect hop off the company's own domain, or an article's off its
+    newsroom's site (newsroom_hop), refused before it is sent."""
 
 
 class Spent(ats.AtsError):
