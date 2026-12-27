@@ -79,7 +79,8 @@
  *     ledger entry within refusals_ledger.KEEP_DAYS ("14 days"), origin/main's
  *     beside the working tree's (no fetch is made), and the board's records
  *     whatever their age (refusal_records.board_refusals), failing closed
- *     (RefusalsUnread); ats.mac_refused refuses every Workday host while
+ *     (RefusalsUnread); ats.mac_refused refuses Workday's job-board hosts
+ *     (*.myworkdayjobs.com, *.myworkdaysite.com) while
  *     workday_snapshot.PAUSED holds, and ats.rippling.com and jobs.gusto.com.
  *     A hand run's own refusals reach no ledger;
  *   - no other door: workday_snapshot.py refuses to run (PAUSED); bot_auth
@@ -96,27 +97,40 @@
  *     website's refusal); a task note from one, or for a company held, is
  *     neither taken nor applied (admin.act_task_note, apply_task_notes.
  *     held_back; a posts-at note is an address or one of the two place words,
- *     posts_at.from_note); a founding year read at one, or for a company held,
- *     is not kept (admin.act_set_founded, act_patch, page_belt.act_founded;
- *     desk_source_addresses reads the typed source) and the Founding year tab
+ *     posts_at.from_note); a founding year entered for a company held, or
+ *     with a source naming one, is not kept (admin.act_set_founded, act_patch,
+ *     page_belt.act_founded: own=True, and desk_source_addresses reads the
+ *     typed source, which only the belt's Founded editor sends - the Founding
+ *     year tab and the company view take none, so a year typed there is
+ *     asked of the company's own addresses alone) and the Founding year tab
  *     lists no held company (admin.founded_split, QUEUES['founded']); the
- *     page belt links no news item from one and no board of a company held
- *     (page_belt.news_box, jobs_box); records that will not read hold all of
- *     these (admin.DESK_UNREAD). Not yet asked (CLAUDE.md R2, Known gaps):
- *     the desk's other editors (the website editors, posts_at, the write-up,
- *     buyer and ownership editors, Confirm on the Founding year tab,
- *     apply_web_rulings.apply_founded) and its other lists (Companies,
- *     profiles, leads, the conference tabs, desk.py's founded pile), which
- *     the page says of a person's typing in one sentence;
+ *     page belt links no news item from one (page_belt.news_box), and no
+ *     board that is on one, refused the last GitHub run or belongs to a
+ *     company in Blocked boards (jobs_box: a company the Scrub tab's rule
+ *     takes is held as the tab holds it, any other asked of the board's
+ *     address with own=False, so a company held for another of its
+ *     addresses - its website or where it posts - can keep a link to a board
+ *     that refused nothing); records that will not read hold all of these
+ *     (admin.DESK_UNREAD). Not yet asked (CLAUDE.md R2, Known gaps): the
+ *     desk's other editors (the website editors, posts_at, the write-up,
+ *     buyer and ownership editors, Confirm on the Founding year tab) and
+ *     apply_web_rulings.apply_founded (the phone admin's founding years),
+ *     and its other lists (Companies, profiles, leads, the conference tabs,
+ *     desk.py's founded pile), which the page says of a person's typing in
+ *     one sentence;
  *   - a refused board is unread / Unknown, never zero (build_board.read_board,
  *     refresh.check_company);
- *   - the headless browser opens an address only once ats.resolve has walked
- *     it (every hop asked; a 401, 403 or challenge at its end refuses; a
- *     first 429 there holds the host and no browser opens, a 429 again
- *     refuses)
- *     and refused_earlier says nothing, before and after; route_rule asks
- *     may_ask and robots.allowed of every request the route sees, and
- *     pass_through each redirect hop; service_workers="block", no_sockets,
+ *   - the headless browser opens an address only once it has been walked hop
+ *     by hop (ats.resolve, or ats.follow in find_site_boards.land: every hop
+ *     asked; a 401, 403 or challenge at its end refuses; a first 429 there
+ *     holds the host and no browser opens, a 429 again refuses)
+ *     and refused_earlier says nothing, before and after; each browser's
+ *     route rule (render_fetch.route_rule for render_fetch and page_reader;
+ *     the only_allowed of render_floor, discover_js and find_site_boards)
+ *     asks may_ask and robots.allowed of every request the route sees
+ *     (find_site_boards walks the page's later navigations, and a frame of
+ *     the company's own, with land instead), and pass_through each redirect
+ *     hop; service_workers="block", no_sockets,
  *     only_this_page, NO_WORKERS (no Worker, SharedWorker, worklet or
  *     WebTransport), NO_SPECULATION (no speculation rules a page's scripts
  *     add) and NO_UNROUTED (no WebRTC, fetchLater, WebSocketStream, shared
@@ -197,9 +211,14 @@
  * SIGNING IS PAUSED (owner, 2026-12-23: "Pause signing until verified"): while
  * scripts/bot_auth.py's CLOUDFLARE_VERIFIED is "", nothing is signed and this
  * page must say so (bar the single test GET `bot_auth.py --try` sends on
- * purpose); when the owner turns it on, re-word "How to recognise it", the
- * browser paragraph's "not signed yet either" included, and this comment
- * (check_the_crawler_page_says_which_requests_are_signed pins both).
+ * purpose); when the owner turns it on, re-word "How to recognise it" and
+ * this comment (check_the_crawler_page_says_which_requests_are_signed pins
+ * both). The browser paragraph stays as it is then: bot_auth.install wraps
+ * requests' HTTPAdapter.send alone, which the headless browser's requests
+ * (Playwright's route.fetch) never pass through, so they would be unsigned
+ * with the switch on too. And no request is ours by its User-Agent alone:
+ * anyone can send the string, so the page says an unsigned one "can be ours"
+ * (review round 10).
  */
 import { NAME, SITE, DOMAIN } from "./_brand.js";
 import { THEME_CSS, esc, themeOf } from "./_card.js";
@@ -357,13 +376,18 @@ such a site is not added; and when the crawler's record of the sites that refuse
 those lists offer no site and the desk takes no page or board. A job sent in through the board, by
 anyone or by the company itself, is not read from the company's site: it is refused when its own link
 is on such a site, when the company is in that list of blocked sites, or when its job board refused
-the crawler. The desk holds back some of what a person types, too: a founding year a person enters,
-read at such a site or for a company whose site refused the crawler, is not kept, and the desk's list
-of founding years to look up leaves those companies out; a note the capture extension brings back from
-such a site, or for such a company, is neither taken nor applied; and a company's card at the desk
-links no news item from such a site and no job board of such a company. What a person types into the
-desk's other editors (a company's website, where it posts its jobs, its description and the like) is
-kept without asking the crawler's record of refusals.</li>
+the crawler. The desk holds back some of what a person types, too: a founding year entered at the
+desk for a company whose site refused the crawler, or with such a site named as where it was read, is
+not kept (its Founding year tab and its company view take no source, so a year typed there is checked
+only against the company's own addresses), and the desk's list of founding years to look up leaves
+those companies out; a note the capture extension brings back from such a site, or for such a company,
+is neither taken nor applied; and a company's card at the desk links no news item from such a site,
+and no job board that is on such a site, belongs to a company in that list of blocked sites, or refused
+the crawler when it last ran (a company whose website, or the place it posts its jobs, refused the
+crawler can keep a link to a job board that refused nothing). What a person types into the desk's
+other editors (a company's website, where it posts its jobs, its description and the like) is kept
+without asking the crawler's record of refusals, and so is a founding year sent in from the board's
+phone admin.</li>
 <li>A company whose job board refused the crawler shows as not read, never as having no jobs.</li>
 <li>Some pages show what the crawler reads only once their JavaScript runs. It opens those in a
 headless browser, and only after a plain request for that address, every redirect hop checked, came
@@ -402,9 +426,10 @@ link added, exactly:</p>
 <a href="${DIRECTORY}">key directory</a>, and a signed request carries <code>Signature-Agent: "${esc(SITE)}"</code>,
 <code>Signature-Input</code> and <code>Signature</code> headers. But requests are not signed until
 Cloudflare has verified the key, apart from an occasional single test request we send on purpose to
-check it. Until then an unsigned request with this User-Agent is ours.</p>
-<p>The headless browser's requests carry the <code>${TOKEN}</code> name too and are not signed yet
-either, so an unsigned request with that User-Agent can still be ours.</p>
+check it. Until then an unsigned request with this User-Agent can be ours (anyone can send it).</p>
+<p>The headless browser's requests carry the <code>${TOKEN}</code> name too and are not signed, and
+would not be once signing is turned on, which signs only the plain requests; so an unsigned request
+with that User-Agent can still be ours.</p>
 
 <h2>How to opt out</h2>
 <p>Add this to your site's <code>robots.txt</code> and the crawler will stop reading it:</p>

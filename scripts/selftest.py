@@ -100250,7 +100250,14 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     the ledger is main's (2026-12-26, the owner: "comply with cloudflare";
     Cloudflare's review: "Do not retry refused targets from another machine
     or network"). FAILS on a command that tells a session to fetch, probe or
-    confirm a site or an API itself, or that lacks the rule."""
+    confirm a site or an API itself, or that lacks the rule. AND ON ONE THAT
+    SENDS IT TO OTHER SITES (review round 10, 2026-12-26): /add-company let a
+    fact come from "web search results and press coverage on other sites",
+    which no script reads, so the session read them with its own tools - no
+    robots.txt asked, no refusal honoured. A command may name web search,
+    WebSearch, WebFetch, press coverage or other sites only in a sentence
+    that forbids them ("never" before them); a page it needs is read with
+    scripts/read_page.py, which reads through ats._page."""
     errors = 0
     folder = ROOT / ".claude" / "commands"
     cmds = sorted(folder.glob("*.md")) if folder.is_dir() else []
@@ -100259,7 +100266,9 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     told = re.compile(r"fetch the careers page|probe the matching|probe (?:its|their|the) (?:public )?api|"
                       r"confirm the public api|check the careers page source|its own site plus|"
                       r"search its html|open (?:the|their|its) careers page|curl https?://", re.I)
-    reads = re.compile(r"refresh\.py|discover_ats\.py|add_company\.py|careers|job board|ats", re.I)
+    elsewhere = re.compile(r"press coverage|\bother sites?\b|\bweb ?search(?:es)?\b|\bWebSearch\b|\bWebFetch\b",
+                           re.I)
+    reads = re.compile(r"refresh\.py|discover_ats\.py|add_company\.py|read_page\.py|careers|job board|ats", re.I)
     for f in cmds:
         text = f.read_text()
         flat = " ".join(text.split())
@@ -100267,6 +100276,12 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
         if m:
             errors += fail(f".claude/commands/{f.name} tells a session to {m.group(0)!r} itself: a request around "
                            f"robots.txt, the ledger and the crawler's User-Agent")
+        for sentence in re.split(r"(?<=[.!?])\s+", flat):
+            for m in elsewhere.finditer(sentence):
+                if not re.search(r"\bnever\b", sentence[:m.start()], re.I):
+                    errors += fail(f".claude/commands/{f.name} sends a session to {m.group(0)!r} "
+                                   f"({sentence[:120]!r}): read with its own tools, no robots.txt is asked and no "
+                                   f"refusal honoured - a page is read with scripts/read_page.py or not at all")
         if not reads.search(flat):
             continue
         if not re.search(r"never open .{0,80}?with WebFetch, curl, a browser", flat):
@@ -142818,12 +142833,15 @@ def check_the_crawler_page_says_which_requests_are_signed() -> int:
     off (bot_auth.CLOUDFLARE_VERIFIED "", 2026-12-23: "Pause signing until
     verified"): signing is set up and the key directory published, but no
     request is signed until Cloudflare has verified the key, and an unsigned
-    request with this User-Agent is ours - never that the plain HTTP requests
-    are signed. Once he turns it on, the page must say the plain HTTP requests
+    request with this User-Agent can be ours - never that it is ours (anyone
+    can send the string: review round 10), and never that the plain HTTP
+    requests are signed. Once he turns it on, the page must say the plain HTTP requests
     are signed (and no longer that they wait for Cloudflare). Either way the
     headless browser's are not (render_fetch, render_floor, discover_js,
     find_site_boards and page_reader send the same govtech-dock User-Agent
-    from Playwright, which bot_auth's hook never sees), so it never tells an
+    from Playwright, which bot_auth's hook never sees: install wraps requests'
+    HTTPAdapter.send alone), and the page says they would not be once signing
+    is turned on - never that they are "not signed yet". So it never tells an
     operator that an unsigned govtech-dock request may not be ours: one who
     believed it would block our own reads."""
     import bot_auth
@@ -142833,25 +142851,42 @@ def check_the_crawler_page_says_which_requests_are_signed() -> int:
     if re.search(r"may not be ours|is not ours|not from us|an impostor", flat, re.I):
         errors += fail("/crawler says an unsigned govtech-dock request may not be ours, but the headless "
                        "browser's requests are unsigned and ours")
+    # OURS BY ITS USER-AGENT ALONE IT IS NOT (review round 10): anyone can send the string, and the
+    # browser's requests would stay unsigned with the switch on, so neither "is ours" nor "not signed yet"
+    m = re.search(r"User-Agent is ours|not signed yet", flat, re.I)
+    if m:
+        errors += fail(f"/crawler says {m.group(0)!r}: an unsigned request with our User-Agent can be ours "
+                       f"(anyone can send it), and the browser's are not signed and would not be once "
+                       f"signing is turned on")
     paused = ("requests are not signed until Cloudflare has verified the key" in flat
-              and "an unsigned request with this User-Agent is ours" in flat)
+              and "an unsigned request with this User-Agent can be ours (anyone can send it)" in flat)
     if not bot_auth.signing_on():
         if not paused or "plain HTTP requests are signed" in flat or "key directory" not in flat:
             errors += fail("/crawler does not say signing is set up (the key directory) but requests are not "
                            "signed until Cloudflare has verified the key, and an unsigned request with this "
-                           "User-Agent is ours - the owner's switch, bot_auth.CLOUDFLARE_VERIFIED, is off")
+                           "User-Agent can be ours (anyone can send it) - the owner's switch, "
+                           "bot_auth.CLOUDFLARE_VERIFIED, is off")
     elif paused or "plain HTTP requests are signed" not in flat:
         errors += fail("the owner's switch is on (bot_auth.CLOUDFLARE_VERIFIED) but /crawler does not say the "
                        "plain HTTP requests are signed: re-word \"How to recognise it\"")
-    if "headless browser" not in flat or "are not signed yet" not in flat or "can still be ours" not in flat:
-        errors += fail("/crawler does not say the headless browser's requests are not signed and are still ours")
+    if ("headless browser" not in flat or "would not be once signing is turned on" not in flat
+            or "can still be ours" not in flat):
+        errors += fail("/crawler does not say the headless browser's requests are not signed, would not be "
+                       "once signing is turned on, and can still be ours")
     # and the browser really is unsigned, with our User-Agent: if that changes, so must the page
-    for name in ("render_fetch.py", "render_floor.py", "discover_js.py"):
+    for name in ("render_fetch.py", "render_floor.py", "discover_js.py", "find_site_boards.py"):
         src = (ROOT / "scripts" / name).read_text()
-        # (render_floor and discover_js send render_fetch.UA itself, 2026-12-25)
+        # (render_floor, discover_js and find_site_boards send render_fetch.UA itself, 2026-12-25)
         ours = "govtech-dock" in src if name == "render_fetch.py" else "render_fetch.UA" in src
         if not ours or "Signature-Input" in src or "bot_auth" in src:
             errors += fail(f"scripts/{name} changed how its browser identifies itself: re-word /crawler to match")
+    # and the switch would not reach it: bot_auth's one hook is requests' HTTPAdapter.send, and it
+    # drives no browser (the page's "would not be once signing is turned on")
+    src = (ROOT / "scripts" / "bot_auth.py").read_text()
+    if ("ra.HTTPAdapter.send = send" not in src or "route.fetch" in src
+            or re.search(r"^\s*(?:from|import)\s+playwright\b", src, re.M)):
+        errors += fail("scripts/bot_auth.py no longer signs through requests' HTTPAdapter.send alone: the "
+                       "browser's requests may be signed once the switch is on - re-word /crawler to match")
     return errors
 
 
@@ -143057,19 +143092,30 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "list of blocked sites, or when its job board refused the crawler",
              "an approved submission and a company's claim ask own=False (act_resolve_submission, "
              "proposal_rulings._accept_claim)"),
-            ("a founding year a person enters, read at such a site or for a company whose site refused the "
-             "crawler, is not kept, and the desk's list of founding years to look up leaves those companies out",
-             "a founding year from a refused site is not kept (admin.act_set_founded, act_patch, "
-             "page_belt.act_founded, founded_split, QUEUES['founded'])"),
+            # (review round 10: only the belt's Founded editor sends a source; the tab and the company
+            # view send none, so a year typed there is asked of the company's own addresses alone)
+            ("a founding year entered at the desk for a company whose site refused the crawler, or with such a "
+             "site named as where it was read, is not kept (its Founding year tab and its company view take no "
+             "source, so a year typed there is checked only against the company's own addresses), and the "
+             "desk's list of founding years to look up leaves those companies out",
+             "a founding year for a held company, or with a refused site as its source, is not kept "
+             "(admin.act_set_founded, act_patch, page_belt.act_founded, desk_source_addresses, founded_split, "
+             "QUEUES['founded'])"),
             ("a note the capture extension brings back from such a site, or for such a company, is neither "
              "taken nor applied", "a task note from a refused site is refused (admin.act_task_note, "
              "apply_task_notes.held_back)"),
-            ("a company's card at the desk links no news item from such a site and no job board of such a "
-             "company", "the page belt holds a refused site's news and a held company's board "
-             "(page_belt.news_box, jobs_box)"),
+            # (review round 10: the jobs box asks the board's own address, own=False, for a company the Scrub
+            # tab's rule does not take, so a company held for another address keeps a clean board's link)
+            ("a company's card at the desk links no news item from such a site, and no job board that is on such "
+             "a site, belongs to a company in that list of blocked sites, or refused the crawler when it last "
+             "ran (a company whose website, or the place it posts its jobs, refused the crawler can keep a link "
+             "to a job board that refused nothing)",
+             "the page belt holds a refused site's news and a refused board (page_belt.news_box, jobs_box)"),
             ("What a person types into the desk's other editors (a company's website, where it posts its jobs, "
-             "its description and the like) is kept without asking the crawler's record of refusals",
-             "the desk's other editors ask nothing (CLAUDE.md R2, Known gaps)"),
+             "its description and the like) is kept without asking the crawler's record of refusals, and so is "
+             "a founding year sent in from the board's phone admin",
+             "the desk's other editors and apply_web_rulings.apply_founded ask nothing (CLAUDE.md R2, Known "
+             "gaps)"),
             ("A company whose job board refused the crawler shows as not read, never as having no jobs",
              "a refused board reads as not read, never as no jobs"),
             ("Some pages show what the crawler reads only once their JavaScript runs. It opens those in a "
@@ -143163,7 +143209,12 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 r"Run by hand, off GitHub, the crawler reads the same ledger",
                 r"not by a person running it by hand",
                 r"Every job of every workflow of the crawler that starts after that",
-                r"a few sites that have asked"):
+                r"a few sites that have asked",
+                # (review round 10: a year typed at the tab or the company view is asked of the company's own
+                # addresses alone, never of where it was read; a company held for another address keeps a
+                # clean board's link)
+                r"a founding year a person enters, read at such a site",
+                r"no job board of such a company"):
         if re.search(bad, prose):
             errors += fail(f"/crawler says {bad!r}: the crawler asks before every request and tries no other door")
     # (the page's own comment says what the code keeps too: the browser waits out the one probe now)
@@ -143369,7 +143420,10 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 # (review round 9: the 22-of-31 run measured nothing of the javascript: road; the launches
                 # are the crawler's scripts', not every Chromium the repository starts)
                 "22 ways round", "132 connections", "every Chromium the crawler launches",
-                "takes speculation rules out of every page", "(a Cloudflare one on any request;"):
+                "takes speculation rules out of every page", "(a Cloudflare one on any request;",
+                # (review round 10: the founding year and the page belt's board, said wider than the code)
+                "a founding year read at one, or for such a company, is not kept",
+                "no board of such a company"):
         if bad in readme:
             errors += fail(f"README.md still says {bad!r}, which the code no longer does")
     rr = (ROOT / "scripts" / "review_roles.py").read_text()

@@ -144,14 +144,22 @@ public page is `functions/crawler.js`, served at `/crawler`):
   written; a job sent in through the board, or a company's own claim, is
   refused for its link, Blocked boards or a refused board, not for the
   company's website. A task note from such a site (or for such a company)
-  is neither taken nor applied; a founding year read at one, or for such a
-  company, is not kept, and the Founding year tab lists no such company;
-  the page belt links no news item from one and no board of such a company.
+  is neither taken nor applied; a founding year entered at the desk for such
+  a company, or with such a site named as where it was read, is not kept
+  (the Founding year tab and the company view take no source, so a year
+  typed there is checked only against the company's own addresses), and the
+  Founding year tab lists no such company; the page belt links no news item
+  from one, and no board that is on one, belongs to a company in Blocked
+  boards or refused the last GitHub run (a company held for another of its
+  addresses, its website or where it posts, can keep a link to a board that
+  refused nothing).
   Where the crawler's record of refused sites cannot be read, those lists
   offer no site and the desk takes no page or board. The desk's other
   editors (website, posts-at, write-up, buyer, ownership) keep what a person
-  types without asking it, and its Companies list, profiles, leads and
-  conference tabs still link websites (CLAUDE.md, R2's Known gaps).
+  types without asking it, the daily run applies the founding years sent
+  from the phone admin without asking it either, and its Companies list,
+  profiles, leads and conference tabs still link websites (CLAUDE.md, R2's
+  Known gaps).
 
 Titles are classified by `scripts/classify.py` into **Yes** (quota-carrying
 field sales: AE, Sales Executive, Territory Manager, Regional Sales Manager…),
@@ -187,8 +195,9 @@ honoured), never with the session's own fetch tools:
 
 - `/refresh` — run the refresh, then summarize what changed in plain English
 - `/add-company <name or URL>` — propose a company through
-  `scripts/add_company.py`, verify facts, add it to the right
-  sector/category
+  `scripts/add_company.py`, take a fact it lacks from the owner or from one
+  page read with `scripts/read_page.py` (or leave it blank), add it to the
+  right sector/category
 - `/discover-ats` — work through the companies marked `unknown`/`html` with
   `scripts/discover_ats.py` and upgrade them to structured ATS entries
 

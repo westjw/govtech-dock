@@ -964,20 +964,28 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     `transformToDocument` - and a sendBeacon or keepalive fetch at pagehide
     or visibilitychange, from `page.close()` or a navigation: 17 road pages
     and both ways of closing, 6 connections each without it and none with
-    it, a proxy port that refuses at once included; WebRTC STUN and TURN
-    none (render_fetch's NOT COVERED list). The day's first run (22 of round
-    7's 31 pages) measured nothing of the `javascript:` road: its page was
-    built wrong (review round 8). The
+    it, a proxy port that refuses at once included (render_fetch's NOT
+    COVERED list). WebRTC STUN and TURN none (render_fetch's launch_args and
+    NO_UNROUTED comments, and
+    `check_a_real_browser_we_launch_reaches_no_site_by_itself`; measured with
+    the WebRTC names left, not in the road run above). The day's first run (22 of round 7's 31 pages) measured nothing of the
+    `javascript:` road: its page was built wrong (review round 8). The
     stripping stays as a second layer, no guarantee: `render_fetch.without_speculation_rules`
     in pass_through, NO_SPECULATION and NO_UNROUTED in no_workers. Never add a
     `--disable-features` switch to a launch (Playwright passes its own list and
-    a second one replaces it):
+    a second one replaces it). WHERE robots.txt IS ASKED (review round 10
+    named each browser's own rule):
     `ats._asked` (for `_get`, `_post_json` and the single-hop helpers),
-    `ats.follow` at every hop (no library-followed redirect anywhere),
-    `render_fetch.route_rule` for every browser request (`may_ask`, then
-    `robots.allowed`), and the small readers (redirect_sweep, logos,
-    geocode_cities, link_check) the same way. robots.txt itself is the one
-    request not asked first; robots.py follows its redirects hop by hop (at
+    `ats.follow` at every hop (no library-followed redirect anywhere), the
+    first address a browser opens, walked hop by hop before it is opened
+    (`ats.resolve`, or `ats.follow` in `find_site_boards.land`), each
+    browser's route rule for every request its route sees (`may_ask`, then
+    `robots.allowed`: `render_fetch.route_rule` for render_fetch and
+    page_reader; the `only_allowed` of render_floor, discover_js and
+    find_site_boards, which walks the page's later navigations and a frame
+    of the company's own with `land` instead), and the small readers
+    (redirect_sweep, logos, geocode_cities, link_check) the same way.
+    robots.txt itself is the one request not asked first; robots.py follows its redirects hop by hop (at
     most 10, each at its own host's gate, never to a host refused this run)
     and the answer it ends at stands for the host asked. No exemption is left:
     the feeds' "interfaces published for programs", link_check's and
@@ -1048,9 +1056,13 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     `refusals_ledger.union_text` (every host, the newest "at", past KEEP_DAYS
     dropped), so a workflow's push neither crashes nor stops on it. THE SLASH
     COMMANDS READ ONLY THROUGH THE CRAWLER (2026-12-26): `.claude/commands/`
-    may tell a session to run `discover_ats.py`, `add_company.py` or
-    `refresh.py`, never to open a company's site, careers page or job board
-    with WebFetch, curl or a browser, and each starts with `git pull
+    may tell a session to run `discover_ats.py`, `add_company.py`,
+    `refresh.py` or `read_page.py` (one page through `ats._page`: robots.txt
+    at every hop, every recorded refusal honoured), never to open a company's
+    site, careers page, job board or any other site with WebFetch, curl or a
+    browser, nor to take a fact from WebSearch, a web search or press coverage
+    (review round 10: /add-company had let facts come from "web search results
+    and press coverage on other sites"), and each starts with `git pull
     --ff-only` (`check_the_slash_commands_read_only_through_the_crawler`). A board sweep's
     machines run one at a time and each folds in the earlier machines'
     refusals before it reads (`--seed-job`), failing closed. /crawler states
@@ -1115,9 +1127,16 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     (`page_belt.act_website`, `act_save_website`'s save, the company view's
     Website field via `act_patch`), the write-up, buyer and ownership
     editors, Confirm on the Founding year tab (`act_confirm_founded`) - keep
-    typed text unasked, and `apply_web_rulings.apply_founded` and desk.py's
-    founded pile have no check (open problem
-    `co-refusal-gaps-still-open-2026-12-26`).
+    typed text unasked, and `apply_web_rulings.apply_founded` (the phone
+    admin's founding years) and desk.py's founded pile have no check (open
+    problem `co-refusal-gaps-still-open-2026-12-26`). Two of the asks above
+    are narrower than they sound (review round 10): only the belt's Founded
+    editor sends a source - the Founding year tab's Save and the company
+    view's field send none, so a year typed there is asked of the company's
+    own addresses alone; and the jobs box asks the board's own address with
+    `own=False` for a company the Scrub tab's rule does not take, so a
+    company held for its website or where it posts can keep a link to a
+    board that refused nothing.
   - **R3, one honest identity.** Plain requests send `ats.UA` (robots.py's `UA`
     is the same string, kept in step by selftest); every headless browser
     (render_fetch, render_floor, discover_js, find_site_boards, page_reader)

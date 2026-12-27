@@ -74,19 +74,19 @@ measured_on lists the days the code or the research records a live measurement; 
 | [LinkedIn](#linkedin) | `linkedin` | seen | - | - | 2026-10-09 |
 | [Oracle Taleo](#oracle-taleo) | `taleo` | seen | - | - | unknown |
 | [Personio](#personio) | `personio` | seen | - | - | unknown |
-| [Wellfound (formerly AngelList Talent)](#wellfound-formerly-angellist-talent) | `wellfound` | seen | - | - | unknown |
+| [Wellfound (formerly AngelList Talent)](#wellfound-formerly-angellist-talent) | `wellfound` | seen | - | - | 2026-10-05..2026-12-23 |
 | [Y Combinator (Work at a Startup)](#y-combinator-work-at-a-startup) | `ycombinator` | seen | - | - | unknown |
 
 ## On file today, and what the last sweep saw
 
 <!-- live -->
 
-From data/companies.json as last refreshed 2026-12-25. **On file** is how many companies have that `ats.type`; **with roles** is how many of them have roles on file (`hiring.roles` is not empty: the AE-type roles the last refresh found).
+From data/companies.json as last refreshed 2026-12-26. **On file** is how many companies have that `ats.type`; **with roles** is how many of them have roles on file (`hiring.roles` is not empty: the AE-type roles the last refresh found).
 
 | Type | On file | With roles |
 |---|---:|---:|
 | `unknown` (no board on file) | 915 | 0 |
-| [`html`](#a-careers-page-html) | 867 | 109 |
+| [`html`](#a-careers-page-html) | 867 | 107 |
 | [`greenhouse`](#greenhouse) | 127 | 77 |
 | [`ashby`](#ashby) | 98 | 51 |
 | [`workday`](#workday) | 61 | 47 |
@@ -98,7 +98,7 @@ From data/companies.json as last refreshed 2026-12-25. **On file** is how many c
 | [`jazzhr`](#jazzhr) | 27 | 5 |
 | [`adp`](#adp-workforce-now) | 18 | 5 |
 | [`breezy`](#breezy-hr) | 14 | 3 |
-| [`comeet`](#comeet-spark-hire-recruit) | 12 | 6 |
+| [`comeet`](#comeet-spark-hire-recruit) | 12 | 0 |
 | [`icims`](#icims) | 12 | 0 |
 | [`teamtailor`](#teamtailor) | 12 | 3 |
 | [`gusto`](#gusto) | 7 | 0 |
@@ -158,7 +158,7 @@ From data/companies.json as last refreshed 2026-12-25. **On file** is how many c
 
 <!-- live -->
 
-On file today: 867 companies, 109 of them with roles. The last sweep (2026-11-22): did not meet it.
+On file today: 867 companies, 107 of them with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
@@ -409,7 +409,7 @@ On file today: 2 companies (Clearfield, Rehrig Pacific), 1 of them with roles. T
 
 <!-- live -->
 
-On file today: 12 companies (Bond Sports, Cellebrite, Claroty, Cognyte, Exodigo, Imagry, Kaltura Inc, Penlink, SuperCom, SysAid, UVeye, Zencity), 6 of them with roles. The last sweep (2026-11-22): 9 companies' own sites pointed to a board on it; 3 sites named it as `comeet-other`.
+On file today: 12 companies (Bond Sports, Cellebrite, Claroty, Cognyte, Exodigo, Imagry, Kaltura Inc, Penlink, SuperCom, SysAid, UVeye, Zencity), 0 of them with roles. The last sweep (2026-11-22): 9 companies' own sites pointed to a board on it; 3 sites named it as `comeet-other`.
 
 <!-- /live -->
 
@@ -1340,13 +1340,13 @@ On file today: no company. The last sweep (2026-11-22): did not meet it.
 
 `paycor` · **skip** · no reader · no identity probe · measured 2026-11-19
 
-**Why skip.** Every board, its embed script and anything it lists are served from one host, recruitingbypaycor.com, whose robots.txt is 'User-agent: \*' and 'Disallow: /'. The companies' own careers pages hold no listing to read instead, only a script that draws the frame from the closed host, and the nightly crawl meets the same refusal. Even open, a board could never name its employer to the crawler.
+**Why skip.** Every board, its embed script and anything it lists are served from one host, recruitingbypaycor.com, whose robots.txt is 'User-agent: \*' and 'Disallow: /'. The companies' own careers pages hold no listing to read instead, only a script that draws the frame from the closed host, and the nightly crawl finds robots.txt closing that host to it too. Even open, a board could never name its employer to the crawler.
 
 **How to spot it.** Any recruitingbypaycor.com address: find_site_boards tallies it as 'paycor'. Seen embedded as a script, \<script id="gnewtonjs" src="//recruitingbypaycor.com/career/iframe.action?clientId=\<32 hex>"> (aggregateIframe.action for a group's combined board), or linked straight to CareerHome.action?clientId=\<id>. The clientId is opaque and names nobody.
 
 **How it publishes.** Two server-rendered pages: CareerHome.action, one employer's board, and AggregateCareerHome.action, a group's combined board, both closed. No JSON or RSS feed was seen, and none was probed for on a host closed to every crawler.
 
-**robots.txt.** Measured 2026-11-19: recruitingbypaycor.com's robots.txt (26 bytes) is 'User-agent: \*' then 'Disallow: /', with no group for this crawler. ats.\_page refused Kahua's and Kuali's CareerHome before any page was asked, and the nightly crawl recorded the same refusal for CemSites that day.
+**robots.txt.** Measured 2026-11-19: recruitingbypaycor.com's robots.txt (26 bytes) is 'User-agent: \*' then 'Disallow: /', with no group for this crawler: it closes every address on the host to crawlers, and this crawler requests none of them. ats.\_page asked robots.txt and requested neither Kahua's nor Kuali's CareerHome, and the nightly crawl recorded robots.txt closing CemSites' board that day.
 
 **Where it names its employer.** States none the crawler may read: the board's own pages are closed and the clientId is an opaque id. No probe.
 
@@ -1354,7 +1354,7 @@ On file today: no company. The last sweep (2026-11-22): did not meet it.
 
 - Do not route around it: not through Paycor's pre-rebrand Newton host, not by guessing a feed path on the closed host, not by letting a browser run the gnewton script.
 - Until 2026-12-25 render_fetch.only_allowed asked robots.txt for documents only, so a headless render of such a careers page aborted the Paycor frame and still downloaded the gnewton script from the closed host (the research found it in passing). Since then (the owner: "comply with cloudflare") the browser asks robots.txt for every request it makes and aborts each one robots.txt closes, that script included.
-- What can be done instead: hand capture, and a posts_at ruling where a company points elsewhere.
+- What can be done instead: a posts_at ruling where a company points elsewhere; and a person may still capture a role by hand from a page robots.txt closes to crawlers (a reader, not a crawler: CLAUDE.md, 'The crawler honours robots.txt'), never from a site that refused the crawler.
 
 <!-- live -->
 
@@ -1366,13 +1366,13 @@ On file today: no company. The last sweep (2026-11-22): did not meet it.
 
 `ukg` · **skip** · no reader · no identity probe · measured 2026-11-19..2026-11-21
 
-**Why skip.** robots.txt closes the only listing by name on every UKG host measured: Disallow: \*/JobBoardView is longer than Allow: \*/JobBoard/, so the board page's own LoadSearchResults call is refused. What it leaves open carries no full list: the board page shows an employer-chosen 'featured' subset at most, and the posting pages are open but their ids come only from the closed listing. Calling it would be working around a refusal. A person can still capture roles by hand.
+**Why skip.** robots.txt closes the only listing by name on every UKG host measured: Disallow: \*/JobBoardView is longer than Allow: \*/JobBoard/, so the board page's own LoadSearchResults call is closed to crawlers, and this crawler does not make it. What it leaves open carries no full list: the board page shows an employer-chosen 'featured' subset at most, and the posting pages are open but their ids come only from the closed listing. Calling it would be working around robots.txt. A person may still capture a role by hand from a page robots.txt closes to crawlers (a reader, not a crawler: CLAUDE.md, 'The crawler honours robots.txt'), never from a site that refused the crawler.
 
 **How to spot it.** Any ultipro.com, ultipro.ca or ukg.net address: find_site_boards tallies it as 'ukg'. A board is the whole triple, https://\<host>/\<TENANT>/JobBoard/\<board uuid>/, the host being recruiting[N].ultipro.com, recruiting.ultipro.ca or \<alias>.rec.pro.ukg.net; one tenant can hold several boards (Roper's tenant holds Neptune's), so the tenant alone is never the board. discover_ats.MARKERS files recruiting[N].ultipro.com/\<TENANT> as type html: the tenant root, which robots.txt closes, and it misses .ultipro.ca and rec.pro.ukg.net.
 
 **How it publishes.** The listing is the board page's own background call, POST https://\<host>/\<TENANT>/JobBoard/\<uuid>/JobBoardView/LoadSearchResults (pageSize 50, paged by skip with a totalCount, per the page's markup; never called). The board page (437 KB to 3.5 MB) carries only a featured subset, filter facets and the tenant's job-title catalog; a posting page (OpportunityDetail?opportunityId=\<id>) is open and fully structured. No JSON-LD, RSS or sitemap.
 
-**robots.txt.** Measured 2026-11-19..21 on recruiting.ultipro.com, recruiting2.ultipro.com, recruiting.ultipro.ca and bellhowell.rec.pro.ukg.net: the same 144-character file, User-agent: \* / Disallow: / / Allow: \*/JobBoard/ / Disallow: \*/JobBoardView / Disallow: \*/JobBoard/\*/Styles / Disallow: \*/JobBoard/\*/AnonymousSessionCheck. The listing and its filter, count and typeahead calls are refused; the board page and OpportunityDetail are allowed; the tenant root is refused.
+**robots.txt.** Measured 2026-11-19..21 on recruiting.ultipro.com, recruiting2.ultipro.com, recruiting.ultipro.ca and bellhowell.rec.pro.ukg.net: the same 144-character file, User-agent: \* / Disallow: / / Allow: \*/JobBoard/ / Disallow: \*/JobBoardView / Disallow: \*/JobBoard/\*/Styles / Disallow: \*/JobBoard/\*/AnonymousSessionCheck. It closes the listing and its filter, count and typeahead calls to crawlers, and the tenant root; it allows the board page and OpportunityDetail. This crawler requests nothing it closes.
 
 **Where it names its employer.** Only the board's own title, jobBoard.Name on the board page, the same kind of field as Paylocity's ModuleTitle. It equalled the company's name on 2 of 7 boards (i3 Verticals, Bell and Howell); the others read like 'Honorlock Opportunities' and 'Neptune Careers'. There is no company field anywhere, and tenant aliases are codes. No probe.
 
@@ -1549,9 +1549,9 @@ On file today: no company. The last sweep (2026-11-22): did not meet it.
 
 **How to spot it.** A link to a company's LinkedIn jobs (linkedin.com/company/\<x>/jobs, or linkedin.com/jobs/): find_site_boards tallies it as 'linkedin', where a company posts instead of keeping a board of its own. A linkedin.com frame is never taken for a job platform (\_NOT_A_PLATFORM).
 
-**How it publishes.** Not read, by design: scraping it would breach LinkedIn's terms. A person captures a role with the extension, and posts_at records 'linkedin' (reach: capture).
+**How it publishes.** Not read, by design: scraping it would breach LinkedIn's terms. A person may capture a role with the extension (a page robots.txt closes to crawlers, never one from a site that refused the crawler), and posts_at records 'linkedin' (reach: capture).
 
-**robots.txt.** Refused: when the crawler began honouring robots.txt (2026-10-09), LinkedIn's robots.txt cost CORE Business Technologies 20 postings and Fortem Technologies 6.
+**robots.txt.** Closed to crawlers, and this crawler does not read what it closes: when the crawler began honouring robots.txt (2026-10-09), LinkedIn's robots.txt cost CORE Business Technologies 20 postings and Fortem Technologies 6.
 
 **Where it names its employer.** Not a board this repository reads or wires; there is no probe.
 
@@ -1603,15 +1603,15 @@ On file today: no company. The last sweep (2026-11-22): did not meet it.
 
 ### Wellfound (formerly AngelList Talent)
 
-`wellfound` · **seen** · no reader · no identity probe · measured unknown
+`wellfound` · **seen** · no reader · no identity probe · measured 2026-10-05..2026-12-23
 
 **How to spot it.** A link to wellfound.com/company/\<x>/jobs: find_site_boards tallies it as 'wellfound', where a company posts instead of keeping a board of its own.
 
-**How it publishes.** Not read: the whole domain sits behind a Cloudflare bot check that answers 403 to any fetcher (posts_at.py). Its company pages are per company, so a person opening one sees only that company's openings; posts_at records 'wellfound' (reach: capture).
+**How it publishes.** Per company: wellfound.com/company/\<slug>/jobs lists only that company's openings, and there is no Wellfound reader. The weekly link check asks the page posts_at holds (spout's, link_check.links_of): it answered HTTP 403 at every check from 2026-10-05 to 2026-11-04 and a page at every check from 2026-11-11 to 2026-12-23 (data/link_health.json lists only the links that did not read). posts_at records 'wellfound' (reach: capture). A 202, 401, 403 or 429 to the link check there again refuses the host at the desk (refusal_records.LINK_REFUSED_STATUSES), and the capture list then leaves the company out.
 
 **robots.txt.** Unknown: not measured.
 
-**Where it names its employer.** Not a board this repository reads or wires; there is no probe.
+**Where it names its employer.** There is no reader or probe for it. savi's html board, wired by the 2026-11-15 discovery sweep, is a Wellfound page: the page scan reads it like any page, and refresh reports a sales role it finds there as Unknown, 'board is another company's - not read' (refresh.\_someone_elses_site).
 
 **Quirks.**
 
