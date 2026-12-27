@@ -145505,9 +145505,29 @@ def check_a_challenge_is_never_read_as_content() -> int:
     known challenge page - raises a refusal from every sender (_get, _one,
     _post_json, Workday's _wd_send, Phenom's _ph_send), "HTTP <status>: <host>
     answered a challenge (...)", .refusal True, and refuses the host for the
-    run. FAILS if a cf-mitigated 200 is parsed as content."""
+    run. AND A CHALLENGE KNOWN BY ITS TITLE IN A CHARSET ITS ANSWER NAMES
+    (review round 15's verifier, 2026-12-27): no plain sender reads a title
+    (robots.challenge, narrow on purpose, leaves that to a browser), so each
+    of _CHARSET_TITLE_WALLS - "Just a moment" and a punctuation mark in GBK,
+    Shift_JIS or Big5 under a label Python's codec of that name read
+    otherwise or did not know - is refused where it is read, by a browser's
+    route (render_fetch._looked_at: aborted, why said), and each of
+    _CHARSET_TITLE_HONEST, the same labels over a title in the charset's own
+    script, is handed over. FAILS if a cf-mitigated 200 is parsed as content,
+    or one of those walls is handed over or one of those pages refused."""
     import ats
+    import render_fetch as rf
     errors = 0
+    for what, headers, body in _CHARSET_TITLE_WALLS + _CHARSET_TITLE_HONEST:
+        wall = (what, headers, body) in _CHARSET_TITLE_WALLS
+        answer = types.SimpleNamespace(status=200, headers=headers)
+        if rf.challenge_in(answer, body):
+            errors += fail(f"{what}: robots.challenge knows it by its body - the case shows nothing")
+        got, exc = _cfr_raised(lambda: rf._looked_at(True, answer, body))
+        no, act = got if got is not None else ("", ("raised",))
+        if exc is not None or bool(no) != wall or act[0] != ("abort" if wall else "fulfill"):
+            errors += fail(f"render_fetch._looked_at gave {what} {act[0]} ({no!r}, {exc!r}): "
+                           f"{'a challenge, aborted' if wall else 'an honest page, handed over'} was wanted")
     feed = json.dumps({"jobs": [{"title": "Account Executive"}], "total": 1})
     cf = {"cf-mitigated": "challenge", "Content-Type": "application/json"}
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
@@ -145657,6 +145677,42 @@ _ORDINARY_PROTECTED_PAGE = ("<html><head><title>Careers at Acme</title><script s
                             "\"/a1b2c3/init.js\"></script></head><body><h1>Open roles</h1>"
                             + "".join(f"<p>Role {i}: Account Executive, State and Local</p>" for i in range(2500))
                             + "</body></html>")
+
+
+def _charset_page(label: str, where: str, title: bytes) -> tuple:
+    """(headers, body) of an HTML page titled `title` whose meta tag or header (`where`) names it `label`."""
+    meta = f'<meta charset="{label}">'.encode() if where == "meta" else b""
+    return ({"content-type": "text/html" + (f"; charset={label}" if where == "header" else "")},
+            b"<!DOCTYPE html><html><head>" + meta + b"<title>" + title + b"</title></head><body><p>Checking.</p>"
+            b"</body></html>")
+
+
+# A CHALLENGE KNOWN BY ITS TITLE IN A CHARSET ITS ANSWER NAMES (review round 15's
+# verifier, 2026-12-27): "Just a moment" and a punctuation mark two bytes long,
+# the charset named by a label the Python codec of that name read otherwise
+# (gb2312, shift_jis) or did not know (x-sjis, windows-31j, cn-big5, x-gbk), in
+# any ASCII case - each page one an offline Chromium (151) titled "Just a
+# moment" and the mark that day, where a browser's route had handed it over -
+# and the same labels over a title in the charset's own script (NEC's circled
+# one among them), which Chromium titled so and the route hands over.
+_CHARSET_TITLE_WALLS = [
+    (f"a page whose {'meta tag' if where == 'meta' else 'header'} names it {label}, titled 'Just a moment' and "
+     f"{mark}", *_charset_page(label, where, b"Just a moment" + tail))
+    for label, where, tail, mark in (("GB2312", "meta", b"\xa8\x44", "U+2015"),
+                                     ("shift_jis", "header", b"\x87\x61", "U+3322"),
+                                     ("X-SJIS", "meta", b"\x81\x63", "an ellipsis"),
+                                     ("windows-31j", "header", b"\x81\x63", "an ellipsis"),
+                                     ("cn-big5", "meta", b"\xa1\x4b", "an ellipsis"),
+                                     ("x-gbk", "header", b"\xa8\x44", "U+2015"))]
+_CHARSET_TITLE_HONEST = [
+    (f"a page whose {'meta tag' if where == 'meta' else 'header'} names it {label}, titled in its own script",
+     *_charset_page(label, where, title.encode(codec)))
+    for label, where, codec, title in (("gb2312", "meta", "gbk", "\u62db\u8058\u4fe1\u606f - Careers"),
+                                       ("Shift_JIS", "meta", "cp932", "\u63a1\u7528\u60c5\u5831 - Careers"),
+                                       ("x-sjis", "meta", "cp932", "\u2460\u63a1\u7528 - Careers"),
+                                       ("windows-31j", "header", "cp932", "\u63a1\u7528\u60c5\u5831 - Careers"),
+                                       ("cn-big5", "meta", "big5", "\u5fb5\u624d - Careers"),
+                                       ("x-gbk", "header", "gbk", "\u62db\u8058 - Careers"))]
 
 
 def check_a_vendor_challenge_page_refuses_the_host_at_every_plain_door() -> int:
@@ -149555,7 +149611,8 @@ def check_a_documents_speculation_rules_never_reach_the_browser() -> int:
 
     FAILS if without_speculation_rules keeps a Speculation-Rules header (any
     case); leaves a rules script in an HTML body - its type in any case,
-    quoted or not, padded, spelt with character references, after a '/', with
+    quoted or not, padded, spelt with character references (one of 5,000
+    digits among them), after a '/', with
     other attributes about it, a <!-- <script> </script> --> inside it - or
     changes anything else of the body; leaves a rules type on a script in a
     comment, another tag's attribute value, a textarea or an unclosed script,
@@ -149593,6 +149650,9 @@ def check_a_documents_speculation_rules_never_reach_the_browser() -> int:
             (f"<SCRIPT async TYPE=' SpeculationRules\t'>{rules}</SCRIPT>b", "b"),
             (f'<script type="speculation&#x72;ules">{rules}</script>b', "b"),
             (f"<script/type=&#115;peculationrules>{rules}</script>b", "b"),
+            # (review round 15's verifier: a reference of 5,000 digits had raised out of html.unescape; leading
+            # zeros and 115 are an 's' - MEASURED 2026-12-27, an offline Chromium read the type so)
+            (f'<script type="&#{"0" * 4997}115;peculationrules">{rules}</script>b', "b"),
             (f'<script nonce=n type = "speculationrules">{rules}<!-- <script> </script> --></script>b', "b"),
             (f"<script data-x='<script type=module>' type=speculationrules>{rules}</script>b", "b"),
             (f"<style>p {{}}</style><title>t</title><script type=speculationrules>{rules}</script>b",
@@ -150934,14 +150994,42 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
     characters of whitespace the route does not collapse no match in well
     under a second.
 
+    AND SINCE REVIEW ROUND 15 (2026-12-27, its verifier; each wall below an
+    offline Chromium 151 titled as it says that day, where the route had
+    handed it over): a page titled "Just a moment" and a punctuation mark
+    under a label the Python codec of its name read otherwise or not at all
+    (_CHARSET_TITLE_WALLS), or "Just a moment" and bytes the Encoding
+    Standard's decoder reads as one U+FFFD where Python's read a lead byte
+    alone and its next as a letter, and UTF-8 reads a letter too (GB 18030's
+    four unmapped bytes, a Shift_JIS pair it does not map, an EUC-JP lead
+    and a byte past ASCII), Big5's 0x8862, GB 18030's 0xA3A0 (U+3000)
+    between "Attention Required! |" and "Cloudflare", ESC and ESC ( B under
+    ISO-2022-JP, two bytes past ASCII under x-user-defined, or a decimal
+    reference of 5,000 digits (html.unescape had raised ValueError out of
+    _looked_at; one of leading zeros is read by its value, as Chromium read
+    it: "J", or an entity's '<') - each a wall at every door as every kind;
+    the same labels over a title in the charset's own script, a page whose
+    script's type is such a reference, XHTML pages dense with entities of
+    their own DTD that name charsets (the verifier's four, which had run the
+    reading out or come near it), a page naming four charsets (past three
+    the reading had given up) and one naming five encodings are handed
+    over, each page of entities within half its budget; such a reference
+    anywhere raises nothing; a title's every '&' is charged six units more
+    than its characters; and the verifier's crafted bodies - an entity
+    whose value is 15,000 references to another or 12,000 '&amp;', '&lt;'
+    or '&#38;', used throughout the page or in an open title - end within
+    half a second, best of two (they had taken 1.2 to 1.8 s).
+
     FAILS if a challenge is fulfilled or not said, its host is left
     unrefused or asked again, a script's or a JSON answer's body is read,
     pass_through_async looks on the event loop, a challenge title is not
     known (or an ordinary one is taken for one), a title-only wall is
     handed over by any door as any kind of answer, a title the route's
-    bytes cut in its text is refused, an honest page is not handed over, a
-    reading that must run out does not, or CHALLENGE_TITLE is slow over a
-    padded title."""
+    bytes cut in its text is refused, an honest page is not handed over (or
+    a page of entities takes half its budget or more), a reading that must
+    run out does not, a long reference raises, a title's text or its '&'
+    are not charged, a crafted body takes half a second or more, or
+    CHALLENGE_TITLE is slow over a padded title."""
     import asyncio
     import ats
     import render_fetch as rf
@@ -151148,6 +151236,32 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
          xdoc(f"<title>{jm}</title>").decode().encode("utf-16-le")),
         ("a UTF-16BE XHTML page with no byte-order mark", xhtml,
          xdoc(f"<title>{jm}</title>").decode().encode("utf-16-be")),
+        # (review round 15's verifier: by the Encoding Standard's labels, read as its decoders read them -
+        # the labels the Python codec of the same name read otherwise or did not know, and bytes Python's
+        # decoders read as a lead byte alone and its next as a letter, or as another character; and a decimal
+        # reference html.unescape raised on: each page an offline Chromium 151 titled as it says that day)
+        *_CHARSET_TITLE_WALLS,
+        *[(f"a page whose meta tag names it {label}, titled {said}", *_charset_page(label, "meta", title))
+          for label, title, said in (
+              ("gbk", b"Just a moment\x84\x31\xa5\x30", "'Just a moment' and four bytes GB 18030 does not map"),
+              ("shift_jis", b"Just a moment\xea\xa6\x84", "'Just a moment', a pair Shift_JIS does not map and a "
+                                                         "lead byte (U+FFFD twice; UTF-8's U+A984, a letter)"),
+              ("euc-jp", b"Just a moment\xc3\x8e\xa6", "'Just a moment', a lead byte, a byte past ASCII and a lead "
+                                                       "byte (U+FFFD twice; UTF-8's a letter and U+FFFD)"),
+              ("big5", b"Just a moment\x88\x62", "'Just a moment' and 0x8862 (U+0093 and U+FFFD)"),
+              ("gbk", b"Attention Required! |\xa3\xa0Cloudflare", "'Attention Required! |', 0xA3A0 (U+3000) and "
+                                                                 "'Cloudflare'"))],
+        ("a page whose header names it iso-2022-jp, titled 'Just a moment', ESC and ESC ( B",
+         *_charset_page("iso-2022-jp", "header", b"Just a moment\x1b\x1b(B")),
+        ("a page whose header names it x-user-defined, titled 'Just a moment' and two bytes past ASCII",
+         *_charset_page("x-user-defined", "header", b"Just a moment\xc3\xa9")),
+        ("a page titled 'Just a moment' and a decimal reference of 5,000 digits (U+FFFD)", html,
+         doc("<title>Just a moment&#" + "9" * 5000 + ";</title>").encode()),
+        ("a page titled by a decimal reference of 5,000 digits - leading zeros, then 74, 'J' - and 'ust a moment'",
+         html, doc("<title>&#" + "0" * 4998 + "74;ust a moment</title>").encode()),
+        ("an XHTML page titled by an entity whose '<' are decimal references of 5,000 digits, leading zeros", xhtml,
+         xdoc("&t;", '<!DOCTYPE html [<!ENTITY t "&#' + "0" * 4998 + "60;title>Just a moment...&#" + "0" * 4998
+              + '60;/title>">]>')),
         # (and a title the route's bytes cut after a node in it: a bare '&' after the node stops Chromium's
         # parse with the title as it stood there, within those bytes or past them - and past them the bytes
         # are a page's with no '&', whose title is the whole, so they are refused too: the strict direction)
@@ -151223,17 +151337,86 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
               ("an ordinary UTF-16BE XHTML page with no byte-order mark", xhtml,
                xdoc("<title>Careers at Acme</title>").decode().encode("utf-16-be")),
               ("an XHTML page whose title holds an element", xhtml, xdoc("<title>Careers <b>at</b> Acme</title>"))]
+    # (review round 15's verifier, 2026-12-27: the same labels over a title in the charset's own script, as an
+    # offline Chromium 151 titled each that day; a reference html.unescape had raised on, in a script's type;
+    # and its honest XHTML pages dense with entities of their own DTD that name charsets - each use of an
+    # entity had been read as an input of its own, about 100 units a reading, so these ran the reading out or
+    # came near it - and its page naming four charsets, past the three the reading had read before it gave
+    # up, rebuilt from its evidence: each handed over, each page of entities within half its budget, below)
+    honest += [*_CHARSET_TITLE_HONEST,
+               ("a page whose meta tag names it euc-jp, titled in its own script",
+                *_charset_page("euc-jp", "meta", "\u63a1\u7528 - Careers".encode("euc_jp"))),
+               ("a page whose meta tag names it euc-kr, titled in its own script",
+                *_charset_page("euc-kr", "meta", "\ucc44\uc6a9 - Careers".encode("cp949"))),
+               ("a page whose script's type is a decimal reference of 5,000 digits", html,
+                doc('<script type="&#' + "9" * 5000 + ';">x</script><title>Careers at Acme</title>').encode())]
+
+    def padded(head: str, row: str, tail: str, size: int, enc: str = "latin-1", drop: int = 0) -> bytes:
+        """head, rows and tail, newlines before the tail making it `size` bytes (`drop` rows fewer than fit)."""
+        hb, rb, tb = head.encode(enc), row.encode(enc), tail.encode(enc)
+        page = hb + rb * ((size - len(hb) - len(tb)) // len(rb) - drop)
+        return page + b"\n" * (size - len(page) - len(tb)) + tb
+    nbsp_head = ('<?xml version="1.0"?><!DOCTYPE html [<!ENTITY nbsp "&#160;">]><html '
+                 'xmlns="http://www.w3.org/1999/xhtml"><head><title>Carri\u00e8res</title></head><body>')
+    strict_head = (
+        '<?xml version="1.0" encoding="windows-1252"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" '
+        '"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd" [\n<!ENTITY nbsp "&#160;">\n<!ENTITY copy "&#169;">\n'
+        '<!ENTITY mdash "&#8212;">\n<!ENTITY hellip "&#8230;">\n<!ENTITY reg "&#174;">\n'
+        '<!ENTITY trade "&#8482;">\n<!ENTITY company "Acme Corporation">\n]>\n'
+        '<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">\n<head>\n'
+        '<meta http-equiv="Content-Type" content="text/html; charset=windows-1252" />\n'
+        '<title>Careers at &company; &mdash; Open Roles</title>\n</head>\n<body>\n'
+        '<h1>\u201cJoin &company;\u201d</h1>\n<p>&copy; 2026 &company;&reg;. All jobs&hellip;</p>\n'
+        '<table summary="Open roles">\n')
+    latin = {"content-type": "application/xhtml+xml; charset=iso-8859-1"}
+    dense = [("an XHTML page of rows of eight &nbsp; and a word, iso-8859-1 named (65,028 bytes)", latin,
+              padded(nbsp_head, "<p>" + "&nbsp;" * 8 + "Item</p>", "</body></html>", 65028)),
+             ("an XHTML page of one paragraph of &nbsp;, iso-8859-1 named (65,028 bytes)", latin,
+              padded(nbsp_head + "<p>", "&nbsp;", "</p></body></html>", 65028)),
+             ("an XHTML page of paragraphs each one &nbsp;, iso-8859-1 named (65,028 bytes)", latin,
+              padded(nbsp_head, "<p>&nbsp;</p>\n", "</body></html>", 65028)),
+             ("an XHTML page of table cells each one &nbsp;, iso-8859-1 named (65,028 bytes)", latin,
+              padded(nbsp_head + "<table><tr>", "<td>&nbsp;</td>", "</tr></table></body></html>", 65028)),
+             *[(f"an XHTML 1.0 Strict page of a table of {k} &nbsp; a cell and other entities, three charsets "
+                f"named (65,150 bytes)", latin,
+                padded(strict_head, f"<tr><td>{nb}</td><td>Sales&trade;</td><td>{nb}</td><td>{nb}</td><td>{nb}</td>"
+                                    f"<td>{nb}</td><td>TX&mdash;\u201cRem\u201d</td></tr>\n",
+                       "</table>\n<p>&copy; &company;</p>\n</body>\n</html>\n", 65150, "cp1252", drop=1))
+               for k, nb in ((1, "&nbsp;"), (2, "&nbsp;&nbsp;"))]]
+    four = padded('<?xml version="1.0" encoding="us-ascii"?>\n<!DOCTYPE html>\n<html><head>'
+                  '<meta charset="windows-1252"><meta http-equiv="Content-Type" content="text/html; charset=iso-8859-15">'
+                  '<title>Carri\u00e8res chez Acme</title></head><body>\n',
+                  "<p>Envoyez votre r\u00e9sum\u00e9: un m\u00e9tier \u00e0 l'\u00e9cole, \u00e8re nouvelle.</p>\n",
+                  "</body></html>", 30331, "cp1252")
+    five = padded('<!DOCTYPE html>\n<html><head><meta charset="iso-8859-2"><meta http-equiv="Content-Type" '
+                  'content="text/html; charset=koi8-r"><meta charset="windows-1251"><meta charset="ISO-8859-7">'
+                  '<title>Carri\u00e8res chez Acme</title></head><body>\n',
+                  "<p>Envoyez votre r\u00e9sum\u00e9: un m\u00e9tier \u00e0 l'\u00e9cole, \u00e8re nouvelle.</p>\n",
+                  "</body></html>", 30331, "cp1252")
+    # (four charsets, by the Standard's labels two encodings - and five encodings, each reading its bytes
+    # otherwise: an offline Chromium 151 titled it "Carri\u00e8res chez Acme", by its header's, that day)
+    honest += dense + [("an HTML page that names four charsets (30,331 bytes)",
+                        {"content-type": "text/html; charset=ISO-8859-1"}, four),
+                       ("an HTML page that names five charsets, five encodings (30,331 bytes)",
+                        {"content-type": "text/html; charset=windows-1252"}, five)]
+    if [len(body) for _, _, body in dense] + [len(four), len(five)] != [65028] * 4 + [65150] * 2 + [30331] * 2 \
+            or sum(body.count(b"&") - body.count(b"&#") for _, _, body in dense[4:5]) != 3495:
+        errors += fail("fixture: the round-15 verifier's pages are not the sizes its evidence gives (65,028, "
+                       "65,150 with 3,495 entity uses, and 30,331 bytes)")
     if len(literals) != 59996:
         errors += fail(f"fixture: the 40-literal page is {len(literals)} bytes, not 59,996")
     # (and the two costs that keep an honest page inside its budget, pinned where they are spent: each
     # character a title's text decodes is charged, and a scan looks for a CDATA section once, not once a
     # title - without the second the page above ran the reading out and was aborted unread)
+    # (review round 15: and each '&' in it six units more - html.unescape reads each in Python, so a title of '&a'
+    # read in each of the 35 encodings a page named had taken 160 ms charged a unit a character)
     w = rf._Work(0)
     before = w.left
     rf._title_text("<title>" + "a&amp;" * 500 + "</title>", 7, "title", False, False, w)
-    if before - w.left < 3000:
-        errors += fail(f"render_fetch._title_text charged {before - w.left} units for a 3,000-character title: "
-                       f"what it decodes (html.unescape) is not charged to the reading's budget")
+    if before - w.left < 3000 + 500 * 6:
+        errors += fail(f"render_fetch._title_text charged {before - w.left} units for a 3,000-character title of 500 "
+                       f"'&': what it decodes (_unescape), each character and six units an '&', is not charged to "
+                       f"the reading's budget")
     seeks, keep_find = [], rf._find
 
     def counted_find(text, what, i, work):
@@ -151285,6 +151468,58 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
     if len(budgets) != 1:
         errors += fail(f"render_fetch.title_challenge_in gave the views of one answer {len(budgets)} budgets: one "
                        f"for them all, or the views multiply its cost")
+    # (review round 15's verifier: an entity that is text alone is added where it is used, at a pass's cost,
+    # so the pages of entities above read well within the one budget, every view of them together - each had
+    # run it out or come near: shares 100%, 100%, 85%, 80% and 100% of it at the time, 31 to 39% since)
+    rf._Work = Counted
+    try:
+        for what, headers, body in dense:
+            del budgets[:]
+            got, exc = _cfr_raised(lambda: rf.title_challenge_in(types.SimpleNamespace(status=200, headers=headers),
+                                                                  body))
+            first = rf.WORK_FLOOR + rf.WORK_PER_CHAR * min(len(body), sniff)
+            spent = (first - budgets[0].left) / first if budgets else 1.0
+            if exc is not None or got or spent >= 0.5:
+                errors += fail(f"render_fetch.title_challenge_in spent {spent:.0%} of its budget on {what} "
+                               f"({got!r}, {exc!r}): an honest page, read within half of it")
+    finally:
+        rf._Work = keep_work
+    # (review round 15's verifier: each entity's references to the others are found once, at its declaration -
+    # they had been looked for again at each use, every '&name;' in its value passed in Python, so these took
+    # 1.2 to 1.8 s; they end in about 10 to 20 ms now, the one whose uses fill an open title in about 90: half
+    # a second is five times that)
+    for value, where in (("&a;" * 15000, "<head><p>"), ("&amp;" * 12000, "<head><p>"), ("&lt;" * 12000, "<head><p>"),
+                         ("&#38;" * 12000, "<head><p>"), ("&a;" * 5000, "<head><title>")):
+        head = (f'<?xml version="1.0"?><!DOCTYPE html [<!ENTITY b "{value}">]>'
+                f'<html xmlns="http://www.w3.org/1999/xhtml">{where}')
+        crafted = (head + "&b;" * ((65535 - len(head)) // 3)).encode()
+        took, got, exc = 9.0, None, None
+        for _ in range(2):                         # (best of two, as the speculation-rules timing is)
+            began = time.perf_counter()
+            got, exc = _cfr_raised(lambda: rf._looked_at(True, types.SimpleNamespace(status=200, headers=xhtml),
+                                                         crafted))
+            took = min(took, time.perf_counter() - began)
+        if exc is not None or took >= 0.5 or got[0]:
+            errors += fail(f"render_fetch._looked_at took {took:.2f} s (best of two) over an entity of "
+                           f"{value[:5]!r}... used throughout {where!r} ({got!r}, {exc!r}): within half a second, "
+                           f"no challenge said")
+    # (review round 15's verifier: a decimal reference of 4,300 digits or more - int()'s limit - had raised
+    # ValueError out of html.unescape and _looked_at; it reads as U+FFFD wherever a reference is decoded)
+    for big in ("&#" + "9" * 5000 + ";", "&#" + "0" * 4998 + "65;"):
+        for what, headers, body in (
+                ("an HTML title", html, doc(f"<title>{big}</title>")),
+                ("a script's type", html, doc(f'<script type="{big}">x</script>')),
+                ("an XHTML title", xhtml, xdoc(f"<title>{big}</title>").decode()),
+                ("an XHTML title, by an entity of its DTD", xhtml,
+                 xdoc("<title>&e;</title>", f'<!DOCTYPE html [<!ENTITY e "&#38;{big[1:]}">]>').decode()),
+                ("an XHTML title, by an entity whose value holds it", xhtml,
+                 xdoc("<title>&e;</title>", f'<!DOCTYPE html [<!ENTITY e "{big}">]>').decode()),
+                ("an XHTML script's type", xhtml, xdoc(f'<script type="{big}">x</script>').decode())):
+            got, exc = _cfr_raised(lambda: rf._looked_at(True, types.SimpleNamespace(status=200, headers=headers),
+                                                         body.encode()))
+            if exc is not None:
+                errors += fail(f"render_fetch._looked_at raised {exc!r} over a decimal reference of 5,000 digits "
+                               f"({big[:4]}...) in {what}: read by its value, U+FFFD past U+10FFFF")
     for what, headers, body in unread + honest:
         if len(body) > 65536:
             errors += fail(f"fixture: {what} is {len(body)} bytes, past the route's 64 KB")
