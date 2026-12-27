@@ -19,9 +19,12 @@ which is what the suggestion box already did and is still the right floor.
 
 IT PROPOSES. IT NEVER WRITES. Every proposal names an EXISTING action and the
 exact body to send it, and the person clicks to accept. Nothing here is a new
-door into companies.json: set-board still verifies, save-website still probes,
-patch still validates, and a proposal for an action outside ACCEPTABLE is
-refused by the endpoint rather than run. That separation is the whole safety
+door into companies.json: set-board still takes only a known board type,
+refuses a Workable account number and asks the desk's refusal rule of the
+company and the board before it writes (it reads no board itself, so a ref is
+not verified there; review round 10), save-website still probes, patch still
+validates, and a proposal for an action outside ACCEPTABLE is refused by the
+endpoint rather than run. That separation is the whole safety
 story - the parser can be wrong, and the worst it can do is offer.
 
 read() is pure and takes no network, so every phrasing is a unit test.
