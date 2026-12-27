@@ -27753,10 +27753,26 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
     name too long for UTS 46, is refused; or if an agent's location is
     refused in any words but desk_refused_location's own for its reason
     (a location refused in a founding year's words passed), or a year in a
-    location's."""
+    location's.
+
+    REVIEW ROUND 14 (its verifiers: the two doors asked different lists).
+    FAILS too if a source that is a host outside ASCII typed on its own,
+    its xn-- form refused (zf-stra\u00dfe.com, with or without a path), is
+    kept at the belt's Founded editor - desk_source_addresses reads it as
+    https://e.com, so the source itself is asked where it reads as an
+    address (admin.desk_typed_addresses) - or kept as an agent's quote url;
+    if an address whose host will not encode, though desk_source_addresses
+    cuts it to hosts that do - "https://acme'.com/about",
+    "https://ac me.com/about", "https://acme(x).com/about" - or a search
+    whose query names a host too long for UTS 46, is kept or not said as
+    DESK_UNPLAIN at either door (round 13's hold of the url's own host
+    alone keeps the last); if free words ("their about page", "G2",
+    "Crunchbase") read as any address, or are not kept as a source; or if
+    a quote's url that reads as no address is kept."""
     import http.server
     import urllib.error
     import urllib.request
+    import idna
     import admin as _admin
     import agents
     import page_belt as pb
@@ -27791,9 +27807,17 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
     if not blocked_source:
         return fail("data/blocked_sources.json logs no source blocked: this check has no blocked source to read "
                     "a founding year at")
+    # (review round 14: and a host outside ASCII, refused in its xn-- form as the crawler keeps one -
+    # refusal_key reads both spellings as that form)
+    strasse = "zf-stra\u00dfe.com"
+    ace = idna.encode(strasse, uts46=True).decode("ascii")
+    if not ace.startswith("xn--") or ats.refusal_key(f"https://{strasse}/") != ace:
+        return fail(f"ats.refusal_key reads https://{strasse}/ as {ats.refusal_key(f'https://{strasse}/')!r}: "
+                    f"this check refuses that host by its xn-- form, {ace!r}")
+    refused_keys = {"zf-process.com", ace}
     keep = (ats.refused_host, _admin._mac_workday_paused, agents.STORE)
     try:
-        ats.refused_host = lambda u: ("HTTP 403 (selftest)" if ats.refusal_key(u) == "zf-process.com"
+        ats.refused_host = lambda u: ("HTTP 403 (selftest)" if ats.refusal_key(u) in refused_keys
                                       else keep[0](u))
         _admin._mac_workday_paused = lambda: True          # (the owner's pause, whatever the switch says today)
         with _sandbox_admin(files) as tmp:
@@ -27869,6 +27893,14 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
                         ("the page belt's Founded editor, read at a refused host typed with no scheme",
                          lambda: pb.act_founded({"id": "zf-clean", "year": "2004", "by": "owner",
                                                  "source": "their about page (zf-process.com/about)"})),
+                        # (review round 14's verifier: a refused host outside ASCII typed on its own was
+                        # read as https://e.com, the run after its sharp s, and the year kept - the source
+                        # itself is asked where it reads as an address, as a nothing note's text is. 2003, a
+                        # year no later case sends: one kept would turn the patches below into no change)
+                        *((f"the page belt's Founded editor, read at the refused host outside ASCII as {src!r}",
+                           lambda src=src: pb.act_founded({"id": "zf-clean", "year": "2003", "by": "owner",
+                                                           "source": src}))
+                          for src in (strasse, f"{strasse}/about", f"https://{strasse}/about")),
                         ("the page belt's Founded editor, for a company whose own website refused",
                          lambda: pb.act_founded({"id": "zf-linkcheck", "year": "2004", "by": "owner",
                                                  "source": "LinkedIn"})),
@@ -27942,14 +27974,21 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
                     if not _admin.desk_refusal(None, [spelt]):
                         errors += fail(f"the desk's refusal rule let {spelt!r} through: a browser opens it "
                                        f"at zf-process.com, which refused the crawler")
-                # (and free words name no address: nothing is asked of them)
-                for words in ("LinkedIn", "their LinkedIn page", "Crunchbase", "the 2019 annual report"):
-                    if _admin.desk_source_addresses(words):
+                # (and free words name no address: nothing is asked of them - read as the doors read a
+                # source since review round 14, the words themselves included)
+                for words in ("LinkedIn", "their LinkedIn page", "Crunchbase", "the 2019 annual report",
+                              "their about page", "G2"):
+                    if _admin.desk_source_addresses(words) or _admin.desk_typed_addresses(words):
                         errors += fail(f"the source {words!r} names no web address, but was read as "
-                                       f"{_admin.desk_source_addresses(words)}")
+                                       f"{_admin.desk_typed_addresses(words)}")
                 # (review round 10: a host named that will not take its UTS 46 form is refused, as an
-                # address not written plainly - never kept, never called a refusal)
-                for spelt in ("https://zf_clean.example.com/about", "https://" + "z" * 64 + ".example.com/about"):
+                # address not written plainly - never kept, never called a refusal. Review round 14's
+                # verifiers: so is one desk_source_addresses cuts, at a quote, a space or a bracket, to
+                # hosts that encode - the source itself is asked - and a search whose query names a label
+                # too long for UTS 46, which desk_refusal reads as plain)
+                for spelt in ("https://zf_clean.example.com/about", "https://" + "z" * 64 + ".example.com/about",
+                              "https://acme'.com/about", "https://ac me.com/about", "https://acme(x).com/about",
+                              "https://www.google.com/search?q=" + "a" * 70 + ".com"):
                     before = on_disk()
                     r = _admin.act_set_founded({"id": "zf-clean", "year": "2004", "source": spelt})
                     if not r.get("refused") or _admin.DESK_UNPLAIN not in (r.get("error") or "") \
@@ -28041,6 +28080,13 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
                     if r.get("error") or year("zf-clean2")[0] != 1990 + n:
                         errors += fail(f"a clean year read at {src!r} was refused: {r} - a host-like run in a "
                                        f"path or a fragment that names no refused host holds nothing")
+                # (review round 14: free words are kept as a source at the belt's Founded editor - the source
+                # itself is asked only where it reads as an address)
+                for n, src in enumerate(("their about page", "G2", "Crunchbase")):
+                    r = pb.act_founded({"id": "zf-clean2", "year": str(1980 + n), "by": "owner", "source": src})
+                    if r.get("error") or year("zf-clean2") != (1980 + n, src):
+                        errors += fail(f"the page belt's Founded editor refused a clean year read in {src!r}: {r}, "
+                                       f"{year('zf-clean2')} - free words name no address, and are kept")
                 # 6. AN AGENT'S FOUNDING YEAR OR LOCATION, ACCEPTED (review round 11): a company's page and
                 # the Proposals tab accept one through /api/proposal-ruling (admin.act_proposal_ruling ->
                 # proposal_rulings.rule -> _accept_fact), which kept a year read at a blocked source, and
@@ -28091,12 +28137,33 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
                     ("a location read in a search for the refused host", "fact:location:zf-clean2:searched",
                      fact("zf-clean2", "location", "Austin, TX", "https://www.google.com/search?q=zf-process.com"),
                      _admin.DESK_SKIPPED),
-                    # (review round 13's verifiers: a host that will not encode named in the url's query,
-                    # held as the Founded editor holds it - pinned, desk_refusal holds it too)
+                    # (review round 13's verifiers: a host that will not encode named in the url's query is
+                    # held, as the Founded editor holds it. The xn--zz one does not pin that hold: "xn--"
+                    # takes the address off desk_refusal's ASCII fast path, and desk_refusal holds it as not
+                    # written plainly as well. The 70-letter label does (review round 14's verifier): too
+                    # long for UTS 46 and plain to desk_refusal, it is held only by the hold over the hosts
+                    # the query names - round 13's hold, of the url's own host alone, kept it)
                     ("a year read in a search whose query names a host that will not encode",
                      "fact:year_founded:zf-clean2:unplain-query",
                      fact("zf-clean2", "year_founded", 1994, "https://www.google.com/search?q=xn--zz.example"),
-                     _admin.DESK_UNPLAIN))
+                     _admin.DESK_UNPLAIN),
+                    ("a year read in a search whose query names a label too long for UTS 46",
+                     "fact:year_founded:zf-clean2:unplain-long",
+                     fact("zf-clean2", "year_founded", 1993, "https://www.google.com/search?q=" + "a" * 70 + ".com"),
+                     _admin.DESK_UNPLAIN),
+                    # (review round 14's verifiers: the two doors ask alike - an address whose host will not
+                    # encode, though desk_source_addresses cuts it to hosts that do; the refused host outside
+                    # ASCII typed on its own - and a quote's url that reads as no address is held as not
+                    # written plainly, where the Founded editor keeps such words as a source)
+                    *((f"a year read at {u!r}, a host that will not encode", f"fact:year_founded:zf-clean2:cut-{n}",
+                       fact("zf-clean2", "year_founded", 1990 + n, u), _admin.DESK_UNPLAIN)
+                      for n, u in enumerate(("https://acme'.com/about", "https://ac me.com/about",
+                                             "https://acme(x).com/about"))),
+                    ("a year quoted at the refused host outside ASCII, typed on its own",
+                     "fact:year_founded:zf-clean2:strasse", fact("zf-clean2", "year_founded", 1989, strasse),
+                     _admin.DESK_SKIPPED),
+                    ("a year whose quote url reads as no address", "fact:year_founded:zf-clean2:words",
+                     fact("zf-clean2", "year_founded", 1988, f"read it at {strasse}"), _admin.DESK_UNPLAIN))
                 clean_facts = (("fact:year_founded:zf-clean2", fact("zf-clean2", "year_founded", 2001,
                                                                     "https://zf-clean2.com/about")),
                                ("fact:location:zf-clean2", fact("zf-clean2", "location", "Austin, TX",

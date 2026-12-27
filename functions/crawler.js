@@ -125,15 +125,19 @@
  *     or with a source giving an address on one, is not kept
  *     (admin.act_set_founded, act_patch - the company asked as on file and
  *     as patched - page_belt.act_founded: own=True, and
- *     desk_source_addresses reads the addresses in the typed source, the
- *     hosts its query names included - free words such as "G2" give none -
- *     which only the belt's Founded editor sends; the Founding year tab and
- *     the company view take none, so a year typed there is asked of the
- *     company's own addresses alone), nor is an agent's founding year or
- *     location accepted at the desk for a company held or quoted from one
- *     (proposal_rulings._accept_fact, through admin.act_proposal_ruling:
- *     own=True, the quote's url asked, DESK_UNPLAIN_WHY where its host will
- *     not encode), and the Founding year tab
+ *     admin.desk_typed_addresses reads the typed source - the source itself
+ *     where it reads as an address, and the addresses desk_source_addresses
+ *     finds in it, the hosts its query names included; free words such as
+ *     "G2" give none - which only the belt's Founded editor sends; the
+ *     Founding year tab and the company view take none, so a year typed
+ *     there is asked of the company's own addresses alone), nor is an
+ *     agent's founding year or location accepted at the desk for a company
+ *     held or quoted from one (proposal_rulings._accept_fact, through
+ *     admin.act_proposal_ruling: the quote's url asked as the Founded
+ *     editor's source is, one hold, admin.desk_source_refusal, and held as
+ *     not written plainly where it reads as no address; at both,
+ *     DESK_UNPLAIN_WHY where a host it names will not encode), and the
+ *     Founding year tab
  *     lists no held company (admin.founded_split, QUEUES['founded']); the
  *     page belt links no news item from one (page_belt.news_box), and no
  *     board that is on one, refused the last GitHub run or belongs to a

@@ -1169,7 +1169,9 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     no host are applied, review round 12), a founding year
     (`act_set_founded`, `act_patch` - which asks the company as it is on file
     and as patched, review round 11 - and the belt's Founded editor; the
-    typed source read by `desk_source_addresses`, odd spellings a browser
+    typed source read as a nothing note's text is, `admin.desk_typed_addresses`
+    since review round 14 - the source itself where it reads as an address,
+    and the addresses `desk_source_addresses` finds in it, odd spellings a browser
     opens, percent-encoded hosts and the hosts each address's query, path
     and fragment name included - a year read on a copy whose address names
     a refused site (an archived or cached copy, a search for it) is asked of
@@ -1179,10 +1181,13 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     year tab (`founded_split`), an agent's founding year or location
     accepted at the desk (`proposal_rulings._accept_fact`, through
     `admin.act_proposal_ruling`, review round 11: the company with
-    `own=True`, the quote's url and, since review round 12, every host its
-    query, path and fragment name (`desk_source_addresses`), as the belt's
-    Founded editor asks a source; `DESK_UNPLAIN_WHY` where that url's host
-    will not encode; nothing written, the proposal left pending), and the
+    `own=True` and the quote's url, read as the belt's Founded editor reads
+    a source - since review round 14 the two ask one hold,
+    `admin.desk_source_refusal`, `DESK_UNPLAIN_WHY` where a host the source
+    itself, its addresses or their queries name will not encode; only the
+    Founded editor caps its source's length, and only the quote's url is
+    held as not written plainly where it reads as no address; nothing
+    written, the proposal left pending), and the
     page belt's news and jobs boxes all ask the refusal rule. EVERY ADDRESS
     THE DESK ASKS OF IS READ AS A BROWSER READS IT (`admin._desk_reading`,
     review rounds 10 and 11): tab, LF and CR taken out and C0 controls and
