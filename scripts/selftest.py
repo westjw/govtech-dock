@@ -100255,9 +100255,11 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     fact come from "web search results and press coverage on other sites",
     which no script reads, so the session read them with its own tools - no
     robots.txt asked, no refusal honoured. A command may name web search,
-    WebSearch, WebFetch, press coverage or other sites only in a sentence
-    that forbids them ("never" before them); a page it needs is read with
-    scripts/read_page.py, which reads through ats._page."""
+    WebSearch, WebFetch, press coverage or other sites only in a clause a
+    "never" opens (within 90 characters before the words, with no ";" or
+    ", and" between: "never open any site ... with WebFetch", "and never use
+    WebSearch"); a page it needs is read with scripts/read_page.py, which
+    reads through ats._page."""
     errors = 0
     folder = ROOT / ".claude" / "commands"
     cmds = sorted(folder.glob("*.md")) if folder.is_dir() else []
@@ -100278,7 +100280,9 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
                            f"robots.txt, the ledger and the crawler's User-Agent")
         for sentence in re.split(r"(?<=[.!?])\s+", flat):
             for m in elsewhere.finditer(sentence):
-                if not re.search(r"\bnever\b", sentence[:m.start()], re.I):
+                before = sentence[max(0, m.start() - 90):m.start()]
+                k = before.lower().rfind("never")
+                if k < 0 or re.search(r";|, and ", before[k:]):
                     errors += fail(f".claude/commands/{f.name} sends a session to {m.group(0)!r} "
                                    f"({sentence[:120]!r}): read with its own tools, no robots.txt is asked and no "
                                    f"refusal honoured - a page is read with scripts/read_page.py or not at all")
