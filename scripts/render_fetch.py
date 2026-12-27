@@ -83,9 +83,11 @@ def browser_env(env=None) -> dict:
 # (route.fulfill), or the request is aborted. So the browser's own network
 # stack never needs the network. Yet Chromium sends some requests itself,
 # round the route, where no rule sees them: a speculation-rules prefetch or
-# prerender, WebRTC, and whatever else a page finds that the init scripts
-# (NO_WORKERS, NO_SPECULATION, NO_UNROUTED) and pass_through's stripping of a
-# document's rules do not stop. So every browser this repository launches is
+# prerender, WebRTC, a beacon or keepalive fetch a page sends as it is closed
+# or left, and whatever else a page finds that the init scripts (NO_WORKERS,
+# NO_SPECULATION, NO_UNROUTED) and pass_through's stripping of a document's
+# rules do not stop (NOT COVERED, above NO_SPECULATION: the roads measured,
+# not every road there is). So every browser this repository launches is
 # given launch_args():
 #   --proxy-server=http://127.0.0.1:<port> - every request the browser sends
 #     itself goes to a proxy that is not there: a loopback port this process
@@ -119,10 +121,24 @@ def browser_env(env=None) -> dict:
 # with no switches, 5 packets with the proxy alone, nothing with both; and a
 # real route.fetch to a server on this machine (a page, its script, a
 # fetch(), an image, a 302, cookies) worked the same with and without them.
+# That run's javascript: page was one of the nine that sent nothing, even
+# with no switches: it was built wrong (a literal end tag ended the page's
+# own script, so it never went to its javascript: address), so that run
+# measured nothing of that road (review round 8). MEASURED AGAIN that day,
+# the same way but with the crawler's init scripts on and the pages built
+# right: the javascript: page (rules in an open, and in a closed,
+# declarative shadow root of the page a javascript: address makes in the
+# page's own top-level window, every end tag split) sent 6 connections each
+# with no switches, and none with these; so did each other road NOT COVERED
+# lists (6 connections each; a beacon and a keepalive fetch sent as a page
+# is closed, or left for the next address, 6 each way); and with the proxy
+# at a port that refuses at once, as on Linux, nothing was heard either
+# (ERR_PROXY_CONNECTION_FAILED).
 # (No --disable-features here: Playwright passes one of its own, which a
 # second would replace.) selftest:
 # check_every_browser_we_launch_can_reach_no_site_by_itself reads every launch
-# for it, check_a_real_browser_we_launch_reaches_no_site_by_itself runs it.
+# for it; check_a_real_browser_we_launch_reaches_no_site_by_itself runs it,
+# by the roads its docstring names, against a control launched without it.
 DEAD_PROXY_HOST = "127.0.0.1"
 _DEAD_PROXY: list = []                             # the one socket, held for the process's life
 _DEAD_PROXY_LOCK = threading.Lock()
@@ -861,8 +877,11 @@ def _named(text: str, p: int, name: str) -> bool:
 # to the end at every comment) 6.4 s at 680 KB - so one page could hold a
 # crawl for hours. Now:
 #   - a '-->' or '--!>' found (or not found) is looked for again only once
-#     the reading has passed it (_script_close, _rules_blocks): the second
-#     and third shapes read in 0.06 s and 0.1 s, cleaned;
+#     the reading has passed it: '-->' in a script's escapes (_script_close)
+#     and both of a comment's endings (_rules_blocks; its '-->' since review
+#     round 8, when comments that all end '--!>', with no '-->' after them,
+#     were refused: 100 KB of them in 0.13 to 0.17 s, now cleaned in 0.02
+#     s): the second and third shapes read in 0.06 s and 0.1 s, cleaned;
 #   - and the whole reading of a document (_quiet_in_place, _rules_blocks,
 #     _script_close, _tag_attrs, the other readings _hidden_rules tries)
 #     draws on one _Work: WORK_PER_CHAR units for each byte of the body and
@@ -870,9 +889,11 @@ def _named(text: str, p: int, name: str) -> bool:
 #     unit and one str.find runs over 1/_FIND_SHARE of one. A document that
 #     runs out is refused (None: the page is aborted, not drawn): the first
 #     shape at 200 KB in 0.2 to 0.4 s, by its spelling. Ordinary pages spend
-#     little of it: this site's own 640 KB index.html with a rules block put
-#     in, 0.07 units a byte; a 5 MB page of 250,000 tags and a rules block,
-#     1.2.
+#     well under it, though what was measured is no bound: this site's own
+#     640 KB index.html with a rules block put in, 0.07 units a byte; a 5 MB
+#     page of 250,000 tags and a rules block, 1.2; pages mostly of script
+#     tags with several attributes each, or with long ones, 2.3 to 2.8
+#     (review round 8).
 WORK_PER_CHAR = 8
 WORK_FLOOR = 1 << 20
 _FIND_SHARE = 64
@@ -1030,6 +1051,7 @@ def _rules_blocks(text: str, work: _Work) -> list:
     is never invented here - _quiet_in_place answers for any missed."""
     out, i, n = [], 0, len(text)
     bang = (0, -2)                                 # (where '--!>' was looked for from, where it was)
+    dash = (0, -2)                                 # (and '-->' the same)
     while True:
         lt = _find(text, "<", i, work)
         if lt < 0 or lt + 1 >= n:
@@ -1037,11 +1059,14 @@ def _rules_blocks(text: str, work: _Work) -> list:
         nxt = text[lt + 1]
         if text.startswith("<!--", lt):
             # (a comment's other ending, '--!>', is looked for again only once the last one found is
-            # passed: most pages have none, and looking from every comment to the end was quadratic)
+            # passed: most pages have none, and looking from every comment to the end was quadratic;
+            # and so is '-->' (2026-12-26, review round 8: comments that all end '--!>', with no '-->'
+            # after them, had it looked for to the end at every one, and the page was refused))
             if not (lt + 4 >= bang[0] and (bang[1] == -1 or bang[1] >= lt + 4)):
                 bang = (lt + 4, _find(text, "--!>", lt + 4, work))
-            ends = [k + 3 for k in (_find(text, "-->", lt + 2, work),) if k >= 0] + \
-                   [k + 4 for k in (bang[1],) if k >= 0]
+            if not (lt + 2 >= dash[0] and (dash[1] == -1 or dash[1] >= lt + 2)):
+                dash = (lt + 2, _find(text, "-->", lt + 2, work))
+            ends = [k + 3 for k in (dash[1],) if k >= 0] + [k + 4 for k in (bang[1],) if k >= 0]
             if not ends:
                 return out
             i = min(ends)
@@ -1585,21 +1610,26 @@ WORKER_NAMES = ("Worker", "SharedWorker", "WebTransport")
 # setNamedItem(NS) all give it QUIET_RULES_TYPE instead, and hand every
 # other attribute's value on as it came; a node handed to any insertion
 # (appendChild and the others, a Range's, a contextual fragment's) has such
-# scripts made inert first, so a template's clone or a node taken from a
-# parsed document carries none in; what document.write hands the parser, and
-# the markup Document.parseHTMLUnsafe is given, is read as the tokenizer
-# reads a script start tag, so such a type is made inert in the markup itself
-# (in a declarative shadow root too, which no script can see into once
-# parsed) and markup with none is handed on as it came; a write that stops
-# inside a type that could still become speculationrules has it broken, and
-# the next write is read on from there (a page that splits a script's type
-# across two writes may find that script not run); and whatever the parser
-# puts in a page anyway is made inert and taken out by a MutationObserver,
-# which the parser runs before it reads a script. A window a page opens is
-# given a document of its own at once, so the next one it is sent to gets a
-# new window, where these scripts run again (Chromium otherwise keeps the
-# window, and runs no init script for the next document); a page's own blob:
-# or data: address in a top-level window is stopped before it is read.
+# scripts in its own tree made inert first (a template's clone, a node taken
+# from a parsed document); that look does not enter a shadow root, so a node
+# cloned in from a document whose markup these scripts never read - an
+# iframe's srcdoc, a blob: frame's document, XSLTProcessor's
+# transformToDocument - can carry rules in inside one, open or closed
+# (review round 8: NOT COVERED, below); what document.write hands the
+# parser, and the markup Document.parseHTMLUnsafe is given, is read as the
+# tokenizer reads a script start tag, so such a type is made inert in the
+# markup itself (in a declarative shadow root too, which no script can see
+# into once parsed) and markup with none is handed on as it came; a write
+# that stops inside a type that could still become speculationrules has it
+# broken, and the next write is read on from there (a page that splits a
+# script's type across two writes may find that script not run); and
+# whatever the parser puts in a page anyway is made inert and taken out by a
+# MutationObserver, which the parser runs before it reads a script. A window
+# a page opens is given a document of its own at once, so the next one it is
+# sent to gets a new window, where these scripts run again (Chromium
+# otherwise keeps the window, and runs no init script for the next
+# document); a page's own blob: or data: address in a top-level window is
+# stopped before it is read.
 # MEASURED 2026-12-26 (offline, as above, each page's rules asking for its
 # own host): of 74 ways tried for a page to have speculation rules acted on -
 # inline in every spelling, the header and its rules file, a script given the
@@ -1622,23 +1652,39 @@ WORKER_NAMES = ("Worker", "SharedWorker", "WebTransport")
 # make inert; and the whole page was looked over after every write (20,000
 # written rows, 0.7 to 2.9 s) - now only after one whose markup could make a
 # script element.
-# NOT COVERED by these scripts and pass_through together, measured that
-# day: rules in a declarative shadow root the browser parses where neither
-# sees it - in the page a javascript: address makes in the page's own
-# window; in the page's own markup finishing a script start tag that a
-# document.write left open (inside its name, or after it or an attribute);
-# in an ISO-2022-JP page whose escapes hide the type from the route (named
-# so by a meta tag only, or by its header with the katakana escape); in the
-# page an XML document's XSLT stylesheet builds. Each had Chromium send its
-# prefetches round the route, to the page's own host and others. (Rules in
-# a text/xsl document, an XML entity, or a page sent with no Content-Type
-# that begins <?xml - Chromium reads it as XML, the route as HTML - pass
-# pass_through, and these scripts take them out: measured, none heard.) No
-# Chromium switch tried turns speculation rules off (--disable-blink-features
-# and --disable-features with SpeculationRules, Prerender2, Prefetch and the
-# like). What keeps each of those requests off the network is launch_args
-# (above): the browser sends it to a proxy that is not there - measured,
-# nothing reached a listener for any of them, or for any other way tried.
+# NOT COVERED: the roads MEASURED 2026-12-26 to get past these scripts and
+# pass_through together - what was tried and found, not a list of every way
+# there is. Speculation rules in a declarative shadow root the browser
+# parses where neither sees it: (a) in the page a javascript: address makes
+# in the page's own top-level window (open and closed); (b) in the page's
+# own markup finishing a script start tag that a document.write left open
+# (inside its name, or after it or an attribute; open and closed); (c) in an
+# ISO-2022-JP page whose escapes hide the type from the route (named so by a
+# meta tag only, or by its header with the katakana escape); (d) in the page
+# an XML document's XSLT stylesheet builds; and (e, review round 8) in a
+# node cloned in from a document whose markup neither reads, open and closed
+# - an iframe's srcdoc (set by property or by setAttribute), a blob: frame's
+# document, the document XSLTProcessor's transformToDocument makes (its
+# transformToFragment attaches no shadow root: measured, nothing heard) -
+# since an insertion's look does not enter a shadow root. Each had Chromium
+# send requests for the addresses its rules name round the route, the page's
+# own host and others (measured again for review round 8 with these scripts
+# on: 6 connections from each page tried). And (f, review round 8) a beacon
+# or a keepalive fetch a page sends at pagehide or visibilitychange, as
+# page.close() or a navigation to the next address ends it, goes round the
+# route (NO_UNROUTED, below). (Rules in a text/xsl document, an XML entity,
+# or a page sent with no Content-Type that begins <?xml - Chromium reads it
+# as XML, the route as HTML - pass pass_through, and these scripts take them
+# out: measured, none heard.) No Chromium switch tried turns speculation
+# rules off (--disable-blink-features and --disable-features with
+# SpeculationRules, Prerender2, Prefetch and the like). THE GUARANTEE IS
+# launch_args (above), NOT THIS LIST: whatever the browser sends by itself
+# goes to a proxy that is not there - measured, nothing reached a listener by
+# any of (a) to (f) with it, nor with the proxy at a port that refuses at
+# once, as on Linux.
+# selftest's check_a_real_browser_we_launch_reaches_no_site_by_itself runs
+# (a), (b), (d), (e) by srcdoc and (f) by page.close(), among its roads, with
+# launch_args and with a control launched without it.
 NO_SPECULATION = r"""
 (() => {
   const SR = 'speculationrules', INERT = 'text/x-speculationrules-off';
@@ -1740,8 +1786,10 @@ NO_SPECULATION = r"""
     if (typeof f === 'function') put(P, n, {writable: true,
       value: { [n](a) { quietAttr(a); return call(f, this, arguments); } }[n]});
   }
-  // nothing put into a page carries such a script: every node handed to an insertion is made inert first
-  // (a template's clone, a node from a parsed document, a contextual fragment)
+  // nothing put into a page carries such a script in its own tree: every node handed to an insertion is made
+  // inert first (a template's clone, a node from a parsed document, a contextual fragment) - not inside its
+  // shadow roots, which this look does not enter (review round 8: launch_args keeps what they ask for off the
+  // network)
   const wrap = (P, n) => {
     const f = P && P[n];
     if (typeof f === 'function') put(P, n, {writable: true, value: { [n]() {
@@ -1940,8 +1988,14 @@ NO_SPECULATION = r"""
 # send nothing even with these names left: no UDP at all, and its TCP only
 # to the dead proxy (measured with them left, a STUN server and a TURN
 # server on this machine: 5 STUN packets and a TURN connection without the
-# switches, none with them). Measured passing the route, so
-# left as they are: sendBeacon, EventSource, a keepalive fetch, <a ping>,
+# switches, none with them). Measured passing the route, so left as they
+# are: sendBeacon and a keepalive fetch while the page lives - but NOT sent
+# at pagehide or visibilitychange, as page.close() (discover_js and
+# find_site_boards close each page) or a navigation to the next address ends
+# the page: then they go round the route, unasked (review round 8, measured
+# with these scripts on: 6 connections each way with no switches, none of
+# them seen by the route, and none with launch_args, which is what keeps
+# them off the network); EventSource, <a ping>,
 # link and Link-header prefetch, preload and modulepreload, CSS @import and
 # url(), web fonts, img srcset and picture, a CSP report, a compression
 # dictionary, media, object, embed, SVG images and attributionsrc. Measured
