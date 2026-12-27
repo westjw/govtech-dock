@@ -88,15 +88,31 @@ def held_back(note: dict, c: dict, held) -> str:
     """Why this note is not applied, or "": it names no web page it was
     taken on, so it cannot be checked; or admin.desk_refusal's reason
     (`held`, an admin._DeskRefusals over the companies `c` is one of) for
-    that page, the address the note records, the board that address names,
-    and the company with its own addresses - the endpoint's own questions,
-    asked again."""
+    that page, the note's value, the board that value names, and the
+    company with its own addresses - the endpoint's own questions, asked
+    again; or a website or board note's value is not an http or https
+    address, so it cannot be checked.
+
+    EVERY VALUE IS ASKED (review round 11, "comply with cloudflare"): the
+    value was asked only where it began http:// or https://, so a website
+    or board value staged some other way - by hand, or before the endpoint's
+    shape checks - such as "https:/acme.com/" or "ht\\ttps://acme.com/" was
+    applied unasked. Every value, an empty one and posts-at's two place
+    words aside, is now handed to `held`, whose reading of an address
+    (admin._desk_reading, as a browser reads one) decides: an address it
+    reads at a refused host is held for that, and one written so a browser
+    could open another host than it names is held as not written plainly.
+    A founded note's value, its year, is asked too. Then a website or board
+    note whose value does not begin http:// or https:// (in any case) is
+    held, as a value that cannot be checked."""
     saw = str(note.get("saw") or "").strip()
     if not (re.match(r"https?://", saw, re.I) and ats.refusal_key(saw)):
         return ("it names no web page it was taken on, so it cannot be checked against the sites "
                 "that refused the crawler")
+    kind = note.get("kind")
     value = str(note.get("value") or "").strip()
-    if note.get("kind") == "posts-at" and not re.match(r"https?://", value, re.I):
+    address = bool(re.match(r"https?://", value, re.I))
+    if kind == "posts-at" and not address:
         # (the endpoint's word rule, asked again of a note staged before it:
         # a word is applied only when it IS one of the two places that take no
         # link, nothing beside it - so no address rides in as note text)
@@ -104,9 +120,16 @@ def held_back(note: dict, c: dict, held) -> str:
         if posts_at.check(where, url) or words:
             return (f"its value is neither an address nor one of the two places taken without a link "
                     f"({posts_at.label('email')}, {posts_at.label('recruiter')})")
-    why = held.why(c.get("id"), [saw] + ([value] if re.match(r"https?://", value, re.I) else []),
-                   page_belt._block_from_url(value) if note.get("kind") == "board" else None, own=True)
-    return f"{admin.desk_skipped(why)}: {why}" if why else ""
+    # (past the word rule, a posts-at value that is no address is one of the two words)
+    asked = [value] if value and (address or kind != "posts-at") else []
+    why = held.why(c.get("id"), [saw] + asked,
+                   page_belt._block_from_url(value) if kind == "board" else None, own=True)
+    if why:
+        return f"{admin.desk_skipped(why)}: {why}"
+    if kind in ("website", "board") and not address:
+        return ("its value is not an http or https address, so it cannot be checked against the sites "
+                "that refused the crawler")
+    return ""
 
 
 def apply_one(note: dict, c: dict, held=None) -> tuple[bool, str]:
