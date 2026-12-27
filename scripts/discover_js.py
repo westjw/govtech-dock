@@ -141,16 +141,16 @@ async def load(ctx, url, seen):
     # a host refused this run is not opened (2026-12-25, "comply with cloudflare")
     earlier = render_fetch.refused_earlier(url)
     if earlier:
-        return "", "", [], f"refused earlier this run ({earlier})"[:60]
+        return "", "", [], f"refused earlier this run ({earlier})"[:160]
     try:
         url = await asyncio.to_thread(ats.resolve, url)
     except ats.RobotsRefused:
         return "", "", [], "robots.txt asks crawlers not to read this site"
     except Exception as e:
-        return "", "", [], str(e)[:60]
+        return "", "", [], str(e)[:160]
     earlier = render_fetch.refused_earlier(url)
     if earlier:
-        return "", "", [], f"refused earlier this run ({earlier})"[:60]
+        return "", "", [], f"refused earlier this run ({earlier})"[:160]
     page = await ctx.new_page()
     # hosts that answered this page with a refusal (render_fetch.note_refusal)
     refused: dict = {}
@@ -203,17 +203,27 @@ async def load(ctx, url, seen):
         except Exception:
             pass
         await page.wait_for_timeout(1500)
+        # A REFUSAL IS ASKED BEFORE robots.txt IS (2026-12-26, "comply with
+        # cloudflare"; review round 8): the page's own document refused by the
+        # route while it drew, its host refusing the page (a frame, an XHR or
+        # an <object> the route refused as a challenge: challenge_seen) or the
+        # run, a challenge title. robots.allowed answers no for a host refused
+        # this run, so asked first it told each of those as robots.txt closing
+        # the site; and the reason is kept whole enough to say "challenge"
+        # (cut at 60 it ended "a challe").
         if stopped.get("why"):
-            # (the page's own document, refused by the route while it drew)
+            no = f"the page answered the browser with {stopped['why']}"
+        else:
+            no = await render_fetch.challenge_seen(page, refused)
+            earlier = "" if no else render_fetch.refused_earlier(page.url)
+            if earlier:
+                no = f"the site refused the crawler this run ({earlier[:80]})"
+        if no:
             await page.close()
-            return "", "", [], f"the page answered the browser with {stopped['why']}"
+            return "", "", [], no[:160]
         if not await asyncio.to_thread(robots.allowed, page.url):
             await page.close()
             return "", "", [], "robots.txt asks crawlers not to read this site"
-        no = await render_fetch.challenge_seen(page, refused)
-        if no:
-            await page.close()
-            return "", "", [], no[:60]
         dom = await page.content()
         try:
             text = await page.inner_text("body")
@@ -225,7 +235,7 @@ async def load(ctx, url, seen):
         return dom, text, links, None
     except Exception as e:
         await page.close()
-        return "", "", [], str(e)[:60]
+        return "", "", [], str(e)[:160]
 
 
 async def probe_one(browser, comp, sem):

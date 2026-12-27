@@ -1849,10 +1849,16 @@ const MODE = {};           // queue -> 'belt' | 'list', remembered while open
 
 /* ROWS HELD BACK FOR A REFUSAL, in one line (2026-12-26, "comply with
    cloudflare"). A queue that would send a person's browser to a site that
-   refused the crawler - the Scrub tab - leaves those rows out of its list and
-   out of every count; the server says how many (`held`: n, due, and whether
-   the record of refused sites would not read) and this says so, so a short
-   list is never read as the whole job. Nothing when none is held. */
+   refused the crawler - the Scrub tab, and the Founding year tab - leaves
+   those rows out of its list and out of every count; the server
+   says how many (`held`: n, how many of them are due where the badge counts
+   rows due, and whether the record of refused sites would not read) and this
+   says so, so a short list is never read as the whole job. A row held for its
+   board's platform - Workday while the Mac's read is paused, Rippling, Gusto -
+   was turned away by nothing of its own, and the line says that too; so is
+   a row in Blocked boards, some of which only timed out or would not fetch
+   (review round 9: the line called every one a refusal).
+   Nothing when none is held. */
 function heldNote(res) {
   const h = res && res.held;
   if (!h || !h.n) return null;
@@ -1861,8 +1867,9 @@ function heldNote(res) {
   return el('p', 'intro', h.unread
     ? `${rows} and in no count here: the crawler\u2019s record of the sites that refused it `
       + 'could not be read, so no row it cannot check is listed.'
-    : `${rows} and in no count here: each is on a site that turned the crawler away, `
-      + 'and a person\u2019s browser is not a way round that.');
+    : `${rows} and in no count here: each is in Blocked boards, on a site that turned the crawler `
+      + 'away, or on a platform the desk opens nothing of today (Workday while the Mac\u2019s read is '
+      + 'paused, Rippling, Gusto), and a person\u2019s browser is not a way round that.');
 }
 
 async function show(key) {
@@ -7291,12 +7298,7 @@ function pbEditor(item, r) {
   } else if (k === 'news') {
     const items = (r.news && r.news.items) || [];
     if (items.length) {
-      items.slice(0, 5).forEach(n => {
-        const line = el('div', 'kv', (n.date || '') + ' · ');
-        const a = el('a', null, n.headline || n.url);
-        a.href = n.url; a.target = '_blank'; a.rel = 'noopener';
-        line.appendChild(a); box.appendChild(line);
-      });
+      items.slice(0, 5).forEach(n => box.appendChild(pbNewsLine(n)));
     } else box.appendChild(el('div', 'kv', 'No dated news items on file.'));
     const job = r.news_job;
     const running = job && !job.done;
@@ -7434,6 +7436,42 @@ function pbWireAnyway(res, url, msg, name, redo) {
   msg.after(w);
 }
 
+/* THE WORDS AFTER A HOLD'S REASON (2026-12-26, "comply with cloudflare"):
+   the server says what kind of hold it is (admin.desk_hold_kind). A platform
+   the desk opens nothing of today - Workday while the Mac's read is paused,
+   Rippling, Gusto - is the owner's pause or the platform's answer to every
+   company on it, not a site that turned the crawler away, and is not called
+   one; a record that would not read is said as that. */
+function pbHeldClause(kind) {
+  if (kind === 'platform')
+    return ' — not linked: nothing on this platform is opened from the desk while it is held, '
+      + 'in a person\u2019s browser either';
+  if (kind === 'unread')
+    return ' — not linked: what cannot be checked against the sites that refused the crawler '
+      + 'is not opened from the desk';
+  return ' — not linked: a site that turned the crawler away is not opened from the desk, '
+    + 'in a person\u2019s browser either';
+}
+
+/* ONE NEWS ITEM IN THE NEWSROOM EDITOR (2026-12-26, "comply with cloudflare").
+   The server marks an item whose own address is on a site that refused the
+   crawler (page_belt.news_box: n.held, the reason; n.held_kind): its
+   headline is drawn as text with the reason, as the jobs box draws a held
+   board, and only an item the server cleared is a link. */
+function pbNewsLine(n) {
+  const line = el('div', 'kv', (n.date || '') + ' · ');
+  if (n.held || n.held === undefined || !/^https?:\/\//i.test(String(n.url || ''))) {
+    line.appendChild(el('span', null, n.headline || String(n.url || '').replace(/^https?:\/\//, '')));
+    line.appendChild(el('span', 'warn', ' — ' + (n.held || 'the desk did not say whether its site refused the crawler')
+      + pbHeldClause(n.held ? n.held_kind : 'unread')));
+    return line;
+  }
+  const a = el('a', null, n.headline || n.url);
+  a.href = n.url; a.target = '_blank'; a.rel = 'noopener';
+  line.appendChild(a);
+  return line;
+}
+
 function pbJobs(r) {
   const j = r.jobs || {};
   const c = r.company || {};
@@ -7458,8 +7496,7 @@ function pbJobs(r) {
     const h = el('div', 'pbjrow');
     h.appendChild(el('span', 'pblabel', 'Held back'));
     h.appendChild(el('span', 'kv warn', j.held
-      ? j.held + ' — not linked: a site that turned the crawler away is not opened from the desk, '
-        + 'in a person\u2019s browser either'
+      ? j.held + pbHeldClause(j.held_kind)
       : j.held_back + ' — not sent to the Scrub tab'));
     box.appendChild(h);
   }

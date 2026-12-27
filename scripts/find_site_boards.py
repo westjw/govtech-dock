@@ -2948,13 +2948,45 @@ def _on_page(page, otherwise: str) -> str:
     return at if at.startswith(("http://", "https://")) else otherwise
 
 
+async def _sent(resp) -> str:
+    """The first ats.CHALLENGE_SNIFF bytes the server sent as the page's own
+    document (`resp`, the browser's answer for it), read as a plain read
+    reads them (UTF-8, what will not decode replaced): never the page as its
+    scripts drew it. The body is the one the route handed the browser
+    (render_fetch.pass_through_async): the server's, or, for a document
+    whose speculation rules the route took out, that body without them.
+    "" where there is no answer, or its body cannot be read (the page
+    closed meanwhile). MEASURED 2026-12-26: the body is read back both for
+    a text/html document the route looked into and for a text/plain one it
+    handed over unread."""
+    body = getattr(resp, "body", None)
+    if not callable(body):
+        return ""
+    try:
+        got = await body()
+    except Exception:                        # noqa: BLE001 - the body is gone
+        return ""
+    if not isinstance(got, (bytes, bytearray)):
+        return ""
+    return bytes(got[:ats.CHALLENGE_SNIFF]).decode("utf-8", errors="replace")
+
+
 def _refused_here(url: str, sess: _Session) -> str:
     """Why the host of `url`, the page being opened, has refused this page or
-    the run (render_fetch.page_refused: the session's refusals, the run's),
-    in read_rendered's words, or "". (A challenge the route refused writes
-    the host down before the browser is told of the abort - 2026-12-26.)"""
-    why = render_fetch.page_refused(url, None, sess.refused)
-    return f"{why}, answered to the browser" if why else ""
+    the run, in read_rendered's words, or "": a host that answered this
+    page's browser with a refusal (sess.refused - render_fetch.note_refusal,
+    or a challenge the route refused, written down before the browser is
+    told of the abort, 2026-12-26) "answered to the browser"; one the run
+    holds refused (render_fetch.refused_earlier - the session's own plain
+    walk of a frame or an address the page went to, another company's page,
+    another step of the job) "refused this run". SAID BY WHERE IT WAS MET
+    (2026-12-26, "comply with cloudflare"; review round 8): a refusal the
+    run held was told as one the browser had been answered with."""
+    here = sess.refused.get(render_fetch.host_of(url)) if sess.refused else ""
+    if here:
+        return f"{here}, answered to the browser"
+    run = render_fetch.refused_earlier(url)
+    return f"refused this run: {run}" if run else ""
 
 
 async def read_rendered(ctx, url: str, website: str, deadline: float | None = None,
@@ -3024,8 +3056,17 @@ async def read_rendered(ctx, url: str, website: str, deadline: float | None = No
         # cloudflare"): a later document of the main frame the route refused as
         # a challenge (sess.refusal, _send), a refusal from the page's own host
         # to anything it asked, or a challenge page by its title once its
-        # scripts ran - the page is "blocked", and nothing is read off it
-        late = sess.refusal or await render_fetch.challenge_seen(page, sess.refused)
+        # scripts ran - the page is "blocked", and nothing is read off it.
+        # AND THE RUN'S REFUSAL OF THE PAGE'S HOST, where the page opened or
+        # where it is now (_refused_here; review round 8): a same-host frame
+        # whose plain walk met a challenge while the page drew refuses the
+        # host for the run and nowhere else, and the page was then filed
+        # "robots" (robots.txt answers no for a host refused this run), so
+        # the company's walk did not stop at it
+        here = _on_page(page, pr["final"])
+        late = sess.refusal or _refused_here(pr["final"], sess) \
+            or (here != pr["final"] and _refused_here(here, sess)) \
+            or await render_fetch.challenge_seen(page, sess.refused)
         if late:
             return {**pr, "status": "blocked", "final": _on_page(page, pr["final"]), "html": "",
                     "note": late[:160]}
@@ -3052,23 +3093,31 @@ async def read_rendered(ctx, url: str, website: str, deadline: float | None = No
             return {**pr, "status": "error", "final": final, "html": "",
                     "note": f"HTTP {code}, answered to the browser"}
         html = (await page.content())[:2 * PAGE_CAP]
-        # (the size gate is on what the server SENT, as it is without a
-        # browser: a page's drawn markup is swollen by its own scripts)
-        served = html
-        try:
-            if resp is not None and int(resp.headers.get("content-length") or 0) < 2048:
-                served = await resp.text()
-        except Exception:                    # noqa: BLE001 - the body is gone, or was never text
-            pass
         # A CHALLENGE ANY PLAIN READ RECOGNISES TOO, AT ANY SIZE (2026-12-26,
         # "comply with cloudflare": robots.challenge, the one rule - a known
-        # challenge page's own marker, which no ordinary page carries)
-        said = robots.challenge(code or 0, getattr(resp, "headers", None) or {}, served)
+        # challenge page's own marker, which no ordinary page carries), READ
+        # OFF WHAT THE SERVER SENT (review round 8): the page's own answer,
+        # its first ats.CHALLENGE_SNIFF bytes as a plain read reads them
+        # (_sent), never the page as its scripts drew it. Read off the drawn
+        # page, an ordinary page whose script wrote a vendor's marker into
+        # itself (a JSON answer quoting px-captcha) was filed blocked and its
+        # host refused, for a refusal that never happened.
+        sent = await _sent(resp)
+        said = robots.challenge(code or 0, getattr(resp, "headers", None) or {}, sent)
         if said:
             ats._note_seen(final, f"HTTP {code or 0}: a challenge ({said}), shown to the browser")
             return {**pr, "status": "blocked", "final": final, "html": "",
                     "note": f"a challenge ({said}), shown to the browser"}
-        if len(served) < 2048 and discover_ats.BLOCK_PAT.search(served):
+        # THE BOT-CHECK WORDS, AND THEIR SIZE GATE, ON WHAT THE SERVER SENT
+        # TOO, as a plain read tests them (review round 9): this fell back to
+        # the page as drawn whenever the server sent 2 KB or more, so an
+        # ordinary page, sent large, whose script drew a small "Just a
+        # moment" view in place of itself was filed blocked and its host
+        # refused for the run and the ledger. `sent` is at most
+        # ats.CHALLENGE_SNIFF bytes, so a page sent larger is never under the
+        # gate; "" (no answer, or a body gone) tests nothing here, and the
+        # route's own test and the challenge title above still stand
+        if len(sent) < 2048 and discover_ats.BLOCK_PAT.search(sent):
             # (a refusal like any other: the host is left alone for the job,
             # and by the ledger after it - 2026-12-25, "comply with cloudflare")
             ats._note_seen(final, "a bot-check page, shown to the browser")

@@ -1763,7 +1763,35 @@ def q_founded(companies, board) -> list:
     footer is wrong about as often as it is right - "(c) 2019" is when the site
     was built. Blank is honest; invented is not; and invented-then-confirmed is
     the only way one of these becomes a fact.
+
+    NO ROW FOR A SITE THAT REFUSED THE CRAWLER (2026-12-26, "comply with
+    cloudflare"). Each row links the company's site and about page, and the
+    capture extension's founded list (act_worklist) already left out every
+    company desk_refusal holds (_DeskRefusals.of_row); this tab, the phone
+    admin's list (build_site.py ships these rows) and a shift's deal listed
+    them all. They are the same rows now (founded_split): a held company is
+    on no row and in no badge, and the tab says in one line how many were
+    held back.
     """
+    return founded_split(companies, board)[0]
+
+
+def founded_split(companies, board) -> tuple[list, list, str]:
+    """(offered, held back, unread) of the Founding year tab: its rows
+    (_founded_rows) split by desk_refusal (_DeskRefusals.of_row), as
+    act_worklist splits the capture extension's founded list, so the two
+    lists agree (2026-12-26, "comply with cloudflare"). `unread` is the
+    reason when the crawler's record of refused sites would not read (then
+    no row with an address is offered), else ""."""
+    held = _DeskRefusals(companies, board)
+    offered, kept_back = [], []
+    for r in _founded_rows(companies, board):
+        (kept_back if held.of_row(r) else offered).append(r)
+    return offered, kept_back, held.unread
+
+
+def _founded_rows(companies, board) -> list:
+    """q_founded's rows before the refusal split (q_founded says what and why)."""
     dismissed = read("admin_dismissed.json", {})
     hiring = {o["id"]: o.get("open_roles", 0)
               for o in board.get("organizations", [])}
@@ -1811,6 +1839,18 @@ def act_set_founded(body: dict) -> dict:
     The 86 agent writes were journalled as the owner's because nothing here
     ever asked; they had to be re-attributed by hand afterwards, and a
     re-attribution is a thing somebody has to remember to do.
+
+    NOT FROM A SITE THAT REFUSED THE CRAWLER (2026-12-26, "comply with
+    cloudflare"). A year a person read off a refused site in their own
+    browser is that site asked again by hand, and a review found this - the
+    Founding year tab's Save and the page belt's Founded editor - kept one
+    while the capture extension's founding-year note was refused. The same
+    rule as that note now: desk_refusal of the company with its own
+    addresses (`own`: its website, careers page, board, where it posts, its
+    board's platform aside) and of every address `source` names ("where you
+    read it", desk_source_addresses; the belt sends it, the tab sends none).
+    Where it names a reason, or the crawler's record of refused sites will
+    not read, nothing is written (desk_refused_founded).
     """
     cid = (body.get("id") or "").strip()
     raw = str(body.get("year") or "").strip()
@@ -1827,6 +1867,9 @@ def act_set_founded(body: dict) -> dict:
     c = next((x for x in companies if x["id"] == cid), None)
     if c is None:
         return {"error": "no such company"}
+    held = desk_refusal(cid, desk_source_addresses(body.get("source")), companies=companies, own=True)
+    if held:
+        return desk_refused_founded(held)
     was = c.get("year_founded")
     by = (body.get("by") or "owner").strip()
     c["year_founded"] = year
@@ -4244,6 +4287,27 @@ def desk_skipped(why) -> str:
     return DESK_UNREAD if str(why or "").startswith(DESK_UNREAD_WHY) else DESK_SKIPPED
 
 
+def desk_hold_kind(why) -> str:
+    """What kind of hold a desk_refusal reason is, for the words a screen
+    puts beside it (2026-12-26, "comply with cloudflare"): "unread" where
+    the crawler's record of refused sites would not read; "platform" where
+    it is a platform the desk opens nothing of today - Workday while the
+    Mac's read is paused, Rippling, Gusto (desk_platforms_refused, the
+    reason given word for word): the owner's pause, or the platform's
+    answer to every company on it, never a refusal recorded against this
+    company's own site; "refused" for any other reason; "" for none. The
+    page belt's jobs box said "a site that turned the crawler away" of a
+    Workday board the owner had paused, which turned nothing away."""
+    s = str(why or "")
+    if not s:
+        return ""
+    if desk_skipped(s) == DESK_UNREAD:
+        return "unread"
+    if s in set(DESK_PLATFORMS_REFUSED.values()) | {DESK_WORKDAY_PAUSED}:
+        return "platform"
+    return "refused"
+
+
 def _unread_reason(exc) -> str:
     """desk_refusal's reason for an ats.RefusalsUnread: DESK_UNREAD_WHY, then
     what would not read, as ats said it (its "nothing is sent:" lead and its
@@ -4538,6 +4602,46 @@ def desk_refused_note(why: str) -> dict:
     return {"error": f"Not noted: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. Nothing was "
                      f"written: {tail} (owner, 2026-12-25: \"comply with cloudflare\").",
             "refused": True}
+
+
+def desk_refused_founded(why: str) -> dict:
+    """The error act_set_founded gives - the Founding year tab's Save, and
+    the page belt's Founded editor through page_belt.act_founded - where
+    desk_refusal names the company (with its own addresses) or the address
+    the year was read at (2026-12-26, "comply with cloudflare"): the same
+    rule, and the same words, as a founding-year task note
+    (desk_refused_note). Nothing is written; where the reason is that the
+    crawler's record of refused sites would not read, it says that."""
+    tail = ("a founding year is kept only once it can be checked against that record"
+            if desk_skipped(why) == DESK_UNREAD else
+            "what a person read off a site that refused the crawler is not kept either")
+    return {"error": f"Not saved: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. Nothing was "
+                     f"written: {tail} (owner, 2026-12-25: \"comply with cloudflare\").",
+            "refused": True}
+
+
+_SCHEMELESS = re.compile(r"(?i)[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*"
+                         r"\.[a-z]{2,}\.?(?::\d+)?(?:[/?#]\S*)?")
+
+
+def desk_source_addresses(text) -> list:
+    """Every web address a "where you read it" answer names, to ask the
+    refusal rule of (2026-12-26, "comply with cloudflare"): an http(s)
+    address as typed, and one typed without its scheme ("acme.com/about",
+    "www.acme.com", "their about page (acme.com)") read as https - a
+    schemeless address is the same site, and leaving it unasked let a
+    posts-at note naming a refused host be staged (review, 2026-12-26).
+    Free words ("their LinkedIn page", "Crunchbase") name none. A word
+    that only looks like a host ("St.Louis") is asked too, and costs
+    nothing: no refusal is recorded against it."""
+    out = []
+    for tok in re.findall(r"[^\s()<>\[\]{},;\"']+", str(text or "")):
+        tok = tok.rstrip(".:!?")
+        if re.match(r"https?://", tok, re.I):
+            out.append(tok)
+        elif _SCHEMELESS.fullmatch(tok):
+            out.append("https://" + tok)
+    return out
 
 
 def desk_refused_board(why: str, page_read: bool = False) -> dict:
@@ -5185,8 +5289,12 @@ def q_scrub(companies, board) -> list:
 
 # The queues whose route also says how many rows it held back for a refusal:
 # {queue: splitter(companies, board) -> (offered, held back, unread)}, where
-# the splitter's offered rows are QUEUES[queue]'s
-HELD_SPLIT = {"scrub": scrub_split}
+# the splitter's offered rows are QUEUES[queue]'s (the Founding year tab's
+# since 2026-12-26, "comply with cloudflare": founded_split)
+HELD_SPLIT = {"scrub": scrub_split, "founded": founded_split}
+# ...and of those, the ones whose badge counts only the rows due
+# (badge_count), so their held line says how many of the held rows are due
+HELD_DUE = {"scrub"}
 
 
 QUEUES = {"users": q_users, "profiles": q_profiles, "proposals": q_proposals, "leads": q_leads, "boardfound": _q_board_proposals, "founded": q_founded, "miscategorized": q_miscategorized, "vendors": q_vendor_scope, "scope": q_scope, "submissions": q_submissions, "duplicates": q_duplicates, "websites": q_websites, "boards": q_boards, "blocked": q_blocked, "sources": q_blocked_sources, "problems": q_problems,
@@ -5800,6 +5908,15 @@ def act_patch(body: dict) -> dict:
                 fields["year_founded"] = int(raw)
             else:
                 return {"error": f"year_founded must be a whole year, not {raw!r}"}
+        # THE FOUNDING YEAR TAB'S RULE, AT THE COMPANY VIEW'S FIELD TOO (2026-12-26,
+        # review round 9): act_set_founded refuses a year for a company the
+        # desk holds by its own addresses, and this field saved one with no
+        # question. A year set (not cleared, not left as it was) asks the
+        # same desk_refusal, own=True; a refusal writes nothing.
+        if fields["year_founded"] is not None and fields["year_founded"] != c.get("year_founded"):
+            held = desk_refusal(c["id"], [], companies=companies, own=True)
+            if held:
+                return desk_refused_founded(held)
     was = dict(c)
     for k in touched:
         c[k] = fields[k]
@@ -6211,7 +6328,7 @@ def _reads_like_nav(title: str) -> bool:
     return not (ats._TITLEISH.search(title) or _SALESY.search(title))
 
 
-def act_capture(body: dict) -> dict:
+def act_capture(body: dict, own: bool = True) -> dict:
     """Take job titles a person is looking at in their own browser.
 
     537 careers pages on file have no enumerable job list at all - not a JS
@@ -6245,6 +6362,15 @@ def act_capture(body: dict) -> dict:
     the addresses the Scrub tab holds a row back for), its board's platform
     aside - a company on Workday, Rippling or Gusto is still captured from
     another site.
+
+    `own` is the caller's, never the request's (the HTTP route passes the
+    body alone, so the capture extension always asks it). False - a
+    company's own claim (proposal_rulings._accept_claim) and an approved
+    job submission (act_resolve_submission), 2026-12-26 - leaves the
+    company's own addresses unasked: those read nothing from the company's
+    site, and the page and every job link they name are still asked, with
+    the company-level refusals (Blocked boards, a board that refused the
+    last GitHub run).
     """
     cid = body.get("company_id")
     companies = read_companies()
@@ -6260,7 +6386,7 @@ def act_capture(body: dict) -> dict:
                 "refused": True}
     asked = [page] + [j.get("url") for j in raw if isinstance(j, dict)]
     refused = desk_refusal(cid, [u.strip() for u in asked if isinstance(u, str) and u.strip()],
-                           companies=companies, own=True)
+                           companies=companies, own=own is not False)
     if refused:
         return desk_refused_capture(refused)
     # "I LOOKED AND THERE IS NOTHING HERE" IS THE COMMONEST OUTCOME ON THIS
@@ -6469,11 +6595,14 @@ def act_resolve_submission(body: dict) -> dict:
 
     if item["kind"] == "job":
         # the person approving it is who captured it: without `by` the
-        # journal said "capture" and the desk's Undo refused the approval
+        # journal said "capture" and the desk's Undo refused the approval.
+        # own=False (2026-12-26): an approved job submission reads nothing
+        # off the company's own site, so a company whose own site refused
+        # the crawler is not refused for it; its link is still asked
         r = act_capture({"company_id": item.get("company_id"),
                          "page_url": item.get("url"), "by": body.get("by") or "owner",
                          "jobs": [{"title": item["title"], "url": item.get("url"),
-                                   "location": item.get("location")}]})
+                                   "location": item.get("location")}]}, own=False)
         if r.get("error"):
             return r
         # act_capture returning ok is not the same as act_capture ADDING the
@@ -6913,6 +7042,27 @@ def act_task_note(body: dict) -> dict:
         return {"error": f"a {kind} note needs a value"}
     if kind in ("board", "website") and not value.startswith(("http://", "https://")):
         return {"error": "that does not look like an address"}
+    if kind == "posts-at" and not re.match(r"https?://", value, re.I):
+        # AN ADDRESS, AS FOR A BOARD OR A WEBSITE (2026-12-26, "comply with
+        # cloudflare"): a value with no scheme was asked nothing, so
+        # "acme-refused.com/jobs" was staged for a host that refused the
+        # crawler - and could never land either (posts_at.check wants a link
+        # for every place but two). A word is taken only for those two, the
+        # places that take no link: by email only, an outside recruiter.
+        import posts_at as _pa
+        where, url, _note = _pa.from_note(value)
+        bad = _pa.check(where, url)
+        # ONLY THE PLACE'S OWN WORDS (2026-12-26, review round 9): from_note
+        # keeps any text that mentions mail, recruit or agency as a free note,
+        # so "recruiter: https://refused.example/jobs" was staged and applied,
+        # a refused site's address kept on the record as text. A word is taken
+        # only when it IS one of the two places (its key or its label), with
+        # nothing beside it.
+        if bad is None and _note:
+            bad = "more than the place's own words"
+        if bad:
+            return {"error": f"that does not look like an address ({bad}): only \"{_pa.label('email')}\" "
+                             f"or \"{_pa.label('recruiter')}\" is taken as a word"}
     if kind == "founded":
         # THE SAME CEILING act_set_founded USES. This once accepted 2027-2099,
         # which the founded action refuses and validate() now refuses too, so
@@ -8942,8 +9092,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 # said in one line on the tab: how many, how many of them are
                 # due, and whether it was the record of refused sites that
                 # would not read
+                # (`due` only where the badge counts rows due - the Scrub tab;
+                # on the Founding year tab every row counts, and "(12 due)"
+                # of 12 held rows would say nothing true, 2026-12-26)
                 "held": (None if held_back is None else
-                         {"n": len(held_back), "due": badge_count(name, held_back), "unread": bool(unread)}),
+                         {"n": len(held_back),
+                          "due": badge_count(name, held_back) if name in HELD_DUE else None,
+                          "unread": bool(unread)}),
                 # a claim row's words come from KV, for this response only; an
                 # extra group's roles on the placement card, for the rows sent
                 "items": (_claim_words(items[:400]) if name == "proposals"
