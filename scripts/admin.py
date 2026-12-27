@@ -1857,15 +1857,22 @@ def act_set_founded(body: dict) -> dict:
     while the capture extension's founding-year note was refused. The same
     rule as that note now: desk_refusal of the company with its own
     addresses (`own`: its website, careers page, board, where it posts, its
-    board's platform aside) and of every address `source` names ("where you
-    read it", desk_source_addresses; the belt sends it, the tab sends none).
-    Where it names a reason, or the crawler's record of refused sites will
-    not read, nothing is written (desk_refused_founded). So too where a
-    host `source` names will not take its UTS 46 form (_host_will_not_encode:
-    DESK_UNPLAIN_WHY, review round 10) - a host the source's addresses or
-    their queries name; a host-like run in an address's path or fragment,
-    asked since 2026-12-27 (an archived copy of a refused site's page), is
-    asked only of the refusal rule (desk_source_addresses' `within`).
+    board's platform aside) and of `source` ("where you read it"; the belt
+    sends it, the tab sends none) as desk_typed_addresses reads it: the
+    source itself where it reads as an address, and every address it names
+    (desk_source_addresses). Where it names a reason, or the crawler's
+    record of refused sites will not read, nothing is written
+    (desk_refused_founded). So too where a host the source itself, its
+    addresses or their queries name will not take its UTS 46 form
+    (_host_will_not_encode: DESK_UNPLAIN_WHY, review round 10); a host-like
+    run in an address's path or fragment, asked since 2026-12-27 (an
+    archived copy of a refused site's page), is asked only of the refusal
+    rule (desk_source_addresses' `within`). That hold is
+    desk_source_refusal, which proposal_rulings._accept_fact asks of an
+    agent's quote url too (review round 14's verifiers: this asked
+    desk_source_addresses alone, so "zn-stra\u00dfe.com" typed alone, read as
+    https://e.com, and "https://acme'.com/about", read as https://acme,
+    were kept here and held there).
 
     A SOURCE LONGER THAN FOUNDED_SOURCE_MAX characters (each run of white
     space counted as one) is refused, writing nothing (review round 10):
@@ -1895,12 +1902,7 @@ def act_set_founded(body: dict) -> dict:
     c = next((x for x in companies if x["id"] == cid), None)
     if c is None:
         return {"error": "no such company"}
-    named = desk_source_addresses(source)
-    # (the hold for a host that will not encode reads the addresses the source names and their
-    # queries' runs, not the runs in their paths and fragments: those are asked, and cost nothing more)
-    held = desk_refusal(cid, named, companies=companies, own=True) or (
-        DESK_UNPLAIN_WHY if any(_host_will_not_encode(u) for u in desk_source_addresses(source, within=False))
-        else "")
+    held = desk_source_refusal(cid, source, companies)
     if held:
         return desk_refused_founded(held)
     was = c.get("year_founded")
@@ -4885,6 +4887,33 @@ def _reads_as_address(u) -> bool:
     return any(_HOST_NAME.fullmatch(ats.refusal_key(f)) for f in _desk_reading(typed)[0] if f)
 
 
+def desk_typed_addresses(value, within: bool = True) -> list:
+    """The addresses a typed value is asked of (2026-12-27, review round
+    14's verifiers, "comply with cloudflare"): the value itself where it
+    reads as an address (_reads_as_address), and every address and host
+    name desk_source_addresses finds in it (`within`, the default: the
+    runs in their paths and fragments too). One reading for the three
+    doors that read typed text for addresses: a "nothing here" note's text
+    (nothing_note_addresses), a founding year's "where you read it"
+    (act_set_founded) and an agent's quote url (proposal_rulings.
+    _accept_fact), the last two through desk_source_refusal.
+    act_set_founded asked desk_source_addresses alone, so a source that is
+    a host outside ASCII typed on its own ("zn-stra\u00dfe.com": the sharp s
+    parts the ASCII pattern's run, and https://e.com was asked) or an
+    address desk_source_addresses cuts at a quote, a space or a bracket
+    ("https://acme'.com/about", read as https://acme) was kept, though the
+    nothing note and the quote's url asked the value itself. Free words
+    ("G2", "their about page") read as no address and give none; such a
+    host inside other words ("read it at zn-stra\u00dfe.com") is still read
+    as the run after its sharp s, at every door (open problem
+    co-desk-address-reader-limits-2026-12-27)."""
+    value = str(value or "").strip()
+    if not value:
+        return []
+    out = [value] if _reads_as_address(value) else []
+    return out + [a for a in desk_source_addresses(value, within=within) if a not in out]
+
+
 def nothing_note_addresses(value) -> list:
     """The addresses a "nothing here" note's value is asked of, beside the
     page it was taken on and the company (2026-12-27, review round 12's
@@ -4897,12 +4926,10 @@ def nothing_note_addresses(value) -> list:
     asked of acme.com. Free words that name no host ("no careers page -
     checked the footer", "100% sure: no jobs page", "Caf\u00e9 site,
     nothing listed") give none. act_task_note asks these when the note is
-    sent, apply_task_notes.held_back again before it is applied."""
-    value = str(value or "").strip()
-    if not value:
-        return []
-    out = [value] if _reads_as_address(value) else []
-    return out + [a for a in desk_source_addresses(value) if a not in out]
+    sent, apply_task_notes.held_back again before it is applied. Since
+    review round 14 this is desk_typed_addresses, the reading the two
+    founding-year doors share."""
+    return desk_typed_addresses(value)
 
 
 def _uts46_char(ch: str) -> str:
@@ -4930,6 +4957,35 @@ def _host_will_not_encode(u) -> bool:
     except idna.IDNAError:
         return True
     return False
+
+
+def desk_source_refusal(cid, source, companies: list | None = None) -> str:
+    """Why a founding year or a location read at `source` is not kept, or
+    "" (2026-12-27, review round 14's verifiers, "comply with cloudflare"):
+    the one hold of the two doors that keep such a fact - act_set_founded,
+    for the page belt's Founded editor's "where you read it" (the Founding
+    year tab's Save sends none), and proposal_rulings._accept_fact, for an
+    agent's quote url. desk_refusal of the company with its own addresses
+    (`own`) and of desk_typed_addresses(source); where that names nothing,
+    DESK_UNPLAIN_WHY where a host the source itself, its addresses or
+    their queries name does not read or will not take its UTS 46 form
+    (_host_will_not_encode over desk_typed_addresses(source, within=False):
+    a host-like run in a path or a fragment is asked only of the refusal
+    rule, so a file name too long for UTS 46 holds nothing). Round 13's
+    two doors asked different lists: the quote's url itself was asked, the
+    source itself was not, so these three - hosts that will not encode,
+    which desk_source_addresses cuts to https://acme, to https://ac and
+    https://me.com/about, and to https://acme - were held at the Proposals
+    tab and kept at the Founded editor: "https://acme'.com/about",
+    "https://ac me.com/about", "https://acme(x).com/about". Not shared:
+    act_set_founded alone refuses a source over FOUNDED_SOURCE_MAX
+    characters, before it is read; _accept_fact alone holds a quote url
+    that reads as no address."""
+    held = desk_refusal(cid, desk_typed_addresses(source), companies=companies, own=True)
+    if held:
+        return held
+    return (DESK_UNPLAIN_WHY if any(_host_will_not_encode(u) for u in desk_typed_addresses(source, within=False))
+            else "")
 
 
 def desk_source_addresses(text, within: bool = True) -> list:
@@ -4973,8 +5029,9 @@ def desk_source_addresses(text, within: bool = True) -> list:
     "." and those characters gone; so is a word's percent-decoded form
     before the host-like runs inside it are found. Each address found is
     then asked through desk_refusal, which asks a host that is not plain
-    ASCII in its UTS 46 form (_desk_reading), and act_set_founded refuses
-    the year where a host the addresses above name will not encode
+    ASCII in its UTS 46 form (_desk_reading), and desk_source_refusal
+    (act_set_founded, proposal_rulings._accept_fact) refuses the year
+    where a host the addresses above name will not encode
     (_host_will_not_encode; the runs in paths and fragments, below,
     aside).
 
@@ -4987,7 +5044,7 @@ def desk_source_addresses(text, within: bool = True) -> list:
     "...#q=acme.com" - is asked of acme.com, as one quoted from the site
     is. A run there that names a host which never refused costs only the
     question: "St.Louis", "report.pdf" and the like are asked and hold
-    nothing, and act_set_founded's hold for a host that will not encode
+    nothing, and desk_source_refusal's hold for a host that will not encode
     reads the addresses without these runs (`within` False), so a long file
     name in a path, which UTS 46 will not take, holds nothing either. A
     version number ("2.1.0") is no host-like run at all."""
