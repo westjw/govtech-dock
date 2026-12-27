@@ -1054,9 +1054,10 @@ _REFUSED_READ: tuple | None = None           # (path, mtime_ns, size) of the fil
 #     conference scrub's tries, the desk's Blocked boards queue, the blocked
 #     sources), so refresh.py, build_board.py, the finders and readers, the
 #     desk and bot_auth --try ask none of them from this machine.
-#   - OFF GITHUB, every Workday host while the owner's pause holds, and
-#     every address on ats.rippling.com and jobs.gusto.com, which refuse the
-#     crawler (MAC_PLATFORMS_REFUSED, below).
+#   - OFF GITHUB, Workday's job-board hosts (*.myworkdayjobs.com,
+#     *.myworkdaysite.com) while the owner's pause holds, and every address
+#     on ats.rippling.com and jobs.gusto.com, which refuse the crawler
+#     (MAC_PLATFORMS_REFUSED, below).
 # Kept apart from _REFUSED (_SEEDED), so a seeded refusal is never written
 # into this job's file and so into another workflow's ledger. Taken in again
 # once an hour by a process that outlives that (the desk's server). RECORDS
@@ -1085,7 +1086,7 @@ _SEED_FAILED: tuple | None = None            # (monotonic, why) the records last
 # still read every Workday tenant from this machine. So OFF GITHUB
 # (GITHUB_ACTIONS is not 'true') refused_host refuses, before anything is
 # sent, robots.txt included:
-#   - every Workday host (the 'workday' gate: *.myworkdayjobs.com,
+#   - Workday's job-board hosts (the 'workday' gate: *.myworkdayjobs.com,
 #     *.myworkdaysite.com) while workday_snapshot.PAUSED says anything, or
 #     cannot be read - the desk's own rule (admin._mac_workday_paused);
 #   - every address on ats.rippling.com (a Cloudflare challenge) and on

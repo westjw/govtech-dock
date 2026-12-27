@@ -45,10 +45,13 @@ WHERE = {
     "builtin":   ("Built In", r"builtin\."),
     # WELLFOUND, formerly AngelList Talent, and the startup default. Its
     # company pages are per-company (wellfound.com/company/<slug>/jobs), so
-    # unlike a multi-tenant board the link really is only their openings -
-    # but the whole domain sits behind a Cloudflare bot check that answers
-    # 403 to any fetcher, so it cannot be an `ats` entry. A person opening
-    # the page sees the jobs; that is what capture is for.
+    # unlike a multi-tenant board the link really is only their openings.
+    # There is no Wellfound reader. The weekly link check asks the page on
+    # file (link_check.links_of): it answered HTTP 403 at every check from
+    # 2026-10-05 to 2026-11-04 and a page at every check from 2026-11-11 to
+    # 2026-12-23. A 202, 401, 403 or 429 to the link check there again
+    # refuses the host at the desk (refusal_records.LINK_REFUSED_STATUSES),
+    # and the capture list then leaves the company out.
     "wellfound": ("Wellfound", r"wellfound\.com|angel\.co"),
     "govportal": ("a government jobs portal", r"governmentjobs\.com|neogov|"
                                               r"\.gov/|usajobs\.gov"),
