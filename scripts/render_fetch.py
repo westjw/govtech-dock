@@ -28,6 +28,7 @@ a real listing.
 """
 from __future__ import annotations
 
+import codecs
 import os
 import re
 import pathlib
@@ -1024,14 +1025,49 @@ def _read_attrs(text: str, i: int) -> tuple:
         attrs.append((name, text[start:i], start, i))
 
 
+# (review round 15's verifier, 2026-12-27: html.unescape raises ValueError on a decimal character reference
+# of more than 4,300 digits, int()'s limit, and it came out of title_challenge_in and _looked_at)
+_DECIMAL_REF = re.compile(r"&#([0-9]+)")
+
+
+def _decimal_digits(digits: str) -> str:
+    """A decimal reference's digits as int() reads them, whatever their
+    number: its leading zeros dropped (MEASURED 2026-12-27 in an offline
+    Chromium: "&#" and 5,000 zeros, then "74;", read as "J" - in HTML, in
+    XHTML and in an entity's value) and, eight digits or more being past
+    U+10FFFF, 1114112 for one of eight or more (Chromium's U+FFFD, as
+    html.unescape reads any reference past U+10FFFF)."""
+    digits = digits.lstrip("0") or "0"
+    return digits if len(digits) < 8 else "1114112"
+
+
+_REF_STEP = 6                                      # (_unescape: each '&' html.unescape passes, a call in Python)
+
+
+def _unescape(text: str, work: "_Work | None" = None) -> str:
+    """html.unescape(text), a decimal character reference too long for
+    int() read by its value as Chromium reads it (_decimal_digits), and
+    each character and each '&' it passes charged to `work` where one is
+    given (review round 15: html.unescape reads each '&' in Python, about
+    six units' time, so a title of '&a' read in each of the 35 encodings a
+    page named, or an entity of '&a' read at each use in an open title,
+    had taken 110 to 160 ms charged a unit a character)."""
+    import html as _html
+    if work is not None:
+        work.step(len(text) + _REF_STEP * text.count("&"))
+    try:
+        return _html.unescape(text)
+    except ValueError:
+        return _html.unescape(_DECIMAL_REF.sub(lambda m: "&#" + _decimal_digits(m.group(1)), text))
+
+
 def _is_rules(value: str, xml: bool = False) -> bool:
     """A type attribute's value a browser could read as speculation rules:
     the word in any case, padded, or spelt with character references - and,
     in XML, any value with an entity reference in it."""
-    import html as _html
     if xml and "&" in value:
         return True
-    return _html.unescape(value).strip().translate(_ASCII_LOWER) == "speculationrules"
+    return _unescape(value).strip().translate(_ASCII_LOWER) == "speculationrules"
 
 
 def _script_close(text: str, i: int, work: _Work):
@@ -1465,7 +1501,13 @@ def challenge_in(resp, body=None) -> str:
 # only refuse a page: closed); and in XHTML a title spelt in capitals
 # (<TITLE>) is taken for it, though it is not Chromium's title element -
 # alone, closed the same way, and before the page's own title it passes
-# that title over, as a title in another namespace does. SO IN XHTML EVERY
+# that title over, as a title in another namespace does; and a charset's
+# bytes, where Python's codec and the Encoding Standard's decoder part, as
+# the codec reads them (_web_decoded: MEASURED 2026-12-27 with every lead
+# byte and every next byte, each such character a letter or a mark to the
+# Standard and a mark or U+FFFD here; and twenty ISO-2022-JP escapes and
+# errors, none of them a title only Chromium's reading took for a
+# challenge's - the strict direction). SO IN XHTML EVERY
 # TITLE IS TESTED (2026-12-27, review round 12's verifier): title_challenge_in
 # reads each title element in those bytes, in any case and namespace
 # (_every_xml_title), so a challenge's title so passed over is refused
@@ -1493,7 +1535,9 @@ def challenge_in(resp, body=None) -> str:
 # for titles, its value's character references decoded (a title element
 # "&#60;title>..." builds had no title start in the text); and the bytes are
 # read as each charset the answer names (a Shift_JIS or Big5 ellipsis, two
-# bytes, read as UTF-8 had ended in a letter) and, where they hold '<' and a
+# bytes, read as UTF-8 had ended in a letter) - since review round 15 by the
+# Encoding Standard's labels and as its decoders read them, however many
+# are named (_WEB_ENCODINGS, _web_decoded) - and, where they hold '<' and a
 # zero byte, as UTF-16 with no byte-order mark, either order
 # (title_challenge_in) - every reading of every view on the one budget. NOT
 # READ HERE: a title past those bytes or not ending within them (but for an
@@ -1504,13 +1548,10 @@ def challenge_in(resp, body=None) -> str:
 # read as written, an entity it refers to (its use in the body is read), and
 # a parameter entity's or an external entity's text anywhere (MEASURED:
 # Chromium read neither); entities nested past _ENTITY_DEPTH (an _OutOfWork;
-# Chromium's parse failed at 60); a charset label Python's codecs do not
-# know (the Encoding Standard's x-sjis, windows-31j, windows-874 and
-# x-mac-cyrillic among them), and charsets named past _NAMED_VIEWS (an
-# _OutOfWork); and a body Chromium decodes by guessing, no charset named -
-# MEASURED: an unlabeled Shift_JIS page titled "Just a moment" and an
-# ellipsis was decoded so and titled by it, and the route reads it as UTF-8
-# and hands it over.
+# Chromium's parse failed at 60); and a body Chromium decodes by guessing,
+# no charset named - MEASURED: an unlabeled Shift_JIS page titled "Just a
+# moment" and an ellipsis was decoded so and titled by it, and the route
+# reads it as UTF-8 and hands it over.
 def _first_title(text: str, xml: bool, work: _Work, cut: bool = False):
     """The text of a markup body's first title element, read as the
     tokenizer reads the body (as _rules_blocks reads it: comments, other
@@ -1615,7 +1656,7 @@ def _find_before(text: str, what: str, i: int, stop: int, work: _Work) -> int:
 def _title_text(text: str, end: int, name: str, xml: bool, cut: bool, work: _Work, memo=None, limit=None):
     """The text of the title element whose start tag `name` ends at
     text[end], as document.title takes it before its whitespace is
-    collapsed: its character references decoded (html.unescape) and, in
+    collapsed: its character references decoded (_unescape) and, in
     XML, each CDATA section in it as written (an end tag inside one ends
     nothing; one the text ends in is no text). It runs to the first end tag
     `name` spells, or where there is none to the end of `text`; None where
@@ -1639,12 +1680,10 @@ def _title_text(text: str, end: int, name: str, xml: bool, cut: bool, work: _Wor
     by the title's first words, so whatever the whole text matches this
     matches too (a CDATA section that never ends is still no text: the
     whole's reading)."""
-    import html as _html
     stop_at = len(text) if limit is None else limit
 
     def decoded(a: int, b: int) -> str:
-        work.step(max(0, b - a))
-        return _html.unescape(text[a:b])
+        return _unescape(text[a:b], work)
 
     def memoized(what: str, i: int) -> int:
         """_find(text, what, i), from `memo` where it holds the answer: the first `what` at or past i."""
@@ -1770,7 +1809,8 @@ _XML_CHAR_REF = re.compile(r"&#(?:[xX]([0-9a-fA-F]+)|([0-9]+));")
 _XML_ENTITY_REF = re.compile(r"&([^ \t\r\n&;<>\"'#]+);")
 _XML_PREDEFINED = frozenset({"lt", "gt", "amp", "apos", "quot"})
 _ENTITY_DEPTH = 40
-_WALK_STEP, _ENTITY_STEP = 16, 64                  # (_xml_title_texts: each pass of its loop, each entity it reads)
+_WALK_STEP, _ENTITY_STEP = 16, 64                  # (_xml_title_texts: each pass of its loop and each use of an
+#                                                    entity that is text alone; each other entity it reads)
 
 
 def _xml_char_refs(value: str, work: _Work) -> str:
@@ -1780,7 +1820,7 @@ def _xml_char_refs(value: str, work: _Work) -> str:
 
     def one(m):
         try:
-            return chr(int(m.group(1), 16) if m.group(1) else int(m.group(2)))
+            return chr(int(m.group(1), 16) if m.group(1) else int(_decimal_digits(m.group(2))))
         except (ValueError, OverflowError):
             return m.group(0)
     return _XML_CHAR_REF.sub(one, value)
@@ -1833,6 +1873,23 @@ def _xml_doctype(text: str, i: int, work: _Work) -> tuple:
     return -1, ents
 
 
+def _declared_refs(src: str, start: int, ents: dict, work: _Work) -> tuple:
+    """(starts, matches) of the references in src[start:] to entities the
+    internal subset declares (not XML's own five), found in one pass, each
+    match the pass meets charged (review round 15's verifier, 2026-12-27:
+    they had been looked for again at each use of an entity, every '&name;'
+    passed in Python and charged as a find's run, so a crafted 64 KB body
+    took 1.2 to 1.8 s)."""
+    work.step(max(0, len(src) - start) // _FIND_SHARE + 1)
+    starts, found = [], []
+    for m in _XML_ENTITY_REF.finditer(src, start):
+        work.step(m.end() - m.start())
+        if m.group(1) in ents and m.group(1) not in _XML_PREDEFINED:
+            starts.append(m.start())
+            found.append(m)
+    return starts, found
+
+
 def _xml_title_texts(text: str, cut: bool, work: _Work, out=None) -> list:
     """Each title element of an XML body as Chromium takes its text (above),
     added to `out` (a list, returned): its child text (an XHTML page's
@@ -1847,11 +1904,20 @@ def _xml_title_texts(text: str, cut: bool, work: _Work, out=None) -> list:
     above); otherwise it is read as far as the text goes. A comment, CDATA
     section, processing instruction or tag the text ends in ends the
     reading. All of it charged to `work`: each pass, each character decoded
-    or added, each text given."""
-    import html as _html
+    (and each '&', _unescape) or added, each text given. An entity whose
+    text holds no '<' and no '&' (its character references decoded:
+    "&#160;" for nbsp) is text alone, so its text is added where it is
+    used, at a pass's cost, not read as an input of its own (review round
+    15's verifier, 2026-12-27: each use had cost about 100 units a reading,
+    so an honest XHTML page dense with &nbsp; that named a charset ran its
+    budget out and was aborted)."""
+    import bisect
     out = [] if out is None else out
     ents: dict = {}                                # (the internal subset's general entities: name to text)
-    inputs = [[text, 0, -1]]                       # (the body and each entity being read: text, where, next '<')
+    plain: dict = {}                               # (those whose text is text alone: added where used)
+    refs: dict = {}                                # (each other one's references to declared entities)
+    inputs = [[text, 0, -1, None, 0]]              # (the body and each entity being read: text, where, next '<',
+    #                                                 its references to declared entities, the next of them)
     depth, titles = 0, []                          # (each: depth, child parts, parts so far given, subtree
     #                                                 parts, the subtree parts as at its last child)
     started = doctype = False                      # (a start tag met; a DOCTYPE read)
@@ -1880,8 +1946,7 @@ def _xml_title_texts(text: str, cut: bool, work: _Work, out=None) -> list:
                     titles[0][4] = len(titles[0][3])
 
     def decoded(src: str, a: int, b: int) -> str:
-        work.step(b - a)
-        return _html.unescape(src[a:b])
+        return _unescape(src[a:b], work)
 
     def ended(t) -> None:
         if len(t[1]) > t[2] or not t[1]:
@@ -1898,18 +1963,27 @@ def _xml_title_texts(text: str, cut: bool, work: _Work, out=None) -> list:
             if top[2] < 0:
                 top[2] = n
         lt = top[2]
-        if ents and p < lt:                        # (an entity the page declares, used in its text)
-            ref = next((m for m in _XML_ENTITY_REF.finditer(src, p, lt)
-                        if m.group(1) in ents and m.group(1) not in _XML_PREDEFINED), None)
-            work.step(((lt if ref is None else ref.end()) - p) // _FIND_SHARE + 1)
-            if ref is not None:
+        if top[3] is not None and p < lt:          # (an entity the page declares, used in its text)
+            starts, found = top[3]
+            k, pushed = bisect.bisect_left(starts, p, top[4]), False
+            while k < len(starts) and starts[k] < lt:
+                ref, k = found[k], k + 1
                 if titles:
                     add_text(decoded(src, p, ref.start()))
+                p = ref.end()
+                if ref.group(1) in plain:          # (text alone: added here, at a pass's cost)
+                    work.step(_WALK_STEP)
+                    if titles:
+                        add_text(plain[ref.group(1)])
+                    continue
                 if len(inputs) > _ENTITY_DEPTH:
                     raise _OutOfWork
-                top[1] = ref.end()
                 work.step(_ENTITY_STEP)
-                inputs.append([ents[ref.group(1)], 0, -1])
+                inputs.append([ents[ref.group(1)], 0, -1, refs.get(ref.group(1)), 0])
+                pushed = True
+                break
+            top[1], top[4] = p, k
+            if pushed:
                 continue
         if titles and p < lt:
             add_text(decoded(src, p, lt))
@@ -1936,6 +2010,13 @@ def _xml_title_texts(text: str, cut: bool, work: _Work, out=None) -> list:
                 for name, value in found.items():
                     ents[name] = _xml_char_refs(value, work)
                     _every_xml_title(ents[name], False, work, out)
+                    if "<" not in ents[name] and "&" not in ents[name]:
+                        plain[name] = ents[name]
+                if ents and i >= 0:                # (each one's references, and the body's, found once)
+                    for name, value in ents.items():
+                        if name not in plain:
+                            refs[name] = _declared_refs(value, 0, ents, work)
+                    top[3], top[4] = _declared_refs(src, i, ents, work), 0
             else:
                 q = _find(src, ">", lt + 2, work)
                 i = -1 if q < 0 else q + 1
@@ -1974,48 +2055,194 @@ def _xml_title_texts(text: str, cut: bool, work: _Work, out=None) -> list:
 
 
 _ASCII_WS_RUN = re.compile(r"[\t\n\f\r ]+")
-# (review round 14's verifier, 2026-12-27) the Encoding Standard's encodings by the names Python's codecs
-# give them (utf-8 and UTF-16 aside: views of their own - and ISO-2022-JP, the main view where the header
-# names it, a named view where only a meta tag or the XML declaration does), and where an answer names one
-_WEB_CODECS = frozenset({
-    "cp866", "iso8859-1", "iso8859-2", "iso8859-3", "iso8859-4", "iso8859-5", "iso8859-6", "iso8859-7",
-    "iso8859-8", "iso8859-9", "iso8859-10", "iso8859-11", "iso8859-13", "iso8859-14", "iso8859-15", "iso8859-16",
-    "koi8-r", "koi8-u", "mac-roman", "mac-cyrillic", "tis-620", "cp874", "cp1250", "cp1251", "cp1252", "cp1253",
-    "cp1254", "cp1255", "cp1256", "cp1257", "cp1258", "ascii", "gbk", "gb2312", "gb18030", "big5", "big5hkscs",
-    "euc_jp", "shift_jis", "cp932", "euc_kr", "cp949", "iso2022_jp"})
+# THE ENCODING STANDARD'S LABELS, EACH READ BY THE WIDEST PYTHON CODEC FOR ITS
+# ENCODING (review round 15's verifier, 2026-12-27: a label had been read by
+# the Python codec of its name, narrower than the Standard's decoder - or by
+# none, for x-sjis, windows-31j, cn-big5 and x-gbk - so a page a meta tag or
+# its header named gb2312, shift_jis, x-sjis, windows-31j, cn-big5 or x-gbk,
+# titled "Just a moment" and a punctuation mark two bytes long, which an
+# offline Chromium titled so, was handed over). MEASURED that day in an
+# offline Chromium: each label below is one its TextDecoder knows, for that
+# encoding, and each other name tried (cp932, cp936, big5hkscs, latin-1,
+# utf16 and more) is none; a label is matched with its ASCII whitespace
+# stripped, in any ASCII case; and each single-byte decoder read every byte
+# as its codec here does but where the codec has no character for it - a C1
+# control there, U+FFFD here: to the title test both neither a letter nor a
+# space - and KOI8-U's 0xAE and 0xBE, letters there, box drawings here (the
+# strict direction). "utf-16" stands for UTF-16's labels, "replacement" for
+# the encodings Chromium reads no text in (a page so named had no title),
+# and "x-user-defined" for the one whose bytes past ASCII are U+F780 on.
+_WEB_ENCODINGS = (
+    ("utf-8", "unicode-1-1-utf-8 unicode11utf8 unicode20utf8 utf-8 utf8 x-unicode20utf8"),
+    ("cp866", "866 cp866 csibm866 ibm866"),
+    ("iso8859_2", "csisolatin2 iso-8859-2 iso-ir-101 iso8859-2 iso88592 iso_8859-2 iso_8859-2:1987 l2 latin2"),
+    ("iso8859_3", "csisolatin3 iso-8859-3 iso-ir-109 iso8859-3 iso88593 iso_8859-3 iso_8859-3:1988 l3 latin3"),
+    ("iso8859_4", "csisolatin4 iso-8859-4 iso-ir-110 iso8859-4 iso88594 iso_8859-4 iso_8859-4:1988 l4 latin4"),
+    ("iso8859_5", "csisolatincyrillic cyrillic iso-8859-5 iso-ir-144 iso8859-5 iso88595 iso_8859-5 "
+                  "iso_8859-5:1988"),
+    ("iso8859_6", "arabic asmo-708 csiso88596e csiso88596i csisolatinarabic ecma-114 iso-8859-6 iso-8859-6-e "
+                  "iso-8859-6-i iso-ir-127 iso8859-6 iso88596 iso_8859-6 iso_8859-6:1987"),
+    ("iso8859_7", "csisolatingreek ecma-118 elot_928 greek greek8 iso-8859-7 iso-ir-126 iso8859-7 iso88597 "
+                  "iso_8859-7 iso_8859-7:1987 sun_eu_greek"),
+    ("iso8859_8", "csiso88598e csisolatinhebrew hebrew iso-8859-8 iso-8859-8-e iso-ir-138 iso8859-8 iso88598 "
+                  "iso_8859-8 iso_8859-8:1988 visual csiso88598i iso-8859-8-i logical"),
+    ("iso8859_10", "csisolatin6 iso-8859-10 iso-ir-157 iso8859-10 iso885910 l6 latin6"),
+    ("iso8859_13", "iso-8859-13 iso8859-13 iso885913"),
+    ("iso8859_14", "iso-8859-14 iso8859-14 iso885914"),
+    ("iso8859_15", "csisolatin9 iso-8859-15 iso8859-15 iso885915 iso_8859-15 l9"),
+    ("iso8859_16", "iso-8859-16"),
+    ("koi8_r", "cskoi8r koi koi8 koi8-r koi8_r"),
+    ("koi8_u", "koi8-ru koi8-u"),
+    ("mac_roman", "csmacintosh mac macintosh x-mac-roman"),
+    ("cp874", "dos-874 iso-8859-11 iso8859-11 iso885911 tis-620 windows-874"),
+    ("cp1250", "cp1250 windows-1250 x-cp1250"),
+    ("cp1251", "cp1251 windows-1251 x-cp1251"),
+    ("cp1252", "ansi_x3.4-1968 ascii cp1252 cp819 csisolatin1 ibm819 iso-8859-1 iso-ir-100 iso8859-1 iso88591 "
+               "iso_8859-1 iso_8859-1:1987 l1 latin1 us-ascii windows-1252 x-cp1252"),
+    ("cp1253", "cp1253 windows-1253 x-cp1253"),
+    ("cp1254", "cp1254 csisolatin5 iso-8859-9 iso-ir-148 iso8859-9 iso88599 iso_8859-9 iso_8859-9:1989 l5 "
+               "latin5 windows-1254 x-cp1254"),
+    ("cp1255", "cp1255 windows-1255 x-cp1255"),
+    ("cp1256", "cp1256 windows-1256 x-cp1256"),
+    ("cp1257", "cp1257 windows-1257 x-cp1257"),
+    ("cp1258", "cp1258 windows-1258 x-cp1258"),
+    ("mac_cyrillic", "x-mac-cyrillic x-mac-ukrainian"),
+    ("gb18030", "chinese csgb2312 csiso58gb231280 gb2312 gb_2312 gb_2312-80 gbk iso-ir-58 x-gbk gb18030"),
+    ("big5hkscs", "big5 big5-hkscs cn-big5 csbig5 x-x-big5"),
+    ("euc_jp", "cseucpkdfmtjapanese euc-jp x-euc-jp"),
+    ("iso2022_jp_ext", "csiso2022jp iso-2022-jp"),
+    ("cp932", "csshiftjis ms932 ms_kanji shift-jis shift_jis sjis windows-31j x-sjis"),
+    ("cp949", "cseuckr csksc56011987 euc-kr iso-ir-149 korean ks_c_5601-1987 ks_c_5601-1989 ksc5601 ksc_5601 "
+              "windows-949"),
+    ("utf-16", "csunicode iso-10646-ucs-2 ucs-2 unicode unicodefeff utf-16 utf-16le unicodefffe utf-16be"),
+    ("replacement", "csiso2022kr hz-gb-2312 iso-2022-cn iso-2022-cn-ext iso-2022-kr replacement"),
+    ("x-user-defined", "x-user-defined"))
+_WEB_LABELS = {label: codec for codec, labels in _WEB_ENCODINGS for label in labels.split()}
+_CJK_CODECS = frozenset({"gb18030", "big5hkscs", "euc_jp", "cp932", "cp949"})
+_X_USER_DEFINED = "".join(map(chr, range(128))) + "".join(chr(0xF780 + b) for b in range(128))
 _META_CHARSET = re.compile(rb"<meta[\t\n\f\r /][^<>]*?charset[\t\n\f\r ]*=[\t\n\f\r ]*(?:[\"'][\t\n\f\r ]*)?"
                            rb"([A-Za-z0-9._:+-]{1,40})", re.I)
 _XML_DECL_ENCODING = re.compile(rb"<\?xml[^<>]*?encoding[\t\n\r ]*=[\t\n\r ]*[\"']([A-Za-z0-9._:+-]{1,40})")
-_NAMED_VIEWS = 3
 
 
-def _named_codecs(raw: bytes, charset: str, kind: str) -> list:
-    """The codecs of the charsets an answer names for its bytes, in order,
-    once each (review round 14's verifier, 2026-12-27): its Content-Type's,
-    and in HTML each meta tag's (charset=, or an http-equiv's content) and an
-    XML declaration's encoding, in XML the declaration's - each one Python's
-    codecs know as one of the Encoding Standard's (_WEB_CODECS). MEASURED
-    that day in an offline Chromium: the first of these it knows is the one
-    it reads by (a header naming one it does not know, or a first meta that
-    does not, passes to the next; a meta in the head past the first 1024
-    bytes still counts; and in HTML an XML declaration's too); every one is
-    read here, the strict direction."""
-    import codecs
-    labels = [charset.encode("latin-1", "replace")] if charset else []
+def _web_error(exc):
+    """A byte a CJK codec has no character for, read as the Encoding
+    Standard's decoder reads it (review round 15, 2026-12-27): one U+FFFD
+    for it and each byte the Standard's decoder takes with it - a lead
+    byte's next byte where that is not ASCII, GB 18030's four bytes its
+    ranges do not map, EUC-JP's three of JIS X 0212 - and GBK's 0x80 as the
+    euro sign. Python's codecs take the lead byte alone and read the next
+    again as a character of its own: MEASURED that day, a GBK, Shift_JIS or
+    EUC-JP "Just a moment" and two or four such bytes, which an offline
+    Chromium titled "Just a moment" and U+FFFD, had been read as ending in a
+    letter (with a TextDecoder: 25,141 such GBK sequences, 952 EUC-JP's and
+    544 Shift_JIS's of every lead byte with every next byte; none since)."""
+    if not isinstance(exc, UnicodeDecodeError):
+        raise exc
+    raw, s, enc = exc.object, exc.start, exc.encoding
+    n, b = len(raw), raw[s]
+    if enc == "gb18030":
+        if b == 0x80:
+            return "\u20ac", s + 1
+        if 0x81 <= b <= 0xFE and s + 1 < n and 0x30 <= raw[s + 1] <= 0x39:
+            if s + 2 >= n or (0x81 <= raw[s + 2] <= 0xFE and s + 3 >= n):
+                return "\ufffd", n                 # (the bytes end inside the four)
+            if 0x81 <= raw[s + 2] <= 0xFE and 0x30 <= raw[s + 3] <= 0x39:
+                return "\ufffd", s + 4
+            return "\ufffd", s + 1
+    lead = (0x81 <= b <= 0x9F or 0xE0 <= b <= 0xFC) if enc == "cp932" else \
+        (b in (0x8E, 0x8F) or 0xA1 <= b <= 0xFE) if enc == "euc_jp" else 0x81 <= b <= 0xFE
+    if not lead:
+        return "\ufffd", s + 1
+    if s + 1 >= n:
+        return "\ufffd", n
+    if enc == "euc_jp" and b == 0x8F and 0xA1 <= raw[s + 1] <= 0xFE:
+        return "\ufffd", (n if s + 2 >= n else s + 3 if raw[s + 2] >= 0x80 else s + 2)
+    return "\ufffd", (s + 2 if raw[s + 1] >= 0x80 else s + 1)
+
+
+codecs.register_error("render_fetch.web", _web_error)
+
+
+def _web_decoded(raw: bytes, codec: str, work: _Work) -> str:
+    """The bytes as the Encoding Standard's decoder reads them, by a codec
+    of _WEB_ENCODINGS, the decoding charged to `work`: a CJK codec's
+    errors as the Standard reads them (_web_error), each charged, and the
+    two of its characters that read otherwise and could make a title a
+    challenge's - MEASURED 2026-12-27 with every lead byte and every next
+    byte: GB 18030's 0xA3A0, U+3000 to the Standard and U+E5E5 to Python,
+    and Big5's 0x8862 and 0x8864, which Chromium read as U+0093 and U+FFFD
+    and Python reads as a letter and a mark - read as the Standard's. (Its
+    other characters that read otherwise are a letter or a mark to it and a
+    mark or U+FFFD here: the strict direction.)"""
+    work.step(len(raw) // _FIND_SHARE + 1)
+    if codec == "x-user-defined":
+        return codecs.charmap_decode(raw, "strict", _X_USER_DEFINED)[0]
+    if codec not in _CJK_CODECS:
+        return raw.decode(codec, "replace")
+    text = raw.decode(codec, "render_fetch.web")
+    work.step(text.count("\ufffd"))                # (each error a call in Python)
+    if codec == "gb18030":
+        return text.replace("\ue5e5", "\u3000")
+    if codec == "big5hkscs":
+        return text.replace("\u00ca\u0304", "\ufffd").replace("\u00ca\u030c", "\ufffd")
+    return text
+
+
+def _named_codecs(raw: bytes, charset: str, kind: str, work: _Work) -> list:
+    """The codecs (_WEB_ENCODINGS) of the charsets an answer names for its
+    bytes, in order, once each (review rounds 14 and 15's verifiers,
+    2026-12-27): its Content-Type's, and in HTML each meta tag's (charset=,
+    or an http-equiv's content) and an XML declaration's encoding, in XML
+    the declaration's - each label matched as the Encoding Standard matches
+    one, each charged to `work`. MEASURED in an offline Chromium: the first
+    of these it knows is the one it reads by (a header naming one it does
+    not know, or a first meta that does not, passes to the next; a meta in
+    the head past the first 1024 bytes still counts; and in HTML an XML
+    declaration's too); every one is read here, the strict direction. And
+    as Chromium reads them (MEASURED 2026-12-27): UTF-16 that a meta tag or
+    the XML declaration names is UTF-8 (the header's is the main view,
+    _codec_of), x-user-defined that a meta tag names is windows-1252 (the
+    header's or the declaration's is itself), and an encoding Chromium
+    reads no text in ("replacement") gives no reading."""
+    found = [("header", charset)] if charset else []
     if kind == "html":
-        labels += [m.group(1) for m in _META_CHARSET.finditer(raw)]
+        found += [("meta", m.group(1).decode("ascii")) for m in _META_CHARSET.finditer(raw)]
     decl = _XML_DECL_ENCODING.match(raw)
     if decl:
-        labels.append(decl.group(1))
+        found.append(("declaration", decl.group(1).decode("ascii")))
+    work.step(len(found) + 1)
     names: list = []
-    for label in labels:
-        try:
-            name = codecs.lookup(label.decode("ascii").strip()).name
-        except (LookupError, UnicodeDecodeError, ValueError):
-            continue
-        if name in _WEB_CODECS and name not in names:
+    for where, label in found:
+        name = _WEB_LABELS.get(label.strip(_TAG_WS).translate(_ASCII_LOWER))
+        if name == "utf-16":
+            name = None if where == "header" else "utf-8"
+        elif name == "x-user-defined" and where == "meta":
+            name = "cp1252"
+        if name not in (None, "replacement") and name not in names:
             names.append(name)
     return names
+
+
+def _views(raw: bytes, charset: str, kind: str, work: _Work):
+    """Each reading of an answer's bytes title_challenge_in tests (its
+    docstring says which), made as it is wanted, each charged to `work`."""
+    codec, keep = _codec_of(raw, charset)
+    rest = raw[keep:]
+    work.step(len(raw) // _FIND_SHARE + 1)
+    if codec.startswith("utf-16"):
+        yield rest[:len(rest) // 2 * 2].decode(codec, "replace")
+    else:
+        yield rest.decode("utf-8" if codec == "latin-1" else codec, "replace")
+    if b"\x1b" in raw:                             # (and where the header names ISO-2022-JP: below)
+        work.step(len(raw) // _FIND_SHARE + 1)
+        yield _ESCAPES.sub(b"", raw).decode("utf-8", "replace")
+    for alt, mark in (("utf-16-le", b"<\x00"), ("utf-16-be", b"\x00<")):
+        if codec != alt and mark in raw:
+            work.step(len(raw) // _FIND_SHARE + 1)
+            yield raw[:len(raw) // 2 * 2].decode(alt, "replace")
+    for name in _named_codecs(raw, charset, kind, work):
+        yield _web_decoded(raw, name, work)
 
 
 def title_challenge_in(resp, body=None) -> str:
@@ -2034,14 +2261,22 @@ def title_challenge_in(resp, body=None) -> str:
     refuses no host. THE BYTES ARE READ EVERY WAY CHROMIUM MAY DECODE THEM
     (review round 14's verifier, 2026-12-27): as the answer names them (a
     byte-order mark, a UTF-16 or ISO-2022-JP charset), else as UTF-8; where
-    they hold ISO-2022-JP's escapes, without them; where they hold '<' and a
-    zero byte, as UTF-16 with no byte-order mark, either order (Chromium
-    reads a body that starts '<?x' so: MEASURED, an XHTML page and an HTML
-    one titled "Just a moment..." that way); and as each charset it names
-    (_named_codecs: a Shift_JIS or Big5 "Just a moment" and an ellipsis,
-    whose second byte UTF-8 reads as a letter, was handed over; more than
-    _NAMED_VIEWS of them is an _OutOfWork). Every view's every reading draws
-    on one budget for the answer, so the views do not multiply its cost."""
+    they hold ISO-2022-JP's escapes, without them (where the header names
+    ISO-2022-JP too, since review round 15: Python's decoder reads an
+    escape it does not know as written, so "Just a moment", ESC and ESC ( B
+    had read as ending in a letter, and Chromium's TextDecoder read U+FFFD);
+    where they hold '<' and a zero byte, as UTF-16 with no byte-order mark,
+    either order (Chromium reads a body that starts '<?x' so: MEASURED, an
+    XHTML page and an HTML one titled "Just a moment..." that way); and as
+    each charset it names (_named_codecs: a Shift_JIS or Big5 "Just a
+    moment" and an ellipsis, whose second byte UTF-8 reads as a letter, was
+    handed over), by the Encoding Standard's labels and its decoders
+    (_WEB_ENCODINGS, _web_decoded: review round 15's verifier). Every
+    view's every reading draws on one budget for the answer, so the views
+    do not multiply its cost - each distinct view read, however many
+    charsets the answer names (review round 15's verifier: past three of
+    them the reading had given up, so an honest page that named four was
+    aborted)."""
     if not isinstance(body, (bytes, bytearray, str)) or not body:
         return ""
     try:
@@ -2058,25 +2293,8 @@ def title_challenge_in(resp, body=None) -> str:
         return ""
     size = _sniff()
     cut = len(body) > size                         # (review round 11: the body runs past what is read)
-    named: list = []
-    if isinstance(body, str):
-        views = [body[:size]]
-    else:
-        raw = bytes(body[:size])
-        codec, keep = _codec_of(raw, charset)
-        rest = raw[keep:]
-        if codec.startswith("utf-16"):
-            views = [rest[:len(rest) // 2 * 2].decode(codec, "replace")]
-        else:
-            views = [rest.decode("utf-8" if codec == "latin-1" else codec, "replace")]
-        if b"\x1b" in raw and codec != "iso2022_jp":
-            views.append(_ESCAPES.sub(b"", raw).decode("utf-8", "replace"))
-        for alt, mark in (("utf-16-le", b"<\x00"), ("utf-16-be", b"\x00<")):
-            if codec != alt and mark in raw:
-                views.append(raw[:len(raw) // 2 * 2].decode(alt, "replace"))
-        named = _named_codecs(raw, charset, kind)
-        views += [raw.decode(name, "replace") for name in named[:_NAMED_VIEWS]]
     work = _Work(len(body[:size]))                 # (one budget, every view's every reading)
+    views = [body[:size]] if isinstance(body, str) else _views(bytes(body[:size]), charset, kind, work)
     seen: set = set()
     for text in views:
         if text in seen:
@@ -2097,8 +2315,6 @@ def title_challenge_in(resp, body=None) -> str:
                 return f"HTTP {status}: a challenge page by its title ({title[:60]!r})"
         if short is not None:
             raise short
-    if len(named) > _NAMED_VIEWS:                  # (charsets past those read: the reading gives up)
-        raise _OutOfWork
     return ""
 
 

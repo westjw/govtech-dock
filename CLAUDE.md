@@ -1032,7 +1032,12 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     entities where it uses them, `_xml_title_texts` - and the bytes read as
     each charset the answer names and as UTF-16 with no byte-order mark,
     every reading on one budget; `CHALLENGE_TITLE` no longer backtracks
-    over a padded title) and again on the top page once drawn,
+    over a padded title; round 15: the charsets by the Encoding Standard's
+    labels and as its decoders read them, however many are named,
+    `_WEB_ENCODINGS`, `_web_decoded`, an entity that is text alone added
+    where it is used, each entity's references found once, each '&' a title
+    decodes charged, a long decimal reference read by its value) and again
+    on the top page once drawn,
     after its scripts ran (`challenged()`, `challenge_seen()`); a script,
     stylesheet, image, media or font answer is handed over as it came where
     no redirect came before it, a challenge in its headers refusing the host
