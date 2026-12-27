@@ -27303,23 +27303,48 @@ def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
     endpoint asked, applies one it holds back (companies.json and
     manual.json as they were, the note still pending, its reason printed),
     asks find_ats of one, wires a board on a refused platform that a clean
-    page names, or leaves a clean note unapplied."""
+    page names, or leaves a clean note unapplied.
+
+    THE OTHER OWN ADDRESSES, THE PAGE A CLEAN NOTE WAS READ ON, THE MARK
+    (2026-12-26, "comply with cloudflare"; review). FAILS too if
+    apply_task_notes applies a note whose value is clean but whose page was
+    read on a refused host, for a clean company; if a company held only by
+    its careers page on file (an html ref on a refused host), or only by its
+    board's own address (board.json's board_url), is taken by a capture or
+    Add board, or listed on the Scrub tab; if act_task_note stages a
+    posts-at value with no http(s) scheme that names a place needing a link
+    (a refused host among them), or refuses one of the two words that need
+    none ("by email only", "an outside recruiter"); or if, of two notes for
+    one company and kind saved in the same second, one landing and one held
+    back, both are marked applied - a note is marked by its place in the
+    file (apply_task_notes._mark), never by (company, kind, at)."""
     import add_company
+    import verify_boards
     import admin as _admin
     import apply_task_notes as atn
+    import page_belt as pb
     errors = 0
     today = dt.date.today().isoformat()
 
-    def co(cid, ats_block=None):
+    def co(cid, ats_block=None, note_=""):
         return {"id": cid, "name": cid.title(), "sector": "Public Works", "category": "Water",
                 "website": f"https://{cid}.com", "description": "",
                 "ats": ats_block or {"type": "unknown", "ref": None},
-                "hiring": {"status": "Unknown", "roles": [], "note": "", "checked": today}}
+                "hiring": {"status": "Unknown", "roles": [], "note": note_, "checked": today}}
+    # (zn-careers is held only by its careers page on file, zn-boardurl only by its board's own
+    # address: each on the host this process holds refused, its website clean)
     files = {"companies.json": [co("zn-linkcheck"), co("zn-blocked"),
-                                co("zn-rippling", {"type": "rippling", "ref": "zn-rippling"}), co("zn-clean")],
+                                co("zn-rippling", {"type": "rippling", "ref": "zn-rippling"}), co("zn-clean"),
+                                co("zn-careers", {"type": "html", "ref": "https://www.zn-process.com/zn-careers/careers"},
+                                   "page scan found no listings"),
+                                co("zn-boardurl")],
              "board.json": {"organizations": [{"id": "zn-rippling",
-                                               "board_url": "https://ats.rippling.com/zn-rippling/jobs"}],
+                                               "board_url": "https://ats.rippling.com/zn-rippling/jobs"},
+                                              {"id": "zn-careers", "enumerable": False},
+                                              {"id": "zn-boardurl",
+                                               "board_url": "https://www.zn-process.com/zn-boardurl/jobs"}],
                             "postings": []},
+             "scrub.json": {"zn-boardurl": {"sent_on": today, "sent_by": "owner", "from": "page belt"}},
              "task_notes.json": [],
              "discovery_log.json": {"zn-blocked": {"on": today, "found": False, "retry_soon": True,
                                                    "failed_runs": 1, "note": "blocked at the door (HTTP 403)"}},
@@ -27331,13 +27356,17 @@ def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
     # (what a page names, as find_ats would say: a clean board, and a Rippling board named by a clean page)
     names = {"https://boards.greenhouse.io/znclean": {"type": "greenhouse", "ref": "znclean"},
              "https://zn-clean.com/jobs": {"type": "rippling", "ref": "zn-clean"}}
-    keep = (ats.refused_host, add_company.find_ats, add_company.verify, sys.argv)
+    keep = (ats.refused_host, add_company.find_ats, add_company.verify, sys.argv,
+            verify_boards.board_says, ats.fetch_html_titles, _admin.outward_url)
     try:
         ats.refused_host = lambda u: ("HTTP 403 (selftest)" if ats.refusal_key(u) == "zn-process.com"
                                       else keep[0](u))
         add_company.find_ats = lambda url, paths=None: (asked.append(("find_ats", url)),
                                                         (names.get(url), None, ["nothing named"]))[1]
         add_company.verify = lambda block: (asked.append(("verify", block.get("type"))), (True, "3 posting(s)"))[1]
+        verify_boards.board_says = lambda kind, ref: (asked.append(("board_says", kind)), {"name": None})[1]
+        ats.fetch_html_titles = lambda url: (asked.append(("titles", url)), [])[1]
+        _admin.outward_url = lambda raw: ((raw or "").strip() or None, None)
         with _sandbox_admin(files) as tmp:
             def on_disk():
                 return {p.name: p.read_bytes() for p in tmp.iterdir()
@@ -27363,7 +27392,11 @@ def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
                     ("a note whose page is blank", "founded", "zn-clean", "2011", "  ", "names no web page"),
                     ("a note whose page is no web address", "nothing", "zn-clean", "", "zn-clean.com/careers",
                      "names no web page"),
-                    ("a note whose page is not text", "nothing", "zn-clean", "", 42, "names no web page")):
+                    ("a note whose page is not text", "nothing", "zn-clean", "", 42, "names no web page"),
+                    ("a 'nothing here' for a company whose careers page on file is on a refused host", "nothing",
+                     "zn-careers", "", "https://www.linkedin.com/company/zn-careers/jobs/", _admin.DESK_SKIPPED),
+                    ("a 'nothing here' for a company whose board's own address is on a refused host", "nothing",
+                     "zn-boardurl", "", "https://www.linkedin.com/company/zn-boardurl/jobs/", _admin.DESK_SKIPPED)):
                 before = on_disk()
                 body = dict({"kind": kind, "company_id": cid, "value": value},
                             **({"page_url": page} if page is not None else {}))
@@ -27402,9 +27435,14 @@ def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
                       {"company_id": "zn-rippling", "kind": "website", "value": "https://zn-rippling-new.com",
                        "saw": None},
                       {"company_id": "zn-clean", "kind": "board", "value": "https://zn-clean.com/jobs",
-                       "saw": "https://zn-clean.com/careers"}]
+                       "saw": "https://zn-clean.com/careers"},
+                      # (two founding years for one company saved in the same second: one read on its own
+                      # clean page lands; one clean value read on a refused host is held, and stays pending)
+                      {"company_id": "zn-clean", "kind": "founded", "value": "2015", "saw": "https://zn-clean.com/about"},
+                      {"company_id": "zn-clean", "kind": "founded", "value": "2016",
+                       "saw": "https://www.zn-process.com/about"}]
             for i, n in enumerate(staged):
-                n.update(at=f"{today}T09:0{i}:00-05:00", by="capture-extension", applied=False)
+                n.update(at=f"{today}T09:0{min(i, 5)}:00-05:00", by="capture-extension", applied=False)
             (tmp / "task_notes.json").write_text(json.dumps(took + staged))
             was = {x["id"]: x for x in json.loads((tmp / "companies.json").read_text())}
             asked.clear()
@@ -27418,17 +27456,19 @@ def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
             checks = json.loads((tmp / "manual.json").read_text()).get("checks") or {}
             if exc is not None or rc != 0:
                 errors += fail(f"apply_task_notes --write raised {exc!r} or answered {rc}: {said[-300:]}")
-            if [bool(n.get("applied")) for n in notes] != [True] * 3 + [False] * 5:
+            if [bool(n.get("applied")) for n in notes] != [True] * 3 + [False] * 5 + [True, False]:
                 marked = [(n["company_id"], n["kind"], bool(n.get("applied"))) for n in notes]
-                errors += fail(f"apply_task_notes marked {marked} applied: the three clean notes, and none "
-                               f"of the five it holds back")
+                errors += fail(f"apply_task_notes marked {marked} applied: the four clean notes, and none "
+                               f"of the six it holds back - the founding year read on a refused host included, "
+                               f"though another for the same company was saved in the same second and landed")
             for cid in ("zn-linkcheck", "zn-blocked"):
                 if now.get(cid) != was.get(cid):
                     errors += fail(f"apply_task_notes changed {cid}'s record from a note it holds back: "
                                    f"{was.get(cid)} -> {now.get(cid)}")
             got = now.get("zn-clean") or {}
             if got.get("website") != "https://zn-clean.com" or got.get("ats") != {"type": "greenhouse", "ref": "znclean"} \
-                    or not got.get("ats_note") or (now.get("zn-rippling") or {}).get("year_founded") != 2011 \
+                    or not got.get("ats_note") or got.get("year_founded") != 2015 \
+                    or (now.get("zn-rippling") or {}).get("year_founded") != 2011 \
                     or (now.get("zn-rippling") or {}).get("website") != "https://zn-rippling.com":
                 errors += fail(f"apply_task_notes left zn-clean as {got} and zn-rippling as {now.get('zn-rippling')}: "
                                f"the clean board, 'nothing here' and founding year land, the website on a refused "
@@ -27438,12 +27478,235 @@ def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
             if asked != [("find_ats", "https://boards.greenhouse.io/znclean"), ("find_ats", "https://zn-clean.com/jobs")]:
                 errors += fail(f"apply_task_notes asked {asked}: only the clean board notes' pages are read")
             pend = [ln for ln in said.splitlines() if "PENDING" in ln]
-            if len(pend) != 5 or said.count(_admin.DESK_SKIPPED) < 4 or "names no web page" not in said \
-                    or "the board that page names" not in said:
-                errors += fail(f"apply_task_notes printed {pend}: five notes pending, each with why "
+            if len(pend) != 6 or said.count(_admin.DESK_SKIPPED) < 5 or "names no web page" not in said \
+                    or "the board that page names" not in said or "zn-process.com" not in said:
+                errors += fail(f"apply_task_notes printed {pend}: six notes pending, each with why "
                                f"({_admin.DESK_SKIPPED!r}, the note naming no page, the board a page names)")
+            # 3. A COMPANY HELD ONLY BY ITS CAREERS PAGE ON FILE, OR ONLY BY ITS BOARD'S OWN ADDRESS: the
+            # capture, Add board and the Scrub tab hold it, as the endpoint did
+            cs, bd = _admin.read_companies(), _admin.read("board.json", {})
+            listed, kept, _unread = _admin.scrub_split(cs, bd)
+            if {"zn-careers", "zn-boardurl"} - {r["id"] for r in kept} or \
+                    {"zn-careers", "zn-boardurl"} & {r["id"] for r in listed}:
+                errors += fail(f"the Scrub tab lists {sorted(r['id'] for r in listed)} and holds back "
+                               f"{sorted(r['id'] for r in kept)}: both companies whose own pages are on a refused "
+                               f"host held back")
+            asked.clear()
+            for cid in ("zn-careers", "zn-boardurl"):
+                for what, call in (
+                        ("a capture from LinkedIn", lambda: _admin.act_capture({
+                            "company_id": cid, "by": "owner",
+                            "page_url": f"https://www.linkedin.com/company/{cid}/jobs/",
+                            "jobs": [{"title": "Account Executive", "location": "Austin, TX",
+                                      "url": "https://www.linkedin.com/jobs/view/7"}]})),
+                        ("Add board of a clean board", lambda: pb.act_board({
+                            "id": cid, "url": f"https://boards.greenhouse.io/{cid.replace('-', '')}", "by": "owner"}))):
+                    before = on_disk()
+                    r, exc = _cfr_raised(call)
+                    r = r or {"error": f"raised {exc!r}"}
+                    if not r.get("refused") or "own address is held" not in (r.get("error") or "") \
+                            or on_disk() != before or asked:
+                        errors += fail(f"{what} for {cid}, held only by its own page on a refused host: {r}; "
+                                       f"asked {asked} - refused before anything is asked, and nothing written")
+                    asked.clear()
+            # 4. WHERE THEY POST: an address, or one of the two words that need no link
+            for what, value in (("a refused host typed with no scheme", "www.zn-process.com/jobs"),
+                                ("a clean host typed with no scheme", "zn-clean.com/jobs"),
+                                ("a place that needs a link, named by a word", "LinkedIn")):
+                before = on_disk()
+                r = _admin.act_task_note({"kind": "posts-at", "company_id": "zn-clean", "value": value,
+                                          "page_url": "https://zn-clean.com/careers"})
+                if r.get("ok") or "does not look like an address" not in (r.get("error") or "") \
+                        or on_disk() != before:
+                    errors += fail(f"act_task_note of where they post, {what} ({value!r}): {r} - refused as no "
+                                   f"address, nothing written")
+            for value in ("by email only", "an outside recruiter"):
+                r = _admin.act_task_note({"kind": "posts-at", "company_id": "zn-clean", "value": value,
+                                          "page_url": "https://zn-clean.com/careers"})
+                last = (json.loads((tmp / "task_notes.json").read_text()) or [{}])[-1]
+                if r.get("error") or last.get("value") != value:
+                    errors += fail(f"act_task_note refused where they post as {value!r}, a place that needs "
+                                   f"no link: {r}")
     finally:
-        ats.refused_host, add_company.find_ats, add_company.verify, sys.argv = keep
+        (ats.refused_host, add_company.find_ats, add_company.verify, sys.argv,
+         verify_boards.board_says, ats.fetch_html_titles, _admin.outward_url) = keep
+    return errors
+
+
+def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
+    """A FOUNDING YEAR IS NO WAY ROUND A REFUSAL (2026-12-26, "comply with
+    cloudflare"). The capture extension's founding-year note was refused for
+    a company the desk holds and for a page on a refused site, and its
+    founded list (act_worklist) left such companies out - but a review found
+    the Founding year tab listed every one of them, each with links to its
+    site and about page, and its Save (/api/set-founded, admin.act_set_founded)
+    and the page belt's Founded editor (page_belt.act_founded) kept a year
+    read off a refused site.
+
+    Driven on a sandbox, through the real admin handler on loopback, every
+    fetcher stubbed (nothing leaves this machine): a company whose own
+    website the link check saw answer 403, one in Blocked boards, one whose
+    board is on Workday while the Mac's read is paused, two clean companies,
+    and a host this process holds refused. FAILS if the tab
+    (QUEUES["founded"], /api/queue/founded) lists a held company, or a
+    different set from the extension's founded list; if its badge
+    (/api/queues) counts a held row, or its `held` line does not say how
+    many were held (with no "due": on this tab every row counts); if
+    act_set_founded - called, through /api/set-founded, or through
+    page_belt.act_founded with the "where you read it" it sends - keeps a
+    year for a company the desk holds by its own addresses or at company
+    level, or one whose source names an address on a refused host (with
+    or without its scheme), or anything while the record of refused sites
+    will not read; if a refusal writes companies.json or the journal, or
+    does not say DESK_SKIPPED (DESK_UNREAD); if it refuses a clean year -
+    the Workday company's from its own clean site included: its board's
+    platform is not its own site; if "not stated anywhere" (which writes
+    no year) stops being taken for a held company; or if the page belt's
+    checklist offers the Founding year queue for a company that tab holds
+    back, or not for one it lists."""
+    import http.server
+    import urllib.error
+    import urllib.request
+    import admin as _admin
+    import page_belt as pb
+    errors = 0
+    today = dt.date.today().isoformat()
+
+    def co(cid, ats_block=None):
+        return {"id": cid, "name": cid.title(), "sector": "Public Works", "category": "Water",
+                "website": f"https://{cid}.com", "description": "",
+                "ats": ats_block or {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "roles": [], "note": "", "checked": today}}
+    cos = [co("zf-linkcheck"), co("zf-blocked"),
+           co("zf-workday", {"type": "workday", "ref": ["zfworkday", "wd1", "External"]}),
+           co("zf-clean"), co("zf-clean2")]
+    held_ids, offered_ids = {"zf-linkcheck", "zf-blocked", "zf-workday"}, {"zf-clean", "zf-clean2"}
+    files = {"companies.json": cos,
+             "board.json": {"organizations": [{"id": "zf-workday",
+                                               "board_url": "https://zfworkday.wd1.myworkdayjobs.com/External"}],
+                            "postings": []},
+             "discovery_log.json": {"zf-blocked": {"on": today, "found": False, "retry_soon": True,
+                                                   "failed_runs": 1, "note": "blocked at the door (HTTP 403)"}},
+             "link_health.json": {"checked_on": today, "links": {"zf-linkcheck": [
+                 {"kind": "unread", "status": 403, "url": "https://zf-linkcheck.com/"}]}},
+             "manual.json": {"checks": {}, "postings": []}, "admin_dismissed.json": {}, "news.json": {},
+             "scrub.json": {}, "task_notes.json": [],
+             "schema.json": json.loads((ROOT / "data" / "schema.json").read_text())}
+    keep = (ats.refused_host, _admin._mac_workday_paused)
+    try:
+        ats.refused_host = lambda u: ("HTTP 403 (selftest)" if ats.refusal_key(u) == "zf-process.com"
+                                      else keep[0](u))
+        _admin._mac_workday_paused = lambda: True          # (the owner's pause, whatever the switch says today)
+        with _sandbox_admin(files) as tmp:
+            def on_disk():
+                return {q.name: q.read_bytes() for q in tmp.iterdir()
+                        if q.name in ("companies.json", "admin_journal.jsonl", "admin_dismissed.json")}
+
+            def year(cid):
+                return next((x.get("year_founded"), x.get("founded_source")) for x in _admin.read_companies()
+                            if x["id"] == cid)
+            cs, bd = _admin.read_companies(), _admin.read("board.json", {})
+            # 1. THE TAB AND THE EXTENSION'S LIST: the same rows, no held one
+            rows = {r["id"] for r in _admin.QUEUES["founded"](cs, bd)}
+            got, kept, unread = _admin.founded_split(cs, bd)
+            work = _admin.act_worklist({"queue": "founded", "limit": 50})
+            listed = {r["id"] for r in work.get("rows") or []}
+            if rows != offered_ids or {r["id"] for r in kept} != held_ids or unread \
+                    or listed != rows or work.get("total") != len(rows):
+                errors += fail(f"the Founding year tab lists {sorted(rows)} and holds back "
+                               f"{sorted(r['id'] for r in kept)} ({unread!r}); the extension's founded list is "
+                               f"{sorted(listed)} of {work.get('total')}: both {sorted(offered_ids)}, every company "
+                               f"the desk holds left out of both")
+            # (the page belt's checklist offers the tab's queue where the tab lists the company)
+            for cid in sorted(held_ids | offered_ids):
+                item = next((i for i in pb.card(cs, bd, cid).get("checklist") or [] if i["key"] == "founded"), {})
+                if (item.get("queue") == "founded") != (cid in offered_ids) or (
+                        cid in held_ids and not str(item.get("detail") or "").startswith(
+                            "held back from the Founding year tab: ")):
+                    errors += fail(f"the page belt's founded item for {cid} is {item}: the Founding year queue "
+                                   f"offered only where the tab lists the company, and why where it does not")
+
+            class Quiet(_admin.Handler):
+                def log_message(self, *a):
+                    pass
+            srv = http.server.HTTPServer(("127.0.0.1", 0), Quiet)
+            base = f"http://127.0.0.1:{srv.server_address[1]}"
+            threading.Thread(target=srv.serve_forever, args=(0.005,), daemon=True).start()
+            hdr = {"X-Admin-Token": _admin.TOKEN, "X-Admin-Code": _admin.CONSOLE_CODE,
+                   "Content-Type": "application/json"}
+
+            def ask(path, body=None):
+                req = urllib.request.Request(base + path, method="POST" if body is not None else "GET",
+                                             data=json.dumps(body).encode() if body is not None else None,
+                                             headers=hdr)
+                try:
+                    with urllib.request.urlopen(req, timeout=60) as resp:
+                        return resp.status, json.loads(resp.read())
+                except urllib.error.HTTPError as e:
+                    return e.code, json.loads(e.read() or b"{}")
+            try:
+                # 2. THE ROUTE AND THE BADGE
+                code, served = ask("/api/queue/founded")
+                ids = {r.get("id") for r in served.get("items") or []}
+                if code != 200 or ids != offered_ids or served.get("total") != len(offered_ids) \
+                        or served.get("held") != {"n": len(held_ids), "due": None, "unread": False}:
+                    errors += fail(f"/api/queue/founded answered {code}: rows {sorted(ids)}, total "
+                                   f"{served.get('total')}, held {served.get('held')} - the rows offered, and one "
+                                   f"line saying {len(held_ids)} were held back, with no 'due'")
+                code, counts = ask("/api/queues")
+                if code != 200 or (counts.get("counts") or {}).get("founded") != len(offered_ids):
+                    errors += fail(f"the Founding year tab's badge is {(counts.get('counts') or {}).get('founded')} "
+                                   f"({code}): the {len(offered_ids)} rows offered, never a held one")
+                # 3. REFUSED, SAID, NOTHING WRITTEN
+                for what, call in (
+                        ("Save for a company whose own website refused the link check",
+                         lambda: _admin.act_set_founded({"id": "zf-linkcheck", "year": "2004"})),
+                        ("/api/set-founded for a company in Blocked boards",
+                         lambda: ask("/api/set-founded", {"id": "zf-blocked", "year": "2004"})[1]),
+                        ("a year read at an address on a refused host",
+                         lambda: _admin.act_set_founded({"id": "zf-clean", "year": "2004",
+                                                         "source": "https://www.zf-process.com/about"})),
+                        ("the page belt's Founded editor, read at a refused host typed with no scheme",
+                         lambda: pb.act_founded({"id": "zf-clean", "year": "2004", "by": "owner",
+                                                 "source": "their about page (zf-process.com/about)"})),
+                        ("the page belt's Founded editor, for a company whose own website refused",
+                         lambda: pb.act_founded({"id": "zf-linkcheck", "year": "2004", "by": "owner",
+                                                 "source": "LinkedIn"}))):
+                    before = on_disk()
+                    r, exc = _cfr_raised(call)
+                    r = r or {"error": f"raised {exc!r}"}
+                    if not r.get("refused") or _admin.DESK_SKIPPED not in (r.get("error") or "") \
+                            or "Nothing was written" not in (r.get("error") or "") or on_disk() != before:
+                        errors += fail(f"{what}: {r} - refused, says {_admin.DESK_SKIPPED!r}, writes nothing")
+                # 4. CLEAN YEARS ARE KEPT, AND "NOT STATED ANYWHERE" IS LEFT AS IT WAS
+                r = pb.act_founded({"id": "zf-clean", "year": "2011", "by": "owner",
+                                    "source": "https://www.linkedin.com/company/zf-clean/about/"})
+                if r.get("error") or year("zf-clean") != (2011, "https://www.linkedin.com/company/zf-clean/about/"):
+                    errors += fail(f"the page belt's Founded editor refused a clean year: {r}, {year('zf-clean')}")
+                code, r = ask("/api/set-founded", {"id": "zf-clean2", "year": "2012"})
+                if code != 200 or r.get("error") or year("zf-clean2")[0] != 2012:
+                    errors += fail(f"/api/set-founded refused a clean year: {code} {r}")
+                r = _admin.act_set_founded({"id": "zf-workday", "year": "2013", "source": "https://zf-workday.com/about"})
+                if r.get("error") or year("zf-workday")[0] != 2013:
+                    errors += fail(f"a year for a company on Workday, read off its own clean site, was refused: {r}")
+                r = pb.act_founded({"id": "zf-linkcheck", "unknown": True, "by": "owner"})
+                if r.get("error") or "zf-linkcheck" not in json.dumps(_admin.read("admin_dismissed.json", {})):
+                    errors += fail(f"'not stated anywhere' for a held company was refused: {r}")
+                # 5. RECORDS THAT WILL NOT READ: nothing kept
+                ats.refused_host = lambda u: (_ for _ in ()).throw(
+                    ats.RefusalsUnread("data/refusals/refresh.json: not JSON (selftest)", u))
+                before = on_disk()
+                r, exc = _cfr_raised(lambda: _admin.act_set_founded({"id": "zf-clean2", "year": "2001"}))
+                r = r or {"error": f"raised {exc!r}"}
+                if not r.get("refused") or _admin.DESK_UNREAD not in (r.get("error") or "") \
+                        or on_disk() != before:
+                    errors += fail(f"a founding year while the record of refused sites will not read: {r} - "
+                                   f"refused, says {_admin.DESK_UNREAD!r}, writes nothing")
+            finally:
+                srv.shutdown()
+                srv.server_close()
+    finally:
+        ats.refused_host, _admin._mac_workday_paused = keep
     return errors
 
 
@@ -27477,7 +27740,22 @@ def check_the_page_belt_sends_no_person_to_a_company_the_scrub_tab_holds() -> in
     company a clean page or a clean board; or if pbJobs (admin.html, run
     under node) draws a link, "Move to the top of Scrub" or "Submit to
     workflow" for a held company, or no link and no Scrub button for the
-    clean one."""
+    clean one.
+
+    NEWS AND PLATFORMS (2026-12-26, "comply with cloudflare"). A review
+    found the Newsroom editor linked every headline - 80 cards on file
+    linked an address on a refused site - and the jobs box called a
+    Workday board the owner had paused "a site that turned the crawler
+    away". FAILS too if page_belt.card leaves a news item on a refused
+    host unmarked, or marks one on a clean host held (the item's own
+    address is asked, as the jobs box asks of one board: a wire story of a
+    company held back stays linked), or an item with no address cleared;
+    if the jobs box's `held_kind` is not "platform" for a board on
+    Workday (paused) or Rippling and "refused" for a refused careers page;
+    or if admin.html (pbNewsLine, pbJobs, pbHeldClause, under node) links
+    a held item or one the server did not mark, does not show a held
+    item's headline and reason, does not link a clean one, or calls a
+    platform hold a site that turned the crawler away."""
     import add_company
     import verify_boards
     import admin as _admin
@@ -27492,22 +27770,34 @@ def check_the_page_belt_sends_no_person_to_a_company_the_scrub_tab_holds() -> in
     cos = [co("zb-linkcheck", {"type": "html", "ref": "https://zb-linkcheck.com/careers"}, "page scan found no listings"),
            co("zb-rippling", {"type": "rippling", "ref": "zb-rippling"}),
            co("zb-greenhouse", {"type": "greenhouse", "ref": "zbgreenhouse"}),
-           co("zb-clean", {"type": "html", "ref": "https://zb-clean.com/careers"}, "page scan found no listings")]
+           co("zb-clean", {"type": "html", "ref": "https://zb-clean.com/careers"}, "page scan found no listings"),
+           co("zb-workday", {"type": "workday", "ref": ["zbworkday", "wd1", "External"]})]
     board = {"organizations": [{"id": "zb-linkcheck", "enumerable": False}, {"id": "zb-clean", "enumerable": False},
                                {"id": "zb-rippling", "board_url": "https://ats.rippling.com/zb-rippling/jobs"},
-                               {"id": "zb-greenhouse", "board_url": "https://job-boards.greenhouse.io/zbgreenhouse"}],
+                               {"id": "zb-greenhouse", "board_url": "https://job-boards.greenhouse.io/zbgreenhouse"},
+                               {"id": "zb-workday", "board_url": "https://zbworkday.wd1.myworkdayjobs.com/External"}],
              "postings": []}
+    # (news on file: a release on the held company's own refused site, a wire story of it on a clean
+    # host, a clean company's release, and an item with no address)
+    news = {"zb-linkcheck": {"state": "ok", "items": [
+                {"date": "2026-12-01", "headline": "Zb own-site release", "url": "https://zb-linkcheck.com/news/1"},
+                {"date": "2026-12-02", "headline": "Zb wire story", "url": "https://www.zb-wire.com/story/1"}]},
+            "zb-clean": {"state": "ok", "items": [
+                {"date": "2026-12-03", "headline": "Zb clean release", "url": "https://zb-clean.com/news/1"},
+                {"date": "2026-12-04", "headline": "Zb no address", "url": ""}]}}
     files = {"companies.json": cos, "board.json": board, "scrub.json": {}, "discovery_log.json": {},
              "link_health.json": {"checked_on": today, "links": {
                  cid: [{"kind": "unread", "status": 403, "url": f"https://{cid}.com/"}]
                  for cid in ("zb-linkcheck", "zb-greenhouse")}},
-             "manual.json": {"checks": {}, "postings": []}, "admin_dismissed.json": {}, "news.json": {},
+             "manual.json": {"checks": {}, "postings": []}, "admin_dismissed.json": {}, "news.json": news,
              "schema.json": json.loads((ROOT / "data" / "schema.json").read_text())}
     asked: list = []
     keep = (add_company.find_ats, add_company.verify, verify_boards.board_says, ats.fetch_html_titles,
-            _admin.outward_url, pb.held_back)
+            _admin.outward_url, pb.held_back, _admin._mac_workday_paused)
     jobs: dict = {}
+    cards: dict = {}
     try:
+        _admin._mac_workday_paused = lambda: True          # (the owner's pause, whatever the switch says today)
         add_company.find_ats = lambda url, paths=None: (asked.append(("find_ats", url)), (None, None, []))[1]
         add_company.verify = lambda block: (asked.append(("verify", block.get("type"))), (True, "3 posting(s)"))[1]
         verify_boards.board_says = lambda kind, ref: (asked.append(("board_says", kind)), {"name": None})[1]
@@ -27526,9 +27816,29 @@ def check_the_page_belt_sends_no_person_to_a_company_the_scrub_tab_holds() -> in
                                    for i in pb.checklist(c, ctx)} for c in cs},
                         {c["id"]: pb.reds(c, ctx) for c in cs})
             jobs, items, reds = belt()
+            cards = {cid: pb.card(cs, bd, cid) for cid in ("zb-linkcheck", "zb-clean")}
             pb.held_back = lambda c, ctx: ""                   # (the hold left out: what the belt said before)
             _jobs0, items0, reds0 = belt()
             pb.held_back = keep[5]
+            # 0. THE NEWS ON THE CARD: each item asked by its own address
+            got = {cid: [(n.get("headline"), n.get("held"), n.get("held_kind"))
+                         for n in ((cards[cid].get("news") or {}).get("items") or [])] for cid in cards}
+            own, wire = (got["zb-linkcheck"] + [(None, None, None)] * 2)[:2]
+            clean, bare = (got["zb-clean"] + [(None, None, None)] * 2)[:2]
+            if not own[1] or "refused the crawler" not in str(own[1]) or own[2] != "refused" \
+                    or wire[1] != "" or wire[2] != "" or clean[1] != "" or not bare[1] or bare[2] != "unread":
+                errors += fail(f"page_belt.card marked the news {got}: the release on the refused site held "
+                               f"(why, kind 'refused'), the wire story and the clean release not held - asked by "
+                               f"their own addresses, the company's hold aside - and an item with no address held")
+            # 0b. WHAT KIND OF HOLD THE JOBS BOX SAYS
+            kinds = {cid: (jobs[cid].get("held_kind"), bool(jobs[cid].get("url"))) for cid in jobs}
+            if kinds.get("zb-linkcheck") != ("refused", False) or kinds.get("zb-rippling") != ("platform", False) \
+                    or kinds.get("zb-workday") != ("platform", False) \
+                    or jobs["zb-workday"].get("held") != _admin.DESK_WORKDAY_PAUSED \
+                    or kinds.get("zb-clean") != ("", True) or kinds.get("zb-greenhouse") != ("", True):
+                errors += fail(f"the jobs box's held_kind is {kinds} (Workday says {jobs['zb-workday'].get('held')!r}): "
+                               f"a refused careers page 'refused', a board on Rippling or on Workday while the "
+                               f"Mac's read is paused 'platform' - neither linked - and a clean board ''")
             # 1. THE JOBS BOX AND THE CHECKLIST
             j = jobs["zb-linkcheck"]
             if j["url"] or j["address"] != "https://zb-linkcheck.com/careers" or "refused the crawler" not in j["held"] \
@@ -27607,17 +27917,26 @@ def check_the_page_belt_sends_no_person_to_a_company_the_scrub_tab_holds() -> in
                 errors += fail(f"Add board could not move a company on Rippling onto a clean board: {r or exc!r}")
     finally:
         (add_company.find_ats, add_company.verify, verify_boards.board_says, ats.fetch_html_titles,
-         _admin.outward_url, pb.held_back) = keep
-    # 4. THE JOBS BOX, DRAWN BY admin.html's pbJobs UNDER NODE
+         _admin.outward_url, pb.held_back, _admin._mac_workday_paused) = keep
+    # 4. THE JOBS BOX AND THE NEWS, DRAWN BY admin.html's pbJobs AND pbNewsLine UNDER NODE
     if not shutil.which("node"):
         note("node is not installed: the page belt's jobs box was not drawn by admin.html's own script")
         return errors
     src = (ROOT / "admin.html").read_text()
     el_line = re.search(r"^const el = \(t, cls, txt\) => \{.*?\};$", src, re.M | re.S)
-    i = src.find("function pbJobs(r) {")
-    k = src.find("\n}\n", i) if i >= 0 else -1
-    if not el_line or k < 0:
-        return errors + fail("admin.html no longer defines el or pbJobs as this check reads them")
+
+    def piece(start):
+        a = src.find(start)
+        b = src.find("\n}\n", a) if a >= 0 else -1
+        return src[a:b + 3] if b > a else None
+    fns = [piece("function pbHeldClause(kind) {"), piece("function pbNewsLine(n) {"), piece("function pbJobs(r) {")]
+    if not el_line or None in fns:
+        return errors + fail("admin.html no longer defines el, pbHeldClause, pbNewsLine or pbJobs as this check "
+                             "reads them")
+    lines = [n for cid in ("zb-linkcheck", "zb-clean") for n in ((cards.get(cid) or {}).get("news") or {}).get(
+        "items") or []]
+    # (and an item the server did not mark at all: the page holds it, for nothing cleared it)
+    lines.append({"date": "2026-12-05", "headline": "Zb unmarked", "url": "https://www.zb-wire.com/story/2"})
     js = r"""
 const mk = tag => ({tagName: String(tag).toUpperCase(), className: '', children: [], style: {}, dataset: {},
   attrs: {}, _t: '', parent: null,
@@ -27629,17 +27948,21 @@ const mk = tag => ({tagName: String(tag).toUpperCase(), className: '', children:
 const document = {createElement: mk, createTextNode: s => ({nodeType: 3, textContent: String(s), children: []})};
 const walk = (n, f) => f(n).concat(...(n.children || []).map(c => walk(c, f)));
 const pbDo = async () => ({}), pbWireAnyway = () => {}, pbExplain = () => mk('div');
-""" + el_line.group(0) + "\n" + src[i:k + 3] + "\nconst IN = " + json.dumps(
+""" + el_line.group(0) + "\n" + "\n".join(fns) + "\nconst IN = " + json.dumps(
         [{"id": cid, "jobs": jobs.get(cid) or {}}
-         for cid in ("zb-linkcheck", "zb-rippling", "zb-greenhouse", "zb-clean")]) + r""";
-console.log(JSON.stringify(IN.map(x => { const n = pbJobs({jobs: x.jobs, company: {id: x.id, name: x.id}});
-  return {id: x.id, links: walk(n, m => m.tagName === 'A' ? [String(m.href)] : []),
-          buttons: walk(n, m => m.tagName === 'BUTTON' ? [m.textContent] : []), text: n.textContent}; })));
+         for cid in ("zb-linkcheck", "zb-rippling", "zb-greenhouse", "zb-clean", "zb-workday")]) \
+        + ";\nconst NEWS = " + json.dumps(lines) + r""";
+const links = n => walk(n, m => m.tagName === 'A' ? [String(m.href)] : []);
+console.log(JSON.stringify({jobs: IN.map(x => { const n = pbJobs({jobs: x.jobs, company: {id: x.id, name: x.id}});
+  return {id: x.id, links: links(n),
+          buttons: walk(n, m => m.tagName === 'BUTTON' ? [m.textContent] : []), text: n.textContent}; }),
+  news: NEWS.map(x => { const n = pbNewsLine(x); return {headline: x.headline, links: links(n), text: n.textContent}; })}));
 """
     r = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
     if r.returncode:
         return errors + fail(f"admin.html's pbJobs did not run under node: {r.stderr.strip()[-400:]}")
-    drawn = {d["id"]: d for d in json.loads(r.stdout.strip().splitlines()[-1])}
+    out = json.loads(r.stdout.strip().splitlines()[-1])
+    drawn = {d["id"]: d for d in out["jobs"]}
     scrub_buttons = {"Move to the top of Scrub", "Submit to workflow", "Sent to the Scrub tab"}
     for cid in ("zb-linkcheck", "zb-rippling"):
         d = drawn[cid]
@@ -27658,6 +27981,31 @@ console.log(JSON.stringify(IN.map(x => { const n = pbJobs({jobs: x.jobs, company
     if d["links"] != ["https://zb-clean.com/careers"] or "Move to the top of Scrub" not in d["buttons"] \
             or "on the Scrub tab," not in d["text"]:
         errors += fail(f"pbJobs drew a clean careers page as links {d['links']}, buttons {d['buttons']}")
+    # a platform the desk opens nothing of is said as that, and a refused site as one
+    for cid in ("zb-workday", "zb-rippling"):
+        d = drawn[cid]
+        if d["links"] or "turned the crawler away" in d["text"] \
+                or "nothing on this platform is opened from the desk" not in d["text"]:
+            errors += fail(f"pbJobs drew {cid}, held for its board's platform, as {d['text'][:300]!r} (links "
+                           f"{d['links']}): not linked, and not called a site that turned the crawler away")
+    if "turned the crawler away" not in drawn["zb-linkcheck"]["text"]:
+        errors += fail("pbJobs no longer says a refused careers page is on a site that turned the crawler away")
+    # the news, line by line
+    news_drawn = {d["headline"]: d for d in out["news"]}
+    want_linked = {"Zb wire story": "https://www.zb-wire.com/story/1", "Zb clean release": "https://zb-clean.com/news/1"}
+    for h, d in news_drawn.items():
+        if h in want_linked:
+            if d["links"] != [want_linked[h]]:
+                errors += fail(f"pbNewsLine drew the clean item {h!r} with links {d['links']}: one link, its own")
+        elif d["links"] or h not in d["text"] or "not linked" not in d["text"]:
+            errors += fail(f"pbNewsLine drew the item {h!r}, which the server holds or never cleared, as links "
+                           f"{d['links']} and {d['text'][:240]!r}: its headline as text, with why, and no link")
+    own_line = (news_drawn.get("Zb own-site release") or {}).get("text") or ""
+    if "refused the crawler" not in own_line or "turned the crawler away" not in own_line:
+        errors += fail(f"pbNewsLine drew the release on a refused site as {own_line[:240]!r}: the reason the "
+                       f"server gave, and that a site that turned the crawler away is not opened")
+    if set(news_drawn) != {"Zb own-site release", "Zb wire story", "Zb clean release", "Zb no address", "Zb unmarked"}:
+        errors += fail(f"the news lines drawn were {sorted(news_drawn)}: the card's four items and the unmarked one")
     return errors
 
 
@@ -61765,6 +62113,13 @@ def check_a_company_on_the_board_always_has_a_website() -> int:
     record's website. What a dead or hidden website should do to a listing is
     the owner's question and is not decided here: a record that already
     lacked one is left alone, and out of scope is always allowed.
+
+    A JOB SUBMISSION NAMES ITS PAGE TOO (2026-12-26): act_submit of a job
+    with no link raised TypeError at its journal line, and one with a link
+    of spaces was queued and could never be approved (act_capture takes no
+    capture that names no page). FAILS if either is not answered "a job
+    submission needs a URL" with submissions.json and the journal as they
+    were.
     """
     import admin
     errors = 0
@@ -61842,6 +62197,18 @@ def check_a_company_on_the_board_always_has_a_website() -> int:
         on_file = {c["id"] for c in json.loads((tmp / "companies.json").read_text())}
         if "zz-sent-in" in on_file or "zz-sent-well" not in on_file:
             errors += fail(f"after the two approvals the file holds {sorted(on_file)}")
+
+        def staged():
+            return [(q / n).read_bytes() if (q / n).exists() else None
+                    for q in (tmp,) for n in ("submissions.json", "admin_journal.jsonl")]
+        for body in ({"kind": "job", "title": "Account Executive"},
+                     {"kind": "job", "title": "Account Executive", "url": "  "}):
+            before = staged()
+            r, exc = _cfr_raised(lambda: admin.act_submit(body))
+            r = r or {"error": f"raised {exc!r}"}
+            if r.get("error") != "a job submission needs a URL" or staged() != before:
+                errors += fail(f"act_submit of a job with no link ({body}): {r} - answered 'a job submission "
+                               f"needs a URL', with nothing written")
         cos = admin.read_companies()
         cos.append(co("zz-new", website=None))
         bad = admin.save_companies(cos, "selftest-add", why="fixture", by="agent:selftest")
@@ -62778,8 +63145,10 @@ def check_a_company_can_correct_its_own_record() -> int:
         admin.save_companies = lambda *a, **k: None
         admin.save_decisions = lambda *a, **k: None
         admin.validate = lambda x: None
-        admin.act_capture = lambda body: captured.append(body) or {"ok": True,
-                                                                   "message": "1 added"}
+        # (`own`: the claim door passes own=False since 2026-12-26 -
+        # check_a_company_held_for_its_own_site_still_sends_its_own_jobs)
+        admin.act_capture = lambda body, own=True: captured.append(body) or {"ok": True,
+                                                                             "message": "1 added"}
         p = {"kind": "claim", "id": c["id"], "name": c["name"], "status": "pending",
              "edit": dict(payload, kind=kind, by_domain=domain)}
         return PR.rule({"k": p}, "k", True, why="looks right", by="owner"), c
@@ -62914,6 +63283,97 @@ def check_a_company_can_correct_its_own_record() -> int:
     return errors
 
 
+def check_a_company_held_for_its_own_site_still_sends_its_own_jobs() -> int:
+    """A CLAIM AND A SUBMISSION READ NOTHING OFF THE COMPANY'S SITE (2026-12-26,
+    "comply with cloudflare"). act_capture holds a company whose own website,
+    careers page, board or posting page refused the crawler (`own`), since a
+    capture from the extension is what a person read in their own browser.
+    A review found the same hold refused a company's own correction
+    (proposal_rulings._accept_claim, kind job) and an approved job
+    submission (act_resolve_submission), which read nothing off that site:
+    both pass own=False, and the page and every job link they name are
+    still asked, as the company-level refusals are.
+
+    Driven on a sandbox with the real act_capture: a company whose own
+    website the link check saw answer 403, and one in Blocked boards.
+    FAILS if the held company's claimed job or approved submission on a
+    clean host is refused, or nothing lands in manual.json; if either is
+    taken when its link is on the refused site, or for the company in
+    Blocked boards; or if the capture extension's own capture (act_capture
+    with the body alone, which cannot turn `own` off) is taken for the held
+    company."""
+    import admin as _admin
+    import proposal_rulings as PR
+    errors = 0
+    today = dt.date.today().isoformat()
+
+    def co(cid):
+        return {"id": cid, "name": cid.title(), "sector": "Public Works", "category": "Water",
+                "website": f"https://{cid}.com", "description": "", "ats": {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "roles": [], "note": "", "checked": today}}
+
+    def sub(sid, cid, title, url):
+        return {"id": sid, "kind": "job", "on": today, "status": "pending", "url": url, "name": "",
+                "title": title, "company_id": cid, "location": "Austin, TX", "note": "", "submitted_by": "x"}
+    files = {"companies.json": [co("zc-own"), co("zc-blocked")],
+             "board.json": {"organizations": [], "postings": []},
+             "submissions.json": {"items": [
+                 sub("job-1", "zc-own", "Account Executive", "https://jobs.lever.co/zc-own/1"),
+                 sub("job-2", "zc-own", "Sales Engineer", "https://zc-own.com/careers/se"),
+                 sub("job-3", "zc-blocked", "Account Manager", "https://jobs.lever.co/zc-blocked/3")]},
+             "discovery_log.json": {"zc-blocked": {"on": today, "found": False, "retry_soon": True,
+                                                   "failed_runs": 1, "note": "blocked at the door (HTTP 403)"}},
+             "link_health.json": {"checked_on": today, "links": {"zc-own": [
+                 {"kind": "unread", "status": 403, "url": "https://zc-own.com/"}]}},
+             "manual.json": {"checks": {}, "postings": []}, "admin_dismissed.json": {}, "news.json": {},
+             "schema.json": json.loads((ROOT / "data" / "schema.json").read_text())}
+
+    def claim(cid, title, url):
+        return PR._accept_claim({"id": cid, "name": cid.title(),
+                                 "edit": {"kind": "job", "by_domain": f"{cid}.com", "title": title,
+                                          "url": url, "location": "Columbus, OH"}}, "owner", "looks right", False)
+    with _sandbox_admin(files) as tmp:
+        def on_disk():
+            return {q.name: q.read_bytes() for q in tmp.iterdir()
+                    if q.name in ("manual.json", "submissions.json", "admin_journal.jsonl")}
+
+        def titles():
+            return sorted(x.get("title") for x in _admin.read("manual.json", {}).get("postings") or [])
+        # 1. TAKEN: the company's own job on a clean host, by claim and by an approved submission
+        r, exc = _cfr_raised(lambda: claim("zc-own", "Account Executive, Ohio", "https://jobs.lever.co/zc-own/2"))
+        r = r or {"error": f"raised {exc!r}"}
+        if r.get("error") or "Account Executive, Ohio" not in titles():
+            errors += fail(f"a company's own claimed job on a clean host was refused because its own website "
+                           f"refused the crawler: {r}")
+        r, exc = _cfr_raised(lambda: _admin.act_resolve_submission({"id": "job-1", "action": "approve", "by": "owner"}))
+        r = r or {"error": f"raised {exc!r}"}
+        status = {i["id"]: i["status"] for i in _admin.read("submissions.json", {}).get("items") or []}
+        if r.get("error") or "Account Executive" not in titles() or status.get("job-1") != "approved":
+            errors += fail(f"an approved job submission on a clean host was refused because the company's own "
+                           f"website refused the crawler: {r} (status {status.get('job-1')})")
+        # 2. REFUSED: a link on the refused site, a company held at company level, the extension's own capture
+        for what, call in (
+                ("a claimed job on the company's refused site",
+                 lambda: claim("zc-own", "Field Engineer", "https://zc-own.com/careers/fe")),
+                ("an approved submission on the company's refused site",
+                 lambda: _admin.act_resolve_submission({"id": "job-2", "action": "approve", "by": "owner"})),
+                ("a claimed job for a company in Blocked boards",
+                 lambda: claim("zc-blocked", "Account Director", "https://jobs.lever.co/zc-blocked/4")),
+                ("an approved submission for a company in Blocked boards",
+                 lambda: _admin.act_resolve_submission({"id": "job-3", "action": "approve", "by": "owner"})),
+                ("the capture extension's capture for the held company, its body asking own off",
+                 lambda: _admin.act_capture({"company_id": "zc-own", "by": "owner", "own": False,
+                                             "page_url": "https://www.linkedin.com/company/zc-own/jobs/",
+                                             "jobs": [{"title": "Solutions Consultant", "location": "Austin, TX",
+                                                       "url": "https://www.linkedin.com/jobs/view/9"}]}))):
+            before = on_disk()
+            r, exc = _cfr_raised(call)
+            r = r or {"error": f"raised {exc!r}"}
+            if not r.get("refused") or _admin.DESK_SKIPPED not in (r.get("error") or "") or on_disk() != before:
+                errors += fail(f"{what}: {r} - refused, says {_admin.DESK_SKIPPED!r}, writes nothing")
+    return errors
+
+
 class _ClaimKV:
     """A stand-in for Cloudflare KV with the claimant records in it. Since
     2026-11-25 ("Private until reviewed") a claim row in the store is a stub
@@ -62977,7 +63437,7 @@ def _claim_sandbox(companies=None):
     admin.read_companies = lambda: cos
     admin.save_companies = lambda *a, **k: None
     admin.validate = lambda x: None
-    admin.act_capture = lambda body: {"ok": True, "message": "1 added"}
+    admin.act_capture = lambda body, own=True: {"ok": True, "message": "1 added"}
     EL.LOG = pathlib.Path(tempfile.mkdtemp()) / "employer_events.jsonl"
 
     def restore():
@@ -149697,6 +150157,7 @@ def main() -> int:
     errors += check_the_welcome_names_what_changed_and_what_did_not()
     errors += check_the_claim_page_links_roles_and_posts_none_yet()
     errors += check_a_company_can_correct_its_own_record()
+    errors += check_a_company_held_for_its_own_site_still_sends_its_own_jobs()
     errors += check_the_two_applier_lists_agree()
     errors += check_the_claim_queue_draws_what_was_sent()
 
@@ -150237,6 +150698,7 @@ def main() -> int:
     errors += check_the_desk_sends_no_person_to_a_site_that_refused_the_crawler()
     errors += check_the_scrub_and_blocked_tabs_send_no_person_to_a_refused_site()
     errors += check_a_note_from_a_refused_site_is_neither_taken_nor_applied()
+    errors += check_a_founding_year_from_a_refused_site_is_not_kept()
     errors += check_the_page_belt_sends_no_person_to_a_company_the_scrub_tab_holds()
     errors += check_records_that_will_not_read_hold_the_desk()
     errors += check_a_no_web_rival_run_briefs_only_companies_with_an_edge_to_judge()

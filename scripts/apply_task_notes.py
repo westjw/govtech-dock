@@ -79,24 +79,9 @@ def pending() -> list:
 
 
 def _where(value: str) -> tuple[str, str | None, str]:
-    """Read a posts-at note into posts_at's own vocabulary.
-
-    A person types either an address or a word. An address says which service
-    it is; a word is matched against the places posts_at already knows. What
-    does not match is kept as the note, not invented into a category.
-    """
-    v = str(value or "").strip()
-    if v.lower().startswith(("http://", "https://")):
-        return posts_at.guess_where(v) or "other", v, ""
-    key = v.lower().replace(" ", "")
-    for k, (label, _pat) in posts_at.WHERE.items():
-        if key in (k, label.lower().replace(" ", "")):
-            return k, None, ""
-    if "email" in key or "mail" in key:
-        return "email", None, v
-    if "recruit" in key or "agency" in key:
-        return "recruiter", None, v
-    return "other", None, v
+    """Read a posts-at note into posts_at's own vocabulary (posts_at.from_note,
+    the reader admin.act_task_note stages a note by too)."""
+    return posts_at.from_note(value)
 
 
 def held_back(note: dict, c: dict, held) -> str:
@@ -217,19 +202,31 @@ def main() -> int:
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
 
-    todo = pending()
+    # BY ITS PLACE IN THE FILE (2026-12-26): a landed note is marked by its
+    # index in the list read here, never by (company, kind, at) - two notes for
+    # one company and kind saved in the same second, one landing and one held
+    # back because its site refused the crawler, were both marked applied, and
+    # the held one dropped without a word. Each note's words are kept as read,
+    # so a file that changed under this run marks only the note that is still
+    # where it was (_mark).
+    try:
+        rows = json.loads((admin.DATA / NOTES).read_text())
+    except Exception:                                   # noqa: BLE001
+        rows = []
+    todo = [(i, n) for i, n in enumerate(rows if isinstance(rows, list) else [])
+            if isinstance(n, dict) and not n.get("applied")]
     if not todo:
         print("no task notes waiting")
         return 0
+    as_read = {i: _words(n) for i, n in todo}
 
-    rows = json.loads((admin.DATA / NOTES).read_text())
     companies = admin.read_companies()
     by_id = {c["id"]: c for c in companies}
     held = admin._DeskRefusals(companies, admin.read("board.json", {}))
     done, failed = [], []
     landed = []         # (the notes themselves that applied: what is marked, and whose checks are written)
 
-    for note in todo:
+    for i, note in todo:
         cid = note.get("company_id")
         c = by_id.get(cid)
         if c is None:
@@ -249,11 +246,7 @@ def main() -> int:
             failed.append((cid, note.get("kind"), err))
             continue
         done.append((cid, note.get("kind"), what))
-        landed.append(note)
-        for r in rows:
-            if (r.get("company_id") == cid and r.get("kind") == note.get("kind")
-                    and r.get("at") == note.get("at")):
-                r["applied"] = True
+        landed.append((i, note))
 
     print(f"{len(done)} note(s) would apply, {len(failed)} left pending\n"
           if not a.write else f"{len(done)} applied, {len(failed)} left pending\n")
@@ -285,7 +278,7 @@ def main() -> int:
     # (from the notes that LANDED, 2026-12-26: matched on company and kind
     # alone, a "nothing here" held back took the manual check of another that
     # landed for the same company)
-    checks = {n["company_id"]: n["_check"] for n in landed if n.get("_check")}
+    checks = {n["company_id"]: n["_check"] for _i, n in landed if n.get("_check")}
     if checks:
         man = admin.read("manual.json", {"checks": {}, "postings": []})
         man.setdefault("checks", {}).update(checks)
@@ -293,23 +286,43 @@ def main() -> int:
 
     # RE-READ BEFORE MARKING. The admin appends to this file while this runs;
     # rewriting the copy read before the board fetches would drop any note
-    # saved in between. Rows are matched on (company, kind, at), and a note
-    # this run never saw is left exactly as it was. ONLY THE NOTES THAT LANDED
-    # (2026-12-26): matched on company and kind, a note left pending - one
-    # held back because its site refused the crawler included - was marked
-    # applied whenever another of the same company and kind landed beside it,
-    # and dropped without a word.
-    applied = {(n.get("company_id"), n.get("kind"), n.get("at")) for n in landed}
+    # saved in between, and a note this run never saw is left exactly as it
+    # was. ONLY THE NOTES THAT LANDED, each by its place (_mark): a note left
+    # pending - one held back because its site refused the crawler included -
+    # is never marked for another that landed beside it.
     try:
         rows = json.loads((admin.DATA / NOTES).read_text())
     except Exception:                                   # noqa: BLE001
         rows = []
-    for r in rows:
-        if (r.get("company_id"), r.get("kind"), r.get("at")) in applied:
-            r["applied"] = True
+    for i, note in landed:
+        if not _mark(rows, i, as_read[i]):
+            print(f"  NOT MARKED {note.get('kind')} {note.get('company_id')}: the notes file changed "
+                  f"while this ran, and the note is no longer where it was read, so it stays pending "
+                  f"for the next run")
     admin.write_atomic(NOTES, rows)
     print(f"\n  applied and journalled")
     return 0
+
+
+def _words(note: dict) -> str:
+    """A note's words as saved - what it says, not what this run marks on it."""
+    return json.dumps({k: v for k, v in note.items() if k not in ("applied", "_check")},
+                      sort_keys=True, default=str)
+
+
+def _mark(rows: list, i: int, words: str) -> bool:
+    """Mark applied the note read at place `i` with these words: there, or -
+    where the file moved under this run - the one pending note anywhere that
+    says exactly the same. False where neither is found, or two match."""
+    if 0 <= i < len(rows) and isinstance(rows[i], dict) and not rows[i].get("applied") \
+            and _words(rows[i]) == words:
+        rows[i]["applied"] = True
+        return True
+    same = [r for r in rows if isinstance(r, dict) and not r.get("applied") and _words(r) == words]
+    if len(same) == 1:
+        same[0]["applied"] = True
+        return True
+    return False
 
 
 if __name__ == "__main__":

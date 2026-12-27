@@ -396,10 +396,12 @@ def _accept_claim(p: dict, by: str, why: str, force: bool) -> dict:
         # filters, the nav-lookalike warning, and the posting key build_board
         # re-derives - company::title::hash(url+location) - so two reqs with
         # one title stay two rows. Keying a claimant's job any other way is
-        # the Xplor trap in reverse.
+        # the Xplor trap in reverse. own=False (2026-12-26): the company's own
+        # correction reads nothing off its site, so a company whose own site
+        # refused the crawler can still send its job; the job's link is asked
         res = admin.act_capture({"company_id": cid, "page_url": url,
                                  "jobs": [{"title": title, "url": url,
-                                           "location": edit.get("location") or ""}]})
+                                           "location": edit.get("location") or ""}]}, own=False)
         if res.get("error"):
             return res
         return {"ok": True, "message": f"{c.get('name')}: {title} - "

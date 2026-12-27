@@ -254,10 +254,48 @@ def held_back(c: dict, ctx: dict) -> str:
     the Scrub queue for a company the tab holds back."""
     memo = ctx["held"]
     if c["id"] not in memo:
-        if ctx["refusals"] is None:
-            ctx["refusals"] = admin._DeskRefusals(*ctx["of"])
-        memo[c["id"]] = ctx["refusals"].of_row({"id": c["id"]})
+        memo[c["id"]] = _refusals(ctx).of_row({"id": c["id"]})
     return memo[c["id"]]
+
+
+def _refusals(ctx: dict):
+    """The context's admin._DeskRefusals, made the first time a screen asks."""
+    if ctx["refusals"] is None:
+        ctx["refusals"] = admin._DeskRefusals(*ctx["of"])
+    return ctx["refusals"]
+
+
+def news_box(c: dict, ctx: dict) -> dict:
+    """The company's news on file (news.json), each item marked where its own
+    address is on a site that refused the crawler.
+
+    NO LINK TO A REFUSED SITE (2026-12-26, "comply with cloudflare"). The
+    Newsroom editor linked every headline, and 80 cards on file linked an
+    address on a host that refused the crawler (361 links, counted on
+    2026-12-26), most of them releases on the company's own site. A
+    person's browser is no way round a refusal, so an item whose address
+    desk_refusal names is `held` - the reason, `held_kind` its kind
+    (admin.desk_hold_kind) - and drawn as text with it. Asked of the item's
+    address alone, as the jobs box asks of one board: a company held back
+    for another address keeps a link to a wire story on a host that refused
+    nothing. An item with no address is held too, for there is nothing to
+    ask."""
+    news = ctx["news"].get(c["id"]) or {}
+    if not isinstance(news, dict) or not isinstance(news.get("items"), list):
+        return news
+    items = []
+    for n in news["items"]:
+        if not isinstance(n, dict):
+            continue
+        url = n.get("url") if isinstance(n.get("url"), str) else ""
+        if url.lower().startswith(("http://", "https://")):
+            why = _refusals(ctx).why(None, [url])
+            items.append(dict(n, held=why, held_kind=admin.desk_hold_kind(why)))
+        else:
+            items.append(dict(n, held="it names no web address, so it could not be checked "
+                                      "against the sites that refused the crawler",
+                              held_kind="unread"))
+    return dict(news, items=items)
 
 
 # --------------------------------------------------------------- checklist
@@ -303,11 +341,16 @@ def jobs_box(c: dict, ctx: dict, linked: bool = True) -> dict:
     cad = cadence(c["id"], ctx)
     scrub = on_scrub(c, ctx)
     back = held_back(c, ctx) if (scrub or linked) else ""
-    held = back if (scrub or not back or not url) else ctx["refusals"].why(
+    held = back if (scrub or not back or not url) else _refusals(ctx).why(
         c["id"], [url], ats if kind != "unknown" else None)      # (the block as of_row passes it)
     return {
         "type": kind, "name": ATS_NAME.get(kind, kind), "url": None if held else url,
         "address": url, "held": held if url else "", "held_back": back,
+        # what kind of hold `held` is (admin.desk_hold_kind), so the box
+        # words a platform the desk opens nothing of - Workday while the
+        # Mac's read is paused, Rippling, Gusto - as that, and not as a site
+        # that turned the crawler away (2026-12-26)
+        "held_kind": admin.desk_hold_kind(held) if url else "",
         "readable": bool(readable), "why": why,
         "open_roles": org.get("open_roles", 0) or 0,
         "checked": h.get("checked"),
@@ -579,6 +622,15 @@ def card(companies: list, board: dict, cid: str) -> dict:
         return {"error": "company not found"}
     ctx = context(companies, board)
     rows = checklist(c, ctx)
+    # THE FOUNDING YEAR TAB'S HOLD (2026-12-26, "comply with cloudflare"): the
+    # tab leaves out every company the desk holds (admin.founded_split, the
+    # rule held_back asks), so the founded item offers that queue only where
+    # the tab lists the company, and says why where it does not
+    back = held_back(c, ctx)
+    for i in rows:
+        if back and i["key"] == "founded" and i.get("queue") == QUEUE["founded"]:
+            i["queue"] = None
+            i["detail"] = i.get("detail") or f"held back from the Founding year tab: {back}"
     pend = [{"key": p["key"], "kind": p.get("kind"),
              "confidence": p.get("confidence"), "why": p.get("why"),
              "value": p.get("value"), "field": p.get("field"),
@@ -600,7 +652,7 @@ def card(companies: list, board: dict, cid: str) -> dict:
                 "buyer", "buyer_mix", "brands", "acquired", "profile",
                 "profile_hidden", "posts_at", "ats")},
             "checklist": rows, "jobs": jobs_box(c, ctx), "pending": pend,
-            "news": (ctx["news"].get(cid) or {}),
+            "news": news_box(c, ctx),
             "news_job": news_job(cid),
             # the saved shortlist WITH names: a rival from outside this
             # category is not in same_category and drew as its raw id
@@ -1184,8 +1236,12 @@ def act_founded(body: dict) -> dict:
             return r
         return {"ok": True, "message": "recorded: no founding year stated anywhere"
                                        + (f"; {was} removed from the page" if was else "")}
+    # the source goes with the year (2026-12-26, "comply with cloudflare"):
+    # act_set_founded refuses, writing nothing, a year for a company the desk
+    # holds or read at an address on a site that refused the crawler - the
+    # rule a founding-year task note is held to - and its answer is passed on
     r = admin.act_set_founded({"id": body.get("id"), "year": body.get("year"),
-                               "by": _by(body)})
+                               "by": _by(body), "source": body.get("source")})
     if r.get("error"):
         return r
     src = re.sub(r"\s+", " ", str(body.get("source") or "")).strip()
