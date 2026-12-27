@@ -1259,7 +1259,18 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     `render_fetch.PASSIVE_KINDS`, robots.txt's answers as `robots._rules`
     reads them, `ats._seed_refusals` reading the ledger and, off GitHub, the
     board's records, `ats.MAC_PLATFORMS_REFUSED`; that only the ledger step
-    names the job's file outside its env) and refuses the old wording that
+    names the job's file outside its env; since review round 14, 2026-12-27,
+    "What it reads" against the code each sentence describes: the logo read's
+    address forms, its two web app manifests and 16 tries
+    (`fetch_logos.candidates`, read with a `get` that answers nothing,
+    `BLIND_PATHS` last), the careers finders' `careers_rules.GUESS_PATHS`,
+    `discover_ats.HOP_PATHS` and control address, link_check's plain http and
+    www or bare twin never of a refusal, the newsroom probe's
+    `fetch_profiles.PROBE_REQUESTS`, `PROBE_PATHS`, `PROBE_SUBDOMAINS` and
+    sitemaps, refresh.yml's and links.yml's one cron each, and no workflow
+    running what the page says only a person runs: `--probe-news`,
+    redirect_sweep, geocode_cities, read_page, find_websites,
+    supplier_identity, resolve_org_sites) and refuses the old wording that
     promised more (2026-12-25: every claim conservative, its limits said);
     `check_the_crawler_asks_robots_before_every_request`, the
     `check_a_refused_host_*`, `check_a_refusal_is_shared_by_every_step_of_the_run`,

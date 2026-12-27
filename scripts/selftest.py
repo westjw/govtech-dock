@@ -143972,9 +143972,22 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     catalogue (and so docs/PLATFORMS.md) may not call a feed exempt from
     robots.txt, say the Mac reads Workday, or say a hand run sends nothing to
     any Workday host (ats.mac_refused names the job-board hosts alone), and the
-    role review's summary may not send the owner to another machine. What the code
-    does is pinned beside this, in check_the_crawler_asks_robots_before_every_request
-    and the checks the page's own comment names."""
+    role review's summary may not send the owner to another machine. Since
+    review round 14 (2026-12-27, "comply with cloudflare") "What it reads"
+    names every read of a company's site, each sentence pinned to its code:
+    the logo read's address forms, its two web app manifests
+    (/site.webmanifest and /manifest.json when the page names none, read off
+    fetch_logos.candidates with a `get` that answers nothing) and its 16
+    tries, BLIND_PATHS last; the careers finders' usual addresses and control
+    address; the link check's other address forms, never of a refusal; the
+    newsroom probe's sitemaps, PROBE_PATHS, PROBE_SUBDOMAINS and
+    PROBE_REQUESTS; refresh.yml's and links.yml's one cron each, and no other
+    workflow running link_check.py; and no workflow running what the page
+    says only a person runs (--probe-news, redirect_sweep.py,
+    geocode_cities.py, read_page.py, find_websites.py, supplier_identity.py,
+    resolve_org_sites.py). What the code does is pinned beside this, in
+    check_the_crawler_asks_robots_before_every_request and the checks the
+    page's own comment names."""
     import brand
     import render_fetch
     errors = 0
@@ -144116,12 +144129,48 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             ("robots.txt is read per origin (scheme, host name and port), as RFC 9309 says, so put it in the "
              "robots.txt of every host name you serve", "robots.txt is asked per origin (robots.verdict's cache)"),
             # (review round 13's verifiers: a company's website is read for its logo and its careers page, and
-            # its links checked weekly, as well as for what it does)
-            ("Company websites, to learn what a company does and to find its careers page; to take its logo (the "
-             "icons and images its pages name, wherever they are hosted, and if none, a few usual addresses such "
-             "as /favicon.ico and /logo.png); and once a week, to check that each link the board publishes for a "
-             "company (its website, its careers page, where it posts its jobs) still leads where it says",
-             "fetch_logos.py (BLIND_PATHS) in refresh.yml, link_check.py in links.yml, discover_ats.py"),
+            # its links checked weekly, as well as for what it does. Review round 14 (2026-12-27, "comply with
+            # cloudflare"): the logo clause named less than fetch_logos asks - its two web app manifests on every
+            # read, up to 16 images, the usual addresses tried until one serves - and the newsroom probe, the
+            # careers finders' guesses, the link check's other address forms and the redirect sweep were not
+            # named. Each sentence below is pinned to the code it describes, after this list.)
+            ("Company newsrooms and press pages, the articles they link to on the same site, and the news feeds "
+             "they name", "fetch_profiles.visit: hop_articles (links(): same site only) and read_feeds"),
+            ("Conference and trade-show sites, and the sites of the associations that hold them",
+             "the conference scrub, find_event_directories.py (a national body's chapter list, a chapter's site)"),
+            ("Company websites, to learn what a company does and to find its careers page: its home page and some "
+             "of the pages its own pages link to, its sitemap and the careers pages it lists, usual addresses such "
+             "as /careers, /jobs, /about and /company, and one address no site has (/zz-no-such-page-8471), to "
+             "tell whether a site answers every address with a page",
+             "fetch_profiles.visit, discover_ats (careers_rules.GUESS_PATHS, HOP_PATHS, its control address), "
+             "find_site_boards (CONTROL_PATH), add_company.find_ats"),
+            ("Company websites, to take a company's logo: the page at the address on file as its website (and, "
+             "only if it gives no answer at all or its redirects lead nowhere, the same at its www or bare twin, "
+             "then over plain http; never after a refusal); at most two web app manifests, those that page names, "
+             "wherever they are hosted, and then /site.webmanifest and /manifest.json on the site, the second "
+             "asked only when the first gives no icon; then, one at a time until one is an image it can use, at "
+             "most 16 addresses: the icons, logo images and share images that page names and the icons its "
+             "manifest names, wherever they are hosted, and after them usual addresses on the site such as "
+             "/favicon.ico and /logo.png",
+             "fetch_logos.fetch_one's attempts, manifest_icons and candidates (BLIND_PATHS, 16), in refresh.yml"),
+            ("For a company that has claimed its page on the board, also the one image at the address it gives "
+             "as its logo", "logos.install (one request, its own domain), sync_claims' self-serve or the desk"),
+            ("Once a week, and when a person starts that check by hand, each link the board publishes for a "
+             "company (its website, its careers page, where it posts its jobs), to check that it still leads where "
+             "it says; a link that gave no answer at all, or whose redirects lead nowhere, may be asked again over "
+             "plain http and at its www or bare twin, but never one that was refused or hung up",
+             "link_check.py in links.yml (one weekly cron), its plain_http and sibling asks, REFUSALS"),
+            ("The home page of each company with no job board on file, only when a person runs that program by "
+             "hand, to see where its website now leads", "redirect_sweep.py --boardless, which no workflow runs"),
+            ("Usual newsroom addresses on a company's site, only when a person runs that program by hand, to find "
+             "the newsroom of a company that has none on file: its sitemaps (those its robots.txt names, "
+             "/sitemap.xml, /sitemap_index.xml and the sitemaps an index lists, at most four) and up to three "
+             "newsroom pages they list; then 18 usual paths such as /newsroom, /news, /press and /blog, and the "
+             "blog., news., newsroom. and press. subdomains of its website; and a news feed a page it tried "
+             "names. At most 24 requests a company to look (each redirect hop one of them, robots.txt apart); a "
+             "newsroom it finds is then read as above",
+             "fetch_profiles.py --probe-news (probe_news: PROBE_SITEMAP_READS, PROBE_SITEMAP_PAGES, PROBE_PATHS, "
+             "PROBE_SUBDOMAINS, PROBE_REQUESTS), which no workflow runs"),
             # (review round 13's verifiers: the signing sentence's exception, held by its need as well as by
             # the old wording refused below)
             ("apart from a single test request we may send on purpose to check it",
@@ -144134,9 +144183,11 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             ("Single public pages, picked by a person or by a session a person runs, read one at a time by hand, "
              "to check a fact about a company (where it is based, when it was founded) or to cite as a source",
              "read_page.py (through ats._page)"),
-            ("Addresses guessed from a company's name (the name with .com, .io and the like), only when a person "
-             "runs that program by hand, to find which one is the company's website",
-             "find_websites.py (candidates, probe through ats._page)"),
+            ("Addresses guessed from the name of a company, or of an association that holds a conference (the "
+             "name in a few spellings, or its initials, with .com, .org, .io and the like), only in programs a "
+             "person runs by hand, to find which one is its website",
+             "find_websites.py, supplier_identity.py and resolve_org_sites.py (their candidates and guesses), "
+             "which no workflow runs"),
             # (review round 12: Blocked sources is unlinked too, the Ask box proposes no board from a refused
             # site, and Set board and Add board ask the company with own=True)
             ("The board does not take a refused site's pages from a person's browser instead. The work lists its "
@@ -144266,27 +144317,120 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             ("public JSON feeds and APIs", "it reads the platforms' public feeds and APIs")):
         if need not in flat:
             errors += fail(f"/crawler does not say {why} ({need!r})")
-    # (review round 13's verifiers: what the page and the README say of logos, links and the daily run,
-    # tied to the code that does it)
+    # (review round 13's verifiers, and round 14's, 2026-12-27, "comply with cloudflare": what "What it
+    # reads" and the README say of logos, careers pages, links, newsrooms and the daily run, tied to the code
+    # that does it - each address the page names is one the code asks, each count the code's count, each
+    # schedule its workflow's one cron, and each program the page says only a person runs is run by no
+    # workflow. Nothing here leaves this machine: the logo addresses are read off candidates() with a `get`
+    # that records what it is handed and answers nothing.)
+    import careers_rules
+    import discover_ats
+    import fetch_logos
+    import fetch_profiles
+    import find_site_boards
+    import link_check
     logos = (ROOT / "scripts" / "fetch_logos.py").read_text()
-    m = re.search(r"^BLIND_PATHS = \[(.*?)\]", logos, re.M | re.S)
-    if not m or '"/favicon.ico"' not in m.group(1) or '"/logo.png"' not in m.group(1):
+    blind = list(fetch_logos.BLIND_PATHS)
+    if "/favicon.ico" not in blind or "/logo.png" not in blind:
         errors += fail("fetch_logos.BLIND_PATHS no longer holds /favicon.ico and /logo.png, the usual addresses "
                        "/crawler says a logo is tried at")
+    asked: list = []
+
+    def silent(u):
+        asked.append(u)
+
+    def manifest_naming_an_icon(u):
+        asked.append(u)
+        return b'{"icons": [{"src": "/i.png", "sizes": "192x192"}]}'
+
+    site = "https://acme.example/"
+    named = '<link rel="icon" href="/brand.png"><link rel="apple-touch-icon" href="/touch.png">'
+    tried = fetch_logos.candidates(site, named, "acme", "Acme", silent)
+    if asked != [site + "site.webmanifest", site + "manifest.json"]:
+        errors += fail(f"a logo read of a page naming no manifest asked {asked}, not /site.webmanifest and then "
+                       f"/manifest.json alone, as /crawler says")
+    usual = [site + b.lstrip("/") for b in blind]
+    if [u for u, _s in tried] != [site + "touch.png", site + "brand.png"] + usual[:14]:
+        errors += fail(f"a logo read tries {[u for u, _s in tried]}: /crawler says the icons the page names, then "
+                       f"its usual addresses (fetch_logos.BLIND_PATHS), at most 16")
+    del asked[:]
+    fetch_logos.candidates(site, '<link rel="manifest" href="https://cdn.example/app.webmanifest">',
+                           "acme", "Acme", silent)
+    if asked != ["https://cdn.example/app.webmanifest", site + "site.webmanifest"]:
+        errors += fail(f"a logo read of a page naming its manifest asked {asked}, not that manifest, wherever it "
+                       f"is hosted, and then /site.webmanifest: /crawler says at most two")
+    del asked[:]
+    fetch_logos.candidates(site, "<p>Acme</p>", "acme", "Acme", manifest_naming_an_icon)
+    if asked != [site + "site.webmanifest"]:
+        errors += fail(f"a logo read asked {asked} after its first manifest named an icon: /crawler says the "
+                       f"second is asked only when the first gives no icon")
+    many = "".join(f'<link rel="icon" href="/i{i}.png">' for i in range(30))
+    if len(fetch_logos.candidates(site, many, "acme", "Acme", silent)) != 16 \
+            or not re.search(r"^\s*if tried > 16:\n\s*break$", logos, re.M):
+        errors += fail("fetch_logos no longer tries at most 16 images a company (candidates, fetch_one's loop): "
+                       "/crawler says at most 16")
+    if "attempts = [site, sibling] + ([plain] if plain else [])" not in logos:
+        errors += fail("fetch_logos.fetch_one no longer asks the address on file, then its www or bare twin, then "
+                       "plain http: re-word /crawler's logo sentence")
+    # (the careers finders: the usual addresses the page names, and the one no site has)
+    control = "/zz-no-such-page-8471"
+    if not {"/careers", "/jobs"} <= set(careers_rules.GUESS_PATHS) \
+            or not {"/about", "/company"} <= set(discover_ats.HOP_PATHS) \
+            or find_site_boards.CONTROL_PATH != control \
+            or f'get(site + "{control}")' not in (ROOT / "scripts" / "discover_ats.py").read_text():
+        errors += fail("the careers finders no longer ask /careers, /jobs, /about, /company and "
+                       f"{control} (careers_rules.GUESS_PATHS, discover_ats.HOP_PATHS, find_site_boards."
+                       "CONTROL_PATH): re-word /crawler's careers sentence")
+    # (the link check's other address forms: of a link that gave no answer, never of one refused or hung up)
+    checker = (ROOT / "scripts" / "link_check.py").read_text()
+    if not {"connection dropped", link_check.ROBOTS_REFUSED, link_check.REFUSED} <= set(link_check.REFUSALS) \
+            or 'if status is None and res["why"] != "no such domain" and res["why"] not in REFUSALS' \
+            not in checker \
+            or 'twin = sibling_of(url) if status is None and res["why"] not in REFUSALS else None' not in checker:
+        errors += fail("link_check no longer asks plain http and the www or bare twin only of a link that gave "
+                       "no answer and is not in REFUSALS: re-word /crawler's link-check sentence")
+    # (the newsroom probe: its sitemaps, paths, subdomains and request cap)
+    probe = (ROOT / "scripts" / "fetch_profiles.py").read_text()
+    m = re.search(r"^def probe_news\(.*?(?=^def )", probe, re.M | re.S)
+    if fetch_profiles.PROBE_REQUESTS != 24 or len(fetch_profiles.PROBE_PATHS) != 18 \
+            or not {"/newsroom", "/news", "/press", "/blog"} <= set(fetch_profiles.PROBE_PATHS) \
+            or tuple(fetch_profiles.PROBE_SUBDOMAINS) != ("blog", "news", "newsroom", "press") \
+            or fetch_profiles.PROBE_SITEMAP_READS != 4 or fetch_profiles.PROBE_SITEMAP_PAGES != 3 \
+            or not m or "robots.sitemaps(root)" not in m.group(0) \
+            or '[root + "/sitemap.xml", root + "/sitemap_index.xml"]' not in m.group(0):
+        errors += fail("the newsroom probe no longer asks what /crawler says (fetch_profiles.PROBE_REQUESTS 24, "
+                       "PROBE_PATHS 18 with /newsroom, /news, /press and /blog, PROBE_SUBDOMAINS blog, news, "
+                       "newsroom and press, PROBE_SITEMAP_READS 4, PROBE_SITEMAP_PAGES 3, the sitemaps robots.txt "
+                       "names, /sitemap.xml and /sitemap_index.xml): re-word the probe's sentence")
+    # (the schedules the page and the README state: one cron each)
     flows = ROOT / ".github" / "workflows"
+    cron = re.compile(r'^\s*-\s*cron:\s*["\']?([^"\'#\n]*?)["\']?\s*(?:#.*)?$', re.M)
     daily = (flows / "refresh.yml").read_text()
     if "python scripts/fetch_logos.py" not in daily:
         errors += fail("refresh.yml no longer runs fetch_logos.py: /crawler says a company's website is read for "
                        "its logo")
-    if not re.search(r'^\s*- cron: "23 5 \* \* \*"', daily, re.M):
-        errors += fail("refresh.yml's cron is not 23 5 * * *: the README says it is scheduled for 05:23 UTC every "
-                       "day")
+    crons = cron.findall(daily)
+    if crons != ["23 5 * * *"]:
+        errors += fail(f"refresh.yml's schedule is {crons}, not the one cron 23 5 * * *: the README says it is "
+                       f"scheduled for 05:23 UTC every day")
     weekly = (flows / "links.yml").read_text()
-    crons = re.findall(r'^\s*- cron: "([^"]*)"', weekly, re.M)
+    crons = cron.findall(weekly)
     if "python scripts/link_check.py --write" not in weekly \
-            or not crons or not all(re.fullmatch(r"\d+ \d+ \* \* \d", c) for c in crons):
-        errors += fail(f"links.yml no longer runs link_check.py once a week ({crons}): /crawler says each link the "
-                       f"board publishes for a company is checked once a week")
+            or len(crons) != 1 or not re.fullmatch(r"\d+ \d+ \* \* \d", crons[0]):
+        errors += fail(f"links.yml no longer runs link_check.py once a week, on one cron ({crons}): /crawler says "
+                       f"each link the board publishes for a company is checked once a week")
+    # (what the page says only a person runs, no workflow runs; and the link check runs in links.yml alone)
+    by_hand = re.compile(r"--probe-news|\bprobe_(?:news|main)\b|\b(?:redirect_sweep|geocode_cities|read_page|"
+                         r"find_websites|supplier_identity|resolve_org_sites)\b")
+    for flow in sorted(flows.glob("*.y*ml")):
+        text = flow.read_text()
+        m = by_hand.search(text)
+        if m:
+            errors += fail(f".github/workflows/{flow.name} names {m.group(0)!r}: /crawler says that program runs "
+                           f"only when a person runs it by hand")
+        if flow.name != "links.yml" and re.search(r"\blink_check\b", text):
+            errors += fail(f".github/workflows/{flow.name} runs link_check.py: /crawler says the links are checked "
+                           f"once a week (links.yml)")
     for bad in (r"robots\.txt first", r"\bMac\b", r"owner's machine", r"another way round", r"solves challenges",
                 # (2026-12-26: an unrecognised challenge is drawn like a page; Crawl-delay is not read)
                 r"It never solves a challenge", r"longer where a site has asked for it",
@@ -144603,6 +144747,10 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                       ("following RFC 9309 except where it is stricter", "robots.py's stricter readings"),
                       ("`.github/workflows/refresh.yml` is scheduled for 05:23 UTC every day",
                        "refresh.yml's cron, 23 5 * * *"),
+                      # (review round 14, 2026-12-27: the heading and the permissions line say daily too,
+                      # held by their words as refresh.yml's one cron is held above)
+                      ("## Putting it on GitHub (site + daily auto-refresh)", "the GitHub section's heading, daily"),
+                      ("(the daily job commits refreshed data)", "the permissions line's daily job"),
                       ("Founding years for the youngest startups are best-effort. Since 2026-12-26 a session "
                        "adding a company takes one from the owner or from one page read with "
                        "`scripts/read_page.py`, never from a web search (/add-company), or leaves it blank",
@@ -144636,7 +144784,10 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 "the www twin, http and a port are the same host",
                 "best-effort from press coverage",
                 # (review round 13's verifiers: round 12's README fixes, refused in their old words)
-                "as RFC 9309 does", "weekly-refresh", "every Monday morning"):
+                "as RFC 9309 does", "weekly-refresh", "every Monday morning",
+                # (review round 14: the README's old heading and permissions line said weekly in these words,
+                # which the hyphenated refusal above did not catch)
+                "weekly auto-refresh", "weekly job"):
         if bad in readme:
             errors += fail(f"README.md still says {bad!r}, which the code no longer does")
     # (review round 12, "comply with cloudflare": CLAUDE.md's Common tasks send a session to the slash
