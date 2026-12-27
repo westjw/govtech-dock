@@ -149626,6 +149626,17 @@ def check_a_documents_speculation_rules_never_reach_the_browser() -> int:
         if got is None or got[1] != want.encode():
             errors += fail(f"without_speculation_rules left a {ctype} body as {got!r}: every rules type "
                            f"(an entity in one counted as rules) made {q}")
+    # (2026-12-27, review round 15: an XML prefix is any name but XML's own whitespace and delimiters - with
+    # Unicode's \s a prefix was cut at a letter the reading showed as a space: in UTF-8, read byte for byte,
+    # U+0160's second byte is U+00A0; in UTF-16, U+1680 itself, a name character to XML 1.0 and libxml2)
+    for pre, codec, bom in (("a\u0160b", "utf-8", b""), ("a\u1680b", "utf-16-le", b"\xff\xfe")):
+        odd = (f'<html xmlns="http://www.w3.org/1999/xhtml"><body>'
+               f'<{pre}:script xmlns:{pre}="http://www.w3.org/1999/xhtml" type="speculationrules">{rules}'
+               f'</{pre}:script></body></html>')
+        got = rf.without_speculation_rules({"content-type": "application/xhtml+xml"}, bom + odd.encode(codec))
+        if got is None or got[1] != bom + odd.replace('type="speculationrules"', f'type="{q}"').encode(codec):
+            errors += fail(f"without_speculation_rules left a {codec} XHTML script element whose prefix is "
+                           f"{pre!r} as {got!r}: its rules type made {q}")
     text = "<p>\u65e5\u672c</p><script type=speculationrules>" + rules + "</script><p>b</p>"
     for codec, bom, ctype in (("utf-16-le", b"\xff\xfe", "text/html"), ("utf-16-be", b"\xfe\xff", "text/html"),
                               ("utf-16-le", b"", "text/html; charset=UTF-16"),

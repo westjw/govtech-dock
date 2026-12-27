@@ -11022,10 +11022,11 @@ an icon the site declares.
 - **The nightly runs `fetch_logos.py --limit 80` before the build** (its
   step in refresh.yml, `continue-on-error`), so a logo found is on the cards
   the same morning. Never `--retry` there: a site that said 403 yesterday
-  mostly says it again; retrying failures stays a person's call - and never at
-  a host that refused (2026-12-25, R2 above): `--retry` does not yet skip a host
-  that answered 401, 403, 429 or a challenge on an earlier run, so it is not run
-  by hand until it does.
+  mostly says it again; retrying failures stays a person's call. `--retry`
+  re-asks only a failure: a company whose last logged note was a refusal
+  (robots.txt, a 401, 403 or 429, a challenge) is never asked again by it
+  (`fetch_logos.due`, 2026-12-25, R2 above), only once its website on file
+  names another host.
 - **What goes live on its own** is `fetch_logos.LIVE_VIA`: an apple-touch
   icon, a declared icon, a manifest icon - decided by WHERE `candidates()`
   found it, never by how the URL is spelled - and only when it is on the

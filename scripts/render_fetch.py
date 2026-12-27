@@ -871,7 +871,10 @@ _TAG_WS = "\t\n\f\r "
 _ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
 _RAWTEXT = frozenset({"style", "xmp", "iframe", "noembed", "noframes", "noscript", "textarea", "title"})
 _SCRIPT_TAG = re.compile(r"<script(?=[\t\n\f\r />])", re.I)
-_XML_SCRIPT_TAG = re.compile(r"<(?:[^\s<>/!?:=\"']+:)?script(?=[\s/>])", re.I)
+# (a prefix is any name but XML's own whitespace and delimiters, as _XML_TITLE_START's - review round
+# 15, 2026-12-27: with Unicode's \s a prefix holding U+1680, a name character to XML 1.0 and libxml2,
+# was never read, so an XHTML script element so prefixed kept its speculation rules)
+_XML_SCRIPT_TAG = re.compile(r"<(?:[^\t\n\r <>/!?:=\"']+:)?script(?=[\s/>])", re.I)
 _SNIFFED_TYPES = frozenset({"", "unknown/unknown", "application/unknown", "*/*"})
 _XML_TYPES = frozenset({"application/xhtml+xml", "application/xml", "text/xml", "image/svg+xml"})
 
