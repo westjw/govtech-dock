@@ -229,12 +229,28 @@
  *     address (logos.install); the careers finders' guesses
  *     (careers_rules.GUESS_PATHS, discover_ats.HOP_PATHS, the control address
  *     find_site_boards.CONTROL_PATH); link_check's plain http and www or bare
- *     twin, of a link that gave no answer and is not in REFUSALS; and the
- *     readers only a person runs, which no workflow runs: fetch_profiles.py
- *     --probe-news (PROBE_REQUESTS, PROBE_PATHS, PROBE_SUBDOMAINS,
- *     PROBE_SITEMAP_READS, PROBE_SITEMAP_PAGES), redirect_sweep.py,
- *     geocode_cities.py, read_page.py and the guessers find_websites.py,
- *     supplier_identity.py and resolve_org_sites.py.
+ *     twin, of a link that gave no answer and is not in REFUSALS; a
+ *     newsroom's articles on the hosts fetch_profiles.same_site keeps (the
+ *     newsroom's host name less www., its subdomains and the domain it is a
+ *     subdomain of: links(), in visit's hop and in revisit_news; review round
+ *     15, 2026-12-27: "the same site" said one host name), and the hand-run
+ *     newsroom reader's spot check (news_reader.spot_check: at most
+ *     news_reader.SPOT articles, on the website's host less www. or a
+ *     subdomain of it); and the readers only a person runs, which no workflow
+ *     runs: fetch_profiles.py --probe-news (PROBE_REQUESTS, PROBE_PATHS,
+ *     PROBE_SUBDOMAINS, PROBE_SITEMAP_READS, PROBE_SITEMAP_PAGES),
+ *     redirect_sweep.py, geocode_cities.py, read_page.py run from the command
+ *     line (its read() is the weekly conference scrub's page reader, which
+ *     the conference bullet covers), news_reader.py and the guessers
+ *     find_websites.py, supplier_identity.py and resolve_org_sites.py. No
+ *     workflow names one, and since review round 15 the code the workflows
+ *     can reach is walked too (selftest._workflow_reach, wider than any run):
+ *     it reaches no part of redirect_sweep.py, geocode_cities.py,
+ *     resolve_org_sites.py or news_reader.py, nor the newsroom probe
+ *     (probe_news, probe_one, probe_main) or find_websites.py's guessing
+ *     (probe, main); supplier_identity.py is held by the workflows' words
+ *     alone, since the walk reaches it through conference_intake's supplier
+ *     export, which the scrub's floor intake turns off with --no-hq-export.
  * Change the code and this page together
  * (check_the_crawler_page_says_what_the_crawler_does pins the words and the
  * numbers and refuses the old wording; check_the_crawler_honours_robots_txt,
@@ -344,8 +360,12 @@ so people can find them in one place.</p>
 <ul>
 <li>Public job boards and careers pages, and the public JSON feeds and APIs that job-board
 platforms publish for them</li>
-<li>Company newsrooms and press pages, the articles they link to on the same site, and the news feeds
-they name</li>
+<li>Company newsrooms and press pages, the articles they link to on the newsroom's own host name
+(less a leading <code>www.</code>), its subdomains and the domain it is a subdomain of (from
+<code>news.example.com</code>, articles on <code>example.com</code> too), and the news feeds they
+name; and, only when a person runs that program by hand, up to two of the articles a company's
+newsroom links to on its website's host name (less a leading <code>www.</code>) or its subdomains,
+to check the dates read off the newsroom</li>
 <li>Conference and trade-show sites, and the sites of the associations that hold them</li>
 <li>Company websites, to learn what a company does and to find its careers page: its home page and
 some of the pages its own pages link to, its sitemap and the careers pages it lists, usual addresses

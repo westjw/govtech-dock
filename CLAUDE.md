@@ -1130,8 +1130,9 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     (`act_worklist`) and refuses a capture from one, writing nothing
     (`act_capture`); the Blocked queue's "Retry now" is gone and
     `act_retry_board` asks nothing; `blocked_sources.py --check` runs on GitHub
-    Actions only; `fetch_logos.py` never re-asks a company whose last logged
-    note was a refusal, `--retry` included. A 429 in a browser stops that
+    Actions only; `fetch_logos.py` never re-asks a company whose last logo
+    read met a refusal, at its site or at an icon's host, `--retry` and
+    `--proposed` included (`fetch_logos.due`). A 429 in a browser stops that
     page's requests to that host (a browser cannot honour Retry-After) and is
     handed to ats's gate (`render_fetch.hold_browser_429` ->
     `ats.hold_429`), so the plain requests wait it out and a 429 after it
@@ -1291,9 +1292,26 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     `fetch_profiles.PROBE_REQUESTS`, `PROBE_PATHS`, `PROBE_SUBDOMAINS` and
     sitemaps, refresh.yml's and links.yml's one cron each, and no workflow
     running what the page says only a person runs: `--probe-news`,
-    redirect_sweep, geocode_cities, read_page, find_websites,
-    supplier_identity, resolve_org_sites) and refuses the old wording that
-    promised more (2026-12-25: every claim conservative, its limits said);
+    redirect_sweep, geocode_cities, read_page from the command line (its
+    `read()` is the weekly conference scrub's page reader, under the
+    conference bullet), news_reader, find_websites, supplier_identity,
+    resolve_org_sites, named in no workflow; since review round 15,
+    2026-12-27, the code the workflows can reach is walked as well
+    (`selftest._workflow_reach`: a name read is a call, a class comes with its
+    module, a script named in a string is run, selftest.py and
+    fetch_profiles.main's `--probe-news` branch left out, and exec, eval or a
+    name made at run time fails it) and reaches no part of redirect_sweep,
+    geocode_cities, resolve_org_sites or news_reader, nor the newsroom probe
+    or find_websites' guessing - supplier_identity is held by the YAML alone,
+    the walk reaching it through conference_intake's supplier export, which
+    the scrub's floor intake turns off with `--no-hq-export`; and a newsroom's
+    articles are read on the hosts `fetch_profiles.same_site` keeps, the
+    newsroom's host name less www., its subdomains and the domain it is a
+    subdomain of, and by the hand-run news_reader at most two
+    (`news_reader.SPOT`) on the website's host or its subdomains, as the page
+    now says where it said "on the same site") and refuses the old wording
+    that promised more (2026-12-25: every claim conservative, its limits
+    said);
     `check_the_crawler_asks_robots_before_every_request`, the
     `check_a_refused_host_*`, `check_a_refusal_is_shared_by_every_step_of_the_run`,
     `check_a_429_hold_is_honoured_by_the_jobs_later_steps`,
@@ -11023,10 +11041,19 @@ an icon the site declares.
   step in refresh.yml, `continue-on-error`), so a logo found is on the cards
   the same morning. Never `--retry` there: a site that said 403 yesterday
   mostly says it again; retrying failures stays a person's call. `--retry`
-  re-asks only a failure: a company whose last logged note was a refusal
+  re-asks only a failure: a company whose last logo read met a refusal
   (robots.txt, a 401, 403 or 429, a challenge) is never asked again by it
   (`fetch_logos.due`, 2026-12-25, R2 above), only once its website on file
-  names another host.
+  names another host than the site last read and every host that refused.
+  A refusal at an icon's host counts the same (2026-12-27, review round 15:
+  an icon's 403 was logged "no readable icon on the site", which `--retry`
+  re-asked): it is logged "refused at an icon on <host>: <why>", and the
+  entry's `refused` keeps each host that refused under the host that
+  answered (an icon's CDN, a redirect's last hop, never the site for a
+  refusal it did not make), which `refusal_records.logo_refusals` holds off
+  GitHub, whether or not a logo landed. Records that would not read
+  (`ats.RefusalsUnread`) refuse nothing: the read ends there ("crashed:
+  RefusalsUnread") and no host is recorded.
 - **What goes live on its own** is `fetch_logos.LIVE_VIA`: an apple-touch
   icon, a declared icon, a manifest icon - decided by WHERE `candidates()`
   found it, never by how the URL is spelled - and only when it is on the

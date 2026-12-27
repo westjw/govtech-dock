@@ -118190,7 +118190,7 @@ def check_the_nightly_parks_a_guessed_logo_and_lands_a_declared_one() -> int:
 
     tmp = pathlib.Path(tempfile.mkdtemp())
     real = (ats.follow, fl.OUT, fl.REVIEW, fl.PENDING, fl.RULINGS, fl.DATA, fl.LOG,
-            fl.time.sleep, fl.fetch_one, sys.argv)
+            fl.time.sleep, fl.fetch_one, sys.argv, fl.PROPOSED_SITES)
     try:
         ats.follow = follow
         fl.time.sleep = lambda s: None
@@ -118270,9 +118270,29 @@ def check_the_nightly_parks_a_guessed_logo_and_lands_a_declared_one() -> int:
             errors += fail("the run did not carry out the desk's rulings: a refused logo "
                            "stayed, an accepted one stayed parked, or an accept for "
                            "another company moved this one")
+        # A REFUSAL STANDS FOR A PROPOSED WEBSITE TOO (2026-12-27, review round 15):
+        # --proposed asked a proposal again whatever its log said, due() unasked
+        sent: list = []
+        fl.fetch_one = lambda row: (sent.append(row[0]), fake(row))[1]
+        (fl.DATA / "companies.json").write_text(json.dumps([{"id": "c6", "name": "C6"},
+                                                            {"id": "c7", "name": "C7"}]))
+        (fl.DATA / "board.json").write_text(json.dumps(
+            {"organizations": [{"id": "c6", "open_roles": 1}, {"id": "c7", "open_roles": 1}]}))
+        fl.PROPOSED_SITES = fl.DATA / "proposed_websites.json"
+        fl.PROPOSED_SITES.write_text(json.dumps({"c6": "https://c6.example", "c7": "https://c7.example"}))
+        fl.LOG.write_text(json.dumps({
+            "c6": {"ok": False, "note": "refused at an icon on c6.example: HTTP 403",
+                   "site": "https://c6.example", "refused": {"c6.example": "HTTP 403"}},
+            "c7": {"ok": False, "note": "no readable icon on the site", "site": "https://c7.example"}}))
+        sys.argv = ["fetch_logos.py", "--proposed", "--limit", "5"]
+        with contextlib.redirect_stdout(io.StringIO()):
+            fl.main()
+        if sent != ["c7"]:
+            errors += fail(f"--proposed asked {sent}: a proposed website whose logo read was refused is asked "
+                           f"again only once the proposal names another host (due)")
     finally:
         (ats.follow, fl.OUT, fl.REVIEW, fl.PENDING, fl.RULINGS, fl.DATA, fl.LOG,
-         fl.time.sleep, fl.fetch_one, sys.argv) = real
+         fl.time.sleep, fl.fetch_one, sys.argv, fl.PROPOSED_SITES) = real
         shutil.rmtree(tmp, ignore_errors=True)
 
     log = {"tried": {"ok": False}, "gone": {"ok": True, "review": True},
@@ -118321,10 +118341,25 @@ def check_a_logo_read_stops_at_the_first_refusal() -> int:
     the run already holds refused (ats.refused_host) are each asked once, at the
     address on file, and never at the sibling or over http; a transport failure
     (a connection that never opened) earns the sibling; and an icon that answers
-    403 leaves every later icon on that host unasked."""
+    403 leaves every later icon on that host unasked.
+
+    AND IT IS LOGGED AS A REFUSAL (2026-12-27, review round 15): the icon's 403
+    was logged "no readable icon on the site", which neither
+    fetch_logos.refused_logged nor refusal_records._LOGO_REFUSED reads as one,
+    so --retry asked the site again and the board's records held nothing. Its
+    note now names the host that refused in words both read as a refusal; the
+    log entry main() writes (fetch_logos.log_entry) keeps each host that
+    refused under the host that ANSWERED - an icon's CDN, a redirect's last
+    hop, never the company's site for a refusal it did not make, and whether
+    or not a logo landed after it - and refusal_records.logo_refusals holds
+    those hosts; due() never asks the company again, --retry included, while
+    its website on file names the site last read or a host that refused. And
+    records that would not read (ats.RefusalsUnread) refuse nothing: the read
+    ends there, raising, with no host walled, recorded or asked after it."""
     import requests
     import ats
     import fetch_logos as fl
+    import refusal_records
     errors = 0
     png = b"\x89PNG\r\n\x1a\n" + b"logo" * 60
     filler = "<p>" + "They sell to cities and counties. " * 60 + "</p>"
@@ -118350,19 +118385,32 @@ def check_a_logo_read_stops_at_the_first_refusal() -> int:
             raise got
         if got is None:
             return R(url, 404, "")
+        if isinstance(got, tuple) and isinstance(got[0], str):
+            return R(*got)      # (where its redirects landed, that hop's status, its body)
         return R(url, *got) if isinstance(got, tuple) else R(url, 200, got)
 
     site = "https://www.acme-logo.com"
     sibling, plain = "https://acme-logo.com", "http://www.acme-logo.com"
+    wall = "<html><head><title>Just a moment...</title></head><body>" + filler + "</body></html>"
+    # (what the site answers, and the hosts the board's records then hold: the one that refused)
     cases = (
-        ("robots.txt refuses", ats.RobotsRefused("robots.txt asks crawlers not to read www.acme-logo.com")),
-        ("a 403", (403, "<html><title>403</title>" + filler + "</html>")),
-        ("a 429", (429, "slow down")),
-        ("a challenge", ats.Challenged(site + "/", 403, "cf-mitigated: challenge")),
-        ("a bot wall's page", (200, "<html><head><title>Just a moment...</title></head><body>" + filler + "</body></html>")),
-        ("a 404", (404, "gone")),
+        ("robots.txt refuses", ats.RobotsRefused("robots.txt asks crawlers not to read www.acme-logo.com"), set()),
+        ("a 403", (403, "<html><title>403</title>" + filler + "</html>"), {"acme-logo.com"}),
+        ("a 429", (429, "slow down"), {"acme-logo.com"}),
+        ("a challenge", ats.Challenged(site + "/", 403, "cf-mitigated: challenge"), {"acme-logo.com"}),
+        ("a bot wall's page", (200, wall), {"acme-logo.com"}),
+        ("a bot wall's page its redirect reached", ("https://www.acme-logo.net/", 200, wall), {"acme-logo.net"}),
+        ("a 404", (404, "gone"), set()),
     )
     tmp = pathlib.Path(tempfile.mkdtemp())
+    rec = tmp / "records"
+    rec.mkdir()
+    companies = [{"id": "acme", "name": "Acme", "website": site}]
+
+    def held(entry):
+        """The hosts refusal_records.logo_refusals holds for this one log entry."""
+        (rec / "logo_log.json").write_text(json.dumps({"acme": entry}))
+        return set(refusal_records.logo_refusals(companies, rec))
     real = (ats.follow, ats.refused_host, fl.OUT, fl.REVIEW, fl.PENDING, fl.RULINGS, fl.time.sleep)
     try:
         ats.follow = follow
@@ -118370,7 +118418,7 @@ def check_a_logo_read_stops_at_the_first_refusal() -> int:
         fl.OUT = tmp / "logos"
         fl.REVIEW, fl.PENDING = fl.OUT / "review", fl.OUT / "pending"
         fl.RULINGS = tmp / "logo_rulings.json"
-        for what, answer in cases:
+        for what, answer, holds in cases:
             answers.clear()
             asked.clear()
             answers[site] = answer
@@ -118381,6 +118429,11 @@ def check_a_logo_read_stops_at_the_first_refusal() -> int:
                 errors += fail(f"after {what} the logo read asked {asked} and got {got.get('note')!r}: a site "
                                f"that answered, or refused, is asked once at the address on file and never "
                                f"at its other spelling or over plain http")
+            entry = fl.log_entry(got, site, "2026-12-27")
+            if held(entry) != holds:
+                errors += fail(f"after {what} the board's records hold {sorted(held(entry))} ({entry}), not "
+                               f"{sorted(holds)}: the host that refused is held, and nothing for an answer "
+                               f"that refused nothing")
         # a host the run already holds refused is asked nothing at all
         answers.clear()
         asked.clear()
@@ -118411,6 +118464,73 @@ def check_a_logo_read_stops_at_the_first_refusal() -> int:
                 or got.get("ok"):
             errors += fail(f"after an icon answered 403 the logo read asked the next icon on the same host: "
                            f"{asked}")
+        # ... and that read is logged as a refusal, by its note alone and by the entry main() writes
+        note = str(got.get("note") or "")
+        alone = {"ok": False, "note": note, "site": site}
+        if not fl.refused_logged(alone) or not refusal_records._LOGO_REFUSED.search(note) \
+                or "acme-logo.com" not in note:
+            errors += fail(f"an icon's 403 is logged {note!r}: a note fetch_logos.refused_logged and "
+                           f"refusal_records._LOGO_REFUSED must both read as a refusal, naming the host that "
+                           f"refused")
+        if fl.due("acme", {"acme": alone}, set(), set(), True, site):
+            errors += fail(f"--retry asks again a site whose icon refused the logo read ({note!r})")
+        entry = fl.log_entry(got, site, "2026-12-27")
+        if fl.due("acme", {"acme": entry}, set(), set(), True, site) or held(entry) != {"acme-logo.com"}:
+            errors += fail(f"the log entry of a read an icon refused ({entry}) is asked again by --retry, or the "
+                           f"board's records hold {sorted(held(entry))}, not the host that refused")
+        # an icon's host other than the site, or a redirect's last hop: THAT host is held, not the site
+        cdn = "https://cdn.acme-assets.net/a.png"
+        on_cdn = page.replace('href="/a.png"', f'href="{cdn}"')
+        other = "https://img.acme-other.net/a.png"
+        for what, home, icon, host in (
+                ("an icon on a CDN", on_cdn, {cdn: (403, "no")}, "cdn.acme-assets.net"),
+                ("an icon redirected to a host that refused", page,
+                 {site + "/a.png": (other, 403, "no")}, "img.acme-other.net"),
+                ("an icon redirected to a host that answered a challenge", page,
+                 {site + "/a.png": ats.Challenged(other, 403, "cf-mitigated: challenge")}, "img.acme-other.net"),
+                ("an icon redirected to a host whose robots.txt refused", page,
+                 {site + "/a.png": ats.RobotsRefused("robots.txt on img.acme-other.net answered HTTP 403: the site "
+                                                     "refused our crawler, so nothing more is sent there this run",
+                                                     "refused")}, "img.acme-other.net")):
+            answers.clear()
+            asked.clear()
+            answers[site] = home
+            answers.update(icon)
+            got = fl.fetch_one(("acme", site, "Acme", False))
+            entry = fl.log_entry(got, site, "2026-12-27")
+            if got.get("ok") or host not in str(got.get("note")) or held(entry) != {host} \
+                    or not fl.refused_logged(entry):
+                errors += fail(f"after {what} the logo read logged {entry}; the board's records hold "
+                               f"{sorted(held(entry))}: the host that refused ({host}) must be the one held, "
+                               f"and the site that did not refuse must not be")
+            for moved, want in ((site, False), ("https://acme-logo.com/", False), (f"https://{host}/", False),
+                                ("https://acme-logo.io", True)):
+                if fl.due("acme", {"acme": entry}, set(), set(), True, moved) != want:
+                    errors += fail(f"after {what}, due(--retry, website {moved}) is {not want}: a refused company "
+                                   f"is asked again only once its website names another host than the site "
+                                   f"last read and every host that refused")
+        # a refusal met before a logo landed is held too: the entry keeps it, ok or not
+        answers.clear()
+        asked.clear()
+        answers[site] = on_cdn
+        answers[cdn] = (429, "slow")
+        answers[site + "/b.png"] = png
+        got = fl.fetch_one(("acme", site, "Acme", False))
+        entry = fl.log_entry(got, site, "2026-12-27")
+        if not got.get("ok") or held(entry) != {"cdn.acme-assets.net"}:
+            errors += fail(f"a CDN's 429 met before the site's own icon landed is not held by the board's records "
+                           f"({entry}; held {sorted(held(entry))})")
+        # records that would not read refuse nothing: the read ends, nothing after it is asked
+        for where in (site, site + "/a.png"):
+            answers.clear()
+            asked.clear()
+            answers[site] = page
+            answers[site + "/b.png"] = png
+            answers[where] = ats.RefusalsUnread("logo_log.json is not JSON (selftest)")
+            got, exc = _cfr_raised(lambda: fl.fetch_one(("acme", site, "Acme", False)))
+            if not isinstance(exc, ats.RefusalsUnread) or asked[-1].rstrip("/") != where:
+                errors += fail(f"records that would not read at {where} were taken for a refusal, or more was "
+                               f"asked after them: raised {exc!r}, returned {got}, asked {asked}")
         # and the source keeps the rule where it lives
         src = _code_only(ROOT / "scripts" / "fetch_logos.py")
         if "ats._answer_refuses(" not in src or "refused_host(" not in src:
@@ -144187,6 +144307,248 @@ def check_the_crawler_page_says_which_requests_are_signed() -> int:
     return errors
 
 
+def _workflow_reach(root: pathlib.Path) -> tuple[dict, list]:
+    """WHAT A WORKFLOW CAN RUN, read off the code (review round 15, 2026-12-27: the page check searched
+    the workflow YAML alone, so a workflow script that reached a hand-only reader through an import
+    passed). Returns ({node: (the node it was reached from, why) or None}, unseen): a node is a top-level
+    def or class of scripts/, a module's own body ("<module>") or its __main__ block ("<main>"), and
+    `unseen` is what the walk could not follow, or a precondition of the one branch it leaves out that
+    no longer holds. Nothing is imported or run: the files are parsed.
+
+    WIDER THAN ANY RUN, NEVER NARROWER, on the code as written. A name read is a call. A class is reached
+    with its module (its body runs on import), every method with it, and so is a decorated def (a
+    decorator may register it). A module used as a value, or asked with getattr by a name made at run
+    time, is reached whole. A script named in any string ("x.py") is run, and code in a string that
+    imports a module imports it. A workflow's own scripts are every scripts/x.py its YAML names and
+    every module it imports inline or runs with -m. The walk cannot follow exec, eval or compile, an
+    import or a sys.modules lookup by a name made at run time, a module loaded from its file, an
+    import of scripts/ as a package, a script name built at run time or a module run with python -m
+    from code: any of those in reached code is in `unseen`.
+
+    TWO THINGS ARE LEFT OUT. The suite, selftest.py: a workflow runs it, and its readers run against
+    stubs, offline. And fetch_profiles.main's --probe-news branch: main reads sys.argv alone and no
+    workflow names --probe-news (the page check's YAML pin), and the branch is left out only while no
+    reached code but main holds those words and nothing reached but fetch_profiles' own __main__ block
+    names main (each failure is in `unseen`)."""
+    import ast
+    files = {p.stem: p for p in (root / "scripts").glob("*.py")}
+    files.pop("selftest", None)
+    parsed: dict = {}
+    unseen: list = []
+    script = re.compile(r"\b([A-Za-z_]\w*)\.py\b")
+    code = re.compile(r"\b(?:import|from)\s+([A-Za-z_]\w*)")
+    made = re.compile(r"(?:%s|%\(\w+\)s|\{[^{}]*\})\.py\b")
+
+    def mod(m):
+        if m not in parsed:
+            t = ast.parse(files[m].read_text())
+            nodes: dict = {"<module>": [], "<main>": []}
+            alias: dict = {}
+            frm: dict = {}
+            star: list = []
+            docs: set = set()
+            for n in t.body:
+                if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    nodes[n.name] = [n]
+                    nodes["<module>"] += n.decorator_list
+                    if isinstance(n, ast.ClassDef):
+                        nodes["<module>"] += [*n.bases, *(kw.value for kw in n.keywords),
+                                              ast.Name(n.name, ast.Load())]
+                    else:
+                        nodes["<module>"] += [*n.args.defaults, *(d for d in n.args.kw_defaults if d)]
+                        if n.decorator_list:
+                            nodes["<module>"].append(ast.Name(n.name, ast.Load()))
+                elif isinstance(n, ast.If) and isinstance(n.test, ast.Compare) \
+                        and isinstance(n.test.left, ast.Name) and n.test.left.id == "__name__":
+                    nodes["<main>"].append(n)
+                else:
+                    nodes["<module>"].append(n)
+            for n in ast.walk(t):
+                if isinstance(n, ast.Import):
+                    for a in n.names:
+                        top = a.name.split(".")[0]
+                        if top in files:
+                            alias.setdefault(a.asname or top, set()).add(top)
+                elif isinstance(n, ast.ImportFrom) and not n.level and (n.module or "").split(".")[0] in files:
+                    top = n.module.split(".")[0]
+                    for a in n.names:
+                        if a.name == "*":
+                            star.append(top)
+                        else:
+                            frm.setdefault(a.asname or a.name, set()).add((top, a.name))
+                if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.body \
+                        and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant):
+                    docs.add(id(n.body[0].value))
+            parsed[m] = (nodes, alias, frm, star, docs)
+        return parsed[m]
+
+    def whole(m):
+        return {(m, k) for k in mod(m)[0]}
+
+    def name_in(m, nm, seen=()):
+        # what `m.nm` can be: a def or class of m, or what m imported under that name
+        if (m, nm) in seen:
+            return set()
+        nodes, alias, frm, star, _ = mod(m)
+        out = {(m, "<module>")} | ({(m, nm)} if nm in nodes else set())
+        for src, x in frm.get(nm, ()):
+            out |= name_in(src, x, (*seen, (m, nm)))
+        for x in alias.get(nm, ()):
+            out |= whole(x)
+        for x in star:
+            if nm in mod(x)[0]:
+                out |= name_in(x, nm, (*seen, (m, nm)))
+        return out
+
+    def dotted(n):
+        parts = []
+        while isinstance(n, ast.Attribute):
+            parts.append(n.attr)
+            n = n.value
+        return (n.id, parts[::-1]) if isinstance(n, ast.Name) else (None, [])
+
+    def module_at(m, base, parts):
+        # the modules a dotted name stops being a module at, and the parts after; None if base is none
+        alias = mod(m)[1]
+        if base not in alias:
+            return None
+        cur, i = set(alias[base]), 0
+        while i < len(parts):
+            nxt = set().union(*(mod(c)[1].get(parts[i], set()) for c in cur))
+            if not nxt:
+                break
+            cur, i = nxt, i + 1
+        return cur, parts[i:]
+
+    def refs(m, k, watch):
+        nodes, alias, frm, star, docs = mod(m)
+        out: set = set()
+
+        def walk(n):
+            if (m, k) == ("fetch_profiles", "main") and isinstance(n, ast.If) \
+                    and isinstance(n.test, ast.Attribute) and n.test.attr == "probe_news":
+                walk(n.test)
+                for x in n.orelse:
+                    walk(x)
+                return
+            if isinstance(n, ast.Attribute):
+                base, parts = dotted(n)
+                hit = module_at(m, base, parts) if base else None
+                if hit is not None:
+                    for x in hit[0]:
+                        out.add(((x, "<module>"), ""))
+                        out.update((t, "" if hit[1] else f"{m}.{k} uses the module {x} as a value")
+                                   for t in (name_in(x, hit[1][0]) if hit[1] else whole(x)))
+                    return
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
+                f = n.func.id
+                if f == "getattr" and n.args:
+                    base, parts = (n.args[0].id, []) if isinstance(n.args[0], ast.Name) else dotted(n.args[0])
+                    hit = module_at(m, base, parts) if base else None
+                    if hit is not None and not hit[1]:
+                        named = len(n.args) > 1 and isinstance(n.args[1], ast.Constant) \
+                            and isinstance(n.args[1].value, str)
+                        for x in hit[0]:
+                            out.update((t, f"{m}.{k} asks getattr of {x}")
+                                       for t in (name_in(x, n.args[1].value) if named else whole(x)))
+                        for a in n.args[1:]:
+                            walk(a)
+                        return
+                if f in ("exec", "eval", "compile"):
+                    unseen.append(f"{m}.{k} calls {f}()")
+                if f in ("globals", "vars"):
+                    out.update((t, f"{m}.{k} reads {f}()") for t in whole(m))
+            if isinstance(n, ast.Call) and (isinstance(n.func, ast.Name) and n.func.id == "__import__"
+                                            or isinstance(n.func, ast.Attribute) and n.func.attr == "import_module"):
+                if n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
+                    if n.args[0].value.split(".")[0] in files:
+                        out.update((t, f"{m}.{k} imports it by name") for t in whole(n.args[0].value.split(".")[0]))
+                else:
+                    unseen.append(f"{m}.{k} imports a module named at run time")
+            if isinstance(n, ast.Subscript) and dotted(n.value) == ("sys", ["modules"]):
+                if isinstance(n.slice, ast.Name) and n.slice.id == "__name__":
+                    out.update((t, f"{m}.{k} reads sys.modules[__name__]") for t in whole(m))
+                elif not isinstance(n.slice, ast.Constant):
+                    unseen.append(f"{m}.{k} reads sys.modules by a name made at run time")
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "with_suffix" \
+                    and n.args and isinstance(n.args[0], ast.Constant) and n.args[0].value == ".py" \
+                    or isinstance(n, ast.BinOp) and isinstance(n.right, ast.Constant) \
+                    and isinstance(n.right.value, str) and n.right.value.startswith(".py") \
+                    or isinstance(n, ast.JoinedStr) and any(
+                        isinstance(v, ast.Constant) and str(v.value).startswith(".py")
+                        and isinstance(w, ast.FormattedValue) for w, v in zip(n.values, n.values[1:])):
+                unseen.append(f"{m}.{k} builds a script name at run time")
+            if isinstance(n, (ast.List, ast.Tuple)) and any(
+                    isinstance(e, ast.Constant) and e.value == "-m" for e in n.elts) and any(
+                    dotted(e) == ("sys", ["executable"]) or isinstance(e, ast.Constant)
+                    and re.fullmatch(r"python3?", str(e.value)) for e in n.elts):
+                unseen.append(f"{m}.{k} runs a module with python -m")
+            if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load):
+                if n.id in nodes or n.id in frm:
+                    out.update((t, "") for t in name_in(m, n.id))
+                elif n.id in alias:
+                    for x in alias[n.id]:
+                        out.update((t, f"{m}.{k} uses the module {x} as a value") for t in whole(x))
+                else:
+                    for x in star:
+                        if n.id in mod(x)[0]:
+                            out.update((t, "") for t in name_in(x, n.id))
+            if isinstance(n, ast.Import) and any(a.name.split(".")[0] == "scripts" for a in n.names) \
+                    or isinstance(n, ast.ImportFrom) and (n.level or (n.module or "").split(".")[0] == "scripts"):
+                unseen.append(f"{m}.{k} imports from scripts/ as a package")
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in (
+                    "spec_from_file_location", "run_path", "run_module", "SourceFileLoader", "load_source"):
+                unseen.append(f"{m}.{k} loads a module from its file ({n.func.attr})")
+            if isinstance(n, ast.Import):
+                out.update(((a.name.split(".")[0], "<module>"), "import") for a in n.names
+                           if a.name.split(".")[0] in files)
+            if isinstance(n, ast.ImportFrom) and not n.level and (n.module or "").split(".")[0] in files:
+                top = n.module.split(".")[0]
+                out.add(((top, "<module>"), "import"))
+                for a in n.names:
+                    out.update((t, "import") for t in (whole(top) if a.name == "*" else name_in(top, a.name)))
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs:
+                for s in script.findall(n.value):
+                    if s in files:
+                        out.update((t, f"{m}.{k} names {s}.py") for t in ((s, "<module>"), (s, "<main>")))
+                for s in code.findall(n.value):
+                    if s in files:
+                        out.update((t, f"{m}.{k} holds code that imports {s}") for t in whole(s))
+                if made.search(n.value):
+                    unseen.append(f"{m}.{k} builds a script name at run time")
+                if "--probe-news" in n.value and (m, k) != ("fetch_profiles", "main"):
+                    watch.append(f"{m}.{k} holds the words --probe-news")
+            for c in ast.iter_child_nodes(n):
+                walk(c)
+
+        for top in nodes.get(k, ()):
+            walk(top)
+        return out
+
+    entries: set = set()
+    for flow in sorted((root / ".github" / "workflows").glob("*.y*ml")):
+        text = flow.read_text()
+        for s in re.findall(r"\bscripts/([A-Za-z_]\w*)\.py\b", text):
+            if s in files:
+                entries |= {(s, "<module>"), (s, "<main>")}
+        for s in re.findall(r"\b(?:import|from)\s+([A-Za-z_]\w*)|\bpython3?\s+-m\s+([A-Za-z_]\w*)", text):
+            for x in s:
+                if x in files:
+                    entries |= whole(x)
+    reach: dict = {e: None for e in entries}
+    todo, watch = list(entries), []
+    while todo:
+        cur = todo.pop()
+        for nxt, why in refs(*cur, watch):
+            if nxt == ("fetch_profiles", "main") and cur != ("fetch_profiles", "<main>"):
+                watch.append(f"{cur[0]}.{cur[1]} names fetch_profiles.main")
+            if nxt not in reach:
+                reach[nxt] = (cur, why)
+                todo.append(nxt)
+    unseen += [f"{w}, so its --probe-news branch is reached" for w in watch]
+    return reach, unseen
+
+
 def check_the_crawler_page_says_what_the_crawler_does() -> int:
     """/crawler, the README and the platform catalogue say what the crawler does,
     and no sentence promises more than the code keeps (owner, 2026-12-25:
@@ -144278,8 +144640,20 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     PROBE_REQUESTS; refresh.yml's and links.yml's one cron each, and no other
     workflow running link_check.py; and no workflow running what the page
     says only a person runs (--probe-news, redirect_sweep.py,
-    geocode_cities.py, read_page.py, find_websites.py, supplier_identity.py,
-    resolve_org_sites.py). What the code does is pinned beside this, in
+    geocode_cities.py, read_page.py from the command line, find_websites.py,
+    supplier_identity.py, resolve_org_sites.py: named in no workflow). Since
+    review round 15 (2026-12-27) the code the workflows can reach is walked too
+    (_workflow_reach, wider than any run), and it reaches no part of
+    redirect_sweep.py, geocode_cities.py, resolve_org_sites.py or
+    news_reader.py, nor the newsroom probe or find_websites.py's guessing;
+    read_page.read() is the weekly conference scrub's page reader, under the
+    conference bullet, so read_page.py is held as a command line only. And a
+    newsroom's articles are said to be read on the newsroom's host name less
+    www., its subdomains and the domain it is a subdomain of, which is
+    fetch_profiles.same_site through links(), never "on the same site", and by
+    the hand-run news_reader.py at most two on the website's host or its
+    subdomains (news_reader.spot_check), news_reader.py run by no workflow.
+    What the code does is pinned beside this, in
     check_the_crawler_asks_robots_before_every_request and the checks the
     page's own comment names."""
     import brand
@@ -144428,8 +144802,20 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             # read, up to 16 images, the usual addresses tried until one serves - and the newsroom probe, the
             # careers finders' guesses, the link check's other address forms and the redirect sweep were not
             # named. Each sentence below is pinned to the code it describes, after this list.)
-            ("Company newsrooms and press pages, the articles they link to on the same site, and the news feeds "
-             "they name", "fetch_profiles.visit: hop_articles (links(): same site only) and read_feeds"),
+            # (review round 15: "on the same site" said one host name, by the page's own definition of a site,
+            # and links() keeps fetch_profiles.same_site - the host less www., its subdomains and the domain it
+            # is a subdomain of; and the newsroom reader a person runs, news_reader.py, opens up to two
+            # articles on the website's host or its subdomains, a sibling of the newsroom's host included.
+            # Both pinned after this list)
+            ("Company newsrooms and press pages, the articles they link to on the newsroom's own host name "
+             "(less a leading www.), its subdomains and the domain it is a subdomain of (from news.example.com, "
+             "articles on example.com too), and the news feeds they name; and, only when a person runs that "
+             "program by hand, up to two of the articles a company's newsroom links to on its website's host "
+             "name (less a leading www.) or its subdomains, to check the dates read off the newsroom",
+             "fetch_profiles.visit (hop_articles) and revisit_news take articles through links(), which keeps "
+             "fetch_profiles.same_site: the host less www., its subdomains and the domain it is a subdomain of; "
+             "read_feeds; and news_reader.spot_check: news_reader.SPOT articles on the website's host or a "
+             "subdomain of it, a program no workflow runs"),
             ("Conference and trade-show sites, and the sites of the associations that hold them",
              "the conference scrub, find_event_directories.py (a national body's chapter list, a chapter's site)"),
             ("Company websites, to learn what a company does and to find its careers page: its home page and some "
@@ -144696,6 +145082,53 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                        "PROBE_PATHS 18 with /newsroom, /news, /press and /blog, PROBE_SUBDOMAINS blog, news, "
                        "newsroom and press, PROBE_SITEMAP_READS 4, PROBE_SITEMAP_PAGES 3, the sitemaps robots.txt "
                        "names, /sitemap.xml and /sitemap_index.xml): re-word the probe's sentence")
+    # (review round 15: the hosts a newsroom's articles are read on. The page says the newsroom's own host name
+    # less a leading www., its subdomains and the domain it is a subdomain of - from news.example.com, articles on
+    # example.com too, and not on a sibling such as press.example.com - and that is fetch_profiles.same_site,
+    # which links() keeps and nothing else: visit's hop takes its articles through article_links (links()), and
+    # revisit_news, the news sweep news.yml runs, through links() itself. Read off a page held here, so nothing
+    # is asked.)
+    held = "".join(f'<a href="https://{h}/news/acme-wins-contract-{i}">a</a>' for i, h in enumerate((
+        "news.example.com", "www.news.example.com", "a.news.example.com", "example.com", "www.example.com",
+        "press.example.com", "other.com", "newsexample.com", "news.example.com.other.net")))
+    got = {up.urlsplit(a).hostname for a in fetch_profiles.article_links(held, "https://news.example.com/")}
+    want = {"news.example.com", "www.news.example.com", "a.news.example.com", "example.com", "www.example.com"}
+    wide = {up.urlsplit(a).hostname for a in fetch_profiles.article_links(held, "https://www.example.com/news")}
+    m_visit = re.search(r"^def visit\(.*?(?=^def |^# -)", probe, re.M | re.S)
+    m_hop = re.search(r"^def hop_articles\(.*?(?=^def )", probe, re.M | re.S)
+    m_arts = re.search(r"^def article_links\(.*?(?=^def )", probe, re.M | re.S)
+    m_re = re.search(r"^def revisit_news\(.*?(?=^def )", probe, re.M | re.S)
+    if got != want or "press.example.com" not in wide or wide & {"other.com", "newsexample.com"} \
+            or not m_visit or "hop_articles(out, u, pg[\"html\"])" not in m_visit.group(0) \
+            or not m_hop or "article_links(html, u, keep)" not in m_hop.group(0) \
+            or not m_arts or "links(html, index_url)" not in m_arts.group(0) \
+            or not m_re or 'links(pg.get("html") or "", pg["url"])' not in m_re.group(0):
+        errors += fail(f"a newsroom's articles are no longer taken on the hosts /crawler names (the newsroom's host "
+                       f"name less www., its subdomains and the domain it is a subdomain of, through links() and "
+                       f"fetch_profiles.same_site in visit's hop and revisit_news): from news.example.com it kept "
+                       f"{sorted(got)}, from www.example.com/news {sorted(wide)}; re-word the newsroom sentence")
+    # (and the newsroom reader a person runs, news_reader.py: it opens up to news_reader.SPOT of the articles it
+    # kept, each on the website's host less www. or a subdomain of it, a sibling of the newsroom's host included,
+    # to check their dates - the page's "up to two ... on its website's host name ... or its subdomains". Asked
+    # with a grab that records the address and answers nothing.)
+    import news_reader
+    opened: list = []
+    keep_grab, keep_pause = news_reader.fp.grab, news_reader._pause
+    try:
+        news_reader.fp.grab = lambda u, **k_: opened.append(u) or {"url": u, "unread": "not asked"}
+        news_reader._pause = lambda: None
+        art = [{"url": f"https://{h}/news/acme-wins-contract-{i}", "date": "2026-12-01", "headline": "x"}
+               for i, h in enumerate(("press.example.com", "other.com", "example.com"))]
+        news_reader.spot_check(art, {"website": "https://www.example.com/"})
+        first = list(opened)
+        opened.clear()
+        news_reader.spot_check(art[::-1] + art, {"website": "https://www.example.com/"})
+    finally:
+        news_reader.fp.grab, news_reader._pause = keep_grab, keep_pause
+    if news_reader.SPOT != 2 or first != [art[0]["url"]] or opened != [art[2]["url"]]:
+        errors += fail(f"news_reader.spot_check no longer opens at most two kept articles, each on the website's host "
+                       f"or a subdomain of it (SPOT {news_reader.SPOT}; it opened {first} and {opened}): re-word the "
+                       f"newsroom sentence")
     # (the schedules the page and the README state: one cron each)
     flows = ROOT / ".github" / "workflows"
     cron = re.compile(r'^\s*-\s*cron:\s*["\']?([^"\'#\n]*?)["\']?\s*(?:#.*)?$', re.M)
@@ -144715,7 +145148,7 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                        f"each link the board publishes for a company is checked once a week")
     # (what the page says only a person runs, no workflow runs; and the link check runs in links.yml alone)
     by_hand = re.compile(r"--probe-news|\bprobe_(?:news|main)\b|\b(?:redirect_sweep|geocode_cities|read_page|"
-                         r"find_websites|supplier_identity|resolve_org_sites)\b")
+                         r"find_websites|supplier_identity|resolve_org_sites|news_reader)\b")
     for flow in sorted(flows.glob("*.y*ml")):
         text = flow.read_text()
         m = by_hand.search(text)
@@ -144725,6 +145158,33 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
         if flow.name != "links.yml" and re.search(r"\blink_check\b", text):
             errors += fail(f".github/workflows/{flow.name} runs link_check.py: /crawler says the links are checked "
                            f"once a week (links.yml)")
+    # (review round 15: the YAML alone was searched, so a workflow's script that reached one of those
+    # programs through an import passed. What the workflows can reach is walked too, wider than any run -
+    # _workflow_reach says what it takes as reached and what it cannot follow - and none of it is a program,
+    # or the part of one, that the page says only a person runs: redirect_sweep.py, geocode_cities.py,
+    # resolve_org_sites.py or news_reader.py at all, the newsroom probe (fetch_profiles.probe_news, probe_one,
+    # probe_main) or find_websites.py's guessing (probe, main). supplier_identity.py is held by the YAML
+    # alone: the walk reaches it through conference_intake's supplier export, which the scrub's floor intake
+    # turns off with --no-hq-export, an argument the walk does not read. read_page.py is held by the YAML as
+    # a command line only: its read() is the weekly conference scrub's page reader, under the conference
+    # bullet.)
+    reach, unseen = _workflow_reach(ROOT)
+    for why in unseen:
+        errors += fail(f"the walk of what the workflows can run does not follow this: {why}. /crawler's programs "
+                       f"only a person runs are held by it: follow it in _workflow_reach, or do it another way")
+    hand = {"redirect_sweep": None, "geocode_cities": None, "resolve_org_sites": None, "news_reader": None,
+            "fetch_profiles": {"probe_news", "probe_one", "probe_main"}, "find_websites": {"probe", "main", "<main>"}}
+    told = set()
+    for node in sorted(reach):
+        if node[0] in hand and node[0] not in told and (hand[node[0]] is None or node[1] in hand[node[0]]):
+            told.add(node[0])
+            trail, cur = [], node
+            while reach.get(cur):
+                trail.append(f"{cur[0]}.{cur[1]} <- {reach[cur][0][0]}.{reach[cur][0][1]}"
+                             + (f" ({reach[cur][1]})" if reach[cur][1] else ""))
+                cur = reach[cur][0]
+            errors += fail(f"a workflow can reach {node[0]}.{node[1]}, which /crawler says runs only when a person "
+                           f"runs it: {'; '.join(trail) or 'a workflow runs it'}")
     for bad in (r"robots\.txt first", r"\bMac\b", r"owner's machine", r"another way round", r"solves challenges",
                 # (2026-12-26: an unrecognised challenge is drawn like a page; Crawl-delay is not read)
                 r"It never solves a challenge", r"longer where a site has asked for it",
@@ -144791,7 +145251,10 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 # code; one file per workflow left out add-company's one a submission)
                 r"none pasted there is added for such a company",
                 r"one file per workflow\)",
-                r"an occasional single test request"):
+                r"an occasional single test request",
+                # (review round 15: an article is read on the newsroom's host name, its subdomains and the
+                # domain it is a subdomain of, which by the page's own definition of a site is more than one)
+                r"the articles they link to on the same site"):
         if re.search(bad, prose):
             errors += fail(f"/crawler says {bad!r}: the crawler asks before every request and tries no other door")
     # (the page's own comment says what the code keeps too: the browser waits out the one probe now)
@@ -146476,7 +146939,8 @@ def check_off_github_the_boards_records_refuse_a_host() -> int:
     profile reader's pages (site_pages_index.json: a homepage, a newsroom
     probe, a news page - each under the host its note says ANSWERED, never
     the page or site first asked), the logo reader's refusal
-    (logo_log.json), the supplier check's 401 and 403
+    (logo_log.json: under the host its entry says refused, an icon's CDN
+    among them, never a site that did not), the supplier check's 401 and 403
     (supplier_identity.json), and the scrub's tries whatever their rest.
     A host is taken only from a WHOLE address in a note (one cut at the
     record's cap is no host) or a board's own address; a Blocked boards row
@@ -146501,8 +146965,10 @@ def check_off_github_the_boards_records_refuse_a_host() -> int:
     hp, hh, hn, hg, hs3, hs1, hc = (f"{n}.rec.{_CFR}" for n in (
         "page", "home", "probe", "logo", "sup403", "sup401", "scrub"))
     hqp = f"careers.place.rec.{_CFR}"
+    # (an icon's host that refused a logo read, a CDN's: held; the company's own site, which did not, is not)
+    hgc = f"logocdn.rec.{_CFR}"
     clear = {n: f"{n}.rec.{_CFR}" for n in ("pagesite", "logofree", "supfree", "scrubthin", "down", "gaveup",
-                                            "found", "placesite", "cutsite")}
+                                            "found", "placesite", "cutsite", "logosite")}
     cut = f"HTTP 403 for https://careers.cutoff-long-name.rec.{_CFR}"[:refusal_records.BOARD_NOTE_CAP]
     cut_host = refusal_records.key("https://" + cut.split("https://", 1)[1])
     (rec / "companies.json").write_text(json.dumps([
@@ -146512,6 +146978,7 @@ def check_off_github_the_boards_records_refuse_a_host() -> int:
         {"id": "rec-pages", "name": "Rec Pages", "website": f"https://{clear['pagesite']}"},
         {"id": "rec-logo", "name": "Rec Logo", "website": f"https://{hg}"},
         {"id": "rec-logofree", "name": "Rec Logo Free", "website": f"https://{clear['logofree']}"},
+        {"id": "rec-logocdn", "name": "Rec Logo CDN", "website": f"https://{clear['logosite']}"},
         {"id": "rec-down", "name": "Rec Down", "website": f"https://{clear['down']}"},
         {"id": "rec-gaveup", "name": "Rec Gave Up", "website": f"https://{clear['gaveup']}"},
         {"id": "rec-found", "name": "Rec Found", "website": f"https://{clear['found']}"},
@@ -146544,7 +147011,9 @@ def check_off_github_the_boards_records_refuse_a_host() -> int:
                    "failed": f"HTTP 404 for https://{clear['pagesite']}/about"}]}}))
     (rec / "logo_log.json").write_text(json.dumps({
         "rec-logo": {"ok": False, "note": "blocked to non-browser clients (403)", "site": None},
-        "rec-logofree": {"ok": False, "note": "no logo found on the page", "site": f"https://{clear['logofree']}"}}))
+        "rec-logofree": {"ok": False, "note": "no logo found on the page", "site": f"https://{clear['logofree']}"},
+        "rec-logocdn": {"ok": False, "note": f"refused at an icon on {hgc}: HTTP 403",
+                        "site": f"https://{clear['logosite']}", "refused": {hgc: "HTTP 403"}}}))
     (rec / "supplier_identity.json").write_text(json.dumps({"rows": {
         "s1": {"why": f"AtsError: HTTP 403 for https://{hs3}/about", "url": f"https://{hs3}"},
         "s2": {"why": f"AtsError: HTTP 401 for https://{hs1}", "url": f"https://{hs1}"},
@@ -146552,7 +147021,7 @@ def check_off_github_the_boards_records_refuse_a_host() -> int:
     (rec / "conference_scrub_tries.json").write_text(json.dumps({"dates": {"Rec Conf": {
         "tried": "2025-01-01", "rest_until": "2025-01-29",
         "refused": [{"host": hc, "status": "http_403"}, {"host": clear["scrubthin"], "status": "thin"}]}}}))
-    refused = (hb, hq, hl, hp, hh, hn, hg, hs3, hs1, hc, hqp)
+    refused = (hb, hq, hl, hp, hh, hn, hg, hgc, hs3, hs1, hc, hqp)
     routes = {f"https://{h}/jobs": (200, "{}", {}) for h in (*refused, hf, *clear.values())}
     try:
         got = refusal_records.board_refusals(rec)
@@ -148020,6 +148489,11 @@ def check_the_logo_finder_never_retries_a_refusal() -> int:
         log = {"c": {"ok": False, "note": note, "site": site}}
         if not fl.due("c", log, set(), set(), True, site):
             errors += fail(f"--retry no longer re-asks a transport failure ({note!r})")
+    # the entry's record of the hosts that refused decides, whatever its note says (2026-12-27)
+    log = {"c": {"ok": False, "note": "logo found but 900KB, over the 214KB cap", "site": site,
+                 "refused": {"cdn.acme-logo.test": "HTTP 403"}}}
+    if fl.due("c", log, set(), set(), True, site) or fl.due("c", log, set(), set(), True, "https://cdn.acme-logo.test"):
+        errors += fail("--retry asks again a company whose log entry names a host that refused its logo read")
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfg-", dir=os.environ.get("TMPDIR") or None))
     real_gate = ats._host_gate
     try:
