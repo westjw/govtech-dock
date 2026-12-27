@@ -969,11 +969,24 @@ def workday_pause_switch() -> tuple[bool | None, str]:
     while `if PAUSED:` holds), False where it is one plain literal that is
     false (the owner turned the read back on); None, with why, where the
     switch cannot be read: the file missing or not parsing, no PAUSED in it,
-    PAUSED bound anywhere but in one plain assignment at the top of the file
-    (a second binding, a `global`, an import, a `del`), or bound to anything
-    but a literal. A switch that cannot be read was read as "not paused",
-    and the faults then told the owner to run the Mac's read (review round
-    10); now it is its own fault, which names no read to run."""
+    PAUSED bound anywhere but in one plain assignment at the top of the file,
+    or bound to anything but a literal. A switch that cannot be read was
+    read as "not paused", and the faults then told the owner to run the
+    Mac's read (review round 10); now it is its own fault, which names no
+    read to run.
+
+    A BINDING IS ANY NODE ast SHOWS BINDING THE NAME, anywhere in the file
+    (review round 11: a `def PAUSED():` or `class PAUSED:` after the
+    assignment was not counted, so the switch read False and the faults
+    named the Mac's read again): a name stored or deleted - an assignment,
+    augmented, annotated or walrus target, a for, with or comprehension
+    target, a `del` - a `global` or `nonlocal`, a def, async def or class,
+    an except handler's name, a match pattern's capture (as, star or
+    mapping rest), an import's bound name, a function or lambda argument,
+    and a type parameter. More than one, or one that is not the plain top
+    assignment, reads as None. A `from ... import *`, or a name set through
+    globals(), setattr or exec, is not an ast binding of PAUSED and is not
+    counted."""
     import ast
     path = ROOT / "scripts" / "workday_snapshot.py"
     try:
@@ -987,10 +1000,23 @@ def workday_pause_switch() -> tuple[bool | None, str]:
            and n.targets[0].id == "PAUSED"
            or isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name) and n.target.id == "PAUSED"
            and n.value is not None]
-    binds = [n for n in ast.walk(tree)
-             if isinstance(n, ast.Name) and n.id == "PAUSED" and isinstance(n.ctx, (ast.Store, ast.Del))
-             or isinstance(n, (ast.Global, ast.Nonlocal)) and "PAUSED" in n.names
-             or isinstance(n, ast.alias) and (n.asname or n.name) == "PAUSED"]
+    named = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.ExceptHandler, ast.MatchAs,
+             ast.MatchStar) + tuple(getattr(ast, t) for t in ("TypeVar", "ParamSpec", "TypeVarTuple")
+                                    if hasattr(ast, t))
+
+    def bound(n) -> bool:
+        if isinstance(n, ast.Name):
+            return n.id == "PAUSED" and isinstance(n.ctx, (ast.Store, ast.Del))
+        if isinstance(n, (ast.Global, ast.Nonlocal)):
+            return "PAUSED" in n.names
+        if isinstance(n, ast.alias):              # (`import a.b` binds `a`)
+            return (n.asname or n.name.split(".")[0]) == "PAUSED"
+        if isinstance(n, ast.arg):
+            return n.arg == "PAUSED"
+        if isinstance(n, ast.MatchMapping):
+            return n.rest == "PAUSED"
+        return isinstance(n, named) and getattr(n, "name", None) == "PAUSED"
+    binds = [n for n in ast.walk(tree) if bound(n)]
     if not top:
         return None, "it holds no plain `PAUSED = ...` at the top of the file"
     if len(top) > 1 or len(binds) > 1:

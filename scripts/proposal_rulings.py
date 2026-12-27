@@ -242,6 +242,21 @@ def _accept_fact(p: dict, by: str, why: str, force: bool) -> dict:
     of the same idea; this file is keyed `<id>:<field>` so a location gets the
     same treatment, and it goes through save_decisions like every other
     decision file rather than the bare write_atomic that one still uses.
+
+    NOT FROM A SITE THAT REFUSED THE CRAWLER (2026-12-26, review round 11,
+    "comply with cloudflare"). The desk accepts these through
+    admin.act_proposal_ruling (/api/proposal-ruling, from a company's page
+    and the Proposals tab), and this kept a year read at a blocked source,
+    and one for a company act_set_founded refuses, asking nothing. Before
+    anything is written, by whichever caller rules it, a founding year or a
+    location asks admin.desk_refusal of the company with its own addresses
+    (`own`) and of the quote's url, and is refused where the url's host will
+    not read or will not take its UTS 46 form (admin._host_will_not_encode:
+    DESK_UNPLAIN_WHY), as act_set_founded refuses a year. Where it names a
+    reason, or the crawler's record of refused sites will not read, nothing
+    is written and the error says why in the desk's words
+    (admin.desk_refused_founded for a year, admin.desk_refused_location for
+    a location); rule() then leaves the proposal pending.
     """
     field, value = p.get("field"), p.get("value")
     if field not in agents.FACT_FIELDS:
@@ -261,6 +276,11 @@ def _accept_fact(p: dict, by: str, why: str, force: bool) -> dict:
     if c.get(field):
         return {"error": f"{c.get('name')} already reads {field}="
                          f"{c[field]!r}; change it in the admin, not here"}
+    held = admin.desk_refusal(p.get("id"), [url], companies=companies, own=True) or (
+        admin.DESK_UNPLAIN_WHY if admin._host_will_not_encode(url) else "")
+    if held:
+        return (admin.desk_refused_founded(held) if field == "year_founded"
+                else admin.desk_refused_location(held))
     c[field] = int(value) if field == "year_founded" else str(value).strip()
     bad = admin.save_companies(companies, f"set-{field}",
                                why=(why or p.get("why") or "")[:300], by=by)

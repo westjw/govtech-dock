@@ -4685,10 +4685,29 @@ def desk_refused_founded(why: str) -> dict:
     (desk_refused_note). Nothing is written; where the reason is that the
     crawler's record of refused sites would not read, it says that; where
     an address is written so a browser could open another host than it
-    names, that (review round 10)."""
+    names, that (review round 10). act_patch gives it too, for the company
+    view's year, and proposal_rulings._accept_fact for an agent's founding
+    year being accepted (review round 11)."""
     tail = _refused_tail(why, "a founding year is kept only once it can be checked against that record",
                          "a founding year is kept only with its addresses typed plainly",
                          "what a person read off a site that refused the crawler is not kept either")
+    return {"error": f"Not saved: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. Nothing was "
+                     f"written: {tail} (owner, 2026-12-25: \"comply with cloudflare\").",
+            "refused": True}
+
+
+def desk_refused_location(why: str) -> dict:
+    """The error proposal_rulings._accept_fact gives for an agent's location
+    where desk_refusal names the company (with its own addresses) or the
+    page its quote was read on, or that page's host will not read or will
+    not take its UTS 46 form (2026-12-26, review round 11, "comply with
+    cloudflare"): desk_refused_founded's shape, said of a location. Nothing
+    is written; where the reason is that the crawler's record of refused
+    sites would not read, it says that; where an address is written so a
+    browser could open another host than it names, that."""
+    tail = _refused_tail(why, "a location is kept only once it can be checked against that record",
+                         "a location is kept only with its addresses typed plainly",
+                         "what was read off a site that refused the crawler is not kept either")
     return {"error": f"Not saved: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. Nothing was "
                      f"written: {tail} (owner, 2026-12-25: \"comply with cloudflare\").",
             "refused": True}
@@ -4750,11 +4769,18 @@ def _desk_reading(u: str) -> tuple[tuple, bool]:
     an address: ASCII tab, LF and CR taken out anywhere, C0 controls and
     spaces stripped at both ends. The forms are `u` and that reading, each
     with _as_browsers_open's forms; then, unless `u` is all ASCII with no
-    tab, LF, CR, backslash, "@", "[" or "xn--" in it (UTS 46 would only
-    lower such a host, as refusal_key does, so it is not put through IDNA),
-    each form's host in its UTS 46 form (idna.encode(host, uts46=True), the
-    encoding requests sends a name in) and, for an xn-- host, its decoded
-    form.
+    tab, LF, CR, backslash, "@", "[", "%" or "xn--" in it, each form's host
+    in its UTS 46 form (idna.encode(host, uts46=True), the encoding requests
+    sends a name in) and, for an xn-- host, its decoded form. That fast path
+    skips only this IDNA step, and with it the hold below for a host that
+    will not encode: in such an address every form's host is ASCII, which
+    UTS 46 either lowers, as refusal_key does, or will not encode (a "_" in
+    a label, a label too long) - it names no other host. "%" is off the
+    fast path since review round 11: a browser decodes a host's
+    percent-escapes before UTS 46 reads it, so "zu-process%E3%80%82com", an
+    escaped character UTS 46 ignores (a soft hyphen or a zero-width space
+    among them) and escaped full-width letters all open zu-process.com,
+    and no form round 10 asked named that host.
 
     HELD FOR ITS SPELLING: a reading that begins "http:" or "https:" in any
     case, whatever slashes follow, that ats.plain_address refuses (the
@@ -4773,7 +4799,7 @@ def _desk_reading(u: str) -> tuple[tuple, bool]:
         except ats.AtsError:
             odd = True
         odd = odd or ats.refusal_key(read) in ("", "http", "https")
-    if typed.isascii() and not re.search(r"[\t\n\r\\@\[]", typed) and "xn--" not in typed.lower():
+    if typed.isascii() and not re.search(r"[\t\n\r\\@\[%]", typed) and "xn--" not in typed.lower():
         return tuple(forms), odd
     for f in list(forms):
         host = _host_read(f)
@@ -4836,10 +4862,19 @@ def desk_source_addresses(text) -> list:
     host past this, though a browser opens each. The text is read in its
     compatibility form with zero-width characters taken out and "[.]"
     written ".", every host-like run inside a word is asked as well as the
-    whole word, and an http(s) address is asked percent-decoded too. Words
-    in a decoded query are asked as hosts too: a search address whose
-    query names acme.com is asked of acme.com as well - the strict
-    direction (review round 10).
+    whole word, and an http(s) address is asked percent-decoded too.
+
+    HOSTS NAMED IN A QUERY (review round 11): the query of every address
+    found above (urlsplit's, so not its path or fragment) is percent-decoded,
+    read in its compatibility form and mapped as UTS 46 maps it where it is
+    not all ASCII, and cut at white space, "+", "&", "=", "?", "/" and ":";
+    every host-like run in each piece is asked as an https address too.
+    So "?q=when+was+acme.com+founded", "?q=acme.com" and
+    "/url?q=https://acme.com/about" are each asked of acme.com as well as
+    of the search engine - the strict direction: round 10 said this of
+    every query, and only a query whose words a decoded "%20" parted was
+    asked so. A host named in a path or a fragment alone (an archive's
+    copy, "#q=acme.com") is asked only where the rules above find it.
 
     AS UTS 46 READS IT (review round 10): a host written with U+3002 or
     U+FF61 for its dots, or with a character UTS 46 ignores (U+034F,
@@ -4876,6 +4911,18 @@ def desk_source_addresses(text) -> list:
         for m in _SCHEMELESS.finditer(inner):
             if "https://" + m.group(0) not in out and m.group(0) != tok:
                 out.append("https://" + m.group(0).rstrip(".:!?"))
+    for address in list(out):
+        try:
+            query = urllib.parse.unquote(urllib.parse.urlsplit(address).query)
+        except ValueError:          # (one urlsplit will not split - a '[' or ']' out of place - adds none)
+            continue
+        if not query.isascii():
+            query = "".join(_uts46_char(ch) for ch in unicodedata.normalize("NFKC", query))
+        for piece in re.split(r"[\s+&=?/:]+", query):
+            for m in _SCHEMELESS.finditer(piece):
+                named = "https://" + m.group(0).rstrip(".:!?")
+                if named not in out:
+                    out.append(named)
     return out
 
 
@@ -6155,14 +6202,17 @@ def act_patch(body: dict) -> dict:
         # desk holds by its own addresses, and this field saved one with no
         # question. A year set (not cleared, not left as it was) asks the
         # same desk_refusal, own=True; a refusal writes nothing. It asks of the
-        # company AS IT WILL BE (review round 10): the patch's fields applied
-        # to a copy, its website included, so a year sent with a refused
-        # website in one patch is refused too - the record on file was asked,
-        # and passed it.
+        # company AS IT IS ON FILE and AS IT WILL BE, and refuses where either
+        # holds: the record on file, so a company held by its own website
+        # cannot move that website to a clean host and set a year in one
+        # patch (review round 11: asking only the record as patched saved
+        # that year); and the patch's fields applied to a copy, its website
+        # included, so a year sent with a refused website in one patch is
+        # refused too (review round 10: the record on file passed it).
         if fields["year_founded"] is not None and fields["year_founded"] != c.get("year_founded"):
             after = dict(c, **{k: fields[k] for k in touched})
-            held = desk_refusal(c["id"], [], companies=[after if x is c else x for x in companies],
-                                own=True)
+            held = desk_refusal(c["id"], [], companies=companies, own=True) or desk_refusal(
+                c["id"], [], companies=[after if x is c else x for x in companies], own=True)
             if held:
                 return desk_refused_founded(held)
     was = dict(c)
