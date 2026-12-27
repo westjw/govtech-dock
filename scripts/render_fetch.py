@@ -373,10 +373,20 @@ REFUSING_STATUSES = frozenset({401, 403, 429})
 # cloudflare": robots.py's known challenge pages had it and this did not).
 # Only the title: a page's markup can carry Cloudflare's
 # /cdn-cgi/challenge-platform/ script without being a challenge at all.
+# NO TWO QUANTIFIERS SHARE ONE RUN (2026-12-27, review round 14's verifier):
+# it was "...just a moment\W*|...)\s*$", and every space is also \W, so a
+# title of "Just a moment", 30,000 vertical tabs (whitespace the route and
+# Chromium do not collapse) and a letter took 4.2 s, quadratic, outside any
+# budget and holding the event loop; "checking your browser\b.*" then "\s*"
+# did the same where a newline came after the run. Each branch now ends
+# itself, and the titles matched are the same: 1,000,000 random titles over
+# the challenge heads and a mixed alphabet (ASCII and Unicode whitespace, VT,
+# NBSP, U+3000, newlines, punctuation, letters) read alike by both; that one
+# takes 0.3 ms.
 CHALLENGE_TITLE = re.compile(
-    r"^\s*(?:just a moment\W*|attention required!?\s*\|\s*cloudflare|"
-    r"please wait\W*\|\s*cloudflare|checking your browser\b.*|ddos-guard|"
-    r"pardon our interruption\W*)\s*$", re.I)
+    r"^\s*(?:just a moment\W*|attention required!?\s*\|\s*cloudflare\s*|"
+    r"please wait\W*\|\s*cloudflare\s*|checking your browser\b[^\n]*(?:\n\s*)?|ddos-guard\s*|"
+    r"pardon our interruption\W*)$", re.I)
 _REFUSAL_WORDS = re.compile(r"\bHTTP (?:401|403|429)\b|\bchalleng(?:e|ed|es)\b|cf-mitigated", re.I)
 
 
@@ -1445,8 +1455,10 @@ def challenge_in(resp, body=None) -> str:
 # inside a template; in XHTML a title in any namespace, and one inside a
 # template, is taken for the page's, and a comment, a processing
 # instruction, an element or an entity of the page's own DTD inside the
-# title is read as written; in HTML a title inside a frameset is taken for
-# the page's, though Chromium then gives the page no title at all (it can
+# title is read as written - and, since review round 14, as Chromium
+# takes the title's text too (MEASURED 2026-12-27, below
+# _every_xml_title: _xml_title_texts); in HTML a title inside a frameset
+# is taken for the page's, though Chromium then gives the page no title at all (it can
 # only refuse a page: closed); and in XHTML a title spelt in capitals
 # (<TITLE>) is taken for it, though it is not Chromium's title element -
 # alone, closed the same way, and before the page's own title it passes
@@ -1463,10 +1475,39 @@ def challenge_in(resp, body=None) -> str:
 # table): a frameset's "Just a moment..." and a lone <TITLE>Just a
 # moment...</TITLE> gave the page no title, and <TITLE>Careers</TITLE>
 # before <title>Just a moment...</title> gave it "Just a moment...", which
-# _first_title reads as "Careers" and _every_xml_title refuses. NOT READ
-# HERE: a title past those bytes or not ending within them, one in a body
-# the route hands over unread, and one only a script sets - that last is
-# still found once the page is drawn (challenged()).
+# _first_title reads as "Careers" and _every_xml_title refuses. AND SINCE
+# REVIEW ROUND 14 (2026-12-27, its verifier and its lead; each page below an
+# offline Chromium titled "Just a moment..." that day - "Just a moment" and
+# an ellipsis, U+2026, for the two charsets - where the route had handed it
+# over): each XML title read as written runs only to its end tag or the next
+# title start, whichever comes first, so one pass reads them all (40
+# '<title>' literals in a script's CDATA had each been read to the end of
+# the text, and the honest page aborted); a title's prefix is any name but
+# XML's whitespace and delimiters (one holding U+1680, a name character, had
+# been read by no reading); each title is also read as Chromium takes its
+# text (_xml_title_texts, above it) with the page's own entities where it
+# uses them, and every general entity the internal subset declares is read
+# for titles, its value's character references decoded (a title element
+# "&#60;title>..." builds had no title start in the text); and the bytes are
+# read as each charset the answer names (a Shift_JIS or Big5 ellipsis, two
+# bytes, read as UTF-8 had ended in a letter) and, where they hold '<' and a
+# zero byte, as UTF-16 with no byte-order mark, either order
+# (title_challenge_in) - every reading of every view on the one budget. NOT
+# READ HERE: a title past those bytes or not ending within them (but for an
+# XML title's text as it stood at each node in them, _xml_title_texts:
+# MEASURED, a parse error past the bytes leaves Chromium's title so), one in
+# a body the route hands over unread, and one only a script sets - that last
+# is still found once the page is drawn (challenged()); in an entity's value
+# read as written, an entity it refers to (its use in the body is read), and
+# a parameter entity's or an external entity's text anywhere (MEASURED:
+# Chromium read neither); entities nested past _ENTITY_DEPTH (an _OutOfWork;
+# Chromium's parse failed at 60); a charset label Python's codecs do not
+# know (the Encoding Standard's x-sjis, windows-31j, windows-874 and
+# x-mac-cyrillic among them), and charsets named past _NAMED_VIEWS (an
+# _OutOfWork); and a body Chromium decodes by guessing, no charset named -
+# MEASURED: an unlabeled Shift_JIS page titled "Just a moment" and an
+# ellipsis was decoded so and titled by it, and the route reads it as UTF-8
+# and hands it over.
 def _first_title(text: str, xml: bool, work: _Work, cut: bool = False):
     """The text of a markup body's first title element, read as the
     tokenizer reads the body (as _rules_blocks reads it: comments, other
@@ -1560,7 +1601,15 @@ def _first_title(text: str, xml: bool, work: _Work, cut: bool = False):
             i = end
 
 
-def _title_text(text: str, end: int, name: str, xml: bool, cut: bool, work: _Work, memo=None):
+def _find_before(text: str, what: str, i: int, stop: int, work: _Work) -> int:
+    """text.find(what, i, stop) - `what` wholly before `stop` - its run over the text charged to `work`
+    as _find's is."""
+    k = text.find(what, i, stop)
+    work.step(max(0, (stop if k < 0 else k) - i) // _FIND_SHARE + 1)
+    return k
+
+
+def _title_text(text: str, end: int, name: str, xml: bool, cut: bool, work: _Work, memo=None, limit=None):
     """The text of the title element whose start tag `name` ends at
     text[end], as document.title takes it before its whitespace is
     collapsed: its character references decoded (html.unescape) and, in
@@ -1574,47 +1623,67 @@ def _title_text(text: str, end: int, name: str, xml: bool, cut: bool, work: _Wor
     to the end of `text`, and _every_xml_title reads one a title start, so
     a crafted 64 KB XHTML body cost seconds uncharged. `memo` (a dict one
     reading shares, _every_xml_title's) keeps where the next CDATA section
-    starts, so it is looked for once a scan, not again from every title -
-    a page of thousands of icon titles reads in milliseconds."""
+    starts and where the next ']]>' is, so each is looked for once a scan,
+    not again from every title - a page of thousands of icon titles reads in
+    milliseconds. AND IT STOPS AT `limit` (review round 14's verifier,
+    2026-12-27: _every_xml_title's, where the next title start is) where no
+    end tag comes before it: the text as written up to there, a CDATA section
+    the limit falls in included to it - an unclosed title had been read to
+    the end of `text` once each, so 40 '<title>' literals in a page's script
+    ran the reading out and an honest page was aborted. The text so cut ends
+    just before a '<' that a title's name follows, a letter, which only
+    CHALLENGE_TITLE's "checking your browser" may hold, and that one is told
+    by the title's first words, so whatever the whole text matches this
+    matches too (a CDATA section that never ends is still no text: the
+    whole's reading)."""
     import html as _html
+    stop_at = len(text) if limit is None else limit
 
     def decoded(a: int, b: int) -> str:
-        work.step(b - a)
+        work.step(max(0, b - a))
         return _html.unescape(text[a:b])
 
-    def section(i: int) -> int:
+    def memoized(what: str, i: int) -> int:
+        """_find(text, what, i), from `memo` where it holds the answer: the first `what` at or past i."""
         if memo is None:
-            return _find(text, "<![CDATA[", i, work)
-        since, at_ = memo.get("from"), memo.get("at", -1)
+            return _find(text, what, i, work)
+        since, at_ = memo.get(what, (None, -1))
         if since is not None and since <= i and (at_ < 0 or at_ >= i):
-            return at_                             # (no section from `since` on, or the first is past i)
-        k = _find(text, "<![CDATA[", i, work)
-        memo["from"], memo["at"] = i, k
+            return at_                             # (none from `since` on, or the first is past i)
+        k = _find(text, what, i, work)
+        memo[what] = (i, k)
         return k
     parts, seg, at = [], end, end
-    data = section(end) if xml else -1
-    close = _find(text, "</", at, work)
+    data = memoized("<![CDATA[", end) if xml else -1
+    close = _find_before(text, "</", at, stop_at, work)
     while True:
         work.step(32)
-        if data >= 0 and (close < 0 or data < close):
-            stop = _find(text, "]]>", data + 9, work)
+        if 0 <= data < stop_at and (close < 0 or data < close):
+            stop = memoized("]]>", data + 9)
             if stop < 0:
                 return None if cut else "".join(parts) + decoded(seg, data)
+            if stop >= stop_at:                    # (the next title start is inside this section)
+                return "".join(parts) + decoded(seg, data) + text[data + 9:stop_at]
             parts += [decoded(seg, data), text[data + 9:stop]]
             seg = at = stop + 3
-            data = section(at)
+            data = memoized("<![CDATA[", at)
             if 0 <= close < at:                    # (a '</' inside the section ends nothing)
-                close = _find(text, "</", at, work)
+                close = _find_before(text, "</", at, stop_at, work)
             continue
         if close < 0:
+            if stop_at < len(text):                # (a title start comes first: as written to it)
+                return "".join(parts) + decoded(seg, stop_at)
             return None if cut else "".join(parts) + decoded(seg, len(text))
         if _named(text, close + 2, name):
             return "".join(parts) + decoded(seg, close)
         at = close + 2
-        close = _find(text, "</", at, work)
+        close = _find_before(text, "</", at, stop_at, work)
 
 
-_XML_TITLE_START = re.compile(r"<((?:[^\s<>/!?:=\"']+:)?title)(?=[\s/>])", re.I)
+# (a prefix is any name but XML's own whitespace and delimiters - review round 14's verifier, 2026-12-27:
+# with Unicode's \s, a prefix holding U+1680, a name character to XML 1.0 and libxml2, was never read,
+# and an offline Chromium titled such a page by it)
+_XML_TITLE_START = re.compile(r"<((?:[^\t\n\r <>/!?:=\"']+:)?title)(?=[\s/>])", re.I)
 
 
 def _every_xml_title(text: str, cut: bool, work: _Work, out=None) -> list:
@@ -1629,21 +1698,321 @@ def _every_xml_title(text: str, cut: bool, work: _Work, out=None) -> list:
     unpaired quote in a comment) is passed over too, and the next read
     (review round 13's verifiers: it had ended the scan, so the page's own
     title after it went untested); where `cut`, one whose end tag is not
-    within `text` is not read (_title_text)."""
+    within `text` is not read (_title_text). Each is read up to its end tag
+    or the next title start after its start tag, whichever comes first
+    (_title_text's `limit`, review round 14), so the scan costs a pass of the
+    text, not one a title."""
+    import bisect
     out = [] if out is None else out
     memo: dict = {}
-    for m in _XML_TITLE_START.finditer(text):
+    found = list(_XML_TITLE_START.finditer(text))
+    starts = [m.start() for m in found]
+    for m in found:
         work.step(m.end() - m.start())
         end = _tag_attrs(text, m.end(), work)[1]
         if end < 0 or text.startswith("/>", end - 2):
             continue
-        got = _title_text(text, end, m.group(1).translate(_ASCII_LOWER), True, cut, work, memo)
+        k = bisect.bisect_left(starts, end)
+        got = _title_text(text, end, m.group(1).translate(_ASCII_LOWER), True, cut, work, memo,
+                          starts[k] if k < len(starts) else None)
         if got is not None:
             out.append(got)
     return out
 
 
+# THE TEXT CHROMIUM TAKES FOR AN XML TITLE, AND THE PAGE'S OWN ENTITIES
+# (2026-12-27, "comply with cloudflare"; review round 14). MEASURED that day
+# in an offline Chromium (every page answered from a table): an XHTML page's
+# document.title is its title element's child text - its own text and CDATA
+# children, references decoded; a comment, a processing instruction and a
+# nested element (its text with it) left out - so "<title>Just a
+# <!---->moment...</title>", "Just a <?x y?>moment...", "Just a
+# <b>x</b>moment...", "Just a <b/>moment...", "<title>x</title>Just a
+# moment..." and "Just a moment...<b>x</b>" each titled the page "Just a
+# moment...", where the title read as written is none; where the parse
+# stops in error (a mismatched end tag, a bare '&' or '<', an undefined
+# entity), the title is its child text as it stood at the last node before
+# the error ("Just a moment...<b></c>xyz", "Just a moment...<b/>xyz</c>",
+# "Just a moment...<!---->& xyz": each "Just a moment..."; text right
+# before the error is lost: "Just a moment...</b>" gave "") - and so where
+# the error is past the route's 64 KB too: "<title>Just a moment...<b/>",
+# 70,000 letters, "& z</title>" gave "Just a moment...", and the same with
+# no '&', whose first 64 KB are the same bytes, the whole (so a title
+# those bytes cut gives its text as it stood at each node in them); an SVG
+# document's title is the text of its title's whole subtree as it stood
+# when the title's last direct child came ("Just a <b>x</b>moment..." gave
+# "Just a xmoment...", "Just a <b>moment...</b>" gave "Just a",
+# "<b>Just a moment...</b><!---->" gave "Just a moment...", and
+# "<b>Just a moment...</b>" alone ""; an SVG document in error is an error
+# page, untitled); and an entity the page's own DTD declares is read where
+# it is used, its text and markup, nested to 30 levels ("Just a &m;..."
+# with m "moment"; a title element an entity's value builds,
+# "&#60;title>Just a moment...&#60;/title>" or "&#x3C;...", and one built
+# across two entities: each "Just a moment..."), an entity loop and 60
+# levels an error and no title, a parameter entity's declarations and an
+# external entity not read. So _xml_title_texts reads an XML body as
+# libxml2 does, in one pass: each title element outside comments, CDATA
+# sections, processing instructions and the DOCTYPE (a title start in those
+# is read as written only, by _every_xml_title), in any case and with any
+# prefix, giving its child text as it ends and as it stood at each node in
+# it, and a child of the root's subtree text at its last child; the
+# internal subset's general entities are read where the body uses them (at
+# most _ENTITY_DEPTH deep: deeper is an _OutOfWork), and each one's value,
+# its character references decoded, by _every_xml_title as well (a title
+# start in it read as written, used or not: the strict direction).
+_XML_S = " \t\r\n"
+_XML_ENTITY_DECL = re.compile(r"<!ENTITY[ \t\r\n]+(%[ \t\r\n]+)?([^ \t\r\n%&;<>\"'\[\]]+)[ \t\r\n]+"
+                              r"(?:\"([^\"]*)\"|'([^']*)')?")
+_XML_CHAR_REF = re.compile(r"&#(?:[xX]([0-9a-fA-F]+)|([0-9]+));")
+_XML_ENTITY_REF = re.compile(r"&([^ \t\r\n&;<>\"'#]+);")
+_XML_PREDEFINED = frozenset({"lt", "gt", "amp", "apos", "quot"})
+_ENTITY_DEPTH = 40
+_WALK_STEP, _ENTITY_STEP = 16, 64                  # (_xml_title_texts: each pass of its loop, each entity it reads)
+
+
+def _xml_char_refs(value: str, work: _Work) -> str:
+    """An entity's literal value with its character references decoded, as XML makes its replacement
+    text (an entity reference in it is read where the entity is used)."""
+    work.step(len(value) + 1)
+
+    def one(m):
+        try:
+            return chr(int(m.group(1), 16) if m.group(1) else int(m.group(2)))
+        except (ValueError, OverflowError):
+            return m.group(0)
+    return _XML_CHAR_REF.sub(one, value)
+
+
+def _xml_doctype(text: str, i: int, work: _Work) -> tuple:
+    """(just past the DOCTYPE declaration at text[i], or -1 where the text
+    ends inside it; the general entities its internal subset declares with a
+    literal value, name to literal, the first declaration of a name kept), as
+    the XML grammar reads it: a quoted literal passed over whole, and in the
+    internal subset a comment and a processing instruction too, so neither a
+    ']' nor a '>' in any of them ends it."""
+    n, k, ents, subset = len(text), i + 9, {}, False
+    while k < n:
+        work.step(1)
+        c = text[k]
+        m = _XML_ENTITY_DECL.match(text, k) if subset and text.startswith("<!ENTITY", k) else None
+        if m is not None:
+            work.step(m.end() - k)
+            value = m.group(3) if m.group(3) is not None else m.group(4)
+            if m.group(1) is None and value is not None:
+                ents.setdefault(m.group(2), value)
+            k = m.end()
+        elif c in "\"'":
+            q = _find(text, c, k + 1, work)
+            if q < 0:
+                return -1, ents
+            k = q + 1
+        elif not subset:
+            if c == ">":
+                return k + 1, ents
+            subset = c == "["
+            k += 1
+        elif c == "]":
+            j = k + 1
+            while j < n and text[j] in _XML_S:
+                j += 1
+            work.step(j - k)
+            if j < n and text[j] == ">":
+                return j + 1, ents
+            k = j
+        elif text.startswith("<!--", k) or text.startswith("<?", k):
+            comment = text[k + 1] == "!"
+            q = _find(text, "-->" if comment else "?>", k + 2, work)
+            if q < 0:
+                return -1, ents
+            k = q + (3 if comment else 2)
+        else:
+            k += 1
+    return -1, ents
+
+
+def _xml_title_texts(text: str, cut: bool, work: _Work, out=None) -> list:
+    """Each title element of an XML body as Chromium takes its text (above),
+    added to `out` (a list, returned): its child text (an XHTML page's
+    document.title) as the title ends, and as it stood at each node that
+    came to the title before then (where the document is in error there,
+    Chromium's parse stops with the title so far); and for a title that is
+    a child of the root element, its subtree's text as it stood when its
+    last direct child came (an SVG document's) - in any case and with any
+    prefix, nested ones too, an end tag closing the innermost element open.
+    Where `cut`, a title the text ends in gives its text as it stood at each
+    node in it, not the text it ends with (the whole, not known: MEASURED,
+    above); otherwise it is read as far as the text goes. A comment, CDATA
+    section, processing instruction or tag the text ends in ends the
+    reading. All of it charged to `work`: each pass, each character decoded
+    or added, each text given."""
+    import html as _html
+    out = [] if out is None else out
+    ents: dict = {}                                # (the internal subset's general entities: name to text)
+    inputs = [[text, 0, -1]]                       # (the body and each entity being read: text, where, next '<')
+    depth, titles = 0, []                          # (each: depth, child parts, parts so far given, subtree
+    #                                                 parts, the subtree parts as at its last child)
+    started = doctype = False                      # (a start tag met; a DOCTYPE read)
+
+    def give(got: str) -> None:
+        work.step(len(got) + 1)
+        out.append(got)
+
+    def node_came(child: bool) -> None:            # (markup at `depth`: the text before it is the title's so far,
+        if titles:                                 # and a `child` node of the root's title is its last child)
+            t = titles[-1]
+            if t[0] == depth and len(t[1]) > t[2]:
+                t[2] = len(t[1])
+                give("".join(t[1]))
+            if child and titles[0][0] == 2 and depth == 2:
+                titles[0][4] = len(titles[0][3])
+
+    def add_text(s: str) -> None:
+        work.step(len(s) + 1)
+        if titles:
+            if titles[-1][0] == depth:
+                titles[-1][1].append(s)
+            if titles[0][0] == 2:
+                titles[0][3].append(s)
+                if depth == 2:
+                    titles[0][4] = len(titles[0][3])
+
+    def decoded(src: str, a: int, b: int) -> str:
+        work.step(b - a)
+        return _html.unescape(src[a:b])
+
+    def ended(t) -> None:
+        if len(t[1]) > t[2] or not t[1]:
+            give("".join(t[1]))
+        if t[0] == 2:
+            give("".join(t[3][:t[4]]))
+    while inputs:
+        work.step(_WALK_STEP)
+        top = inputs[-1]
+        src, p = top[0], top[1]
+        n = len(src)
+        if top[2] < p:                             # (where this input's next '<' is: looked for once)
+            top[2] = _find(src, "<", p, work)
+            if top[2] < 0:
+                top[2] = n
+        lt = top[2]
+        if ents and p < lt:                        # (an entity the page declares, used in its text)
+            ref = next((m for m in _XML_ENTITY_REF.finditer(src, p, lt)
+                        if m.group(1) in ents and m.group(1) not in _XML_PREDEFINED), None)
+            work.step(((lt if ref is None else ref.end()) - p) // _FIND_SHARE + 1)
+            if ref is not None:
+                if titles:
+                    add_text(decoded(src, p, ref.start()))
+                if len(inputs) > _ENTITY_DEPTH:
+                    raise _OutOfWork
+                top[1] = ref.end()
+                work.step(_ENTITY_STEP)
+                inputs.append([ents[ref.group(1)], 0, -1])
+                continue
+        if titles and p < lt:
+            add_text(decoded(src, p, lt))
+        if lt + 1 >= n:
+            inputs.pop()
+            continue
+        nxt, i = src[lt + 1], -1
+        node_came(nxt != "/")
+        if src.startswith("<!--", lt):
+            q = _find(src, "-->", lt + 4, work)
+            i = -1 if q < 0 else q + 3
+        elif src.startswith("<![CDATA[", lt):
+            q = _find(src, "]]>", lt + 9, work)
+            if q >= 0:
+                add_text(src[lt + 9:q])
+                i = q + 3
+        elif nxt == "?":
+            q = _find(src, "?>", lt + 2, work)
+            i = -1 if q < 0 else q + 2
+        elif nxt == "!":
+            if len(inputs) == 1 and not (started or doctype) and src[lt + 2:lt + 9].upper() == "DOCTYPE":
+                doctype = True
+                i, found = _xml_doctype(src, lt, work)
+                for name, value in found.items():
+                    ents[name] = _xml_char_refs(value, work)
+                    _every_xml_title(ents[name], False, work, out)
+            else:
+                q = _find(src, ">", lt + 2, work)
+                i = -1 if q < 0 else q + 1
+        elif nxt == "/":
+            k = lt + 2
+            while k < n and src[k] not in _TAG_WS + "/>":
+                k += 1
+            work.step(k - lt)
+            i = _tag_attrs(src, k, work)[1]
+            if i >= 0:
+                if titles and titles[-1][0] == depth:
+                    ended(titles.pop())
+                depth = max(0, depth - 1)
+        elif nxt in _XML_S + "<>=\"'":
+            add_text("<")
+            i = lt + 1
+        else:
+            k = lt + 1
+            while k < n and src[k] not in _TAG_WS + "/>":
+                k += 1
+            work.step(k - lt)
+            i = _tag_attrs(src, k, work)[1]
+            if i >= 0:
+                started = True
+                if not src.startswith("/>", i - 2):
+                    depth += 1
+                    if src[lt + 1:k].rsplit(":", 1)[-1].translate(_ASCII_LOWER) == "title":
+                        titles.append([depth, [], 0, [], 0])
+        if i < 0:                                  # (the text ends inside markup: the reading ends)
+            break
+        top[1] = i
+    if not cut:
+        for t in reversed(titles):
+            ended(t)
+    return out
+
+
 _ASCII_WS_RUN = re.compile(r"[\t\n\f\r ]+")
+# (review round 14's verifier, 2026-12-27) the Encoding Standard's encodings by the names Python's codecs
+# give them (utf-8 and UTF-16 aside: views of their own - and ISO-2022-JP, the main view where the header
+# names it, a named view where only a meta tag or the XML declaration does), and where an answer names one
+_WEB_CODECS = frozenset({
+    "cp866", "iso8859-1", "iso8859-2", "iso8859-3", "iso8859-4", "iso8859-5", "iso8859-6", "iso8859-7",
+    "iso8859-8", "iso8859-9", "iso8859-10", "iso8859-11", "iso8859-13", "iso8859-14", "iso8859-15", "iso8859-16",
+    "koi8-r", "koi8-u", "mac-roman", "mac-cyrillic", "tis-620", "cp874", "cp1250", "cp1251", "cp1252", "cp1253",
+    "cp1254", "cp1255", "cp1256", "cp1257", "cp1258", "ascii", "gbk", "gb2312", "gb18030", "big5", "big5hkscs",
+    "euc_jp", "shift_jis", "cp932", "euc_kr", "cp949", "iso2022_jp"})
+_META_CHARSET = re.compile(rb"<meta[\t\n\f\r /][^<>]*?charset[\t\n\f\r ]*=[\t\n\f\r ]*(?:[\"'][\t\n\f\r ]*)?"
+                           rb"([A-Za-z0-9._:+-]{1,40})", re.I)
+_XML_DECL_ENCODING = re.compile(rb"<\?xml[^<>]*?encoding[\t\n\r ]*=[\t\n\r ]*[\"']([A-Za-z0-9._:+-]{1,40})")
+_NAMED_VIEWS = 3
+
+
+def _named_codecs(raw: bytes, charset: str, kind: str) -> list:
+    """The codecs of the charsets an answer names for its bytes, in order,
+    once each (review round 14's verifier, 2026-12-27): its Content-Type's,
+    and in HTML each meta tag's (charset=, or an http-equiv's content) and an
+    XML declaration's encoding, in XML the declaration's - each one Python's
+    codecs know as one of the Encoding Standard's (_WEB_CODECS). MEASURED
+    that day in an offline Chromium: the first of these it knows is the one
+    it reads by (a header naming one it does not know, or a first meta that
+    does not, passes to the next; a meta in the head past the first 1024
+    bytes still counts; and in HTML an XML declaration's too); every one is
+    read here, the strict direction."""
+    import codecs
+    labels = [charset.encode("latin-1", "replace")] if charset else []
+    if kind == "html":
+        labels += [m.group(1) for m in _META_CHARSET.finditer(raw)]
+    decl = _XML_DECL_ENCODING.match(raw)
+    if decl:
+        labels.append(decl.group(1))
+    names: list = []
+    for label in labels:
+        try:
+            name = codecs.lookup(label.decode("ascii").strip()).name
+        except (LookupError, UnicodeDecodeError, ValueError):
+            continue
+        if name in _WEB_CODECS and name not in names:
+            names.append(name)
+    return names
 
 
 def title_challenge_in(resp, body=None) -> str:
@@ -1651,14 +2020,25 @@ def title_challenge_in(resp, body=None) -> str:
     refused_answer's words ("HTTP 200: a challenge page by its title ('Just
     a moment...')"), or "": its body (bytes, or None where it was not read)
     a markup one whose first title CHALLENGE_TITLE matches - in XML
-    (XHTML), any of its titles (_every_xml_title). Where the body
+    (XHTML), any of its titles (_every_xml_title), each also as Chromium
+    takes its text (_xml_title_texts). Where the body
     is longer than the CHALLENGE_SNIFF bytes (_sniff) read here - counted
     in bytes, a UTF-16 body's too (a str body's in characters) - a title
     must end within them (above). A reading that runs past its budget
     raises _OutOfWork (review round 13's verifiers, 2026-12-27: it had been
     passed over, and the page handed to the browser), once the titles it
     had read are tested: _looked_at then hands the browser nothing and
-    refuses no host."""
+    refuses no host. THE BYTES ARE READ EVERY WAY CHROMIUM MAY DECODE THEM
+    (review round 14's verifier, 2026-12-27): as the answer names them (a
+    byte-order mark, a UTF-16 or ISO-2022-JP charset), else as UTF-8; where
+    they hold ISO-2022-JP's escapes, without them; where they hold '<' and a
+    zero byte, as UTF-16 with no byte-order mark, either order (Chromium
+    reads a body that starts '<?x' so: MEASURED, an XHTML page and an HTML
+    one titled "Just a moment..." that way); and as each charset it names
+    (_named_codecs: a Shift_JIS or Big5 "Just a moment" and an ellipsis,
+    whose second byte UTF-8 reads as a letter, was handed over; more than
+    _NAMED_VIEWS of them is an _OutOfWork). Every view's every reading draws
+    on one budget for the answer, so the views do not multiply its cost."""
     if not isinstance(body, (bytes, bytearray, str)) or not body:
         return ""
     try:
@@ -1675,6 +2055,7 @@ def title_challenge_in(resp, body=None) -> str:
         return ""
     size = _sniff()
     cut = len(body) > size                         # (review round 11: the body runs past what is read)
+    named: list = []
     if isinstance(body, str):
         views = [body[:size]]
     else:
@@ -1687,13 +2068,24 @@ def title_challenge_in(resp, body=None) -> str:
             views = [rest.decode("utf-8" if codec == "latin-1" else codec, "replace")]
         if b"\x1b" in raw and codec != "iso2022_jp":
             views.append(_ESCAPES.sub(b"", raw).decode("utf-8", "replace"))
+        for alt, mark in (("utf-16-le", b"<\x00"), ("utf-16-be", b"\x00<")):
+            if codec != alt and mark in raw:
+                views.append(raw[:len(raw) // 2 * 2].decode(alt, "replace"))
+        named = _named_codecs(raw, charset, kind)
+        views += [raw.decode(name, "replace") for name in named[:_NAMED_VIEWS]]
+    work = _Work(len(body[:size]))                 # (one budget, every view's every reading)
+    seen: set = set()
     for text in views:
-        got = _first_title(text, kind == "xml", _Work(len(text)), cut)     # (_OutOfWork: to _looked_at)
+        if text in seen:
+            continue
+        seen.add(text)
+        got = _first_title(text, kind == "xml", work, cut)                # (_OutOfWork: to _looked_at)
         titles = [] if got is None else [got]
         short = None
         if kind == "xml":
             try:
-                _every_xml_title(text, cut, _Work(len(text)), titles)
+                _every_xml_title(text, cut, work, titles)
+                _xml_title_texts(text, cut, work, titles)
             except _OutOfWork as exc:              # (what it had read is tested first)
                 short = exc
         for got in titles:
@@ -1702,6 +2094,8 @@ def title_challenge_in(resp, body=None) -> str:
                 return f"HTTP {status}: a challenge page by its title ({title[:60]!r})"
         if short is not None:
             raise short
+    if len(named) > _NAMED_VIEWS:                  # (charsets past those read: the reading gives up)
+        raise _OutOfWork
     return ""
 
 

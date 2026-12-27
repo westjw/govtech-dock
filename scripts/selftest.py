@@ -150449,22 +150449,71 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
     hiring"), in UTF-8 and in UTF-16, is handed over, its host not refused
     (Chromium's title is the whole).
 
+    AND A TITLE AS CHROMIUM READS IT (review round 14, 2026-12-27; each page
+    measured that day in an offline Chromium, which titled it "Just a
+    moment..." - "Just a moment" and an ellipsis for the two named charsets
+    - where the route had handed it over): an XHTML title whose text holds a
+    comment, a processing instruction, an element, an empty element or a
+    title (its child text is Chromium's title), whose text an element or a
+    comment follows, whose text an entity of the page's own DTD gives, or
+    whose parse stops after a node in it (a mismatched end tag, a bare '&');
+    a long XHTML page whose title the route's bytes cut after an element in
+    it, a bare '&' after the element within those bytes or past them (the
+    parse stops there, the title as it stood at the element); a title an
+    entity's value builds ('<' written &#60; and &#x3C;, and one two
+    entities build together); a title whose prefix holds U+1680, a name
+    character to XML, after a <TITLE> and after an svg:title; one after a
+    CDATA title and a <TITLE> (the CDATA memo's guard); a Shift_JIS and a
+    Big5 page whose ellipsis UTF-8 reads as a letter; and a UTF-16 page with
+    no byte-order mark, in either order - each a wall at every door as every
+    kind; and an SVG document's title as it stood at its last child (a
+    comment, a processing instruction or an element's text in it). The
+    pages whose titles had run the reading out (3,000 title starts in
+    comments, 4,000 left open, 5,000 open titles) are read now - each title
+    up to the next title start - and refused; an XHTML page whose script's
+    CDATA holds 40 '<title>' literals, ordinary Shift_JIS, Big5 and UTF-16
+    pages and a title holding an element are handed over; a quote soup, a
+    title of 12,000 nodes and entities nested nine deep still run it out
+    (aborted, no host refused). And CHALLENGE_TITLE gives a title of 30,000
+    characters of whitespace the route does not collapse no match in well
+    under a second.
+
     FAILS if a challenge is fulfilled or not said, its host is left
     unrefused or asked again, a script's or a JSON answer's body is read,
     pass_through_async looks on the event loop, a challenge title is not
     known (or an ordinary one is taken for one), a title-only wall is
-    handed over by any door as any kind of answer, or a title the route's
-    bytes cut is refused."""
+    handed over by any door as any kind of answer, a title the route's
+    bytes cut in its text is refused, an honest page is not handed over, a
+    reading that must run out does not, or CHALLENGE_TITLE is slow over a
+    padded title."""
     import asyncio
     import ats
     import render_fetch as rf
     errors = 0
     for title, known in (("Just a moment...", True), ("DDoS-Guard", True), ("Pardon Our Interruption", True),
                          ("  pardon our interruption...  ", True), ("Careers at Acme", False),
-                         ("Pardon our dust: our new careers site", False)):
+                         ("Pardon our dust: our new careers site", False),
+                         # (review round 14: the same titles since each branch ends itself)
+                         ("Just a moment\x0b\x0b\u00a0", True), ("Just a moment\x0b\x0bx", False),
+                         ("Attention Required! | Cloudflare \u3000", True), ("Please wait... |  Cloudflare\n", True),
+                         ("DDoS-Guard \x0b", True), ("DDoS-Guard x", False), ("Checking your browser...\n", True),
+                         ("Checking your browser before you go\n\n", True), ("Checking your browser\n x", False),
+                         ("Checking your browsers", False)):
         if bool(rf.CHALLENGE_TITLE.match(title)) != known:
             errors += fail(f"render_fetch.CHALLENGE_TITLE reads {title!r} as {'no ' if known else 'a '}challenge "
                            f"page's title")
+    # (review round 14's verifier: "\W*" then "\s*$" shared one run of whitespace the route does not collapse,
+    # so a title of "Just a moment", 30,000 vertical tabs and a letter took seconds - quadratic, outside any
+    # budget, holding the event loop - and "checking your browser\b.*" then "\s*" did the same before a
+    # newline)
+    for head, pad, end in (("Just a moment", "\x0b", "x"), ("Pardon our interruption", "\u00a0", "x"),
+                           ("Checking your browser", " ", "\nx")):
+        began = time.perf_counter()
+        got = rf.CHALLENGE_TITLE.match(head + pad * 30000 + end)
+        took = time.perf_counter() - began
+        if got or took > 0.5:
+            errors += fail(f"render_fetch.CHALLENGE_TITLE took {took:.2f} s over {head!r}, 30,000 {pad!r} and "
+                           f"{end!r} ({'a' if got else 'no'} match): no match, in well under a second")
     top = types.SimpleNamespace(parent_frame=None)
     inner = types.SimpleNamespace(parent_frame=top)
 
@@ -150531,6 +150580,10 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
     def doc(head: str) -> str:
         return f"<html><head>{head}</head><body><p>Checking your connection.</p></body></html>"
 
+    def xdoc(head: str, dtd: str = "") -> bytes:
+        return (f'<?xml version="1.0"?>{dtd}<html xmlns="http://www.w3.org/1999/xhtml"><head>{head}</head>'
+                f'<body/></html>').encode()
+
     def long_page(title: str, prefix: str, utf16: bool = False) -> bytes:
         """A page longer than the route's bytes, its <title> starting just before their end, which
         falls right after `prefix` (counted in bytes: a UTF-16 page's are its mark and two a letter)."""
@@ -150586,6 +150639,73 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
         ("an XHTML page whose challenge title 3,000 commented title starts follow", xhtml,
          ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><TITLE>Careers</TITLE>'
           f'<title>{jm}</title>' + "<!--<x:title>-->" * 3000 + "</head><body/></html>").encode()),
+        # (review round 14, 2026-12-27: each page below an offline Chromium titled "Just a moment..." that
+        # day - "Just a moment" and an ellipsis for the two charsets - and the route had handed it over.
+        # Its child text is an XHTML title's text, an entity of the page's own DTD is read where it is
+        # used, and a parse that stops in error leaves the title as it stood at the last node)
+        *[(f"an XHTML page whose challenge title has {what}", xhtml, xdoc(head, dtd)) for what, dtd, head in (
+            ("a comment inside it", "", "<title>Just a <!---->moment...</title>"),
+            ("a processing instruction inside it", "", "<title>Just a <?x y?>moment...</title>"),
+            ("an element inside it", "", "<title>Just a <b>x</b>moment...</title>"),
+            ("an empty element inside it", "", "<title>Just a <b/>moment...</title>"),
+            ("a title inside it", "", "<title><title>x</title>Just a moment...</title>"),
+            ("an element after its text", "", "<title>Just a moment...<b>x</b></title>"),
+            ("a comment after its text", "", "<title>Just a moment...<!-- x --></title>"),
+            ("an empty element inside it, after a <TITLE>", "",
+             "<TITLE>Careers</TITLE><title>Just a <b/>moment...</title>"),
+            ("an entity of the page's own DTD inside it", '<!DOCTYPE html [<!ENTITY m "moment">]>',
+             "<title>Just a &m;...</title>"),
+            ("an element, then a mismatched end tag (the parse stops there)", "",
+             "<title>Just a moment...<b></c>xyz</b></title>"),
+            ("an empty element, then text and a mismatched end tag", "",
+             "<title>Just a moment...<b/>xyz</c></title>"),
+            ("a comment, then a bare '&'", "", "<title>Just a moment...<!---->& xyz</title>"))],
+        # (an entity's value builds the title element itself: '<' spelt as a character reference, so no
+        # title start is in the page's text - its value is read for titles, and where the body uses it)
+        *[(f"an XHTML page whose challenge title {what}", xhtml, xdoc("&t;", dtd)) for what, dtd in (
+            ("an entity's value builds, '<' written &#60;",
+             '<!DOCTYPE html [<!ENTITY t "&#60;title>Just a moment...&#60;/title>">]>'),
+            ("an entity's value builds, '<' written &#x3C;",
+             '<!DOCTYPE html [<!ENTITY t "&#x3C;title>Just a moment...&#x3C;/title>">]>'),
+            ("two entities build together",
+             '<!DOCTYPE html [<!ENTITY a "Just a "><!ENTITY t "&#60;title>&a;moment...&#60;/title>">]>'))],
+        # (a prefix holding U+1680, a name character to XML 1.0 and libxml2, had been read by no reading)
+        ("an XHTML page whose title prefixed with U+1680 is its challenge title, after a <TITLE>", xhtml,
+         xdoc('<TITLE>Careers</TITLE><a\u1680b:title xmlns:a\u1680b="http://www.w3.org/1999/xhtml">'
+              f'{jm}</a\u1680b:title>')),
+        ("an XHTML page whose title prefixed with U+1680 is its challenge title, after an svg:title", xhtml,
+         ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:svg="http://www.w3.org/2000/svg">'
+          '<head><svg:title>Careers</svg:title><a\u1680b:title xmlns:a\u1680b="http://www.w3.org/1999/xhtml">'
+          f'{jm}</a\u1680b:title></head><body/></html>').encode()),
+        # (the CDATA memo's guard: a section that starts before where a title is read from is not its)
+        ("an XHTML page whose CDATA title and a <TITLE> come before its challenge title", xhtml,
+         xdoc(f"<title><![CDATA[Careers at Acme]]></title><TITLE>Careers</TITLE><title>{jm}</title>")),
+        # (the bytes as the answer names them, and as UTF-16 with no byte-order mark, Chromium reading a body
+        # that starts '<?x' so)
+        ("a Shift_JIS page its header names, whose ellipsis (two bytes) UTF-8 reads as a letter",
+         {"content-type": "text/html; charset=shift_jis"},
+         b"<html><head><title>Just a moment\x81\x63</title></head><body><p>Checking.</p></body></html>"),
+        ("a Big5 page its header names, whose ellipsis (two bytes) UTF-8 reads as a letter",
+         {"content-type": "text/html; charset=big5"},
+         b"<html><head><title>Just a moment\xa1\x4b</title></head><body><p>Checking.</p></body></html>"),
+        ("a UTF-16LE XHTML page with no byte-order mark", xhtml,
+         xdoc(f"<title>{jm}</title>").decode().encode("utf-16-le")),
+        ("a UTF-16BE XHTML page with no byte-order mark", xhtml,
+         xdoc(f"<title>{jm}</title>").decode().encode("utf-16-be")),
+        # (and a title the route's bytes cut after a node in it: a bare '&' after the node stops Chromium's
+        # parse with the title as it stood there, within those bytes or past them - and past them the bytes
+        # are a page's with no '&', whose title is the whole, so they are refused too: the strict direction)
+        ("a long XHTML page whose title the route's bytes cut, a bare '&' after an element in it", xhtml,
+         xdoc(f"<title>{jm}<b/>& xyz" + "y" * 70000 + "</title>")),
+        ("a long XHTML page whose title the route's bytes cut after an element in it, a bare '&' past them",
+         xhtml, xdoc(f"<title>{jm}<b/>" + "y" * 70000 + "& z</title>")),
+        # (and the pages whose titles ran the reading out in round 13: each title is read up to the next
+        # title start now, so a pass of the text reads them all)
+        *[(f"an XHTML page whose challenge title comes after {what}", xhtml,
+           xdoc("<TITLE>Careers</TITLE>" + filler + f"<title>{jm}</title>"))
+          for what, filler in (("3,000 title starts in comments", "<!--<x:title>-->" * 3000),
+                               ("4,000 title starts left open", "<a:title>" * 4000),
+                               ("5,000 open titles, each holding a character reference", "<title>&amp;" * 5000))],
         ("a body that ends inside its title", html, f"<html><head><title>{jm}".encode()),
         ("a long page whose challenge title ends within the route's bytes", html,
          long_page(jm, jm + "</title></head><body>")),
@@ -150608,16 +150728,47 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
     # ...the pages whose titles take more reading than the budget, none of those read a challenge's:
     # aborted, nothing handed over, no host refused (review round 13's verifiers: _OutOfWork had been
     # passed over and the page fulfilled) - and an honest page of many icon titles, read and handed over
-    unread = [(f"an XHTML page whose {what} run its reading out before its challenge title", xhtml,
-               ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><TITLE>Careers</TITLE>'
-                + filler + f"<title>{jm}</title></head><body/></html>").encode())
-              for what, filler in (("3,000 title starts in comments", "<!--<x:title>-->" * 3000),
-                                   ("4,000 title starts left open", "<a:title>" * 4000),
-                                   ("5,000 open titles, each decoded to the end", "<title>&amp;" * 5000))]
+    # (since review round 14 each title is read only up to the next title start, so the round-13 pages are
+    # walls above; these still run it out: start tags whose quotes never close, read to the end each - the
+    # reading as written - and a title of 12,000 nodes, its text so far given at each, and entities nested
+    # nine deep, ten each - the reading as Chromium takes a title - before a title only that one reads)
+    laughs = ('<!DOCTYPE html [<!ENTITY a "x">'
+              + "".join(f'<!ENTITY {c} "' + f"&{b};" * 10 + '">' for b, c in zip("abcdefgh", "bcdefghi")) + "]>")
+    unread = [(f"an XHTML page whose {what} run its reading out before its challenge title", xhtml, body)
+              for what, body in (
+                  ("4,000 title starts whose quotes never close",
+                   xdoc("<TITLE>Careers</TITLE>" + '<a:title x="' * 4000 + f"<title>{jm}</title>")),
+                  ("title of 12,000 nodes",
+                   xdoc("<title>" + "x<b/>" * 12000 + "</title><title>Just a <!---->moment...</title>")),
+                  ("entities nested nine deep",
+                   xdoc("<title>&i;</title><title>Just a <!---->moment...</title>", laughs)))]
+    # (review round 14's verifier: 40 '<title>' literals in a script's CDATA, each read to the end of the
+    # text, ran the reading out, and the page was aborted unread)
+    lead = ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>Careers at Acme</title>'
+            '<script><![CDATA[')
+    lines = "".join(f'parts.push("<title>"); // {i}\n' for i in range(40))
+    rest, filler = "]]></script></head><body/></html>", "var filler = compute(a, b) + render(items[i]);\n"
+    room = 59996 - len((lead + lines + rest).encode())
+    literals = (lead + lines + (filler * (room // len(filler) + 1))[:room] + rest).encode()
+    sjis, big5 = "\u63a1\u7528\u60c5\u5831 - Careers", "\u62db\u52df - Careers"
     honest = [("an XHTML page of 3,000 svg icon titles", xhtml,
                ('<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>Careers at Acme'
                 '</title></head><body><s:svg xmlns:s="http://www.w3.org/2000/svg">'
-                + "<s:title>i</s:title>" * 3000 + "</s:svg></body></html>").encode())]
+                + "<s:title>i</s:title>" * 3000 + "</s:svg></body></html>").encode()),
+              ("an XHTML page whose script's CDATA holds 40 '<title>' literals (59,996 bytes)", xhtml, literals),
+              ("an ordinary Shift_JIS page its header names", {"content-type": "text/html; charset=shift_jis"},
+               (f"<html><head><title>{sjis}</title></head><body>" + "<p>\u52df\u96c6\u8981\u9805</p>" * 50
+                + "</body></html>").encode("shift_jis")),
+              ("an ordinary Big5 page its header names", {"content-type": "text/html; charset=big5"},
+               (f"<html><head><title>{big5}</title></head><body>" + "<p>\u8077\u7f3a</p>" * 50
+                + "</body></html>").encode("big5")),
+              ("an ordinary UTF-16LE XHTML page with no byte-order mark", xhtml,
+               xdoc("<title>Careers at Acme</title>").decode().encode("utf-16-le")),
+              ("an ordinary UTF-16BE XHTML page with no byte-order mark", xhtml,
+               xdoc("<title>Careers at Acme</title>").decode().encode("utf-16-be")),
+              ("an XHTML page whose title holds an element", xhtml, xdoc("<title>Careers <b>at</b> Acme</title>"))]
+    if len(literals) != 59996:
+        errors += fail(f"fixture: the 40-literal page is {len(literals)} bytes, not 59,996")
     # (and the two costs that keep an honest page inside its budget, pinned where they are spent: each
     # character a title's text decodes is charged, and a scan looks for a CDATA section once, not once a
     # title - without the second the page above ran the reading out and was aborted unread)
@@ -150630,18 +150781,54 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
     seeks, keep_find = [], rf._find
 
     def counted_find(text, what, i, work):
-        if what == "<![CDATA[":
-            seeks.append(i)
+        seeks.append(what)
         return keep_find(text, what, i, work)
     rf._find = counted_find
     try:
         rf._every_xml_title("<r>" + "<title>i</title>" * 500 + "</r>", False, rf._Work(10000))
+        sections = seeks.count("<![CDATA[")
+        del seeks[:]
+        rf._every_xml_title("<r>" + "<title><![CDATA[" * 500 + "</r>", False, rf._Work(10 ** 6))
+        ends = seeks.count("]]>")
     finally:
         rf._find = keep_find
-    if len(seeks) > 2:
-        errors += fail(f"render_fetch._every_xml_title looked for a CDATA section {len(seeks)} times in a page "
+    if sections > 2:
+        errors += fail(f"render_fetch._every_xml_title looked for a CDATA section {sections} times in a page "
                        f"of 500 titles and none: once a scan (its memo), or a page of many icon titles runs its "
                        f"reading out")
+    # (review round 14: and for a section's end the same - 500 titles each opening a section that never ends
+    # had each looked for one to the end of the text)
+    if ends > 2:
+        errors += fail(f"render_fetch._every_xml_title looked for a CDATA section's end {ends} times in a page "
+                       f"of 500 sections that never end: once a scan (its memo)")
+    # (review round 14's verifier: a title prefixed with U+1680 was read by no reading - the reading as
+    # written reads it, as it reads a title start in a comment - and an entity's value is read for titles
+    # whether or not the body uses it where Chromium would read it, the strict direction)
+    for what, headers, body in titled:
+        if "U+1680" in what and jm not in rf._every_xml_title(body.decode(), False, rf._Work(len(body))):
+            errors += fail(f"render_fetch._every_xml_title does not read {what}: a title in any prefix")
+    if "challenge" not in rf.title_challenge_in(types.SimpleNamespace(status=200, headers=xhtml), xdoc(
+            "<!-- &t; -->", '<!DOCTYPE html [<!ENTITY t "&#60;title>Just a moment...&#60;/title>">]>')):
+        errors += fail("render_fetch.title_challenge_in does not read the titles of an entity's value the body "
+                       "uses only in a comment: each general entity of the internal subset is read for titles")
+    # (review round 14: every view's every reading draws on one budget, so the views - UTF-16 either order,
+    # the escapes taken out, each charset the answer names - do not multiply what an answer's reading costs)
+    budgets, keep_work = [], rf._Work
+
+    class Counted(keep_work):
+        def __init__(self, size):
+            super().__init__(size)
+            budgets.append(self)
+    rf._Work = Counted
+    try:
+        rf.title_challenge_in(types.SimpleNamespace(status=200, headers={
+            "content-type": "application/xhtml+xml; charset=shift_jis"}),
+            b'<?xml version="1.0" encoding="big5"?>\x1b(B<\x00\x00<<html><head><title>x</title></head></html>')
+    finally:
+        rf._Work = keep_work
+    if len(budgets) != 1:
+        errors += fail(f"render_fetch.title_challenge_in gave the views of one answer {len(budgets)} budgets: one "
+                       f"for them all, or the views multiply its cost")
     for what, headers, body in unread + honest:
         if len(body) > 65536:
             errors += fail(f"fixture: {what} is {len(body)} bytes, past the route's 64 KB")
@@ -150665,6 +150852,18 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
         if rf._looks_into(xhr, types.SimpleNamespace(headers={"content-type": ctype})) is not False:
             errors += fail(f"an XHR's {ctype} answer is read for its titles: /crawler says a data answer's body is "
                            f"read only where it says it is HTML")
+    # (review round 14, MEASURED 2026-12-27: an SVG document's title is its whole text as it stood when its
+    # last child came - a comment or a processing instruction in it left out, an element's text there once a
+    # child came after the element, and not there where none did)
+    for inside, chromium in (("Just a <!---->moment...", jm), ("Just a <?x y?>moment...", jm),
+                             ("<b>Just a moment...</b><!---->", jm), ("Just a <b>moment</b>...", jm),
+                             ("Just a <b>moment...</b>", "Just a"), ("<b>Just a moment...</b>", "")):
+        no, act = rf._looked_at(True, types.SimpleNamespace(status=200, headers={"content-type": "image/svg+xml"}),
+                                f'<svg xmlns="http://www.w3.org/2000/svg"><title>{inside}</title></svg>'.encode())
+        challenge = chromium == jm
+        if bool(no) != challenge or act[0] != ("abort" if challenge else "fulfill"):
+            errors += fail(f"an SVG document titled {inside!r} was {act[0]} ({no!r}): Chromium's title is "
+                           f"{chromium!r}")
     looked_on: list = []                       # (async or not, looked at on the main thread)
     keep_look = rf._looked_at
 
