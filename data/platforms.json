@@ -441,7 +441,7 @@
       },
       "publishes": "Two board-level requests and none per posting: GET https://<slug>.pinpointhq.com/postings.json -> {data: [...]}, the feed Pinpoint's own careers widget calls (title, url, location.name, workplace_type, the ad in four HTML fields each under the employer's own heading, compensation_minimum, compensation_maximum, compensation_currency and compensation_frequency with compensation_visible), and /jobs.rss, which the board itself links as rel=alternate, for the posted date (each item's pubDate, joined by job.id). No paging: ?page=2 is ignored.",
       "link": "https://<slug>.pinpointhq.com",
-      "robots": "Asked at every hop (read as pages, held to the host), because robots.txt is per tenant. Measured 2026-11-19..21: the standard tenant file disallows only /mydata, /admin and /companies; infor.pinpointhq.com is Disallow: / (and discovery recorded coursedog.pinpointhq.com refused the same way on 2026-11-15); eptura.pinpointhq.com also disallows two postings, in the canonical /postings/<uuid> form.",
+      "robots": "Asked at every hop (read as pages, held to the host), because robots.txt is per tenant. Measured 2026-11-19..21: the standard tenant file disallows only /mydata, /admin and /companies; infor.pinpointhq.com is Disallow: / (and discovery recorded coursedog.pinpointhq.com closed to crawlers the same way on 2026-11-15); eptura.pinpointhq.com also disallows two postings, in the canonical /postings/<uuid> form.",
       "employer": "Not in the feed. The board states 'Careers at X' in two places of its own, its RSS channel title and its front page's og:title, and verify_boards._pinpoint believes X only when the two agree. An empty board still states it (Democracy Works). Never the slug.",
       "quirks": [
         "Pay is read only when compensation_visible is true; every comp field was null on the rows with it false.",
@@ -452,7 +452,7 @@
         "Discovery (discover_ats.FINDER_KINDS) names it with the finder's own reader and refs and hands it to the wiring door; until December 2026 discover_ats.MARKERS filed <label>.pinpointhq.com as type html."
       ],
       "notes": [
-        "The research advised testing each posting's canonical /postings/<uuid> path against the tenant's cached robots rules and dropping a refused row (Eptura disallows postings in that form while the feed hands out /en/postings/<uuid>); fetch_pinpoint does not. Neither refused posting was in the feed when measured. The code is what runs."
+        "The research advised testing each posting's canonical /postings/<uuid> path against the tenant's cached robots rules and dropping a row robots.txt closes (Eptura disallows postings in that form while the feed hands out /en/postings/<uuid>); fetch_pinpoint does not. Neither closed posting was in the feed when measured. The code is what runs."
       ],
       "reader": "fetch_pinpoint",
       "probe": "_pinpoint",
@@ -677,12 +677,12 @@
       "why": "robots.txt leaves no way to read a Paycom job list. Both Paycom hosts serve Disallow: /, with Allow lines only for the career portal pages, single postings and two per-posting APIs. The old server-rendered list (jobs?clientkey=) is closed; the new career page is a JavaScript shell with no rows; its rows come from a POST to a closed host that needs a token minted into each page view; the sitemap answers 404. A reader would have to scrape a token and post to a disallowed path, which the owner's rules rule out.",
       "spot": "Any paycomonline.net or paycomonline.com address: find_site_boards tallies it as 'paycom'. Seen as an href or iframe to www.paycomonline.net/v4/ats/web.php/jobs?clientkey=<KEY> (sometimes with &fromClientSide=true), as per-posting jobs/ViewJobDetails?clientkey=<KEY>&job=<N> links, and as portal /v4/ats/web.php/portal/<KEY>/jobs/<N> links. The client key is 32 upper-case hex characters and names nobody. discover_ats.MARKERS files the old jobs?clientkey= form as type html, an address robots.txt closes, and misses the other two.",
       "publishes": "Old list: GET www.paycomonline.net/v4/ats/web.php/jobs?clientkey=<KEY> (closed). New career page: /v4/ats/web.php/portal/<KEY>/career-page, allowed, a ~235 KB shell with no rows. The rows: POST https://portal-applicant-tracking.us-cent.paycomonline.net/api/ats/job-posting-previews/search with the page's sessionJWT as its Authorization (closed, and token-gated). Open: one posting page at a time, /v4/ats/web.php/portal/<KEY>/jobs/<N>, with a schema.org JobPosting; its ids have to come from somewhere else.",
-      "robots": "Measured 2026-11-19..21: both Paycom hosts serve Disallow: /, with Allow only for /v4/ats/web.php/portal/, assets, /api/ats/job-postings/, /api/ats/company-name and /api/ats/portal-settings. The old list and ViewJobDetails were refused before any request; the job-posting-previews search is refused; the allowed APIs answered 401 without the page's token; /v4/ats/sitemap.php is allowed and answered 404.",
+      "robots": "Measured 2026-11-19..21: both Paycom hosts serve Disallow: /, with Allow only for /v4/ats/web.php/portal/, assets, /api/ats/job-postings/, /api/ats/company-name and /api/ats/portal-settings. robots.txt closes the old list, ViewJobDetails and the job-posting-previews search, and this crawler requests none of them; the allowed APIs answered 401 without the page's token; /v4/ats/sitemap.php is allowed and answered 404.",
       "employer": "Never at the board's level: the career page is titled 'Job Opportunities'. Each posting page names its employer in its JobPosting hiringOrganization.name, a payroll-style legal name in capitals ('VIMO INC', 'CODE FOUR'), one posting at a time. No probe.",
       "quirks": [
         "A smaller job than a reader: where an employer links its postings one by one (Code Four's page does), each old ViewJobDetails?clientkey=K&job=N link can be rewritten to the allowed /v4/ats/web.php/portal/K/jobs/N, which ats._schema_posting reads unchanged. The owner should rule on that rewrite before it is built.",
         "A posting page alone does not prove a job is open: Code Four's 2021 posting still answered 200, with no validThrough.",
-        "The discovery log marks companies retry_soon after a robots refusal of the old Paycom address; that refusal is not transient, so the retries keep failing."
+        "The discovery log marks companies retry_soon after robots.txt closed the old Paycom address to crawlers; that closure is not transient, so the retries keep failing."
       ],
       "reader": null,
       "probe": null,
@@ -769,7 +769,7 @@
         "A closed posting's address still answers 200, titled plain 'Careers', so no posting page is ever read for whether it is open; the list is the board.",
         "No empty board has been measured, so an empty list raises (Unknown, never 'None found'), as an empty Jobvite feed does. A gone slug answers 404 on the hosted page and a gone site id 404 on both API calls: neither is ever a zero.",
         "Moved from type html, a board's postings keep their first-seen days: build_board keys a hosted-site posting address on its slug and job id (ats.clearcompany_posting_key) and carry_first_seen matches the company's earlier posting on that key whatever its place reads now (Rehrig's html rows had ?noheader=False&jobId= and no place).",
-        "discover_ats.MARKERS still files <label>.clearcompany.com as type html; robots.txt refuses every one of those, so such a record reads Unknown, never a zero."
+        "discover_ats.MARKERS still files <label>.clearcompany.com as type html; robots.txt closes every one of those to crawlers, so such a record reads Unknown, never a zero."
       ],
       "notes": [
         "Research of 2026-11-23: two companies on file use ClearCompany or its legacy HRM Direct. Rehrig Pacific showed 9 rows (the widget's first page of 10) of 115, two of them 'Territory Sales Manager - Environmental' roles selling to municipalities; Clearfield showed none of 5.",
@@ -893,7 +893,7 @@
       "name": "Indeed",
       "status": "seen",
       "spot": "A link to a company's Indeed page or postings (indeed.com/cmp, /jobs or /viewjob): find_site_boards tallies it as 'indeed', where a company posts instead of keeping a board of its own.",
-      "publishes": "Not read, by design: it is not monitorable from here. A person captures a role with the extension, and posts_at records 'indeed' (reach: capture).",
+      "publishes": "Not read, by design: it is not monitorable from here. A person may capture a role with the extension (never from a site that refused the crawler), and posts_at records 'indeed' (reach: capture).",
       "robots": "Unknown: not measured.",
       "employer": "Not a board this repository reads or wires; there is no probe.",
       "quirks": [
