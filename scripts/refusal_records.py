@@ -23,9 +23,10 @@ network). Two kinds of record, both read here:
     a host the weekly link check (link_health.json) or the conference scrub's
     tries (conference_scrub_tries.json, whatever its rest) recorded refusing
     GitHub's runner, a company page read the profile reader recorded refused
-    (site_pages_index.json), a logo read refused (logo_log.json), a supplier
-    site that answered 401 or 403 (supplier_identity.json), a company in the
-    desk's Blocked boards queue whose probe was refused (discovery_log.json),
+    (site_pages_index.json), a host that refused a logo read (logo_log.json:
+    the site, or an icon's host such as a CDN's), a supplier site that
+    answered 401 or 403 (supplier_identity.json), a company in the desk's
+    Blocked boards queue whose probe was refused (discovery_log.json),
     and a third-party source blocked_sources.py logged as blocked. On the
     owner's Mac - refresh.py, build_board.py, the finders, the readers, the
     desk, any script a person runs by hand - each of these hosts is asked
@@ -37,7 +38,9 @@ cloudflare"). The records cut their notes short - a hiring note at 40
 characters, a board's at 60 - and a host cut mid-name is somebody else's
 name, or nobody's ("https://careers.frontlineed" was read as a host).
 So a host comes from a field that holds an address (a board's board_url, a
-row's url), or from an address in a note whose host ends inside the note
+row's url) or a host key whole (a logo row's "refused", written by
+fetch_logos from the address that answered), or from an address in a note
+whose host ends inside the note
 (a '/', a '?', a ':', a space after it) or runs to the end of a note shorter
 than its cap; never from a hiring note's text. And only a refusal is a
 refusal: the Blocked boards queue's rows that say the site could not be
@@ -96,7 +99,10 @@ _BOARD_FOUND = re.compile(r"\bfound but unreadable\b")
 # the place discovery names in "blocked at <place> (" and "could not fetch <place> (":
 # an address of its own, where it is one
 _BLOCKED_PLACE = re.compile(r"\b(?:blocked at|could not fetch) (https?://\S+) \(")
-# a logo read the site refused (fetch_logos.refused_logged's words for one)
+# a logo read the site refused (fetch_logos.refused_logged's words for one),
+# and the answers fetch_logos.fetch_one records a host refusing for (its
+# "refused": a 401, 403 or 429, a challenge - never a Disallow, which is
+# about a path)
 _LOGO_REFUSED = re.compile(r"^(?:blocked to non-browser clients\b|bot wall\b)|"
                            r"\bHTTP (?:401|403|429)\b|\bchalleng(?:e|ed|es)\b|cf-mitigated", re.I)
 # a supplier site's refusal as supplier_identity.py writes it: the error's
@@ -455,16 +461,34 @@ def site_page_refusals(companies: list, data_dir=None, *, strict: bool = False) 
 
 
 def logo_refusals(companies: list, data_dir=None, *, strict: bool = False) -> dict:
-    """{host key: why} for every company whose last logo read was refused
-    (data/logo_log.json: not ok, and a note saying a 401, 403 or 429, a
-    challenge, "blocked to non-browser clients", a bot wall). The host is the
-    site the logo was read from: the row's own, else the company's website."""
+    """{host key: why} for every host that refused a company's last logo read
+    (data/logo_log.json).
+
+    THE HOST THAT REFUSED (2026-12-27, review round 15): a row names the hosts
+    that answered its read with a refusal ("refused": {host key: why},
+    fetch_logos.fetch_one's record since 2026-12-27) - an icon's host, which
+    may be a CDN's rather than the company's site, or the host a redirect
+    reached - and each is held, whether or not a logo landed after it; the
+    site is not held for a refusal it did not make. A row without that
+    record (one written before it) is held as it always was: not ok, and a
+    note saying a 401, 403 or 429, a challenge, "blocked to non-browser
+    clients", a bot wall - under the site the logo was read from, the row's
+    own, else the company's website."""
     data_dir = DATA if data_dir is None else data_dir
     log = _read(data_dir, "logo_log.json", {}, strict=strict)
     sites = {c["id"]: c.get("website") for c in companies or [] if isinstance(c, dict) and c.get("id")}
     out: dict = {}
     for cid, e in log.items():
-        if not isinstance(e, dict) or e.get("ok") or not _LOGO_REFUSED.search(str(e.get("note") or "")):
+        if not isinstance(e, dict):
+            continue
+        said = e.get("refused")
+        if isinstance(said, dict) and said:
+            for h, why in said.items():
+                k = key(h) if isinstance(h, str) else ""
+                if k and "." in k:
+                    out.setdefault(k, f"the logo read was refused ({' '.join(str(why).split())[:80]})")
+            continue
+        if e.get("ok") or not _LOGO_REFUSED.search(str(e.get("note") or "")):
             continue
         site = e.get("site") or sites.get(cid)
         k = key(site) if isinstance(site, str) and site else ""
