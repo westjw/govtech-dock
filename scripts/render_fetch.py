@@ -1440,7 +1440,18 @@ def challenge_in(resp, body=None) -> str:
 # inside a template; in XHTML a title in any namespace, and one inside a
 # template, is taken for the page's, and a comment, a processing
 # instruction, an element or an entity of the page's own DTD inside the
-# title is read as written. NOT READ HERE: a title past those bytes or not
+# title is read as written; in HTML a title inside a frameset is taken for
+# the page's, though Chromium then gives the page no title at all (it can
+# only refuse a page: closed); and in XHTML a title spelt in capitals
+# (<TITLE>) is taken for it, though it is not Chromium's title element -
+# alone, closed the same way, and before the page's own title it passes
+# that title over, as a title in another namespace does, so a challenge's
+# title so passed over is found only once the page is drawn (challenged()).
+# MEASURED 2026-12-27 in an offline Chromium (every page answered from a
+# table): a frameset's "Just a moment..." and a lone <TITLE>Just a
+# moment...</TITLE> gave the page no title, and <TITLE>Careers</TITLE>
+# before <title>Just a moment...</title> gave it "Just a moment...", which
+# is read here as "Careers". NOT READ HERE: a title past those bytes or not
 # ending within them, one in a body the route hands over unread, and one
 # only a script sets - that last is still found once the page is drawn
 # (challenged()).

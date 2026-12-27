@@ -74,7 +74,18 @@ _CHALLENGE_SAID = re.compile(r"challeng|cf-mitigated|sgcaptcha|captcha|bot[- ]ch
 
 
 def _key(host) -> str:
-    """ats.refusal_key, without loading ats where it cannot be (a bare runner)."""
+    """ats.refusal_key, without loading ats where it cannot be (a bare runner).
+
+    Where ats will not import, its rule is spelled here, step for step:
+    lower case, no port, no trailing dot, no leading 'www.', and since
+    review round 11 (2026-12-27, "comply with cloudflare") its IDNA step
+    too - a host with a character outside ASCII keyed by its xn-- form,
+    idna.encode(host, uts46=True) (idna ships with requests), so
+    'b\u00fccher.example' is 'xn--bcher-kva.example' here as there, and
+    HOST keeps it. A host all in ASCII is never put through IDNA; one that
+    will not encode, or where idna itself will not import, keeps its
+    lower-cased form, as refusal_key keeps one that will not encode - a
+    form HOST refuses, so merge drops it."""
     try:
         here = str(pathlib.Path(__file__).resolve().parent)
         if here not in sys.path:
@@ -88,6 +99,12 @@ def _key(host) -> str:
             h = (urllib.parse.urlsplit(s if "://" in s else "//" + s).hostname or "").lower().rstrip(".")
         except ValueError:
             return ""
+        if not h.isascii():
+            try:
+                import idna                        # (requests' own dependency)
+                h = idna.encode(h, uts46=True).decode("ascii").lower().rstrip(".")
+            except Exception:                      # noqa: BLE001 - will not encode: its lower-cased form
+                pass
         return h[4:] if h.startswith("www.") and len(h) > 4 else h
 
 
