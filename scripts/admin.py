@@ -1862,7 +1862,10 @@ def act_set_founded(body: dict) -> dict:
     Where it names a reason, or the crawler's record of refused sites will
     not read, nothing is written (desk_refused_founded). So too where a
     host `source` names will not take its UTS 46 form (_host_will_not_encode:
-    DESK_UNPLAIN_WHY, review round 10).
+    DESK_UNPLAIN_WHY, review round 10) - a host the source's addresses or
+    their queries name; a host-like run in an address's path or fragment,
+    asked since 2026-12-27 (an archived copy of a refused site's page), is
+    asked only of the refusal rule (desk_source_addresses' `within`).
 
     A SOURCE LONGER THAN FOUNDED_SOURCE_MAX characters (each run of white
     space counted as one) is refused, writing nothing (review round 10):
@@ -1893,8 +1896,11 @@ def act_set_founded(body: dict) -> dict:
     if c is None:
         return {"error": "no such company"}
     named = desk_source_addresses(source)
+    # (the hold for a host that will not encode reads the addresses the source names and their
+    # queries' runs, not the runs in their paths and fragments: those are asked, and cost nothing more)
     held = desk_refusal(cid, named, companies=companies, own=True) or (
-        DESK_UNPLAIN_WHY if any(_host_will_not_encode(u) for u in named) else "")
+        DESK_UNPLAIN_WHY if any(_host_will_not_encode(u) for u in desk_source_addresses(source, within=False))
+        else "")
     if held:
         return desk_refused_founded(held)
     was = c.get("year_founded")
@@ -4309,10 +4315,13 @@ DESK_UNREAD_WHY = "the crawler's record of the sites that turned it away could n
 # review round 10, "comply with cloudflare"): where no form of an address names a
 # refusal, _DeskRefusals._addresses still holds one _desk_reading holds for its
 # spelling - an http(s) address the crawler's own rule would not send
-# (ats.plain_address) or whose refusal key is empty or only the scheme, or, off
-# its ASCII fast path, one whose host will not read or encode. The reason ends
-# DESK_UNPLAIN_WHY, and desk_skipped() leads with DESK_UNPLAIN for it: "the site
-# refused the crawler" would be false of a host that refused nothing.
+# (ats.plain_address) or whose refusal key is empty or only the scheme (one
+# that begins with two slashes, "/" or "\" either, is read as https, at the
+# host a browser opens it at, since review round 11's verifier: "//" with no
+# host is held), or, off its ASCII fast path, one whose host will not read or
+# encode. The reason ends DESK_UNPLAIN_WHY, and desk_skipped() leads with
+# DESK_UNPLAIN for it: "the site refused the crawler" would be false of a host
+# that refused nothing.
 DESK_UNPLAIN = "skipped, because an address is not written plainly"
 DESK_UNPLAIN_WHY = ("an address is written so a browser could open a different host than the one it "
                     "names, and should be typed plainly")
@@ -4543,7 +4552,9 @@ class _DeskRefusals:
         out of the refusal questions (why()'s `own`), though not out of the
         spelling hold below. Each address is asked in every form
         _desk_reading gives it - as typed; with its tabs and line breaks
-        taken out and its outer spaces and control characters stripped; in
+        taken out and its outer spaces and control characters stripped;
+        where that reading begins with two slashes ("/" or "\\", either), as
+        https, at the host a browser opens it at; in
         _as_browsers_open's forms; and by its host's UTS 46 form - and the
         first refusal any form of any address names is the answer. Where
         none names one, and any address _desk_reading holds for its spelling
@@ -4723,10 +4734,16 @@ def _as_browsers_open(u) -> list:
     (a full-width "zf", U+FF5A U+FF46, is "zf"), the six zero-width
     characters below dropped, and percent-escapes decoded. A browser opens
     each of the three at the plain host, which ats.refusal_key, reading the
-    host as typed, would not know - so a note, a capture or a board typed
-    that way reached a refused host past every desk door. These are not
-    every way a browser reads an address: _desk_reading asks these forms
-    and more (review round 10)."""
+    host as typed, did not know - so a note, a capture or a board typed
+    that way reached a refused host past every desk door. Since review
+    round 11 refusal_key puts a host that is not all ASCII through UTS 46,
+    so it knows full-width letters itself, and four of the six characters
+    (U+200B, U+2060, U+FEFF and the soft hyphen, which UTS 46 ignores;
+    U+200C and U+200D it keeps, and such a name, which will not encode,
+    keeps its typed form); it still reads a percent-escaped host as typed,
+    which is why the desk asks these forms. They are not every way a
+    browser reads an address: _desk_reading asks these forms and more
+    (review round 10)."""
     import unicodedata
     typed = str(u or "")
     plain = unicodedata.normalize("NFKC", typed)
@@ -4767,38 +4784,64 @@ def _desk_reading(u: str) -> tuple[tuple, bool]:
 
     So `u` is first read with the two steps a browser takes before it reads
     an address: ASCII tab, LF and CR taken out anywhere, C0 controls and
-    spaces stripped at both ends. The forms are `u` and that reading, each
-    with _as_browsers_open's forms; then, unless `u` is all ASCII with no
-    tab, LF, CR, backslash, "@", "[", "%" or "xn--" in it, each form's host
-    in its UTS 46 form (idna.encode(host, uts46=True), the encoding requests
-    sends a name in) and, for an xn-- host, its decoded form. That fast path
-    skips only this IDNA step, and with it the hold below for a host that
-    will not encode: in such an address every form's host is ASCII, which
-    UTS 46 either lowers, as refusal_key does, or will not encode (a "_" in
-    a label, a label too long) - it names no other host. "%" is off the
-    fast path since review round 11: a browser decodes a host's
-    percent-escapes before UTS 46 reads it, so "zu-process%E3%80%82com", an
-    escaped character UTS 46 ignores (a soft hyphen or a zero-width space
-    among them) and escaped full-width letters all open zu-process.com,
-    and no form round 10 asked named that host.
+    spaces stripped at both ends. The forms are `u` and that reading (and
+    the reading's https form, below), each with _as_browsers_open's forms;
+    then, unless `u` is all ASCII with no tab, LF, CR, backslash, "@", "[",
+    "%" or "xn--" in it, each form's host in its UTS 46 form
+    (idna.encode(host, uts46=True), the encoding requests sends a name in)
+    and, for an xn-- host, its decoded form. That fast path skips only this
+    IDNA step, and with it the hold below for a host that will not encode:
+    in such an address every form's host is ASCII, which UTS 46 either
+    lowers, as refusal_key does, or will not encode (a "_" in a label, a
+    label too long) - it names no other host. "%" is off the fast path
+    since review round 11: a browser decodes a host's percent-escapes
+    before UTS 46 reads it, so "zu-process%E3%80%82com", an escaped
+    character UTS 46 ignores (a soft hyphen or a zero-width space among
+    them) and escaped full-width letters all open zu-process.com, and no
+    form round 10 asked named that host.
 
-    HELD FOR ITS SPELLING: a reading that begins "http:" or "https:" in any
-    case, whatever slashes follow, that ats.plain_address refuses (the
-    crawler's own rule: it sends nothing to such an address) or whose
-    refusal key is empty or only the scheme; and, off the ASCII fast path,
-    any address one of whose forms has a host that will not read or will
-    not encode."""
+    A READING THAT BEGINS WITH TWO SLASHES (2026-12-27, review round 11's
+    verifier, "comply with cloudflare"): "//zu-process.com/", and "/" with
+    "\\" in either order or twice, which a browser reads alike, are opened
+    at the host after them (by the scheme of the page they are opened
+    from: one target either way), while refusal_key and _host_read put
+    another "//" before such an address and read no host at all, so
+    "//zu-process.com/", "//ZU-PROCESS.COM/" and "//zu-process%2Ecom/" were
+    held by no door. So such a reading is asked as https too: "https://"
+    and what follows its two slashes, with _as_browsers_open's forms and,
+    off the fast path, the UTS 46 forms, as the other forms are; and that
+    https form is the one the spelling hold below asks, so "//" with no
+    host after it is held as not written plainly.
+
+    HELD FOR ITS SPELLING: a reading - or, where it begins with two
+    slashes, its https form - that begins "http:" or "https:" in any case,
+    whatever slashes follow, that ats.plain_address refuses (the crawler's
+    own rule: it sends nothing to such an address) or whose refusal key is
+    empty or only the scheme; and, off the ASCII fast path, any address one
+    of whose forms has a host that will not read or will not encode.
+    STRICTER OFF THE FAST PATH, AND KEPT SO (review round 11's verifier): an
+    all-ASCII host UTS 46 will not encode ("my_company.com", a "_" in a
+    label) is held as not written plainly wherever its address leaves the
+    fast path - a "%" anywhere in it, its query included, is one way - and
+    not held where the same address has none of those characters, since
+    the fast path skips that hold. A browser opens my_company.com either
+    way, so the words are stricter than the case; it holds more, never
+    less, and stays."""
     import idna
     typed = str(u or "")
     read = re.sub(r"[\t\n\r]", "", typed).strip(_C0_OR_SPACE)
-    forms = list(dict.fromkeys(_as_browsers_open(typed) + _as_browsers_open(read)))
+    opened = "https://" + read[2:] if re.match(r"[/\\]{2}", read) else read
+    forms = _as_browsers_open(typed) + _as_browsers_open(read)
+    if opened != read:
+        forms += _as_browsers_open(opened)
+    forms = list(dict.fromkeys(forms))
     odd = False
-    if re.match(r"https?:", read, re.I):
+    if re.match(r"https?:", opened, re.I):
         try:
-            ats.plain_address(read)
+            ats.plain_address(opened)
         except ats.AtsError:
             odd = True
-        odd = odd or ats.refusal_key(read) in ("", "http", "https")
+        odd = odd or ats.refusal_key(opened) in ("", "http", "https")
     if typed.isascii() and not re.search(r"[\t\n\r\\@\[%]", typed) and "xn--" not in typed.lower():
         return tuple(forms), odd
     for f in list(forms):
@@ -4816,6 +4859,30 @@ def _desk_reading(u: str) -> tuple[tuple, bool]:
         except Exception:                          # noqa: BLE001 - a host that will not encode
             odd = True
     return tuple(dict.fromkeys(forms)), odd
+
+
+# (a host name as refusal_key gives one: two labels or more, of letters, digits, "-" and "_")
+_HOST_NAME = re.compile(r"[a-z0-9_](?:[a-z0-9_-]*[a-z0-9_])?(?:\.[a-z0-9_](?:[a-z0-9_-]*[a-z0-9_])?)+")
+
+
+def _reads_as_address(u) -> bool:
+    """Whether `u` reads as a web address (2026-12-27, review round 11's
+    verifier): its reading - tab, LF and CR taken out, C0 controls and
+    spaces stripped at both ends, as _desk_reading reads it - begins
+    "http:" or "https:" in any case, whatever slashes follow, or two
+    slashes ("/" or "\\", either); or a form _desk_reading gives it has a
+    host name for its refusal key - the host the refusal rule asks, as in
+    "acme.com", "www.acme.com/careers", "acme\u3002com" and
+    "acme.com/careers was empty". Free words - "no careers page \u2014
+    checked the footer", "100% sure: no jobs page", "Caf\u00e9 site,
+    nothing" - give no host name, so they are no address; _desk_reading
+    reads such words as a host that will not encode, and holds them as an
+    address not written plainly though they name none."""
+    typed = str(u or "")
+    read = re.sub(r"[\t\n\r]", "", typed).strip(_C0_OR_SPACE)
+    if re.match(r"https?:|[/\\]{2}", read, re.I):
+        return True
+    return any(_HOST_NAME.fullmatch(ats.refusal_key(f)) for f in _desk_reading(typed)[0] if f)
 
 
 def _uts46_char(ch: str) -> str:
@@ -4845,7 +4912,7 @@ def _host_will_not_encode(u) -> bool:
     return False
 
 
-def desk_source_addresses(text) -> list:
+def desk_source_addresses(text, within: bool = True) -> list:
     """Every web address a "where you read it" answer names, to ask the
     refusal rule of (2026-12-26, "comply with cloudflare"): an http(s)
     address as typed, and one typed without its scheme ("acme.com/about",
@@ -4865,16 +4932,15 @@ def desk_source_addresses(text) -> list:
     whole word, and an http(s) address is asked percent-decoded too.
 
     HOSTS NAMED IN A QUERY (review round 11): the query of every address
-    found above (urlsplit's, so not its path or fragment) is percent-decoded,
-    read in its compatibility form and mapped as UTS 46 maps it where it is
-    not all ASCII, and cut at white space, "+", "&", "=", "?", "/" and ":";
-    every host-like run in each piece is asked as an https address too.
-    So "?q=when+was+acme.com+founded", "?q=acme.com" and
+    found above (urlsplit's) is percent-decoded, read in its compatibility
+    form and mapped as UTS 46 maps it where it is not all ASCII, and cut at
+    white space, "+", "&", "=", "?", "/" and ":"; every host-like run in
+    each piece is asked as an https address too. So
+    "?q=when+was+acme.com+founded", "?q=acme.com" and
     "/url?q=https://acme.com/about" are each asked of acme.com as well as
     of the search engine - the strict direction: round 10 said this of
     every query, and only a query whose words a decoded "%20" parted was
-    asked so. A host named in a path or a fragment alone (an archive's
-    copy, "#q=acme.com") is asked only where the rules above find it.
+    asked so.
 
     AS UTS 46 READS IT (review round 10): a host written with U+3002 or
     U+FF61 for its dots, or with a character UTS 46 ignores (U+034F,
@@ -4888,7 +4954,23 @@ def desk_source_addresses(text) -> list:
     before the host-like runs inside it are found. Each address found is
     then asked through desk_refusal, which asks a host that is not plain
     ASCII in its UTS 46 form (_desk_reading), and act_set_founded refuses
-    the year where a host named will not encode (_host_will_not_encode)."""
+    the year where a host the addresses above name will not encode
+    (_host_will_not_encode; the runs in paths and fragments, below,
+    aside).
+
+    AND IN A PATH OR A FRAGMENT (2026-12-27, review round 11's open
+    question; R2: a refusal leaves the host alone, and nothing gets round
+    it): with `within` (the default), each address's path and fragment are
+    read the same way, so a year quoted from an archived or cached copy of
+    a refused site's page - "web.archive.org/web/2020/https://acme.com/about",
+    "archive.ph/https://acme.com", "https://archive.org/details/acme.com",
+    "...#q=acme.com" - is asked of acme.com, as one quoted from the site
+    is. A run there that names a host which never refused costs only the
+    question: "St.Louis", "report.pdf" and the like are asked and hold
+    nothing, and act_set_founded's hold for a host that will not encode
+    reads the addresses without these runs (`within` False), so a long file
+    name in a path, which UTS 46 will not take, holds nothing either. A
+    version number ("2.1.0") is no host-like run at all."""
     import unicodedata
     text = unicodedata.normalize("NFKC", str(text or ""))
     if not text.isascii():
@@ -4913,17 +4995,36 @@ def desk_source_addresses(text) -> list:
                 out.append("https://" + m.group(0).rstrip(".:!?"))
     for address in list(out):
         try:
-            query = urllib.parse.unquote(urllib.parse.urlsplit(address).query)
+            parts = urllib.parse.urlsplit(address)
         except ValueError:          # (one urlsplit will not split - a '[' or ']' out of place - adds none)
             continue
-        if not query.isascii():
-            query = "".join(_uts46_char(ch) for ch in unicodedata.normalize("NFKC", query))
-        for piece in re.split(r"[\s+&=?/:]+", query):
-            for m in _SCHEMELESS.finditer(piece):
-                named = "https://" + m.group(0).rstrip(".:!?")
-                if named not in out:
-                    out.append(named)
+        _named_runs(parts.query, out)
+    if within:
+        for address in list(out):
+            try:
+                parts = urllib.parse.urlsplit(address)
+            except ValueError:
+                continue
+            _named_runs(parts.path, out)
+            _named_runs(parts.fragment, out)
     return out
+
+
+def _named_runs(part: str, out: list) -> None:
+    """Every host-like run in `part` - a query, a path or a fragment of an
+    address desk_source_addresses found - added to `out` as an https address
+    where `out` does not hold it already: `part` percent-decoded, in its
+    compatibility form and mapped as UTS 46 maps it where it is not all
+    ASCII, cut at white space, "+", "&", "=", "?", "/" and ":"."""
+    import unicodedata
+    part = urllib.parse.unquote(part or "")
+    if not part.isascii():
+        part = "".join(_uts46_char(ch) for ch in unicodedata.normalize("NFKC", part))
+    for piece in re.split(r"[\s+&=?/:]+", part):
+        for m in _SCHEMELESS.finditer(piece):
+            named = "https://" + m.group(0).rstrip(".:!?")
+            if named not in out:
+                out.append(named)
 
 
 def desk_refused_board(why: str, page_read: bool = False) -> dict:

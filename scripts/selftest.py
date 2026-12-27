@@ -27377,7 +27377,16 @@ def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
     is held as not written plainly; or a website or board value that is no
     http(s) address at all, unless it is held as one that cannot be
     checked; or if it holds a plain clean website, a year, one of
-    posts-at's two words or an empty "nothing here"."""
+    posts-at's two words or an empty "nothing here".
+
+    A "NOTHING HERE" NOTE'S TEXT (2026-12-27, review round 11's verifier).
+    FAILS too if held_back holds a "nothing here" note whose free text is
+    no address - an em dash, "100% sure", a letter outside ASCII - which
+    apply_one never writes (round 11 handed every value to the address
+    reading, which held such text as an address not written plainly), or
+    applies one whose text is an address at the refused host (http(s) in
+    any case, two slashes, no scheme, a dot written U+3002 or %E3%80%82,
+    or an address with words after it)."""
     import add_company
     import verify_boards
     import admin as _admin
@@ -27619,7 +27628,22 @@ def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
                     ("board", "their careers page", nowhere),
                     ("founded", "https://www.zn-process.com/about", _admin.DESK_SKIPPED),
                     ("website", "https://zn-elsewhere.com/", ""), ("website", "HTTPS://zn-elsewhere.com/", ""),
-                    ("founded", "2004", ""), ("posts-at", "by email only", ""), ("nothing", "", "")):
+                    ("founded", "2004", ""), ("posts-at", "by email only", ""), ("nothing", "", ""),
+                    # (2026-12-27, review round 11's verifier: a "nothing here" note's free text, which
+                    # apply_one never writes, was held as an address not written plainly - an em dash, a
+                    # "%", a letter outside ASCII - and never applied; one that is an address at a refused
+                    # host, however it is written, is held)
+                    ("nothing", "no careers page \u2014 checked the footer", ""),
+                    ("nothing", "100% sure: no jobs page", ""),
+                    ("nothing", "Caf\u00e9 site, nothing listed", ""),
+                    ("nothing", "https://www.zn-process.com/careers", _admin.DESK_SKIPPED),
+                    ("nothing", "HTTPS://zn-process.com/jobs", _admin.DESK_SKIPPED),
+                    ("nothing", "//www.zn-process.com/careers", _admin.DESK_SKIPPED),
+                    ("nothing", "www.zn-process.com", _admin.DESK_SKIPPED),
+                    ("nothing", "zn-process\u3002com/careers", _admin.DESK_SKIPPED),
+                    ("nothing", "zn-process%E3%80%82com", _admin.DESK_SKIPPED),
+                    ("nothing", "zn-process.com/careers \u2014 nothing there", _admin.DESK_SKIPPED),
+                    ("nothing", "nothing at zn-clean.com/careers \u2014 checked", "")):
                 why = atn.held_back({"kind": kind, "value": value, "saw": "https://zn-clean.com/careers"},
                                     {"id": "zn-clean"}, held)
                 if (says not in why) if says else bool(why):
@@ -27687,7 +27711,20 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
     a refusal writes companies.json, the journal, the proposal store or the
     facts' provenance, does not say why in the desk's words, or leaves the
     proposal anything but pending; or if a clean year or location is not
-    accepted."""
+    accepted.
+
+    2026-12-27 (review round 11's open question and its verifier): FAILS
+    too if a year is kept whose source is an archived or cached copy of the
+    refused site's page, the host named in the copy's path
+    ("web.archive.org/web/2020/https://...", percent-encoded too,
+    "archive.ph/https://...", "archive.org/details/<host>") or in its
+    fragment ("#q=<host>") - desk_source_addresses asks the host-like runs
+    there; if a year read at a clean archived copy, or at an address whose
+    path or fragment holds "St.Louis", a version number, words or a file
+    name too long for UTS 46, is refused; or if an agent's location is
+    refused in any words but desk_refused_location's own for its reason
+    (a location refused in a founding year's words passed), or a year in a
+    location's."""
     import http.server
     import urllib.error
     import urllib.request
@@ -27853,7 +27890,16 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
                                         "https://www.bing.com/search?q=when%20was%20zf-process.com%20founded",
                                         "https://www.bing.com/search?q=when+was+zf-process.com+founded",
                                         "https://www.google.com/search?q=zf-process.com",
-                                        "https://www.google.com/url?q=https://zf-process.com/about"))):
+                                        "https://www.google.com/url?q=https://zf-process.com/about",
+                                        # (2026-12-27: an archived or cached copy of the refused site's
+                                        # page - the host named in the copy's path, percent-encoded too,
+                                        # or in its fragment)
+                                        "web.archive.org/web/2020/https://zf-process.com/about",
+                                        "https://web.archive.org/web/2020/https://www.zf-process.com/about",
+                                        "https://web.archive.org/web/2020/https%3A%2F%2Fzf-process.com%2Fabout",
+                                        "archive.ph/https://zf-process.com",
+                                        "https://archive.org/details/zf-process.com",
+                                        "https://www.linkedin.com/company/zf-clean/about/#q=zf-process.com"))):
                     before = on_disk()
                     r, exc = _cfr_raised(call)
                     r = r or {"error": f"raised {exc!r}"}
@@ -27951,6 +27997,21 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
                                             "source": "https://www.bing.com/search?q=when+was+zf-clean2.com+founded"})
                 if r.get("error") or year("zf-clean2")[0] != 2015:
                     errors += fail(f"a clean year read at a search address naming a clean host was refused: {r}")
+                # (2026-12-27: a host-like run in a path or a fragment costs only its question - a clean
+                # archived copy, "St.Louis", a version number, a path of words, a long file name UTS 46 will
+                # not take, a fragment of words: each year kept)
+                for n, src in enumerate((
+                        "https://web.archive.org/web/2020/https://zf-clean2.com/about",
+                        "https://zf-clean2.com/offices/St.Louis/about",
+                        "https://zf-clean2.com/docs/v2.1.0/history",
+                        "https://zf-reviews.example/products/zf-clean2/reviews",
+                        "https://zf-clean2.com/news/zf-clean2-celebrates-twenty-years-of-serving-local-"
+                        "governments-across-america.html",
+                        "https://zf-clean2.com/about#history")):
+                    r = _admin.act_set_founded({"id": "zf-clean2", "year": str(1990 + n), "source": src})
+                    if r.get("error") or year("zf-clean2")[0] != 1990 + n:
+                        errors += fail(f"a clean year read at {src!r} was refused: {r} - a host-like run in a "
+                                       f"path or a fragment that names no refused host holds nothing")
                 # 6. AN AGENT'S FOUNDING YEAR OR LOCATION, ACCEPTED (review round 11): a company's page and
                 # the Proposals tab accept one through /api/proposal-ruling (admin.act_proposal_ruling ->
                 # proposal_rulings.rule -> _accept_fact), which kept a year read at a blocked source, and
@@ -27987,7 +28048,10 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
                      _admin.DESK_SKIPPED),
                     ("a location for a company in Blocked boards", "fact:location:zf-blocked",
                      fact("zf-blocked", "location", "Austin, TX", "https://www.linkedin.com/company/zf-blocked/about/"),
-                     _admin.DESK_SKIPPED))
+                     _admin.DESK_SKIPPED),
+                    ("a location read at a host that will not encode", "fact:location:zf-clean2:unplain",
+                     fact("zf-clean2", "location", "Austin, TX", "https://zf_clean2.example.com/contact"),
+                     _admin.DESK_UNPLAIN))
                 clean_facts = (("fact:year_founded:zf-clean2", fact("zf-clean2", "year_founded", 2001,
                                                                     "https://zf-clean2.com/about")),
                                ("fact:location:zf-clean2", fact("zf-clean2", "location", "Austin, TX",
@@ -28007,17 +28071,32 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
 
                 def by_route(key):
                     return ask("/api/proposal-ruling", {"key": key, "accept": True, "why": "selftest"})[1]
+                # (2026-12-27, review round 11's verifier: a location refused in a founding year's words
+                # passed - so each refusal closes in its own field's words for its reason:
+                # desk_refused_location's for a location, desk_refused_founded's for a year)
+                location_words = {
+                    _admin.DESK_SKIPPED: "what was read off a site that refused the crawler is not kept either",
+                    _admin.DESK_UNPLAIN: "a location is kept only with its addresses typed plainly",
+                    _admin.DESK_UNREAD: "a location is kept only once it can be checked against that record"}
+                year_words = {
+                    _admin.DESK_SKIPPED: "what a person read off a site that refused the crawler is not kept "
+                                         "either",
+                    _admin.DESK_UNPLAIN: "a founding year is kept only with its addresses typed plainly",
+                    _admin.DESK_UNREAD: "a founding year is kept only once it can be checked against that record"}
                 for what, key, _p, lead in refused_facts:
                     for how, call in (("proposal_rulings.rule", by_rule), ("/api/proposal-ruling", by_route)):
                         before = ruled_on()
                         r, exc = _cfr_raised(lambda: call(key))
                         r = r or {"error": f"raised {exc!r}"}
                         said = r.get("error") or ""
+                        words = "Nothing was written: " + (
+                            location_words if _p["field"] == "location" else year_words)[lead] + " (owner"
                         if not r.get("refused") or not said.startswith(f"Not saved: {lead}.") \
-                                or "Nothing was written" not in said or ruled_on() != before \
+                                or words not in said or ruled_on() != before \
                                 or (agents.load().get(key) or {}).get("status") != "pending":
                             errors += fail(f"an agent's proposal accepted through {how}, {what}: {r} - refused, "
-                                           f"says 'Not saved: {lead}.', writes nothing, and stays pending")
+                                           f"says 'Not saved: {lead}.' and '{words}', writes nothing, and "
+                                           f"stays pending")
                 for key, p in clean_facts:
                     r = by_route(key)
                     on_file = next(x for x in _admin.read_companies() if x["id"] == "zf-clean2").get(p["field"])
@@ -28040,10 +28119,12 @@ def check_a_founding_year_from_a_refused_site_is_not_kept() -> int:
                 r, exc = _cfr_raised(lambda: by_rule("fact:location:zf-workday"))
                 r = r or {"error": f"raised {exc!r}"}
                 if not r.get("refused") or not (r.get("error") or "").startswith(f"Not saved: {_admin.DESK_UNREAD}.") \
+                        or f"Nothing was written: {location_words[_admin.DESK_UNREAD]} (owner" not in (r.get("error") or "") \
                         or ruled_on() != before \
                         or (agents.load().get("fact:location:zf-workday") or {}).get("status") != "pending":
                     errors += fail(f"an agent's location accepted while the record of refused sites will not read: "
-                                   f"{r} - refused, says {_admin.DESK_UNREAD!r}, writes nothing, stays pending")
+                                   f"{r} - refused, says {_admin.DESK_UNREAD!r} and that "
+                                   f"{location_words[_admin.DESK_UNREAD]!r}, writes nothing, stays pending")
             finally:
                 srv.shutdown()
                 srv.server_close()
@@ -28103,7 +28184,19 @@ def check_an_address_spelt_for_another_host_is_held_at_every_desk_door() -> int:
     (act_patch, which keeps what is typed unasked) saves a spelling for the
     clean company, act_worklist's boards, capture or founded queue offers
     it - or, the plain website saved back, stops offering it; or if
-    act_patch writes anything for a spelling its own shape check refuses."""
+    act_patch writes anything for a spelling its own shape check refuses.
+
+    TWO SLASHES AND NO SCHEME (2026-12-27, review round 11's verifier): a
+    browser opens "//zu-process.com/" - with "www." and a path, in
+    capitals, a tab between the slashes, a dot written %2E or %E3%80%82, a
+    backslash for either slash - at zu-process.com, but ats.refusal_key and
+    admin._host_read put another "//" before such an address and read no
+    host in it, so no door held one. FAILS too if any of these is not held
+    at each door above (admin._desk_reading now asks such an address as
+    https as well); if a percent-encoded one is held without zu-process.com's
+    refusal named; if a clean host so spelt with a percent-escape is not
+    held as not written plainly; or if "//" with no host after it is not
+    held as not written plainly."""
     import idna
     import admin as _admin
     import apply_task_notes as atn
@@ -28141,13 +28234,27 @@ def check_an_address_spelt_for_another_host_is_held_at_every_desk_door() -> int:
         "a control character before the scheme": "\x01https://zu-process.com/",
         "a space and a backspace before the scheme": " \x08https://zu-process.com/",
         "the scheme twice": "https://https://zu-process.com/",
+        # (2026-12-27, review round 11's verifier: two slashes and no scheme - a browser opens such an
+        # address at the host after them, and no door read any host in it - and "//" with none)
+        "two slashes and no scheme": "//zu-process.com/",
+        "two slashes, www. and a path": "//www.zu-process.com/jobs",
+        "two slashes, in capitals": "//ZU-PROCESS.COM/",
+        "a tab between the two slashes": "/\t/zu-process.com/",
+        "two slashes and %2E for a dot": "//zu-process%2Ecom/",
+        "two slashes and %E3%80%82 for a dot": "//zu-process%E3%80%82com/",
+        "a slash and a backslash": "/\\zu-process.com/",
+        "a backslash and a slash": "\\/zu-process.com/",
+        "two slashes and no host": "//",
     }
     # (the same spelling of a host that refused nothing, where "zu-" does not appear as typed)
-    clean_of = {"https://%EF%BD%9A%EF%BD%95-process.com/": "https://%EF%BD%9A%EF%BD%97-process.com/"}
-    # (spellings a browser reads plainly once its first reading step is taken: a clean host so spelt
-    # is asked as it reads, and refuses nothing)
+    clean_of = {"https://%EF%BD%9A%EF%BD%95-process.com/": "https://%EF%BD%9A%EF%BD%97-process.com/",
+                "//ZU-PROCESS.COM/": "//ZW-PROCESS.COM/"}
+    # (spellings a browser reads plainly once its first reading step is taken - and, since 2026-12-27,
+    # two slashes read as https: a clean host so spelt is asked as it reads, and refuses nothing)
     reads_plainly = {"a tab inside the scheme", "a control character before the scheme",
-                     "a space and a backspace before the scheme"}
+                     "a space and a backspace before the scheme", "two slashes and no scheme",
+                     "two slashes, www. and a path", "two slashes, in capitals", "a tab between the two slashes",
+                     "a slash and a backslash", "a backslash and a slash"}
     idn_puny = idna.encode("zu-stra\u00dfe.com", uts46=True).decode()     # refused under its punycode
     idn_said = "zu-gr\u00f6\u00dfe.com"                                      # refused as it is written
     refused = {host, idn_puny, idn_said}
@@ -146008,8 +146115,11 @@ def check_a_refusals_ledger_holds_hosts_and_short_reasons_only() -> int:
     and writes nothing it would refuse; --check (problems) refuses a file
     holding a reason that is no phrase, a path, a query, a mail address, a
     key that is no host or a time with no zone; the repository's own ledger
-    passes; a workflow's name is a plain name. FAILS on anything a public
-    repository must not carry, or a refusal lost in the fold."""
+    passes; a workflow's name is a plain name; a name in another script is
+    keyed by its xn-- form whether or not ats will import (refusals_ledger._key's
+    own copy of refusal_key's rule, since 2026-12-27), and kept by merge.
+    FAILS on anything a public repository must not carry, or a refusal lost
+    in the fold."""
     import refusals_ledger as rl
     errors = 0
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
@@ -146090,6 +146200,35 @@ def check_a_refusals_ledger_holds_hosts_and_short_reasons_only() -> int:
             errors += fail("refusals_ledger.merge took '../elsewhere' as a workflow's name")
         except ValueError:
             pass
+        # A NAME IN ANOTHER SCRIPT IS KEYED BY ITS xn-- FORM, ats OR NO ats (2026-12-27, review round
+        # 11's verifier): where ats will not import, refusals_ledger._key answers by its own copy of
+        # refusal_key's rule, and that copy lacked round 11's IDNA step - a U-label kept as typed, which
+        # HOST refuses, so merge dropped the refusal. A host that will not encode keeps its lower-cased
+        # form in both
+        u_host, a_host = f"b\u00fccher.led.{_CFR}", f"xn--bcher-kva.led.{_CFR}"
+        forms = (u_host, f"https://WWW.B\u00dcCHER.LED.{_CFR.upper()}:443/jobs", a_host,
+                 f"b\u00fccher_x.led.{_CFR}", acme, "")
+        with_ats = [rl._key(h) for h in forms]
+        held_mod = sys.modules.get("ats")
+        try:
+            sys.modules["ats"] = None                    # (import ats now raises: the ledger's own rule answers)
+            no_ats = [rl._key(h) for h in forms]
+            job.write_text(json.dumps({"hosts": {f"WWW.B\u00dcCHER.LED.{_CFR.upper()}": {"why": "HTTP 403",
+                                                                                         "at": iso(1)}}}))
+            rl.merge(job, "idn", ledger_dir=led, now=now)
+        finally:
+            if held_mod is None:
+                sys.modules.pop("ats", None)
+            else:
+                sys.modules["ats"] = held_mod
+        idn_led = led / "idn.json"
+        got = set((json.loads(idn_led.read_text()) if idn_led.exists() else {}).get("hosts") or {})
+        if with_ats[:3] != [a_host] * 3 or with_ats[3] != f"b\u00fccher_x.led.{_CFR}" or no_ats != with_ats \
+                or got != {a_host}:
+            errors += fail(f"a name in another script keys to {with_ats} through ats and to {no_ats} where ats "
+                           f"will not import, and a merge there holds {sorted(got)}: {a_host!r} each way "
+                           f"(refusal_key's xn-- form), one that will not encode lower-cased, and the merge "
+                           f"keeping it")
         mine = rl.problems()
         if mine:
             errors += fail(f"the repository's own ledger (data/refusals/) does not pass --check: {mine[:3]}")

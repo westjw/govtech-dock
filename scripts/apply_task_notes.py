@@ -97,14 +97,28 @@ def held_back(note: dict, c: dict, held) -> str:
     value was asked only where it began http:// or https://, so a website
     or board value staged some other way - by hand, or before the endpoint's
     shape checks - such as "https:/acme.com/" or "ht\\ttps://acme.com/" was
-    applied unasked. Every value, an empty one and posts-at's two place
-    words aside, is now handed to `held`, whose reading of an address
+    applied unasked. Every value, an empty one, posts-at's two place words
+    and a "nothing here" note's free text (below) aside, is now handed to
+    `held`, whose reading of an address
     (admin._desk_reading, as a browser reads one) decides: an address it
     reads at a refused host is held for that, and one written so a browser
     could open another host than it names is held as not written plainly.
     A founded note's value, its year, is asked too. Then a website or board
     note whose value does not begin http:// or https:// (in any case) is
-    held, as a value that cannot be checked."""
+    held, as a value that cannot be checked.
+
+    A "NOTHING HERE" NOTE'S TEXT IS ASKED ONLY WHERE IT IS AN ADDRESS
+    (2026-12-27, review round 11's verifier): its value is a person's free
+    text, which apply_one never writes, and handed to the address reading
+    whatever it said, a note such as "no careers page \u2014 checked the
+    footer", "100% sure: no jobs page" or one with a letter outside ASCII
+    was held as an address not written plainly and never applied. So a
+    nothing note's value is asked only where it reads as an address
+    (admin._reads_as_address: read as a browser reads it, it begins http:
+    or https: in any case, or two slashes; or a form the desk asks of it
+    has a host name for its refusal key, as "acme.com" and "acme.com/careers
+    was empty" have) - such a value at a refused host is still held - and
+    every website, board and founded value is asked as above."""
     saw = str(note.get("saw") or "").strip()
     if not (re.match(r"https?://", saw, re.I) and ats.refusal_key(saw)):
         return ("it names no web page it was taken on, so it cannot be checked against the sites "
@@ -120,8 +134,12 @@ def held_back(note: dict, c: dict, held) -> str:
         if posts_at.check(where, url) or words:
             return (f"its value is neither an address nor one of the two places taken without a link "
                     f"({posts_at.label('email')}, {posts_at.label('recruiter')})")
-    # (past the word rule, a posts-at value that is no address is one of the two words)
-    asked = [value] if value and (address or kind != "posts-at") else []
+    # (past the word rule, a posts-at value that is no address is one of the two words; a nothing
+    # note's value is free text, asked only where it reads as an address)
+    if kind == "nothing":
+        asked = [value] if value and admin._reads_as_address(value) else []
+    else:
+        asked = [value] if value and (address or kind != "posts-at") else []
     why = held.why(c.get("id"), [saw] + asked,
                    page_belt._block_from_url(value) if kind == "board" else None, own=True)
     if why:
