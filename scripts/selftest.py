@@ -149573,10 +149573,11 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
     mark, an ISO-2022-JP page named by its header with ESC ( B inside the
     tag, a page whose first title is inside a template (and inside nested
     ones), one whose svg holds a template closed with it before the page's
-    title, an XHTML title written as CDATA, a body that ends inside its
-    title, and a long page whose challenge title ends within the bytes the
-    route reads (render_fetch._sniff, UTF-8 and UTF-16, one ending at their
-    very edge). And A TITLE THE ROUTE'S BYTES CUT IS NOT READ: a page longer
+    title, an XHTML title written as CDATA (and one after 5,000 empty CDATA
+    sections, read in one pass), a body that ends inside its title, and a
+    long page whose challenge title ends within the bytes the route reads
+    (render_fetch._sniff, UTF-8 and UTF-16, one ending at their very
+    edge). And A TITLE THE ROUTE'S BYTES CUT IS NOT READ: a page longer
     than those bytes, its title starting just before their end and cut
     there after a challenge-shaped start ("Just a moment of your time -
     Careers at Acme" after "Just a moment" and after "Just a moment ",
