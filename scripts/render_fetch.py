@@ -133,10 +133,16 @@ def browser_env(env=None) -> dict:
 # declarative shadow root of the page a javascript: address makes in the
 # page's own top-level window, every end tag split) sent 6 connections each
 # with no switches, and none with these; so did each other road NOT COVERED
-# lists (6 connections each; a beacon and a keepalive fetch sent as a page
-# is closed, or left for the next address, 6 each way); and with the proxy
-# at a port that refuses at once, as on Linux, nothing was heard either
-# (ERR_PROXY_CONNECTION_FAILED).
+# lists, (c) by its two pages named ISO-2022-JP by a meta tag (6 connections
+# each; a beacon and a keepalive fetch sent as a page is closed, or left for
+# the next address, 6 each way); and with the proxy at a port that refuses
+# at once, as on Linux, nothing was heard either (ERR_PROXY_CONNECTION_FAILED).
+# MEASURED AGAIN for review round 10 (2026-12-26, the same way, Chromium
+# 151.0.7922.34, the init scripts on): (c)'s page named ISO-2022-JP by its
+# header with the katakana escape (review round 7's, not run in that second
+# measurement) sent 6 connections with no switches, and none with these, nor
+# with the proxy at a port that refuses at once; so did the two named so by a
+# meta tag, and a page whose rules the route takes out sent none at all.
 # (No --disable-features here: Playwright passes one of its own, which a
 # second would replace.) selftest:
 # check_every_browser_we_launch_can_reach_no_site_by_itself reads every launch
@@ -344,7 +350,11 @@ class RenderUnavailable(RuntimeError):
 #     document answered 401/403/429, or with a cf-mitigated header, or a
 #     known challenge page (CHALLENGE_TITLE) raises Refused and nothing is
 #     read off it, and every later request to that host from the page is
-#     aborted, so a challenge's own scripts do not run on our behalf;
+#     aborted, so a challenge's own scripts do not run on our behalf - a
+#     challenge the route sees before the browser has it (pass_through: its
+#     status, its headers, its first bytes and, since review round 10, the
+#     title in them) is never handed over; one known only once drawn (a
+#     title a script set: challenged()) is refused after its scripts ran;
 #   - AND THE RUN'S REFUSALS HOLD FOR THE BROWSER (2026-12-25, the same
 #     words): an address whose host ats holds refused for the run
 #     (refused_earlier, ats.refused_host - any step's 401, 403, challenge or
@@ -384,7 +394,8 @@ def refused_answer(status, headers=None, body: str = "") -> str:
     .get, case as each keeps it). SITEGROUND'S 202 IS A REFUSAL TOO
     (2026-12-25, the owner's "comply with cloudflare"): its captcha answers
     202 with sgcaptcha in a header or the body, and robots.challenge - the
-    one rule ats and robots.py read a challenge by - says so; `body`, when
+    one rule ats and robots.py read a challenge by - says so (and, since
+    2026-12-26, of its own SG-Captcha header at any status); `body`, when
     the caller has it, is read for that and for a known challenge page."""
     said = ""
     try:
@@ -643,10 +654,10 @@ def note_refusal(resp, refused: dict) -> str:
     (PASSIVE_KINDS); and, to any request at all, those three included, a
     429 or a challenge its status and headers show (robots.challenge: a
     cf-mitigated header, AWS WAF's x-amzn-waf-action challenge or captcha,
-    SiteGround's 202 with sgcaptcha in a header). (A 401 or 403 alone on a
-    picture, a sound or a font is not the site refusing us; a challenge or
-    "slow down" is, whatever was asked.) Every later request to
-    that host from the page is aborted (may_ask). A 401, a 403 or a challenge
+    SiteGround's SG-Captcha header, or its 202 with sgcaptcha in a header's
+    value). (A 401 or 403 alone on a picture, a sound or a font is not the
+    site refusing us; a challenge or "slow down" is, whatever was asked.)
+    Every later request to that host from the page is aborted (may_ask). A 401, a 403 or a challenge
     refuses the host for the run too (note_run_refusal), so no other step or
     door asks it in this job; a 429 is the page's, and is handed to ats's
     gate (hold_browser_429), since the browser cannot wait out a Retry-After
@@ -1319,17 +1330,19 @@ def _rules_out(resp, body) -> tuple:
 # or the answer to an XHR or fetch whose content type is HTML, the answer's
 # status, headers and first CHALLENGE_SNIFF bytes (ats's) are read by
 # robots.challenge, the one rule every plain read uses (a cf-mitigated or AWS
-# WAF header, SiteGround's sgcaptcha, a known challenge page: Cloudflare's,
-# Imperva's, PerimeterX's, DataDome's, Sucuri's, DDoS-Guard's). A challenge
-# is aborted, never fulfilled: its host is written down as refusing the page
-# (`refused`) and refused for the run (note_run_refusal), and pass_through
-# returns why, so a reader whose own page it was raises a refusal, not "did
-# not load" (_drawn, find_site_boards' session, render_floor, discover_js:
-# top_document, page_refused). Any other XHR or fetch is read by its status
-# and headers alone. A SCRIPT'S BODY IS NEVER READ FOR IT: DataDome's and
-# PerimeterX's own client scripts carry their markers on ordinary pages.
-# pass_through_async does the reading itself on the event loop and the rest
-# of the look (_looked_at: the challenge test, the speculation rules) off it.
+# WAF header, SiteGround's SG-Captcha header or sgcaptcha, a known challenge
+# page: Cloudflare's, Imperva's, PerimeterX's, DataDome's, Sucuri's,
+# DDoS-Guard's), and - since review round 10 - the same bytes for its title
+# (title_challenge_in, below). A challenge is aborted, never fulfilled: its
+# host is written down as refusing the page (`refused`) and refused for the
+# run (note_run_refusal), and pass_through returns why, so a reader whose own
+# page it was raises a refusal, not "did not load" (_drawn, find_site_boards'
+# session, render_floor, discover_js: top_document, page_refused). Any other
+# XHR or fetch is read by its status and headers alone. A SCRIPT'S BODY IS
+# NEVER READ FOR IT: DataDome's and PerimeterX's own client scripts carry
+# their markers on ordinary pages. pass_through_async does the reading itself
+# on the event loop and the rest of the look (_looked_at: the challenge test,
+# the speculation rules) off it.
 def _sniff() -> int:
     """How much of an answer's body is read for a challenge: ats.CHALLENGE_SNIFF."""
     try:
@@ -1389,11 +1402,175 @@ def challenge_in(resp, body=None) -> str:
         else f"HTTP {status}: a challenge ({said})"
 
 
+# A CHALLENGE KNOWN BY ITS TITLE IS NOT HANDED TO THE BROWSER EITHER
+# (2026-12-26, "comply with cloudflare"; review round 10). Some challenges
+# are told only by their title (CHALLENGE_TITLE: "Just a moment...",
+# "Checking your browser...", "Please wait | Cloudflare"), which
+# robots.challenge does not count (robots.py says why), and the title was
+# tested only once the page was drawn (challenged(), challenge_seen()):
+# after the challenge's script had run and asked the site again, so one
+# that passed itself was read and its host never refused. MEASURED that
+# day, offline: a page titled "Just a moment..." whose script asked the
+# site once more was refused only after that request reached the site, and
+# one whose script set a cookie and loaded the page again was read, its
+# host not refused. Now every markup answer the challenge test above reads
+# the body of (a document, a frame's, an XHR's or fetch's HTML answer) has
+# its title read from the same first CHALLENGE_SNIFF bytes: the text of its
+# first title element as the tokenizer reads the body (_first_title), its
+# character references decoded and its ASCII whitespace collapsed, as
+# document.title gives it. A title CHALLENGE_TITLE matches is a challenge:
+# aborted, its host refused as a body marker's is. The bytes are read as
+# the answer names them (a byte-order mark, a UTF-16 or ISO-2022-JP
+# charset), else as UTF-8, and where they hold ISO-2022-JP's escapes,
+# without them as well. An inline SVG's or MathML's markup is read as the
+# page's own, so a title of theirs before the page's is taken for it. NOT
+# READ HERE: a title past those bytes, one in a body the route hands over
+# unread, and one only a script sets - that last is still found once the
+# page is drawn (challenged()).
+def _first_title(text: str, xml: bool, work: _Work):
+    """The text of a markup body's first title element, read as the
+    tokenizer reads the body (as _rules_blocks reads it: comments, other
+    markup declarations and end tags passed over, and in HTML the text of
+    script, style and the like): its start tag in any case and with any
+    attributes (in XML any prefix), its text running to its end tag or to
+    the end of `text` - "" for an XML <title/>. None where no title starts."""
+    i, n = 0, len(text)
+    bang = (0, -2)                                 # (where '--!>' was looked for from, where it was)
+    dash = (0, -2)                                 # (and '-->' the same: as _rules_blocks keeps them)
+    while True:
+        lt = _find(text, "<", i, work)
+        if lt < 0 or lt + 1 >= n:
+            return None
+        nxt = text[lt + 1]
+        if text.startswith("<!--", lt):
+            if not xml and not (lt + 4 >= bang[0] and (bang[1] == -1 or bang[1] >= lt + 4)):
+                bang = (lt + 4, _find(text, "--!>", lt + 4, work))
+            if not (lt + 2 >= dash[0] and (dash[1] == -1 or dash[1] >= lt + 2)):
+                dash = (lt + 2, _find(text, "-->", lt + 2, work))
+            ends = [k + 3 for k in (dash[1],) if k >= 0] + [k + 4 for k in (bang[1],) if k >= 0 and not xml]
+            if not ends:
+                return None
+            i = min(ends)
+            continue
+        if nxt in "!?":
+            if xml and text.startswith("<![CDATA[", lt):
+                k = _find(text, "]]>", lt + 9, work)
+                i = -1 if k < 0 else k + 3
+            elif xml and nxt == "?":
+                k = _find(text, "?>", lt + 2, work)
+                i = -1 if k < 0 else k + 2
+            else:                                  # (in HTML a CDATA section is a bogus comment)
+                k = _find(text, ">", lt + 2, work)
+                i = -1 if k < 0 else k + 1
+            if i < 0:
+                return None
+            continue
+        if nxt == "/":
+            if lt + 2 < n and text[lt + 2].isascii() and text[lt + 2].isalpha():
+                k = lt + 2
+                while k < n and text[k] not in _TAG_WS + "/>":
+                    k += 1
+                work.step(k - lt)
+                i = _tag_attrs(text, k, work)[1]
+            else:
+                k = _find(text, ">", lt + 2, work)
+                i = -1 if k < 0 else k + 1
+            if i < 0:
+                return None
+            continue
+        if not (nxt.isascii() and nxt.isalpha()):
+            i = lt + 1
+            continue
+        k = lt + 1
+        while k < n and text[k] not in _TAG_WS + "/>":
+            k += 1
+        work.step(k - lt)
+        name = text[lt + 1:k].translate(_ASCII_LOWER)
+        end = _tag_attrs(text, k, work)[1]
+        if end < 0:
+            return None
+        if (name.rsplit(":", 1)[-1] if xml else name) == "title":
+            if xml and text.startswith("/>", end - 2):
+                return ""
+            at = end
+            while True:
+                close = _find(text, "</", at, work)
+                if close < 0:
+                    return text[end:]
+                if _named(text, close + 2, name):
+                    return text[end:close]
+                at = close + 2
+        if xml:
+            i = end
+        elif name == "script":
+            close = _script_close(text, end, work)
+            if close is None:
+                return None
+            i = close[1]
+        elif name in _RAWTEXT:
+            i = _rawtext_close(text, end, name, work)
+            if i < 0:
+                return None
+        elif name == "plaintext":
+            return None
+        else:
+            i = end
+
+
+_ASCII_WS_RUN = re.compile(r"[\t\n\f\r ]+")
+
+
+def title_challenge_in(resp, body=None) -> str:
+    """Why an answer the route read is a challenge by its title (above), in
+    refused_answer's words ("HTTP 200: a challenge page by its title ('Just
+    a moment...')"), or "": its body (bytes, or None where it was not read)
+    a markup one whose first title CHALLENGE_TITLE matches."""
+    import html as _html
+    if not isinstance(body, (bytes, bytearray, str)) or not body:
+        return ""
+    try:
+        status = int(getattr(resp, "status", 0) or 0)
+    except (TypeError, ValueError):
+        status = 0
+    try:
+        ctype = next((str(v) for k, v in dict(getattr(resp, "headers", None) or {}).items()
+                      if str(k).lower() == "content-type"), "")
+    except Exception:                              # noqa: BLE001 - no headers to read
+        return ""
+    kind, charset = _markup_kind(ctype)
+    if kind is None:
+        return ""
+    if isinstance(body, str):
+        views = [body[:_sniff()]]
+    else:
+        raw = bytes(body[:_sniff()])
+        codec, keep = _codec_of(raw, charset)
+        rest = raw[keep:]
+        if codec.startswith("utf-16"):
+            views = [rest[:len(rest) // 2 * 2].decode(codec, "replace")]
+        else:
+            views = [rest.decode("utf-8" if codec == "latin-1" else codec, "replace")]
+        if b"\x1b" in raw and codec != "iso2022_jp":
+            views.append(_ESCAPES.sub(b"", raw).decode("utf-8", "replace"))
+    for text in views:
+        try:
+            got = _first_title(text, kind == "xml", _Work(len(text)))
+        except _OutOfWork:
+            continue
+        if got is None:
+            continue
+        title = _ASCII_WS_RUN.sub(" ", _html.unescape(got)).strip(" ")
+        if CHALLENGE_TITLE.match(title):
+            return f"HTTP {status}: a challenge page by its title ({title[:60]!r})"
+    return ""
+
+
 def _looked_at(document: bool, resp, body) -> tuple:
     """(why the answer is a challenge, or ""; what to do with it): a challenge
-    is aborted; a document is handed over without its speculation rules
+    - by robots.challenge (challenge_in) or by its title (title_challenge_in)
+    - is aborted; a document is handed over without its speculation rules
     (_rules_out); anything else as it came."""
-    no = challenge_in(resp, body)
+    no = challenge_in(resp, body) or title_challenge_in(resp, body)
     if no:
         return no, ("abort", "blockedbyclient")
     if document:
@@ -1685,13 +1862,16 @@ WORKER_NAMES = ("Worker", "SharedWorker", "WebTransport")
 # since an insertion's look does not enter a shadow root. Each had Chromium
 # send requests for the addresses its rules name round the route, the page's
 # own host and others (measured again for review round 8 with these scripts
-# on: 6 connections from each page tried). And (f, review round 8) a beacon
-# or a keepalive fetch a page sends at pagehide or visibilitychange, as
-# page.close() or a navigation to the next address ends it, goes round the
-# route (NO_UNROUTED, below). (Rules in a text/xsl document, an XML entity,
-# or a page sent with no Content-Type that begins <?xml - Chromium reads it
-# as XML, the route as HTML - pass pass_through, and these scripts take them
-# out: measured, none heard.) No Chromium switch tried turns speculation
+# on: 6 connections from each page tried - (c) by its two pages named so by a
+# meta tag; its page named so by its header with the katakana escape was
+# measured again for review round 10: 6 connections, and none with
+# launch_args). And (f, review round 8) a beacon or a keepalive fetch a page
+# sends at pagehide or visibilitychange, as page.close() or a navigation to
+# the next address ends it, goes round the route (NO_UNROUTED, below).
+# (Rules in a text/xsl document, an XML entity, or a page sent with no
+# Content-Type that begins <?xml - Chromium reads it as XML, the route as
+# HTML - pass pass_through, and these scripts take them out: measured, none
+# heard.) No Chromium switch tried turns speculation
 # rules off (--disable-blink-features and --disable-features with
 # SpeculationRules, Prerender2, Prefetch and the like). THE GUARANTEE IS
 # launch_args (above), NOT THIS LIST: whatever the browser sends by itself
@@ -2145,8 +2325,9 @@ async def challenge_seen(page, refused: dict) -> str:
 def browser_refused(url: str, reply) -> str:
     """Why the browser's answer for the document at `url` is a refusal, or
     "": refused_answer of its status and headers, and of its body when it
-    answered 202 (SiteGround's captcha says so only there). A refusal other
-    than a 429 refuses the host for the run (note_run_refusal)."""
+    answered 202 and they showed none (a SiteGround captcha sent without its
+    SG-Captcha header names sgcaptcha only there). A refusal other than a
+    429 refuses the host for the run (note_run_refusal)."""
     status = getattr(reply, "status", 0)
     headers = getattr(reply, "headers", None)
     no = refused_answer(status, headers)
