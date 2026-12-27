@@ -366,7 +366,11 @@ def same_site(u: str, base: str) -> bool:
 
 
 def links(body: str, base: str) -> list[str]:
-    """Absolute, same-registrable-domain links, in page order, deduped.
+    """Absolute links on `base`'s own site, in page order, deduped: the
+    links same_site keeps - the same host less www., a subdomain of it, or
+    the domain it is a subdomain of (from news.example.com, example.com
+    too), never a sibling such as press.example.com (review round 16,
+    2026-12-27: this said "same-registrable-domain", which keeps siblings).
 
     SAME SITE ONLY. A company's press page routinely links out to the trade
     outlet that covered them, and following that would file a magazine's
