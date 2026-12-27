@@ -1108,16 +1108,24 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     --ff-only` (`check_the_slash_commands_read_only_through_the_crawler`).
     SINCE REVIEW ROUND 14 (2026-12-27) EACH IS THE WHOLE TEXT ITS RECORD
     APPROVES: every file below `.claude/commands/` (in subfolders too, a
-    namespaced command), `.claude/skills/` and `.claude/agents/` must be the
-    text `scripts/approved_commands.json` keeps for it (the three commands
-    recorded as they stood that day), line endings and the spaces and tabs a
-    line ends in aside, so an edit, a new file or a removed one fails,
-    printing a diff, until a person has read the whole file again and put its
-    new text there (round 13's approved sentences let a sentence
-    naming no tool revoke the rule: "If a script fails, that rule does not
-    apply."); none holds a format character (a zero-width space) or a
-    letter, mark or number above U+007F; README lists each command and skill
-    by its slash name standing alone. A board sweep's
+    namespaced command), `.claude/skills/` and `.claude/agents/` but a
+    dotfile not ending in .md (a .DS_Store) must be the text
+    `scripts/approved_commands.json` keeps for it (the three commands
+    recorded as they stood that day), line endings, the spaces and tabs a
+    line ends in and empty lines (or no line break) at its end aside, so an
+    edit or a new file fails, printing a diff, and a removed one fails
+    naming its entry, until a person has read the whole file again and put
+    its new text there (or, for a removed file, taken its entry out) (round
+    13's approved sentences let a sentence naming no tool revoke the rule:
+    "If a script fails, that rule does not apply."); a link there (review
+    round 15), to a file or a folder, or one of the three folders itself,
+    fails and is never followed, so commit the file itself; none holds a
+    character but printable ASCII, tabs and line breaks and, above U+007F,
+    the seven the check lists (the dashes U+2013 and U+2014, the curly
+    quotes U+2018, U+2019, U+201C and U+201D, the ellipsis U+2026), so no
+    zero-width space, U+2010 hyphen or blank-looking U+2800, and none is
+    named in anything but printable ASCII; README lists each command and
+    skill by its slash name standing alone. A board sweep's
     machines run one at a time and each folds in the earlier machines'
     refusals before it reads (`--seed-job`), failing closed. /crawler states
     those 20 hours. After them a later GitHub job may ask once more the same
