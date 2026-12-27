@@ -4493,8 +4493,9 @@ class _DeskRefusals:
         """why()'s answer for these addresses alone, or "". `platforms`: an
         address on a platform the desk asks nothing of today (DESK_PLATFORMS_REFUSED,
         Workday while paused) is held for that; False leaves such an address
-        out altogether (why()'s `own`)."""
-        for u in urls:
+        out altogether (why()'s `own`). Each address is asked as typed and
+        as a browser opens it (_as_browsers_open)."""
+        for u in (x for raw in urls for x in _as_browsers_open(raw)):
             if not u:
                 continue
             plat = _platform_of(u)
@@ -4624,6 +4625,22 @@ _SCHEMELESS = re.compile(r"(?i)[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a
                          r"\.[a-z]{2,}\.?(?::\d+)?(?:[/?#]\S*)?")
 
 
+def _as_browsers_open(u) -> list:
+    """`u`, and where it differs the address a browser opens for it (review
+    round 9, "comply with cloudflare"): compatibility letters folded (a
+    full-width "zf", U+FF5A U+FF46, is "zf"), zero-width characters dropped and percent-
+    escapes decoded. A browser opens all three at the plain host, which
+    ats.refusal_key, reading the host as typed, would not know - so a note,
+    a capture or a board typed that way reached a refused host past every
+    desk door. The desk asks the refusal rule of both."""
+    import unicodedata
+    typed = str(u or "")
+    plain = unicodedata.normalize("NFKC", typed)
+    plain = re.sub(r"[\u200b-\u200d\u2060\ufeff\u00ad]", "", plain)
+    plain = urllib.parse.unquote(plain)
+    return [typed] if plain == typed else [typed, plain]
+
+
 def desk_source_addresses(text) -> list:
     """Every web address a "where you read it" answer names, to ask the
     refusal rule of (2026-12-26, "comply with cloudflare"): an http(s)
@@ -4633,14 +4650,32 @@ def desk_source_addresses(text) -> list:
     posts-at note naming a refused host be staged (review, 2026-12-26).
     Free words ("their LinkedIn page", "Crunchbase") name none. A word
     that only looks like a host ("St.Louis") is asked too, and costs
-    nothing: no refusal is recorded against it."""
+    nothing: no refusal is recorded against it.
+
+    ODD SPELLINGS TOO (review round 9): "//acme.com/about", "https:/acme.com",
+    "ftp://acme.com", "acme.com—about page", "acme[.]com", a full-width or
+    zero-width-spaced host and a percent-encoded one all reached a refused
+    host past this, though a browser opens each. The text is read in its
+    compatibility form with zero-width characters taken out and "[.]"
+    written ".", every host-like run inside a word is asked as well as the
+    whole word, and an http(s) address is asked percent-decoded too."""
+    import unicodedata
+    text = unicodedata.normalize("NFKC", str(text or ""))
+    text = re.sub(r"[\u200b-\u200d\u2060\ufeff\u00ad]", "", text)
+    text = re.sub(r"[\[({]\s*(?:\.|dot)\s*[\])}]", ".", text, flags=re.I)
     out = []
-    for tok in re.findall(r"[^\s()<>\[\]{},;\"']+", str(text or "")):
+    for tok in re.findall(r"[^\s()<>\[\]{},;\"']+", text):
         tok = tok.rstrip(".:!?")
         if re.match(r"https?://", tok, re.I):
             out.append(tok)
+            plain = urllib.parse.unquote(tok)
+            if plain != tok:
+                out.append(plain)
         elif _SCHEMELESS.fullmatch(tok):
             out.append("https://" + tok)
+        for m in _SCHEMELESS.finditer(urllib.parse.unquote(tok)):
+            if "https://" + m.group(0) not in out and m.group(0) != tok:
+                out.append("https://" + m.group(0).rstrip(".:!?"))
     return out
 
 
