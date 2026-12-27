@@ -1137,13 +1137,31 @@ def mac_refused(url_or_host) -> str | None:
 
 def refusal_key(url_or_host) -> str:
     """The one name a host is refused under: lower case, no port, no
-    trailing dot, no leading 'www.'; "" for nothing that names a host."""
+    trailing dot, no leading 'www.'; "" for nothing that names a host.
+
+    A NAME IN ANOTHER SCRIPT IS KEYED BY ITS A-LABEL (2026-12-26, "comply
+    with cloudflare"; review round 11): a host with a character outside
+    ASCII is keyed by its xn-- form, idna.encode(host, uts46=True) - the
+    form plain_address requires the request itself to name it by - so
+    'b\u00fccher.example' and 'xn--bcher-kva.example' are one host: a
+    refusal of either refuses the other (a robots.txt redirect to the
+    A-label twin of a host refused under its U-label was sent). A host all
+    in ASCII is keyed exactly as before, never put through IDNA. One that
+    will not encode keeps its lower-cased form: plain_address refuses any
+    address naming it (the encoding it checks the request against fails),
+    and _host_gate paces it, and refuses it once noted, under that form."""
     s = str(url_or_host or "").strip()
     try:
         host = urllib.parse.urlsplit(s if "://" in s else "//" + s).hostname or ""
     except ValueError:
         return ""
     host = host.lower().rstrip(".")
+    if not host.isascii():
+        try:
+            import idna                            # (requests' own dependency)
+            host = idna.encode(host, uts46=True).decode("ascii").lower().rstrip(".")
+        except Exception:                          # noqa: BLE001 - will not encode: its lower-cased form
+            pass
     return host[4:] if host.startswith("www.") and len(host) > 4 else host
 
 
@@ -1418,7 +1436,8 @@ def _gate_key(url: str) -> str:
     and acme.com:443 were asked at once beside it - the same target asked
     again by another door while it had said to wait. Its pace, its 429 hold
     and the "429 again" memory are kept by refusal_key now: the www/apex
-    twin, the port and http are one gate. A shared gate (Workday's, Jobvite's
+    twin, the port and http are one gate (and, since review round 11, a name
+    in another script and its xn-- form). A shared gate (Workday's, Jobvite's
     feed host) is kept as it was."""
     host = urllib.parse.urlsplit(url).netloc.lower()
     name = host.rsplit("@", 1)[-1].split(":")[0]
