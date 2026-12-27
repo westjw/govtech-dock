@@ -986,8 +986,20 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     of the company's own with `land` instead), and the small readers
     (redirect_sweep, logos, geocode_cities, link_check) the same way.
     robots.txt itself is the one request not asked first; robots.py follows its redirects hop by hop (at
-    most 10, each at its own host's gate, never to a host refused this run)
-    and the answer it ends at stands for the host asked. No exemption is left:
+    most 10; each hop's address first given to `ats.plain_address` in
+    `robots._ask` - one it refuses (a backslash or '@' in its host part, as
+    in a '\@' or '\.' split host, a control character, a path that climbs)
+    is no answer, which keeps the host asked out until a later ask is
+    answered otherwise, and is sent nothing (2026-12-26, review round 10) -
+    then each at its own host's
+    gate, never to a host refused this run) and the answer it ends at stands
+    for the host asked. No robots.txt is asked for localhost or a name under
+    .test, .example, .invalid or .localhost (RFC 6761's special-use names:
+    `robots._RESERVED_HOSTS`, `robots._RESERVED`; `robots.verdict` says
+    ALLOWED, a host refused this run still refused); since 2026-12-26
+    (review round 10) example.com, example.net and example.org are asked like
+    any site, and the suite adds them back for its own process only (its
+    fixtures live on them: selftest's preamble). No exemption is left:
     the feeds' "interfaces published for programs", link_check's and
     redirect_sweep's "no content" and logos' "an address a claimant gave us"
     (the paragraph below) are WITHDRAWN. A robots.txt Disallow is about a path:
@@ -1005,9 +1017,18 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     DDoS-Guard's, since 2026-12-26; fetch_logos' bot wall and discover_ats'
     bot-check page are noted refused too; in a browser also a challenge title,
     `render_fetch.CHALLENGE_TITLE`, and a 401/403 to any request but an
-    image, media or font, `render_fetch.PASSIVE_KINDS`, since 2026-12-25). `ats.note_refused` keeps the host under `ats.refusal_key` (lower
-    case, no port, no trailing dot, no leading 'www.': the www/apex twin and
-    http are one target) in memory and in the file `GOVTECH_DOCK_REFUSED_HOSTS`
+    image, media or font, `render_fetch.PASSIVE_KINDS`, since 2026-12-25 -
+    the title tested at the route, before the browser is given a document, a
+    frame or an HTML data answer, on its first `ats.CHALLENGE_SNIFF` bytes
+    (`render_fetch.title_challenge_in`: the first title that ends within
+    them, review rounds 10 and 11) and again on the top page once drawn,
+    after its scripts ran (`challenged()`, `challenge_seen()`); a script,
+    stylesheet, image, media or font answer is handed over as it came where
+    no redirect came before it, a challenge in its headers refusing the host
+    for every later request (`note_refusal`)). `ats.note_refused` keeps the host under `ats.refusal_key` (lower
+    case, no port, no trailing dot, no leading 'www.', a name in another
+    script by its xn-- form: the www/apex twin, http, and a name's U-label
+    and A-label are one target) in memory and in the file `GOVTECH_DOCK_REFUSED_HOSTS`
     names - `${{ runner.temp }}/refused_hosts.json`, set on every crawling step
     of every workflow (`_WBA_CRAWLING_STEPS`), so the steps of ONE job share it
     (refresh.yml's refresh.py, fetch_logos.py, read_descriptions.py and
@@ -1112,15 +1133,59 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     speculation rules still reach the browser and a closing page's beacon or
     keepalive fetch, R1 - are closed the same day by
     `render_fetch.launch_args`: each fails on this machine.) THE DESK
-    (2026-12-26, review rounds 8 and 9): the capture worklist, the Scrub tab,
-    Blocked boards (unlinked), Add board, a capture (`act_capture`; an
+    (2026-12-26, review rounds 8 to 11): the capture worklist, the Scrub tab,
+    Blocked boards and Blocked sources (their addresses unlinked:
+    `RENDER.blocked`, `RENDER.sources`), the board doors - the Ask box
+    (`_ask_probe` asks the pasted address and the board a marker names, not
+    the company, so it may propose a clean board for a held company; its
+    proposal is Set board's to write), Paste an ATS (`act_verify_board`,
+    then Set board), Set board (`act_set_board`: the company with
+    `own=True`, and the board) and Add board (`page_belt.act_board`, the
+    same) -, a capture (`act_capture`; an
     approved submission and a company's own claim ask `own=False`: their
     link, Blocked boards and a refused board, not the company's website), a
-    task note (`act_task_note`, `apply_task_notes.held_back`), a founding year
-    (`act_set_founded`, `act_patch`, the belt's Founded editor; the typed
-    source read by `desk_source_addresses`, odd spellings a browser opens
-    included) with the Founding year tab (`founded_split`), and the page
-    belt's news and jobs boxes all ask the refusal rule. Still asking
+    task note (`act_task_note`, `apply_task_notes.held_back`, which since
+    review round 11 asks a website, board, posts-at or founded note's value
+    however it begins, posts-at's two place words aside, and holds a website
+    or board value that is no http(s) address), a founding year
+    (`act_set_founded`, `act_patch` - which asks the company as it is on file
+    and as patched, review round 11 - and the belt's Founded editor; the
+    typed source read by `desk_source_addresses`, odd spellings a browser
+    opens, percent-encoded hosts and the hosts a source's query names
+    included; a source longer than `admin.FOUNDED_SOURCE_MAX`, 300
+    characters with each run of white space counted as one, is refused
+    whole, never cut and the rest read, review round 10) with the Founding
+    year tab (`founded_split`), an agent's founding year or location
+    accepted at the desk (`proposal_rulings._accept_fact`, through
+    `admin.act_proposal_ruling`, review round 11: the company with
+    `own=True` and the quote's url, `DESK_UNPLAIN_WHY` where that url's host
+    will not encode; nothing written, the proposal left pending), and the
+    page belt's news and jobs boxes all ask the refusal rule. EVERY ADDRESS
+    THE DESK ASKS OF IS READ AS A BROWSER READS IT (`admin._desk_reading`,
+    review rounds 10 and 11): tab, LF and CR taken out and C0 controls and
+    spaces stripped at both ends, each of `_as_browsers_open`'s forms asked,
+    and - off the ASCII fast path, an address all ASCII with no tab, LF, CR,
+    backslash, '@', '[', '%' or 'xn--' - each host's UTS 46 form
+    (`idna.encode(host, uts46=True)`, the form requests sends, a host's
+    percent-escapes decoded first as a browser decodes them) and an xn--
+    host's decoded form. A form that names a refused host is held for that;
+    otherwise an http(s) reading `ats.plain_address` refuses, or whose
+    refusal key is empty or only the scheme, and off the fast path an
+    address one of whose forms has a host that will not read or encode, is
+    held as not written plainly (`DESK_UNPLAIN_WHY`: "skipped, because an
+    address is not written plainly"). Measured offline 2026-12-27
+    (`_desk_reading` of each): no slash, one, three or four after the
+    scheme, backslashes for slashes, 'https://https://', a backslash, '@' or
+    '[' in the host part, U+3002, U+FF61 or U+FF0E for a dot, U+034F,
+    U+FE0F, U+180B, U+2063, a soft hyphen or a zero-width space in the host,
+    full-width letters, and these percent-encoded (%2F or %5C after the
+    scheme, %40, %5C, %5B, %2E, %E3%80%82, %C2%AD, %E2%80%8B, escaped
+    full-width letters) are all held. An agent's board proposal
+    accepted at the desk asks the desk's rule of the board alone
+    (`act_board_proposal`, `own=False`) or not at all
+    (`proposal_rulings._accept_board`: only the crawler's own gate, as the
+    board is read), so a company held for its own website can be given a
+    clean board that way; the public page claims nothing of it. Still asking
     nothing: the Companies list, profiles, leads and the conference tabs link
     a company's website (opening one is a person's own visit); the other
     editors - `admin.act_posts_at`, the website editors
@@ -12728,7 +12793,23 @@ never to do (R2 above). `scripts/workday_snapshot.py` refuses to run
 `GOVTECH_DOCK_WORKDAY_SNAPSHOT`, so the nightly asks Workday live from GitHub
 like any board and a tenant that refuses it is unread (R4); the launch agent's
 plist says the job is paused; the watchdog raises no snapshot fault while it
-is (`watchdog.mac_workday_read_paused`); the desk holds Workday's job-board
+is (`watchdog.mac_workday_read_paused`). THE WATCHDOG READS THE SWITCH FROM
+THE FILE'S SOURCE (`watchdog.workday_pause_switch`, review rounds 10 and 11):
+it parses scripts/workday_snapshot.py with `ast`, never importing it (the
+watchdog is stdlib only), and takes `PAUSED` only where it is one plain
+assignment at the top of the file to a literal - true is paused and raises
+nothing; false reads as not paused and the snapshot faults are raised as
+before (emptying `PAUSED` is still not the owner's switch, below). Anything
+else is one fault, "the Mac's Workday pause switch could not be read",
+which names no read to run: the file missing or not parsing, no top
+`PAUSED = ...`, a value that is not a literal, or `PAUSED` bound a second
+time anywhere in the file by any binding `ast` shows - an assignment,
+augmented, annotated or walrus target, a for, with or comprehension target,
+a `del`, a `global` or `nonlocal`, a def, async def or class, an except
+handler's name, a match pattern's capture, an import's bound name (a dotted
+import binds its first part), a function or lambda argument, a type
+parameter. A `from ... import *`, or a name set through globals(), setattr
+or exec, is not an `ast` binding and is not counted. The desk holds Workday's job-board
 hosts (`admin.desk_refusal`). `data/workday_snapshot.json` is still in the repo
 (open problem `co-data-obtained-around-a-refusal-on-the-site`); the boards
 are `co-workday-boards-unread-mac-read-paused`. It runs again only on the
@@ -12981,11 +13062,17 @@ or challenge rule moves with it, and the User-Agent keeps its product token
 - **Refresh everything:** `python3 scripts/refresh.py` (add `--dry-run` to
   preview, `--company <id>` for one). Summarize the diff for the owner
   afterward — new "Yes" companies are the headline, in prospecting terms.
-- **Add a company:** research name/HQ/founding year/what they do (verify on
-  the company site or funding press, not aggregators), pick sector+category
-  from schema.json, find their ATS (try the API URL patterns in
-  `scripts/ats.py` docstrings), append to companies.json, run selftest, run
-  `refresh.py --company <id>`, then `export_xlsx.py`.
+- **Add a company:** SUPERSEDED 2026-12-26 (the owner, 2026-12-25: "comply
+  with cloudflare"; R1 and R2 above). This recipe had a session look up the
+  facts itself, on the company's site or in press coverage, and find the
+  board by trying platform API addresses by hand: requests outside the
+  crawler's code. Run /add-company (`.claude/commands/add-company.md`)
+  instead. A fact comes from the owner or from one page read with
+  `python3 scripts/read_page.py <url>`, or is left blank; the board is found
+  by `scripts/add_company.py` or `scripts/discover_ats.py`, never with
+  WebFetch, curl or a browser. Sector and category come from schema.json
+  (ask the owner before a new one); `add_company.py <url> --write` appends
+  the entry; then selftest, `refresh.py --company <id>` and `export_xlsx.py`.
 - **Look for floors that are due (the date-aware recheck):** `python3 scripts/floor_recheck.py`
   lists them, `--run --write` checks and stages them (nearest event first, 30 a
   run). See "The floor recheck clock".
@@ -13015,13 +13102,20 @@ or challenge rule moves with it, and the User-Agent keeps its product token
   `--all-gated` lands every card that passes, the held pile included).
 - **Discover an ATS (JS-walled board):** `python3 scripts/discover_js.py noats`
   renders each Unknown in headless Chromium and prints the ATS endpoint its
-  board actually calls. Needs `pip install playwright` + `python -m playwright
+  board actually calls. It runs on GitHub Actions only, or where a person
+  passes `--local-ok` (2026-12-25, "comply with cloudflare"), and leaves out
+  every company whose hiring note records a refusal or that discovery files
+  as blocked. Needs `pip install playwright` + `python -m playwright
   install chromium`, which is **why it's a separate script**: the browser is a
   one-off discovery tool, its conclusions get written into `companies.json` as
-  normal `ats` entries, and `refresh.py`/CI stay stdlib-only. Always verify a
-  slug with a real fetch before writing it — most Lever slugs are lowercase
-  but Lever minds case (`Wayground` answers, `wayground` is a 404), and an
-  off-site careers link occasionally lands on another company's board.
+  normal `ats` entries, and `refresh.py`/CI stay stdlib-only. A slug it
+  prints is written only once the crawler's own code has read it
+  (`add_company.verify`, as the desk's Paste an ATS reads one, or
+  `discover_ats.py`), never checked with WebFetch, curl or a browser
+  (SUPERSEDED 2026-12-26: this said to verify a slug "with a real fetch") —
+  most Lever slugs are lowercase but Lever minds case (`Wayground` answers,
+  `wayground` is a 404), and an off-site careers link occasionally lands on
+  another company's board.
 - **Wire the boards a finder found:** `wire_found.py plan` to a scratch
   folder, read the plan, `apply` for the look, have the WIRE rows read
   blind (a doubt goes back in with `plan --doubts <file> --by
@@ -13031,11 +13125,15 @@ or challenge rule moves with it, and the User-Agent keeps its product token
   tell the owner what was wired, what is in Boards we found, and every SKIP
   the look listed. Never `discover_ats.py --confirm`, `act_set_board` or a
   bare `find_embedded_ats.py` for this.
-- **Discover an ATS (plain):** careers page source usually reveals it — look for
-  greenhouse.io / lever.co / ashbyhq.com / myworkdayjobs.com / workable.com
-  URLs in the HTML, or try `https://boards-api.greenhouse.io/v1/boards/<slug>/jobs`
-  style probes with obvious slugs. **Read the child frames** — the board is
-  often in an iframe and the frame URL carries the slug.
+- **Discover an ATS (plain):** SUPERSEDED 2026-12-26 (the owner, 2026-12-25:
+  "comply with cloudflare"; R1 and R2 above). This recipe had a session read
+  a careers page's source and its child frames itself and probe a
+  platform's board API with guessed slugs: requests outside the crawler's
+  code. Run /discover-ats (`.claude/commands/discover-ats.md`) instead:
+  `python3 scripts/discover_ats.py --only <file>` finds and verifies a board
+  through the crawler's code, and a company it reports as refused or
+  blocked is skipped, never tried another way - never with WebFetch, curl
+  or a browser.
 - **The owner says "run":** that means refresh + summarize changes + regenerate
   the xlsx. Same contract as the original Cowork workflow.
 - **Verify a UI change in a browser with measurements.** Build to `/tmp/<name>`,
