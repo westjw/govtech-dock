@@ -1,0 +1,124 @@
+{
+ "hosts": {
+  "action1.com": {
+   "at": "2026-12-28T23:25:26+00:00",
+   "why": "a challenge"
+  },
+  "amdigital.co.uk": {
+   "at": "2026-12-28T23:25:04+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "armis.com": {
+   "at": "2026-12-28T23:25:36+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "autoagent.com": {
+   "at": "2026-12-28T23:22:09+00:00",
+   "why": "a challenge"
+  },
+  "canva.com": {
+   "at": "2026-12-28T23:25:41+00:00",
+   "why": "a challenge"
+  },
+  "corp.kaltura.com": {
+   "at": "2026-12-28T23:26:34+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "egm.net": {
+   "at": "2026-12-28T23:30:27+00:00",
+   "why": "a challenge"
+  },
+  "fleetworthy.com": {
+   "at": "2026-12-28T23:30:23+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "greenspacehealth.com": {
+   "at": "2026-12-28T23:23:55+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "hotbsoftware.com": {
+   "at": "2026-12-28T23:29:15+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "investors.fiserv.com": {
+   "at": "2026-12-28T23:26:13+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "lumu.io": {
+   "at": "2026-12-28T23:26:44+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "magicschool.ai": {
+   "at": "2026-12-28T23:23:46+00:00",
+   "why": "a challenge"
+  },
+  "ms2soft.com": {
+   "at": "2026-12-28T23:30:22+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "niche.com": {
+   "at": "2026-12-28T23:22:08+00:00",
+   "why": "a challenge"
+  },
+  "oneplan.io": {
+   "at": "2026-12-28T23:29:01+00:00",
+   "why": "a challenge"
+  },
+  "prepass.com": {
+   "at": "2026-12-28T23:31:39+00:00",
+   "why": "HTTP 403"
+  },
+  "razormetrics.com": {
+   "at": "2026-12-28T23:28:47+00:00",
+   "why": "a challenge"
+  },
+  "simsushare.com": {
+   "at": "2026-12-28T23:30:35+00:00",
+   "why": "a challenge"
+  },
+  "sirsidynix.com": {
+   "at": "2026-12-28T23:22:31+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "snowflake.com": {
+   "at": "2026-12-28T23:27:49+00:00",
+   "why": "a challenge"
+  },
+  "sonicwall.com": {
+   "at": "2026-12-28T23:30:57+00:00",
+   "why": "a challenge"
+  },
+  "static.classdojo.com": {
+   "at": "2026-12-28T23:21:36+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "syniverse.com": {
+   "at": "2026-12-28T23:28:51+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "thenewstack.io": {
+   "at": "2026-12-28T23:27:18+00:00",
+   "why": "a challenge"
+  },
+  "turnitin.com": {
+   "at": "2026-12-28T23:31:16+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "wayground.com": {
+   "at": "2026-12-28T23:31:10+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "woodsandpoole.com": {
+   "at": "2026-12-28T23:30:35+00:00",
+   "why": "a challenge"
+  },
+  "workiva.com": {
+   "at": "2026-12-28T23:28:05+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "yellowdig.co": {
+   "at": "2026-12-28T23:31:18+00:00",
+   "why": "a challenge"
+  }
+ }
+}
