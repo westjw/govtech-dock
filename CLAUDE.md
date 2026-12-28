@@ -1143,9 +1143,13 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     (`act_worklist`) and refuses a capture from one, writing nothing
     (`act_capture`); the Blocked queue's "Retry now" is gone and
     `act_retry_board` asks nothing; `blocked_sources.py --check` runs on GitHub
-    Actions only; `fetch_logos.py` never re-asks a company whose last logo
-    read met a refusal, at its site or at an icon's host, `--retry` and
-    `--proposed` included (`fetch_logos.due`). A 429 in a browser stops that
+    Actions only; `fetch_logos.py` never asks a host that refused a
+    company's logo read (at its site or at an icon's host) anything more for
+    that company, `--retry` and `--proposed` included: a company whose read
+    failed with a refusal is not looked at again until its website names
+    another host (`fetch_logos.due`), and a later read of one whose logo
+    landed or was parked walls every host its log entry's `refused` names
+    from the start (`fetch_one`, review round 16). A 429 in a browser stops that
     page's requests to that host (a browser cannot honour Retry-After) and is
     handed to ats's gate (`render_fetch.hold_browser_429` ->
     `ats.hold_429`), so the plain requests wait it out and a 429 after it
@@ -1313,7 +1317,13 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     (`selftest._workflow_reach`: a name read is a call, a class comes with its
     module, a script named in a string is run, selftest.py and
     fetch_profiles.main's `--probe-news` branch left out, and exec, eval or a
-    name made at run time fails it) and reaches no part of redirect_sweep,
+    name made at run time fails it; since review round 16 it also follows
+    `import_module` and `run_module` called by their own names, `-m` and
+    `__import__` in strings and argument lists, a concatenation of constants,
+    and `sys.modules[...]` and `__dict__[...]` by a constant key, each pinned
+    on a tree the check makes, and fetch_profiles.main's and
+    fetch_logos.main's parsers take no abbreviation, so `--probe` is refused
+    rather than read as `--probe-news`) and reaches no part of redirect_sweep,
     geocode_cities, resolve_org_sites or news_reader, nor the newsroom probe
     or find_websites' guessing - supplier_identity is held by the YAML alone,
     the walk reaching it through conference_intake's supplier export, which
@@ -11054,19 +11064,28 @@ an icon the site declares.
   step in refresh.yml, `continue-on-error`), so a logo found is on the cards
   the same morning. Never `--retry` there: a site that said 403 yesterday
   mostly says it again; retrying failures stays a person's call. `--retry`
-  re-asks only a failure: a company whose last logo read met a refusal
-  (robots.txt, a 401, 403 or 429, a challenge) is never asked again by it
-  (`fetch_logos.due`, 2026-12-25, R2 above), only once its website on file
-  names another host than the site last read and every host that refused.
-  A refusal at an icon's host counts the same (2026-12-27, review round 15:
-  an icon's 403 was logged "no readable icon on the site", which `--retry`
-  re-asked): it is logged "refused at an icon on <host>: <why>", and the
-  entry's `refused` keeps each host that refused under the host that
-  answered (an icon's CDN, a redirect's last hop, never the site for a
-  refusal it did not make), which `refusal_records.logo_refusals` holds off
-  GitHub, whether or not a logo landed. Records that would not read
-  (`ats.RefusalsUnread`) refuse nothing: the read ends there ("crashed:
-  RefusalsUnread") and no host is recorded.
+  re-asks only a failure: a company whose last logo read failed with a
+  refusal (robots.txt refusing, a 401, 403 or 429, a challenge) is never
+  asked again by it (`fetch_logos.due`, 2026-12-25, R2 above), only once its
+  website on file names another host than the site last read and every host
+  that refused. A refusal at an icon's host counts the same (2026-12-27,
+  review round 15: an icon's 403 was logged "no readable icon on the site",
+  which `--retry` re-asked): it is logged "refused at an icon on <host>:
+  <why>", and the entry's `refused` keeps each host that refused under the
+  host that answered (an icon's CDN, a redirect's last hop, robots.txt's own
+  redirects included - `robots.verdict` names the host that answered -
+  never the site for a refusal it did not make), which
+  `refusal_records.logo_refusals` holds off GitHub, whether or not a logo
+  landed. Since review round 16 the entry keeps them from read to read:
+  main() hands them to the company's next read (a parked logo the desk
+  refused, a website moved), which asks none of them anything. A robots.txt
+  that asks crawlers not to read an address, or answers a 5xx, refuses
+  nothing: the note is what the read found (at the home page, robots.txt's
+  own words), which `--retry` may ask again, robots.txt first. An error
+  nobody expected is the read's own "crashed: <Type>", its refusals kept,
+  and an address urllib cannot read (`http://[x/...`) is skipped. Records
+  that would not read (`ats.RefusalsUnread`) refuse nothing: the read ends
+  there ("crashed: RefusalsUnread") and no host is recorded for it.
 - **What goes live on its own** is `fetch_logos.LIVE_VIA`: an apple-touch
   icon, a declared icon, a manifest icon - decided by WHERE `candidates()`
   found it, never by how the URL is spelled - and only when it is on the

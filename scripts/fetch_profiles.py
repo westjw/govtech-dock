@@ -1646,7 +1646,7 @@ def probe_main(a, companies: list, idx: dict) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(allow_abbrev=False)  # (argparse read '--probe' as --probe-news; review round 16)
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--id", action="append", default=[])

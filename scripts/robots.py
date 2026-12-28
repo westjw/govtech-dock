@@ -128,6 +128,9 @@ class _Answer(NamedTuple):
     detail: str = ""              # "HTTP 503" or the exception's name
     error: BaseException | None = None
     ttl: float = TTL_RULES
+    # the host whose robots.txt answered a refusal or a 429, where robots.txt's
+    # own redirects led to another (verdict names it; "" for the host asked)
+    at: str = ""
 
 
 # ---- the file ---------------------------------------------------------------
@@ -482,15 +485,22 @@ def _rules(base: str, fetch=None) -> _Answer:
     # robots.txt redirected to another host that refused is that host's
     # refusal, not the first one's, which only redirected (_ask says where
     # the answer came from). A 401 is not among them: it is "unavailable",
-    # no rules (the owner's Ashby ruling, 2026-12-25)
+    # no rules (the owner's Ashby ruling, 2026-12-25). The verdict names
+    # that host too (_Answer.at; review round 16: it named the host asked,
+    # and the logo reader recorded a refusal under a host that only
+    # redirected, leaving out the one that refused)
     where = getattr(_ANSWERED, "url", None) or base
+    try:
+        at = urllib.parse.urlsplit(where).netloc.lower()
+    except ValueError:                                  # (a hop _ask let through is plain: never here)
+        at = ""
     said = challenge(status, headers, text or "")
     if said or status == 403:
         detail = f"HTTP {status}" + (f", a challenge ({said})" if said else "")
         _note(where, f"robots.txt answered {detail}")
         # (kept out as a 5xx is, for the hour: what holds it for the run is
         # ats's memory of the refusal, which a long-running process outlives)
-        return _Answer(None, "refused", detail, None, TTL_SERVER)
+        return _Answer(None, "refused", detail, None, TTL_SERVER, at)
     if status == 429:
         # HELD, THEN REFUSED IF IT COMES AGAIN (WHAT EACH ANSWER MEANS above).
         # _ask held it at the host's gate (ats._held), which refuses the host
@@ -500,8 +510,8 @@ def _rules(base: str, fetch=None) -> _Answer:
         if earlier:
             detail = ("HTTP 429 asking for a longer wait than this crawler holds a host"
                       if "longer than" in earlier else "HTTP 429 again after its wait was honoured")
-            return _Answer(None, "refused", detail, None, TTL_SERVER)
-        return _Answer(None, "held", "HTTP 429", None, _held_for(where, headers))
+            return _Answer(None, "refused", detail, None, TTL_SERVER, at)
+        return _Answer(None, "held", "HTTP 429", None, _held_for(where, headers), at)
     # (the sitemaps the file lists are kept beside its rules: sitemaps(). What
     # a read that returned no file leaves is none, never the last file's. The
     # lines are found BEFORE the lock is taken: nothing is run under it.)
@@ -652,11 +662,14 @@ def verdict(url: str, fetch=None) -> Verdict:
         if ans.kind == "network":
             return Verdict(False, f"network error: robots.txt on {host} did not "
                                   f"answer ({ans.detail})", "network", ans.error)
+        # (a refusal or a 429 names the host whose robots.txt ANSWERED it, after
+        # robots.txt's own redirects - the host _rules noted; a 5xx names the
+        # host asked, the one build_board's second ask forgets it under)
         if ans.kind == "refused":
-            return Verdict(False, f"robots.txt on {host} answered {ans.detail}: the site refused "
+            return Verdict(False, f"robots.txt on {ans.at or host} answered {ans.detail}: the site refused "
                                   f"our crawler, so nothing more is sent there this run", "refused")
         if ans.kind == "held":
-            return Verdict(False, f"robots.txt on {host} answered {ans.detail}: held at its gate for "
+            return Verdict(False, f"robots.txt on {ans.at or host} answered {ans.detail}: held at its gate for "
                                   f"the wait it asked, then asked once more; a 429 again is the "
                                   f"site refusing us", "held")
         return Verdict(False, f"robots.txt on {host} answered {ans.detail}; "
