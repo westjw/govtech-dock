@@ -145989,6 +145989,20 @@ def check_a_refusal_is_shared_by_every_step_of_the_run() -> int:
     child = r'''
 import json, os, sys
 sys.path.insert(0, sys.argv[1])
+# THIS CHILD RUNS ON THE SUITE'S CLOCK. -I keeps a SHIFT_DAYS run's clock
+# shift out of it, so what it noted read 20 days old to the parent and the
+# parent called it expired (four-way, 2026-12-28). It moves its own clock by
+# the parent's offset, as the node runs do. Unshifted the offset is 0.
+_shift = int(os.environ.get("SELFTEST_CLOCK_SHIFT_MS") or 0) / 1000.0
+if _shift:
+    import datetime as _d, time as _t
+    _real = _t.time
+    _t.time = lambda: _real() + _shift
+    class _Now(_d.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls.fromtimestamp(_t.time(), tz)
+    _d.datetime = _Now
 import requests
 sent = []
 def send(adapter, request, **kw):
@@ -147914,6 +147928,10 @@ def check_the_board_sweep_machines_run_one_at_a_time_and_hand_on_their_refusals(
             env = {"PATH": f"{shim}{os.pathsep}{os.environ.get('PATH', '')}", "RUNNER_TEMP": str(tmp),
                    "EARLIER": outcome, "HOME": str(tmp), "PYTHONDONTWRITEBYTECODE": "1",
                    "GOVTECH_DOCK_SELFTEST_NO_SEED": "1"}
+            # the step runs on the suite's clock: a SHIFT_DAYS run's shift goes with it, or the
+            # fixtures stamped on the shifted clock read as weeks ahead to the step (four-way,
+            # 2026-12-28). Neither is set outside that run.
+            env.update({n: os.environ[n] for n in ("SHIFT_DAYS", "PYTHONPATH") if os.environ.get(n)})
             return subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", run], cwd=ROOT, env=env,
                                   capture_output=True, text=True, timeout=120)
 
