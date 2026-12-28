@@ -569,22 +569,37 @@ def _read_logo(cid: str, site: str, name: str, pending: bool, before: dict, res:
     # of this company (`before`, the log entry's "refused"; review round 16).
     walled: dict = dict(before)
 
+    class Walled(ats.AtsError):
+        """An address on a host in `walled`: nothing was sent there."""
+
+    def wall(u: str) -> None:
+        """Raises Walled for an address on a host that refused this read
+        already, or an earlier read of this company (it is then a refusal this
+        read met). read() asks it of the address it is handed, and ats.follow
+        (as its `may`) of every redirect hop BEFORE anything is sent there,
+        robots.txt included: a site's icon that redirected to a CDN an earlier
+        night's read had walled sent that CDN its robots.txt and the icon
+        (review round 17). The site that redirected refused nothing, so it is
+        neither walled nor recorded for it."""
+        k = ats.refusal_key(u)
+        if k in walled:
+            if k in before:
+                refusers.setdefault(k, before[k])
+            when = "an earlier logo read of this company" if k in before else "earlier this run"
+            raise Walled(f"refused {when}: {k} ({walled[k]}), so nothing more is sent there",
+                         refusal=True)
+
     def read(url: str, timeout: int):
         """One page or file, every redirect hop asking robots.txt first
         (owner's ruling, 2026-10-09). Raises ats.RobotsRefused when refused,
-        ats.Challenged for a challenge, and an ats.AtsError for a host that
-        refused this read already, or an earlier read of this company (it is
-        then a refusal this read met); a 401 or 403 notes the host for the
-        run. ats.RefusalsUnread (the crawler's records would not read, so
+        ats.Challenged for a challenge, and Walled (an ats.AtsError) for an
+        address, or a redirect hop, on a host that refused this read already,
+        or an earlier read of this company; a 401 or 403 notes the host for
+        the run. ats.RefusalsUnread (the crawler's records would not read, so
         nothing was sent) walls and records no host: it ends the read, as it
         does at ats.refused_host below, and nobody refused anything."""
         key = ats.refusal_key(url)
-        if key in walled:
-            if key in before:
-                refusers.setdefault(key, before[key])
-            when = "an earlier logo read of this company" if key in before else "earlier this run"
-            raise ats.AtsError(f"refused {when}: {key} ({walled[key]}), so nothing more is sent there",
-                               refusal=True)
+        wall(url)
 
         def one(u):
             # PACED AT THE HOST GATE like every other reader (2026-12-25,
@@ -604,8 +619,8 @@ def _read_logo(cid: str, site: str, name: str, pending: bool, before: dict, res:
             ats._answer_refuses(u, r, read=True)
             return r
         try:
-            r = ats.follow(url, one)
-        except ats.RefusalsUnread:
+            r = ats.follow(url, one, may=wall)
+        except (ats.RefusalsUnread, Walled):
             raise
         except ats.AtsError as exc:
             why = refused_by(exc)

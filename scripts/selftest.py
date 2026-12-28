@@ -118496,9 +118496,18 @@ def check_the_nightly_parks_a_guessed_logo_and_lands_a_declared_one() -> int:
 
     asked: list = []
     refusing: set = set()
+    redirects: dict = {}
 
-    def follow(url, _get):
-        asked.append(url)
+    def follow(url, _get, **kw):
+        # as ats.follow does: `may` is asked of every hop before anything is sent there
+        may = kw.get("may")
+        while True:
+            if may is not None:
+                may(url)
+            asked.append(url)
+            if url not in redirects:
+                break
+            url = redirects[url]
         key = url.rstrip("/")
         if url in refusing:
             return R(url, 403, "no")
@@ -118643,11 +118652,21 @@ def check_the_nightly_parks_a_guessed_logo_and_lands_a_declared_one() -> int:
             if night == 1 and (not entry.get("ok") or not entry.get("review") or cdn not in asked):
                 errors += fail(f"night 1: the CDN's icon was not asked, or the markup logo was not parked: {entry}")
             if night == 2 and [u for u in asked if "c8-assets" in u]:
-                errors += fail(f"night 2 asked the CDN that refused night 1's read of the company again: {asked}")
+                errors += fail(f"night 2 asked the CDN that refused night 1's read of the company again, at "
+                               f"its own address or at a redirect hop: {asked}")
+            if night == 2 and ("https://c8.example/b.png" not in asked
+                               or "c8.example" in (entry.get("refused") or {})):
+                errors += fail(f"night 2: the site's own icon that redirects to the walled CDN was not asked, or "
+                               f"the site that redirected is recorded as refusing: asked {asked}, entry {entry}")
             if night == 1:
                 # the desk refuses the parked image: the company is due again (due(): the parked one is gone)
                 fl.RULINGS.write_text(json.dumps({hashlib.sha256(png("c8")).hexdigest():
                                                   {"company": "c8", "ruling": "refuse"}}))
+                # and the site now declares an icon of its own that redirects to that CDN (review round 17:
+                # a redirect hop into a host an earlier read walled was asked, its robots.txt and the icon)
+                pages["https://c8.example"] = pages["https://c8.example"].replace(
+                    "</head>", '<link rel="icon" href="/b.png"></head>', 1)
+                redirects["https://c8.example/b.png"] = "https://cdn.c8-assets.net/b.png"
     finally:
         (ats.follow, fl.OUT, fl.REVIEW, fl.PENDING, fl.RULINGS, fl.DATA, fl.LOG,
          fl.time.sleep, fl.fetch_one, sys.argv, fl.PROPOSED_SITES) = real
