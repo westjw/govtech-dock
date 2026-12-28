@@ -64932,10 +64932,34 @@ def check_the_logo_fetch_never_raises() -> int:
     reached this function: it is driven here directly, against a stubbed
     ats._one (its one request since 2026-12-25, robots.txt asked first; the
     robots.txt answer is stubbed too, so nothing leaves this machine).
+
+    And the nightly's logo finder (review round 16): an address urllib
+    cannot read (http://[x/...) raised ValueError out of
+    fetch_logos.candidates, which ended the read and lost the refusals it had
+    met. Wherever a page or its manifest names one - an icon link, a
+    manifest link, a manifest's icon, a logo image, a share image - it is a
+    candidate skipped, and the readable ones are still tried.
     """
     import logos
+    import fetch_logos as fl
 
     errors = 0
+    bad = "http://[x/acme-logo.png"
+    page = (f'<html><head><link rel="icon" href="{bad}"><link rel="manifest" href="http://[x/m.json">'
+            f'<link rel="manifest" href="/m.json"><meta property="og:image" content="{bad}"></head>'
+            f'<body><img src="{bad}" alt="Acme"><img src="/img/acme-logo.png" alt="Acme"></body></html>')
+    manifest = json.dumps({"icons": [{"src": bad, "sizes": "192x192"},
+                                     {"src": "/i/192.png", "sizes": "192x192"}]}).encode()
+    try:
+        found = [u for u, _ in fl.candidates("https://acme.com", page, "acme", "Acme",
+                                             get=lambda u: manifest if u.endswith("/m.json") else None)]
+    except Exception as exc:                                # noqa: BLE001
+        found = [f"raised {type(exc).__name__}: {exc}"]
+    if any("[" in u for u in found) \
+            or not {"https://acme.com/i/192.png", "https://acme.com/img/acme-logo.png"} <= set(found):
+        errors += fail(f"fetch_logos.candidates on a page naming {bad!r} as its icon, manifest, manifest icon, logo "
+                       f"image and share image gave {found}: each is a candidate skipped, never a crash, and the "
+                       f"readable manifest icon and logo image are still tried")
     saved = (ats._one, ats.ask_robots)
 
     class Body:
@@ -118281,8 +118305,14 @@ def check_the_nightly_parks_a_guessed_logo_and_lands_a_declared_one() -> int:
             self.text = body if isinstance(body, str) else ""
             self.headers = {"content-type": "text/html" if isinstance(body, str) else "image/png"}
 
+    asked: list = []
+    refusing: set = set()
+
     def follow(url, _get):
+        asked.append(url)
         key = url.rstrip("/")
+        if url in refusing:
+            return R(url, 403, "no")
         if key in pages:
             return R(url, 200, pages[key])
         if url in files:
@@ -118395,6 +118425,40 @@ def check_the_nightly_parks_a_guessed_logo_and_lands_a_declared_one() -> int:
         if sent != ["c7"]:
             errors += fail(f"--proposed asked {sent}: a proposed website whose logo read was refused is asked "
                            f"again only once the proposal names another host (due)")
+        # THE ENTRY main() WRITES KEEPS THE HOSTS THAT REFUSED, AND THE NEXT READ ASKS THEM NOTHING
+        # (review round 16), the real fetch_one under fl.main: night 1, a CDN's icon answers 403 and a
+        # markup logo is parked - the entry names the CDN and the board's records hold it (main() wrote
+        # an entry of its own before round 16, without "refused"); the desk refuses the parked image,
+        # which makes the company due again; night 2 sends the CDN nothing, and its entry still names it
+        import refusal_records
+        fl.fetch_one = real[8]
+        cdn = "https://cdn.c8-assets.net/a.png"
+        pages["https://c8.example"] = head(f'<link rel="apple-touch-icon" href="{cdn}">') \
+            .replace("<body>", '<body><img src="/img/c8-logo.png" alt="C8">')
+        files["https://c8.example/img/c8-logo.png"] = png("c8")
+        refusing.add(cdn)
+        c8 = [{"id": "c8", "name": "C8", "website": "https://c8.example"}]
+        (fl.DATA / "companies.json").write_text(json.dumps(c8))
+        (fl.DATA / "board.json").write_text(json.dumps({"organizations": [{"id": "c8", "open_roles": 1}]}))
+        fl.RULINGS.write_text("{}")
+        sys.argv = ["fetch_logos.py", "--limit", "5"]
+        for night in (1, 2):
+            asked.clear()
+            with contextlib.redirect_stdout(io.StringIO()):
+                fl.main()
+            entry = (json.loads(fl.LOG.read_text()) if fl.LOG.exists() else {}).get("c8") or {}
+            held = refusal_records.logo_refusals(c8, fl.DATA)
+            if "cdn.c8-assets.net" not in (entry.get("refused") or {}) or "cdn.c8-assets.net" not in held:
+                errors += fail(f"night {night}: the log entry fetch_logos.main wrote ({entry}) does not name the CDN "
+                               f"whose icon answered 403, or the board's records hold {sorted(held)} without it")
+            if night == 1 and (not entry.get("ok") or not entry.get("review") or cdn not in asked):
+                errors += fail(f"night 1: the CDN's icon was not asked, or the markup logo was not parked: {entry}")
+            if night == 2 and [u for u in asked if "c8-assets" in u]:
+                errors += fail(f"night 2 asked the CDN that refused night 1's read of the company again: {asked}")
+            if night == 1:
+                # the desk refuses the parked image: the company is due again (due(): the parked one is gone)
+                fl.RULINGS.write_text(json.dumps({hashlib.sha256(png("c8")).hexdigest():
+                                                  {"company": "c8", "ruling": "refuse"}}))
     finally:
         (ats.follow, fl.OUT, fl.REVIEW, fl.PENDING, fl.RULINGS, fl.DATA, fl.LOG,
          fl.time.sleep, fl.fetch_one, sys.argv, fl.PROPOSED_SITES) = real
@@ -118625,7 +118689,8 @@ def check_a_logo_read_stops_at_the_first_refusal() -> int:
         if not got.get("ok") or held(entry) != {"cdn.acme-assets.net"}:
             errors += fail(f"a CDN's 429 met before the site's own icon landed is not held by the board's records "
                            f"({entry}; held {sorted(held(entry))})")
-        # records that would not read refuse nothing: the read ends, nothing after it is asked
+        # records that would not read refuse nothing: the read ends there - fetch_one's own result,
+        # "crashed: RefusalsUnread" (review round 16) - nothing after it is asked, and no host is held
         for where in (site, site + "/a.png"):
             answers.clear()
             asked.clear()
@@ -118633,9 +118698,93 @@ def check_a_logo_read_stops_at_the_first_refusal() -> int:
             answers[site + "/b.png"] = png
             answers[where] = ats.RefusalsUnread("logo_log.json is not JSON (selftest)")
             got, exc = _cfr_raised(lambda: fl.fetch_one(("acme", site, "Acme", False)))
-            if not isinstance(exc, ats.RefusalsUnread) or asked[-1].rstrip("/") != where:
+            entry = fl.log_entry(got, site, "2026-12-27") if isinstance(got, dict) else {}
+            if exc is not None or entry.get("note") != "crashed: RefusalsUnread" \
+                    or asked[-1].rstrip("/") != where or held(entry) or fl.refused_logged(entry):
                 errors += fail(f"records that would not read at {where} were taken for a refusal, or more was "
                                f"asked after them: raised {exc!r}, returned {got}, asked {asked}")
+        # A CRASH KEEPS THE REFUSALS MET BEFORE IT (review round 16): a page naming an address urllib
+        # cannot read (http://[x/...) raised ValueError out of the read, after a CDN's manifest had
+        # answered 403, and main()'s safe() then logged "crashed: ValueError" with no host held - so
+        # --retry asked the site again. The address is skipped; and an error nobody expected is
+        # fetch_one's own result, "crashed: <Type>", the refusals it met kept
+        odd = page.replace("</head>", '<link rel="manifest" href="https://cdn.acme-assets.net/m.json"></head>') \
+            .replace("<body>", '<body><img src="http://[x/acme-logo.png" alt="Acme">')
+        keep_markup = fl.markup_logos
+
+        def boom(*_a, **_k):
+            raise ValueError("selftest: an error nobody expected")
+        try:
+            for what, crash in (("a page naming an address urllib cannot read", None),
+                                ("an error nobody expected", boom)):
+                answers.clear()
+                asked.clear()
+                answers[site] = odd
+                answers["https://cdn.acme-assets.net/m.json"] = (403, "no")
+                fl.markup_logos = crash or keep_markup
+                got, exc = _cfr_raised(lambda: fl.fetch_one(("acme", site, "Acme", False)))
+                entry = fl.log_entry(got, site, "2026-12-27") if isinstance(got, dict) else {}
+                crashed = str(entry.get("note") or "").startswith("crashed")
+                if exc is not None or held(entry) != {"cdn.acme-assets.net"} or not fl.refused_logged(entry) \
+                        or crashed != (crash is not None) \
+                        or (crash is not None and entry.get("note") != "crashed: ValueError"):
+                    errors += fail(f"after a CDN's 403, {what} left the read {entry} (raised {exc!r}); the board's "
+                                   f"records hold {sorted(held(entry))}: the address is skipped, and an error is the "
+                                   f"read's own \"crashed: <Type>\" with the host that refused kept")
+        finally:
+            fl.markup_logos = keep_markup
+        # A REFUSAL IS THE ANSWERING HOST'S, AND ONLY A REFUSAL IS ONE (review round 16), read through
+        # robots.py itself (_CfrNet: its _ask, its redirects): a robots.txt that redirects to a host
+        # whose robots.txt answers 403 is that host's refusal - the entry and the board's records name
+        # it, never the host that only redirected, the site included (rr1, rr2); and a robots.txt that
+        # asks crawlers not to read an icon, or answers a 503, at a CDN or at the site, refused nothing:
+        # the note is what the read found, which --retry may ask again, and no host is held (b3-b5, b8)
+        ats.follow = real[0]
+        big = b"\x89PNG\r\n\x1a\n" + b"\0" * (292 * 1024 - 8)
+        for n, links, routes, note_is, holds, retried in (
+                ("rr1", '<link rel="apple-touch-icon" href="https://cdn-rr1.{c}/a.png">',
+                 {"https://cdn-rr1.{c}/robots.txt": (301, "", {"Location": "https://img-rr1.{c}/robots.txt"}),
+                  "https://img-rr1.{c}/robots.txt": (403, "", {})},
+                 "refused at an icon on img-rr1.{c}: robots.txt answered HTTP 403", {"img-rr1.{c}"}, False),
+                ("rr2", '<link rel="apple-touch-icon" href="/a.png">',
+                 {"https://rr2.{c}/robots.txt": (301, "", {"Location": "https://img-rr2.{c}/robots.txt"}),
+                  "https://img-rr2.{c}/robots.txt": (403, "", {})},
+                 "refused: robots.txt on img-rr2.{c} answered HTTP 403", {"img-rr2.{c}"}, False),
+                ("b3", '<link rel="apple-touch-icon" href="https://cdn-b3.{c}/a.png">',
+                 {"https://cdn-b3.{c}/robots.txt": (200, "User-agent: *\nDisallow: /\n", {})},
+                 "no readable icon on the site", set(), True),
+                ("b4", '<link rel="apple-touch-icon" href="https://cdn-b4.{c}/a.png">',
+                 {"https://cdn-b4.{c}/robots.txt": (503, "", {})},
+                 "no readable icon on the site", set(), True),
+                ("b5", "", {"https://b5.{c}/robots.txt": (503, "", {})},
+                 "robots.txt on b5.{c} answered HTTP 503; kept out until it answers", set(), True),
+                ("b8", '<link rel="apple-touch-icon" href="/big-logo.png">'
+                       '<link rel="icon" href="https://cdn-b8.{c}/b.png">',
+                 {"https://b8.{c}/big-logo.png": (200, big, {"Content-Type": "image/png"}),
+                  "https://cdn-b8.{c}/robots.txt": (200, "User-agent: *\nDisallow: /\n", {})},
+                 "logo found but 292KB, over the 214KB cap", set(), True)):
+            home = f"https://{n}.{_CFR}/"
+            routes = {u.format(c=_CFR): (s, b.format(c=_CFR) if isinstance(b, str) else b,
+                                         {k: v.format(c=_CFR) for k, v in h.items()})
+                      for u, (s, b, h) in routes.items()}
+            routes.setdefault(home, (200, f"<html><head><title>{n}</title>{links.format(c=_CFR)}</head><body>"
+                                          f"{filler}</body></html>", {"Content-Type": "text/html"}))
+            note_is, holds = note_is.format(c=_CFR), {h.format(c=_CFR) for h in holds}
+            with _CfrNet(tmp / f"{n}.json", routes) as net:
+                got = fl.fetch_one((n, home, "Acme", False))
+                entry = fl.log_entry(got, home, "2026-12-27")
+                note = str(entry.get("note") or "")
+                if not note.startswith(note_is) or set(entry.get("refused") or {}) != holds \
+                        or held(entry) != holds or ats.refused_host(home) \
+                        or fl.due(n, {n: entry}, set(), set(), True, home) != retried:
+                    errors += fail(f"{n}: the logo read logged {entry} (the board's records hold "
+                                   f"{sorted(held(entry))}; sent {net.sent}): wanted the note {note_is!r}, the "
+                                   f"hosts {sorted(holds)} held - the one whose answer refused, never the site for "
+                                   f"a refusal it did not make - and --retry {'asking' if retried else 'never asking'} "
+                                   f"it again")
+                if n == "b5" and net.sent != [("GET", f"https://b5.{_CFR}/robots.txt")]:
+                    errors += fail(f"a site whose robots.txt answered a 503 was asked more than its robots.txt: "
+                                   f"{net.sent}")
         # and the source keeps the rule where it lives
         src = _code_only(ROOT / "scripts" / "fetch_logos.py")
         if "ats._answer_refuses(" not in src or "refused_host(" not in src:
@@ -144425,16 +144574,25 @@ def _workflow_reach(root: pathlib.Path) -> tuple[dict, list]:
     decorator may register it). A module used as a value, or asked with getattr by a name made at run
     time, is reached whole. A script named in any string ("x.py") is run, and code in a string that
     imports a module imports it. A workflow's own scripts are every scripts/x.py its YAML names and
-    every module it imports inline or runs with -m. The walk cannot follow exec, eval or compile, an
-    import or a sys.modules lookup by a name made at run time, a module loaded from its file, an
-    import of scripts/ as a package, a script name built at run time or a module run with python -m
-    from code: any of those in reached code is in `unseen`.
+    every module it imports inline or runs with -m. Since review round 16 (2026-12-28) these are
+    followed too: __import__, import_module and run_module by a constant name, called as an attribute or
+    by the name `from importlib import` or `from runpy import` bound; a module after -m (or in '-mx') in
+    a string or an argument list, run; __import__, import_module or run_module written in a string;
+    a string made of constants alone ('a' + 'b.py'), read as one; and sys.modules[<constant>] and a
+    module's __dict__[<constant>], the module and that one name (its __dict__ any other way, the module
+    whole). The walk cannot follow exec, eval or compile, an import, a run or a sys.modules lookup by a
+    name made at run time, a module loaded from its file, one of those loaders used as a value, an
+    import of scripts/ as a package, a script name built at run time (any part of 'x.py' made so), or a
+    module named at run time after -m in a list that runs a python (sys.executable, python3.12): any of
+    those in reached code is in `unseen`. A list that runs no python (git commit -m <message>) runs
+    nothing.
 
     TWO THINGS ARE LEFT OUT. The suite, selftest.py: a workflow runs it, and its readers run against
-    stubs, offline. And fetch_profiles.main's --probe-news branch: main reads sys.argv alone and no
-    workflow names --probe-news (the page check's YAML pin), and the branch is left out only while no
-    reached code but main holds those words and nothing reached but fetch_profiles' own __main__ block
-    names main (each failure is in `unseen`)."""
+    stubs, offline. And fetch_profiles.main's --probe-news branch: main reads sys.argv alone, no
+    workflow names --probe-news (the page check's YAML pin) and main's parser takes no abbreviation of
+    it (allow_abbrev=False, pinned there too), and the branch is left out only while no reached code
+    but main holds those words (a string of constants read as one) and nothing reached but
+    fetch_profiles' own __main__ block names main (each failure is in `unseen`)."""
     import ast
     files = {p.stem: p for p in (root / "scripts").glob("*.py")}
     files.pop("selftest", None)
@@ -144443,6 +144601,14 @@ def _workflow_reach(root: pathlib.Path) -> tuple[dict, list]:
     script = re.compile(r"\b([A-Za-z_]\w*)\.py\b")
     code = re.compile(r"\b(?:import|from)\s+([A-Za-z_]\w*)")
     made = re.compile(r"(?:%s|%\(\w+\)s|\{[^{}]*\})\.py\b")
+    # (review round 16) in a string: a module run with -m, or imported by a call written out in it
+    dash_m = re.compile(r"(?:^|[\s'\"=])-m\s*([A-Za-z_]\w*)")
+    by_call = re.compile(r"\b(?:__import__|import_module|run_module)\(\s*[rRbBuU]?['\"]([A-Za-z_]\w*)")
+    part = re.compile(r"[\w-]*\.py\b")            # the end of a script name, its start made at run time
+    # what importlib, runpy and imp call the loaders a module may be bound to by its own name
+    loaders = {"import_module", "run_module", "run_path", "spec_from_file_location", "SourceFileLoader",
+               "load_source"}
+    bound: dict = {}                              # {module: {local name: the loader it is}}
 
     def mod(m):
         if m not in parsed:
@@ -144452,6 +144618,7 @@ def _workflow_reach(root: pathlib.Path) -> tuple[dict, list]:
             frm: dict = {}
             star: list = []
             docs: set = set()
+            bound[m] = {}
             for n in t.body:
                 if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                     nodes[n.name] = [n]
@@ -144481,6 +144648,9 @@ def _workflow_reach(root: pathlib.Path) -> tuple[dict, list]:
                             star.append(top)
                         else:
                             frm.setdefault(a.asname or a.name, set()).add((top, a.name))
+                elif isinstance(n, ast.ImportFrom) and not n.level \
+                        and (n.module or "").split(".")[0] in ("importlib", "runpy", "imp"):
+                    bound[m].update((a.asname or a.name, a.name) for a in n.names if a.name in loaders)
                 if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.body \
                         and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant):
                     docs.add(id(n.body[0].value))
@@ -144512,12 +144682,13 @@ def _workflow_reach(root: pathlib.Path) -> tuple[dict, list]:
             n = n.value
         return (n.id, parts[::-1]) if isinstance(n, ast.Name) else (None, [])
 
-    def module_at(m, base, parts):
+    def module_at(m, base, parts, start=None):
         # the modules a dotted name stops being a module at, and the parts after; None if base is none
+        # (`start`: the modules the name's base is, where that is no name - sys.modules[...])
         alias = mod(m)[1]
-        if base not in alias:
+        if start is None and base not in alias:
             return None
-        cur, i = set(alias[base]), 0
+        cur, i = set(alias[base] if start is None else start), 0
         while i < len(parts):
             nxt = set().union(*(mod(c)[1].get(parts[i], set()) for c in cur))
             if not nxt:
@@ -144525,9 +144696,68 @@ def _workflow_reach(root: pathlib.Path) -> tuple[dict, list]:
             cur, i = nxt, i + 1
         return cur, parts[i:]
 
+    def held_module(m, n):
+        # the modules sys.modules[<constant>] is (review round 16: a constant key was passed by), set()
+        # for one not of scripts/, None for no such lookup or a key made at run time
+        if not (isinstance(n, ast.Subscript) and dotted(n.value) == ("sys", ["modules"])):
+            return None
+        if isinstance(n.slice, ast.Name) and n.slice.id == "__name__":
+            return {m}
+        if isinstance(n.slice, ast.Constant) and isinstance(n.slice.value, str):
+            top = n.slice.value.split(".")[0]
+            return {top} if top in files else set()
+        return None
+
+    def module_value(m, n):
+        # the modules the expression n is, exactly (a name, a dotted name, sys.modules[...]), else None
+        base, parts = (n.id, []) if isinstance(n, ast.Name) else dotted(n)
+        if base:
+            hit = module_at(m, base, parts)
+            return hit[0] if hit is not None and not hit[1] else None
+        inner, parts = n, []
+        while isinstance(inner, ast.Attribute):
+            parts.append(inner.attr)
+            inner = inner.value
+        start = held_module(m, inner)
+        if not start:
+            return None
+        hit = module_at(m, None, parts[::-1], start)
+        return hit[0] if not hit[1] else None
+
+    def folded(n):
+        # a string made of constants alone ('a' + 'b', f'a{"b"}'), else None (review round 16)
+        if isinstance(n, ast.Constant):
+            return n.value if isinstance(n.value, str) else None
+        if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Add):
+            a, b = folded(n.left), folded(n.right)
+            return a + b if a is not None and b is not None else None
+        if isinstance(n, ast.JoinedStr):
+            vs = [folded(v.value) if isinstance(v, ast.FormattedValue) and v.conversion == -1
+                  and not v.format_spec else folded(v) for v in n.values]
+            return "".join(vs) if all(v is not None for v in vs) else None
+        return None
+
     def refs(m, k, watch):
         nodes, alias, frm, star, docs = mod(m)
+        loads = bound.get(m, {})
         out: set = set()
+
+        def text(s):
+            # what a string the code reached says: a script it names is run, code in it imports a module
+            # (and, review round 16, a module after -m is run, one a call written in it imports)
+            for x in script.findall(s):
+                if x in files:
+                    out.update((t, f"{m}.{k} names {x}.py") for t in ((x, "<module>"), (x, "<main>")))
+            for x in dash_m.findall(s):
+                if x in files:
+                    out.update((t, f"{m}.{k} runs {x} with -m") for t in ((x, "<module>"), (x, "<main>")))
+            for x in code.findall(s) + by_call.findall(s):
+                if x in files:
+                    out.update((t, f"{m}.{k} holds code that imports {x}") for t in whole(x))
+            if made.search(s):
+                unseen.append(f"{m}.{k} builds a script name at run time")
+            if "--probe-news" in s and (m, k) != ("fetch_profiles", "main"):
+                watch.append(f"{m}.{k} holds the words --probe-news")
 
         def walk(n):
             if (m, k) == ("fetch_profiles", "main") and isinstance(n, ast.If) \
@@ -144536,24 +144766,48 @@ def _workflow_reach(root: pathlib.Path) -> tuple[dict, list]:
                 for x in n.orelse:
                     walk(x)
                 return
+            # a module's __dict__ read by a constant key is that name of it, by any other key the module
+            # whole (review round 16)
+            if isinstance(n, ast.Subscript) and isinstance(n.value, ast.Attribute) and n.value.attr == "__dict__":
+                held = module_value(m, n.value.value)
+                if held is not None:
+                    key = n.slice.value if isinstance(n.slice, ast.Constant) and isinstance(n.slice.value, str) \
+                        else None
+                    for x in held:
+                        out.add(((x, "<module>"), ""))
+                        out.update((t, f"{m}.{k} reads {x}.__dict__")
+                                   for t in (name_in(x, key) if key is not None else whole(x)))
+                    if key is None:
+                        walk(n.slice)
+                    return
             if isinstance(n, ast.Attribute):
                 base, parts = dotted(n)
                 hit = module_at(m, base, parts) if base else None
+                if hit is None and not base:
+                    # sys.modules['x'].name, a constant key (review round 16)
+                    inner, ps = n, []
+                    while isinstance(inner, ast.Attribute):
+                        ps.append(inner.attr)
+                        inner = inner.value
+                    start = held_module(m, inner)
+                    hit = module_at(m, None, ps[::-1], start) if start else None
                 if hit is not None:
                     for x in hit[0]:
                         out.add(((x, "<module>"), ""))
-                        out.update((t, "" if hit[1] else f"{m}.{k} uses the module {x} as a value")
-                                   for t in (name_in(x, hit[1][0]) if hit[1] else whole(x)))
+                        as_value = not hit[1] or hit[1][0] == "__dict__"
+                        out.update((t, f"{m}.{k} uses the module {x} as a value" if as_value else "")
+                                   for t in (whole(x) if as_value else name_in(x, hit[1][0])))
                     return
+                if n.attr in loaders:
+                    unseen.append(f"{m}.{k} uses .{n.attr} as a value")
             if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
                 f = n.func.id
                 if f == "getattr" and n.args:
-                    base, parts = (n.args[0].id, []) if isinstance(n.args[0], ast.Name) else dotted(n.args[0])
-                    hit = module_at(m, base, parts) if base else None
-                    if hit is not None and not hit[1]:
+                    held = module_value(m, n.args[0])
+                    if held is not None:
                         named = len(n.args) > 1 and isinstance(n.args[1], ast.Constant) \
                             and isinstance(n.args[1].value, str)
-                        for x in hit[0]:
+                        for x in held:
                             out.update((t, f"{m}.{k} asks getattr of {x}")
                                        for t in (name_in(x, n.args[1].value) if named else whole(x)))
                         for a in n.args[1:]:
@@ -144563,32 +144817,75 @@ def _workflow_reach(root: pathlib.Path) -> tuple[dict, list]:
                     unseen.append(f"{m}.{k} calls {f}()")
                 if f in ("globals", "vars"):
                     out.update((t, f"{m}.{k} reads {f}()") for t in whole(m))
-            if isinstance(n, ast.Call) and (isinstance(n.func, ast.Name) and n.func.id == "__import__"
-                                            or isinstance(n.func, ast.Attribute) and n.func.attr == "import_module"):
-                if n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
-                    if n.args[0].value.split(".")[0] in files:
-                        out.update((t, f"{m}.{k} imports it by name") for t in whole(n.args[0].value.split(".")[0]))
-                else:
-                    unseen.append(f"{m}.{k} imports a module named at run time")
+            # AN IMPORT OR A RUN BY A MODULE'S NAME: __import__, importlib's import_module and runpy's
+            # run_module, called as an attribute or (review round 16) by the name `from importlib import`
+            # or `from runpy import` bound it to; a module loaded from its file is not followed
+            if isinstance(n, ast.Call):
+                fn = n.func.attr if isinstance(n.func, ast.Attribute) else (
+                    loads.get(n.func.id) or ("__import__" if n.func.id == "__import__" else None)
+                    if isinstance(n.func, ast.Name) else None)
+                if fn == "__import__" or fn in loaders:
+                    arg = n.args[0] if n.args else next(
+                        (kw.value for kw in n.keywords if kw.arg in ("name", "mod_name")), None)
+                    named = arg.value.split(".")[0] if isinstance(arg, ast.Constant) \
+                        and isinstance(arg.value, str) else None
+                    if fn in ("__import__", "import_module"):
+                        if named is None:
+                            unseen.append(f"{m}.{k} imports a module named at run time")
+                        elif named in files:
+                            out.update((t, f"{m}.{k} imports it by name") for t in whole(named))
+                    elif fn == "run_module":
+                        if named is None:
+                            unseen.append(f"{m}.{k} runs a module named at run time (run_module)")
+                        elif named in files:
+                            out.update((t, f"{m}.{k} runs it (run_module)")
+                                       for t in ((named, "<module>"), (named, "<main>")))
+                    else:
+                        unseen.append(f"{m}.{k} loads a module from its file ({fn})")
+                    for a in [*n.args, *(kw.value for kw in n.keywords)]:
+                        walk(a)
+                    if isinstance(n.func, ast.Attribute):
+                        walk(n.func.value)
+                    return
             if isinstance(n, ast.Subscript) and dotted(n.value) == ("sys", ["modules"]):
-                if isinstance(n.slice, ast.Name) and n.slice.id == "__name__":
-                    out.update((t, f"{m}.{k} reads sys.modules[__name__]") for t in whole(m))
-                elif not isinstance(n.slice, ast.Constant):
+                held = held_module(m, n)
+                if held is None:
                     unseen.append(f"{m}.{k} reads sys.modules by a name made at run time")
+                for x in held or ():
+                    out.update((t, f"{m}.{k} reads sys.modules[{x!r}]") for t in whole(x))
             if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "with_suffix" \
                     and n.args and isinstance(n.args[0], ast.Constant) and n.args[0].value == ".py" \
-                    or isinstance(n, ast.BinOp) and isinstance(n.right, ast.Constant) \
-                    and isinstance(n.right.value, str) and n.right.value.startswith(".py") \
-                    or isinstance(n, ast.JoinedStr) and any(
-                        isinstance(v, ast.Constant) and str(v.value).startswith(".py")
+                    or isinstance(n, ast.BinOp) and folded(n) is None and isinstance(n.right, ast.Constant) \
+                    and isinstance(n.right.value, str) \
+                    and (n.right.value.startswith(".py") or isinstance(n.op, ast.Add) and part.match(n.right.value)) \
+                    or isinstance(n, ast.JoinedStr) and folded(n) is None and any(
+                        isinstance(v, ast.Constant) and (str(v.value).startswith(".py") or part.match(str(v.value)))
                         and isinstance(w, ast.FormattedValue) for w, v in zip(n.values, n.values[1:])):
                 unseen.append(f"{m}.{k} builds a script name at run time")
-            if isinstance(n, (ast.List, ast.Tuple)) and any(
-                    isinstance(e, ast.Constant) and e.value == "-m" for e in n.elts) and any(
-                    dotted(e) == ("sys", ["executable"]) or isinstance(e, ast.Constant)
-                    and re.fullmatch(r"python3?", str(e.value)) for e in n.elts):
-                unseen.append(f"{m}.{k} runs a module with python -m")
+            # A MODULE RUN WITH -m in an argument list (review round 16): the constant after it, or with it
+            # ('-mx'), is run; one made at run time, where the list runs a python, is not followed. A list
+            # that is no python's (git commit -m <message>) runs nothing
+            seq = n.elts if isinstance(n, (ast.List, ast.Tuple)) else n.args if isinstance(n, ast.Call) else ()
+            if seq:
+                py = any(dotted(e) == ("sys", ["executable"]) or isinstance(e, ast.Constant)
+                         and isinstance(e.value, str)
+                         and re.fullmatch(r"(?:\S*[/\\])?python[\d.]*(?:\.exe)?", e.value)
+                         for e in seq)
+                for i, e in enumerate(seq):
+                    s = folded(e)
+                    run = None
+                    if s == "-m":
+                        run = folded(seq[i + 1]) if i + 1 < len(seq) else None
+                        if run is None and py:
+                            unseen.append(f"{m}.{k} runs a module named at run time with python -m")
+                    elif s and re.fullmatch(r"-m[A-Za-z_][\w.]*", s):
+                        run = s[2:]
+                    if run and re.fullmatch(r"[A-Za-z_][\w.]*", run) and run.split(".")[0] in files:
+                        x = run.split(".")[0]
+                        out.update((t, f"{m}.{k} runs {x} with -m") for t in ((x, "<module>"), (x, "<main>")))
             if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load):
+                if n.id in loads:
+                    unseen.append(f"{m}.{k} uses {loads[n.id]} as a value")
                 if n.id in nodes or n.id in frm:
                     out.update((t, "") for t in name_in(m, n.id))
                 elif n.id in alias:
@@ -144601,9 +144898,6 @@ def _workflow_reach(root: pathlib.Path) -> tuple[dict, list]:
             if isinstance(n, ast.Import) and any(a.name.split(".")[0] == "scripts" for a in n.names) \
                     or isinstance(n, ast.ImportFrom) and (n.level or (n.module or "").split(".")[0] == "scripts"):
                 unseen.append(f"{m}.{k} imports from scripts/ as a package")
-            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in (
-                    "spec_from_file_location", "run_path", "run_module", "SourceFileLoader", "load_source"):
-                unseen.append(f"{m}.{k} loads a module from its file ({n.func.attr})")
             if isinstance(n, ast.Import):
                 out.update(((a.name.split(".")[0], "<module>"), "import") for a in n.names
                            if a.name.split(".")[0] in files)
@@ -144613,16 +144907,12 @@ def _workflow_reach(root: pathlib.Path) -> tuple[dict, list]:
                 for a in n.names:
                     out.update((t, "import") for t in (whole(top) if a.name == "*" else name_in(top, a.name)))
             if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs:
-                for s in script.findall(n.value):
-                    if s in files:
-                        out.update((t, f"{m}.{k} names {s}.py") for t in ((s, "<module>"), (s, "<main>")))
-                for s in code.findall(n.value):
-                    if s in files:
-                        out.update((t, f"{m}.{k} holds code that imports {s}") for t in whole(s))
-                if made.search(n.value):
-                    unseen.append(f"{m}.{k} builds a script name at run time")
-                if "--probe-news" in n.value and (m, k) != ("fetch_profiles", "main"):
-                    watch.append(f"{m}.{k} holds the words --probe-news")
+                text(n.value)
+            if isinstance(n, (ast.BinOp, ast.JoinedStr)):
+                # (a string made of constants alone is read as one: 'scripts/redirect_' + 'sweep.py')
+                s = folded(n)
+                if s is not None:
+                    text(s)
             for c in ast.iter_child_nodes(n):
                 walk(c)
 
@@ -144636,7 +144926,8 @@ def _workflow_reach(root: pathlib.Path) -> tuple[dict, list]:
         for s in re.findall(r"\bscripts/([A-Za-z_]\w*)\.py\b", text):
             if s in files:
                 entries |= {(s, "<module>"), (s, "<main>")}
-        for s in re.findall(r"\b(?:import|from)\s+([A-Za-z_]\w*)|\bpython3?\s+-m\s+([A-Za-z_]\w*)", text):
+        for s in re.findall(r"\b(?:import|from)\s+([A-Za-z_]\w*)"
+                            r"|\bpython[\d.]*\s+(?:-[A-Za-z]+\s+)*-m\s*([A-Za-z_]\w*)", text):
             for x in s:
                 if x in files:
                     entries |= whole(x)
@@ -144758,6 +145049,12 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     fetch_profiles.same_site through links(), never "on the same site", and by
     the hand-run news_reader.py at most two on the website's host or its
     subdomains (news_reader.spot_check), news_reader.py run by no workflow.
+    Since review round 16 (2026-12-28) the walk follows each form its
+    docstring names, run here on a tree made for it (import_module and
+    run_module by their own names, -m and __import__ in strings and argument
+    lists, constant concatenations, sys.modules[...] and __dict__[...] by a
+    constant key), and fetch_profiles.main's and fetch_logos.main's parsers
+    refuse an abbreviation of --probe-news and --retry.
     What the code does is pinned beside this, in
     check_the_crawler_asks_robots_before_every_request and the checks the
     page's own comment names."""
@@ -145290,6 +145587,97 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
                 cur = reach[cur][0]
             errors += fail(f"a workflow can reach {node[0]}.{node[1]}, which /crawler says runs only when a person "
                            f"runs it: {'; '.join(trail) or 'a workflow runs it'}")
+    # THE WALK FOLLOWS THE FORMS IT CLAIMS (review round 16: import_module and run_module called by their own
+    # names, -m in a string or an argument list, __import__ in code in a string, a concatenation of constants,
+    # and sys.modules[...] and a module's __dict__[...] by a constant key were each passed by), on a tree made
+    # here: a workflow's script holding each form reaches the module, or the one name, it names (`exact`: no
+    # other name of it), or a form it cannot follow is in `unseen`; and a list that is no python's (git commit
+    # -m <message>) reaches nothing and is no gap
+    walk_root = pathlib.Path(tempfile.mkdtemp(prefix="reach-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        (walk_root / ".github" / "workflows").mkdir(parents=True)
+        (walk_root / ".github" / "workflows" / "w.yml").write_text("    run: python scripts/entry.py\n")
+        (walk_root / "scripts").mkdir()
+        (walk_root / "scripts" / "target.py").write_text("def probe():\n    pass\n\n\ndef other():\n    pass\n")
+        mod_, probe_ = ("target", "<module>"), ("target", "probe")
+        for body, want, exact in (
+                ("from importlib import import_module\nimport_module('target')", mod_, False),
+                ("from importlib import import_module as im\nim('target')", mod_, False),
+                ("from runpy import run_module\nrun_module('target')", ("target", "<main>"), False),
+                ("subprocess.run('python3 -m target', shell=True)", ("target", "<main>"), False),
+                ("subprocess.run(['python3.12', '-m', 'target'])", ("target", "<main>"), False),
+                ("PY = sys.executable\nsubprocess.run([PY, '-m', 'target'])", ("target", "<main>"), False),
+                ("subprocess.run([sys.executable, '-mtarget'])", ("target", "<main>"), False),
+                ("subprocess.run([sys.executable, '-c', \"__import__('target').probe()\"])", probe_, False),
+                ("subprocess.run([sys.executable, 'scripts/tar' + 'get.py'])", ("target", "<main>"), False),
+                ("import target as t\nt.__dict__['probe']()", probe_, True),
+                ("import target as t\nt.__dict__.get('probe')()", probe_, False),
+                ("sys.modules['target'].probe()", probe_, True),
+                ("sys.modules['target'].__dict__['probe']()", probe_, True),
+                ("getattr(sys.modules['target'], 'probe')()", probe_, True),
+                ("from importlib import import_module\nimport_module(sys.argv[1])", None, False),
+                ("from runpy import run_module\nrun_module(sys.argv[1])", None, False),
+                ("from importlib import import_module\nload = import_module\nload(sys.argv[1])", None, False),
+                ("subprocess.run([sys.executable, '-m', sys.argv[1]])", None, False),
+                ("subprocess.run([sys.executable, 'scripts/' + sys.argv[1] + 'get.py'])", None, False),
+                ("subprocess.run([sys.executable, f'scripts/{sys.argv[1]}get.py'])", None, False),
+                ("subprocess.run(['git', 'commit', '-m', sys.argv[1]])", (), False)):
+            (walk_root / "scripts" / "entry.py").write_text(
+                "import subprocess\nimport sys\n\n\ndef main():\n" + "".join(f"    {ln}\n" for ln in body.split("\n"))
+                + "\n\nif __name__ == '__main__':\n    main()\n")
+            got, gaps = _workflow_reach(walk_root)
+            if want is None:
+                ok = bool(gaps)
+            elif want == ():
+                ok = not gaps and not any(x == "target" for x, _ in got)
+            else:
+                ok = not gaps and want in got and not (exact and ("target", "other") in got)
+            if not ok:
+                errors += fail(f"_workflow_reach on a workflow's script holding {body!r} reached "
+                               f"{sorted(n for n in got if n[0] == 'target')} with unseen {gaps}: wanted "
+                               f"{'a gap in unseen' if want is None else 'nothing and no gap' if want == () else want}"
+                               f"{' and no other name of it' if exact else ''}")
+    finally:
+        shutil.rmtree(walk_root, ignore_errors=True)
+    # A PERSON'S FLAG IS NEVER TAKEN FROM AN ABBREVIATION (review round 16: argparse took '--probe', '--pro' and
+    # '--p' for fetch_profiles' --probe-news, and '--ret' for fetch_logos' --retry, so a workflow could pass one
+    # the YAML pin above does not name): each main's own parser, caught at its parse_args so main runs no
+    # further, refuses them and takes the whole word
+    import argparse
+    import fetch_logos
+    import fetch_profiles
+
+    class _Parsed(Exception):
+        pass
+    caught: list = []
+    keep_parse, keep_argv = argparse.ArgumentParser.parse_args, sys.argv[:]
+    try:
+        argparse.ArgumentParser.parse_args = lambda self, *a, **k: (caught.append(self), (_ for _ in ()).throw(
+            _Parsed()))[1]
+        for main_, name in ((fetch_profiles.main, "fetch_profiles.py"), (fetch_logos.main, "fetch_logos.py")):
+            sys.argv = [name]
+            try:
+                main_()
+            except _Parsed:
+                pass
+    finally:
+        argparse.ArgumentParser.parse_args, sys.argv = keep_parse, keep_argv
+    for parser, (whole, dest, shorts) in zip(caught, (("--probe-news", "probe_news", ("--probe", "--pro", "--p")),
+                                                      ("--retry", "retry", ("--ret", "--re")))):
+        for flag in shorts:
+            with contextlib.redirect_stderr(io.StringIO()):
+                try:
+                    took = getattr(parser.parse_args([flag]), dest, None)
+                except SystemExit:
+                    took = "refused"
+            if took != "refused":
+                errors += fail(f"{parser.prog}'s parser took {flag!r} ({dest}={took!r}): build it with "
+                               f"allow_abbrev=False, so a person's {whole} is never passed by an abbreviation")
+        if getattr(parser.parse_args([whole]), dest, None) is not True:
+            errors += fail(f"{parser.prog}'s parser no longer takes {whole}")
+    if len(caught) != 2:
+        errors += fail(f"fetch_profiles.main and fetch_logos.main built {len(caught)} parser(s) before their "
+                       f"parse_args, not one each: the abbreviation pin reads nothing")
     for bad in (r"robots\.txt first", r"\bMac\b", r"owner's machine", r"another way round", r"solves challenges",
                 # (2026-12-26: an unrecognised challenge is drawn like a page; Crawl-delay is not read)
                 r"It never solves a challenge", r"longer where a site has asked for it",
