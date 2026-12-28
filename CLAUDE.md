@@ -1119,13 +1119,22 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     13's approved sentences let a sentence naming no tool revoke the rule:
     "If a script fails, that rule does not apply."); a link there (review
     round 15), to a file or a folder, or one of the three folders itself,
-    fails and is never followed, so commit the file itself; none holds a
+    fails and is never followed, so commit the file itself; so does a
+    `.claude`, or a `commands`, `skills` or `agents` folder in it, spelt in
+    another case (review round 16: `.claude/Commands/evil.md` is a folder of
+    its own on CI's case-sensitive checkout, never read, while the owner's
+    Mac puts it in `.claude/commands`); none holds a
     character but printable ASCII, tabs and line breaks and, above U+007F,
     the seven the check lists (the dashes U+2013 and U+2014, the curly
     quotes U+2018, U+2019, U+201C and U+201D, the ellipsis U+2026), so no
     zero-width space, U+2010 hyphen or blank-looking U+2800, and none is
-    named in anything but printable ASCII; README lists each command and
-    skill by its slash name standing alone. A board sweep's
+    named in anything but printable ASCII (a failure prints each other
+    character as \u{XXXX}, a slash name README does not list too); README
+    lists each command and skill by its slash name standing alone, and its
+    sentence on them is pinned (review round 16: "must be a file (not a
+    link)", "only en and em dashes, curly quotes and the ellipsis", "fails a
+    removed one, naming its entry", never round 14's "edited, added or
+    removed, printing the change"). A board sweep's
     machines run one at a time and each folds in the earlier machines'
     refusals before it reads (`--seed-job`), failing closed. /crawler states
     those 20 hours. After them a later GitHub job may ask once more the same

@@ -101327,8 +101327,22 @@ def _session_files(claude: pathlib.Path) -> dict:
     """{folder: {path below .claude/<folder>/: its text, None where it is not UTF-8, _LINK where it is a
     link}} for each of _SESSION_FOLDERS, every file the slash-command check reads (its docstring, WHAT IS
     READ). No link is followed: a linked folder is not gone down (the folder itself a link is keyed ""), a
-    linked file is not read, a link whose name starts with "." is kept too."""
-    out: dict = {}
+    linked file is not read, a link whose name starts with "." is kept too. And "miscased": [(an entry of
+    the checkout, or of .claude/, as it is spelt there, the name it stands for)] for each whose name
+    casefolds to .claude's, or to one of _SESSION_FOLDERS' in .claude/, but is not exactly it (review round
+    16: .claude/Commands/evil.md is a folder of its own on a case-sensitive checkout, CI's, and never read,
+    while a case-insensitive one, the owner's Mac, puts evil.md in .claude/commands)."""
+    out: dict = {"miscased": []}
+    for folder, names in ((claude.parent, (claude.name,)), (claude, _SESSION_FOLDERS)):
+        try:
+            there = sorted(os.listdir(folder))
+        except OSError:                         # (no such folder: nothing in it is spelt either way)
+            continue
+        for name in there:
+            right = [n for n in names if name.casefold() == n.casefold() and name != n]
+            if right:
+                at = "" if folder == claude.parent else claude.name + "/"
+                out["miscased"].append((at + name, at + right[0]))
     for kind in _SESSION_FOLDERS:
         top, found = claude / kind, {}
         if top.is_symlink():
@@ -101459,9 +101473,13 @@ def _judge_session_files(files: dict, record, readme: str) -> list:
         for key, lines in sorted(record[kind].items()):
             if not (isinstance(lines, list) and all(isinstance(x, str) for x in lines)
                     and lines == _approved_lines("\n".join(lines))):
-                out.append(f"scripts/approved_commands.json's entry for .claude/{kind}/{key} is not a file's "
-                           f"lines as the record keeps them (strings, none with a line break in it or a space "
-                           f"or a tab at its end, no empty one last), so no file can match it")
+                out.append(f"scripts/approved_commands.json's entry for .claude/{kind}/{_shown(key, True)} is not a "
+                           f"file's lines as the record keeps them (strings, none with a line break in it or a "
+                           f"space or a tab at its end, no empty one last), so no file can match it")
+    for spelt, right in files.get("miscased") or ():
+        out.append(f"{_shown(spelt, True)} is {right} spelt in another case: a case-sensitive checkout (CI's) "
+                   f"never reads what it holds, while a case-insensitive one (a Mac's) puts it in {right}, "
+                   f"where a session is offered it - name it {right}, or take it out")
     if not (any(k.lower().endswith(".md") for k in files.get("commands") or {})
             or any(k.lower().rsplit("/", 1)[-1] == "skill.md" for k in files.get("skills") or {})):
         out.append(".claude/commands/ and .claude/skills/ hold no command or skill: this check reads none")
@@ -101535,8 +101553,8 @@ def _judge_session_files(files: dict, record, readme: str) -> list:
                 given = re.search(r"^name:\s*['\"]?([\w.-]+)", fm.group(1), re.M) if fm else None
                 slashes = ({"/" + folders[-1]} if folders else set()) | ({"/" + given.group(1)} if given else set())
             if not any(re.search(r"(?<![\w./:-])" + re.escape(s) + r"(?![\w:-]|\.\w)", readme) for s in slashes):
-                out.append(f"README.md does not list {' or '.join(sorted(slashes)) or where} ({where}) by its "
-                           f"slash name standing alone")
+                out.append(f"README.md does not list {' or '.join(_shown(s, True) for s in sorted(slashes)) or where} "
+                           f"({where}) by its slash name standing alone")
     return out
 
 
@@ -101565,6 +101583,13 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     unread, so it is not called gone. Round 14's reading passed over a
     linked folder, so a command behind one was never judged, and read a
     linked file through its link, whose target need not be in the checkout.
+    A FOLDER SPELT IN ANOTHER CASE FAILS (review round 16): an entry of the
+    checkout whose name casefolds to .claude, or one of .claude/ whose name
+    casefolds to commands, skills or agents, but is not exactly it
+    (.Claude, .claude/Commands) - a folder of its own on a case-sensitive
+    checkout, CI's, so nothing in it was read, while a case-insensitive
+    one, the owner's Mac, puts what it holds in the real folder, where a
+    session is offered it.
     A command is a file below .claude/commands/ whose name ends in .md (any
     case), a skill a SKILL.md (any case) below .claude/skills/, an agent a
     .md file below .claude/agents/; any other file there (a page or a script
@@ -101609,8 +101634,9 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     \\u{XXXX}. Its name holds only printable ASCII (an approved, listed
     add\\u{2010}company.md, or a Cyrillic o in look.md, would put a second
     look-alike command in the menu), and a failure prints each other
-    character in a name as \\u{XXXX}. And it holds none of the phrases by
-    which round 9's commands sent a session to a site itself (fetch the
+    character in a name as \\u{XXXX} (review round 16: a slash name README
+    does not list, and a record's entry, too). And it holds none of the
+    phrases by which round 9's commands sent a session to a site itself (fetch the
     careers page, probe the matching ..., probe or confirm the public API,
     check the careers page source, its own site plus, search its html, open
     the careers page, curl https://). A command, a skill or an
@@ -101622,6 +101648,11 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     command by its file's name ("/founding" or "/research:founding" for
     research/founding.md), a skill by its folder's name or the name: its
     front matter gives. The check fails when it finds no command or skill.
+    And README.md's sentence about them says what this check does (review
+    round 16): it holds "must be a file (not a link)", "only en and em
+    dashes, curly quotes and the ellipsis" and "fails a removed one, naming
+    its entry", and not round 14's "edited, added or removed, printing the
+    change".
 
     THE WORDS only point a person at what to read, and pass nothing: the
     failure of a file that is not its approved text lists each of its
@@ -101669,7 +101700,12 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     over, while a linked folder (commands/more -> ../elsewhere), a linked
     file, a linked dotfile and .claude/agents/ as a link each fail as a
     link, nothing behind one read, no entry below a linked folder called
-    gone, and an entry whose file is gone still called gone."""
+    gone, and an entry whose file is gone still called gone; a tree holding
+    only .claude/Commands/x.md, or only .Claude/commands/x.md, fails as
+    spelt in another case on either kind of disk; and beside an approved
+    a\\x1bb.md and evil\\u202edm.md that README does not list, and a
+    record's malformed entry for a\\x1bb.md, no failure holds a character
+    but printable ASCII and the seven."""
     errors = 0
     # (the check tries itself first, on a fixture command of its own)
     look = ("---\ndescription: A fixture command that reads a careers page\n---\n\n"
@@ -101790,7 +101826,7 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
         want = {"commands": {"look.md": "x\n", "research/founding.md": "x\n", "Upper.MD": "x\n",
                              ".hidden.md": "x\n", "more": _LINK, "alias.md": _LINK, ".alias": _LINK},
                 "skills": {"greet/SKILL.md": "x\n", "greet/run.sh": "x\n", "greet/odd.md": None},
-                "agents": {"": _LINK}}
+                "agents": {"": _LINK}, "miscased": []}
         if got != want:
             errors += fail(f"this check reads {got!r} from a folder holding {want!r}, a .DS_Store and links, "
                            f"nothing behind them read")
@@ -101802,14 +101838,51 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
                       ".claude/commands/more"] or gone != [".claude/commands/gone.md"]):
             errors += fail(f"this check lets a link through, or calls a file behind a link gone, or a gone one "
                            f"not: links {links}, gone {gone}")
+    # (review round 16: a folder spelt in another case - .claude/Commands, .Claude - is a folder of its own on a
+    # case-sensitive checkout, CI's, so nothing in it was read, while a case-insensitive one, the owner's Mac,
+    # puts what it holds in the real folder; each fails as miscased on either kind of disk, a tree holding it
+    # alone)
+    for rel, spelt in ((".claude/Commands/x.md", (".claude/Commands", ".claude/commands")),
+                       (".Claude/commands/x.md", (".Claude", ".claude"))):
+        with tempfile.TemporaryDirectory() as tmp:
+            (pathlib.Path(tmp) / rel).parent.mkdir(parents=True)
+            (pathlib.Path(tmp) / rel).write_text("Use WebFetch on the careers page.\n")
+            got = _session_files(pathlib.Path(tmp) / ".claude")
+            said = _judge_session_files(got, {"_about": "", **{k: {} for k in _SESSION_FOLDERS}}, "")
+            if got.get("miscased") != [spelt] or not any(m.startswith(f"{spelt[0]} is {spelt[1]} spelt in another "
+                                                                      f"case") for m in said):
+                errors += fail(f"this check lets {rel} through as a folder spelt in another case: it read "
+                               f"{got.get('miscased')!r} and said {said!r:.300}")
+    # (review round 16: every name a failure prints is escaped - a slash name README does not list, and a
+    # record's entry, too - so no failure holds a character but printable ASCII and the seven)
+    odd = {"look.md": look, "a\x1bb.md": "Say hello.\n", "evil\u202edm.md": "Say hello.\n"}
+    said = judged(odd, odd) + _judge_session_files(
+        {"commands": {"look.md": look}, "skills": {}, "agents": {}},
+        {"_about": "", "commands": {"look.md": _approved_lines(look), "a\x1bb.md": ["x "]}, "skills": {},
+         "agents": {}}, readme)
+    raw = [m for m in said if not all(" " <= ch <= "~" or ch in _PLAIN_ABOVE_ASCII for ch in m)]
+    if raw or not any(m.startswith("README.md does not list /a\\u{001B}b ") for m in said) \
+            or not any("entry for .claude/commands/a\\u{001B}b.md is not" in m for m in said):
+        errors += fail(f"this check prints a name raw in a failure: {raw or said!r:.300}")
     # (the files themselves)
     try:
         record = json.loads(APPROVED_COMMANDS.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         return errors + fail(f"scripts/approved_commands.json will not read ({exc}), so no command can be "
                              f"judged approved")
-    for msg in _judge_session_files(_session_files(ROOT / ".claude"), record, (ROOT / "README.md").read_text()):
+    readme_md = (ROOT / "README.md").read_text()
+    for msg in _judge_session_files(_session_files(ROOT / ".claude"), record, readme_md):
         errors += fail(msg)
+    # (review round 16: and README's sentence about them says what this check does - round 14's "edited, added
+    # or removed, printing the change" passed, and so did a sentence letting a command be a link)
+    flat = " ".join(readme_md.split())
+    lost = [need for need in ("must be a file (not a link)", "only en and em dashes, curly quotes and the ellipsis",
+                              "fails a removed one, naming its entry") if need not in flat]
+    if lost or "edited, added or removed, printing the change" in flat:
+        errors += fail(f"README.md's sentence on the slash commands no longer says what this check does: it lacks "
+                       f"{lost}" + (", and says a removed command fails printing the change, as round 14's did "
+                                    "(it fails naming its entry, with no diff)"
+                                    if "edited, added or removed, printing the change" in flat else ""))
     return errors
 
 
