@@ -46887,6 +46887,14 @@ def check_profile_fetch_stays_first_party() -> int:
     the first pass fetched both - a wasted request at their expense, and the
     same words stored twice, which would later read as two sources for one
     claim.
+
+    AND EVERY HOP OF AN ARTICLE (review round 16, 2026-12-27; the owner's
+    rule: news from the company's own domain, a wire's releases only with his
+    OK). A newsroom's release that 301'd to www.prnewswire.com was asked there
+    and the wire's text filed under the newsroom's address, in visit's hop,
+    in revisit_news (news.yml) and in news_reader.spot_check. On a fake web
+    (_article_redirects_stay), a redirect off the hosts each reads articles
+    on is asked nothing, robots.txt included, and the article is skipped.
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     import fetch_profiles as fp
@@ -46922,7 +46930,115 @@ def check_profile_fetch_stays_first_party() -> int:
     for scheme_bad in got:
         if scheme_bad.lower().startswith(("mailto:", "javascript:")):
             errors += fail(f"fetch_profiles returned {scheme_bad!r} as a page")
+    # (review round 16: and every hop of an article read stays on those hosts)
+    for why in _article_redirects_stay():
+        errors += fail(why)
     return errors
+
+
+# THE ARTICLE READERS' REDIRECTS (review round 16, 2026-12-27): a fixture company whose newsroom, on news.,
+# links four releases - one that 301s to a wire's host, one read where it is, one that 301s to the domain the
+# newsroom is a subdomain of, one that 301s to a sibling subdomain of the website.
+_AR_HOME = "https://www.hop-acme-fixture.com/"
+_AR_ROOM = "https://news.hop-acme-fixture.com/press"
+_AR_WIRE = "https://www.hop-wire-fixture.com/news-releases/acme-opens-office-301.html"
+_AR_PARENT = "https://hop-acme-fixture.com/press/acme-moves-home"
+_AR_SISTER = "https://press.hop-acme-fixture.com/acme-sister-story"
+
+
+def _article_redirects_stay() -> list:
+    """Each way an article reader asks, or reads, off the hosts /crawler says articles are read on, one message
+    each: fetch_profiles.visit's hop, the probe's (hop_articles with a report) and revisit_news - every hop on
+    the hosts fetch_profiles.same_site keeps for the newsroom's address (newsroom_hop): its host less www., its
+    subdomains and the domain it is a subdomain of - and news_reader.spot_check - every hop on the website's
+    host or its subdomains. A redirect off them is asked nothing, its robots.txt included, and the article is
+    skipped: kept unread (fetch_profiles.OFF_NEWSROOM, news_reader.SPOT_OFF_SITE), none of the wire's words
+    stored, no refusal noted, no stop, no failed fetch of the sweep's, no disagreement of the spot check's. A
+    redirect on them is read (the parent domain's; for the spot check a sibling subdomain of the website), so
+    the rule is no narrower than the page says. Inside _np_sandbox: the real grab, ats._page, ats.follow and
+    robots asking over a fake web, every request and robots.txt ask recorded, requests refusing to send."""
+    import fetch_profiles as fp
+    import news_reader
+    out: list = []
+
+    def page(title: str, body: str = "") -> str:
+        words = (f"{title}: Acme Transit Software builds dispatch and scheduling software for counties, cities "
+                 f"and transit agencies across the country. ") * 3
+        return f"<html><head><title>{title}</title></head><body><h1>{title}</h1><p>{words}</p>{body}</body></html>"
+    arts = [f"{_AR_ROOM}/{slug}" for slug in ("acme-opens-office", "acme-wins-contract", "acme-moves-home",
+                                              "acme-sister-story")]
+    web = {_AR_HOME: (200, page("Acme", f'<a href="{_AR_ROOM}">Press</a>')),
+           _AR_ROOM: (200, page("Press", "".join(f'<a href="{a}">A release</a>' for a in arts))),
+           arts[0]: (301, "", _AR_WIRE), _AR_WIRE: (200, page("WIRE-ONLY words")),
+           arts[1]: (200, page("OWN-STORY words")),
+           arts[2]: (301, "", _AR_PARENT), _AR_PARENT: (200, page("PARENT-STORY words")),
+           arts[3]: (301, "", _AR_SISTER), _AR_SISTER: (200, page("SISTER-STORY words"))}
+    off = {up.urlsplit(_AR_WIRE).hostname, up.urlsplit(_AR_SISTER).hostname}
+
+    def judged(who: str, st: dict, news: list, skipped: str) -> None:
+        sent = [u for u in st["asked"] if up.urlsplit(u).hostname in off]
+        if sent:
+            out.append(f"{who} asked {sent[:3]}: an article's redirect off the newsroom's site (a wire's host, a "
+                       f"sibling subdomain) must be asked nothing, robots.txt included")
+        if _AR_PARENT not in st["asked"]:
+            out.append(f"{who} did not read the release that redirects to the domain the newsroom is a subdomain "
+                       f"of, which /crawler says articles are read on")
+        said = " ".join(str(p.get("text") or "") + str(p.get("html") or "") for p in news)
+        if "WIRE-ONLY" in said or "SISTER-STORY" in said:
+            out.append(f"{who} stored a page it reached off the newsroom's site under the newsroom's address")
+        got = {p.get("url"): p for p in news}
+        if (got.get(arts[0]) or {}).get("unread") != skipped or "OWN-STORY" not in said:
+            out.append(f"{who} did not skip the release that redirects to a wire, unread {skipped!r}, and read on "
+                       f"({[(p.get('url'), p.get('unread')) for p in news]})")
+        for u in (arts[0], _AR_WIRE):
+            if fp.ats.refused_host(u) or fp.ats.hold_remaining(u):
+                out.append(f"{who} held {up.urlsplit(u).hostname} for a release that redirects off the newsroom's "
+                           f"site: a skip is no refusal")
+    with _np_sandbox() as st:
+        st["web"].update(web)
+        rec = fp.visit({"id": "hop-acme", "name": "Acme", "website": _AR_HOME})
+        judged("fetch_profiles.visit's hop", st, rec.get("news") or [], fp.OFF_NEWSROOM)
+    out += [f"fetch_profiles.visit's hop: {why}" for why in st["leaked"]]
+    with _np_sandbox() as st:
+        st["web"].update(web)
+        news, report = {"news": []}, {}
+        fp.hop_articles(news, _AR_ROOM, web[_AR_ROOM][1], may=lambda u: None, report=report)
+        judged("the probe's hop", st, news["news"], fp.OFF_NEWSROOM)
+        if report.get("stop"):
+            out.append(f"the probe's hop stopped at a release that redirects off the newsroom's site "
+                       f"({report['stop']!r}): a skip is no refusal")
+    out += [f"the probe's hop: {why}" for why in st["leaked"]]
+    with _np_sandbox() as st:
+        st["web"].update(web)
+        rec = fp.revisit_news({"id": "hop-acme", "name": "Acme", "website": _AR_HOME}, {},
+                              {"news": [{"url": _AR_ROOM, "sha": "old"}]})
+        judged("fetch_profiles.revisit_news", st, rec.get("news") or [], fp.OFF_NEWSROOM)
+        if rec.get("news_failed"):
+            out.append(f"fetch_profiles.revisit_news counts a skipped release as a failed fetch: "
+                       f"{rec['news_failed']}")
+    out += [f"fetch_profiles.revisit_news: {why}" for why in st["leaked"]]
+    keep_pause = news_reader.PAUSE
+    news_reader.PAUSE = 0
+    try:
+        with _np_sandbox() as st:
+            st["web"].update(web)
+            spot = news_reader.spot_check([{"url": arts[0], "date": "2026-12-01"},
+                                           {"url": arts[3], "date": "2026-12-01"}], {"website": _AR_HOME})
+            sent = [u for u in st["asked"] if up.urlsplit(u).hostname == up.urlsplit(_AR_WIRE).hostname]
+            first = spot[0] if spot else {}
+            if sent or _AR_SISTER not in st["asked"] or first.get("why") != news_reader.SPOT_OFF_SITE \
+                    or first.get("said") is not None or news_reader.spot_disagrees(spot):
+                out.append(f"news_reader.spot_check asked {sent[:3]} and recorded {spot!r:.300}: a redirect off the "
+                           f"website's host and its subdomains must be asked nothing and the article skipped "
+                           f"(why {news_reader.SPOT_OFF_SITE!r}, no disagreement), one to a subdomain of the "
+                           f"website read")
+            for u in (arts[0], _AR_WIRE):
+                if fp.ats.refused_host(u) or fp.ats.hold_remaining(u):
+                    out.append(f"news_reader.spot_check held {up.urlsplit(u).hostname} for a skip")
+        out += [f"news_reader.spot_check: {why}" for why in st["leaked"]]
+    finally:
+        news_reader.PAUSE = keep_pause
+    return out
 
 
 def check_rival_brief_never_cuts_the_roster() -> int:
@@ -101235,8 +101351,22 @@ def _session_files(claude: pathlib.Path) -> dict:
     """{folder: {path below .claude/<folder>/: its text, None where it is not UTF-8, _LINK where it is a
     link}} for each of _SESSION_FOLDERS, every file the slash-command check reads (its docstring, WHAT IS
     READ). No link is followed: a linked folder is not gone down (the folder itself a link is keyed ""), a
-    linked file is not read, a link whose name starts with "." is kept too."""
-    out: dict = {}
+    linked file is not read, a link whose name starts with "." is kept too. And "miscased": [(an entry of
+    the checkout, or of .claude/, as it is spelt there, the name it stands for)] for each whose name
+    casefolds to .claude's, or to one of _SESSION_FOLDERS' in .claude/, but is not exactly it (review round
+    16: .claude/Commands/evil.md is a folder of its own on a case-sensitive checkout, CI's, and never read,
+    while a case-insensitive one, the owner's Mac, puts evil.md in .claude/commands)."""
+    out: dict = {"miscased": []}
+    for folder, names in ((claude.parent, (claude.name,)), (claude, _SESSION_FOLDERS)):
+        try:
+            there = sorted(os.listdir(folder))
+        except OSError:                         # (no such folder: nothing in it is spelt either way)
+            continue
+        for name in there:
+            right = [n for n in names if name.casefold() == n.casefold() and name != n]
+            if right:
+                at = "" if folder == claude.parent else claude.name + "/"
+                out["miscased"].append((at + name, at + right[0]))
     for kind in _SESSION_FOLDERS:
         top, found = claude / kind, {}
         if top.is_symlink():
@@ -101367,9 +101497,13 @@ def _judge_session_files(files: dict, record, readme: str) -> list:
         for key, lines in sorted(record[kind].items()):
             if not (isinstance(lines, list) and all(isinstance(x, str) for x in lines)
                     and lines == _approved_lines("\n".join(lines))):
-                out.append(f"scripts/approved_commands.json's entry for .claude/{kind}/{key} is not a file's "
-                           f"lines as the record keeps them (strings, none with a line break in it or a space "
-                           f"or a tab at its end, no empty one last), so no file can match it")
+                out.append(f"scripts/approved_commands.json's entry for .claude/{kind}/{_shown(key, True)} is not a "
+                           f"file's lines as the record keeps them (strings, none with a line break in it or a "
+                           f"space or a tab at its end, no empty one last), so no file can match it")
+    for spelt, right in files.get("miscased") or ():
+        out.append(f"{_shown(spelt, True)} is {right} spelt in another case: a case-sensitive checkout (CI's) "
+                   f"never reads what it holds, while a case-insensitive one (a Mac's) puts it in {right}, "
+                   f"where a session is offered it - name it {right}, or take it out")
     if not (any(k.lower().endswith(".md") for k in files.get("commands") or {})
             or any(k.lower().rsplit("/", 1)[-1] == "skill.md" for k in files.get("skills") or {})):
         out.append(".claude/commands/ and .claude/skills/ hold no command or skill: this check reads none")
@@ -101443,8 +101577,8 @@ def _judge_session_files(files: dict, record, readme: str) -> list:
                 given = re.search(r"^name:\s*['\"]?([\w.-]+)", fm.group(1), re.M) if fm else None
                 slashes = ({"/" + folders[-1]} if folders else set()) | ({"/" + given.group(1)} if given else set())
             if not any(re.search(r"(?<![\w./:-])" + re.escape(s) + r"(?![\w:-]|\.\w)", readme) for s in slashes):
-                out.append(f"README.md does not list {' or '.join(sorted(slashes)) or where} ({where}) by its "
-                           f"slash name standing alone")
+                out.append(f"README.md does not list {' or '.join(_shown(s, True) for s in sorted(slashes)) or where} "
+                           f"({where}) by its slash name standing alone")
     return out
 
 
@@ -101473,6 +101607,13 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     unread, so it is not called gone. Round 14's reading passed over a
     linked folder, so a command behind one was never judged, and read a
     linked file through its link, whose target need not be in the checkout.
+    A FOLDER SPELT IN ANOTHER CASE FAILS (review round 16): an entry of the
+    checkout whose name casefolds to .claude, or one of .claude/ whose name
+    casefolds to commands, skills or agents, but is not exactly it
+    (.Claude, .claude/Commands) - a folder of its own on a case-sensitive
+    checkout, CI's, so nothing in it was read, while a case-insensitive
+    one, the owner's Mac, puts what it holds in the real folder, where a
+    session is offered it.
     A command is a file below .claude/commands/ whose name ends in .md (any
     case), a skill a SKILL.md (any case) below .claude/skills/, an agent a
     .md file below .claude/agents/; any other file there (a page or a script
@@ -101517,8 +101658,9 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     \\u{XXXX}. Its name holds only printable ASCII (an approved, listed
     add\\u{2010}company.md, or a Cyrillic o in look.md, would put a second
     look-alike command in the menu), and a failure prints each other
-    character in a name as \\u{XXXX}. And it holds none of the phrases by
-    which round 9's commands sent a session to a site itself (fetch the
+    character in a name as \\u{XXXX} (review round 16: a slash name README
+    does not list, and a record's entry, too). And it holds none of the
+    phrases by which round 9's commands sent a session to a site itself (fetch the
     careers page, probe the matching ..., probe or confirm the public API,
     check the careers page source, its own site plus, search its html, open
     the careers page, curl https://). A command, a skill or an
@@ -101530,6 +101672,11 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     command by its file's name ("/founding" or "/research:founding" for
     research/founding.md), a skill by its folder's name or the name: its
     front matter gives. The check fails when it finds no command or skill.
+    And README.md's sentence about them says what this check does (review
+    round 16): it holds "must be a file (not a link)", "only en and em
+    dashes, curly quotes and the ellipsis" and "fails a removed one, naming
+    its entry", and not round 14's "edited, added or removed, printing the
+    change".
 
     THE WORDS only point a person at what to read, and pass nothing: the
     failure of a file that is not its approved text lists each of its
@@ -101577,7 +101724,12 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
     over, while a linked folder (commands/more -> ../elsewhere), a linked
     file, a linked dotfile and .claude/agents/ as a link each fail as a
     link, nothing behind one read, no entry below a linked folder called
-    gone, and an entry whose file is gone still called gone."""
+    gone, and an entry whose file is gone still called gone; a tree holding
+    only .claude/Commands/x.md, or only .Claude/commands/x.md, fails as
+    spelt in another case on either kind of disk; and beside an approved
+    a\\x1bb.md and evil\\u202edm.md that README does not list, and a
+    record's malformed entry for a\\x1bb.md, no failure holds a character
+    but printable ASCII and the seven."""
     errors = 0
     # (the check tries itself first, on a fixture command of its own)
     look = ("---\ndescription: A fixture command that reads a careers page\n---\n\n"
@@ -101698,7 +101850,7 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
         want = {"commands": {"look.md": "x\n", "research/founding.md": "x\n", "Upper.MD": "x\n",
                              ".hidden.md": "x\n", "more": _LINK, "alias.md": _LINK, ".alias": _LINK},
                 "skills": {"greet/SKILL.md": "x\n", "greet/run.sh": "x\n", "greet/odd.md": None},
-                "agents": {"": _LINK}}
+                "agents": {"": _LINK}, "miscased": []}
         if got != want:
             errors += fail(f"this check reads {got!r} from a folder holding {want!r}, a .DS_Store and links, "
                            f"nothing behind them read")
@@ -101710,14 +101862,51 @@ def check_the_slash_commands_read_only_through_the_crawler() -> int:
                       ".claude/commands/more"] or gone != [".claude/commands/gone.md"]):
             errors += fail(f"this check lets a link through, or calls a file behind a link gone, or a gone one "
                            f"not: links {links}, gone {gone}")
+    # (review round 16: a folder spelt in another case - .claude/Commands, .Claude - is a folder of its own on a
+    # case-sensitive checkout, CI's, so nothing in it was read, while a case-insensitive one, the owner's Mac,
+    # puts what it holds in the real folder; each fails as miscased on either kind of disk, a tree holding it
+    # alone)
+    for rel, spelt in ((".claude/Commands/x.md", (".claude/Commands", ".claude/commands")),
+                       (".Claude/commands/x.md", (".Claude", ".claude"))):
+        with tempfile.TemporaryDirectory() as tmp:
+            (pathlib.Path(tmp) / rel).parent.mkdir(parents=True)
+            (pathlib.Path(tmp) / rel).write_text("Use WebFetch on the careers page.\n")
+            got = _session_files(pathlib.Path(tmp) / ".claude")
+            said = _judge_session_files(got, {"_about": "", **{k: {} for k in _SESSION_FOLDERS}}, "")
+            if got.get("miscased") != [spelt] or not any(m.startswith(f"{spelt[0]} is {spelt[1]} spelt in another "
+                                                                      f"case") for m in said):
+                errors += fail(f"this check lets {rel} through as a folder spelt in another case: it read "
+                               f"{got.get('miscased')!r} and said {said!r:.300}")
+    # (review round 16: every name a failure prints is escaped - a slash name README does not list, and a
+    # record's entry, too - so no failure holds a character but printable ASCII and the seven)
+    odd = {"look.md": look, "a\x1bb.md": "Say hello.\n", "evil\u202edm.md": "Say hello.\n"}
+    said = judged(odd, odd) + _judge_session_files(
+        {"commands": {"look.md": look}, "skills": {}, "agents": {}},
+        {"_about": "", "commands": {"look.md": _approved_lines(look), "a\x1bb.md": ["x "]}, "skills": {},
+         "agents": {}}, readme)
+    raw = [m for m in said if not all(" " <= ch <= "~" or ch in _PLAIN_ABOVE_ASCII for ch in m)]
+    if raw or not any(m.startswith("README.md does not list /a\\u{001B}b ") for m in said) \
+            or not any("entry for .claude/commands/a\\u{001B}b.md is not" in m for m in said):
+        errors += fail(f"this check prints a name raw in a failure: {raw or said!r:.300}")
     # (the files themselves)
     try:
         record = json.loads(APPROVED_COMMANDS.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         return errors + fail(f"scripts/approved_commands.json will not read ({exc}), so no command can be "
                              f"judged approved")
-    for msg in _judge_session_files(_session_files(ROOT / ".claude"), record, (ROOT / "README.md").read_text()):
+    readme_md = (ROOT / "README.md").read_text()
+    for msg in _judge_session_files(_session_files(ROOT / ".claude"), record, readme_md):
         errors += fail(msg)
+    # (review round 16: and README's sentence about them says what this check does - round 14's "edited, added
+    # or removed, printing the change" passed, and so did a sentence letting a command be a link)
+    flat = " ".join(readme_md.split())
+    lost = [need for need in ("must be a file (not a link)", "only en and em dashes, curly quotes and the ellipsis",
+                              "fails a removed one, naming its entry") if need not in flat]
+    if lost or "edited, added or removed, printing the change" in flat:
+        errors += fail(f"README.md's sentence on the slash commands no longer says what this check does: it lacks "
+                       f"{lost}" + (", and says a removed command fails printing the change, as round 14's did "
+                                    "(it fails naming its entry, with no diff)"
+                                    if "edited, added or removed, printing the change" in flat else ""))
     return errors
 
 
@@ -145048,7 +145237,11 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     www., its subdomains and the domain it is a subdomain of, which is
     fetch_profiles.same_site through links(), never "on the same site", and by
     the hand-run news_reader.py at most two on the website's host or its
-    subdomains (news_reader.spot_check), news_reader.py run by no workflow.
+    subdomains (news_reader.spot_check), news_reader.py run by no workflow;
+    since review round 16 each followed through its redirects only while they
+    stay on those hosts (fetch_profiles.newsroom_hop; spot_check's own rule),
+    one that leads off them asked nothing and not read
+    (_article_redirects_stay, on a fake web).
     Since review round 16 (2026-12-28) the walk follows each form its
     docstring names, run here on a tree made for it (import_module and
     run_module by their own names, -m and __import__ in strings and argument
@@ -145208,16 +145401,24 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             # and links() keeps fetch_profiles.same_site - the host less www., its subdomains and the domain it
             # is a subdomain of; and the newsroom reader a person runs, news_reader.py, opens up to two
             # articles on the website's host or its subdomains, a sibling of the newsroom's host included.
-            # Both pinned after this list)
+            # Both pinned after this list. Review round 16: an article's redirects were followed to any host,
+            # a wire's included, so the host list said where links point, not where articles are read; every
+            # hop is kept on those hosts now, the article skipped where one leads off them - pinned after this
+            # list too, on a fake web)
             ("Company newsrooms and press pages, the articles they link to on the newsroom's own host name "
              "(less a leading www.), its subdomains and the domain it is a subdomain of (from news.example.com, "
-             "articles on example.com too), and the news feeds they name; and, only when a person runs that "
-             "program by hand, up to two of the articles a company's newsroom links to on its website's host "
-             "name (less a leading www.) or its subdomains, to check the dates read off the newsroom",
+             "articles on example.com too), and the news feeds they name. An article is followed through its "
+             "redirects only while they stay on those hosts: one that redirects anywhere else, to a "
+             "press-release wire's site for one, is not followed there (nothing is sent to that site) and is "
+             "not read. And, only when a person runs that program by hand, up to two of the articles a "
+             "company's newsroom links to on its website's host name (less a leading www.) or its subdomains, "
+             "followed through their redirects only while they stay on those hosts, to check the dates read "
+             "off the newsroom",
              "fetch_profiles.visit (hop_articles) and revisit_news take articles through links(), which keeps "
-             "fetch_profiles.same_site: the host less www., its subdomains and the domain it is a subdomain of; "
-             "read_feeds; and news_reader.spot_check: news_reader.SPOT articles on the website's host or a "
-             "subdomain of it, a program no workflow runs"),
+             "fetch_profiles.same_site: the host less www., its subdomains and the domain it is a subdomain of, "
+             "and every hop of one through newsroom_hop; read_feeds; and news_reader.spot_check: "
+             "news_reader.SPOT articles on the website's host or a subdomain of it, at every hop too, a program "
+             "no workflow runs"),
             ("Conference and trade-show sites, and the sites of the associations that hold them",
              "the conference scrub, find_event_directories.py (a national body's chapter list, a chapter's site)"),
             ("Company websites, to learn what a company does and to find its careers page: its home page and some "
@@ -145531,6 +145732,13 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
         errors += fail(f"news_reader.spot_check no longer opens at most two kept articles, each on the website's host "
                        f"or a subdomain of it (SPOT {news_reader.SPOT}; it opened {first} and {opened}): re-word the "
                        f"newsroom sentence")
+    # (review round 16: and each of those readers follows an article's redirects only while they stay on its
+    # hosts - newsroom_hop in visit's hop, the probe's and revisit_news, the website's host or its subdomains in
+    # spot_check - a redirect off them asked nothing and the article skipped: the page's "followed through its
+    # redirects only while they stay on those hosts". On a fake web, the run check_profile_fetch_stays_first_party
+    # makes.)
+    for why in _article_redirects_stay():
+        errors += fail(f"/crawler's newsroom sentence is no longer true: {why}")
     # (the schedules the page and the README state: one cron each)
     flows = ROOT / ".github" / "workflows"
     cron = re.compile(r'^\s*-\s*cron:\s*["\']?([^"\'#\n]*?)["\']?\s*(?:#.*)?$', re.M)

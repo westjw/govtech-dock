@@ -317,15 +317,29 @@ def _pause() -> None:
         time.sleep(PAUSE)
 
 
+SPOT_OFF_SITE = "skipped: it redirects off the company's website"
+
+
 def spot_check(kept: list, company: dict) -> list:
-    """Open up to SPOT kept articles and record the date each states of itself."""
+    """Open up to SPOT kept articles and record the date each states of itself.
+
+    Each on the website's host less www. or a subdomain of it AT EVERY HOP
+    (review round 16, 2026-12-27: its redirects were followed to any host, a
+    wire's included): a hop off them is not asked at all, its robots.txt
+    included (ats.follow asks `may` first), and the article is skipped,
+    recorded with SPOT_OFF_SITE as why - no refusal, and no disagreement."""
     out = []
-    site = news._host(company.get("website") or "")
+    website = company.get("website") or ""
+    site = news._host(website)
+
+    def stay(u: str):
+        if not news.own_domain(u, website):
+            raise fp.OffSite(SPOT_OFF_SITE, refusal=False)
     for k in kept[:SPOT]:
         h = news._host(k["url"])
         if not site or not (h == site or h.endswith("." + site)):
             continue
-        g = fp.grab(k["url"], keep_html=True)
+        g = fp.grab(k["url"], keep_html=True, may=stay)
         _pause()
         if not g.get("html"):
             out.append({"url": k["url"], "said": None, "ours": k["date"],
