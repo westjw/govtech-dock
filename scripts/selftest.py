@@ -146081,7 +146081,10 @@ def check_a_challenge_is_never_read_as_content() -> int:
     otherwise or did not know - is refused where it is read, by a browser's
     route (render_fetch._looked_at: aborted, why said), and each of
     _CHARSET_TITLE_HONEST, the same labels over a title in the charset's own
-    script, is handed over. FAILS if a cf-mitigated 200 is parsed as content,
+    script, is handed over - and since review round 16's verifier an EUC-KR
+    "Just a moment" and E0 A0 81, which the Encoding Standard's decoder reads
+    as U+FFFD twice and Python's cp949 as U+FFFD and a letter, is a wall too.
+    FAILS if a cf-mitigated 200 is parsed as content,
     or one of those walls is handed over or one of those pages refused."""
     import ats
     import render_fetch as rf
@@ -146262,7 +146265,10 @@ def _charset_page(label: str, where: str, title: bytes) -> tuple:
 # any ASCII case - each page one an offline Chromium (151) titled "Just a
 # moment" and the mark that day, where a browser's route had handed it over -
 # and the same labels over a title in the charset's own script (NEC's circled
-# one among them), which Chromium titled so and the route hands over.
+# one among them), which Chromium titled so and the route hands over. (And
+# review round 16's verifier's EUC-KR "Just a moment" and E0 A0 81: MEASURED
+# 2026-12-28, an offline Chromium 151 titled it "Just a moment" and U+FFFD
+# twice; Python's cp949 reads U+FFFD and a letter, UTF-8 one letter.)
 _CHARSET_TITLE_WALLS = [
     (f"a page whose {'meta tag' if where == 'meta' else 'header'} names it {label}, titled 'Just a moment' and "
      f"{mark}", *_charset_page(label, where, b"Just a moment" + tail))
@@ -146271,7 +146277,8 @@ _CHARSET_TITLE_WALLS = [
                                      ("X-SJIS", "meta", b"\x81\x63", "an ellipsis"),
                                      ("windows-31j", "header", b"\x81\x63", "an ellipsis"),
                                      ("cn-big5", "meta", b"\xa1\x4b", "an ellipsis"),
-                                     ("x-gbk", "header", b"\xa8\x44", "U+2015"))]
+                                     ("x-gbk", "header", b"\xa8\x44", "U+2015"),
+                                     ("euc-kr", "meta", b"\xe0\xa0\x81", "E0 A0 81 (U+FFFD twice)"))]
 _CHARSET_TITLE_HONEST = [
     (f"a page whose {'meta tag' if where == 'meta' else 'header'} names it {label}, titled in its own script",
      *_charset_page(label, where, title.encode(codec)))
@@ -151599,6 +151606,33 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
     or '&#38;', used throughout the page or in an open title - end within
     half a second, best of two (they had taken 1.2 to 1.8 s).
 
+    AND SINCE REVIEW ROUND 16'S VERIFIER (2026-12-27; each wall below an
+    offline Chromium 151 titled a challenge's, MEASURED again 2026-12-28,
+    where the route had handed it over): a Shift_JIS "Just a moment" and
+    ellipsis under a header 'charset="shift\_jis"' (a quoted string's
+    backslash escape), 'charset=shift_jis; charset=utf-8' (the first of
+    two is Chromium's), a type that runs to '(' or a space ('text/html
+    (x)', 'text/html x', 'application/xhtml+xml(x)'), or a meta tag whose
+    charset comes after content="charset=utf-8", a quoted '>' or
+    content="a>b", or is written '&#115;hift_jis'; a page whose header is
+    'text/html (x)' titled "Just a moment..."; an XHTML title holding an
+    entity whose value is an element ('<' written &#60;); GB 18030's 81 35
+    F4 37 (U+E7C7) under gbk; an XHTML title ending in a reference to a C1
+    control (&#x9A;, &#154;, and "Checking your browser&#x83;x"); and
+    ISO-2022-JP's errors as the Standard's decoder reads them (the
+    verifier's pages (a) and (b)) and as Chromium's does, an unknown
+    escape the body's end cuts - each a wall at every door as every kind,
+    and an SVG document by a type that runs to a space or titled with a C1
+    reference, aborted. Ordinary ISO-2022-JP pages by header and by meta
+    tag, a Shift_JIS page under 'text/html (x); charset=shift_jis' and a
+    page of 65,000 bytes of tags naming four charsets, its title last, are
+    handed over, that last within half its budget; _first_title charges
+    ten units a '<', a tag and an attribute, _meta_labels ten a meta tag
+    and an attribute; GB 18030's 81 35 F4 37 and A8 BC read as U+E7C7 and
+    U+1E3F; and the verifier's body of 35 meta tags, the bytes 0x80 to 0xFF
+    and '<' (or '<1') to 64 KB ends within half a second, best of two (it
+    had taken 0.52 s).
+
     FAILS if a challenge is fulfilled or not said, its host is left
     unrefused or asked again, a script's or a JSON answer's body is read,
     pass_through_async looks on the event loop, a challenge title is not
@@ -151606,8 +151640,9 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
     handed over by any door as any kind of answer, a title the route's
     bytes cut in its text is refused, an honest page is not handed over (or
     a page of entities takes half its budget or more), a reading that must
-    run out does not, a long reference raises, a title's text or its '&'
-    are not charged, a crafted body takes half a second or more, or
+    run out does not, a long reference raises, a title's text, its '&', a
+    '<', a tag or an attribute are not charged, GB 18030's two characters
+    read otherwise, a crafted body takes half a second or more, or
     CHALLENGE_TITLE is slow over a padded title."""
     import asyncio
     import ats
@@ -151715,6 +151750,11 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
         s = (lead + "x" * (room - len(lead) - len(rest) - len(prefix)) + rest + title
              + "</title></head><body>" + "<p>Open roles.</p>" * 50 + "</body></html>")
         return b"\xff\xfe" + s.encode("utf-16-le") if utf16 else s.encode()
+    sj_page = b"<html><head><title>Just a moment\x81\x63</title></head><body><p>Checking.</p></body></html>"
+
+    def ending(headers: dict, body: bytes) -> tuple:
+        """The same page, its body ending inside its title."""
+        return headers, body[:body.index(b"</title>")]
     titled = [
         ("a title in capitals with an attribute and a character reference", html,
          doc("<TITLE id=t>Just a moment&hellip;</TITLE>").encode()),
@@ -151841,6 +151881,41 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
         ("an XHTML page titled by an entity whose '<' are decimal references of 5,000 digits, leading zeros", xhtml,
          xdoc("&t;", '<!DOCTYPE html [<!ENTITY t "&#' + "0" * 4998 + "60;title>Just a moment...&#" + "0" * 4998
               + '60;/title>">]>')),
+        # (review round 16's verifier, 2026-12-27, MEASURED again 2026-12-28: each page below an offline Chromium
+        # 151 titled a challenge's - "Just a moment" and an ellipsis, U+FFFD or a control - where the route had
+        # handed it over. The header as Chromium reads it - a quoted charset's backslash escape, the first of two
+        # charsets, a type that runs to '(' or a space - and every charset it or a meta tag names, the tag read
+        # as the tokenizer reads it; an entity whose value is an element; GB 18030's 81 35 F4 37, U+E7C7 (Python's
+        # U+1E3F, a letter); XML's references to C1 controls (HTML's table reads letters); and ISO-2022-JP as the
+        # Standard's decoder and as Chromium's read it, its errors and an escape the body's end cuts)
+        *[(f"a page whose header is {ctype!r}, titled 'Just a moment' and a Shift_JIS ellipsis",
+           {"content-type": ctype}, body) for ctype, body in (
+            ('text/html; charset="shift\\_jis"', sj_page), ("text/html; charset=shift_jis; charset=utf-8", sj_page),
+            ("text/html (x); charset=shift_jis", sj_page), ("text/html x; charset=shift_jis", sj_page),
+            ("application/xhtml+xml(x); charset=shift_jis",
+             b'<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>Just a moment\x81\x63'
+             b'</title></head><body/></html>'))],
+        ("a page whose header is 'text/html (x)', titled 'Just a moment...'", {"content-type": "text/html (x)"},
+         doc(f"<title>{jm}</title>").encode()),
+        *[(f"a page whose meta tag is {meta.decode()!r}, titled 'Just a moment' and a Shift_JIS ellipsis",
+           {"content-type": "text/html"}, sj_page.replace(b"<head>", b"<head>" + meta))
+          for meta in (b'<meta content="charset=utf-8" charset="shift_jis">', b'<meta name="a>b" charset="shift_jis">',
+                       b'<meta charset="&#115;hift_jis">', b'<meta content="a>b" charset="shift_jis">')],
+        ("an XHTML page whose challenge title holds an entity whose value is an element, '<' written &#60;", xhtml,
+         xdoc("<title>Just a moment&e;...</title>", '<!DOCTYPE html [<!ENTITY e "&#60;b/>">]>')),
+        ("a page whose meta tag names it gbk, titled 'Just a moment' and 81 35 F4 37 (U+E7C7)",
+         *_charset_page("gbk", "meta", b"Just a moment\x81\x35\xf4\x37")),
+        *[(f"an XHTML page titled {t!r} (a C1 control)", xhtml, xdoc(f"<title>{t}</title>"))
+          for t in ("Just a moment&#x9A;", "Just a moment&#154;", "Checking your browser&#x83;x")],
+        ("a page whose header names it iso-2022-jp, titled 'Checking your browser', ESC $ @, ESC ( B and 'x'",
+         *_charset_page("iso-2022-jp", "header", b"Checking your browser\x1b$@\x1b(Bx")),
+        ("a page whose meta tag names it iso-2022-jp, titled 'Just a moment', ESC $ B, '1', ESC ( B, DEL and '!'",
+         *_charset_page("iso-2022-jp", "meta", b"Just a moment\x1b$B1\x1b(B\x7f!")),
+        *[(f"a page whose {'meta tag' if where == 'meta' else where} names it iso-2022-jp, titled 'Just a moment', "
+           f"{said}, ESC ( I and ESC (, its body ending there (Chromium's U+FFFD and '(', the Standard's U+FFFD "
+           f"and a letter)", *ending(*_charset_page("iso-2022-jp", where, b"Just a moment" + tail)))
+          for where, said, tail in (("header", "ESC $ B and '!A' (U+FF5E)", b"\x1b$B!A\x1b(I\x1b("),
+                                    ("meta", "ESC, ESC $ B and '!A' (U+FF5E)", b"\x1b\x1b$B!A\x1b(I\x1b("))],
         # (and a title the route's bytes cut after a node in it: a bare '&' after the node stops Chromium's
         # parse with the title as it stood there, within those bytes or past them - and past them the bytes
         # are a page's with no '&', whose title is the whole, so they are refused too: the strict direction)
@@ -151978,6 +152053,25 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
                         {"content-type": "text/html; charset=ISO-8859-1"}, four),
                        ("an HTML page that names five charsets, five encodings (30,331 bytes)",
                         {"content-type": "text/html; charset=windows-1252"}, five)]
+    # (review round 16's verifier: ordinary ISO-2022-JP pages, by header and by meta tag, read as the Standard's
+    # decoder and as Chromium's read them; a Shift_JIS page whose header's type runs to '('; and a page of 65,000
+    # bytes of tags naming four charsets whose title comes last - each '<', tag and attribute a title reading
+    # passes charged since, about 40% of its budget: within half of it, below)
+    tagged = [("an HTML page of 65,000 bytes of tags naming four charsets, its title last",
+               {"content-type": "text/html; charset=windows-1252"},
+               padded('<!DOCTYPE html><html><head><meta charset="iso-8859-2"><meta charset="koi8-r">'
+                      '<meta charset="windows-1251"></head><body>\n',
+                      '<div class="row"><span class="c">Account Executive, Caf\u00e9</span><a href="/jobs/1">Apply</a>'
+                      '</div>\n', "<title>Careers at Acme</title></body></html>", 65000, "cp1252"))]
+    honest += tagged + [
+        ("an ordinary ISO-2022-JP page its header names", {"content-type": "text/html; charset=iso-2022-jp"},
+         (f"<html><head><title>{sjis}</title></head><body>" + "<p>\u52df\u96c6\u8981\u9805</p>" * 50
+          + "</body></html>").encode("iso2022_jp")),
+        ("a page whose meta tag names it iso-2022-jp, titled in its own script",
+         *_charset_page("iso-2022-jp", "meta", sjis.encode("iso2022_jp"))),
+        ("an ordinary Shift_JIS page whose header is 'text/html (x); charset=shift_jis'",
+         {"content-type": "text/html (x); charset=shift_jis"},
+         (f"<html><head><title>{sjis}</title></head><body><p>\u52df\u96c6</p></body></html>").encode("shift_jis"))]
     if [len(body) for _, _, body in dense] + [len(four), len(five)] != [65028] * 4 + [65150] * 2 + [30331] * 2 \
             or sum(body.count(b"&") - body.count(b"&#") for _, _, body in dense[4:5]) != 3495:
         errors += fail("fixture: the round-15 verifier's pages are not the sizes its evidence gives (65,028, "
@@ -151996,6 +152090,54 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
         errors += fail(f"render_fetch._title_text charged {before - w.left} units for a 3,000-character title of 500 "
                        f"'&': what it decodes (_unescape), each character and six units an '&', is not charged to "
                        f"the reading's budget")
+    # (review round 16's verifier, 2026-12-27: each '<' _first_title passed was charged one unit, its _find's, for
+    # about ten units' time - MEASURED 2026-12-28, a pass about ten, a tag's reading and each of its attributes
+    # about as much again, and a meta tag's attributes the same - so a body of '<' spent the budget in 0.52 s)
+    for text, least, what in (("<" * 1000, 10 * 1000, "1,000 '<'"),
+                              ("<a b>" * 1000, 30 * 1000, "1,000 tags of one attribute each")):
+        w = rf._Work(0)
+        before = w.left
+        rf._first_title(text, False, w)
+        if before - w.left < least:
+            errors += fail(f"render_fetch._first_title charged {before - w.left} units for {what}: ten a pass, ten a "
+                           f"tag and ten an attribute ({least:,} at least), or a body of them outruns its time")
+    w = rf._Work(0)
+    before = w.left
+    rf._meta_labels(b"<meta a b>" * 1000, w)
+    if before - w.left < 30 * 1000:
+        errors += fail(f"render_fetch._meta_labels charged {before - w.left} units for 1,000 meta tags of two "
+                       f"attributes each: ten a tag and ten an attribute (30,000 at least)")
+    # (and GB 18030's two characters Python reads the other way round, read as the Standard reads them: MEASURED
+    # 2026-12-28, Chromium read 81 35 F4 37 as U+E7C7 and A8 BC as U+1E3F under gbk, gb18030 and GB2312 alike)
+    got = rf._web_decoded(b"\x81\x35\xf4\x37\xa8\xbc", "gb18030", rf._Work(0))
+    if got != "\ue7c7\u1e3f":
+        errors += fail(f"render_fetch._web_decoded reads GB 18030's 81 35 F4 37 and A8 BC as {got!r}: U+E7C7 and "
+                       f"U+1E3F, as the Encoding Standard does")
+    # (and the header's own charset, the one its main reading uses, as Chromium reads it: MEASURED 2026-12-28 in an
+    # offline Chromium 151, a Shift_JIS page under each header was read as Shift_JIS, but for the one whose first
+    # charset is a name it does not know, and the other a text/plain answer, read as UTF-8)
+    for ctype, chromium in (('text/html; charset="shift\\_jis"', "shift_jis"),
+                            ('text/html; charset="shift_jis"; charset=utf-8', "shift_jis"),
+                            ("text/html; charset=bogus; charset=shift_jis", "bogus"),
+                            ("text/html; charset=; charset=shift_jis", "shift_jis"),
+                            ("text/html; charset=utf-8, text/html; charset=shift_jis", "shift_jis"),
+                            ("text/html; charset=shift_jis, TEXT/HTML; charset=", "shift_jis"),
+                            ("text/html; charset=shift_jis, text/plain; charset=utf-8", "utf-8"),
+                            ("text/html (x); charset=shift_jis", "shift_jis")):
+        if rf._markup_kind(ctype)[1].strip().lower() != chromium:
+            errors += fail(f"render_fetch._markup_kind reads the header {ctype!r} as charset "
+                           f"{rf._markup_kind(ctype)[1]!r}: Chromium's is {chromium!r}")
+    # (and ISO-2022-JP as the Standard's decoder reads it and as Chromium's does, each a view: MEASURED 2026-12-28,
+    # Chromium's TextDecoder read "x", ESC $ 0x82, ESC ( I and ESC ( as "x", U+FFFD, "$", U+FFFD and "(" - an
+    # error of a byte an unknown escape reads again not shown, and an unknown escape the end cuts its second
+    # byte as written - where the Standard's reads "x", U+FFFD, "$", U+FFFD, U+FFFD and U+FF68)
+    raw = b"x\x1b$\x82\x1b(I\x1b("
+    views = list(rf._views(raw, "iso-2022-jp", ["iso-2022-jp"], "html", rf._Work(0)))
+    for want, whose in (("x\ufffd$\ufffd\ufffd\uff68", "the Encoding Standard's decoder"),
+                        ("x\ufffd$\ufffd(", "Chromium's")):
+        if want not in views:
+            errors += fail(f"render_fetch._views does not read ISO-2022-JP's {raw!r} as {whose} does ({want!r}): "
+                           f"{views!r}")
     seeks, keep_find = [], rf._find
 
     def counted_find(text, what, i, work):
@@ -152052,7 +152194,7 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
     # run it out or come near: shares 100%, 100%, 85%, 80% and 100% of it at the time, 31 to 39% since)
     rf._Work = Counted
     try:
-        for what, headers, body in dense:
+        for what, headers, body in dense + tagged:
             del budgets[:]
             got, exc = _cfr_raised(lambda: rf.title_challenge_in(types.SimpleNamespace(status=200, headers=headers),
                                                                   body))
@@ -152082,6 +152224,36 @@ def check_the_route_never_hands_the_browser_a_challenge() -> int:
             errors += fail(f"render_fetch._looked_at took {took:.2f} s (best of two) over an entity of "
                            f"{value[:5]!r}... used throughout {where!r} ({got!r}, {exc!r}): within half a second, "
                            f"no challenge said")
+    # (review round 16's verifier: a body naming all 35 encodings by meta tags, the bytes 0x80 to 0xFF, then '<' to
+    # 65,536 bytes had spent the budget in 0.52 s, and with '<1' read in 0.38 s and been handed over; MEASURED
+    # 2026-12-28, each ends in about 60 ms now, out of its budget)
+    labels = [names.split()[0] for codec, names in rf._WEB_ENCODINGS if codec not in ("utf-16", "replacement")]
+    head = (b"<!DOCTYPE html><html><head>" + b"".join(f'<meta charset="{label}">'.encode() for label in labels)
+            + bytes(range(0x80, 0x100)))
+    if len(labels) != 35:
+        errors += fail(f"fixture: the 35-encoding body names {len(labels)} encodings")
+    for unit in (b"<", b"<1"):
+        crafted = head + unit * ((65536 - len(head)) // len(unit))
+        crafted += b"<" * (65536 - len(crafted))
+        took, got, exc = 9.0, None, None
+        for _ in range(2):                         # (best of two, as above)
+            began = time.perf_counter()
+            got, exc = _cfr_raised(lambda: rf._looked_at(True, types.SimpleNamespace(
+                status=200, headers={"content-type": "text/html"}), crafted))
+            took = min(took, time.perf_counter() - began)
+        if exc is not None or took >= 0.5 or got[0] or len(crafted) != 65536:
+            errors += fail(f"render_fetch._looked_at took {took:.2f} s (best of two) over 35 meta tags, 0x80 to 0xFF "
+                           f"and {unit.decode()!r} to {len(crafted):,} bytes ({got!r}, {exc!r}): within half a "
+                           f"second, no challenge said")
+    # (review round 16's verifier: an SVG document Chromium reads by a type that runs to a space, and an SVG
+    # title's reference to a C1 control - each titled "Just a moment..." and "Just a moment" and U+009A by an
+    # offline Chromium 151, MEASURED 2026-12-28)
+    for ctype, inside in (("image/svg+xml (x)", jm), ("image/svg+xml", "Just a moment&#x9A;")):
+        no, act = rf._looked_at(True, types.SimpleNamespace(status=200, headers={"content-type": ctype}),
+                                f'<svg xmlns="http://www.w3.org/2000/svg"><title>{inside}</title></svg>'.encode())
+        if "challenge" not in no or act[0] != "abort":
+            errors += fail(f"an SVG document whose header is {ctype!r}, titled {inside!r}, was {act[0]} ({no!r}): "
+                           f"Chromium titled it a challenge's")
     # (review round 15's verifier: a decimal reference of 4,300 digits or more - int()'s limit - had raised
     # ValueError out of html.unescape and _looked_at; it reads as U+FFFD wherever a reference is decoded)
     for big in ("&#" + "9" * 5000 + ";", "&#" + "0" * 4998 + "65;"):

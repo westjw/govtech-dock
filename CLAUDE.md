@@ -1036,7 +1036,15 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     labels and as its decoders read them, however many are named,
     `_WEB_ENCODINGS`, `_web_decoded`, an entity that is text alone added
     where it is used, each entity's references found once, each '&' a title
-    decodes charged, a long decimal reference read by its value) and again
+    decodes charged, a long decimal reference read by its value; round 16's
+    verifier, measured again 2026-12-28: the header's types and charset as
+    Chromium reads them, `_types_of`, `_header_charset`, every charset the
+    header or a meta tag names a view of its own, the tag read as the
+    tokenizer reads it, `_header_labels`, `_meta_labels`, ISO-2022-JP as the
+    Standard's decoder and as Chromium's read it, `_iso2022jp_decoded`, GB
+    18030's two swapped characters as the Standard's, an XML reference to a
+    C1 control as that control, and each '<', tag and attribute a reading
+    passes charged, `_LT_STEP`) and again
     on the top page once drawn,
     after its scripts ran (`challenged()`, `challenge_seen()`); a script,
     stylesheet, image, media or font answer is handed over as it came where

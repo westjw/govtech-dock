@@ -885,20 +885,161 @@ def _markup_kind(ctype) -> tuple:
     for text/html, a multipart page and a type the browser sniffs (none
     given), xml for XHTML, SVG and the other XML types, None for the rest.
     A header sent more than once (Playwright joins them with commas) counts
-    as markup if any of its types is (a browser takes the last good one)."""
-    kinds, charset = set(), ""
-    for one in str(ctype or "").split(","):
-        main, _, params = one.partition(";")
-        main = main.strip().translate(_ASCII_LOWER)
-        for part in params.split(";"):
-            name, _, value = part.partition("=")
-            if name.strip().translate(_ASCII_LOWER) == "charset":
-                charset = value.strip().strip("\"'").strip().translate(_ASCII_LOWER)
+    as markup if any of its types is (a browser takes the last good one),
+    each type read both ways _types_of reads it. The charset is the one
+    Chromium reads the body by (_header_charset)."""
+    kinds = set()
+    for main in _types_of(str(ctype or "")):
         if main in ("text/html", "multipart/x-mixed-replace") or main in _SNIFFED_TYPES:
             kinds.add("html")
         elif main in _XML_TYPES or main.endswith("+xml"):
             kinds.add("xml")
-    return ("html" if "html" in kinds else "xml" if kinds else None), charset
+    return ("html" if "html" in kinds else "xml" if kinds else None), _header_charset(str(ctype or ""))
+
+
+def _types_of(ctype: str) -> set:
+    """Every type a Content-Type header may give its answer, in ASCII lower
+    case, the strict direction: each comma-separated part's type as Chromium
+    reads it (to a space, a tab, ';' or '(': _mime_params, below - MEASURED
+    2026-12-28 in an offline Chromium 151, a challenge page whose header was
+    'text/html (x)', 'text/html x', 'text/html(' or 'application/xhtml+xml
+    (x)' was drawn as that type and titled "Just a moment...", and the route
+    had read it as no markup at all, so handed it over unread) and each as it
+    was read before (to the ';', stripped)."""
+    out = {one.partition(";")[0].strip().translate(_ASCII_LOWER) for one in ctype.split(",")}
+    for part in _content_type_parts(ctype):
+        kind = _mime_params(part)[0]
+        if kind is not None:
+            out.add(kind.translate(_ASCII_LOWER))
+    return out
+
+
+# THE HEADER'S CHARSET AS CHROMIUM READS IT (review round 16's verifier,
+# 2026-12-27: the charset was the last parameter of that name, its quotes
+# stripped, so a header 'text/html; charset="shift\_jis"' - a quoted string's
+# backslash escape - named no label, and one naming charset=shift_jis and then
+# charset=utf-8 was read as UTF-8; an offline Chromium read each page as
+# Shift_JIS and titled it "Just a moment" and an ellipsis, and the route had
+# handed both over). MEASURED that day and again 2026-12-28 in an offline
+# Chromium 151, a Shift_JIS title under 68 headers (each one's charset, and
+# its type, as the route now reads them): the header is cut at each comma
+# outside a quoted string; in each part the type runs to a space, a tab, ';'
+# or '(' ("text/html (x)" is text/html) and must hold a '/' (a part whose
+# type does not is passed over, a '/' later in it or not, and so is "*/*"),
+# and each parameter's name runs from past the ';' and any spaces to '=' or
+# ';' ("charset =x" names no charset), its value from past the '=' and any
+# spaces: a quoted string to its closing quote, each backslash taking the
+# character after it as written ('charset="sh\ift_jis"' is shift_jis), the
+# rest of it to the next ';' passed over, or else to the next ';', trailing
+# spaces and tabs dropped; an empty value is no parameter ("charset=;
+# charset=shift_jis" is Shift_JIS), an empty quoted string is one; the FIRST
+# charset parameter of a part is its charset ("charset=bogus;
+# charset=shift_jis" is no charset Chromium knows); and of the parts, a later
+# one with a charset gives the page its charset, one of another type without
+# one takes the charset away, and one of the same type (in any case) without
+# one leaves it ("...; charset=utf-8, text/html; charset=shift_jis" is
+# Shift_JIS, "...; charset=shift_jis, text/html" too). Single quotes are no
+# quotes to it.
+def _content_type_parts(ctype: str) -> list:
+    """A Content-Type header cut as Chromium cuts it (above): at each comma
+    outside a quoted string, each part stripped of spaces and tabs, empty ones
+    dropped."""
+    parts, start, quoted, escaped = [], 0, False, False
+    for i, c in enumerate(ctype):
+        if quoted:
+            if escaped:
+                escaped = False
+            elif c == "\\":
+                escaped = True
+            elif c == '"':
+                quoted = False
+        elif c == '"':
+            quoted = True
+        elif c == ",":
+            parts.append(ctype[start:i])
+            start = i + 1
+    parts.append(ctype[start:])
+    return [p.strip(" \t") for p in parts if p.strip(" \t")]
+
+
+def _mime_params(part: str) -> tuple:
+    """(type, [(name, value), ...]) of one part of a Content-Type header as
+    Chromium reads it (above) - type None where it holds no '/' - each value
+    stripped of spaces and tabs."""
+    n = len(part)
+    a = len(part) - len(part.lstrip(" \t"))
+    b = a
+    while b < n and part[b] not in " \t;(":
+        b += 1
+    slash = part.find("/")
+    kind = part[a:b] if 0 <= slash <= b else None
+    params, i = [], part.find(";", b)
+    while 0 <= i < n:
+        i += 1
+        while i < n and part[i] in " \t":
+            i += 1
+        start = i
+        while i < n and part[i] not in ";=":
+            i += 1
+        if i >= n or part[i] == ";":
+            continue
+        name = part[start:i]
+        i += 1
+        while i < n and part[i] in " \t":
+            i += 1
+        if i >= n or part[i] == ";":
+            continue
+        if part[i] != '"':
+            k = part.find(";", i)
+            k = n if k < 0 else k
+            params.append((name, part[i:k].rstrip(" \t")))
+            i = k
+            continue
+        i, value = i + 1, []
+        while i < n and part[i] != '"':
+            if part[i] == "\\" and i + 1 < n:
+                i += 1
+            value.append(part[i])
+            i += 1
+        params.append((name, "".join(value).strip(" \t")))
+        k = part.find(";", i)
+        i = n if k < 0 else k
+    return kind, params
+
+
+def _header_charset(ctype: str) -> str:
+    """The charset Chromium reads a body by, of its Content-Type (above), in
+    ASCII lower case, or ""."""
+    mime, charset, had = "", "", False
+    for part in _content_type_parts(ctype):
+        kind, params = _mime_params(part)
+        if kind is None or part == "*/*":
+            continue
+        got = next((v for k, v in params if k.translate(_ASCII_LOWER) == "charset"), None)
+        same = kind.translate(_ASCII_LOWER) == mime
+        mime = kind.translate(_ASCII_LOWER)
+        if (not same and had) or got is not None:
+            had, charset = True, (got or "").translate(_ASCII_LOWER)
+    return charset
+
+
+def _header_labels(ctype: str, work: "_Work") -> list:
+    """Every label a Content-Type header may name its body's charset by, for
+    the title's readings (_named_codecs) - the strict direction: each charset
+    parameter's value in every part as Chromium reads one (above), whatever
+    the part's type, a name padded with spaces counted too, and the same as
+    the header had been read before (each part to the next ';', its quotes and
+    spaces stripped) - charged to `work`, and _markup_kind's reading of the
+    same header for the title too."""
+    work.step(6 * len(ctype) + 1)                  # (each character passed in Python: twice here, four times there)
+    out = [v for part in _content_type_parts(ctype) for k, v in _mime_params(part)[1]
+           if k.strip(" \t").translate(_ASCII_LOWER) == "charset"]
+    for one in ctype.split(","):
+        for part in one.partition(";")[2].split(";"):
+            name, _, value = part.partition("=")
+            if name.strip().translate(_ASCII_LOWER) == "charset":
+                out.append(value.strip().strip("\"'").strip())
+    return out
 
 
 def _named(text: str, p: int, name: str) -> bool:
@@ -1042,6 +1183,14 @@ def _decimal_digits(digits: str) -> str:
 
 
 _REF_STEP = 6                                      # (_unescape: each '&' html.unescape passes, a call in Python)
+# (review round 16's verifier, 2026-12-27: _first_title's loop had charged a '<' it passed one unit, its
+# _find's, for about 0.34 us of Python - ten times what a unit stands for - so a 64 KB body naming every
+# charset, its bytes 0x80 to 0xFF and then '<' to its end, spent the whole budget in its 33 views in 0.52 s,
+# and with '<1' 0.38 s, handed over; MEASURED 2026-12-28 here, a pass of that loop costs about 0.4 us, and a
+# start or end tag's reading, each of its attributes and a comment's, about as much again: each is charged _LT_STEP,
+# and each pass of the other loops over markup or bytes one at a time in Python, _meta_labels' and
+# _iso2022jp_decoded's, the same)
+_LT_STEP = 10
 
 
 def _unescape(text: str, work: "_Work | None" = None) -> str:
@@ -1059,6 +1208,28 @@ def _unescape(text: str, work: "_Work | None" = None) -> str:
         return _html.unescape(text)
     except ValueError:
         return _html.unescape(_DECIMAL_REF.sub(lambda m: "&#" + _decimal_digits(m.group(1)), text))
+
+
+# (review round 16's verifier, 2026-12-27: in XML a character reference is the character it names - MEASURED
+# that day, an offline Chromium titled an XHTML page "Just a moment&#x9A;" and "Just a moment&#154;" by U+009A,
+# a control, and "Checking your browser&#x83;x" by U+0083 - and html.unescape reads &#x80; to &#x9F; by HTML's
+# table, windows-1252's letters among them, so those pages were handed over; "&#X9A;" titled it "", an
+# uppercase X being no reference to XML)
+_XML_C1_REF = re.compile(r"&#(?:x0*([89][0-9a-fA-F])|0*(12[89]|1[3-5][0-9]));")
+
+
+def _xml_unescape(text: str, work: "_Work | None" = None) -> str:
+    """_unescape(text, work) as an XML title's text is decoded: a reference
+    to U+0080 to U+009F (hex or decimal) read as that character, a C1 control,
+    as XML reads it (above), not by HTML's table; each such reference charged
+    as an '&' is."""
+    if "&#" in text:
+        if work is not None:
+            work.step(len(text) // _FIND_SHARE + 1)
+        text, count = _XML_C1_REF.subn(lambda m: chr(int(m.group(1), 16) if m.group(1) else int(m.group(2))), text)
+        if work is not None:
+            work.step(_REF_STEP * count)
+    return _unescape(text, work)
 
 
 def _is_rules(value: str, xml: bool = False) -> bool:
@@ -1412,8 +1583,7 @@ def _html_answer(resp) -> bool:
                       if str(k).lower() == "content-type"), "")
     except Exception:                              # noqa: BLE001 - no headers to read
         return False
-    return any(one.partition(";")[0].strip().translate(_ASCII_LOWER) in ("text/html", "application/xhtml+xml")
-               for one in ctype.split(","))
+    return bool(_types_of(ctype) & {"text/html", "application/xhtml+xml"})   # (each type both ways: _types_of)
 
 
 def _looks_into(route, resp):
@@ -1505,9 +1675,14 @@ def challenge_in(resp, body=None) -> str:
 # bytes, where Python's codec and the Encoding Standard's decoder part, as
 # the codec reads them (_web_decoded: MEASURED 2026-12-27 with every lead
 # byte and every next byte, each such character a letter or a mark to the
-# Standard and a mark or U+FFFD here; and twenty ISO-2022-JP escapes and
-# errors, none of them a title only Chromium's reading took for a
-# challenge's - the strict direction). SO IN XHTML EVERY
+# Standard and a mark or U+FFFD here - the strict direction; but GB 18030's
+# two characters the two read the other way round, read as the Standard
+# reads them, and ISO-2022-JP, read as the Standard's decoder and as
+# Chromium's read it, _iso2022jp_decoded: review round 15 had MEASURED
+# twenty of its escapes and errors and found none a title only Chromium's
+# reading took for a challenge's, and review round 16's verifier found 37
+# that were; MEASURED 2026-12-28, 149,216 inputs Chromium's TextDecoder read
+# as _iso2022jp_decoded does). SO IN XHTML EVERY
 # TITLE IS TESTED (2026-12-27, review round 12's verifier): title_challenge_in
 # reads each title element in those bytes, in any case and namespace
 # (_every_xml_title), so a challenge's title so passed over is refused
@@ -1539,7 +1714,21 @@ def challenge_in(resp, body=None) -> str:
 # Encoding Standard's labels and as its decoders read them, however many
 # are named (_WEB_ENCODINGS, _web_decoded) - and, where they hold '<' and a
 # zero byte, as UTF-16 with no byte-order mark, either order
-# (title_challenge_in) - every reading of every view on the one budget. NOT
+# (title_challenge_in) - every reading of every view on the one budget. AND
+# SINCE REVIEW ROUND 16'S VERIFIER (2026-12-27; each page an offline
+# Chromium titled a challenge's title where the route had handed it over,
+# MEASURED again 2026-12-28): the header's types and its charset are read
+# as Chromium reads them (_types_of, _header_charset: "text/html (x)" is
+# HTML, and a quoted charset's backslash escapes are read), and every
+# charset parameter the header names, every meta tag's charset attribute and
+# every "charset=" in its content attribute (the tag's attributes read as
+# the tokenizer reads them, a quoted '>' and character references too) is a
+# view of its own (_header_labels, _meta_labels: the strict direction); in
+# XML a character reference to 0x80 to 0x9F is that C1 control, as Chromium
+# reads it, not windows-1252's character (_xml_unescape); and each '<' a
+# title reading passes, each tag, attribute and comment it reads, is charged
+# what it costs (_LT_STEP: a body of '<' after 35 metas had spent the budget
+# in 0.52 s, and with '<1' been handed over). NOT
 # READ HERE: a title past those bytes or not ending within them (but for an
 # XML title's text as it stood at each node in them, _xml_title_texts:
 # MEASURED, a parse error past the bytes leaves Chromium's title so), one in
@@ -1568,10 +1757,12 @@ def _first_title(text: str, xml: bool, work: _Work, cut: bool = False):
     depth, foreign = 0, False                      # (HTML: templates open; an svg or math start tag met)
     while True:
         lt = _find(text, "<", i, work)
+        work.step(_LT_STEP)                        # (the pass itself, a '<' read: _LT_STEP)
         if lt < 0 or lt + 1 >= n:
             return None
         nxt = text[lt + 1]
         if text.startswith("<!--", lt):
+            work.step(_LT_STEP)                    # (a comment's reading: _LT_STEP)
             if not xml and not (lt + 4 >= bang[0] and (bang[1] == -1 or bang[1] >= lt + 4)):
                 bang = (lt + 4, _find(text, "--!>", lt + 4, work))
             if not (lt + 2 >= dash[0] and (dash[1] == -1 or dash[1] >= lt + 2)):
@@ -1602,7 +1793,8 @@ def _first_title(text: str, xml: bool, work: _Work, cut: bool = False):
                 work.step(k - lt)
                 if depth and not xml and text[lt + 2:k].translate(_ASCII_LOWER) == "template":
                     depth -= 1
-                i = _tag_attrs(text, k, work)[1]
+                attrs, i = _tag_attrs(text, k, work)
+                work.step(_LT_STEP * (len(attrs) + 1))   # (the tag, and each attribute: _LT_STEP)
             else:
                 k = _find(text, ">", lt + 2, work)
                 i = -1 if k < 0 else k + 1
@@ -1617,7 +1809,8 @@ def _first_title(text: str, xml: bool, work: _Work, cut: bool = False):
             k += 1
         work.step(k - lt)
         name = text[lt + 1:k].translate(_ASCII_LOWER)
-        end = _tag_attrs(text, k, work)[1]
+        attrs, end = _tag_attrs(text, k, work)
+        work.step(_LT_STEP * (len(attrs) + 1))       # (the tag, and each attribute: _LT_STEP)
         if end < 0:
             return None
         if (name.rsplit(":", 1)[-1] if xml else name) == "title" and (xml or foreign or not depth):
@@ -1683,7 +1876,7 @@ def _title_text(text: str, end: int, name: str, xml: bool, cut: bool, work: _Wor
     stop_at = len(text) if limit is None else limit
 
     def decoded(a: int, b: int) -> str:
-        return _unescape(text[a:b], work)
+        return _xml_unescape(text[a:b], work) if xml else _unescape(text[a:b], work)
 
     def memoized(what: str, i: int) -> int:
         """_find(text, what, i), from `memo` where it holds the answer: the first `what` at or past i."""
@@ -1946,7 +2139,7 @@ def _xml_title_texts(text: str, cut: bool, work: _Work, out=None) -> list:
                     titles[0][4] = len(titles[0][3])
 
     def decoded(src: str, a: int, b: int) -> str:
-        return _unescape(src[a:b], work)
+        return _xml_unescape(src[a:b], work)
 
     def ended(t) -> None:
         if len(t[1]) > t[2] or not t[1]:
@@ -2120,9 +2313,53 @@ _WEB_ENCODINGS = (
 _WEB_LABELS = {label: codec for codec, labels in _WEB_ENCODINGS for label in labels.split()}
 _CJK_CODECS = frozenset({"gb18030", "big5hkscs", "euc_jp", "cp932", "cp949"})
 _X_USER_DEFINED = "".join(map(chr, range(128))) + "".join(chr(0xF780 + b) for b in range(128))
-_META_CHARSET = re.compile(rb"<meta[\t\n\f\r /][^<>]*?charset[\t\n\f\r ]*=[\t\n\f\r ]*(?:[\"'][\t\n\f\r ]*)?"
-                           rb"([A-Za-z0-9._:+-]{1,40})", re.I)
+# A META TAG'S CHARSET AS CHROMIUM READS IT (review round 16's verifier,
+# 2026-12-27: each meta tag was read by a pattern that stopped at the tag's
+# first '>' and took its first "charset=", so a tag whose quoted value held
+# '>' before its charset, one whose content="charset=utf-8" came before its
+# charset attribute, and charset="&#115;hift_jis" named no Shift_JIS, and an
+# offline Chromium read each such page by it and titled it "Just a moment"
+# and an ellipsis - all four handed over). MEASURED that day in an offline
+# Chromium 151, a Shift_JIS title under 31 meta tags: a meta tag's attributes
+# are the tokenizer's (a quoted value may hold '>', character references in
+# a value are decoded, a name in any ASCII case, charset=shift_jis/ is the
+# label "shift_jis/" and none); its charset attribute names the page's
+# charset (the last of two), before any content attribute; else a content
+# attribute does where an http-equiv of content-type stands in the tag, by
+# its first "charset", spaces or controls, '=' and spaces or controls, then a
+# value quoted (either quote) or to a control, space, quote or ';'; a meta
+# tag in a comment or a script's text names nothing. Every one is read here,
+# the strict direction: each <meta start in the bytes, wherever it stands
+# (inside a comment, a script or another tag's value too), its attributes
+# read as the tokenizer reads them (_tag_attrs), every charset attribute and
+# every "charset=" in every content attribute, http-equiv or not.
+_META_START = re.compile(rb"<[Mm][Ee][Tt][Aa](?=[\t\n\f\r /])")
+_CONTENT_CHARSET = re.compile(r"charset[\x00- ]*=[\x00- ]*(?:\"([^\"]*)\"|'([^']*)'|([^\x00- \"';]+))", re.I | re.A)
 _XML_DECL_ENCODING = re.compile(rb"<\?xml[^<>]*?encoding[\t\n\r ]*=[\t\n\r ]*[\"']([A-Za-z0-9._:+-]{1,40})")
+
+
+def _meta_labels(raw: bytes, work: "_Work") -> list:
+    """Every label the meta tags in the bytes may name their charset by
+    (above), in order, the reading charged to `work`."""
+    work.step(len(raw) // _FIND_SHARE + 1)
+    text, out = None, []
+    for m in _META_START.finditer(raw):
+        if text is None:                           # (one byte one character: a tag's letters are ASCII)
+            text = raw.decode("latin-1")
+            work.step(len(raw) // _FIND_SHARE + 1)
+        work.step(_LT_STEP + m.end() - m.start())
+        attrs = _tag_attrs(text, m.end(), work)[0]
+        work.step(_LT_STEP * len(attrs))           # (each attribute read: _LT_STEP)
+        for name, value, _, _ in attrs:
+            if name == "charset":
+                out.append(_unescape(value, work))
+            elif name == "content" and ("&" in value or "charset" in value.translate(_ASCII_LOWER)):
+                value = _unescape(value, work)
+                work.step(len(value) // _FIND_SHARE + 1)
+                for c in _CONTENT_CHARSET.finditer(value):
+                    work.step(c.end() - c.start())
+                    out.append(next(g for g in c.groups() if g is not None))
+    return out
 
 
 def _web_error(exc):
@@ -2164,15 +2401,24 @@ def _web_error(exc):
 codecs.register_error("render_fetch.web", _web_error)
 
 
+_GB18030_SWAPPED = {0x1E3F: 0xE7C7, 0xE7C7: 0x1E3F}
+
+
 def _web_decoded(raw: bytes, codec: str, work: _Work) -> str:
     """The bytes as the Encoding Standard's decoder reads them, by a codec
     of _WEB_ENCODINGS, the decoding charged to `work`: a CJK codec's
     errors as the Standard reads them (_web_error), each charged, and the
-    two of its characters that read otherwise and could make a title a
+    characters of its that read otherwise and could make a title a
     challenge's - MEASURED 2026-12-27 with every lead byte and every next
     byte: GB 18030's 0xA3A0, U+3000 to the Standard and U+E5E5 to Python,
     and Big5's 0x8862 and 0x8864, which Chromium read as U+0093 and U+FFFD
-    and Python reads as a letter and a mark - read as the Standard's. (Its
+    and Python reads as a letter and a mark - and GB 18030's two that the
+    Standard and Python read the other way round (review round 16's
+    verifier: 81 35 F4 37 is U+E7C7 to Chromium, a mark, and U+1E3F to
+    Python, a letter, so "Just a moment" and those four bytes were handed
+    over, the one fail-open of all 1,587,600 four-byte sequences; and
+    MEASURED that day, A8 BC is U+1E3F to Chromium and U+E7C7 to Python,
+    under gbk, gb18030 and GB2312 alike) - read as the Standard's. (Its
     other characters that read otherwise are a letter or a mark to it and a
     mark or U+FFFD here: the strict direction.)"""
     work.step(len(raw) // _FIND_SHARE + 1)
@@ -2183,18 +2429,152 @@ def _web_decoded(raw: bytes, codec: str, work: _Work) -> str:
     text = raw.decode(codec, "render_fetch.web")
     work.step(text.count("\ufffd"))                # (each error a call in Python)
     if codec == "gb18030":
-        return text.replace("\ue5e5", "\u3000")
+        text = text.replace("\ue5e5", "\u3000")
+        if "\u1e3f" in text or "\ue7c7" in text:
+            work.step(len(text) // 8 + 1)          # (a dictionary looked up for each character)
+            text = text.translate(_GB18030_SWAPPED)
+        return text
     if codec == "big5hkscs":
         return text.replace("\u00ca\u0304", "\ufffd").replace("\u00ca\u030c", "\ufffd")
     return text
 
 
-def _named_codecs(raw: bytes, charset: str, kind: str, work: _Work) -> list:
+# ISO-2022-JP AS THE ENCODING STANDARD'S DECODER READS IT, AND AS CHROMIUM'S
+# DOES (review round 16's verifier, 2026-12-27: Python's codec reads an escape
+# after an escape, a byte its state does not take and an escape it does not
+# know otherwise - it skips them, or reads JIS X 0208 to the end of the body -
+# so a page named ISO-2022-JP and titled "Checking your browser", ESC $ @,
+# ESC ( B and "x", which an offline Chromium titled "Checking your browser",
+# U+FFFD and "x", was read as "Checking your browserx" by every reading and
+# handed over, and 36 more like it). The Standard's decoder, its states as it
+# gives them: an escape directly after an escape (no character between), a
+# byte the state does not take, an escape it does not know (its two bytes
+# after ESC read again in the state before it) and ESC inside a pair each
+# give U+FFFD; a pair is its index jis0208 character, read here through
+# cp932, whose double bytes for those pointers are the same table
+# (_jis0208), U+FFFD where it has none. MEASURED 2026-12-28 against an
+# offline Chromium 151's TextDecoder, a new one for each input (one used
+# again read some inputs otherwise): every one of the 8,836 pairs, every byte in each
+# state, 26,000 random strings over escapes, pairs, kana and stray bytes, and
+# all 113,100 strings of up to four of twelve bytes (ESC, $, (, B, @, J, I,
+# x, !, ~, 0x0E, 0x82) after each state's escape. Chromium's decoder is the
+# Standard's but for two things, and with them the two read all 149,216
+# alike: of the two bytes an unknown escape has read again, an error the
+# second gives is not shown (ESC $ 0x82 is U+FFFD and "$", not U+FFFD, "$"
+# and U+FFFD), and an unknown escape the end cuts gives U+FFFD and its
+# second byte as written (ESC ( at the end of a katakana run is U+FFFD and
+# "(", not U+FFFD and U+FF68, a letter: "Just a moment", ESC, ESC $ B, "!A",
+# ESC ( I and ESC ( at the end of a body, which Chromium titled "Just a
+# moment" and U+FFFD, U+FF5E, U+FFFD and "(", was handed over). Each is read
+# here (chromium=True: the Standard's reading otherwise), the strict
+# direction.
+_JIS0208: dict = {}
+_ISO2022JP_ASCII = re.compile(rb"[\x00-\x0d\x10-\x1a\x1c-\x7f]+")
+_ISO2022JP_ROMAN = re.compile(rb"[\x00-\x0d\x10-\x1a\x1c-\x5b\x5d-\x7d\x7f]+")
+_ISO2022JP_KANA = re.compile(rb"[\x21-\x5f]+")
+_ISO2022JP_PAIRS = re.compile(rb"(?:[\x21-\x7e]{2})+")
+
+
+def _jis0208(lead: int, trail: int) -> str:
+    """The index jis0208 character of an ISO-2022-JP pair (each byte 0x21 to 0x7E), or U+FFFD."""
+    pointer = (lead - 0x21) * 94 + trail - 0x21
+    got = _JIS0208.get(pointer)
+    if got is None:
+        a, b = divmod(pointer, 188)
+        try:
+            got = bytes([a + (0x81 if a < 0x1F else 0xC1), b + (0x40 if b < 0x3F else 0x41)]).decode("cp932")
+        except UnicodeDecodeError:
+            got = "\ufffd"
+        _JIS0208[pointer] = got if len(got) == 1 else "\ufffd"
+        got = _JIS0208[pointer]
+    return got
+
+
+def _iso2022jp_decoded(raw: bytes, work: _Work, chromium: bool = False) -> str:
+    """The bytes as the Encoding Standard's ISO-2022-JP decoder reads them,
+    or where `chromium` as Chromium's does (above), each pass of its loop and
+    each byte it reads in Python charged to `work`."""
+    work.step(len(raw) // _FIND_SHARE + 1)
+    out, n, i = [], len(raw), 0
+    state = shown = "ascii"                        # (the decoder's state; the state it reads text in)
+    flag, lead, first = False, 0, 0                # (an escape came last; an escape's second byte; a pair's first)
+    hush = -1                                      # (chromium: the byte whose error is not shown)
+    while True:
+        work.step(_LT_STEP)
+        if state == "escape start":
+            if i < n and raw[i] in (0x24, 0x28):
+                state, lead, i = "escape", raw[i], i + 1
+                continue
+            out.append("\ufffd")                   # (that byte read again, in the state it reads text in)
+            flag, state = False, shown
+            continue
+        if state == "escape":
+            b = raw[i] if i < n else -1
+            to = ({0x42: "ascii", 0x4A: "roman", 0x49: "katakana"} if lead == 0x28
+                  else {0x40: "lead", 0x42: "lead"}).get(b)
+            if to is None and chromium and b < 0:  # (an unknown escape the end cuts: its second byte as written)
+                return "".join(out) + "\ufffd" + chr(lead)
+            if to is None:                         # (an escape it does not know: the two bytes read again)
+                out.append("\ufffd")
+                flag, state, i = False, shown, i - 1
+                if chromium:
+                    hush = i + 1
+                continue
+            if flag:                               # (an escape directly after an escape)
+                out.append("\ufffd")
+            flag, state, shown, i = True, to, to, i + 1
+            continue
+        if i >= n:
+            if state == "trail":
+                out.append("\ufffd")
+            return "".join(out)
+        b = raw[i]
+        if b == 0x1B:
+            if state == "trail" and i != hush:
+                out.append("\ufffd")
+            state, i = "escape start", i + 1
+            continue
+        if state == "trail":                       # (a pair's second byte that is none: read, U+FFFD)
+            got = _jis0208(first, b) if 0x21 <= b <= 0x7E else "\ufffd"
+            if got != "\ufffd" or i != hush:
+                out.append(got)
+            state, i = "lead", i + 1
+            continue
+        flag = False
+        m = (_ISO2022JP_ASCII if state == "ascii" else _ISO2022JP_ROMAN if state == "roman"
+             else _ISO2022JP_KANA if state == "katakana" else _ISO2022JP_PAIRS).match(raw, i)
+        if m is None:
+            if state == "lead" and 0x21 <= b <= 0x7E:
+                state, first = "trail", b
+            elif state == "roman" and b in (0x5C, 0x7E):
+                out.append("\u00a5" if b == 0x5C else "\u203e")
+            elif i != hush:
+                out.append("\ufffd")
+            i += 1
+            continue
+        run, i = m.group(), m.end()
+        if state in ("ascii", "roman"):
+            work.step(len(run) // _FIND_SHARE)
+            out.append(run.decode("ascii"))
+        elif state == "katakana":
+            work.step(2 * len(run))
+            out.append("".join(chr(0xFF40 + c) for c in run))
+        else:
+            work.step(2 * len(run))
+            chars = [_jis0208(run[k], run[k + 1]) for k in range(0, len(run), 2)]
+            if m.start() + 1 == hush and chars[0] == "\ufffd":
+                del chars[0]                       # (a pair the escape's two bytes made, none: not shown)
+            out += chars
+
+
+def _named_codecs(raw: bytes, labels: list, kind: str, work: _Work) -> list:
     """The codecs (_WEB_ENCODINGS) of the charsets an answer names for its
     bytes, in order, once each (review rounds 14 and 15's verifiers,
-    2026-12-27): its Content-Type's, and in HTML each meta tag's (charset=,
-    or an http-equiv's content) and an XML declaration's encoding, in XML
-    the declaration's - each label matched as the Encoding Standard matches
+    2026-12-27): its Content-Type's (`labels`, _header_labels: since review
+    round 16 each charset parameter of it), and in HTML each meta tag's
+    (_meta_labels: since review round 16 as the tokenizer reads its
+    attributes) and an XML declaration's encoding, in XML the
+    declaration's - each label matched as the Encoding Standard matches
     one, each charged to `work`. MEASURED in an offline Chromium: the first
     of these it knows is the one it reads by (a header naming one it does
     not know, or a first meta that does not, passes to the next; a meta in
@@ -2205,9 +2585,9 @@ def _named_codecs(raw: bytes, charset: str, kind: str, work: _Work) -> list:
     _codec_of), x-user-defined that a meta tag names is windows-1252 (the
     header's or the declaration's is itself), and an encoding Chromium
     reads no text in ("replacement") gives no reading."""
-    found = [("header", charset)] if charset else []
+    found = [("header", label) for label in labels]
     if kind == "html":
-        found += [("meta", m.group(1).decode("ascii")) for m in _META_CHARSET.finditer(raw)]
+        found += [("meta", label) for label in _meta_labels(raw, work)]
     decl = _XML_DECL_ENCODING.match(raw)
     if decl:
         found.append(("declaration", decl.group(1).decode("ascii")))
@@ -2224,9 +2604,11 @@ def _named_codecs(raw: bytes, charset: str, kind: str, work: _Work) -> list:
     return names
 
 
-def _views(raw: bytes, charset: str, kind: str, work: _Work):
+def _views(raw: bytes, charset: str, labels: list, kind: str, work: _Work):
     """Each reading of an answer's bytes title_challenge_in tests (its
-    docstring says which), made as it is wanted, each charged to `work`."""
+    docstring says which), made as it is wanted, each charged to `work`:
+    `charset` the header's as Chromium reads it, `labels` every one the
+    header may name (_header_labels)."""
     codec, keep = _codec_of(raw, charset)
     rest = raw[keep:]
     work.step(len(raw) // _FIND_SHARE + 1)
@@ -2241,8 +2623,11 @@ def _views(raw: bytes, charset: str, kind: str, work: _Work):
         if codec != alt and mark in raw:
             work.step(len(raw) // _FIND_SHARE + 1)
             yield raw[:len(raw) // 2 * 2].decode(alt, "replace")
-    for name in _named_codecs(raw, charset, kind, work):
+    for name in _named_codecs(raw, labels, kind, work):
         yield _web_decoded(raw, name, work)
+        if name == "iso2022_jp_ext":               # (and as the Standard's decoder and Chromium's read it)
+            yield _iso2022jp_decoded(raw, work)
+            yield _iso2022jp_decoded(raw, work, chromium=True)
 
 
 def title_challenge_in(resp, body=None) -> str:
@@ -2271,7 +2656,12 @@ def title_challenge_in(resp, body=None) -> str:
     each charset it names (_named_codecs: a Shift_JIS or Big5 "Just a
     moment" and an ellipsis, whose second byte UTF-8 reads as a letter, was
     handed over), by the Encoding Standard's labels and its decoders
-    (_WEB_ENCODINGS, _web_decoded: review round 15's verifier). Every
+    (_WEB_ENCODINGS, _web_decoded: review round 15's verifier) - since
+    review round 16's verifier every charset the header or a meta tag may
+    name, each read as Chromium reads them (_header_labels, _meta_labels),
+    and ISO-2022-JP as the Standard's decoder and as Chromium's read it
+    (_iso2022jp_decoded), the header's own charset as Chromium reads that
+    (_header_charset). Every
     view's every reading draws on one budget for the answer, so the views
     do not multiply its cost - each distinct view read, however many
     charsets the answer names (review round 15's verifier: past three of
@@ -2294,7 +2684,8 @@ def title_challenge_in(resp, body=None) -> str:
     size = _sniff()
     cut = len(body) > size                         # (review round 11: the body runs past what is read)
     work = _Work(len(body[:size]))                 # (one budget, every view's every reading)
-    views = [body[:size]] if isinstance(body, str) else _views(bytes(body[:size]), charset, kind, work)
+    views = [body[:size]] if isinstance(body, str) else \
+        _views(bytes(body[:size]), charset, _header_labels(ctype, work), kind, work)
     seen: set = set()
     for text in views:
         if text in seen:
