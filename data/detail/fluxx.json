@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Grant Administration Software for Local Governments",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Doomers, Gloomers, Zoomers & Bloomers with Michael Nieling and Ben Moskowitz",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
    "headline": "Six Lessons from Leading AI Change in Philanthropy",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Grant Compliance Checklist for Better Oversight",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Understanding Federal Grant Compliance Requirements",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Benefits of Nonprofit Grant Tracking Software",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Public Grant Data, Made AI-Ready: Meet the Fluxx Open Exchange",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-10-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "Grant Management Software for State Agencies",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-10-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Compliance With Federal Grants: Everything You Need To Know",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-10-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Grant Lifecycle Management From The Grantee Perspective",

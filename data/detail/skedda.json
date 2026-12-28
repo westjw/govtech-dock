@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "How is meeting room technology changing in 2027?",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Space Planning & Layout Dec 17, 2026",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Workplace Models & Policy Dec 16, 2026",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Occupancy Tracking That Does the Work: Why Presence Should Power Your Office",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Workplace Analytics & Utilization Dec 11, 2026",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Is Your Badge System Telling the Whole Story? The Trouble with Access Control Occupancy Tracking",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Space Planning & Layout Dec 8, 2026",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "How Long Until You Run Out of Desks? Free Office Space Calculator for Fast-Hiring Teams",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-03",
    "headline": "Features & Updates Dec 2, 2026",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Workplace Analytics & Utilization Is Anyone Actually in the Office? A Modern Guide to Occupancy Tracking",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-21",
    "headline": "Space Planning & Layout Nov 19, 2026",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-11-13",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-17",
    "headline": "Workplace Analytics & Utilization Nov 13, 2026",

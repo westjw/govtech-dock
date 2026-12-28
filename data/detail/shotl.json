@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-02",
    "headline": "Fewer vehicles, firm pickup times: how Group commuting plans a shift",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-13",
    "headline": "Designing Subzones: Smarter Coverage Through Operational Partitioning",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-13",
    "headline": "How to Include Demand Responsive Transport Software in a Public Tender",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-13",
    "headline": "Aladino Bus Expands On-Demand Public Transport in Montagna Reggiana",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Train, Trail, mybuxi: The KIMM Project Redefining Alpine Mobility",
@@ -56,6 +61,7 @@
   },
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Tren, sendero y mybuxi: el proyecto KIMM que redefine la movilidad alpina",
@@ -65,6 +71,7 @@
   },
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Tren, sender i mybuxi: el projecte KIMM que redefineix la mobilitat alpina",
@@ -74,6 +81,7 @@
   },
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Treno, sentiero, mybuxi: il progetto KIMM che ridefinisce la mobilit\u00e0 alpina",
@@ -83,6 +91,7 @@
   },
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Dise\u00f1ar subzonas: una cobertura m\u00e1s inteligente mediante la partici\u00f3n operativa",
@@ -92,6 +101,7 @@
   },
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Dissenyar subzones: una cobertura m\u00e9s intel\u00b7ligent mitjan\u00e7ant la partici\u00f3 operativa",
@@ -101,6 +111,7 @@
   },
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Progettare le sottozone: una copertura pi\u00f9 intelligente grazie alla suddivisione operativa",

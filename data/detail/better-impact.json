@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Member Spotlight: Meet Meghan Baumer of the Volunteer Center of the Lehigh Valley",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Volunteer Belonging: The Missing Piece in Volunteer Retention",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Member Spotlight: 30 Years of Volunteer Engagement at Point Defiance Zoo & Aquarium",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Member Spotlight: Role Models, Robots and Lots of Pipe Cleaners at Scientific Adventures for Girls",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Every Hour Counts: H.R.1 Medicaid Volunteer Hours Webinar",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Member Spotlight: From Service Dogs to Seniors\u2019 Care, Paula Bildfell\u2019s Volunteer Journey",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "From Volunteer Shift to Verified Hours: How H.R.1 Volunteer Verification Can Work",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Member Spotlight: How Josie Connell Tripled Her Volunteer Program With Structure",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Member Spotlight: How Birmingham Christmas Shelter Makes Christmas Happen With 450 Volunteers",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Volunteer Management Made Simple with Better Impact: Webinar Recording",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Nonprofit Marketing for Volunteer Recruitment: Webinar Recording",

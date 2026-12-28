@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "October 2026: Apps Gone Live",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-01",
    "headline": "STQRY + Flatpage: Bringing Editorial Expertise to Digital Visitor Experiences",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "Introducing STQRY Signage: Bring Your Stories to Every Screen",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-13",
    "headline": "September 2026: Apps Gone Live",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-10-12",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "From Scenic Backroads to 65+ Tours: How Drives & Detours Is Scaling Self-Guided Travel with STQRY",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-10-12",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-13",
    "headline": "How Visit Aurora Created a Brewery Passport Using STQRY",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-10-12",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-15",
    "headline": "August 2026: Apps Gone Live",
@@ -68,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "June 2026: Apps Gone Live",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://stqry.com/blog/june-2026-apps-gone-live"
@@ -77,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Information to Emotion: How Last Mile Media and STQRY Create Immersive Visitor Experiences",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://stqry.com/blog/how-last-mile-media-and-stqry-create-immersive-visitor-experiences"
@@ -86,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "July 2026: Apps Gone Live",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://stqry.com/blog/july-2026-apps-gone-live"
@@ -95,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Build an AI-Powered Tour in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://stqry.com/blog/how-to-create-an-ai-powered-tour-in-2026"
@@ -104,6 +115,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Can Museums Create More Sustainable Experiences?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://stqry.com/blog/sustainability-in-museums"

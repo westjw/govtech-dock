@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "The USE IT Act: How to verify federal office utilization data",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "Eptura Delivers New Era of Operational Intelligence in High-Growth Archibus Platform",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "What is IWMS software?",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How to implement a prescriptive maintenance plan",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How to make AI agents part of everyday workplace workflows",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "How to tackle operational drag in the workplace",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
    "headline": "How IT can scale identity, access, and administration across locations for enterprise workplace onboarding",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Eptura Named a Leader in IDC MarketScape for AI-Enabled CMMS Applications",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Booked but empty: How to identify and fix meeting room availability problems",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "How to plan shutdown maintenance with safety, uptime, and restart readiness",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "This year in FM trends: How lessons from 2026 should shape priorities for 2027",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "The Expansion Paradox: How to choose space planning software for dynamic demand",

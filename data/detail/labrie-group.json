@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hiab\u2019s half-year financial report January\u2013June 2026: Orders received increased by 16 percent in the second quarter",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://labriegroup.com/news/hiabs-half-year-financial-report-january-june-2026"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hiab completes the acquisition of Labrie Environmental Group, Michael Eastabrook joins Hiab Leadership Team",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "completes the acquisition",
    "url": "https://labriegroup.com/news/12088"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Labrie has signed an agreement to be acquired by Hiab",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "to be acquired",
    "url": "https://labriegroup.com/news/labrie-has-signed-an-agreement-to-be-acquired-by-hiab"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "E360s, Rollins Machinery & Labrie Group, developing a 4-compartment truck",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://labriegroup.com/news/e360s-rollinsmachinery-labriegroup-developing-4compartment-truck"
@@ -50,6 +54,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Superior North America, Exclusive Distributor for Manitoba, Canada",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://labriegroup.com/news/reliance-truck-exclusive-distributor-for-manitoba-canada"

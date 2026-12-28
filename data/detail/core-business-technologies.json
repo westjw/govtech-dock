@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "In Government Payments, Reliability Isn\u2019t a Feature. It\u2019s a Covenant.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.corebt.com/blog/in-government-payments-reliability-isnt-a-feature-its-a-covenant/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Florida House Bill 967: What Local Government Finance Leaders Need to Know About Online Payments",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.corebt.com/blog/florida-house-bill-967/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Residents Don\u2019t Pay Online (It\u2019s Not What You Think)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.corebt.com/blog/why-residents-dont-pay-online-its-not-what-you-think/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Four Questions Every Local Government Should Ask Before Renewing Their Payment Contract",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.corebt.com/blog/four-questions-every-local-government-should-ask-before-renewing-their-payment-contract/"
@@ -86,6 +90,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "The Formula for 10x Government Efficiency",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.corebt.com/resources/the-formula-for-10x-government-efficiency/"

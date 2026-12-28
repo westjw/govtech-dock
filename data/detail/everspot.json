@@ -2,36 +2,44 @@
  "news": [
   {
    "date": "2025-12-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Cemetery Grants & Funding: Complete Guide (Updated for 2026)",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Updated",
    "url": "https://everspot.io/blog/cemetery-grants-and-funding"
   },
   {
    "date": "2024-11-27",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "4 Reasons That Your Cemetery Needs a Cemetery CRM System",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://everspot.io/blog/4-reasons-that-your-cemetery-needs-a-cemetery-crm-system"
   },
   {
    "date": "2024-10-20",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Benefits of Qualified Funeral Trusts (QFTs) for Cemeteries",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://everspot.io/blog/benefits-of-qualified-funeral-trusts-for-cemeteries"
   },
   {
    "date": "2024-06-12",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "9 Benefits of Implementing Cemetery Software",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://everspot.io/blog/9-benefits-of-cemetery-software"

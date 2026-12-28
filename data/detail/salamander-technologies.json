@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2023-02-17",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-12-23",
    "headline": "Custom Credentials. Designed & Printed for You.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://salamanderlive.com/index.php/resources/card-printing-services"
@@ -14,6 +16,7 @@
    "date_source": "og:published",
    "first_seen": "2026-12-19",
    "headline": "Built by First Responders. Trusted Beyond the Front Lines.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://salamanderlive.com/index.php/resources/about-us"

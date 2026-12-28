@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Small team, quick win: How Silcoates School closed its junior school MFA gap without adding IT overhead",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clever.com/blog/2026/12/silcoates-school"
@@ -41,6 +42,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "District-Wide Defense: A Texas School District\u2019s Successful Rollout of Student MFA",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clever.com/blog/2026/08/edinburg"
@@ -50,6 +52,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "One Sync, Half a Million Students: TDSB\u2019s Rostering Transformation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clever.com/blog/2026/08/toronto-district-school-board"
@@ -59,6 +62,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Newcastle Grammar School Meets Essential 8 Compliance with Clever MFA",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clever.com/blog/2026/07/newcastle-grammar-school"

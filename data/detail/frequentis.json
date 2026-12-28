@@ -5,6 +5,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Global Airspace Radar: Podcast with Karl Wannenmacher",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frequentis.com/en/news/global-airspace-radar-podcast-karl-wannenmacher"
@@ -14,6 +15,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "EXCLUSIVE: Air traffic controllers will thrive with help from AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frequentis.com/en/news/exclusive-air-traffic-controllers-will-thrive-help-ai"
@@ -23,6 +25,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Skyway Mag: Accelerated Drone Management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frequentis.com/en/news/skyway-mag-accelerated-drone-management"
@@ -32,6 +35,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Fuelling a greener future",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frequentis.com/en/news/fuelling-greener-future"

@@ -5,33 +5,40 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "What's New in ClassLink: Device-Level Login for macOS and CSV Uploads for OneData",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.classlink.com/blog/classlink-products-dec-2026"
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "2026: A Year of Expanding Possibilities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.classlink.com/blog/partnering-with-classlink-dec-2026"
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Two Free CLON Tickets and Some Advice From Your Fellow Admins",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.classlink.com/blog/keeping-up-with-clon-dec-2026"
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "6 New ClassLink Features To Manage Identities on Apple Devices",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.classlink.com/blog/6-new-classlink-features-to-manage-identities-on-apple-devices"
@@ -41,21 +48,25 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Mask Student Data From Vendors, Not From Teachers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.classlink.com/blog/mask-student-data-from-vendors-not-from-teachers"
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Better Together: A Season of Gratitude",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.classlink.com/blog/partnering-with-classlink-nov-2026"
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "What's New in ClassLink: More Control Over SAML, Rosters, and Reports",
@@ -65,6 +76,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "3 Ways to Get More From OneSync and Roster Server",
@@ -92,9 +104,11 @@
   },
   {
    "date": "2026-10-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "From Clicks to Evidence: How ClassLink Insights Works",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.classlink.com/blog/from-clicks-to-evidence-how-classlink-insights-works"

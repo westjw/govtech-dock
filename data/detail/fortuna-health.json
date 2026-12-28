@@ -50,15 +50,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Best Person to Build the Tool is the Person Who Needs It",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fortunahealth.com/resources/the-best-person-to-build-the-tool-is-the-person-who-needs-it"
   },
   {
    "date": "2026-07-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Fortuna Helps With PERM",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fortunahealth.com/resources/how-fortuna-helps-with-perm"
@@ -95,6 +98,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Back to Basics: How Health Plans Are Rebuilding for H.R. 1 Under Pressure",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fortunahealth.com/resources/back-to-basics-how-health-plans-are-rebuilding-for-h-r-1-under-pressure"
@@ -104,6 +108,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What the CMS Interim Final Rule Means for Health Plans and Health Systems",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fortunahealth.com/resources/community-engagement-interim-final-rule"

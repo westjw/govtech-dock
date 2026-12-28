@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Five Questions to Audit Your Employee Shuttle Program with TripShot",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tripshot.com/blog/audit-for-shuttles"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-09",
    "headline": "Fixed-Route Operations for a Connected Campus",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tripshot.com/blog/a-fixed-route-is-a-network-of-decisions"
@@ -41,6 +43,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Industry Insights: Top 5 Mobility Trends to Watch in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tripshot.com/blog/top-5-mobility-trends-to-watch-in-2026"
@@ -59,6 +62,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Elevating Safety & Visibility for Modern Transit",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tripshot.com/blog/elevating-safety-and-visibility-for-modern-transit"
@@ -68,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Choosing the Right Transportation Software for a Dispersed Workforce",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tripshot.com/blog/choosing-the-right-transportation-software"
@@ -77,6 +82,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Upgrade Your Parking Experience",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tripshot.com/blog/upgrade-your-parking-experience"

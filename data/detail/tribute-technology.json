@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Tech Insider December 2026 | Warm Wishes for the Holiday Season",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "2026 Changed the Conversation. 2027 Will Change How We Do Business",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-10-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Tribute Technology Puts AI to Work in Tribute Management Software: Write the Obituary Once, Get the Schedule Automatically",
@@ -65,6 +68,7 @@
   },
   {
    "date": "2026-07-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Tribute Technology Customers Gain Access to America's Largest Audio Network",
@@ -83,6 +87,7 @@
   },
   {
    "date": "2025-12-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Heritage Family Expands Television-Based Death Notices Nationwide Through Partnership with Chptr and Tribute Technology",

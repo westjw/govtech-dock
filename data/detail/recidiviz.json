@@ -59,6 +59,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "How to Constrain AI to Do Its Job Well",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://recidiviz.org/updates/how-to-constrain-ai-to-do-its-job-well"
@@ -68,6 +69,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "A Bigger Bench: How Recidiviz is Partnering with Nonprofits to Scale Reentry Support",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://recidiviz.org/updates/a-bigger-bench-how-recidiviz-is-partnering-with-nonprofits-to-scale-reentry-support"
@@ -77,6 +79,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Corrections and the Next 250: Developing a Shared Vision for Corrections",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://recidiviz.org/updates/corrections-and-the-next-250-developing-a-shared-vision-for-corrections"

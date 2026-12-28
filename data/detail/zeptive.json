@@ -65,18 +65,22 @@
   },
   {
    "date": "2026-08-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Adjusting Vape Detector Sensitivity for Your Environment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zeptive.com/post/calibrating-vape-detector-sensitivity"
   },
   {
    "date": "2026-08-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Youth Vaping Isn't Slowing Down and What Schools Can Do",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zeptive.com/post/why-youth-vaping-isn-t-slowing-down-and-what-schools-can-do-about-it"
@@ -86,24 +90,29 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Hidden Cost of Managing Student Vaping Without the Right Tools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zeptive.com/post/the-hidden-cost-of-managing-student-vaping-without-the-right-tools"
   },
   {
    "date": "2026-07-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "for Parents on the Health Risks of E-Cigarettes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zeptive.com/post/resources-for-parents-on-the-health-risks-of-e-cigarettes"
   },
   {
    "date": "2026-07-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Where Teens Get Vapes: Understanding Underage Access to E-Cigarettes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zeptive.com/post/illegal-sources-of-vape-products"

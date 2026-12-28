@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "GPS and Alcohol Monitoring: Who Decides What Happens After an Alert?",
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Most Important Part of Electronic Monitoring Happens Before the Device Goes On",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jsgmonitoring.com/post/the-most-important-part-of-electronic-monitoring-happens-before-the-device-goes-on"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Success Is the Day the Device Comes Off",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jsgmonitoring.com/post/success-is-the-day-the-device-comes-off"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Work No One Sees: The True Weight of Monitoring",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jsgmonitoring.com/post/the-work-no-one-sees-the-true-weight-of-monitoring"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Best Value in Specialty Court Monitoring: What Most People Overlook",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jsgmonitoring.com/post/best-value-in-specialty-court-monitoring-what-most-people-overlook"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "You Are Not Alone: Finding Support and Strength During the Holiday Season",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jsgmonitoring.com/post/you-are-not-alone-finding-support-and-strength-during-the-holiday-season"

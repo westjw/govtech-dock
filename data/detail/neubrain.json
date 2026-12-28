@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-10-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-09",
    "headline": "Neubrain Launches AI-Powered Budgeting and Financial Management Platform for Government",
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Neubrain to Feature at 116th GFOA Conference",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.neubrain.com/news/neubrain-to-feature-at-116th-gfoa-annual-conference-in-austin?hsLang=en-us"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Neubrain to Sponsor GFOA 2021 Virtual Annual Conference",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.neubrain.com/news/neubrain-to-feature-at-gfoa-111th-annual-conference-1-0?hsLang=en-us"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Neubrain Recognized for Contributions in Budgeting",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.neubrain.com/news/neubrain-recognized-for-contributions-in-budgeting-0?hsLang=en-us"

@@ -29,6 +29,7 @@
   },
   {
    "date": "2026-04-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Senstar Technologies to Report Fourth Quarter and Year End 2025 Results on Thursday, April 23, 2026",
@@ -47,6 +48,7 @@
   },
   {
    "date": "2025-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Senstar Technologies Corporation Announces Agreement to Acquire Blickfeld GmbH",

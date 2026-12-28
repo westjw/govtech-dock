@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-08-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hotel Marketing Guide: The Complete Lodging Picture",
@@ -47,6 +48,7 @@
   },
   {
    "date": "2026-08-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Revenue Management for Luxury Portfolios: Using Market Data Without Comparing Yourself to the Market",
@@ -56,6 +58,7 @@
   },
   {
    "date": "2026-08-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Evolution of Revenue Management in Short-Term Rentals",
@@ -65,6 +68,7 @@
   },
   {
    "date": "2026-08-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Spreadsheet-Based Revenue Management Breaks at Scale",
@@ -74,6 +78,7 @@
   },
   {
    "date": "2026-08-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Spring Isn't Booking: When to Act, When to Wait",
@@ -83,6 +88,7 @@
   },
   {
    "date": "2026-08-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Talk to Owners When the Market Is Down",
@@ -92,6 +98,7 @@
   },
   {
    "date": "2026-08-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Portfolio-Level Visibility Changes Revenue Decisions",
@@ -101,6 +108,7 @@
   },
   {
    "date": "2026-08-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Professional STR Operators Forecast Occupancy 90 Days Out",

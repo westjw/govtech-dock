@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
    "headline": "When Seconds Become Evidence",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://3aminnovations.com/post/when-seconds-become-evidence/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Years of Tradition Unimpeded by Progress",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://3aminnovations.com/post/years-of-tradition-unimpeded-by-progress/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "FLORIAN for\u2026 Subterranean Operations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://3aminnovations.com/post/florian-for-subterranean-operations/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "FLORIAN for\u2026 Building Inspection",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://3aminnovations.com/post/florian-for-building-inspection/"
@@ -68,6 +72,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "3AM Innovations Integrates BK Technologies Radios into FLORIAN Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://3aminnovations.com/post/3am-innovations-integrates-bk-technologies-radios-into-florian-platform/"
@@ -77,6 +82,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Broad Street Run with Philadelphia Fire",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://3aminnovations.com/post/broad-street-run-with-philadelphia-fire/"
@@ -86,6 +92,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "3AM Innovations Selected as a Sourcewell Awarded Supplier",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selected as",
    "url": "https://3aminnovations.com/post/3am-awarded-sourcewell-contract/"
@@ -95,6 +102,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "3AM Innovations makes the GOVTech 100 List For Seventh Time",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://3aminnovations.com/post/3am-innovations-is-on-the-govtech-100-list-again/"
@@ -104,6 +112,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "3AM Innovations And T-Mobile Set Bold New Standard in Public Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://3aminnovations.com/post/t-mobile-and-3am-innovations/"

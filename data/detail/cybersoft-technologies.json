@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Happy National School Breakfast Week! Three Reasons to Celebrate School Breakfast Week",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.primeroedge.com/post/three-reasons-to-celebrate-school-breakfast-week"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Power of Data Sharing in Statewide Systems: The Tomato Paste Story",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.primeroedge.com/post/the-power-of-data-sharing-the-tomato-paste-story"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Spotlight on Customer Care",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.primeroedge.com/post/spotlight-on-customer-care"
@@ -32,12 +35,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Innovative Mobile Serving Solutions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.primeroedge.com/post/innovative-mobile-serving-solutions"
   },
   {
    "date": "2025-04-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "5 Quick Steps for Disaster Planning",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2025-04-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Students Hop on a Blender Bike to Create Their Own Smoothies",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2025-04-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Smart Snack Attack: How to Choose the Perfect Snack Options for Your Students",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2025-04-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Handling Sticky Situations in Your Child Nutrition Program",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2025-04-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Cut Costs in Your SNP with These Money-Saving Tips",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2025-04-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Get What You\u2019re Owed \u2013 Tips to Manage Unpaid Meal Charges",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2025-04-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-09",
    "headline": "Who Else Wants New School Nutrition Software Without Putting Out an RFP?",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2025-04-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-09",
    "headline": "See How Easily You Can Sell the Board on Your School Nutrition Software Purchase",

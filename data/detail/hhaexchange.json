@@ -23,6 +23,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
    "headline": "From Pushback to Partnership: Encouraging Compliance in the Field",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hhaexchange.com/blog/from-pushback-to-partnership-encouraging-compliance-in-the-field"
@@ -32,6 +33,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "How to Stop Calling the Same Caregivers for Every Open Shift",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hhaexchange.com/blog/how-to-stop-calling-the-same-caregivers-for-every-open-shift"
@@ -41,6 +43,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-16",
    "headline": "RCM at Every Agency Size: What Is Your Billing Method Costing You?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hhaexchange.com/blog/rcm-at-every-agency-size-what-is-your-billing-method-costing-you"
@@ -50,6 +53,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Homecare Myth Busters: Caregiver Edition",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hhaexchange.com/blog/homecare-myth-busters-caregiver-edition"
@@ -59,6 +63,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Payroll made for your homecare agency: Introducing CarePay",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.hhaexchange.com/blog/payroll-made-for-your-homecare-agency-introducing-carepay"
@@ -77,6 +82,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Introducing goal tracking: every visit moves a goal forward",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.hhaexchange.com/blog/introducing-goal-tracking-every-visit-moves-a-goal-forward"
@@ -95,6 +101,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Recruiting & Retaining Caregivers in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hhaexchange.com/blog/recruiting-and-retaining-caregivers"
@@ -104,6 +111,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why We Built CareMatch",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hhaexchange.com/blog/why-we-built-carematch-shiftbooking"

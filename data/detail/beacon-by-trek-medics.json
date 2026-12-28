@@ -2,36 +2,44 @@
  "news": [
   {
    "date": "2024-11-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beacon in the Six Days of Ghent",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://trekmedics.org/blog/beacon-in-the-six-days-of-ghent/"
   },
   {
    "date": "2024-10-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Job Opportunity: Technical Support Specialist",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://trekmedics.org/blog/job-opportunity-technical-support-specialist/"
   },
   {
    "date": "2024-02-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beacon Shines Brighter Than Ever: Crisis Response Platform Sees Stellar Growth",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://trekmedics.org/blog/beacon-shines-brighter-than-ever-crisis-response-platform-sees-stellar-growth/"
   },
   {
    "date": "2024-01-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Behavioral Health Sales & Development Internship (Paid)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://trekmedics.org/blog/sales-intern/"

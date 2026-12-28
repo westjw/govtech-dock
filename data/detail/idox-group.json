@@ -65,18 +65,22 @@
   },
   {
    "date": "2026-08-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Giving SEND Teams More Time for What Matters Most",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.idoxgroup.com/news/idox-ehc-hub-send-teams-time/"
   },
   {
    "date": "2026-08-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Idox appoints Rob Grigg as Chief Technology Officer",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as Chief",
    "url": "https://www.idoxgroup.com/news/rob-grigg-cto-appointment/"
@@ -92,18 +96,22 @@
   },
   {
    "date": "2026-07-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Idox launches Eros Polling",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launches",
    "url": "https://www.idoxgroup.com/news/idox-elections-eros-polling-launch/"
   },
   {
    "date": "2026-07-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Idox announces Jonathan Legdon as Chief Executive Officer as company completes delisting from AIM",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as Chief",
    "url": "https://www.idoxgroup.com/news/jonathan-legdon-ceo-appointment/"

@@ -23,6 +23,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Buyer\u2019s Guide to Sewer Inspection Software",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cuesinc.com/news/the-buyer-s-guide-to-sewer-inspection-software"
@@ -32,6 +33,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What Are Consent Decrees? How to Respond to Municipal Pipeline & Water",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cuesinc.com/news/what-are-consent-decrees-how-to-respond-to-municipal-pipeline-water-treatment-issues"
@@ -41,6 +43,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "CUES is Now an Approved Supplier Through Canoe Procurement Canada",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cuesinc.com/news/cues-is-now-an-approved-supplier-through-canoe-procurement-canada"

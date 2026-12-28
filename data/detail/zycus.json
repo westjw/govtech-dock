@@ -74,6 +74,7 @@
   },
   {
    "date": "2025-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Seqwater Selects Zycus\u2019 Source-To-Pay Suite with Merlin Intake to Transform Procurement",
@@ -86,6 +87,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-07",
    "headline": "Zycus Recognized as A Customers\u2019 Choice in 2025 Gartner\u00ae Peer Insights\u2122 \u201cVoice of the Customer\u201d for Source-to-Pay Suites",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zycus.com/press-releases/zycus-named-customers-choice-in-2025-gartner-peer-insights"
@@ -95,6 +97,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Procurement Explained: Your Why, What & How",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://zycus.com/resources/what-why-how"

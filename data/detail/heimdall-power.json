@@ -59,6 +59,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Vattenfall R&D collaborates with Heimdall Power on DLR",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heimdallpower.com/news/vattenfall-r-d-collaborates-with-heimdall-power-on-dlr"
@@ -68,6 +69,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Great River Energy Offers U.S. Energy Regulators an Up-Close Look at Grid Intelligence in Action",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heimdallpower.com/news/great-river-energy-offers-u-s-energy-regulators-an-up-close-look-at-grid-intelligence-in-action"
@@ -77,6 +79,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Heimdall Power selected by Statnett for new Dynamic Line Rating project",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "selected by",
    "url": "https://www.heimdallpower.com/news/heimdall-power-selected-by-statnett-for-new-dynamic-line-rating-project"
@@ -86,6 +89,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Heimdall Power wins DLR tender with National Grid UK",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heimdallpower.com/news/heimdall-power-wins-dlr-tender-with-national-grid-uk"
@@ -95,6 +99,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Heimdall Power and NIE Networks embark major DLR project",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heimdallpower.com/news/heimdall-power-and-nie-networks-embark-major-dlr-project"

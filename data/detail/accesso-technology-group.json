@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-29",
    "headline": "IAFE Annual Convention 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://accesso.com/news/iafe-annual-convention-2026/"
@@ -14,6 +15,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "Premier Parks Selects accesso \u00ae to Unify Technology Across its Portfolio",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://accesso.com/news/premier-parks-selects-accesso-to-unify-technology-across-its-portfolio/"
@@ -32,6 +34,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-27",
    "headline": "Group Management Made Easier: What\u2019s New in 1RISK",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://accesso.com/news/group-management-made-easier-whats-new-in-1risk/"
@@ -41,6 +44,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-27",
    "headline": "The Upsell No One Hates: Growing Revenue Across the Guest Journey",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://accesso.com/news/the-upsell-no-one-hates-growing-revenue-across-the-guest-journey/"
@@ -50,6 +54,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-27",
    "headline": "accesso\u00ae Intelligence Introduces 100+ Decision Skills for Visitor Attractions",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
    "url": "https://accesso.com/news/accesso-intelligence-introduces-100-decision-skills-for-visitor-attractions/"
@@ -104,6 +109,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "accesso\u00ae Intelligence Introduces Agentic AI for Automated Workflows in Visitor Attractions",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
    "url": "https://accesso.com/news/accesso-intelligence-introduces-agentic-ai-for-automated-workflows-in-visitor-attractions/"

@@ -2,18 +2,22 @@
  "news": [
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
-   "headline": "How the ED and DOL Interagency Agreement Works for Adult",
+   "headline": "How the ED and DOL Interagency Agreement Works for Adult Education Programs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/how-the-ed-and-dol-interagency-agreement-works-for-adult-education-programs"
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
-   "headline": "Medicaid Work Requirements: 7 Ways Workforce Boards Can",
+   "headline": "Medicaid Work Requirements: 7 Ways Workforce Boards Can Prepare for 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/medicaid-snap-work-requirements-workforce-boards"
@@ -23,24 +27,29 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "WIOA in 2027: What Workforce Boards Should Watch This Year",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/whats-happening-to-wioa"
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "New Data: What State Workforce CIOs Are Prioritizing in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/new-data-what-state-workforce-cios-are-prioritizing-in-2027"
   },
   {
    "date": "2026-11-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Apprenticeship Pay-for-Performance Funds: How Sponsors Can",
+   "headline": "Apprenticeship Pay-for-Performance Funds: How Sponsors Can Apply for Up to $6,000 per Apprentice",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/pay-for-performance-apprenticeships"
@@ -56,9 +65,11 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
-   "headline": "How to launch a newly funded program",
+   "headline": "You Got the Grant. Now What? A Guide to Launching a Newly Funded Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/you-got-the-grant-now-what"
@@ -76,7 +87,8 @@
    "date": "2026-11-06",
    "date_source": "index-text",
    "first_seen": "2026-12-03",
-   "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by",
+   "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by January 5, 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/part-30-apprenticeship-rule"
@@ -101,9 +113,11 @@
   },
   {
    "date": "2026-10-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-07",
-   "headline": "\"Download the free Braided Funding Toolkit\"",
+   "headline": "Download the Braided Funding Toolkit for Workforce Organizations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/a-braided-funding-guide-for-workforce-organizations"

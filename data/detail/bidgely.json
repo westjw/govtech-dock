@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-10-05",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "The Future of Energy Efficiency for Gas",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-09-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-09",
    "headline": "Crawl, Walk, Run: How FortisBC Built My Energy Use 2.0",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-09-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Every Customer, Known. Every Interaction, Smarter. How OG&E Is Showing the Industry What Behind-the-Meter Intelligence Can Do",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-07-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "PJM Broke an All-Time Demand Record. Most Utilities Haven't Tapped the Flexibility That Could Ease the Next One.",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-02-27",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Time-Based Rates: From Experimentation to Validation",
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beyond Basic Targeting: Why Income-Qualified Programs Need Premise-Level Precision",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bidgely.com/insights/beyond-basic-targeting-why-income-qualified-programs-need-premise-level-precision"
@@ -59,12 +65,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Unleashing Utility AI: Bidgely\u2019s Vision for the Future of Energy Management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bidgely.com/insights/unleashing-utility-ai-bidgelys-vision-for-the-future-of-energy-management"
   },
   {
    "date": "2026-01-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Avista AMI Data & Bidgely's DER Analytics as a Use-Case Generator: How The Utility's Data-Driven Culture Is Keeping It Future-Ready",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2025-12-20",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "How PNM is Leveraging AMI Data to Optimize Time-Varying Rates",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2025-12-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Bidgely Accelerates AI Agents for Utilities as a Launch Partner for Snowflake Intelligence",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2025-11-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Navigating Extreme Wholesale Market Volatility: How European Energy Retailers Can Shield Margins Through Customer-Side Demand Flexibility",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2025-08-25",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Customer Churn & Commoditisation: How European Energy Retailers Can Win on Value",

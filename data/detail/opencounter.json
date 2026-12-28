@@ -23,6 +23,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Is OpenCounter Right for Your City?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.opencounter.com/blog/is-opencounter-right-for-your-city/"
@@ -41,6 +42,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Get to Know OpenCounter\u2019s Special Events Portal",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.opencounter.com/blog/get-to-know-opencounters-special-events-portal/"
@@ -50,6 +52,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Three Ways Permitting Systems Fail When It Comes to Special Events",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.opencounter.com/blog/3-ways-permitting-systems-fail-special-events/"
@@ -86,6 +89,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What is Permit Discovery?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.opencounter.com/blog/what-is-permit-discovery/"

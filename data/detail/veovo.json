@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-09-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Veovo and Overdrive IoT partner to connect airside intelligence with airport-wide operations",
@@ -20,9 +21,11 @@
   },
   {
    "date": "2026-04-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Veovo to acquire Dubai Technology Partners",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "to acquire",
    "url": "https://veovo.com/insights/news/veovo-to-acquire-dubai-technology-partners"
@@ -92,9 +95,11 @@
   },
   {
    "date": "2020-09-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Airport-wide Flow Management: An interview with James Williamson",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://veovo.com/insights/articles/flow-management-james-williamson"

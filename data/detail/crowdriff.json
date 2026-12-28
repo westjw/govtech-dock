@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Always Be Sourcing: Inside Visit Chattanooga\u2019s Team-Wide Library",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://crowdriff.com/resources/chattanoogas-team-wide-library/"
@@ -32,6 +33,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "More Stories, Less Coordination. How a Small Social Team Covers All of Ontario",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://crowdriff.com/resources/more-stories-less-coordination-how-a-small-team-covers-all-of-ontario/"

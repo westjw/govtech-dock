@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Label Was on the Jar",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.accounttree.com/post/the-label-was-on-the-jar"
@@ -15,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Nobody Ever Won a Game With a Cleaner Box Score",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.accounttree.com/post/nobody-ever-won-a-game-with-a-cleaner-box-score"
@@ -25,6 +28,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "She Opened With Her Own Money",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.accounttree.com/post/she-opened-with-her-own-money"
@@ -35,6 +39,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "We Digitized the Form and Threw Away the Envelope",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.accounttree.com/post/we-digitized-the-form-and-threw-away-the-envelope"
@@ -45,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "What a Defensible Approval Workflow Actually Looks Like",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.accounttree.com/post/what-a-defensible-approval-workflow-actually-looks-like"
@@ -55,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "What GASB 84 Really Changed About Student Activity Fund Management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.accounttree.com/post/what-gasb-84-really-changed-about-student-activity-fund-management"
@@ -75,6 +82,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Activity Fund Audit Findings \u2014 System Problems, Not People Problems",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.accounttree.com/post/activity-fund-audit-findings-system-problems-not-people-problems"
@@ -85,6 +93,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Activity Fund Audit Findings \u2014 Student Activity Fund Systems That Work",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.accounttree.com/post/activity-fund-audit-findings-student-activity-fund-systems-that-work"
@@ -95,6 +104,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Activity Funds: Everyone\u2019s Problem \u2014 and Opportunity",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.accounttree.com/post/activity-funds-everyone-s-problem-and-opportunity"

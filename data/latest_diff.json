@@ -1,118 +1,517 @@
 {
-  "date": "2026-12-26",
-  "previous": "2026-12-25",
+  "date": "2026-12-28",
+  "previous": "2026-12-26",
   "changes": [
+    {
+      "company": "Motorola Solutions",
+      "id": "motorola-solutions",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://motoro"
+    },
+    {
+      "company": "ZOLL Medical",
+      "id": "zoll-medical",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://zoll.w"
+    },
+    {
+      "company": "Xylem",
+      "id": "xylem",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://xylem."
+    },
+    {
+      "company": "Badger Meter",
+      "id": "badger-meter",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://badger"
+    },
+    {
+      "company": "Mueller Water Products",
+      "id": "mueller-water-products",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://muelle"
+    },
+    {
+      "company": "LeagueApps",
+      "id": "leagueapps",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 404 for https://boards-api.greenhou"
+    },
+    {
+      "company": "Cubic Transportation Systems",
+      "id": "cubic-transportation-systems",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://cubic."
+    },
     {
       "company": "Optibus",
       "id": "optibus",
-      "from": "None found",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Itron",
+      "id": "itron",
+      "from": "Sales (non-AE)",
       "to": "Unknown",
-      "note": "robots.txt on www.comeet.com answered HT"
+      "note": "HTTP 429 rate limited for https://itron."
     },
     {
       "company": "Zencity",
       "id": "zencity",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
     },
     {
       "company": "Cellebrite",
       "id": "cellebrite",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Associate Account Executive (Israel - Petah Tik)"
     },
     {
       "company": "Cognyte",
       "id": "cognyte",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.com answered HT"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Manager (USA - Remote)"
     },
     {
       "company": "Penlink",
       "id": "penlink",
-      "from": "Sales (non-AE)",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Senior Salesforce Administrator only"
+    },
+    {
+      "company": "Veritone",
+      "id": "veritone",
+      "from": "Yes",
       "to": "Unknown",
-      "note": "robots.txt on www.comeet.com answered HT"
+      "note": "HTTP 429 rate limited for https://verito"
+    },
+    {
+      "company": "Boston Dynamics",
+      "id": "boston-dynamics",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://boston"
     },
     {
       "company": "Iris ID Systems",
       "id": "iris-id-systems",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Modaxo",
+      "id": "modaxo",
       "from": "Yes",
       "to": "Unknown",
-      "note": "network error: robots.txt on irisid.com "
+      "note": "HTTP 429 rate limited for https://modaxo"
+    },
+    {
+      "company": "TransTrack Solutions Group",
+      "id": "transtrack-solutions-group",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://modaxo"
     },
     {
       "company": "Imagry",
       "id": "imagry",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Bentley Systems",
+      "id": "bentley-systems",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://bentle"
+    },
+    {
+      "company": "Intellicene",
+      "id": "intellicene",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://volari"
+    },
+    {
+      "company": "Mitel",
+      "id": "mitel",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://mitel."
+    },
+    {
+      "company": "Palo Alto Networks",
+      "id": "palo-alto-networks",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://paloal"
+    },
+    {
+      "company": "Proofpoint Inc",
+      "id": "proofpoint-inc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://proofp"
+    },
+    {
+      "company": "Thomson Reuters",
+      "id": "thomson-reuters",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://thomso"
+    },
+    {
+      "company": "Trimble",
+      "id": "trimble",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://trimbl"
+    },
+    {
+      "company": "Workday",
+      "id": "workday",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://workda"
+    },
+    {
+      "company": "Vector Airport Systems",
+      "id": "vector-airport-systems",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "network error: robots.txt on www.vector-"
+    },
+    {
+      "company": "Lytx",
+      "id": "lytx",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://lytx.w"
+    },
+    {
+      "company": "Valmont Industries",
+      "id": "valmont-industries",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://valmon"
+    },
+    {
+      "company": "American Fidelity",
+      "id": "american-fidelity",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://americ"
+    },
+    {
+      "company": "DTN",
+      "id": "dtn",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://dtn.wd"
+    },
+    {
+      "company": "Gainwell Technologies",
+      "id": "gainwell-technologies",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "https://jobs.gainwelltechnologies.com's "
+    },
+    {
+      "company": "WellSky",
+      "id": "wellsky",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://wellsk"
+    },
+    {
+      "company": "Bonterra",
+      "id": "bonterra",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://bonter"
+    },
+    {
+      "company": "Qualifacts",
+      "id": "qualifacts",
       "from": "None found",
       "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "note": "HTTP 429 rate limited for https://qualif"
+    },
+    {
+      "company": "ModivCare",
+      "id": "modivcare",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://modivc"
     },
     {
       "company": "Singlewire Software",
       "id": "singlewire-software",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Teledyne FLIR",
+      "id": "teledyne-flir",
       "from": "Yes",
       "to": "Unknown",
-      "note": "page scan found no listings"
+      "note": "HTTP 429 rate limited for https://flir.w"
+    },
+    {
+      "company": "Thales",
+      "id": "thales",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://thales"
     },
     {
       "company": "UVeye",
       "id": "uveye",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Area Sales Manager (MN, ND, SD) (Minnesota, MN)"
     },
     {
       "company": "Bond Sports",
       "id": "bond-sports",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Sales Development Rep - Hockey only"
+    },
+    {
+      "company": "Hach (Veralto)",
+      "id": "hach",
       "from": "Sales (non-AE)",
       "to": "Unknown",
-      "note": "robots.txt on www.comeet.com answered HT"
+      "note": "HTTP 503 for https://www.hach.com/career"
+    },
+    {
+      "company": "Vanderlande",
+      "id": "vanderlande",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://vander"
+    },
+    {
+      "company": "CourtSmart",
+      "id": "courtsmart",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Adtran",
+      "id": "adtran",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://adtran"
+    },
+    {
+      "company": "Boldyn Networks",
+      "id": "boldyn-networks",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://baicom"
+    },
+    {
+      "company": "OCLC",
+      "id": "oclc",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://oclc.w"
+    },
+    {
+      "company": "SmartWorks",
+      "id": "smartworks",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://harris"
+    },
+    {
+      "company": "Nelnet Campus Commerce",
+      "id": "nelnet-campus-commerce",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://nelnet"
+    },
+    {
+      "company": "Harris",
+      "id": "harris",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://harris"
     },
     {
       "company": "SuperCom",
       "id": "supercom",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.com answered HT"
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
     },
     {
       "company": "GIS WebTech",
       "id": "gis-webtech",
-      "from": "None found",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Blackbaud",
+      "id": "blackbaud",
+      "from": "Yes",
       "to": "Unknown",
-      "note": "network error: robots.txt on giswebtech."
+      "note": "HTTP 429 rate limited for https://blackb"
+    },
+    {
+      "company": "Cloudera",
+      "id": "cloudera",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://cloude"
+    },
+    {
+      "company": "CrowdStrike",
+      "id": "crowdstrike",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://crowds"
+    },
+    {
+      "company": "ESET LLC",
+      "id": "eset-llc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://eset.w"
     },
     {
       "company": "Kaltura Inc",
       "id": "kaltura-inc",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive, Media & Telco (Singapore)"
+    },
+    {
+      "company": "KYRIBA",
+      "id": "kyriba",
       "from": "Yes",
       "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "note": "HTTP 429 rate limited for https://kyriba"
+    },
+    {
+      "company": "Pluralsight",
+      "id": "pluralsight",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://plural"
+    },
+    {
+      "company": "REPAY",
+      "id": "repay",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://repay."
+    },
+    {
+      "company": "SailPoint",
+      "id": "sailpoint",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://sailpo"
     },
     {
       "company": "SysAid",
       "id": "sysaid",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Business Development Representativ only"
+    },
+    {
+      "company": "Tricentis",
+      "id": "tricentis",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://tricen"
+    },
+    {
+      "company": "Workiva",
+      "id": "workiva",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://workiv"
+    },
+    {
+      "company": "GENESYS",
+      "id": "genesys",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://genesy"
+    },
+    {
+      "company": "Sharecare",
+      "id": "sharecare",
       "from": "Sales (non-AE)",
       "to": "Unknown",
-      "note": "robots.txt on www.comeet.com answered HT"
+      "note": "HTTP 429 rate limited for https://sharec"
+    },
+    {
+      "company": "Syniverse",
+      "id": "syniverse",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://synive"
+    },
+    {
+      "company": "BlackBerry",
+      "id": "blackberry",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://bb.wd3"
+    },
+    {
+      "company": "AVEVA Software, LLC",
+      "id": "aveva-software-llc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://aveva."
     },
     {
       "company": "Claroty",
       "id": "claroty",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Enterprise Account Executive, Cent (United States)"
+    },
+    {
+      "company": "ETAP",
+      "id": "etap-operation-technology",
       "from": "Yes",
       "to": "Unknown",
-      "note": "robots.txt on www.comeet.co answered HTT"
+      "note": "HTTP 429 rate limited for https://aveva."
     },
     {
       "company": "Exodigo",
       "id": "exodigo",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "robots.txt on www.comeet.com answered HT"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (United States Remo)"
     }
   ]
 }

@@ -2,24 +2,29 @@
  "news": [
   {
    "date": "2025-05-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beyond Lucid Technologies Connects Unprecedented Number of Fire & EMS Services to Manifest MedEx Through California\u2019s Statewide Data Exchange Framework",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.beyondlucid.com/news/beyond-lucid-technologies-connects-unprecedented-number-of-fire-amp-ems-services-to-manifest-medex-through-californias-statewide-data-exchange-framework"
   },
   {
    "date": "2025-03-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The R.U.S.H. Initiative, a Tech-Enabled Collaborative Care and Response Model from Beyond Lucid Technologies, Named a \u201cCutting Edge Practice\u201d by the Association of Maternal & Child Health Programs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.beyondlucid.com/news/amchp-cutting-edge"
   },
   {
    "date": "2025-03-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Serving Communities HIO & Beyond Lucid Technologies Connect San Francisco Bay Area Fire and EMS Services to California\u2019s Statewide Data Exchange Framework",
@@ -29,15 +34,18 @@
   },
   {
    "date": "2025-02-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "BEFORE OPERATIONAL STRESS: The Mental Toll of High-Stress Professions: A Conversation with Jonathon Feit",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.beyondlucid.com/news/blog-post-title-four-serkg"
   },
   {
    "date": "2024-04-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beyond Lucid Technologies Promotes Art Groux to Chief Partner-Client Officer",
@@ -47,9 +55,11 @@
   },
   {
    "date": "2024-04-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beyond Lucid Technologies Recognized as an 'Ally in Action' Supporting USDOT\u2019s Safety Initiatives",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.beyondlucid.com/news/blog-post-title-three-ggrh2-r9thf"

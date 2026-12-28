@@ -2,18 +2,22 @@
  "news": [
   {
    "date": "2024-06-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "AI Serving Elected Office: Deus ex Machina?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.osetfoundation.org/blog/deus-ex-machina"
   },
   {
    "date": "2024-04-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Prioritizing People in Election Infrastructure Procurement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.osetfoundation.org/blog/election-tech-procurement"
@@ -101,6 +105,7 @@
   },
   {
    "date": "2023-07-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "On Our Nation\u2019s 247th Birthday",

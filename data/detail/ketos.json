@@ -2,45 +2,55 @@
  "news": [
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Week in Water: The Water This Year (December 2026)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/the-week-in-water-the-water-this-year-december-2026"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "The Week in Water: 26K Pounds of Dioxane Into the Mississippi (December 2026)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/the-week-in-water-26k-pounds-of-dioxane-into-the-mississippi-december-2026"
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "The Week in Water: Before and After: Iowa\u2019s Lead Azide Blast (December 2026)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/the-week-in-water-before-and-after-iowas-lead-azide-blast-december-2026"
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "The Week in Water: 34 Violations on One Pipeline Reroute (November 2026)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/the-week-in-water-34-violations-on-one-pipeline-reroute-november-2026"
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "The Week in Water: 99 Percent of Rivers, Never Sampled (November 2026)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/the-week-in-water-99-percent-of-rivers-never-sampled-november-2026"
@@ -50,6 +60,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "The Week in Water: Gallons on the Ballot (November 2026)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/the-week-in-water-gallons-on-the-ballot-november-2026"
@@ -60,6 +71,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Central Valley Nitrate Control Program: Who Must Comply, Deadlines and Free Well Testing",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/central-valley-nitrate-control-program"
@@ -70,6 +82,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Cooling Tower Blowdown Discharge: Permits, Limits and Testing for Data Centers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/cooling-tower-blowdown-discharge-permits"
@@ -80,6 +93,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "California Data Center Water Law (AB 2619 and AB 2469): What Operators Must Report",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/california-data-center-water-law"
@@ -89,24 +103,29 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
    "headline": "The Week in Water: Not a Drop to Drink (October 2026)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/the-week-in-water-not-a-drop-to-drink-october-2026"
   },
   {
    "date": "2026-10-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "The Week in Water: Three Weeks, Zero Chlorine (October 2026)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/the-week-in-water-three-weeks-zero-chlorine-october-2026"
   },
   {
    "date": "2026-10-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-26",
    "headline": "The Week in Water: Trial by Firewater (October 2026)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/the-week-in-water-trial-by-firewater-october-2026"

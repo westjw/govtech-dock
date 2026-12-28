@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Handtevy and PSTrax Bring Controlled Substance Documentation to the Point of Care",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "ScanSafe\u2122 Wins 2026 EMS World Innovation Award as Handtevy Brings Barcode Medication Safety to the Ambulance and the Emergency Department",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Indiana EMS Partnership Renewed: More Rural Agencies Gain Access to Handtevy",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-10-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
    "headline": "Handtevy Completes SOC 2 Type 2 Examination, Reinforcing Its Commitment to Security and Trust in Emergency Care",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-10-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
    "headline": "Florida Funds Handtevy Mobile for Hospital Emergency Departments and EMS Statewide",
@@ -47,45 +52,55 @@
   },
   {
    "date": "2025-09-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "FL Invests in Handtevy Technology to Transform Rural Emergency Care",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.handtevy.com/news/fl-invests-in-handtevy-technology-to-transform-rural-emergency-care/"
   },
   {
    "date": "2025-05-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Patrick Bavaro Named Chief Growth Officer as Handtevy Expands Its Reach",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.handtevy.com/news/patrick-bavaro-named-chief-growth-officer-as-handtevy-expands-its-reach/"
   },
   {
    "date": "2025-05-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "HealthEMS MobileTouch Joins Our Growing List of Trusted Integration Partners",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.handtevy.com/news/epcr-integration-healthems-sansio-mobiletouch/"
   },
   {
    "date": "2025-01-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Handtevy Welcomes Dan Moran as Vice President of Education",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as Vice President",
    "url": "https://www.handtevy.com/news/handtevy-welcomes-dan-moran-as-vp-of-education/"
   },
   {
    "date": "2024-04-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "State Partnership Drives Handtevy Adoption in Indiana, Enhancing Lifesaving Emergency Response for EMS",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.handtevy.com/news/indiana-state-partnership-with-handtevy/"

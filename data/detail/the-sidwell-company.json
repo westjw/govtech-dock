@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Real results for the counties and cities we serve",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sidwellco.com/company/resources/case-studies/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Principal Meridians & Base Lines",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sidwellco.com/company/resources/principal-meridians-base-lines/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Public Land Survey System",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sidwellco.com/company/resources/public-land-survey-system/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Useful Land Measurements & Conversions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sidwellco.com/company/resources/useful-land-measurements-conversions/"

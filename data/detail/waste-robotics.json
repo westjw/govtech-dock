@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "5 Industry Shifts That Defined 2025 in Modern Recycling",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.wasterobotic.com/en/blog/5-industry-shifts-that-defined-2025-in-modern-recycling"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Waste Robotics and AE Gibson & Sons Announce Strategic Partnership to Advance AI-Powered Waste Sorting in Australia",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.wasterobotic.com/en/blog/waste-robotics-and-ae-gibson-sons-announce-strategic-partnership-to-advance-ai-powered-waste-sorting-in-australia"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Building Confidence in Robotic Sorting Decisions with Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.wasterobotic.com/en/blog/building-confidence-in-robotic-sorting-decisions-with-data"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Temporary Worker to Industry Leader Shannon Dwire's Inspiring Path",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.wasterobotic.com/en/blog/from-temporary-worker-to-industry-leader-shannon-dwyers-inspiring-path"
@@ -41,12 +45,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "NextWaste and Waste Robotics Announce a Strategic Partnership in the French Market",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.wasterobotic.com/en/blog/nextwaste-and-waste-robotics-announce-a-strategic-partnership-in-the-french-market"
   },
   {
    "date": "2025-01-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beyond the Bin, Designing a Future without Waste",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2024-12-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Protecting Workers in Waste Management",

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "NG9-1-1 Transition Update: What the Latest Moves Mean for OSPs",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Campus Emergency Response and Communication in Action",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Confidence on Every Call: How Clearspan and Intrado Close the E9-1-1 Location Gap for Remote Users",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-10-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "End-to-End Monitoring and Emergency Coordination for Military Installations",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-10-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "The Path to NG9-1-1 Compliance: Whitepaper",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-10-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "Nextiva Advances NG9-1-1 Compliance Readiness with Intrado NG Nexus",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-15",
    "headline": "Your Car Could Call 9-1-1 Faster Than You Can",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-10-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-15",
    "headline": "Improving Emergency Response Outcomes at Hotels and Resorts",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-07",
    "headline": "Estado de la Industria del 911 en EE. UU. en 2026",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-09-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-11",
    "headline": "5 Common NG9-1-1 Operational Gaps \u2013 And How to Fix Them",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-09-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-11",
    "headline": "National Preparedness Month: How Intrado Helps Organizations Stay Ready",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-09-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "You Are Not Alone: Recognizing 988 Day of Awareness",

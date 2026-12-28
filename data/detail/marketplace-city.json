@@ -59,6 +59,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Biggest Update Ever to Clearbox Source",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://go.marketplace.city/blog/the-biggest-update-to-clearbox-source-ever"
@@ -68,6 +69,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How North Texas Is Sourcing Startup Solutions for an Entire Region \u2014 Not Just One City",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://go.marketplace.city/blog/how-north-texas-connected-sources-regional-innovation"
@@ -77,6 +79,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How the City of Mesa Went From 28 Vendors to a Confident Council Vote in Weeks",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://go.marketplace.city/blog/how-city-of-mesa-modernized-capital-planning"
@@ -86,6 +89,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beyond \"Government Drones\": Five New, Function-Specific Drone Market Landscapes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://go.marketplace.city/blog/drone-market-landscapes-public-sector"
@@ -95,6 +99,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Every Vendor Response, Side by Side: Introducing Responses in Clearbox Procure",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://go.marketplace.city/blog/response-evaluation-tool-clearbox-procure"

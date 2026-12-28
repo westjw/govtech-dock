@@ -5,33 +5,40 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Warm Hugs and Holiday Wishes from Our Team to Yours",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.synectmedia.com/post/warm-hugs-and-holiday-wishes-from-our-team-to-yours"
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "From Innovation to Action: 7 Highlights to Help You Build Better Passenger Experiences in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.synectmedia.com/post/from-innovation-to-action-7-highlights-to-help-you-build-better-passenger-experiences-in-2027"
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Synect's Work with TSA, MCO, and BUR Named Finalists for the 2027 Digital Signage Awards",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.synectmedia.com/post/synect-s-work-with-tsa-mco-and-bur-named-finalists-for-the-2027-digital-signage-awards"
   },
   {
    "date": "2026-10-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "How Airports Can Increase Checkpoint Throughput",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.synectmedia.com/post/how-airports-can-increase-checkpoint-throughput"

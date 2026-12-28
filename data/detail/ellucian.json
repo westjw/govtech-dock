@@ -4,16 +4,28 @@
    "date": "2026-12-18",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
-   "headline": "Artificial Intelligence, Migration and Modernization, Student Information Systems",
+   "headline": "What is a Student Information System (SIS)?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ellucian.com/blog/what-student-information-system-higher-ed"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Many Hats, One Home: How Tom Kruse Keeps Technology Moving at Loras College",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/heroes-higher-ed-tom-kruse-loras-college"
   },
   {
    "date": "2026-12-14",
    "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "Institutional Success Through a Central Workspace",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ellucian.com/blog/institutional-success-through-central-workspace"
@@ -22,7 +34,8 @@
    "date": "2026-12-09",
    "date_source": "index-text",
    "first_seen": "2026-12-09",
-   "headline": "Student Success and Retention, Thought Leadership",
+   "headline": "Graduation Shouldn't Require Students to Stitch Their College Experience Together",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ellucian.com/blog/student-retention-institutional-transformation"
@@ -31,7 +44,8 @@
    "date": "2026-12-09",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
-   "headline": "Artificial Intelligence, Thought Leadership",
+   "headline": "Before You Buy AI for Higher Education: 12 Questions Every Institution Should Ask",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ellucian.com/blog/before-you-buy-ai-for-higher-education-12-questions-every-institution-should-ask"
@@ -41,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "How Institutions Use Engagement Scoring to Strengthen Alumni Connections",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ellucian.com/blog/universities-strengthen-alumni-connections-engagement-scoring"
@@ -67,16 +82,29 @@
    "date": "2026-11-12",
    "date_source": "index-text",
    "first_seen": "2026-11-10",
-   "headline": "By Dr. Warren Hilton",
+   "headline": "Community Colleges are Built for this Moment: Meeting the Needs of Students, Employers and Communities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ellucian.com/blog/community-colleges-workforce-student-success"
   },
   {
+   "date": "2026-11-12",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Federal Grant Funding is Changing: Why Preparation Matters and How Ellucian Grants Services Can Help",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/federal-grant-funding-higher-education-preparation"
+  },
+  {
    "date": "2026-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
-   "headline": "Successful higher education institutions strengthen data governance, build trusted AI foundations, and adopt AI responsibly.",
+   "headline": "The Evolution of Data Governance in the Age of AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ellucian.com/blog/strengthening-data-governance-in-the-age-of-ai"
@@ -89,24 +117,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ellucian.com/blog/how-digital-portfolio-helped-me-see-my-growth"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "index-text",
-   "first_seen": "2026-10-26",
-   "headline": "Artificial Intelligence, Data Security and Privacy",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/cybersecurity-awareness-month-key-insights-universities"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Shifting Mindsets: Turning Internal Roadblocks Into Academic Success",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/overcoming-barriers-academic-success"
   }
  ],
  "profile": {

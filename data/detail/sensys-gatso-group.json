@@ -47,15 +47,18 @@
   },
   {
    "date": "2026-06-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "Sensys Gatso Appoints Johan Norrman as Chief Technology Officer",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as Chief",
    "url": "https://www.sensysgatso.com/news/sensys-gatso-appoints-johan-norrman-as-chief-technology-officer"
   },
   {
    "date": "2026-06-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "Sensys Gatso utser Johan Norrman till ny Chief Technology Officer",
@@ -65,6 +68,7 @@
   },
   {
    "date": "2026-06-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "Sensys Gatso ernennt Johan Norrman zum Chief Technology Officer",
@@ -74,24 +78,29 @@
   },
   {
    "date": "2026-03-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "Pareto Securities Nordic Corporate Bond Conference",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sensysgatso.com/news/pareto-securities-nordic-corporate-bond-conference"
   },
   {
    "date": "2026-03-19",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "Sensys Gatso Group Celebrates Successful Week at Intertraffic Amsterdam",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sensysgatso.com/news/sensys-gatso-group-celebrates-successful-week-at-intertraffic-amsterdam"
   },
   {
    "date": "2026-03-19",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "Sensys Gatso Group firar en framg\u00e5ngsrik vecka p\u00e5 Intertraffic i Amsterdam",
@@ -101,6 +110,7 @@
   },
   {
    "date": "2026-03-19",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "Sensys Gatso Group blickt auf eine erfolgreiche Woche auf der Intertraffic Amsterdam zur\u00fcck",

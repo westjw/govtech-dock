@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Singlewire Software\u2019s InformaCast Alert Named Platinum Winner in THE Journal\u2019s 2026 Product of the Year Awards",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Integrated Campus Safety Platform",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Singlewire Software Launches Unified Campus Safety Management Suite",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Singlewire Software Introduces Campus Aware, a Complete Suite for K-12 Campus Movement and School Safety Management",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-10-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "48,000 Lockdown Messages. 32 Active Shooter Ones",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-09-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Keeping Communication Strong in Phone-Free Schools",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-09-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "How Edgewood High School Integrated Wearable Alert Badges Into Its Emergency Response Plan",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-09-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-11",
    "headline": "Security Automation Speeds Detection, Not Decisions",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-09-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-10",
    "headline": "New Data Shows How K-12 Schools Use Critical Communication Systems",

@@ -1,28 +1,45 @@
 {
  "news": [
   {
+   "date": "2026-12-27",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Geospatial Feature Extraction for Electric and Water Utilities",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ecopiatech.com/resources/blog/geospatial-feature-extraction-electric-water-utilities"
+  },
+  {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Open Source Building Footprints vs. Ecopia: Accuracy, Currency, Addresses, and Heights",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ecopiatech.com/resources/blog/microsoft-building-footprint-data-vs-ecopia"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Building a Citywide Sidewalk and Curb Ramp Inventory for ADA Transition Plans Without Field Surveys",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ecopiatech.com/resources/blog/pedestrian-mapping-ada-transition-plan-sidewalk-inventory"
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Advanced Transportation Features for Safer, More Accessible Street Networks",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ecopiatech.com/resources/blog/advanced-transportation-features-for-safer-street-networks"
@@ -56,9 +73,11 @@
   },
   {
    "date": "2026-10-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-25",
    "headline": "Ecopia AI Featured as Canadian Business Spotlight in Wealthsimple's Monthly Millionaire Contest",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ecopiatech.com/resources/news/ecopia-ai-featured-as-canadian-business-spotlight-in-wealthsimples-monthly-millionaire-contest"
@@ -98,15 +117,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ecopiatech.com/resources/blog/impervious-surface-mapping"
-  },
-  {
-   "date": "2026-08-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "Top 5 Applications for 3D GIS Data",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ecopiatech.com/resources/blog/top-5-applications-for-3d-gis-data"
   }
  ],
  "profile": {

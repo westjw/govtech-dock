@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "Klaus Spens to succeed Rudolf Hausladen as CEO of BEUMER Group",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-10-27",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-27",
    "headline": "ESG Report 2025/2026: BEUMER Group cuts Corporate Carbon Footprint by 26 per cent since 2023",
@@ -38,45 +40,55 @@
   },
   {
    "date": "2026-04-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Tradition meets \u201cMade Different\u201d \u2013 BEUMER Group becomes main partner of FC Gelsenkirchen-Schalke 04 e.V.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.beumergroup.com/press/tradition-meets-made-different-beumer-group-becomes-main-partner-of-fc-gelsenkirchen-schalke-04-e-v/"
   },
   {
    "date": "2026-03-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "BEUMER Group Highlights Scalable Sortation Strategies for Operational Resilience at MODEX 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.beumergroup.com/press/beumer-group-highlights-scalable-sortation-strategies-for-operational-resilience-at-modex-2026/"
   },
   {
    "date": "2026-03-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "BEUMER Group and Fraunhofer Institute for Material Flow and Logistics IML launch joint \u201cEnterprise Lab\u201d for mobile robotics",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launch",
    "url": "https://www.beumergroup.com/press/beumer-group-and-fraunhofer-institute-for-material-flow-and-logistics-iml-launch-joint-enterprise-lab-for-mobile-robotics/"
   },
   {
    "date": "2026-01-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "BEUMER Group inaugurates new state-of-the-art manufacturing facility in Taicang, China",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.beumergroup.com/press/beumer-group-inaugurates-new-state-of-the-art-manufacturing-facility-in-taicang-china/"
   },
   {
    "date": "2026-01-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "LogiMAT 2026: BEUMER Group focuses on innovation, automation and data-driven Customer Support",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.beumergroup.com/press/logimat-2026-beumer-group-focuses-on-innovation-automation-and-data-driven-customer-support/"

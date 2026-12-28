@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The AI Backbone for Aquatic Operations: Lynxight\u2019s Breakthrough Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/the-ai-backbone-for-aquatic-operations-lynxights-breakthrough-platform"
@@ -50,6 +51,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Embracing Technology to Improve Aquatic Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/embracing-technology-to-improve-aquatic-safety"
@@ -59,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Importance of Predictive Analytics in Pool Operations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/the-importance-of-predictive-analytics-in-pool-operations"
@@ -68,6 +71,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Prevention Over Detection: How Machine Learning Saves Lives",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/prevention-over-detection-how-machine-learning-saves-lives"

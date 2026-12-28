@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2025-01-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Announcing \u201cCogsdale\u2019s Public Sector and Utility Focused ERP Cloud\u201d",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cogsdale.com/newsroom/migration-accelerator"

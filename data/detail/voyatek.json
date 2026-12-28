@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Smarter Tax Policy Analysis: The Power of Simulation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.voyatek.com/insights/smarter-tax-policy-analysis-the-power-of-simulation/"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Leveraging Data Epistemology to Turn Insights into Action",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.voyatek.com/insights/leveraging-data-epistemology-to-turn-insights-into-action/"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Building Future Leaders: Inside the Voyatek Internship Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.voyatek.com/insights/building-future-leaders-inside-the-voyatek-internship-program/"

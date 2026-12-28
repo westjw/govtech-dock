@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "A Year of Giving Back: LONG Cares in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.long.com/blog/long-cares-2026-community-highlights/"
@@ -38,27 +40,33 @@
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Industrial Automation and UL 508A Panel Shop Services Built for Alaska",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.long.com/blog/industrial-automation-panel-shop-services-alaska/"
   },
   {
    "date": "2026-10-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "How Architectural Screens Help Buildings Meet Code",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.long.com/blog/how-architectural-screens-help-buildings-meet-code/"
   },
   {
    "date": "2026-09-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Airfoil vs. Eggcrate Sunshades: Which Is Best for Your Building?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.long.com/blog/airfoil-vs-eggcrate-sunshades-which-is-best-for-your-building/"

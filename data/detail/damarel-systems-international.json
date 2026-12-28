@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-16",
    "headline": "Damarel Appoints Chris Foster, CCO",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-16",
    "headline": "27th GHI Annual Conference 01 \u2013 03DEC",
@@ -23,6 +25,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "FiNDnet Enterprise \u2013 Want to Know More?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.damarel.com/news/findnet-enterprise-want-to-know-more/"
@@ -32,6 +35,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "New Airports Take Off With L-DCS!",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.damarel.com/news/new-airports-take-off-with-l-dcs/"
@@ -41,6 +45,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "Mobile Photo Capture with FiNDnet Enterprise!",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.damarel.com/news/mobile-photo-capture-with-findnet-enterprise/"
@@ -50,6 +55,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "FiNDnet Enterprise for Onet Airport Services",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.damarel.com/news/findnet-enterprise-for-onet-airport-services/"
@@ -65,6 +71,7 @@
   },
   {
    "date": "2022-04-19",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-09",
    "headline": "New Sites for L-DCS & LodeStone",
@@ -74,6 +81,7 @@
   },
   {
    "date": "2022-01-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-09",
    "headline": "L-DCS & LodeStone for Ras Al Khaimah, UAE",
@@ -83,6 +91,7 @@
   },
   {
    "date": "2021-11-04",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-09",
    "headline": "33rd IATA Ground Handling Conference",
@@ -92,6 +101,7 @@
   },
   {
    "date": "2021-09-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-09",
    "headline": "GHI Annual Conference 2021 \u2013 Welcome Back!",
@@ -101,6 +111,7 @@
   },
   {
    "date": "2021-07-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-09",
    "headline": "L-DCS & LodeStone for Globalia Groundforce",

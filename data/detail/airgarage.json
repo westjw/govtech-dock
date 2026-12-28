@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Metropolis Parking Alternatives for Property Owners (2026)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airgarage.com/blog/metropolis-parking-alternatives-2026"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How we used real-time data to unlock new revenue for a Class A property.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airgarage.com/blog/parking-strategy-class-a-property"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "LAZ Parking Alternatives: 5 Top Operator Options (2026)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airgarage.com/blog/laz-parking-alternatives-2026"
@@ -32,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "How one test saved a sacred cow from slaughter.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airgarage.com/blog/proration-test-results"
@@ -41,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "How competitor pricing affects your parking demand.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airgarage.com/blog/competitor-pricing-parking-demand"
@@ -50,6 +55,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Introducing Visibility: A Live View of Your Asset, From Anywhere",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.airgarage.com/blog/visibility-page"
@@ -59,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Here\u2019s how local events impact parking revenue and demand.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airgarage.com/blog/events-impact-parking-demand"
@@ -68,24 +75,38 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "5 Top Options for ABM Parking Alternatives (2026)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airgarage.com/blog/abm-parking-alternatives-2026"
+  },
+  {
+   "date": "2026-05-05",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "How does weather affect parking demand?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airgarage.com/blog/weather-affect-parking-demand"
   },
   {
    "date": "2026-04-30",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How parking demand works, and how to influence it.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airgarage.com/blog/how-parking-demand-works"
   },
   {
    "date": "2026-04-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Introducing Property Insights: See the demand dynamics shaping your asset's performance",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.airgarage.com/blog/property-insights"
@@ -94,19 +115,11 @@
    "date": "2026-03-12",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
-   "headline": "Return to office recovery",
+   "headline": "How national RTO trends are affecting the parking industry.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airgarage.com/blog/how-rto-trends-affect-parking"
-  },
-  {
-   "date": "2026-02-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "The key culprits are a lack of data and no usage visibility",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.airgarage.com/blog/5-levels-of-parking-management"
   }
  ],
  "profile": {

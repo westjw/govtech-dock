@@ -47,6 +47,7 @@
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "How Engineering Managers Use Construction Management Software",
@@ -56,6 +57,7 @@
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Municipal Water Infrastructure Construction: How Contractors Deliver for City Owners",
