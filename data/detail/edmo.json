@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Admitted Student Engagement: 10 Strategies to Turn Admits Into Enrollments",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://goedmo.com/blog/admitted-student-engagement/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Higher Education Technology for Universities: Five Tests to Run Before the Next Budget Cycle",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://goedmo.com/blog/higher-education-technology-enrollment-leaders/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Yield Rate vs Acceptance Rate: What They Reveal About Enrollment Performance",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://goedmo.com/blog/yield-rate-vs-acceptance-rate/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "College Admissions Trends 2027 and What Enrollment Leaders Should Prepare For",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://goedmo.com/blog/college-admissions-trends/"
@@ -41,12 +45,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Best Strategies to Improve Graduate Student Recruitment in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://goedmo.com/blog/graduate-student-recruitment/"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Adult Learner Recruitment: How Colleges Can Attract and Enroll Adult Students",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "What Is Enrollment Yield Rate? Formula and Strategies to Improve It",
@@ -68,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "The State of Admissions Automation in Higher Education: Key Findings and Trends for 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://goedmo.com/blog/state-of-admissions-automation-in-higher-ed/"

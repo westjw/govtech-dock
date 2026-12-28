@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "Parcel data update | November 2026",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-06",
    "headline": "Parcel data update | October 2026",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-06",
    "headline": "Why parcel data creates GIS headaches (and how to fix it)",
@@ -38,36 +41,44 @@
   },
   {
    "date": "2026-09-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Parcel data update | September 2026",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "update",
    "url": "https://regrid.com/blog/parcel-data-update-september-2026"
   },
   {
    "date": "2026-08-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The invisible lines that shape our world: A conversation with the authors of Parcels",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://regrid.com/blog/the-invisible-lines-that-shape-our-world-a-conversation-with-the-authors-of-parcels"
   },
   {
    "date": "2026-08-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How the Regrid MCP Server connects AI agents to parcel data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://regrid.com/blog/how-the-regrid-mcp-server-connects-ai-agents-to-parcel-data"
   },
   {
    "date": "2026-08-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Expanding boundaries: Regrid European parcel data is here",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://regrid.com/blog/expanding-boundaries-regrid-european-parcel-data-is-here"

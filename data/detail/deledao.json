@@ -65,27 +65,33 @@
   },
   {
    "date": "2026-08-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Stronger Parent Engagement Starts with Going Beyond CIPA\u2019s Requirements | IT Teams",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.deledao.com/post/for-it-teams-stronger-parent-engagement-starts-with-going-beyond-cipa-s-requirements"
   },
   {
    "date": "2026-07-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "300 Teachers Reveal Where Digital Distractions Are Rising Fastest in the US | 2026 SURVEY",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.deledao.com/post/survey-ai-misuse-not-rising-equally-300-teachers-distraction-rates-in-us"
   },
   {
    "date": "2026-07-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "\u201cGood\u201d vs \u201cBad\u201d Screen Time: What IT and Teachers Need to Know in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.deledao.com/post/lausd-new-screen-time-policy-redefine-1-1-k12-schools"

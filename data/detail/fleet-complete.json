@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Fleet Complete Transitioning to Powerfleet: Driving Forward Together Under One Powerful Brand",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fleetcomplete.com/company/newsroom/fleet-complete-transitioning-to-powerfleet-driving-forward-together-under-one-powerful-brand/"
@@ -32,6 +33,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Powerfleet (formerly Fleet Complete)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fleetcomplete.com/resources/case-studies/"

@@ -1,28 +1,72 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "How to Improve NSS Response Rates: Lessons from the 2026 Global Response Rates Report",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://explorance.com/blog/how-to-improve-nss-response-rates"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
-   "headline": "Teaching Effectiveness & Student Success",
+   "headline": "Centralized vs. Decentralized Surveys: How to Build Survey Governance in Higher Education",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://explorance.com/blog/centralized-vs-decentralized-surveys-higher-education"
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Explorance Blue 9.9: More Connected, with Clearer Insights and Easier Workflows",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://explorance.com/blog/explorance-blue-99-more-connected-clearer-insights"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "How to Raise Course Evaluation Response Rates: Lessons From the Global Response Rates Report 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://explorance.com/blog/how-to-raise-course-evaluation-response-rates"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Explorance Launches MLY QILT Model to Help Australian Universities Unlock Deeper Insights from Student Feedback",
+   "headline_source": "article",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://explorance.com/news/explorance-launches-mly-qilt-model-to-help-australian-universities-unlock-deeper-insights-from-student-feedback"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Psychological Safety in International Higher Education: Make It Safe to Speak and Safe to Listen",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://explorance.com/blog/psychological-safety-in-student-feedback"
   },
   {
    "date": "2026-11-19",
    "date_source": "index-text",
    "first_seen": "2026-11-21",
    "headline": "Explorance Global Response Rates Report Finds Top Survey Programs Use a Common Foundation, Deploy Targeted Features and Strategies",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://explorance.com/news/explorance-global-response-rates-report-finds-top-survey-programs-use-a-common-foundation-deploy-targeted-features-and-strategies"
@@ -32,15 +76,37 @@
    "date_source": "index-text",
    "first_seen": "2026-10-14",
    "headline": "Allen Community College Streamlines Course Evaluations and Strengthens Feedback Insights with Explorance Blue",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://explorance.com/news/allen-community-college-streamlines-course-evaluations-and-strengthens-feedback-insights-with-explorance-blue"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Explorance and BCNET Announce New Partnership to Amplify Student Voices Across Higher Education in British Columbia",
+   "headline_source": "article",
+   "kind": "product",
+   "kind_rule": "Announce New",
+   "url": "https://explorance.com/news/explorance-and-bcnet-announce-new-partnership-to-amplify-student-voices-across-higher-education-in-british-columbia"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "How to Shift Your Talent Management Mindset to a Skills-Based Approach",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://explorance.com/blog/skills-based-approach-mindset-talent-management"
   },
   {
    "date": "2026-10-21",
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Wired to Know: 10 Highlights from the Explorance Europe Summit 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://explorance.com/blog/wired-to-know-10-highlights-from-the-explorance-europe-summit-2026"
@@ -50,63 +116,10 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "From Listening to Lasting Change: Highlights from Student Voices in Higher Education 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://explorance.com/blog/student-voices-in-higher-education-manchester-recap-2026"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "index-text",
-   "first_seen": "2026-10-08",
-   "headline": "From Student Evaluations to Actionable Insights with Blue and MLY at Universidad Panamericana",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://explorance.com/news/from-student-evaluations-to-actionable-insights-with-blue-and-mly-at-universidad-panamericana"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Creating a More Flexible, Connected Course Evaluation Process at CSUDH with Explorance Blue",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://explorance.com/news/creating-a-more-flexible-connected-course-evaluation-process-at-csudh-with-explorance-blue"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Transforming Manual Course Evaluations at Prism Career Institute with Explorance Blue",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://explorance.com/news/transforming-manual-course-evaluations-at-prism-career-institute-with-explorance-blue"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Explorance Blue 9.8: Built Around Customer Needs, Designed for Better Feedback",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://explorance.com/blog/explorance-blue-9-8-built-around-customer-needs-designed-for-better-feedback"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Creating a Future-Ready Evaluation Process at South Texas College of Law Houston with Explorance Blue",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://explorance.com/news/creating-a-future-ready-evaluation-process-at-south-texas-college-of-law-houston-with-explorance-blue"
-  },
-  {
-   "date": "2026-09-03",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Transforming Course Evaluations and Supporting Teaching Excellence at Lamar State College-Port Arthur with Explorance Blue",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://explorance.com/news/transforming-course-evaluations-and-supporting-teaching-excellence-at-lamar-state-college-port-arthur-with-explorance-blue"
   }
  ],
  "profile": {

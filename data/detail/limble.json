@@ -47,6 +47,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Limble Ranks #1 for Usability, Implementation, and Results in G2's Winter 2027 Reports",
@@ -56,6 +57,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Limble's Triple-Digit Revenue Growth Marks Next Phase of Global Expansion",
@@ -92,6 +94,7 @@
   },
   {
    "date": "2026-10-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "What Preventive Maintenance Really Looks Like, According to 686 of Your Peers",

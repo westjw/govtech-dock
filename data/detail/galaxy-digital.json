@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Real Benefits of a Volunteer Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.galaxydigital.com/blog/volunteer-program-benefits"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Volunteer Leadership: The Ultimate Guide for Nonprofits",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.galaxydigital.com/blog/leading-volunteers"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Mastering Volunteer Management: The Ultimate Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.galaxydigital.com/blog/volunteer-management"
@@ -41,15 +44,27 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Managing Pro Bono Volunteers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.galaxydigital.com/blog/pro-bono-volunteers"
   },
   {
+   "date": "2025-08-19",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Corporate Volunteering: Your Company's Guide (+ Examples)",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.galaxydigital.com/blog/corporate-volunteerism"
+  },
+  {
    "date": "2025-08-08",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "starting a volunteer program",
+   "headline": "Starting a Volunteer Program from Scratch: The Ultimate Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.galaxydigital.com/blog/how-to-start-a-volunteer-program"
@@ -65,6 +80,7 @@
   },
   {
    "date": "2025-04-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The foundation of a strong volunteer retention strategy begins here.",
@@ -77,15 +93,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nonprofit Volunteer Recruitment: Overview + Top Strategies",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.galaxydigital.com/blog/volunteer-recruitment"
   },
   {
    "date": "2025-03-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
-   "headline": "recruiting and organizing event volunteers",
+   "headline": "7 Top Tips for Recruiting and Organizing Event Volunteers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.galaxydigital.com/blog/6-top-tips-for-recruiting-and-organizing-event-volunteers"
@@ -98,15 +117,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.galaxydigital.com/blog/volunteer-motivation"
-  },
-  {
-   "date": "2024-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The 15+ Best Volunteer Management Software Tools",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.galaxydigital.com/blog/volunteer-management-software"
   }
  ],
  "profile": {

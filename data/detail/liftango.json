@@ -2,18 +2,22 @@
  "news": [
   {
    "date": "2026-04-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Evolution of School Transport: Why the Model Needs to Change",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.liftango.com/resources/the-evolution-of-school-transport-why-the-model-needs-to-change"
   },
   {
    "date": "2026-03-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Rising Fuel Prices: How Organisations Can Support Employees and Reduce Commuting Costs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.liftango.com/resources/rising-fuel-prices-how-organisations-can-support-employees-and-reduce-commuting-costs"

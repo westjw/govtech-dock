@@ -20,6 +20,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Absentee Ballot Tracking Best Practices for the Final Few Days Before the Election",
@@ -29,6 +30,7 @@
   },
   {
    "date": "2026-09-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Final Stretch: Quality-Control Steps in the Last 60 Days Before Election Day",
@@ -38,45 +40,55 @@
   },
   {
    "date": "2026-08-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "MOVE Act Countdown: Your September 19 Ballot Mailing Checklist",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://phoenixelectionprinting.com/blog/move-act-countdown"
   },
   {
    "date": "2026-07-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Primary to General: The 4-Month Election Print Procurement Timeline",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://phoenixelectionprinting.com/blog/primary-to-general-election-print-procurement-timeline"
   },
   {
    "date": "2026-06-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Locking Down Your Paper Ballot Supply for November",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://phoenixelectionprinting.com/blog/order-paper-ballot-supply-for-november"
   },
   {
    "date": "2026-05-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Sustainable Elections: Eco-Friendly Practices in Ballot and Mailing Production",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://phoenixelectionprinting.com/blog/eco-friendly-practices-in-mailing-production"
   },
   {
    "date": "2026-04-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Post-Election Audit Trails: What to Ask Your Print Vendor",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://phoenixelectionprinting.com/blog/post-election-audit-trails"
@@ -92,6 +104,7 @@
   },
   {
    "date": "2026-02-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Inside Ballot Security: How Printing Choices Protect Election Integrity",

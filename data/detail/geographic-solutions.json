@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-20",
    "headline": "With a Little Help from Our Friends: The New VOS Sapphire AI+ Help Center",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-20",
    "headline": "Geographic Solutions' Paul Toomey Explores AI-Driven Workforce Innovation for HR Tech Cube",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "The DaVinci Awards Highlights Geographic Solutions' Approach to AI and Social Impact",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Paul Toomey Explores Medicaid Work Requirements in Forbes Business Council Article",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Geographic Solutions Named 2026 Tech Company of the Year by Tampa Bay Tech",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Career Development Month: Preparing Students for Tomorrow\u2019s Workforce",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Geographic Solutions Takes Workforce Innovation Further with Latest VOS Sapphire AI+ Release",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-11-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Geographic Solutions' Security Team Earns OnCon Icon Top 10 Information Security Team Award",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Geographic Solutions Welcomes Buse Hoffman as Public Relations Specialist",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Geographic Solutions Ranks Second Among Tampa Bay\u2019s Largest Software Developers",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Geographic Solutions' Melina Tabares Wins 2026 Herizon Award in 'Transformed a Company' Category",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
    "headline": "Justice Trends Features Paul Toomey on Closing the Gap in Reentry Employment Services Through Digitization",

@@ -5,6 +5,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "World Cup Advertising in Miami: Why Hyperlocal Reach Matters in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridefreebee.com/blog/the-world-cup-is-changing-how-brands-engage-locally"
@@ -14,6 +15,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Freebee & the DDA's Free Electric Rides Now Cover Downtown Miami, Brickell, and Edgewater.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridefreebee.com/blog/freebee-the-ddas-free-electric-rides-now-cover-downtown-miami-brickell-and-edgewater"
@@ -23,6 +25,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Seminole Scout Ridership Continues to Climb",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridefreebee.com/blog/seminole-scout-ridership-continues-to-climb"
@@ -32,12 +35,14 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Holly Springs Hopper Takes Off",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridefreebee.com/blog/holly-springs-hopper-takes-off"
   },
   {
    "date": "2026-01-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Freebee 2025 Wrapped 2025 Was a Record-Breaking Year for Freebee 2025 marked our biggest year ever. With 1.94 million passengers served, communities across the country continued to rely on Freebee for",

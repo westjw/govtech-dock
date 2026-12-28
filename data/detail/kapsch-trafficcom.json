@@ -10,6 +10,16 @@
    "url": "https://www.kapsch.net/en/newsroom/blog/make-the-most-of-infrastructure-harnessing-demand-management-for-enhanced-urban-mobility-and-traffic-efficiency"
   },
   {
+   "date": "2024-08-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "Das Beste aus der Infrastruktur machen: Nutzung der Nachfragesteuerung f\u00fcr eine verbesserte urbane Mobilit\u00e4t und Verkehrseffizienz",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kapsch.net/de/newsroom/blog/ktc-20240827-blog-de"
+  },
+  {
    "date": "2024-01-16",
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
@@ -28,6 +38,16 @@
    "url": "https://www.kapsch.net/es/sala-de-prensa/blog/interview-transport-networks-behave-in-ways-that-are-often-unpredictable"
   },
   {
+   "date": "2024-01-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "Interview: Das Verhalten der Verkehrsnetze ist oft unvorhersehbar",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kapsch.net/de/newsroom/blog/ktc-2024016-blog-de"
+  },
+  {
    "date": "2023-10-11",
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
@@ -37,16 +57,29 @@
    "url": "https://www.kapsch.net/en/newsroom/blog/ktc-20231011-blog-en"
   },
   {
+   "date": "2023-10-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "Kooperatives Korridormanagement ver\u00e4ndert den Stra\u00dfenverkehr - aber was ist das?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kapsch.net/de/newsroom/blog/ktc-20231011-blog-de"
+  },
+  {
    "date": "2023-09-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Read the full article",
+   "headline": "Vorteile von Kooperativen Korridormanagement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kapsch.net/de/newsroom/blog/post-ktc-20230907-de"
   },
   {
    "date": "2023-09-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "From Congestion to Connection: The Top 6 Benefits of Orchestrated Connected Corridors",
@@ -64,6 +97,16 @@
    "url": "https://www.kapsch.net/en/newsroom/blog/ktc-20230802-blog-en"
   },
   {
+   "date": "2023-08-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "Going local. Growing global. Interview mit Michael Engel.",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kapsch.net/de/newsroom/blog/ktc-20230802-blog-de"
+  },
+  {
    "date": "2023-06-21",
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
@@ -71,42 +114,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kapsch.net/en/newsroom/blog/ktc-20230621-blog-en"
-  },
-  {
-   "date": "2023-06-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "Localizar. Globalizaci\u00f3n. Entrevista con Carolin Treichl.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kapsch.net/es/sala-de-prensa/blog/ktc-20230621-blog-es"
-  },
-  {
-   "date": "2023-05-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "Going local. Growing global. Interview with Samuel Kapsch.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kapsch.net/en/newsroom/blog/ktc-20230517-blog-en"
-  },
-  {
-   "date": "2023-05-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "Going local. Growing global. Entrevista con Samuel Kapsch.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kapsch.net/es/sala-de-prensa/blog/ktc-20230517-blog-es"
-  },
-  {
-   "date": "2022-10-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "How authorities can accelerate public acceptance and adoption for Road User Charging",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kapsch.net/en/newsroom/blog/ktc-20211024-blog-en"
   }
  ],
  "profile": {

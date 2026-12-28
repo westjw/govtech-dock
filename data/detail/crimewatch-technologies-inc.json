@@ -1,6 +1,28 @@
 {
  "news": [
   {
+   "date": "2026-12-26",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "POLICE ACTIVITY DECEMBER 24 & 25, 2026!!!",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-24-25-2026"
+  },
+  {
+   "date": "2026-12-26",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "THANK YOU MAMA RUSSO'S",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/bucks/bensalem-pd/15488/post/thank-you-mama-russos-1"
+  },
+  {
    "date": "2026-12-25",
    "date_printed": true,
    "date_source": "json-ld",
@@ -101,24 +123,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/co/mesa/sheriff/134177/post/longtime-local-resident-arrested-child-sex-assault"
-  },
-  {
-   "date": "2026-12-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-23",
-   "headline": "Drug dealing nets Upper Allen man a state prison sentence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/cumberland/da/5591/post/drug-dealing-nets-upper-allen-man-state-prison-sentence"
-  },
-  {
-   "date": "2026-12-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-23",
-   "headline": "NCPD Joins in Goodnight Lights at MUSC",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/sc/charleston/north-charleston-pd/311885/post/ncpd-joins-goodnight-lights-musc"
   }
  ],
  "profile": {

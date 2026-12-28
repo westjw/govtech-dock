@@ -23,6 +23,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Citizens and City Staff Deserve Intelligent Zoning Tools: Here\u2019s What That Looks Like",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gridics.com/news/citizens-and-city-staff-deserve-better-zoning-tools-heres-what-that-looks-like/"
@@ -32,6 +33,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Gridics and Cherre Partner to Seamlessly Deliver Parcel-Level Zoning and Property Insights",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gridics.com/news/gridics-and-cherre-partner-to-seamlessly-deliver-parcel-level-zoning-and-property-insights/"
@@ -41,6 +43,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "City of Cupertino, CA Adds CodeHUB Text Publishing App from Gridics to Round Out Adoption of the Full Gridics Municipal Zoning Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gridics.com/news/cupertino-ca-adds-codehub-text-publishing/"
@@ -50,12 +53,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Orange County is Latest FL Municipality to Adopt the Gridics Municipal Zoning Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gridics.com/news/orange-county-is-latest-fl-municipality-to-adopt-the-gridics-municipal-zoning-platform/"
   },
   {
    "date": "2023-04-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Yuba County is Latest CA Municipality to Adopt the Gridics Municipal Zoning Platform",
@@ -65,6 +70,7 @@
   },
   {
    "date": "2023-02-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Homestead is the Latest Florida City to Adopt the Gridics Municipal Zoning Platform",
@@ -74,6 +80,7 @@
   },
   {
    "date": "2023-02-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Will ChatGPT Replace Your City\u2019s Zoning Department? Here\u2019s Why We Say No.",
@@ -83,6 +90,7 @@
   },
   {
    "date": "2022-09-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Boynton Beach Becomes 12th Florida City to Adopt the Gridics Municipal Zoning Platform",
@@ -92,6 +100,7 @@
   },
   {
    "date": "2022-07-27",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Cupertino is Latest California City to Upgrade Zoning & Planning Tech with Gridics",
@@ -101,6 +110,7 @@
   },
   {
    "date": "2022-06-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Fourth Largest City in Indiana Adopts the Gridics Municipal Zoning Platform",

@@ -95,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "GPRC for Operational Resilience: Navigating NIS2 and EU CER",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://corporater.com/blog/gprc-for-operational-resilience-navigating-nis2-and-eu-cer/"
@@ -104,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Enhancing the Three Lines Model with Business-Integrated GRC Technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://corporater.com/resources/enhancing-the-three-lines-model-with-business-integrated-grc-technology/"

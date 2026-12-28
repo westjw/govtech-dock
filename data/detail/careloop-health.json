@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-06-30",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-18",
    "headline": "\u201cIt gives people a safety net\u201d \u2013 a care coordinator\u2019s experience of rolling out CareLoop",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-06-30",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-18",
    "headline": "How the US is rethinking support for people living with psychosis",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-06-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-18",
    "headline": "A seat at the table: lived experience as expertise",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-05-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-18",
    "headline": "CareLoop Health partners with Ohio State University Wexner Medical Center to launch major US study for first-episode psychosis relapse prevention",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-05-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-18",
    "headline": "Person to person: peer support in digital health adoption",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-03-05",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-18",
    "headline": "The future of peer support in the NHS: relieving pressure on overstretched clinicians",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-01-27",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-18",
    "headline": "Two new advocacy organisation partnerships launched to strengthen user involvement",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-01-21",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-18",
    "headline": "How CareLoop will positively impact health inequalities in severe mental illness",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2025-11-13",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-18",
    "headline": "An interview with Professor Richard Drake: The role of CareLoop in the past and in the future",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2025-10-21",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-18",
    "headline": "How CareLoop can complement clinical care: a carer perspective",

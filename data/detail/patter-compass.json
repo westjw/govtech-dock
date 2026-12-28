@@ -59,6 +59,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "People Can't Use Resources They Don't Know Exist",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pattercompass.com/resources/people-cant-use-resources-they-dont-know-exist"
@@ -68,6 +69,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Stop Reacting, Start Connecting: Communication Has Become Housing\u2019s Hot-Button Issue",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pattercompass.com/resources/stop-reacting-start-connecting-communication-has-become-housings-hot-button-issue"
@@ -77,6 +79,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Tribal Housing Has a Communication Crisis That's Not Being Talked About",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pattercompass.com/resources/tribal-housing-has-a-communication-crisis-thats-not-being-talked-about"

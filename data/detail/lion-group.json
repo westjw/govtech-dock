@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-07-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "When Temperatures Rise, So Do Fire Risks",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lionprotects.com/blog/when-temperatures-rise-so-do-fire-risks"
@@ -14,6 +16,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Training Fire Safety Teams During Facility Openings and Expansions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lionprotects.com/blog/training-fire-safety-teams-during-facility-openings-and-expansions"
@@ -23,6 +26,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Improving Firefighter Performance Between Live Burn Evolutions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lionprotects.com/blog/improving-firefighter-performance-between-live-burn-evolutions"

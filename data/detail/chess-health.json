@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-21",
    "headline": "Digital Tools Help Put Rural Health Transformation Funding to Work",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-31",
    "headline": "Navigating Changes to SAMHSA\u2019s Approach to MOUD and Harm Reduction",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-31",
    "headline": "CHESS Health Partners with Ria Health to Bring 24/7 Peer-Backed Digital Recovery Support to Virtual Care",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-09-30",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-06",
    "headline": "Substance Use Disorder Prevention: A Guide to Early Identification and Intervention",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-09-30",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-06",
    "headline": "The Rise of Cychlorphine, Kratom, and 7-OH: Why Prevention Is the First Line of Defense",
@@ -56,6 +61,7 @@
   },
   {
    "date": "2026-09-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-06",
    "headline": "CHESS Health Convenes National Discussion on Rural Recovery Access, in Partnership with NACCHO",
@@ -92,6 +98,7 @@
   },
   {
    "date": "2026-07-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "West Virginia and Choctaw Nation to Showcase Recovery Models Built with CHESS Health Technology at NACCHO360",

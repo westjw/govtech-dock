@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "From answers to dashboards: QPR's AI now documents process insights for the whole team",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
    "headline": "Where Banks Lose Time and Control: What Process Mining Reveals in Financial Services",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "QPR Introduces Where Work Waits, a Monthly LinkedIn Newsletter",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "AI Is Changing Process Mining Platform Selection",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "QPR CEO: In the AI Era, Process Mining Architecture Is a Business Decision",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "Move the Intelligence, Not the Data: Snowflake-Native Process Mining",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "7 Questions to Ask Before You Renew Your Process Mining Contract",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "When Is Process Mining Worth It? 6 Signs You Need It \u2013 and 4 Signs You Don't (Yet)",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-10-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-31",
    "headline": "Object-Centric Process Mining: When One Process View No Longer Tells the Whole Story",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-10-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "Process Mining for Order-to-Cash: Find Where Orders Lose Time, Money and Cash Flow",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-10-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "Process Mining and Process Modeling in One Loop",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-10-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Optimizing the purchase-to-pay process with process mining",

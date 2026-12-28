@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "Will Parking Mode Drain Your Car Battery?",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "Nexar Beam4 vs Beam2: Which Should You Choose?",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "Interior Dash Cam Night Vision: What Rideshare Drivers Need to Know",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "Nexar Beam4 vs Nexar One: Which One Should You Buy?",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "Nexar Beam4 Review: Features, Pros, and Cons",
@@ -47,15 +52,18 @@
   },
   {
    "date": "2026-08-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Choose the Best 4K Dash Cam",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getnexar.com/blog/how-to-choose-the-best-4k-dash-cam"
   },
   {
    "date": "2026-07-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Dash Cam Storage: How Much Memory Do You Need?",
@@ -65,6 +73,7 @@
   },
   {
    "date": "2026-07-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "Best Dash Cams for Trucks: Top 6 for 2026",
@@ -74,36 +83,44 @@
   },
   {
    "date": "2026-07-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nexar Beam2 Mini vs Garmin Mini 2 Compared",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getnexar.com/blog/nexar-beam2-mini-vs-garmin-mini-2"
   },
   {
    "date": "2026-07-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nexar vs. Vantrue: Which Dash Cam Is Right for You in 2026?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getnexar.com/blog/nexar-vs-vantrue-vs-comparison-2026"
   },
   {
    "date": "2026-07-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Best Dash Cams of 2026: Top Picks Reviewed",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getnexar.com/blog/best-dash-cams-of-2026-top-picks-reviewed"
   },
   {
    "date": "2026-07-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Best Dash Cams with Cloud Storage (2026 Top Picks)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getnexar.com/blog/dash-cam-with-cloud-storage"

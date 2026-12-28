@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Intensive Case Management for Behavioral Health (Definition + Guide)",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "What Is Transitional Housing? (Benefits, Challenges & How It Works)",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Behavioral Health vs. Mental Health: Key Differences & Connections",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "20+ U.S. Homelessness Statistics (Updated 2027)",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "The Best Human Services Software for 2027",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-06-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Does an EHR Reduce Costs for Behavioral Health Facilities?",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2025-10-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Illinois Medicaid Rebid: What It Means for Residential Behavioral Health",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2025-10-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Pennsylvania Medicaid Carve-Out: Guide for Residential Providers",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2025-08-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "NJ\u2019s New Policies for Behavioral Health Residential Programs",
@@ -92,6 +101,7 @@
   },
   {
    "date": "2025-05-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "2025 Crisis Care: Key Takeaways for Residential Programs",
@@ -101,6 +111,7 @@
   },
   {
    "date": "2025-05-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The New York Telehealth Cliff Is Coming: What Residential Providers Must Know by 10/25",

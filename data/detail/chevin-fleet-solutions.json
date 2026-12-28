@@ -41,6 +41,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Chevin Value Loop puts continuous operational control at the heart of fleet management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chevinfleet.com/en-us/blog/chevin-value-loop-puts-continuous-operational-control-at-the-heart-of-fleet-management/"
@@ -50,6 +51,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Chevin calls on fleet operators to look beyond implementation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chevinfleet.com/en-us/blog/chevin-calls-on-fleet-operators-to-look-beyond-implementation/"
@@ -59,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Chevin holds their 4th EMEA Customer Conference in Manchester, UK",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chevinfleet.com/en-us/blog/chevin-holds-their-4th-emea-customer-conference-in-manchester-uk/"
@@ -68,6 +71,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Chevin introduces new dashboard for improved fleet control",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "introduces",
    "url": "https://www.chevinfleet.com/en-us/blog/chevin-introduces-new-dashboard-for-improved-fleet-control/"

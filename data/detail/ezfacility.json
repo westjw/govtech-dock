@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "Introducing Rental Plans: Prepaid Rentals Made Simple",
@@ -38,18 +39,22 @@
   },
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "6 Best Baseball Facility Management Software",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ezfacility.com/blog/best-baseball-facility-management-software/"
   },
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "10 Best Accounting Software For Sports Clubs And Teams",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ezfacility.com/blog/best-accounting-software-for-sports-clubs/"
@@ -101,9 +106,11 @@
   },
   {
    "date": "2026-04-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Best Sports Facility Management Software: 8 Tools to Organize Bookings, Memberships, and Revenue",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ezfacility.com/blog/best-sports-facility-management-software/"

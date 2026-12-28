@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Better Together: Uplight\u2019s 2026 Unwrapped",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Summer 2026 by the Numbers: When the Grid Called, Flexibility Answered",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "California CCAs are Taking Grid Action and Unlocking DER Potential With VPPs",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Demand-Side Readiness Report: Post Summer 2026 Season",
@@ -56,6 +60,7 @@
   },
   {
    "date": "2026-09-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Uplight On the Fast Company\u2019s Best Workplace for Innovators List for the Fifth Year in a Row",
@@ -65,6 +70,7 @@
   },
   {
    "date": "2026-09-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Investment to Impact: Meet Our New CEO, Nick Chaset",
@@ -74,6 +80,7 @@
   },
   {
    "date": "2026-08-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Architecting the Modern Grid: A Playbook for Pivotal Utility-Vendor Partnerships",
@@ -83,6 +90,7 @@
   },
   {
    "date": "2026-07-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "July\u2019s Heat Dome Put DR on the Front Lines with One of Our Biggest Event Weeks to Date",
@@ -92,6 +100,7 @@
   },
   {
    "date": "2026-07-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Uplight Leverages AI to Accelerate Demand Stack Growth",
@@ -101,6 +110,7 @@
   },
   {
    "date": "2026-07-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "One Million DR Enrollments in North America: Activating Customers at Scale for a Smarter Grid",

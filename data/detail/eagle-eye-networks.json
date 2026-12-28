@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Trends 2026: Video Surveillance is no longer just recording",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.een.com/blog/trends-2026-video-surveillance-is-no-longer-just-recording/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Eagle Eye Networks and Brivo: Integration at every level",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.een.com/blog/eagle-eye-networks-and-brivo-integration-at-every-level/"
@@ -23,9 +25,100 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why AI Gun Detection is Essential for Proactive Crisis Prevention",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.een.com/blog/why-ai-gun-detection-is-essential-for-proactive-crisis-prevention/"
+  },
+  {
+   "date": "2025-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Brivo and Eagle Eye Networks Merge to Form the Industry\u2019s Largest AI Cloud-native Physical Security Company",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.een.com/blog/brivo-and-eagle-eye-networks-merge-to-form-the-industrys-largest-ai-cloud-native-physical-security-company/"
+  },
+  {
+   "date": "2025-12-23",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Eagle Eye Updates: The architecture of proactive safety",
+   "headline_source": "article",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://www.een.com/blog/eagle-eye-updates-the-architecture-of-proactive-safety/"
+  },
+  {
+   "date": "2025-12-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Comparing Eagle Eye Cabinet Systems: Choosing the right fit for your site",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.een.com/blog/comparing-eagle-eye-cabinet-systems-choosing-the-right-fit-for-your-site/"
+  },
+  {
+   "date": "2025-12-10",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Can video surveillance brighten the holiday season for your business?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.een.com/blog/can-video-surveillance-brighten-the-holiday-season/"
+  },
+  {
+   "date": "2025-12-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Breaking the chains: How Templeton USD escaped the \u201cHostage-as-a-Service\u201d security trap",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.een.com/blog/how-templeton-usd-broke-free-from-hostage-as-a-service-security-trap/"
+  },
+  {
+   "date": "2025-11-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Louvre lesson: Security is a complex, not only a process",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.een.com/blog/louvre-lesson-security-is-a-complex-not-only-a-process/"
+  },
+  {
+   "date": "2025-11-25",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "The camera never lies \u2014 until the supply chain does",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.een.com/blog/the-camera-never-lies-until-the-supply-chain-does/"
+  },
+  {
+   "date": "2025-11-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "How Local Search Marketing program drove a 550% increase in impressions",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.een.com/blog/local-search-marketing-program-drives-organic-growth-for-reseller/"
+  },
+  {
+   "date": "2025-11-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Surveillance 101: Forensic vs. proactive video security",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.een.com/blog/surveillance-101-forensic-vs-proactive-video-security/"
   }
  ],
  "profile": {

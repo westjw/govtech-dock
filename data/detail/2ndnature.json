@@ -1,10 +1,31 @@
 {
  "news": [
   {
+   "date": "2026-12-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "How to Track Chronic Illicit Discharge Hotspots Across a System",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/how-to-track-chronic-illicit-discharge-hotspots-across-a-system/"
+  },
+  {
+   "date": "2026-12-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "IDDE Enforcement Response Plan: Compliance Steps and Timelines",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/idde-enforcement-response-plan-compliance-steps-and-timelines/"
+  },
+  {
    "date": "2026-12-25",
    "date_source": "json-ld",
    "first_seen": "2026-12-25",
    "headline": "Storm Drain Smoke Testing Software for Field Documentation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/storm-drain-smoke-testing-software-for-field-documentation/"
@@ -14,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "Illicit Discharge Incident Response Tracking Checklist",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/illicit-discharge-incident-response-tracking-checklist/"
@@ -23,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "Priority Outfall Screening Schedule and Dry-Weather Checks",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/priority-outfall-screening-schedule-and-dry-weather-checks/"
@@ -32,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Outfall Physical Condition Assessment: What to Check",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/outfall-physical-condition-assessment-what-to-check/"
@@ -41,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Outfall Reconnaissance Inventory: Field Checks and Screening",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/outfall-reconnaissance-inventory-field-checks-and-screening/"
@@ -50,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-20",
    "headline": "IDDE Dye Testing Documentation Software for Field Records",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/idde-dye-testing-documentation-software-for-field-records/"
@@ -59,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Trace Sanitary Sewer Cross Connections in Storm Drains",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/trace-sanitary-sewer-cross-connections-in-storm-drains/"
@@ -68,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How to Map Your Stormwater Network and Outfalls",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/how-to-map-your-stormwater-network-and-outfalls/"
@@ -77,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How to Follow Outfall Dry Weather Screening Protocols",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/how-to-follow-outfall-dry-weather-screening-protocols/"
@@ -86,27 +115,10 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Illicit Discharge Detection and Elimination Workflow",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/illicit-discharge-detection-and-elimination-workflow/"
-  },
-  {
-   "date": "2026-12-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "Water stewardship performance measurement: What to track",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/water-stewardship-performance-measurement-what-to-track/"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "Track Corporate Water Goals With Accounting and ESG Metrics",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/track-corporate-water-goals-with-accounting-and-esg-metrics/"
   }
  ],
  "profile": {

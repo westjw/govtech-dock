@@ -92,6 +92,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Legs, Wings, and a Steady Hand: How the ARC Is Building Next-Generation Inspection Tools",

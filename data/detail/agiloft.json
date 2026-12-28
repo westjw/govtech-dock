@@ -20,6 +20,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Wer andere f\u00fchren will, muss sich zun\u00e4chst selbst f\u00fchren: Warum klare Ziele f\u00fcr F\u00fchrungskr\u00e4fte im Rechtswesen so wichtig sind",
@@ -77,6 +78,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Before You Lead the Function, Lead Yourself: Why Purpose Is the Legal Executive\u2019s First Operating Decision",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://agiloft.com/blog/legal-executives-first-operating-decision"

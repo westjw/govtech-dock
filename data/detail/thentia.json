@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Thentia\u2019s Ascend Institute Regulatory Outcomes Framework",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://thentia.com/resources/thentias-ascend-institute-regulatory-outcomes-framework/"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What different regulatory agencies achieved by adopting Thentia Cloud",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://thentia.com/resources/thentia-case-studies/"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Let Thentia\u2019s end-to-end licensing and regulatory platform work for you.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://thentia.com/resources/thentia-feature-sheet/"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Transforming the way regulators work",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://thentia.com/resources/thentia-brochure/"

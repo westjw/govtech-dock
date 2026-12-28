@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Tampa, FL, Adds Two New Velosimo Connect\u2122 Payment Connectors",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Hillsboro Speeds Up Document Signing with Velosimo Connect\u2122 Integration Between Docusign and Accela",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Carroll County Connects Permitting and Cashiering with Velosimo Connect\u2122 Integration Between Tyler Cashiering and Accela",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Chula Vista Adds Card Payments with Velosimo Connect\u2122 Integration Between Authorize.net and Accela",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Chula Vista Expands Velosimo Connect\u2122 with Integration Between Authorize.net and Accela",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "City of Lansing, MI, Selects Velosimo Connect\u2122 to Link Trimble Unity Permit with PayIt",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Inglewood Aligns Revenue Records with Velosimo Connect\u2122 Integration Between HdL and Tyler Cashiering",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
    "headline": "Mendocino County, CA, Links Bluebeam and Accela with Velosimo Connect\u2122",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-10-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-07",
    "headline": "Velosimo Announces Partnership with Procore Technologies to Enhance Construction and Government Collaboration",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-10-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "The Overlooked Security Risk in State and Local Government Integrations",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-09-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Velosimo Launches Procore Integration That Connects Contractors Directly to Government Permitting Systems",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-09-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Closing the Gap Between Construction Management Software and Government Systems",

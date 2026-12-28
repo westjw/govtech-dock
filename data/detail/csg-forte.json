@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Authorization to Recovery: Mastering Fraud & Risk Management End-to-End",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://csgforte.com/resources/nacha-fraud-risk-management-webinar"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Clickable Journey: See Modern Bill Pay in Action",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://csgforte.com/resources/modern-bill-pay-in-action"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ISV Payment Integration Strategy eBook",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://csgforte.com/resources/isv-payment-integration-strategy"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Experience a Payments Platform Built for for Utility Providers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://csgforte.com/resources/experience-a-payments-platform-built-for-utilities"

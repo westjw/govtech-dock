@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Intelic and partners demonstrate breakthrough in mobile defence interoperability",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.droneshield.com/media/news/intelic-and-partners-demonstrate-breakthrough-in-mobile-defence-interoperability"
@@ -16,6 +17,7 @@
    "date_source": "time",
    "first_seen": "2026-12-20",
    "headline": "DroneShield Accelerates Counter-Drone Operational Readiness with Launch of RfUpdate Kit",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launch",
    "url": "https://www.droneshield.com/media/press-releases/droneshield-accelerates-counter-drone-operational-readiness-with-rfupdate-kit"
@@ -26,6 +28,7 @@
    "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "DroneShield Delivers Counter-UAS Capability to U.S. Air Forces Central",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.droneshield.com/media/press-releases/droneshield-delivers-counter-uas-capability-us-air-forces-central"
@@ -36,6 +39,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Opinion: \u201cI sensed a feeling of abandonment on my trip to Ukraine\u201d",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.droneshield.com/media/news/o69uvi492900h0dqc5rdaz2y8vznoa"
@@ -46,6 +50,7 @@
    "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "DroneShield Appoints Non-Executive Director",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Appoints",
    "url": "https://www.droneshield.com/media/press-releases/droneshield-appoints-non-executive-director-richard-dammery"
@@ -56,6 +61,7 @@
    "date_source": "time",
    "first_seen": "2026-12-07",
    "headline": "DroneShield Expands RfRecon for Dismounted, Vehicle and Expeditionary Operations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.droneshield.com/media/press-releases/droneshield-expands-rfrecon-for-dismounted-vehicle-expeditionary-operations"
@@ -84,6 +90,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Why the Guard Needs Counter-UAS Capabilities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.droneshield.com/media/news/national-guard-magazine"
@@ -94,6 +101,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Counter-Drone Capability Isn\u2019t Determined by Technology Alone",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.droneshield.com/blog/counter-drone-capability-isnt-determined-by-technology-alone"
@@ -104,6 +112,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "The Enemy Gets a Vote: Why Australia\u2019s Counter-Drone Framework Must Keep Pace with Emerging Threats",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.droneshield.com/blog/the-enemy-gets-a-vote-why-australias-counter-drone-framework-must-keep-pace-with-emergingnbspthreats"
@@ -114,6 +123,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Ports Present a Uniquely Rich Target for Unauthorized Drones",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.droneshield.com/blog/ports-present-a-uniquely-rich-target-for-unauthorized-drones"

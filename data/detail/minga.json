@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Introducing Referral Management in Minga, Because Every Referral Deserves the Full Story",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Classroom-Managed Behavior Now in Minga! Why the Small Stuff Matters and How to Document It",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Why Behavior Referrals Break Down, and How to Close the Loop on Office-Managed Behavior",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Student Device Policies for K-12 Schools Are Shifting: Where Things Stand and What It Means for Digital Hall Passes",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-07",
    "headline": "RTI Scheduler and Minga: Building the Future of Intervention & Enrichment, Together",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "Product Updates: Coming to Minga in 2027",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-10-28",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-31",
    "headline": "Minga Named one of the Best Workplaces in British Columbia 2026",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-10-28",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-31",
    "headline": "Minga Ranks 15th on Canada\u2019s 2026 Technology Fast 50 List",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-09",
    "headline": "The Real Cost of Running Three Separate School Systems for Behavior, Hall Passes, and Tardy Management",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-09",
    "headline": "Why Teachers Abandon Behavior Tracking Systems",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-09",
    "headline": "How to Recognize a Student Without Losing the Room",

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-06",
    "headline": "Can I Speak to a Human? The Intersection of AI and Accessibility and what we learned at NAGW (National Association of Government Web Professionals)",
@@ -11,36 +12,44 @@
   },
   {
    "date": "2026-07-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "AI agents aren\u2019t the end of SaaS - they\u2019re driving its next phase of growth",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.jadu.net/blog/ai-agents-arent-the-end-of-saas"
   },
   {
    "date": "2026-07-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Disability Pride Month: More than awareness",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.jadu.net/blog/disability-pride-month"
   },
   {
    "date": "2026-06-18",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "The cost of confusion: How poor information access impacts retention and revenue",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.jadu.net/blog/the-cost-of-confusion"
   },
   {
    "date": "2026-06-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Celebrating success at the LGC Awards: A big night for Jadu customers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.jadu.net/blog/celebrating-success-at-the-lgc-awards"

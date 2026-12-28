@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Best Customer Engagement Platforms for Utilities: 10 Questions to Ask Before You Buy in 2027",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Paperless Billing Adoption Stalled? Why Customers Opt Out and How Utilities Win Them Back",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-07",
    "headline": "Utility Storm Response Communication: A Before, During, and After Playbook for Customer Updates",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-09-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "How to Measure Utility Customer Engagement: The Metrics That Actually Matter",
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "AI Chatbots for Utilities: Cut Call Volume Without Losing the Human Touch",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.silverblaze.com/blog/ai-chatbots-for-utilities-cut-call-volume-without-losing-the-human-touch/"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Modern Utility Billing Software Handles Complex Rate Structures: Time-of-Use, Tiered, and Demand Charges",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.silverblaze.com/blog/how-modern-utility-billing-software-handles-complex-rate-structures-time-of-use-tiered-and-demand-charges/"
@@ -59,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Understanding the Value of a Utility Billing System",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.silverblaze.com/blog/understanding-the-value-of-a-utility-billing-system/"
@@ -68,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Utilities Are Investing in Cloud-Based Utility Management Solutions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.silverblaze.com/blog/why-utilities-are-investing-in-cloud-based-utility-management-solutions/"
@@ -77,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Future of Utility Customer Engagement for Modern Utilities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.silverblaze.com/blog/the-future-of-utility-customer-engagement-for-modern-utilities/"

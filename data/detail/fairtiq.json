@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Ticketing specialists FAIRTIQ welcome new UK-Swiss free trade agreement",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Ticketing benefits for South Yorkshire rail passengers with new Digital Pay-As-You-Go app feat...",
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Mobile Pay-As-You-Go, built for everyone: FAIRTIQ now offers one integrated Pay-As-You-Go ecosystem",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fairtiq.com/en/press-releases/mobile-pay-as-you-go-built-for-everyone-fairtiq-now-offers-one-integrated-pay-as-you-go-ecosystem"
@@ -50,12 +53,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Travel more, pay less: public transport operators launch the FAIRTIQ Bonus",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launch",
    "url": "https://fairtiq.com/en/press-releases/travel-more-pay-less-public-transport-operators-launch-the-fairtiq-bonus"
   },
   {
    "date": "2026-04-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-07",
    "headline": "Crossing borders with one swipe: mobile pay-as-you-go solution wins \u2018Cross-Border Ticketing\u2019 a...",
@@ -68,6 +73,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "10 years of FAIRTIQ: the timetable now comes to the app",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fairtiq.com/en/press-releases/10-years-of-fairtiq-the-timetable-now-comes-to-the-app"

@@ -59,6 +59,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "3rd Eye Expands Its In-Cab Technology Platform with New AI-Powered Fleet Safety Camera",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3rdeyecam.com/news/ai-safety-camera-pr/"
@@ -68,6 +69,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Contamination Control Starts With the Record You Keep",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3rdeyecam.com/news/contamination-control-starts-with-the-record-you-keep/"
@@ -77,6 +79,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How new camera technology is preventing dangerous fleet collisions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3rdeyecam.com/news/construction-demolition-magazine-fleet-technology-article/"

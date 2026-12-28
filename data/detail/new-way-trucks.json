@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Right Truck in the Right Place",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.newwaytrucks.com/blog/what-fleet-managers-need-to-know-before-they-spec-their-next-truck/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Refuse Truck Maintenance Tips to Keep Fleets On Route",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.newwaytrucks.com/blog/refuse-truck-maintenance-tips-to-keep-fleets-on-route/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Confidence in Stocking Part 2: Execution, Communication, and Long-Term Accuracy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.newwaytrucks.com/blog/confidence-in-stocking-part-2-execution-communication-and-long-term-accuracy/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Confidence in Stocking Part 1: A Smart Approach to Spare Parts Inventory",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.newwaytrucks.com/blog/confidence-in-stocking-part-1-a-smart-approach-to-spare-parts-inventory/"

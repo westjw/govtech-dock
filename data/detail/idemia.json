@@ -59,6 +59,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "IDEMIA Secure Transactions Enables Google Pay for AEON Bank in Malaysia",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.idemia.com/news/idemia-secure-transactions-enables-google-pay-aeon-bank-malaysia-2026-09-01"
@@ -68,6 +69,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Growing Role of Iris Recognition in Trusted Identity Verification",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.idemia.com/insights/growing-role-iris-recognition-trusted-identity-verification"
@@ -77,6 +79,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "IST launches SCAI, an eSIM Analytics and Agentic AI Platform for Mobile Network Operators",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launches",
    "url": "https://www.idemia.com/news/ist-launches-scai-esim-analytics-and-agentic-ai-platform-mobile-network-operators-2026-08-19"
@@ -86,6 +89,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Trust in Motion: What the Future of Travel Can Teach Us About Trust in a Digital Society",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.idemia.com/insights/trust-motion-what-future-travel-can-teach-us-about-trust-digital-society"

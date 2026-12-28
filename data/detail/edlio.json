@@ -20,9 +20,11 @@
   },
   {
    "date": "2026-08-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Beyond Cellphone Bans: Keeping Families Connected During the School Day",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edlio.com/post/beyond-cellphone-bans-keeping-families-connected-during-the-school-day"
@@ -38,36 +40,44 @@
   },
   {
    "date": "2026-07-27",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "NSPRA 2026 Recap: Good News, Great Conversations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edlio.com/post/nspra-2026-recap-good-news-great-conversations"
   },
   {
    "date": "2026-07-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Edlio at NSPRA 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edlio.com/post/edlio-at-nspra-2026"
   },
   {
    "date": "2026-07-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "From Backlash to Building Trust: Discussing Technology With Your School Community",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edlio.com/post/discussing-technology-with-your-school-community"
   },
   {
    "date": "2026-06-18",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Edlio Announces Agentic Workflows for K-12 School Website CMS",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edlio.com/post/edlio-announces-agentic-workflows-for-k-12-school-website-cms"

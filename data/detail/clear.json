@@ -83,6 +83,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Storing Your Wedding Dress on the Plane",
@@ -92,6 +93,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "CLEAR vs. TSA PreCheck\u00ae: What Are the Differences?",

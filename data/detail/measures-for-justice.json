@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "We Keep Modernizing the Wrong Layer of Government",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "From Justice Data to Better Decisions: Connecting Policy Goals to Measurable Outcomes",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-07-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Responsible AI Starts with Responsible Data: How Measures for Justice is Shaping the Future of Criminal Justice Data with AI",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-02-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Trusting the Process: From Data Work to Local Ownership",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-02-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Policy Goals Don't Live in a Vacuum",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2025-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Community Engagement: A Privilege and a Challenge",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2025-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Explorations in AI: Teaching a Model About Our Measures",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2025-11-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "A District Attorney\u2019s Office Saves Time and Money Using Data. Yep, It\u2019s True.",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2025-11-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Data Processing Is Hard",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2025-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "A Heartfelt Note From Our Founder and CEO, Amy Bach",

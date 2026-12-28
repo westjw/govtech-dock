@@ -95,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Importance of the Denominator When Calculating Security Outcomes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://xtractone.com/blog/the-importance-of-the-denominator-when-calculating-security-outcomes/"
@@ -104,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Case for a Smarter Security Architecture",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://xtractone.com/blog/the-case-for-a-smarter-security-architecture/"

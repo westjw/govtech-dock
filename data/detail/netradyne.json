@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "When Winter Takes the Wheel: Where the Risk Moves on Snowy Roads",
@@ -29,6 +30,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "How Fleet Safety Impacts Your Bottom Line",
@@ -38,6 +40,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Dash Cam Myths: Debunking 4 Common Misconceptions About AI Safety Cameras",
@@ -56,6 +59,7 @@
   },
   {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-15",
    "headline": "Why Driver Behavior Pays: The Financial Case for Fleet Safety in Waste and Recycling",
@@ -65,6 +69,7 @@
   },
   {
    "date": "2026-10-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-14",
    "headline": "Expanded Agents Ecosystem: Fleet Intelligence that Acts for Safety and Operations",
@@ -92,6 +97,7 @@
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-06",
    "headline": "Expanding Netradyne's suite of AI-powered alerts with the new Pedestrian Awareness DriverStar",

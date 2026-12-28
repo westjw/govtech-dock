@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "The More Your Trucks Have in Common, The Less They Cost You",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heil.com/news/common-body-article/"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Built To Scale: From One Truck to 300,000 Customers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heil.com/news/built-to-scale-from-one-truck-to-300000-customers/"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What Refuse Fleets Need to Know Before Specifying an EV Truck",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heil.com/news/what-refuse-fleets-need-to-know-before-specifying-an-ev-truck/"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Compliance Used to Mean Doing the Right Thing. Now It Means Proving It.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heil.com/news/compliance-visibility-waste-collection/"
@@ -50,6 +54,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Rethinking Waste Collection Risk Management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heil.com/news/rethinking-waste-collection-risk-management/"
@@ -59,6 +64,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Heil Employees Support Gathering Hope Foster Closet",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heil.com/news/heil-supports-gathering-hope-foster-closet/"
@@ -68,15 +74,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Closing the Awareness Gap: Why Visibility Remains the Waste Industry\u2019s Most Persistent Safety Challenge",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heil.com/news/awareness-in-the-waste-industry-article/"
   },
   {
    "date": "2026-04-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Heil, Autocar, and Recology Announce Fully Integrated Electric Refuse Truck for Service in the City of Issaquah, WA",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heil.com/news/recology-heil-autocar-ev-garbage-truck-pr/"
@@ -95,6 +104,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Heil Customer LRS Featured In Waste Advantage For Automated Front Loaders With Curotto-Can",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.heil.com/news/heil-lrs-waste-advantage-article/"

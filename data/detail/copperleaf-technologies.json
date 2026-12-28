@@ -92,18 +92,22 @@
   },
   {
    "date": "2026-09-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Build or Buy Asset Investment Planning Software? What Infrastructure Leaders Should Consider",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.copperleaf.com/blog/build-or-buy-asset-investment-planning-software-what-infrastructure-leaders-should-consider/"
   },
   {
    "date": "2026-09-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Regulatory Intelligence for Capital Planning: Improving Utility Regulatory Readiness",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.copperleaf.com/blog/regulatory-intelligence-for-capital-planning-improving-utility-regulatory-readiness/"

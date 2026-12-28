@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Piloting a speed limit on AI self-improvement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
@@ -14,33 +16,40 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Expanding our safeguards on AI research",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Advancing the Model Hardware Standard with Arm",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Disrupting the use of Claude in a deceptive recruitment operation for Russia\u2019s war in Ukraine",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Policy principles for embedding independent evaluators in frontier AI companies",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
@@ -59,6 +68,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-06",
    "headline": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anthropic.com/news/joint-statement-cryptography"

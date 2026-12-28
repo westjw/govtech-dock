@@ -45,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Fieldman Introduces Field Service App 2.0 with Real-Time Data Validation",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
    "url": "https://fieldman.co/news/fieldman-introduces-field-service-app-2-0-with-real-time-data-validation"
@@ -54,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Comprehensive Guide to Successful Smart Meter Deployment by Fieldman",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fieldman.co/news/fieldman-launches-comprehensive-guide-to-successful-smart-meter-deployment"
@@ -63,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Fieldman Launches Dynamic Scheduling to Optimize Utility Field Projects",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://fieldman.co/news/fieldman-launches-dynamic-scheduling-to-optimize-utility-field-projects"
@@ -72,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Fieldman Introduces Next-Gen Data Portal with AI for Utility Field Service Projects",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
    "url": "https://fieldman.co/news/fieldman-introduces-next-gen-data-portal-with-ai-for-utility-field-service-projects"
@@ -90,6 +94,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Fieldman Creates Cartoons to Celebrate the History of American Public Works",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fieldman.co/news/fieldman-creates-cartoons-to-celebrate-the-history-of-american-public-works"

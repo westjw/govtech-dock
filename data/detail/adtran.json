@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Australian Defence Science and Technology Group testing demonstrates Oscilloquartz sub-nanosecond GNSS-independent timing over 293km",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-01",
    "headline": "Sure advances 5G expansion across Guernsey, Jersey and the Isle of Man with Adtran and Fibre Technologies Ltd",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-24",
    "headline": "Comsol Networks selects managed optical fiber network solution from Adtran and NEC XON to drive 5G growth in South Africa",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-19",
    "headline": "Ehime CATV expands public-sector connectivity in Japan with Adtran XGS-PON technology",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "Telia Estonia trials Adtran 50G PON technology to prepare for next-generation broadband services",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-08",
    "headline": "Adtran launches Mosaic One Agents to help teams easily scale operations",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-10-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-07",
    "headline": "Oscilloquartz expands OSAinside\u2122 Series OSA 5400 TimeCard\u2122 with advanced server-integrated timing capabilities",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-09-28",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Oscilloquartz and Iridium expand resilient positioning and navigation capabilities with new PNT service integration",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-09-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Adtran showcases open optical networking for AI infrastructure at OIF\u2019s ECOC 2026 interop demo",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-09-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "BMC TV expands UK network for major sports broadcasts with Adtran and Fibre Technologies Ltd",

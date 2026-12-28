@@ -1,28 +1,111 @@
 {
  "news": [
   {
+   "date": "2026-12-26",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "What Are AI Skills? 12 Skills Employers Want (2026)",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/what-are-ai-skills"
+  },
+  {
+   "date": "2026-12-26",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "AI Skills Gap: What It Is, How to Measure It and How to Close It",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-gap"
+  },
+  {
+   "date": "2026-12-26",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "AI Governance Assessment: A Checklist Mapped to the NIST AI RMF",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-governance-assessment"
+  },
+  {
+   "date": "2026-12-25",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "Answerr vs Codility (2026): AI skills assessment compared",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/answerr-vs-codility-ai-skills-assessment"
+  },
+  {
+   "date": "2026-12-23",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "iMocha alternatives for skills assessment and AI hiring in 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/imocha-alternatives"
+  },
+  {
+   "date": "2026-12-23",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "Vervoe alternatives for skills-based hiring in 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/vervoe-alternatives"
+  },
+  {
+   "date": "2026-12-23",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "AI workforce readiness: how to tell if your people are ready for AI",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-workforce-readiness"
+  },
+  {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Best AI Fluency Assessment Tools for Employees (2026)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/ai-fluency-assessment-tools"
   },
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "AI Maturity Assessment: 5 Levels and How to Score Your Organization",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/ai-maturity-assessment"
   },
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Skill Proficiency Levels: 5-Level Scale, Examples and Template",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/skill-proficiency-levels"
@@ -44,69 +127,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/how-to-measure-ai-training-effectiveness"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "AI Skills Gap Analysis Tools: 5 Platforms Compared for L&D",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-gap-analysis-tools"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "AI Fluency Assessment vs Prompt Engineering Test: Which to Use",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-fluency-assessment-vs-prompt-engineering-test"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Skills Assessment Template: Free Excel Download and Example",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/skills-assessment-template"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Interview Scorecard Template: Free Excel Download and Example",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/interview-scorecard-template"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Employee Skills Assessment: 7 Steps, Methods and Questions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/employee-skills-assessment"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "AI Policy Template for Employees: Free Word Download",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-policy-template"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "AI Training for Employees: An 8-Week Upskilling Plan",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-training-for-employees"
   }
  ],
  "profile": {

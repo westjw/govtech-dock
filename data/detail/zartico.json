@@ -4,7 +4,8 @@
    "date": "2026-12-10",
    "date_source": "index-text",
    "first_seen": "2026-12-12",
-   "headline": "The Holiday Economy: How Christmas Towns Create Lasting Value",
+   "headline": "Start With Data, End With Data: Inside Destination Madison's Approach to Strategic Planning",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zartico.com/blog/start-with-data-end-with-data-inside-destination-madisons-approach-to-strategic-planning"
@@ -13,7 +14,8 @@
    "date": "2026-12-07",
    "date_source": "index-text",
    "first_seen": "2026-12-11",
-   "headline": "Beyond the Trail: Visit Wausau's Approach to Outdoor Recreation and Community Investment",
+   "headline": "The Holiday Economy: How Christmas Towns Create Lasting Value",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zartico.com/blog/the-holiday-economy-how-christmas-towns-create-lasting-value"
@@ -22,7 +24,8 @@
    "date": "2026-11-11",
    "date_source": "index-text",
    "first_seen": "2026-12-07",
-   "headline": "The Pull of the Plate: How Michelin Recognition Influences Visitor Demand",
+   "headline": "Beyond the Trail: Visit Wausau's Approach to Outdoor Recreation and Community Investment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zartico.com/blog/beyond-the-trail-visit-wausaus-approach-to-outdoor-recreation-and-community-investment"
@@ -31,7 +34,8 @@
    "date": "2026-11-10",
    "date_source": "index-text",
    "first_seen": "2026-11-11",
-   "headline": "Four Ways Discover Green Bay Turns Event Data Into Funding",
+   "headline": "The Pull of the Plate: How Michelin Recognition Influences Visitor Demand",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zartico.com/blog/the-pull-of-the-plate-how-michelin-recognition-influences-visitor-demand"
@@ -40,7 +44,8 @@
    "date": "2026-10-23",
    "date_source": "index-text",
    "first_seen": "2026-11-10",
-   "headline": "How Experience Champaign-Urbana Turns Visitor Data Into Stakeholder Support",
+   "headline": "Four Ways Discover Green Bay Turns Event Data Into Funding",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zartico.com/blog/four-ways-discover-green-bay-turns-event-data-into-funding"
@@ -49,7 +54,8 @@
    "date": "2026-05-20",
    "date_source": "index-text",
    "first_seen": "2026-10-24",
-   "headline": "You've Always Known What a Great Campaign Should Do. Now You Can Prove It.",
+   "headline": "How Experience Champaign-Urbana Turns Visitor Data Into Stakeholder Support",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zartico.com/blog/how-experience-champaign-urbana-turns-visitor-data-into-stakeholder-support"
@@ -58,25 +64,18 @@
    "date": "2026-02-17",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
-   "headline": "Zartico and MMGY Global Partner to Leverage Data for Attribution",
+   "headline": "U.S. Travel Association and Zartico form a strategic partnership to advance destination intelligence capabilities across U.S. Travel\u2019s membership network",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zartico.com/news/u.s.-travel-association-and-zartico-form-a-strategic-partnership"
   },
   {
-   "date": "2026-01-08",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "International Focus - Topline Numbers Don't Tell the Complete Story",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.zartico.com/blog/world-cup-ready-94-mega-event-matches"
-  },
-  {
    "date": "2025-12-16",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
-   "headline": "Explore Newnan-Coweta: Scoring Big with a World Cup Marketing Playbook",
+   "headline": "International Focus - Topline Numbers Don't Tell the Complete Story",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zartico.com/blog/international-focus-topline-numbers-dont-tell-the-complete-story"
@@ -85,7 +84,8 @@
    "date": "2025-10-31",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
-   "headline": "8 Ways Destination Marketers Use Zartico Solutions to Achieve Success",
+   "headline": "Explore Newnan-Coweta: Scoring Big with a World Cup Marketing Playbook",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zartico.com/blog/explore-newnan-coweta-scoring-big-with-a-world-cup-marketing-playbook"
@@ -107,6 +107,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zartico.com/blog/from-clicks-to-crowds-roost"
+  },
+  {
+   "date": "2025-09-17",
+   "date_source": "index-text",
+   "first_seen": "2026-09-05",
+   "headline": "A Predictable Victory: How Data-Intelligence Helped Bring the NFL Draft to Green Bay",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zartico.com/blog/the-right-varietal-of-visitors"
   }
  ],
  "profile": {

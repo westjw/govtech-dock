@@ -11,24 +11,29 @@
   },
   {
    "date": "2026-08-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Fortem Technologies Selected as Prime Contractor on 5-Year DHS Counter-Drone IDIQ Worth More Than $1B",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selected as",
    "url": "https://fortemtech.com/press-releases/2026-08-04-fortem-technologies-selected-as-prime-contractor-on-5-year-dhs-counter-drone-idiq-worth-more-than-1b/"
   },
   {
    "date": "2026-05-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Fortem Technologies Establishes Government Advisory Board Led by MG (Ret.) Clay Hutmacher",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fortemtech.com/press-releases/2026-05-27-fortem-technologies-establishes-government-advisory-board-led-by-mg-ret-clay-hutmacher/"
   },
   {
    "date": "2026-05-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Farnborough International Airshow Selects Fortem Technologies to Ensure Airspace Monitoring and Safety",
@@ -38,6 +43,7 @@
   },
   {
    "date": "2026-04-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Lockheed Martin Invests $25M in Fortem Technologies to Meet Urgent Demand for Countering UAS Threats",
@@ -47,6 +53,7 @@
   },
   {
    "date": "2026-03-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Lockheed Martin Selects Fortem Technologies to Protect Critical Infrastructure from Drones",
@@ -56,6 +63,7 @@
   },
   {
    "date": "2026-02-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Fortem receives multimillion-dollar order to defend 2026 FIFA World Cup venues from drone threats",
@@ -65,6 +73,7 @@
   },
   {
    "date": "2026-02-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Fortem\u2019s AI-powered SkyDome\u00ae Neutralizes Drone Swarm With Zero Collateral Damage",
@@ -74,6 +83,7 @@
   },
   {
    "date": "2026-01-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Fortem Technologies begins deliveries of next-generation DroneHunter\u00ae 5.0, advancing counter-swarm defense",
@@ -83,6 +93,7 @@
   },
   {
    "date": "2026-01-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Fortem Technologies Welcomes JIATF-401\u2019s Selection of DroneHunter as First Replicator 2 Purchase",
@@ -92,6 +103,7 @@
   },
   {
    "date": "2025-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Fortem Technologies Welcomes NDAA Provisions Expanding Counter-UAS Authorities",
@@ -101,6 +113,7 @@
   },
   {
    "date": "2025-12-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Fortem Technologies Partners with Southern States LLC to Protect U.S. Power Grid from Drone Threats",

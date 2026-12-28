@@ -83,6 +83,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "How to Reduce Fleet Fuel Costs: A Guide to Cutting Idling and Fuel Waste",
@@ -92,6 +93,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "What Is an ELD? The Complete Guide to Electronic Logging Devices",
