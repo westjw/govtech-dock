@@ -2666,7 +2666,7 @@
    }
   ],
   "read_on": "2026-12-28",
-  "state": "items"
+  "state": "none_found"
  },
  "abre": {
   "checked_on": "2026-12-28",
@@ -9766,7 +9766,7 @@
    }
   ],
   "read_on": "2026-12-28",
-  "state": "items"
+  "state": "none_found"
  },
  "altumint-inc": {
   "checked_on": "2026-12-28",
@@ -25188,7 +25188,7 @@
    }
   ],
   "read_on": "2026-12-28",
-  "state": "items"
+  "state": "none_found"
  },
  "blocksi": {
   "checked_on": "2026-12-28",
@@ -25392,7 +25392,7 @@
    }
   ],
   "read_on": "2026-12-28",
-  "state": "items"
+  "state": "none_found"
  },
  "blue-flame-group": {
   "checked_on": "2026-12-28",
@@ -74569,6 +74569,7 @@
     "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "Early reading assessments: What a good screener measures and how to use results",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.everway.com/blog/early-reading-assessment-guide-for-teacher/"
@@ -74578,6 +74579,7 @@
     "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "What are workplace accommodations? A guide for employees and employers",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.everway.com/blog/what-are-workplace-accommodations/"
@@ -74587,6 +74589,7 @@
     "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "Reading comprehension strategies for every learner",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.everway.com/blog/reading-comprehension-strategies/"
@@ -74596,6 +74599,7 @@
     "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "Accessible PDF readers vs traditional PDF readers: What makes OrbitNote different?",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.everway.com/blog/everway-products-vs-traditional-pdf-readers/"
@@ -74605,6 +74609,7 @@
     "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "Reading screening: How to identify and support struggling readers",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.everway.com/blog/how-to-identify-and-support-struggling-readers/"
@@ -74614,6 +74619,7 @@
     "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "Understanding IEPs for students with ADHD",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.everway.com/blog/understanding-ieps-for-students-with-adhd/"
@@ -74641,6 +74647,7 @@
     "date_source": "og:published",
     "first_seen": "2026-12-19",
     "headline": "What to look for in special education software: a buyer's guide for districts",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.everway.com/blog/district-buyers-guide-to-special-ed-software/"
@@ -74680,6 +74687,7 @@
     "date_source": "near-h1",
     "first_seen": "2026-12-19",
     "headline": "We\u2019re listening: an update to News2you resources",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "update",
     "url": "https://www.everway.com/product-news/updates/an-update-to-news2you-resources/"
@@ -99317,7 +99325,7 @@
    }
   ],
   "read_on": "2026-12-28",
-  "state": "items"
+  "state": "none_found"
  },
  "hydroapps": {
   "checked_on": "2026-12-28",
@@ -104044,10 +104052,22 @@
   "checked_on": "2026-12-28",
   "items": [
    {
+    "date": "2026-12-28",
+    "date_printed": true,
+    "date_source": "json-ld",
+    "first_seen": "2026-12-28",
+    "headline": "infinitii ai announces option grant",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.infinitii.ai/post/infinitii-ai-announces-option-grant"
+   },
+   {
     "date": "2026-12-12",
     "date_source": "json-ld",
     "first_seen": "2026-12-12",
     "headline": "infinitii ai extends warrants and convertible debenture",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.infinitii.ai/post/infinitii-ai-extends-warrants-and-convertible-debenture"
@@ -104058,6 +104078,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-27",
     "headline": "infinitii ai reports Q1 FY2027 revenue increase of 17% as growth strategy takes hold",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.infinitii.ai/post/infinitiiaireportsq1fy2027revenueincreaseof17percent"
@@ -104068,6 +104089,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-18",
     "headline": "infinitii ai annual meeting outlines FY2027 focus on higher-value solutions for faster revenue growth",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.infinitii.ai/post/infinitii-ai-annual-meeting-outlines-fy2027-focus-on-higher-value-solutions-for-faster-revenue-growt"
@@ -104078,6 +104100,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-29",
     "headline": "infinitii ai reports sales growth in third and fourth quarters and focus on higher-value solutions as it reports FY2026 results",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.infinitii.ai/post/infinitii-ai-reports-sales-growth-in-third-and-fourth-quarters-and-focus-on-higher-value-solutions-a"
@@ -104088,6 +104111,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-29",
     "headline": "infinitii ai launches overflow risk mitigation & regulatory compliance system for water utilities at WEFTEC 2026",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "launches",
     "url": "https://www.infinitii.ai/post/infinitii-ai-launches-overflow-risk-mitigation-regulatory-compliance-system-for-water-utilities-at"
@@ -104098,6 +104122,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-29",
     "headline": "infinitii ai reports Q3 FY2026 revenue growth, reduced operating loss and continued customer expansion",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.infinitii.ai/post/infinitii-ai-reports-q3-fy2026-revenue-growth-reduced-operating-loss-and-continued-customer-expansi"
@@ -104108,6 +104133,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-29",
     "headline": "infinitii ai grows Q2 revenue following oversubscribed $610,000 financing and experiences 100% customer retention",
+    "headline_source": "article",
     "kind": "funding",
     "kind_rule": "$610,000 financing",
     "url": "https://www.infinitii.ai/post/infinitii-ai-grows-q2-2026-revenue-following-oversubscribed-610-000-financing"
@@ -104118,6 +104144,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-29",
     "headline": "infinitii ai advances three-vector growth strategy with improved cost structure and strategic capital raise in Q1 2026",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.infinitii.ai/post/infinitii-ai-advances-three-vector-growth-strategy-with-improved-cost-structure-and-strategic-capita"
@@ -104128,6 +104155,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-29",
     "headline": "infinitii ai annual meeting unveils three-vector strategy to accelerate expansion",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "unveils",
     "url": "https://www.infinitii.ai/post/infinitii-ai-annual-meeting-unveils-three-vector-strategy-to-accelerate-expansion"
@@ -104138,6 +104166,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-29",
     "headline": "infinitii ai reports 12% FY2025 revenue growth, 21% loss decrease and launches new mobile and dashboard solutions to drive sales expansion",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "launches",
     "url": "https://www.infinitii.ai/post/infinitii-ai-reports-12-fy2025-revenue-growth-21-loss-decrease-and-launches-new-mobile-and-dashbo"
@@ -104148,6 +104177,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-29",
     "headline": "infinitii ai inc. closes oversubscribed convertible debenture offering for $610,000",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.infinitii.ai/post/infinitii-ai-inc-closes-oversubscribed-convertible-debenture-offering-for-610-000"
@@ -104191,7 +104221,7 @@
    }
   ],
   "read_on": "2026-12-28",
-  "state": "none_found"
+  "state": "items"
  },
  "infobase": {
   "checked_on": "2026-12-28",
@@ -106099,7 +106129,7 @@
    }
   ],
   "read_on": "2026-12-28",
-  "state": "items"
+  "state": "none_found"
  },
  "intangles-usa-inc": {
   "checked_on": "2026-12-28",
@@ -116557,6 +116587,7 @@
     "date_source": "og:published",
     "first_seen": "2026-11-03",
     "headline": "How to Get Through a School-Level Audit With Zero Site Visits",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://kevgroup.com/blog/how-to-get-through-a-school-level-audit-with-zero-site-visits/"
@@ -124548,6 +124579,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "K-12 Leader's Guide to State Screen Time Legislation",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.linewize.com/blog/k12-state-screen-time-legislation"
@@ -124590,7 +124622,7 @@
    }
   ],
   "read_on": "2026-12-28",
-  "state": "none_found"
+  "state": "items"
  },
  "linkit": {
   "checked_on": "2026-12-28",
@@ -152588,7 +152620,7 @@
    }
   ],
   "read_on": "2026-12-28",
-  "state": "items"
+  "state": "none_found"
  },
  "pantonium": {
   "checked_on": "2026-12-28",
@@ -158803,6 +158835,7 @@
    },
    {
     "date": "2026-11-23",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-11-23",
     "headline": "Wherever You Work, You\u2019ll Find PolicyMap",
@@ -158813,6 +158846,7 @@
    },
    {
     "date": "2026-11-23",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-11-23",
     "headline": "Smarter Outreach, Targeting, and Planning with Population Health Data in Salesforce",
@@ -158913,6 +158947,7 @@
    },
    {
     "date": "2026-09-28",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-10-21",
     "headline": "Redistricting Tracker: What Changed in 2025 and 2026",
@@ -178232,6 +178267,7 @@
   "items": [
    {
     "date": "2026-12-28",
+    "date_printed": true,
     "date_source": "near-h1",
     "first_seen": "2026-12-28",
     "headline": "Fake online stores use AI-generated artisans to trick shoppers",
@@ -199281,7 +199317,7 @@
    }
   ],
   "read_on": "2026-12-28",
-  "state": "items"
+  "state": "none_found"
  },
  "torsh": {
   "checked_on": "2026-12-28",
@@ -203349,6 +203385,7 @@
    },
    {
     "date": "2026-12-07",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-12-07",
     "headline": "Car Handle Assist: A Simple Tool For Getting In And Out Of The Car",
@@ -214743,6 +214780,15 @@
     "url": "https://www.wexinc.com/resources/blog/wex-grows-u-s-ev-charging-network-with-applegreen-fast-charge-swtch-autel-energy-and-red-e-charge-integrations/"
    },
    {
+    "date": "2026-12-28",
+    "date_source": "index-text",
+    "first_seen": "2026-12-28",
+    "headline": "OTR: Drivers on social building a second income",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.wexinc.com/resources/blog/how-truckers-are-making-a-second-income-using-social-media/"
+   },
+   {
     "date": "2026-12-23",
     "date_source": "index-text",
     "first_seen": "2026-12-23",
@@ -214948,15 +214994,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.wexinc.com/resources/blog/choosing-the-right-antifreeze-coolant-in-cold-weather/"
-   },
-   {
-    "date": "2026-11-23",
-    "date_source": "index-text",
-    "first_seen": "2026-11-24",
-    "headline": "WEX earns three 2026 MarCom awards, including platinum, for social media and influencer marketing",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.wexinc.com/resources/blog/wex-earns-three-2026-marcom-awards-including-platinum-for-social-media-and-influencer-marketing/"
    }
   ],
   "read_on": "2026-12-28",
