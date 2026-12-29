@@ -23258,156 +23258,6 @@
    "read_by": "page-reader"
   },
   {
-   "id": "concourse-tech::Biz Ops, Growth::28c981e0",
-   "opening_id": "concourse-tech::Biz Ops, Growth",
-   "company": "Concourse Tech",
-   "company_id": "concourse-tech",
-   "title": "Biz Ops, Growth",
-   "family": "ops",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "New York City",
-   "url": "https://jobs.ashbyhq.com/concoursetech/4f6def1b-78e1-480d-a336-f3bb9da87650",
-   "first_seen": "2026-11-17",
-   "source": "ats"
-  },
-  {
-   "id": "concourse-tech::Chief of Staff::865e29c6",
-   "opening_id": "concourse-tech::Chief of Staff",
-   "company": "Concourse Tech",
-   "company_id": "concourse-tech",
-   "title": "Chief of Staff",
-   "family": "exec",
-   "quota_carrying": false,
-   "seniority": "leadership",
-   "is_us": true,
-   "location": "New York City",
-   "url": "https://jobs.ashbyhq.com/concoursetech/61ff1bd4-5579-4cf4-ad56-f3f411e4feeb",
-   "first_seen": "2026-12-01",
-   "source": "ats"
-  },
-  {
-   "id": "concourse-tech::Executive Assistant and Office Manager::917a7d76",
-   "opening_id": "concourse-tech::Executive Assistant and Office Manager",
-   "company": "Concourse Tech",
-   "company_id": "concourse-tech",
-   "title": "Executive Assistant and Office Manager",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "New York City",
-   "url": "https://jobs.ashbyhq.com/concoursetech/d055049c-003a-412f-b189-a31cacf96939",
-   "first_seen": "2026-10-27",
-   "source": "ats"
-  },
-  {
-   "id": "concourse-tech::Forward Deployed Engineer::33f836ea",
-   "opening_id": "concourse-tech::Forward Deployed Engineer",
-   "company": "Concourse Tech",
-   "company_id": "concourse-tech",
-   "title": "Forward Deployed Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "New York City",
-   "url": "https://jobs.ashbyhq.com/concoursetech/c14762b1-fdbf-479d-ad9e-782a869f81df",
-   "first_seen": "2026-09-02",
-   "source": "ats"
-  },
-  {
-   "id": "concourse-tech::Forward Deployed Product Manager::fa319546",
-   "opening_id": "concourse-tech::Forward Deployed Product Manager",
-   "company": "Concourse Tech",
-   "company_id": "concourse-tech",
-   "title": "Forward Deployed Product Manager",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "New York City",
-   "url": "https://jobs.ashbyhq.com/concoursetech/d26b9592-5fc0-4502-b3df-dd13ec14bffb",
-   "first_seen": "2026-09-02",
-   "source": "ats"
-  },
-  {
-   "id": "concourse-tech::Founding Customer Experience Manager::6fcdd6a3",
-   "opening_id": "concourse-tech::Founding Customer Experience Manager",
-   "company": "Concourse Tech",
-   "company_id": "concourse-tech",
-   "title": "Founding Customer Experience Manager",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "New York City",
-   "url": "https://jobs.ashbyhq.com/concoursetech/3d5c7018-6891-4224-bc8d-a2efc050347f",
-   "first_seen": "2026-11-24",
-   "source": "ats"
-  },
-  {
-   "id": "concourse-tech::Founding Finance Lead::974e948b",
-   "opening_id": "concourse-tech::Founding Finance Lead",
-   "company": "Concourse Tech",
-   "company_id": "concourse-tech",
-   "title": "Founding Finance Lead",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "New York City",
-   "url": "https://jobs.ashbyhq.com/concoursetech/bba91af1-3d54-400f-937a-6fe428ab7e22",
-   "first_seen": "2026-10-08",
-   "source": "ats"
-  },
-  {
-   "id": "concourse-tech::Platform Engineer::4d5b50b9",
-   "opening_id": "concourse-tech::Platform Engineer",
-   "company": "Concourse Tech",
-   "company_id": "concourse-tech",
-   "title": "Platform Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "New York City",
-   "url": "https://jobs.ashbyhq.com/concoursetech/ab7507a9-828c-46ca-9b53-f9f4dadfac30",
-   "first_seen": "2026-09-02",
-   "source": "ats"
-  },
-  {
-   "id": "concourse-tech::Recruiter::a7fde6c4",
-   "opening_id": "concourse-tech::Recruiter",
-   "company": "Concourse Tech",
-   "company_id": "concourse-tech",
-   "title": "Recruiter",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "New York City",
-   "url": "https://jobs.ashbyhq.com/concoursetech/e5efb752-3eaa-47d0-94c2-2daa3f345350",
-   "first_seen": "2026-12-23",
-   "source": "ats"
-  },
-  {
-   "id": "concourse-tech::Security Engineer::d2a0c7e7",
-   "opening_id": "concourse-tech::Security Engineer",
-   "company": "Concourse Tech",
-   "company_id": "concourse-tech",
-   "title": "Security Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "New York City",
-   "url": "https://jobs.ashbyhq.com/concoursetech/dbe63400-3ae7-4acb-a9f0-826c4d7525ed",
-   "first_seen": "2026-12-01",
-   "source": "ats"
-  },
-  {
    "id": "conduent::Accounting Services Analyst I::c8692c71",
    "opening_id": "conduent::Accounting Services Analyst I",
    "company": "Conduent",
@@ -42344,21 +42194,6 @@
    "source": "ats"
   },
   {
-   "id": "esri::Sr. Account Manager - Water Utilities::0ef37b19",
-   "opening_id": "esri::Sr. Account Manager - Water Utilities",
-   "company": "Esri",
-   "company_id": "esri",
-   "title": "Sr. Account Manager - Water Utilities",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Denver, CO - Louisville",
-   "url": "https://www.esri.com/careers/5335428007?gh_jid=5335428007",
-   "first_seen": "2026-12-29",
-   "source": "ats"
-  },
-  {
    "id": "esri::Sr. Account Manager \u2013 AEC (Regional)::935dda46",
    "opening_id": "esri::Sr. Account Manager \u2013 AEC (Regional)",
    "company": "Esri",
@@ -53890,21 +53725,6 @@
    "location": "Remote, Germany",
    "url": "https://job-boards.greenhouse.io/gitlab/jobs/8860093002",
    "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "gitlab::Major Account Executive, Financial Services - Southeast::eab6d5e9",
-   "opening_id": "gitlab::Major Account Executive, Financial Services - Southeast",
-   "company": "GitLab",
-   "company_id": "gitlab",
-   "title": "Major Account Executive, Financial Services - Southeast",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Remote, United States",
-   "url": "https://job-boards.greenhouse.io/gitlab/jobs/8983737002",
-   "first_seen": "2026-12-15",
    "source": "ats"
   },
   {
@@ -124997,21 +124817,6 @@
    "source": "ats"
   },
   {
-   "id": "skydio::View & Apply for Army Enterprise Account Manager at US Remote::c6b1da85",
-   "opening_id": "skydio::View & Apply for Army Enterprise Account Manager at US Remote",
-   "company": "Skydio",
-   "company_id": "skydio",
-   "title": "View & Apply for Army Enterprise Account Manager at US Remote",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "",
-   "url": "https://www.skydio.com/jobs/6d2d35d4-fa2e-4cb0-a440-6e2fa6c16e84/?gh_jid=6d2d35d4-fa2e-4cb0-a440-6e2fa6c16e84",
-   "first_seen": "2026-12-29",
-   "source": "ats"
-  },
-  {
    "id": "skydio::View & Apply for Autonomy Engineer - Deep Learning Infrastructure at Zurich, Switzerland::af87317b",
    "opening_id": "skydio::View & Apply for Autonomy Engineer - Deep Learning Infrastructure at Zurich, Switzerland",
    "company": "Skydio",
@@ -168338,6 +168143,94 @@
    "title": "Project Manager",
    "url": "https://www.paycomonline.net/v4/ats/web.php/jobs/ViewJobDetails?clientkey=1272DCA45523EEBDDCF54DD4E8A38097&job=66109",
    "first_seen": "2026-08-19"
+  },
+  {
+   "id": "concourse-tech::Biz Ops, Growth::28c981e0",
+   "opening_id": "concourse-tech::Biz Ops, Growth",
+   "company_id": "concourse-tech",
+   "title": "Biz Ops, Growth",
+   "url": "https://jobs.ashbyhq.com/concoursetech/4f6def1b-78e1-480d-a336-f3bb9da87650",
+   "first_seen": "2026-11-17"
+  },
+  {
+   "id": "concourse-tech::Chief of Staff::865e29c6",
+   "opening_id": "concourse-tech::Chief of Staff",
+   "company_id": "concourse-tech",
+   "title": "Chief of Staff",
+   "url": "https://jobs.ashbyhq.com/concoursetech/61ff1bd4-5579-4cf4-ad56-f3f411e4feeb",
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "concourse-tech::Executive Assistant and Office Manager::917a7d76",
+   "opening_id": "concourse-tech::Executive Assistant and Office Manager",
+   "company_id": "concourse-tech",
+   "title": "Executive Assistant and Office Manager",
+   "url": "https://jobs.ashbyhq.com/concoursetech/d055049c-003a-412f-b189-a31cacf96939",
+   "first_seen": "2026-10-27"
+  },
+  {
+   "id": "concourse-tech::Forward Deployed Engineer::33f836ea",
+   "opening_id": "concourse-tech::Forward Deployed Engineer",
+   "company_id": "concourse-tech",
+   "title": "Forward Deployed Engineer",
+   "url": "https://jobs.ashbyhq.com/concoursetech/c14762b1-fdbf-479d-ad9e-782a869f81df",
+   "first_seen": "2026-09-02"
+  },
+  {
+   "id": "concourse-tech::Forward Deployed Product Manager::fa319546",
+   "opening_id": "concourse-tech::Forward Deployed Product Manager",
+   "company_id": "concourse-tech",
+   "title": "Forward Deployed Product Manager",
+   "url": "https://jobs.ashbyhq.com/concoursetech/d26b9592-5fc0-4502-b3df-dd13ec14bffb",
+   "first_seen": "2026-09-02"
+  },
+  {
+   "id": "concourse-tech::Founding Customer Experience Manager::6fcdd6a3",
+   "opening_id": "concourse-tech::Founding Customer Experience Manager",
+   "company_id": "concourse-tech",
+   "title": "Founding Customer Experience Manager",
+   "url": "https://jobs.ashbyhq.com/concoursetech/3d5c7018-6891-4224-bc8d-a2efc050347f",
+   "first_seen": "2026-11-24"
+  },
+  {
+   "id": "concourse-tech::Founding Finance Lead::974e948b",
+   "opening_id": "concourse-tech::Founding Finance Lead",
+   "company_id": "concourse-tech",
+   "title": "Founding Finance Lead",
+   "url": "https://jobs.ashbyhq.com/concoursetech/bba91af1-3d54-400f-937a-6fe428ab7e22",
+   "first_seen": "2026-10-08"
+  },
+  {
+   "id": "concourse-tech::Platform Engineer::4d5b50b9",
+   "opening_id": "concourse-tech::Platform Engineer",
+   "company_id": "concourse-tech",
+   "title": "Platform Engineer",
+   "url": "https://jobs.ashbyhq.com/concoursetech/ab7507a9-828c-46ca-9b53-f9f4dadfac30",
+   "first_seen": "2026-09-02"
+  },
+  {
+   "id": "concourse-tech::Recruiter::a7fde6c4",
+   "opening_id": "concourse-tech::Recruiter",
+   "company_id": "concourse-tech",
+   "title": "Recruiter",
+   "url": "https://jobs.ashbyhq.com/concoursetech/e5efb752-3eaa-47d0-94c2-2daa3f345350",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "id": "concourse-tech::Security Engineer::d2a0c7e7",
+   "opening_id": "concourse-tech::Security Engineer",
+   "company_id": "concourse-tech",
+   "title": "Security Engineer",
+   "url": "https://jobs.ashbyhq.com/concoursetech/dbe63400-3ae7-4acb-a9f0-826c4d7525ed",
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "esri::Sr. Account Manager - Water Utilities::0ef37b19",
+   "opening_id": "esri::Sr. Account Manager - Water Utilities",
+   "company_id": "esri",
+   "title": "Sr. Account Manager - Water Utilities",
+   "url": "https://www.esri.com/careers/5335428007?gh_jid=5335428007",
+   "first_seen": "2026-12-29"
   },
   {
    "id": "frontline-education::Director, Solutions Architecture::98449884",

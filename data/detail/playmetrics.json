@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-29",
+   "headline": "Utah Soccer Federation Selects PlayMetrics as Its Membership and Competition Operations Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.playmetrics.com/blog/utah-soccer-federation-selects-playmetrics-as-its-membership-and-competition-operations-platform"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "feed",
    "first_seen": "2026-12-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://home.playmetrics.com/making-change-happen-now-not-next-season"
-  },
-  {
-   "date": "2026-06-30",
-   "date_source": "feed",
-   "first_seen": "2026-12-19",
-   "headline": "Pop Warner Strengthens its Operational Foundation with PlayMetrics as Official Technology Provider",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://home.playmetrics.com/blog/pop-warner-strengthens-its-operational-foundation-with-playmetrics"
   }
  ],
  "profile": {

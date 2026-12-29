@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "See How Many Submissions an Application Has Received in a Year",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.volgistics.com/blog/see-how-many-submissions-an-application-has-received-in-a-year/"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "How to Reduce Volunteer Turnover: Proven Strategies for Nonprofits",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/how-to-reduce-volunteer-turnover-proven-strategies-for-nonprofits/"
@@ -15,6 +26,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Find a Volunteer\u2019s Last Access to VicNet",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/find-a-volunteers-last-access-to-vicnet/"
@@ -25,6 +37,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Go to the Schedule Tab of an Assignment From the Schedule Page",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/go-to-the-schedule-tab-of-an-assignment-from-the-schedule-page/"
@@ -35,6 +48,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Track Additional Contact Information Using Contacts",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/track-additional-contact-information-using-contacts/"
@@ -45,6 +59,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "Use Floating Subtotals to Track Service for Custom Times",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/use-floating-subtotals-to-track-service-for-custom-times/"
@@ -55,6 +70,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Create a Set to Find Small or Large Service Entries",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/create-a-set-to-find-small-or-large-service-entries/"
@@ -65,6 +81,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Create Automatic Report to Track Checklist Items",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/create-automatic-report-to-track-checklist-items/"
@@ -84,6 +101,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Volgistics vs. Better Impact Software Comparison: What Makes These Platforms Different?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/volgistics-vs-betterimpact-software-comparison/"
@@ -106,15 +124,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/spread-holiday-cheer-with-greeting-cards/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-19",
-   "headline": "Access the Store from Setup",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.volgistics.com/blog/access-the-store-from-setup/"
   }
  ],
  "profile": {

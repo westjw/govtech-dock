@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Flying Home After Christmas: When to Fly and What to Expect",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/flying-home-after-christmas"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "card-date",
    "first_seen": "2026-12-24",
    "headline": "What Happens if Your Flight is Overbooked?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/what-happens-if-your-flight-is-overbooked"
@@ -14,6 +25,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-23",
    "headline": "How to Get Cheap Flights Last Minute",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/how-to-get-cheap-flights-last-minute"
@@ -23,6 +35,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-22",
    "headline": "CLEAR Travel Tips: What Happens If You Miss a Flight?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/what-happens-if-you-miss-a-flight"
@@ -32,6 +45,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-22",
    "headline": "Building the Future of Travel at JFK, LGA and EWR",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/clear-new-york-2026-recap-and-2027-outlook"
@@ -77,6 +91,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "CLEAR Airport Guide: Boston Logan International Airport",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/airport-guide-bos"
@@ -86,7 +101,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
-   "headline": "Storing Your Wedding Dress on the Plane",
+   "headline": "How to Get Through Airport Security Faster",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearme.com/blog/how-to-get-through-airport-security-faster"
@@ -100,15 +116,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/clear-vs-tsa-precheck"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "card-date",
-   "first_seen": "2026-12-19",
-   "headline": "International Travelers Can Now Enroll in CLEAR+",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/is-clear-international"
   }
  ],
  "profile": {

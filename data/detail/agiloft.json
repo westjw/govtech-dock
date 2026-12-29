@@ -24,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Wer andere f\u00fchren will, muss sich zun\u00e4chst selbst f\u00fchren: Warum klare Ziele f\u00fcr F\u00fchrungskr\u00e4fte im Rechtswesen so wichtig sind",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://agiloft.com/de/posts/legal-executives-first-operating-decision"
@@ -33,6 +34,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-23",
    "headline": "Clause Libraries Explained: Standardizing Contracts for Faster Approvals",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.agiloft.com/posts/how-to-streamline-contract-management-with-a-clause-library"
@@ -42,6 +44,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-23",
    "headline": "Selecting and Scaling a Contract Management Solution For Your Enterprise",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.agiloft.com/posts/contract-management-for-enterprises"
@@ -60,6 +63,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "You Negotiated the Contract Value. Who's Making Sure You Actually Get It?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.agiloft.com/posts/you-negotiated-the-contract-value-make-sure-you-actually-get-it"
@@ -87,7 +91,8 @@
    "date": "2026-11-17",
    "date_source": "near-h1",
    "first_seen": "2026-11-17",
-   "headline": "Agiloft Named a Leader in CLM Platforms Analyst Report",
+   "headline": "Agiloft Positioned as a Leader in Contract Lifecycle Management Platforms Report by Independent Research Firm",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://agiloft.com/news/positioned-as-a-leader-in-clm-platforms-report-by-independent-research-firm"

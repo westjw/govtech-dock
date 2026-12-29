@@ -104,6 +104,26 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://actionfigure.ai/blog/wells-associates-partnership/"
+  },
+  {
+   "date": "2021-11-04",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "From 99% driving to 80% commuting another way",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://actionfigure.ai/blog/case-study-reebok/"
+  },
+  {
+   "date": "2021-10-26",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "More riders on the campus shuttle",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://actionfigure.ai/blog/case-study-american-university/"
   }
  ],
  "profile": {

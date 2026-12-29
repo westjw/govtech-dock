@@ -1,6 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Private Stormwater BMP Inspections: What to Include",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/private-stormwater-bmp-inspections-what-to-include/"
+  },
+  {
+   "date": "2026-12-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Structural BMP Inventory Management for Asset Tracking",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/structural-bmp-inventory-management-for-asset-tracking/"
+  },
+  {
    "date": "2026-12-27",
    "date_source": "json-ld",
    "first_seen": "2026-12-28",
@@ -99,26 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/how-to-map-your-stormwater-network-and-outfalls/"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "How to Follow Outfall Dry Weather Screening Protocols",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/how-to-follow-outfall-dry-weather-screening-protocols/"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Illicit Discharge Detection and Elimination Workflow",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/illicit-discharge-detection-and-elimination-workflow/"
   }
  ],
  "profile": {

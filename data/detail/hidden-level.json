@@ -74,6 +74,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hidden Level and Moog Inc. Showcase Advanced Air Defense and Sensing Solutions at AUSA Global Force Symposium & Exposition",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hiddenlevel.com/press/ausa-global-force-symposium-exposition-2026"
@@ -102,6 +103,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hidden Level Unveils Power in the Sky: A Next-Generation RF Detection Capability for Total Situational Awareness",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Unveils",
    "url": "https://hiddenlevel.com/press/power-in-the-sky"

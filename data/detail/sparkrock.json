@@ -99,6 +99,7 @@
   },
   {
    "date": "2026-07-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-11",
    "headline": "A $30,000 Roof and the Case for Real-Time Financial Visibility",

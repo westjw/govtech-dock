@@ -11686,5 +11686,29 @@
    "company": "PayNearMe",
    "description": "Drive new business by targeting banks, credit unions, and financial institutions less than $30B in assets."
   }
+ },
+ "gitlab::Major Account Executive, Financial Services - Southeast": {
+  "in_scope": false,
+  "on": "2026-12-29",
+  "at": "2026-12-29T11:38:11-05:00",
+  "by": "agent:role-review-ci-2026-12-29",
+  "why": "B2B: The ad explicitly places this role on the FINS Enterprise team selling to large regulated private enterprises via complex B2B software sales cycles, with no public-sector buyer named.",
+  "saw": {
+   "title": "Major Account Executive, Financial Services - Southeast",
+   "company": "GitLab",
+   "description": "Experience driving complex B2B software sales cycles with large enterprises, ideally in DevSecOps, software development tools, or adjacent SaaS solutions"
+  }
+ },
+ "skydio::View & Apply for Army Enterprise Account Manager at US Remote": {
+  "in_scope": false,
+  "on": "2026-12-29",
+  "at": "2026-12-29T11:38:11-05:00",
+  "by": "agent:role-review-ci-2026-12-29",
+  "why": "out of scope (federal or another country's government): The role explicitly targets the US Army, a federal military buyer, confirmed by its own title and description.",
+  "saw": {
+   "title": "View & Apply for Army Enterprise Account Manager at US Remote",
+   "company": "Skydio",
+   "description": "As an Enterprise Account Manager (EAM) supporting the US Army at Skydio, you will be responsible for driving strategic growth and long-term adoption of Skydio solutions across Army organizations."
+  }
  }
 }

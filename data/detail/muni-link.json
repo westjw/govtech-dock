@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-26",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Utility Billing Software Integrations: How Meters, GIS, Accounting, Payments, and Field Systems Should Connect",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://muni-link.com/blog/utility-billing-software-integrations/"
+  },
+  {
    "date": "2026-12-23",
    "date_printed": true,
    "date_source": "json-ld",
@@ -118,15 +129,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://muni-link.com/blog/essential-municipal-utility-billing-tools/"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-17",
-   "headline": "Unlocking Seamless Communication: Local Government Utility Notification Strategies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://muni-link.com/blog/municipal-utility-notification-strategies/"
   }
  ],
  "profile": {

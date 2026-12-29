@@ -1,112 +1,136 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Signs Your Fleet Has Outgrown Its Maintenance Software",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/fleet-outgrown-maintenance-software/"
+  },
+  {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-23",
    "headline": "How Long Should a Pre-Trip Inspection Take?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/how-long-should-a-pre-trip-inspection-take/"
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "How to Schedule Preventive Maintenance for Equipment Spread Across Multiple Jobsites",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/schedule-preventive-maintenance-multiple-jobsites/"
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Daily Pre-Use Equipment Inspections: How to Standardize Them Across Every Jobsite",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/standardize-pre-use-equipment-inspections/"
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-16",
    "headline": "What Makes a DVIR App Easy for Drivers? How to Test One in Your Own Yard",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/easy-dvir-app-for-drivers/"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-14",
    "headline": "Multi-Location DOT Compliance: How to Keep Inspection Records Audit-Ready at Every Site",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/multi-location-dot-compliance/"
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "How to Track Mobile Mechanic Labor Hours and Costs by Work Order",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/track-mobile-mechanic-labor-hours/"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Best Fleetio Alternatives for Mid-Size and Enterprise Fleets",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/fleetio-alternatives-enterprise-fleets/"
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "CVSA International Roadcheck 2027: Focus Areas and How to Prepare",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/international-roadcheck-2027/"
   },
   {
    "date": "2026-11-29",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-29",
    "headline": "Construction Fleet Management Challenges and How to Fix Them",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/construction-fleet-management-challenges/"
   },
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-25",
    "headline": "Fleet Standardization Across Your Construction Jobsites",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/fleet-standardization/"
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-24",
    "headline": "Predictive Maintenance for Heavy Equipment: A Practical Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/predictive-maintenance-for-heavy-equipment/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "index-text",
-   "first_seen": "2026-11-23",
-   "headline": "How to Reduce Equipment Downtime in Construction Fleets",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/how-to-reduce-equipment-downtime/"
   }
  ],
  "profile": {

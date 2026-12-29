@@ -32283,5 +32283,100 @@
   ],
   "read_on": "2026-12-26",
   "by": "agent:role-review-ci-2026-12-26"
+ },
+ "concourse-tech": {
+  "does": "Sells a configurable government operations software platform (permitting, procurement, utility billing, case management, legislative management, grants, IT asset management, records requests) to US state agencies, cities, counties, school districts, colleges, and transit and special districts.",
+  "buyers_why": "The pages explicitly describe serving state agencies, cities and counties, school districts, colleges and universities, special districts, and transit agencies, with 120+ public-sector partners and case studies exclusively from state, county, city, school, and transit customers. No commercial/private-sector customers are mentioned anywhere.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Concourse Tech almost certainly refers to a state-and-local or education government sales seat, since the company's entire customer base shown on its pages is public-sector (state, county, city, school district, transit, special district).",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "public sector",
+   "government",
+   "public institutions"
+  ],
+  "gov_markers": [
+   "state",
+   "county",
+   "city",
+   "school district",
+   "public sector",
+   "government",
+   "transit agency",
+   "special district",
+   "public institution"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.concoursetech.com/",
+    "quote": "State agencies, cities and counties, school districts, colleges and universities, special districts."
+   },
+   {
+    "url": "https://www.concoursetech.com/case-studies",
+    "quote": "More than 120 public-sector partners: states, counties, cities, school districts, colleges, and transit agencies"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "by": "agent:role-review-ci-2026-12-29"
+ },
+ "nisc": {
+  "does": "Provides enterprise software (billing, CIS, mapping, SmartHub self-service, operations systems) to electric and telecommunications/fiber cooperatives and public power utilities.",
+  "buyers_why": "The page emphasizes cooperatives (electric and fiber/telecom co-ops) which are member-owned private utility businesses, not direct government agencies, though public power utilities (which are government-owned) are also mentioned in our own description. The page itself only mentions cooperatives and fiber service signups, not explicit state/local government or education buyers.",
+  "generic_title_rule": "A generic title like 'Account Executive' at NISC most likely refers to a seat selling utility software to electric and telecom cooperatives, which are member-owned private entities rather than government bodies; it would only be government-first if explicitly tied to public power or municipal utility accounts.",
+  "buyers": "mixed",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [
+   "public power",
+   "municipal utility"
+  ],
+  "non_gov_markers": [
+   "cooperative",
+   "member-owned",
+   "fiber service",
+   "telecommunications"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.nisc.coop/",
+    "quote": "70 Percent of United Fiber Service Signups Happen Online with NISC\u2019s SmartHub Order Management"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "by": "agent:role-review-ci-2026-12-29"
+ },
+ "wex": {
+  "does": "WEX sells fleet fuel cards and payment solutions for vehicle fleets, plus a benefits administration platform (HSA, FSA, HRA, COBRA, compliance) sold through brokers, TPAs, payroll/PEO partners and directly to employers, serving businesses of all sizes across industries.",
+  "buyers_why": "The homepage and benefits page describe fuel cards for 'any size or type of business' and benefits admin sold to employers, brokers, payroll/PEO firms, TPAs, and unions, with testimonials from HR managers and Mastercard, no mention of government, education, or public-sector buyers on these pages despite our outside knowledge of SLED conference attendance.",
+  "generic_title_rule": "A generic title like Account Executive at WEX most likely refers to a commercial fleet or benefits sales role targeting private businesses, brokers, or TPAs, not a government-specific seat, unless paired with explicit public-sector or SLED language.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "business",
+   "broker",
+   "TPA",
+   "payroll",
+   "PEO",
+   "union",
+   "fleet"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.wexinc.com/",
+    "quote": "Join 20M business vehicles that already fuel with WEX"
+   },
+   {
+    "url": "https://www.wexinc.com/industries/hr-bentech/",
+    "quote": "Third Party Administrator"
+   }
+  ],
+  "read_on": "2026-12-29",
+  "by": "agent:role-review-ci-2026-12-29"
  }
 }

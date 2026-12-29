@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Best School Bus Software for Special Ed Districts",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/best-school-bus-software-for-special-ed-districts"
+  },
+  {
    "date": "2026-12-25",
    "date_source": "near-h1",
    "first_seen": "2026-12-26",
@@ -109,16 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/spring-semester-planning-checklist-for-school-transportation-directors"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-12",
-   "headline": "Best School Bus Routing Tools for Private Schools",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/best-school-bus-routing-tools-for-private-schools"
   }
  ],
  "profile": {
