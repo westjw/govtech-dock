@@ -2598,5 +2598,22 @@
     "filed_on": "2026-12-27",
     "status": "open",
     "subject_ids": []
+  },
+  {
+    "id": "co-gainwell-read-in-part-blocks-deploy-2026-12-28",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "one",
+    "subject": "One board read in part on 2026-12-28 (Gainwell Technologies, SuccessFactors), and the publish gate has stopped every deploy since",
+    "says": "Since the 2026-12-28 daily refresh (f492e326), the publish gate refuses every Cloudflare Pages build: '90 board(s) would not read this run and about 334 posting(s) went with them, 12% of the board'. The whole loss is one board, gainwell-technologies (SuccessFactors): its list states 323 postings and its pages carried fewer, which the reader counts as read in part, so not read. It carried 339, 340 and 334 on 12-24 to 12-26 and also failed on 12-22. The 12-28 nightly stopped at 'Sound the alarm if the board collapsed', so 'Send alert digests' was skipped: no subscriber digests on Monday 12-28 (as on 12-18 and 12-23, the earlier gate days). Nothing has deployed since, so sledjobs.com/crawler still shows the earlier text and the BotBase resubmission waits.",
+    "next": "Watch the 2026-12-29 05:23 UTC daily refresh, which runs the new crawler. If Gainwell reads whole, the site and the digests go out by themselves. If not, the owner chooses: build_site.py --force, or a rescope that publishes without this board (the standing question is co-publish-without-boards-that-refuse-us). Both are his call. Never probe Gainwell by hand from the Mac.",
+    "evidence": [
+      "scripts/build_site.py",
+      "scripts/ats.py",
+      "data/gate_rebaseline.json"
+    ],
+    "filed_by": "agent:cf-compliance-2026-12-28",
+    "filed_on": "2026-12-28",
+    "status": "open"
   }
 ]
