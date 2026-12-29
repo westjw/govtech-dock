@@ -4,9 +4,17 @@
    "outcome": "held",
    "tried": "2026-12-22"
   },
+  "card:advan research": {
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
   "card:ai-infrasolutios": {
    "outcome": "no_website",
    "tried": "2026-12-22"
+  },
+  "card:ai-media": {
+   "outcome": "landed",
+   "tried": "2026-12-29"
   },
   "card:airspace link": {
    "outcome": "no_website",
@@ -43,6 +51,10 @@
    "outcome": "no_website",
    "tried": "2026-12-22"
   },
+  "card:cision": {
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
   "card:civicserve": {
    "outcome": "refused",
    "refused": [
@@ -66,6 +78,10 @@
    "outcome": "no_website",
    "tried": "2026-12-22"
   },
+  "card:datasnipper": {
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
   "card:dealroom.co": {
    "outcome": "held",
    "tried": "2026-12-22"
@@ -73,6 +89,18 @@
   "card:ecointeractive by sovra": {
    "outcome": "no_website",
    "tried": "2026-12-22"
+  },
+  "card:empowered systems": {
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
+  "card:enco": {
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
+  "card:epiphan video": {
+   "outcome": "held",
+   "tried": "2026-12-29"
   },
   "card:euclidhl": {
    "outcome": "no_website",
@@ -111,10 +139,29 @@
    "outcome": "no_website",
    "tried": "2026-12-22"
   },
+  "card:mission mark": {
+   "outcome": "unread",
+   "refused": [
+    {
+     "host": "missionmark.com",
+     "status": "network"
+    }
+   ],
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "card:ooma/2600hz": {
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
   "card:open rewards": {
    "outcome": "held",
    "rest_until": "2027-01-19",
    "tried": "2026-12-22"
+  },
+  "card:optro": {
+   "outcome": "held",
+   "tried": "2026-12-29"
   },
   "card:permitsight": {
    "outcome": "no_website",
@@ -152,13 +199,48 @@
    "rest_until": "2027-01-19",
    "tried": "2026-12-22"
   },
+  "card:specialized tax recovery": {
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
+  "card:suralink": {
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
   "card:televic": {
    "outcome": "no_website",
    "tried": "2026-12-22"
   },
+  "card:telvue corporation": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "www.telvue.com",
+     "status": "robots"
+    }
+   ],
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
   "card:tobii dynavox": {
    "outcome": "no_website",
    "tried": "2026-12-22"
+  },
+  "card:truetax by govra": {
+   "outcome": "thin",
+   "refused": [
+    {
+     "host": "www.govra.com",
+     "status": "thin"
+    }
+   ],
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "card:unified audit": {
+   "outcome": "held",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
   },
   "card:vibemap": {
    "outcome": "landed",
@@ -187,6 +269,17 @@
    "outcome": "landed",
    "tried": "2026-12-22"
   },
+  "APA California Chapter 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "www.apacalifornia.org",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
   "APA Colorado Chapter 2026": {
    "digest": "fa44d89793578d12",
    "outcome": "landed",
@@ -196,6 +289,14 @@
    "digest": "224ec08b666654af",
    "outcome": "held",
    "tried": "2026-12-22"
+  },
+  "APA Minnesota Chapter 2026": {
+   "counts": {
+    "not_this_event": 1
+   },
+   "digest": "5eb3012e6990b80d",
+   "outcome": "held",
+   "tried": "2026-12-29"
   },
   "APA NYM 2026": {
    "digest": "c2fd75021129cc73",
@@ -212,6 +313,14 @@
    "outcome": "landed",
    "tried": "2026-12-22"
   },
+  "APA New Mexico Chapter 2026": {
+   "counts": {
+    "unsure": 1
+   },
+   "digest": "a7a294a99992a2d1",
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
   "APA Oklahoma Chapter 2026": {
    "digest": "e11c7bf4556b9242",
    "outcome": "landed",
@@ -227,15 +336,54 @@
    "outcome": "landed",
    "tried": "2026-12-22"
   },
+  "APA Texas Chapter 2026": {
+   "counts": {
+    "refuted": 1
+   },
+   "digest": "308c9f4ba887362b",
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
   "APA West Virginia Chapter 2026": {
    "digest": "0403fa711f14fd34",
    "outcome": "landed",
    "tried": "2026-12-22"
   },
+  "APA-KY 2026": {
+   "outcome": "unusable",
+   "tried": "2026-12-29"
+  },
+  "ARMA InfoCon 2026": {
+   "counts": {
+    "unexplained_date": 1
+   },
+   "digest": "344f4701b7300221",
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
   "American Planning Association Ohio Chapter 2026": {
    "digest": "4b7383d1321e97f3",
    "outcome": "landed",
    "tried": "2026-12-22"
+  },
+  "Broadband Nation 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "www.broadbandnationexpo.com",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "Deep South Planning Conference 2026": {
+   "counts": {
+    "unexplained_date": 1
+   },
+   "digest": "537110bff22c55e5",
+   "outcome": "held",
+   "tried": "2026-12-29"
   },
   "Georgia Planning Association 2026": {
    "outcome": "refused",
@@ -248,6 +396,25 @@
    "rest_until": "2027-01-19",
    "tried": "2026-12-22"
   },
+  "IAEM 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "www.iaemconference.org",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "Illinois Chapter of APCO 2026": {
+   "counts": {
+    "unexplained_date": 1
+   },
+   "digest": "d274dc0fb844d2e0",
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
   "Joint Montana & Idaho Chapter Conference 2026": {
    "outcome": "refused",
    "refused": [
@@ -258,9 +425,148 @@
    ],
    "rest_until": "2027-01-19",
    "tried": "2026-12-22"
+  },
+  "Kentucky League of Cities 2026": {
+   "counts": {
+    "dates_in_a_file": 1
+   },
+   "digest": "3ad5dd5b5b84118e",
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
+  "Michigan Sheriffs Association 2026": {
+   "counts": {
+    "dates_in_a_file": 1
+   },
+   "digest": "63c85a19d20c4a5b",
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
+  "NATOA 2026": {
+   "counts": {
+    "quote_lacks_date": 1
+   },
+   "digest": "ab5ad430e089b38f",
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
+  "NAYS 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "www.nays.org",
+     "status": "robots"
+    }
+   ],
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "PSHRA 2026": {
+   "counts": {
+    "not_this_event": 1
+   },
+   "digest": "bf6f3c70c2b0af96",
+   "outcome": "held",
+   "tried": "2026-12-29"
+  },
+  "ahead:APPA Probation 2026": {
+   "counts": {
+    "date_on_page": 1
+   },
+   "outcome": "read",
+   "tried": "2026-12-29"
+  },
+  "ahead:NASS Winter/Summer 2026": {
+   "counts": {
+    "date_on_page": 1
+   },
+   "outcome": "read",
+   "tried": "2026-12-29"
+  },
+  "ahead:NCSEA Policy Forum 2027": {
+   "counts": {
+    "date_on_page": 1
+   },
+   "outcome": "read",
+   "tried": "2026-12-29"
+  },
+  "ahead:TRB 2027": {
+   "outcome": "unread",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "ahead:USCM Winter/Annual 2026": {
+   "counts": {
+    "date_on_page": 1
+   },
+   "outcome": "read",
+   "tried": "2026-12-29"
   }
  },
  "facts": {
+  "APA - Alaska Chapter 2026": {
+   "outcome": "thin",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "APA Arizona Chapter 2026": {
+   "digest": "23000ffab7df6e72",
+   "outcome": "held",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "APA Arkansas Chapter 2026": {
+   "digest": "ff0fbad57c23d46a",
+   "outcome": "nothing",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "APA Colorado Chapter 2026": {
+   "digest": "b808879c919382b6",
+   "outcome": "landed",
+   "tried": "2026-12-29"
+  },
+  "APA Florida 2026": {
+   "digest": "13066a90e9ce5f2e",
+   "outcome": "nothing",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "APA Louisiana Chapter 2026": {
+   "digest": "b11da56f7112adef",
+   "outcome": "held",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "APA NYM 2026": {
+   "digest": "5ab6c3c09c32d9c2",
+   "outcome": "held",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "APA Quad State Conference 2026": {
+   "digest": "db8e53f34da4833e",
+   "outcome": "nothing",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "APA Washington Chapter 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "washington-apa.org",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "APA West Virginia Chapter 2026": {
+   "digest": "9dc6e5a5ad9abbc7",
+   "outcome": "nothing",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
   "APHSA 2026": {
    "outcome": "refused",
    "refused": [
@@ -299,6 +605,12 @@
    "rest_until": "2027-01-19",
    "tried": "2026-12-22"
   },
+  "Connecticut Conference of Municipalities 2026": {
+   "digest": "a8adee7291800f05",
+   "outcome": "nothing",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
   "EDUCAUSE 2026": {
    "outcome": "refused",
    "refused": [
@@ -320,6 +632,17 @@
    ],
    "rest_until": "2027-01-19",
    "tried": "2026-12-22"
+  },
+  "Georgia Planning Association 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "georgiaplanning.org",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
   },
   "IAEM 2026": {
    "outcome": "refused",
@@ -420,6 +743,47 @@
    "rest_until": "2027-01-19",
    "tried": "2026-12-22"
   },
+  "NLC City Summit 2026": {
+   "digest": "8e0de5f9ac262b6f",
+   "outcome": "held",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "NRPA 2026": {
+   "digest": "3095d707b2cff01a",
+   "outcome": "held",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "NSA 2026": {
+   "digest": "d198896dea725ef6",
+   "outcome": "held",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "NatCon 2026": {
+   "digest": "a334231b2dd160fa",
+   "outcome": "landed",
+   "refused": [
+    {
+     "host": "natcon26.eventscribe.net",
+     "status": "http_403"
+    }
+   ],
+   "tried": "2026-12-29"
+  },
+  "PLA 2026": {
+   "digest": "87d478250cda4f6a",
+   "outcome": "nothing",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
+  "PRIMA 2026": {
+   "digest": "e9fd77c92f092f80",
+   "outcome": "held",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
+  },
   "PSHRA 2026": {
    "digest": "1ca6cac4438e20c0",
    "outcome": "held",
@@ -436,12 +800,23 @@
    ],
    "rest_until": "2027-01-19",
    "tried": "2026-12-22"
+  },
+  "SNA ANC 2027": {
+   "digest": "6d78bfcd6ad3a384",
+   "outcome": "landed",
+   "tried": "2026-12-29"
+  },
+  "USAging 2026": {
+   "digest": "a6f4f2c0c2c0ff18",
+   "outcome": "held",
+   "rest_until": "2027-01-26",
+   "tried": "2026-12-29"
   }
  },
  "floors": {},
  "last_run": {
   "dry_run": false,
-  "on": "2026-12-22"
+  "on": "2026-12-29"
  },
  "note": "The weekly conference scrub's own bookkeeping (scripts/scrub_common.py): which conference or company each stage tried, when, with what outcome, which hosts refused our crawler, and until when it rests. Never page text, never a person's name."
 }

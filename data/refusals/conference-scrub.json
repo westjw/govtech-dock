@@ -1,0 +1,40 @@
+{
+ "hosts": {
+  "apacalifornia.org": {
+   "at": "2026-12-29T17:06:43+00:00",
+   "why": "a challenge"
+  },
+  "broadbandnationexpo.com": {
+   "at": "2026-12-29T17:07:25+00:00",
+   "why": "a challenge"
+  },
+  "georgiaplanning.org": {
+   "at": "2026-12-29T17:12:59+00:00",
+   "why": "a challenge"
+  },
+  "healthcareitconnect.com": {
+   "at": "2026-12-29T17:05:09+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "iaemconference.org": {
+   "at": "2026-12-29T17:07:46+00:00",
+   "why": "a challenge"
+  },
+  "natcon26.eventscribe.net": {
+   "at": "2026-12-29T17:09:14+00:00",
+   "why": "a challenge"
+  },
+  "nays.org": {
+   "at": "2026-12-29T17:08:37+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "telvue.com": {
+   "at": "2026-12-29T17:05:44+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "washington-apa.org": {
+   "at": "2026-12-29T17:12:10+00:00",
+   "why": "a challenge"
+  }
+ }
+}

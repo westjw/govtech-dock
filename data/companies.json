@@ -296678,5 +296678,29 @@
     "vendor_type": "GovTech Product",
     "source": "conference sweep: IEDC 2026",
     "researched": true
+  },
+  {
+    "id": "ai-media",
+    "name": "AI-Media",
+    "website": "https://www.ai-media.tv/",
+    "location": null,
+    "year_founded": null,
+    "sector": "General Gov",
+    "category": "Citizen Services",
+    "description": "AI-powered live captioning and caption archiving software for government meetings, parliaments and municipal content - exhibited at NATOA 2026",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "conference sweep: NATOA 2026",
+    "researched": true
   }
 ]

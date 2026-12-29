@@ -2206,5 +2206,112 @@
   "audience": null,
   "read_on": "2026-12-15",
   "by": "agent:conf-scrub-2026-12-15"
+ },
+ "NatCon 2026": {
+  "edition": "2027",
+  "costs": [
+   {
+    "what": "Additional badges available",
+    "amount": "$850",
+    "quote": "Additional badges available for $850 each",
+    "source": "https://natcon.thenationalcouncil.org/exhibit-sponsor/"
+   },
+   {
+    "what": "10'x10' Furniture Package, Partner",
+    "amount": "$1,495",
+    "quote": "10\u2019x10\u2019 Furniture Package:\n\nPartner: $1,495 / Non-partner: $1,550",
+    "source": "https://natcon.thenationalcouncil.org/exhibit-sponsor/"
+   },
+   {
+    "what": "10'x10' Furniture Package, Non-partner",
+    "amount": "$1,550",
+    "quote": "10\u2019x10\u2019 Furniture Package:\n\nPartner: $1,495 / Non-partner: $1,550",
+    "source": "https://natcon.thenationalcouncil.org/exhibit-sponsor/"
+   }
+  ],
+  "links": [
+   {
+    "kind": "prospectus",
+    "url": "https://778c1607566f28c5e8fd-e6db6de54823ad7fd298e0f6ff75b72a.ssl.cf1.rackcdn.com/NCMW_738_VPVAQFEU_871_NatCon27_ExhibitorProspectusv3-2.pdf",
+    "source": "https://natcon.thenationalcouncil.org/exhibit-sponsor/"
+   },
+   {
+    "kind": "booth",
+    "url": "https://natcon27.exh.mapyourshow.com/7_0/boothsales/index.cfm?booth=1145&hallid=C-E&",
+    "source": "https://natcon.thenationalcouncil.org/exhibit-sponsor/"
+   },
+   {
+    "kind": "floor_plan",
+    "url": "https://natcon27.mapyourshow.com/8_0/exhview/index.cfm",
+    "source": "https://natcon.thenationalcouncil.org/exhibit-sponsor/"
+   },
+   {
+    "kind": "registration",
+    "url": "https://xpressreg.net/register/NATC0427/landing.asp?sc=&aban=&iq=&smt=",
+    "source": "https://natcon.thenationalcouncil.org/exhibit-sponsor/"
+   }
+  ],
+  "deadlines": [
+   {
+    "what": "Last day to cancel and receive a partial refund",
+    "date": "2026-10-12",
+    "quote": "Oct. 12, 2026: Last day to cancel and receive a partial refund",
+    "source": "https://natcon.thenationalcouncil.org/exhibit-sponsor/"
+   },
+   {
+    "what": "Registration opens",
+    "date": "2026-10-19",
+    "quote": "Registration will open on Monday, Oct. 19, 2026.",
+    "source": "https://natcon.thenationalcouncil.org/faq/"
+   }
+  ],
+  "audience": null,
+  "read_on": "2026-12-29",
+  "by": "agent:conf-scrub-gh-2026-12-29"
+ },
+ "SNA ANC 2027": {
+  "edition": "2027",
+  "costs": [],
+  "links": [
+   {
+    "kind": "prospectus",
+    "url": "https://anc.schoolnutrition.org/wp-content/uploads/2026/08/ANC27-Exhibit-Hall-Contract.pdf",
+    "source": "https://anc.schoolnutrition.org/exhibit-hall/become-an-exhibitor/"
+   },
+   {
+    "kind": "floor_plan",
+    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
+    "source": "https://anc.schoolnutrition.org/exhibit-hall/become-an-exhibitor/"
+   },
+   {
+    "kind": "booth",
+    "url": "https://anc.schoolnutrition.org/exhibit-hall/become-an-exhibitor/",
+    "source": "https://anc.schoolnutrition.org/exhibit-hall/"
+   }
+  ],
+  "deadlines": [],
+  "audience": {
+   "attendance": "more than 3,000 foodservice professionals",
+   "who": "foodservice professionals",
+   "quote": "Networking opportunities for your company to interact with more than 3,000 foodservice professionals and generate leads.",
+   "source": "https://anc.schoolnutrition.org/exhibit-hall/become-an-exhibitor/"
+  },
+  "read_on": "2026-12-29",
+  "by": "agent:conf-scrub-gh-2026-12-29"
+ },
+ "APA Colorado Chapter 2026": {
+  "edition": "2026",
+  "costs": [],
+  "links": [
+   {
+    "kind": "prospectus",
+    "url": "https://heyzine.com/flip-book/d01a368fa6.html#page/1",
+    "source": "https://colorado.planning.org/about/sponsors/"
+   }
+  ],
+  "deadlines": [],
+  "audience": null,
+  "read_on": "2026-12-29",
+  "by": "agent:conf-scrub-gh-2026-12-29"
  }
 }
