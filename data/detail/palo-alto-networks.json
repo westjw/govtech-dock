@@ -123,9 +123,11 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-19",
-   "headline": "Real-Time Policy Enforcement: Palo Alto Networks Firewalls Integrate with A...",
+   "headline": "Real-Time Policy Enforcement: Palo Alto Networks Firewalls Integrate with AWS Transit Gateway Context Sharing",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.paloaltonetworks.com/blog/2026/11/palo-alto-networks-firewalls-integrate-with-aws-transit-gateway-context-sharing/"

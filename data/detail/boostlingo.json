@@ -13,9 +13,10 @@
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
-   "headline": "New: The Language Intelligence Platform",
-   "kind": "press",
-   "kind_rule": null,
+   "headline": "Boostlingo Introduces the Language Intelligence Platform, Moving Language Access From Services to Intelligence",
+   "headline_source": "article",
+   "kind": "product",
+   "kind_rule": "Introduces",
    "url": "https://boostlingo.com/news/boostlingo-language-intelligence-platform"
   },
   {

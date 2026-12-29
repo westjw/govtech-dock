@@ -1,10 +1,22 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "How are benefits leaders improving engagement, managing costs, and preparing for 2027?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://businessolver.com/blog/employee-benefits-engagement-strategies-2027/"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "index-text",
    "first_seen": "2026-12-23",
    "headline": "Is Gen X the next major workforce risk?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://businessolver.com/blog/is-genx-the-next-major-workforce-risk/"
@@ -14,6 +26,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "The empathy economy: Why 66% of employees are willing to trade a portion of their pay for empathy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://businessolver.com/blog/the-empathy-economy-why-66-of-employees-are-willing-to-trade-a-portion-of-their-pay-for-empathy/"
@@ -32,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "The next right step: How timely communications can move employees along their HSA journey",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://businessolver.com/blog/the-next-right-step-hsa-communications/"
@@ -41,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Practical Strategies for Managing Risk and Strengthening Group Health Plan Governance",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://businessolver.com/blog/fiduciary-responsibility-has-become-one-of-the-most-discussed-topics-in-employee-benefits-recent-litigation-and-increased-scrutiny-of-group-health-plan-operations-have-highlighted-the-importance-of-p/"
@@ -50,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "How did Montefiore Einstein build a stronger healthcare cost strategy?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://businessolver.com/blog/montefiore-einstein-healthcare-cost-strategy/"
@@ -59,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "The best predictor of your 2027 roadmap? 2026.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://businessolver.com/blog/best-predictor-of-your-2027-roadmap/"
@@ -68,6 +85,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-24",
    "headline": "Your employees aren\u2019t all investing the same way. Their HSA shouldn\u2019t make them.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://businessolver.com/blog/hsa-investment-options/"
@@ -77,6 +95,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-21",
    "headline": "Healthcare cost management is a year-round operating discipline now more than ever",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://businessolver.com/blog/healthcare-cost-management-is-a-year-round-operating-discipline/"
@@ -98,15 +117,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://businessolver.com/blog/five-employee-experience-gaps/"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "New Businessolver Research Finds CEOs and CHROs Expect Empathy to Cost Them Authority",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://businessolver.com/news/new-businessolver-research-finds-ceos-and-chros-expect-empathy-to-cost-them-authority/"
   }
  ],
  "profile": {

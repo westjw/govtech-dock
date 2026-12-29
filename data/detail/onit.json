@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Questions to Ask an ELM Provider About Implementation Before You Sign",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.onit.com/blog/elm-implementation-questions-to-ask/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Why Legal Intake Forms Fall Short, and What AI Does Differently",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.onit.com/blog/ai-legal-intake-front-door/"
@@ -23,6 +25,7 @@
    "date_source": "og:published",
    "first_seen": "2026-12-19",
    "headline": "Year-End Legal Reporting: Connecting Spend, Performance and Business Impact",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.onit.com/blog/year-end-legal-reporting/"

@@ -1,6 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "card-date",
+   "first_seen": "2026-12-28",
+   "headline": "Compliance and frameworks What is DORA compliance, and what does it mean for financial services cybersecurity? Learn what DORA requires of financial firms, from reporting major ICT incidents to testin",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/what-is-dora-compliance-and-what-does-it-mean-for-financial-services-cybersecurity.html"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "What is DORA compliance, and what does it mean for financial services cybersecurity?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/resources/blog/what-is-dora-compliance-and-what-does-it-mean-for-financial-services-cybersecurity.html"
+  },
+  {
    "date": "2026-12-23",
    "date_printed": true,
    "date_source": "time",
@@ -41,12 +61,12 @@
   },
   {
    "date": "2026-12-23",
-   "date_source": "time",
-   "first_seen": "2026-12-24",
+   "date_source": "card-date",
+   "first_seen": "2026-12-28",
    "headline": "Cybersecurity news n0n ransomware: Stop stolen credentials from breaching your organization n0n ransomware: see what's confirmed about its Amazon claim, and how healthcare, finance, and retail teams c",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/non-ransomware-stop-stolen-credentials-from-breaching-your-organization.html"
+   "url": "https://www.threatlocker.com/blog/n0n-ransomware-stop-stolen-credentials-from-breaching-your-organization.html"
   },
   {
    "date": "2026-12-22",
@@ -92,24 +112,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/ransomware-as-a-service-why-criminal-groups-depend-on-trust.html"
-  },
-  {
-   "date": "2026-12-18",
-   "date_source": "time",
-   "first_seen": "2026-12-19",
-   "headline": "AI Incident response in the face of AI-powered attacks Incident response practices have to change in the face of AI. Prevention is key to containing threats and avoiding alert fatigue. ThreatLocker te",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/incident-response-in-the-face-of-ai-powered-attacks.html"
-  },
-  {
-   "date": "2026-12-18",
-   "date_source": "time",
-   "first_seen": "2026-12-19",
-   "headline": "AI Cyber insurance and AI: Why cybersecurity is no longer just an IT concern Cyber insurance requirements are changing because of AI. Learn why proactive security, Zero Trust, and due diligence matter",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/cyber-insurance-and-ai-why-cybersecurity-is-no-longer-just-an-it-concern.html"
   }
  ],
  "profile": {

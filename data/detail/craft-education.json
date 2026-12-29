@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "Allied Health School Deserts: 30% of US Counties Lack Programs",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crafteducation.com/post/allied-health-school-deserts-30-of-us-counties-lack-programs"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "near-h1",
    "first_seen": "2026-12-21",
    "headline": "Stay-or-Pay Contracts in Healthcare: New Laws and the Debate",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crafteducation.com/post/stay-or-pay-contracts-in-healthcare-new-laws-and-the-debate"
@@ -14,6 +25,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "What Does a Medical Laboratory Technician Do? A Guide for Rural Hospitals",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crafteducation.com/post/what-does-a-medical-laboratory-technician-do-a-guide-for-rural-hospitals"
@@ -23,6 +35,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-15",
    "headline": "RHTP Year 1: Where the Workforce Money Actually Went",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crafteducation.com/post/rhtp-year-1-where-the-workforce-money-actually-went"
@@ -32,6 +45,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-09",
    "headline": "Is a Healthcare Apprenticeship the Right Fix? A 5-Step Framework",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crafteducation.com/post/is-a-healthcare-apprenticeship-the-right-fix-a-5-step-framework"
@@ -41,6 +55,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-07",
    "headline": "Who Should Sponsor a Teacher Apprenticeship? 5 Options Compared",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crafteducation.com/post/who-should-sponsor-a-teacher-apprenticeship-5-options-compared"
@@ -98,15 +113,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crafteducation.com/post/why-employers-struggle-to-scale-work-based-learning"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-10",
-   "headline": "Why Every New Teacher Needs a Mentor",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crafteducation.com/post/why-every-new-teacher-needs-a-mentor"
   }
  ],
  "profile": {

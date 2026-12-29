@@ -1,11 +1,23 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "What You Need to Know About Qualified Overtime",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mysoftwaresolutions.com/news/what-you-need-to-know-about-qualified-overtime"
+  },
+  {
    "date": "2026-12-21",
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Minnesota Paid Leave W-2 Reporting and 2027 Payroll Changes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mysoftwaresolutions.com/news/minnesota-paid-leave-w-2-reporting-and-2027-payroll-changes"
@@ -16,101 +28,109 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Why Audit Readiness Starts Long Before Audit Season",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mysoftwaresolutions.com/news/why-audit-readiness-starts-long-before-audit-season"
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Facing a Multi-Year ERP Contract? You Have More Options Than You Think",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mysoftwaresolutions.com/news/facing-a-multi-year-erp-contract-you-have-more-options-than-you-think"
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "How VIP Employee Portal Helps with Year-End",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mysoftwaresolutions.com/news/how-vip-employee-portal-helps-with-year-end"
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "How to Prevent Utility Billing Errors Before They Become Customer Complaints",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mysoftwaresolutions.com/news/how-to-prevent-utility-billing-errors-before-they-become-customer-complaints"
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "How to Apply for the GFOA Distinguished Budget Presentation Award",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mysoftwaresolutions.com/news/how-to-apply-for-the-gfoa-distinguished-budget-presentation-award"
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "Navigating the Shift from FIRE to IRIS",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mysoftwaresolutions.com/news/navigating-the-shift-from-fire-to-iris"
   },
   {
    "date": "2026-10-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Why Lawrence County Board of Developmental Disabilities Chose VIP",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mysoftwaresolutions.com/news/why-lawrence-county-board-of-developmental-disabilities-chose-vip"
   },
   {
    "date": "2026-09-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "OP&F\u2019s New Pension Administration System (NPAS) Transition",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mysoftwaresolutions.com/news/opfs-new-pension-administration-system-npas-transition"
   },
   {
    "date": "2026-09-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Practical Steps for Stress-Free Local Government Year-End Reporting",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mysoftwaresolutions.com/news/practical-steps-for-stress-free-local-government-year-end-reporting"
   },
   {
    "date": "2026-09-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-11",
    "headline": "Manual Payroll In Local Government And What It's Costing You",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mysoftwaresolutions.com/news/manual-payroll-in-local-government-and-what-its-costing-you-beyond-time"
-  },
-  {
-   "date": "2026-08-26",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "A Guide to Data, Reporting, and Analytics for Local Governments",
    "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.mysoftwaresolutions.com/news/a-guide-to-data-reporting-and-analytics-for-local-governments"
+   "url": "https://www.mysoftwaresolutions.com/news/manual-payroll-in-local-government-and-what-its-costing-you-beyond-time"
   }
  ],
  "profile": {

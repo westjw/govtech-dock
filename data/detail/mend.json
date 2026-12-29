@@ -2,18 +2,22 @@
  "news": [
   {
    "date": "2026-10-13",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Build Your Cash Cushion Before H.R.1. For Free.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mend.com/blog/stockpiling-cash-before-january-hr1-coordinate"
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Losing Medicaid Isn't a Discharge: Protecting Continuity of Care Under H.R.1",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mend.com/blog/continuity-of-care-medicaid-work-requirements"
@@ -23,6 +27,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Five States Went Early on Medicaid Work Requirements. Here's What Behavioral Health Leaders Should Take From It.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mend.com/blog/medicaid-work-requirements-early-states-behavioral-health-no-shows"
@@ -32,6 +37,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Coordination is an executive problem",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mend.com/blog/coordination-is-an-executive-problem"
@@ -41,6 +47,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Introducing Coordinate\u2122: Patients show up. Schedules stay full.",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://mend.com/blog/introducing-coordinate"
@@ -50,6 +57,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "$211M in New CCBHC Funding Just Hit the Field. Here's the Operational Bar That Comes With It.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mend.com/blog/211m-ccbhc-funding-operational-bar"
@@ -59,51 +67,62 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Getting Patients to Take Action",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mend.com/blog/getting-patients-to-take-action"
   },
   {
    "date": "2026-06-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Medicaid Access Friction Is Now an Operations Problem",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mend.com/blog/medicaid-access-friction"
   },
   {
    "date": "2026-06-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "CCBHC Readiness Is an Operations Problem",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mend.com/blog/ccbhc-readiness-operations-problem"
   },
   {
    "date": "2026-06-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Workforce Efficiency Under Funding Pressure",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mend.com/blog/workforce-efficiency-under-funding-pressure"
   },
   {
    "date": "2026-02-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How to Choose the Right Patient Engagement Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mend.com/blog/how-to-choose-the-right-patient-engagement-platfor"
   },
   {
    "date": "2026-01-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "New Grant Opportunity for Behavioral Health Non-profits",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mend.com/blog/new-grant-opportunity-for-behavioral-health-non-pr"

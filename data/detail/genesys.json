@@ -32,7 +32,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
-   "headline": "Persona Studio: The Voice Customers Expect | Genesys Arena",
+   "headline": "Callers hear tone before words. Make sure your virtual agent gets it right.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.genesys.com/blog/post/callers-hear-tone-before-words-make-sure-your-virtual-agent-gets-it-right"
@@ -42,7 +43,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
-   "headline": "Who's Liable When an AI Agent Moves The Money? | Genesys",
+   "headline": "Who\u2019s liable when an AI agent moves the money?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.genesys.com/blog/post/whos-liable-when-an-ai-agent-moves-the-money"

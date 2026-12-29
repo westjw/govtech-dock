@@ -1,11 +1,23 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Public \"Halo2Shell\" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+  },
+  {
    "date": "2026-12-23",
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "When the Plan Becomes Real: An MSP's Incident Response Playbook",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/an-msp-incident-response-playbook"
@@ -25,7 +37,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
-   "headline": "Global Kerberos SPN in Server 2028: krbdsvc Explained",
+   "headline": "Global Kerberos SPN: meet krbdsvc and KrbGlobal in Windows Server 2028",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/global-kerberos-spn-krbdsvc"
@@ -105,15 +118,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Leading the \"AI Reality Check\" with Your Clients",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/shadow-ai-msp-security-conversation"
   }
  ],
  "profile": {

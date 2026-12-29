@@ -1,11 +1,32 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "King Pleaded No Contest to Resisting \u2014 Could He Still Sue for Excessive Force?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lexipol.com/resources/blog/king-pleaded-no-contest-to-resisting-could-he-still-sue-for-excessive-force/"
+  },
+  {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "The Officer Who Stopped the Car Never Saw the Traffic Violation",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lexipol.com/resources/blog/the-officer-who-stopped-the-car-never-saw-the-traffic-violation/"
+  },
+  {
    "date": "2026-12-23",
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "An Algorithm Named the Suspect. Who Assessed Probable Cause?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lexipol.com/resources/blog/an-algorithm-named-the-suspect-who-assessed-probable-cause/"
@@ -16,6 +37,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "When Is a Cellphone Search Warrant Actually Executed?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lexipol.com/resources/blog/when-is-a-cellphone-search-warrant-actually-executed/"
@@ -26,6 +48,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "\u2018Gun!\u2019 Then Two Shots \u2014 Were the Backup Deputy\u2019s Shots Reasonable?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lexipol.com/resources/blog/gun-then-two-shots-were-the-backup-deputys-shots-reasonable/"
@@ -36,6 +59,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Top Lexipol Articles of 2026 \u2014 Readiness and Accountability in Public Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lexipol.com/resources/blog/top-lexipol-articles-of-2026-readiness-and-accountability-in-public-safety/"
@@ -46,6 +70,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Organizational Betrayal in Public Safety: Lessons in Character and Leadership",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lexipol.com/resources/blog/organizational-betrayal-in-public-safety-lessons-in-character-and-leadership/"
@@ -56,6 +81,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "In Public Safety, Everyone Is a Recruiter",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lexipol.com/resources/blog/in-public-safety-everyone-is-a-recruiter/"
@@ -66,6 +92,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "The Procurement Playbook: An Essential Guide for Public Safety Leaders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lexipol.com/resources/blog/the-procurement-playbook-an-essential-guide-for-public-safety-leaders/"
@@ -99,26 +126,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lexipol.com/resources/blog/the-next-airspace-problem-when-drones-become-weapons/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "Unarmed Does Not Necessarily Mean Unthreatening",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lexipol.com/resources/blog/unarmed-does-not-necessarily-mean-unthreatening/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "A Thin Affidavit and the Good-Faith Exception",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lexipol.com/resources/blog/a-thin-affidavit-and-the-good-faith-exception/"
   }
  ],
  "profile": {

@@ -1,10 +1,22 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "infinitii ai announces option grant",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infinitii.ai/post/infinitii-ai-announces-option-grant"
+  },
+  {
    "date": "2026-12-12",
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
    "headline": "infinitii ai extends warrants and convertible debenture",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infinitii.ai/post/infinitii-ai-extends-warrants-and-convertible-debenture"
@@ -15,6 +27,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-27",
    "headline": "infinitii ai reports Q1 FY2027 revenue increase of 17% as growth strategy takes hold",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infinitii.ai/post/infinitiiaireportsq1fy2027revenueincreaseof17percent"
@@ -25,6 +38,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "infinitii ai annual meeting outlines FY2027 focus on higher-value solutions for faster revenue growth",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infinitii.ai/post/infinitii-ai-annual-meeting-outlines-fy2027-focus-on-higher-value-solutions-for-faster-revenue-growt"
@@ -35,6 +49,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "infinitii ai reports sales growth in third and fourth quarters and focus on higher-value solutions as it reports FY2026 results",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infinitii.ai/post/infinitii-ai-reports-sales-growth-in-third-and-fourth-quarters-and-focus-on-higher-value-solutions-a"
@@ -45,6 +60,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "infinitii ai launches overflow risk mitigation & regulatory compliance system for water utilities at WEFTEC 2026",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launches",
    "url": "https://www.infinitii.ai/post/infinitii-ai-launches-overflow-risk-mitigation-regulatory-compliance-system-for-water-utilities-at"
@@ -55,6 +71,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "infinitii ai reports Q3 FY2026 revenue growth, reduced operating loss and continued customer expansion",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infinitii.ai/post/infinitii-ai-reports-q3-fy2026-revenue-growth-reduced-operating-loss-and-continued-customer-expansi"
@@ -65,6 +82,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "infinitii ai grows Q2 revenue following oversubscribed $610,000 financing and experiences 100% customer retention",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "$610,000 financing",
    "url": "https://www.infinitii.ai/post/infinitii-ai-grows-q2-2026-revenue-following-oversubscribed-610-000-financing"
@@ -75,6 +93,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "infinitii ai advances three-vector growth strategy with improved cost structure and strategic capital raise in Q1 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infinitii.ai/post/infinitii-ai-advances-three-vector-growth-strategy-with-improved-cost-structure-and-strategic-capita"
@@ -85,6 +104,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "infinitii ai annual meeting unveils three-vector strategy to accelerate expansion",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "unveils",
    "url": "https://www.infinitii.ai/post/infinitii-ai-annual-meeting-unveils-three-vector-strategy-to-accelerate-expansion"
@@ -95,6 +115,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "infinitii ai reports 12% FY2025 revenue growth, 21% loss decrease and launches new mobile and dashboard solutions to drive sales expansion",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launches",
    "url": "https://www.infinitii.ai/post/infinitii-ai-reports-12-fy2025-revenue-growth-21-loss-decrease-and-launches-new-mobile-and-dashbo"
@@ -105,19 +126,10 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "infinitii ai inc. closes oversubscribed convertible debenture offering for $610,000",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infinitii.ai/post/infinitii-ai-inc-closes-oversubscribed-convertible-debenture-offering-for-610-000"
-  },
-  {
-   "date": "2025-09-29",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "infinitii ai inc. announces convertible debenture offering",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infinitii.ai/post/infinitii-ai-inc-announces-convertible-debenture-offering"
   }
  ],
  "profile": {

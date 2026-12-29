@@ -23,6 +23,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-15",
    "headline": "Cylus and Moxa Partner to Deliver Onboard Cybersecurity on Moxa's Widely Deployed Rail Computers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cylus.com/post/cylus-and-moxa-partner-to-deliver-onboard-cybersecurity-on-moxa-rail-computers"
@@ -77,6 +78,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Building Stronger Rail Cybersecurity with OT Asset Inventories",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cylus.com/post/building-stronger-rail-cybersecurity-with-ot-asset-inventories"
@@ -95,6 +97,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Vulnerability Management in Rail: Why Context Is Everything",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cylus.com/post/vulnerability-management-in-rail-why-context-is-everything"

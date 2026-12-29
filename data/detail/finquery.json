@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "ASC 842 Lease Accounting Explained with Examples, Journal Entries, and More",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://finquery.com/blog/asc-842-summary-new-lease-accounting-standards/"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "ASC 360-10: Accounting for Property, Plant, and Equipment, Impairments, and Disposals Explained",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://finquery.com/blog/asc-360-10-ppe-explained/"
@@ -26,6 +28,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Bonds Payable: Understanding the Basics of Accounting for Bonds",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://finquery.com/blog/bonds-payable/"
@@ -36,6 +39,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Lease Purchase Options and More Intersections of Fixed Assets and Lease Accounting Explained with a Full Example",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://finquery.com/blog/lease-purchase-options-intersection-fixed-assets-lease-accounting/"

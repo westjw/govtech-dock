@@ -58,7 +58,8 @@
    "date": "2026-10-12",
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
-   "headline": "here is how a degree map, a degree plan, and a degree audit differ",
+   "headline": "Degree Map vs. Degree Plan vs. Degree Audit: What Each Does",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.stellic.com/resources/degree-map-vs-degree-plan-vs-degree-audit"
@@ -103,7 +104,8 @@
    "date": "2026-08-21",
    "date_source": "json-ld",
    "first_seen": "2026-09-11",
-   "headline": "how many credits you need to graduate",
+   "headline": "How Many Credits Do You Need to Graduate College?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.stellic.com/resources/how-many-credits-to-graduate-college"

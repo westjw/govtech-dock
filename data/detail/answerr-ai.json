@@ -1,6 +1,116 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Hiring Freeze: What It Is, Types and What to Do During One",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/hiring-freeze"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "How to Measure Employee Engagement: 5 Methods, Key Metrics and Survey Questions",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/how-to-measure-employee-engagement"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Situational Interview Questions: 30 Examples, Strong Answers and a Scoring Rubric",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/situational-interview-questions"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "New Employee Orientation: What to Include and a Sample Agenda",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/new-employee-orientation"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Employee Onboarding Checklist: Before Day One to Day 90",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/employee-onboarding-checklist"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Employee Evaluation Examples: 32 Phrases and a Simple Template",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/employee-evaluation-examples"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Talent Management Strategy: Components, Steps and Examples",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/talent-management-strategy"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "What Is Talent Acquisition? How to Build a Talent Acquisition Strategy",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/talent-acquisition-strategy"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Talent Mapping: What It Is and How to Build a Talent Map",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/talent-mapping"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Aptitude Test: Types, Example Questions and How Employers Use Them",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/aptitude-test"
+  },
+  {
    "date": "2026-12-26",
    "date_printed": true,
    "date_source": "json-ld",
@@ -21,112 +131,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/ai-skills-gap"
-  },
-  {
-   "date": "2026-12-26",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-26",
-   "headline": "AI Governance Assessment: A Checklist Mapped to the NIST AI RMF",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-governance-assessment"
-  },
-  {
-   "date": "2026-12-25",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-26",
-   "headline": "Answerr vs Codility (2026): AI skills assessment compared",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/answerr-vs-codility-ai-skills-assessment"
-  },
-  {
-   "date": "2026-12-23",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-26",
-   "headline": "iMocha alternatives for skills assessment and AI hiring in 2026",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/imocha-alternatives"
-  },
-  {
-   "date": "2026-12-23",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-26",
-   "headline": "Vervoe alternatives for skills-based hiring in 2026",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/vervoe-alternatives"
-  },
-  {
-   "date": "2026-12-23",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-26",
-   "headline": "AI workforce readiness: how to tell if your people are ready for AI",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-workforce-readiness"
-  },
-  {
-   "date": "2026-12-22",
-   "date_printed": true,
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "Best AI Fluency Assessment Tools for Employees (2026)",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-fluency-assessment-tools"
-  },
-  {
-   "date": "2026-12-22",
-   "date_printed": true,
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "AI Maturity Assessment: 5 Levels and How to Score Your Organization",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-maturity-assessment"
-  },
-  {
-   "date": "2026-12-22",
-   "date_printed": true,
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "Skill Proficiency Levels: 5-Level Scale, Examples and Template",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/skill-proficiency-levels"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "AI Assessment Tools: 6 Types for Hiring and Workforce (2026)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-assessment-tools"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "How to Measure AI Training Effectiveness: 5-Step Test Plan",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/how-to-measure-ai-training-effectiveness"
   }
  ],
  "profile": {

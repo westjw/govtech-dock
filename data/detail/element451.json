@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "CRM for Higher Education: 15 Best Options to Consider",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.element451.com/blog/crm-for-higher-education"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "What AI in Higher Education Actually Means Right Now",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.element451.com/blog/ai-in-higher-education-today"
@@ -26,6 +28,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "AI Agents That Answer Prospective Students by Phone and Text, in English and Spanish, at Any Hour",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.element451.com/blog/ai-phone-text-assistant-english-spanish"
@@ -36,6 +39,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "AI Procurement for Public Universities: What Leaders Need to Know",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.element451.com/blog/ai-procurement-public-universities"
@@ -46,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Why 1 in 4 Students Are at Risk of Dropping Out, and What Actually Helps",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.element451.com/blog/student-retention-at-risk-students"
@@ -56,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "How Bolt Agents Answer International Graduate Applicants at Any Hour, in Their Own Language",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.element451.com/blog/ai-answers-international-graduate-applicants"
@@ -66,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Element451 named to Deloitte's 2026 Technology Fast 500",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.element451.com/blog/element451-named-deloittes-2026-technology-fast-500"
@@ -76,15 +83,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Connected Data Doesn't Follow Up. Agents Do.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.element451.com/blog/disconnected-campus-systems-ai-agents"
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Element451 Joins the Connected Campus Ecosystem, Extending Agentic AI Engagement Across the Student Lifecycle",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Joins the",
    "url": "https://www.element451.com/blog/element451-joins-connected-campus"
@@ -100,9 +110,11 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "How AI Agents Help You Consolidate Your Enrollment Tech Stack",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.element451.com/blog/ai-agents-enrollment-tech-stack"
@@ -113,6 +125,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "How Colleges Are Fighting Ghost Students, and Where the Gaps Remain",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.element451.com/blog/how-colleges-fight-ghost-students"

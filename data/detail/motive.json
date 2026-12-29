@@ -1,6 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "How to calculate cost per mile for trucks, vans, and service vehicles.",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomotive.com/blog/calculate-cost-per-mile/"
+  },
+  {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "How do disconnected systems create fleet management challenges in 2027?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomotive.com/blog/how-do-disconnected-systems-create-fleet-management-challenges-in-2027/"
+  },
+  {
    "date": "2026-12-23",
    "date_printed": true,
    "date_source": "time",
@@ -109,26 +129,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/fleet-card-fraud-prevention-best-practices/"
-  },
-  {
-   "date": "2026-12-08",
-   "date_printed": true,
-   "date_source": "time",
-   "first_seen": "2026-12-08",
-   "headline": "Prevent pedestrian collisions with AI-powered Pedestrian Warning.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomotive.com/blog/pedestrian-warning/"
-  },
-  {
-   "date": "2026-12-08",
-   "date_printed": true,
-   "date_source": "time",
-   "first_seen": "2026-12-08",
-   "headline": "What 1,000 fleet and operations leaders expect from 2027.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomotive.com/blog/fleet-management-trends-2027/"
   }
  ],
  "profile": {

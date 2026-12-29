@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "time",
+   "first_seen": "2026-12-28",
+   "headline": "More Than Half of Americans Worry AI Agents Will Be Given Too Much Freedom - New Pantheon Survey Finds",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pantheon.io/press-releases/more-half-americans-worry-ai-agents-will-be-given-too-much-freedom-new-pantheon"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -99,15 +110,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/beyond-technology-how-lacma-and-urban-insight-share-release"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Your Web Portfolio Needs an Operating Model",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pantheon.io/blog/your-web-portfolio-needs-operating-model"
   }
  ],
  "profile": {

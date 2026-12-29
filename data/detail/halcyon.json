@@ -6,24 +6,29 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "We Ran a Ransomware Tabletop for Leaders. Few Were Ready for the Decisions They Had to Make",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.halcyon.ai/blog/ransomware-tabletop-for-leaders"
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "ARTEX Automated the Hardest Job in a Cyberattack: Running It",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.halcyon.ai/blog/artex-agentic-offensive-frameworks"
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Is This the New Normal? What the Latest Government Cyberattacks Tell Us",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.halcyon.ai/blog/ai-cyberattacks-government-new-normal"
@@ -34,6 +39,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "After FIFA, Every Cyberattack Is a Continuity Test",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.halcyon.ai/blog/fifa-cyberattack-continuity-test"

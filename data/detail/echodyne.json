@@ -5,6 +5,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-15",
    "headline": "Echodyne and Airwise Sign Strategic Collaboration Agreement for Airspace Awareness",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Sign Strategic Collaboration Agreement",
    "url": "https://www.echodyne.com/newsroom/echodyne-and-airwise-sign-strategic-collaboration-agreement-for-airspace-awareness"
@@ -14,6 +15,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-11",
    "headline": "Echodyne EchoShield\u00ae Selected for BAE Systems Anti Threat System",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selected for",
    "url": "https://www.echodyne.com/newsroom/echoshield-selected-for-bae-systems-anti-threat-system"
@@ -23,6 +25,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-05",
    "headline": "Shield to acquire Echodyne in a transaction valued at $5.3 billion and raise $2.5 billion at a $28.8 billion valuation",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "to acquire",
    "url": "https://www.echodyne.com/newsroom/shield-to-acquire-echodyne"
@@ -32,6 +35,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-13",
    "headline": "Echodyne and ACS Sign Strategic Collaboration Agreement to Advance Counter-UAS Capabilities Worldwide",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Sign Strategic Collaboration Agreement",
    "url": "https://www.echodyne.com/newsroom/echodyne-and-acs-sign-strategic-collaboration-agreement-to-advance-counter-uas-capabilities-worldwide"
@@ -41,6 +45,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-05",
    "headline": "Echodyne Awarded $250 Million JIATF-401 Counter-UAS Contract",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Awarded $250 Million JIATF-401 Counter-UAS Contract",
    "url": "https://www.echodyne.com/newsroom/echodyne-awarded-250-million-jiatf-401-counter-uas-contract"
@@ -50,6 +55,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-10",
    "headline": "KONGSBERG Selects Echodyne MESA Radar for Counter-UAS Weapon Systems",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.echodyne.com/newsroom/kongsberg-selects-echodyne-mesa-radar-for-counter-uas-weapon-systems"
@@ -109,6 +115,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Echodyne Partners with Trust Automation on U.S. Air Force Counter-UAS Contract",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.echodyne.com/newsroom/echodyne-partners-with-trust-automation-on-u-s-air-force-counter-uas-contract"

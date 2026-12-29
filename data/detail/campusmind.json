@@ -2,24 +2,29 @@
  "news": [
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Bulk PDF Remediation: How to Scale It Across Your Document Library",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campusmind.ai/blog/bulk-pdf-remediation"
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Bulk PDF Remediation in Blackboard: What to Look For",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campusmind.ai/blog/blackboard-bulk-pdf-remediation"
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "who should be responsible for PDF remediation",
@@ -32,15 +37,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Bulk PDF Remediation Inside Canvas: What to Look For",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campusmind.ai/blog/bulk-pdf-remediation-canvas"
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "What AI Can't Confirm in a Remediated PDF",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campusmind.ai/blog/what-ai-cant-confirm-remediated-pdf"

@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Inmate Welfare Monitoring System",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://4sightlabs.com/resources/inmate-welfare-monitoring-system"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -14,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Inmate Biometric Monitoring System Components",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://4sightlabs.com/resources/inmate-biometric-monitoring-system"
@@ -32,6 +43,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Florence County\u2019s Inmate Monitoring System Rollout",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://4sightlabs.com/resources/florence-countys-inmate-monitoring-system-rollout"
@@ -59,6 +71,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-22",
    "headline": "Automated Inmate Check Documentation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://4sightlabs.com/resources/automated-inmate-checks-draft-review-nov20-2026"
@@ -98,16 +111,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://4sightlabs.com/resources/inmate-biometric-bracelet"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-15",
-   "headline": "Jail implements technology aimed at improving inmate health monitoring",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://4sightlabs.com/resources/jail-implements-technology-aimed-at-improving-inmate-health-monitoring"
   }
  ],
  "profile": {

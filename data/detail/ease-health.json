@@ -1,6 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-27",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "Which insurers deny residential treatment most? What Connecticut\u2019s records show",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/residential-treatment-denials-by-insurer"
+  },
+  {
+   "date": "2026-12-27",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "Which residential, PHP and IOP denials to appeal: lessons from 1,370 reviews",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/residential-php-iop-denial-appeals"
+  },
+  {
    "date": "2026-12-19",
    "date_source": "json-ld",
    "first_seen": "2026-12-20",
@@ -50,6 +70,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-20",
    "headline": "CMS 1500 Paper Claim and UB-04 Fallback in an Outage",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://easehealth.com/blog/paper-claims-fallback-cms-1500-ub-04"
@@ -86,27 +107,10 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-20",
    "headline": "EHR Security for Behavioral Health: Beyond the Certificate",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://easehealth.com/blog/behavioral-health-ehr-security-guide"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Connecticut Medicaid Rules for SUD IOP and PHP Programs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/connecticut-medicaid-sud-iop-php-rules"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Indiana Medicaid IOT and PHP Rules: Hours, PA and Claims",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/indiana-medicaid-iot-php-rules"
   }
  ],
  "profile": {
