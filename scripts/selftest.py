@@ -144323,9 +144323,13 @@ def check_the_key_directory_and_crawler_page_are_served_open() -> int:
     {"keys": [the JWK]} and nothing private, the file's Signature-Input and
     Signature, a day's public cache and no cookie; /crawler answers its page,
     with the crawler's exact User-Agent (ats.UA), how to opt out, the key
-    directory, the public issues page and no mail address. Both are in the
-    gate's OPEN set, and a board path signed out is still refused, so the
-    gate is running."""
+    directory, the public issues page, and who runs it: the operator's name
+    and the one mail address the owner gave (2026-12-30: "have it be my name,
+    john west", with contact@sledjobs.com, which Cloudflare Email Routing
+    forwards to him), each copy of it inside <!--email_off--> so Cloudflare's
+    obfuscation leaves it readable under the page's no-script policy, and no
+    other mail address. Both are in the gate's OPEN set, and a board path
+    signed out is still refused, so the gate is running."""
     errors = 0
     if not shutil.which("node"):
         note("node is not installed: the key directory and /crawler were not driven")
@@ -144376,11 +144380,24 @@ def check_the_key_directory_and_crawler_page_are_served_open() -> int:
                       ('href="/.well-known/http-message-signatures-directory"', "a link to the key directory"),
                       ('href="https://github.com/westjw/govtech-dock/issues"', "the public issues page"),
                       ("robots.txt", "that it obeys robots.txt"), ("challenge", "that it never solves a challenge"),
-                      ("Web Bot Auth", "that it signs its requests"), ("state and local", "who runs it")):
+                      ("Web Bot Auth", "that it signs its requests"), ("state and local", "who runs it"),
+                      ("is run by John West", "the operator's name, as the owner gave it"),
+                      ('href="mailto:contact@sledjobs.com"', "the operator's contact address")):
         if need not in page:
             errors += fail(f"/crawler does not say {why}")
-    if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", page) or "<script" in page.lower():
-        errors += fail("/crawler carries a mail address or a script")
+    # ONE ADDRESS, THE OWNER'S OWN, AND NO OTHER: an address that is not his would be a person's
+    # mailbox published, and one outside email_off is drawn by Cloudflare as a link its blocked
+    # script would have to decode (the reader sees "[email protected]")
+    others = sorted(set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", page)) - {"contact@sledjobs.com"})
+    if others:
+        errors += fail(f"/crawler carries {len(others)} mail address(es) the owner did not give")
+    bare = re.sub(r"<!--email_off-->.*?<!--/email_off-->", "", page, flags=re.S)
+    if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", bare) or page.count("<!--email_off-->") != \
+            page.count("<!--/email_off-->"):
+        errors += fail("/crawler has its contact address outside <!--email_off-->: Cloudflare would hide it "
+                       "behind a decoder script the page's policy blocks")
+    if "<script" in page.lower():
+        errors += fail("/crawler carries a script")
     if not o.get("crawler_light"):
         errors += fail("/crawler ignores the reader's light theme")
     # the User-Agent: one string, robots.py's too, its product token kept, linking the page
