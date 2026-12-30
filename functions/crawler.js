@@ -4,8 +4,14 @@
  * User-Agent links here (scripts/ats.py UA). Public: OPEN in
  * functions/_gate.js. A plain page drawn in the sign-in card's style
  * (functions/_card.js), no script, served under the "none" policy
- * (scripts/csp.py). It names no person and no mail address: questions go to
- * the public repository's issues.
+ * (scripts/csp.py). It names its operator and one mail address, and both
+ * are the owner's own (2026-12-30: "have it be my name, john west", with the
+ * address contact@sledjobs.com, which Cloudflare Email Routing forwards to
+ * him): Cloudflare's BotBase review asked the page to say who runs the
+ * crawler and how to reach them. No other person and no other address goes
+ * here. Questions can also go to the public repository's issues. The address
+ * sits inside <!--email_off--> so Cloudflare's email obfuscation leaves it as
+ * written: its decoder is a script, which this page's policy would block.
  *
  * UA below must be scripts/ats.py's UA exactly, and BROWSER_UA
  * scripts/render_fetch.py's (selftest checks both).
@@ -293,8 +299,9 @@
  * check_the_scrub_and_blocked_tabs_send_no_person_to_a_refused_site,
  * check_the_page_belt_sends_no_person_to_a_company_the_scrub_tab_holds
  * and check_a_refusal_is_the_jobs_and_is_not_kept_for_good the behaviour).
- * The "Who runs it" paragraph waits on the owner's own facts: add nothing
- * to it that he has not given.
+ * The "Who runs it" paragraph holds the owner's own facts (2026-12-30): his
+ * name, John West, and the address contact@sledjobs.com. Add nothing to it
+ * that he has not given.
  *
  * SIGNING IS PAUSED (owner, 2026-12-23: "Pause signing until verified"): while
  * scripts/bot_auth.py's CLOUDFLARE_VERIFIED is "", nothing is signed and this
@@ -317,6 +324,10 @@ export const BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Apple
 export const TOKEN = "govtech-dock";
 export const DIRECTORY = "/.well-known/http-message-signatures-directory";
 export const ISSUES = "https://github.com/westjw/govtech-dock/issues";
+// the owner's own words, 2026-12-30 ("have it be my name, john west")
+export const OPERATOR = "John West";
+export const CONTACT = `contact@${DOMAIN}`;
+const MAIL = `<!--email_off--><a href="mailto:${CONTACT}">${CONTACT}</a><!--/email_off-->`;
 
 const CSS = `${THEME_CSS}
   *,*::before,*::after{box-sizing:border-box}
@@ -359,9 +370,10 @@ ${CSS}
 <div><p class="kick">${esc(NAME)}</p><h1>Our crawler</h1></div></div>
 
 <h2>Who runs it</h2>
-<p>${esc(NAME)} (<a href="/">${esc(DOMAIN)}</a>) is a job board for the companies that sell to state and local
-government and education. Its crawler, <code>${TOKEN}</code>, collects the roles those companies post
-so people can find them in one place.</p>
+<p>${esc(NAME)} (<a href="/">${esc(DOMAIN)}</a>) is run by ${esc(OPERATOR)}. It is a job board for the
+companies that sell to state and local government and education. Its crawler, <code>${TOKEN}</code>,
+collects the roles those companies post so people can find them in one place.</p>
+<p>To reach ${esc(OPERATOR)} about the crawler, write to ${MAIL}.</p>
 
 <h2>What it reads</h2>
 <ul>
@@ -591,7 +603,7 @@ it in the <code>robots.txt</code> of every host name you serve, the <code>www</c
 alike.</p>
 
 <h2>Questions</h2>
-<p>Open an issue on the project's public repository:
+<p>Write to ${MAIL}, or open an issue on the project's public repository:
 <a href="${ISSUES}">github.com/westjw/govtech-dock/issues</a>.</p>
 
 <p class="foot">${esc(NAME)} &middot; <a href="/">${esc(DOMAIN)}</a></p>
