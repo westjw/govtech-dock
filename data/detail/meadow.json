@@ -74,9 +74,11 @@
   },
   {
    "date": "2026-08-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Is It FERPA Compliant? A comprehensive overview of FERPA and AI in Student Accounts",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.meadowfi.com/resources/is-it-ferpa-compliant-a-comprehensive-overview-of-ferpa-and-ai-in-student-accounts"
@@ -101,9 +103,11 @@
   },
   {
    "date": "2026-06-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-31",
    "headline": "AI for Data Analysis in Student Accounts: Where to Start",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.meadowfi.com/resources/ai-for-data-analysis-in-student-accounts-where-to-start"

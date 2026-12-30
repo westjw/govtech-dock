@@ -1,55 +1,97 @@
 {
-  "date": "2026-12-25",
-  "previous": "2026-12-24",
+  "date": "2026-12-30",
+  "previous": "2026-12-29",
   "changes": [
     {
-      "company": "City Detect",
-      "id": "city-detect",
+      "company": "Rehrig Pacific",
+      "id": "rehrig-pacific",
       "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 503 for https://jobs.gem.com/api/pu"
+      "to": "None found",
+      "note": ""
     },
     {
-      "company": "Token Transit",
-      "id": "token-transit",
+      "company": "CivicPlus",
+      "id": "civicplus",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Partner Manager only"
+    },
+    {
+      "company": "BS&A Software",
+      "id": "bs-a-software",
       "from": "None found",
-      "to": "Unknown",
-      "note": "HTTP 503 for https://jobs.gem.com/api/pu"
+      "to": "Sales (non-AE)",
+      "note": "Business Development Representativ only"
     },
     {
-      "company": "Qualifacts",
-      "id": "qualifacts",
+      "company": "GIRO",
+      "id": "giro",
       "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
+      "to": "Unknown",
+      "note": "robots.txt on giro.wd10.myworkdayjobs.co"
     },
     {
-      "company": "CourtSmart",
-      "id": "courtsmart",
+      "company": "Octave",
+      "id": "octave",
       "from": "Yes",
       "to": "Unknown",
-      "note": "network error: robots.txt on www.courtsm"
+      "note": "HTTP 403 for https://careers.octave.com/"
     },
     {
-      "company": "Codio",
-      "id": "codio",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Nutrislice",
-      "id": "nutrislice",
+      "company": "Systems & Methods, Inc.",
+      "id": "systems-methods-inc",
       "from": "None found",
       "to": "Unknown",
-      "note": "HTTP 503 for https://jobs.gem.com/api/pu"
+      "note": "robots.txt on smiinc.wd108.myworkdayjobs"
     },
     {
-      "company": "VIA Science",
-      "id": "via-science",
-      "from": "None found",
+      "company": "OnSolve (CodeRED)",
+      "id": "onsolve",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "page scan found no listings"
+    },
+    {
+      "company": "Streamline Healthcare Solutions",
+      "id": "streamline-healthcare-solutions",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Vice President, Customer Account S only"
+    },
+    {
+      "company": "Agiloft",
+      "id": "agiloft",
+      "from": "Unknown",
       "to": "Yes",
-      "note": "Account Executive, Department of W (Washington, Distri)"
+      "note": "Enterprise Account Executive - Sou (United States)"
+    },
+    {
+      "company": "Wastequip",
+      "id": "wastequip",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "robots.txt on wastequip.wd108.myworkdayj"
+    },
+    {
+      "company": "BLR",
+      "id": "blr",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Client Success Manager only"
+    },
+    {
+      "company": "Cloudera",
+      "id": "cloudera",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Sales Account Executive (US-Texas-Remote)"
+    },
+    {
+      "company": "MRI Software",
+      "id": "mri-software",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (Residential Saa (London, UK Office)"
     }
   ]
 }

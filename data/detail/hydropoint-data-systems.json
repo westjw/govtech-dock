@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-07-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "Danny Smith Joins the HydroPoint Team as SoCal Regional Sales Manager",
@@ -29,6 +30,7 @@
   },
   {
    "date": "2026-01-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "HydroPoint Welcomes Industry Leader Eric Santos as Vice President of Professional Services",

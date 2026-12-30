@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "Fake online stores use AI-generated artisans to trick shoppers",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://secto.io/blog/fake-online-stores-use-ai-generated-artisans-to-trick-shoppers/"
+  },
+  {
    "date": "2026-07-31",
    "date_printed": true,
    "date_source": "json-ld",
@@ -17,6 +28,7 @@
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Why IP-Based Filtering Is No Longer Enough",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://secto.io/blog/why-ip-based-filtering-is-no-longer-enough/"
@@ -27,6 +39,7 @@
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "The Email From Yourself: When Routing Mistakes Make Phishing Look Internal",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://secto.io/blog/the-email-from-yourself-when-routing-mistakes-make-phishing-look-internal/"
@@ -37,6 +50,7 @@
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "The Teams Invite That Wants a Phone Call",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://secto.io/blog/the-teams-invite-that-wants-a-phone-call/"
@@ -47,6 +61,7 @@
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "KONNI, Blockchain Lures, and the Developer as a Phishing Target",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://secto.io/blog/konni-blockchain-lures-and-the-developer-as-a-phishing-target/"
@@ -57,6 +72,7 @@
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "W3LLSTORE Is Gone. The Phishing Marketplace Model Is Not",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://secto.io/blog/w3llstore-is-gone-the-phishing-marketplace-model-is-not/"
@@ -78,6 +94,7 @@
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "VENOM and the QR Code That Was Not an Image",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://secto.io/blog/venom-and-the-qr-code-that-was-not-an-image/"
@@ -88,6 +105,7 @@
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Device Code Phishing After EvilToken: The 15-Minute Window Is Gone",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://secto.io/blog/device-code-phishing-after-eviltoken/"
@@ -109,19 +127,10 @@
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "TA416's New Delivery Chains: State Phishing That Tracks the News Cycle",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://secto.io/blog/ta416-new-delivery-chains-state-phishing-that-tracks-the-news-cycle/"
-  },
-  {
-   "date": "2026-03-16",
-   "date_printed": true,
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Trusted Redirects: OAuth as a Phishing Handoff",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://secto.io/blog/trusted-redirects-oauth-as-a-phishing-handoff/"
   }
  ],
  "profile": {

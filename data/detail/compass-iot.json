@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Compass IoT Wins Google Cloud Cross-Industry Customer Award",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.compassiot.com.au/media/compass-iot-wins-google-cloud-cross-industry-customer-award"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Compass IoT Partners with Nearmap",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.compassiot.com.au/media/compass-partners-with-nearmap"
@@ -50,6 +52,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Compass IoT wins University of Sydney Student Innovation Prize",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.compassiot.com.au/media/compass-iot-wins-university-of-sydney-student-innovation-prize"

@@ -5,51 +5,62 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "Big Ideas for the Drive In",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://busplanner.com/resources/podcasts/"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "4 Steps to Evaluate Hazardous Walking Routes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://busplanner.com/resources/blog/evaluate-hazardous-walking-routes/"
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "5 Ways to Prevent Students From Boarding the Wrong School Bus",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://busplanner.com/resources/blog/prevent-students-boarding-wrong-school-bus/"
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Capturing Route Knowledge Before Experienced Drivers Leave",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://busplanner.com/resources/blog/capturing-route-knowledge-before-experienced-drivers-leave/"
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "5 Ways to Plan School Transportation for School Closures & Consolidations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://busplanner.com/resources/blog/5-ways-plan-school-transportation-school-closures-consolidations/"
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "The Role of School Transportation in Emergency Response & Reunification",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://busplanner.com/resources/blog/role-school-transportation-emergency-response-reunification/"

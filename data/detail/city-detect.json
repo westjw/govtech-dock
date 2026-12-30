@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "time",
+   "first_seen": "2026-12-28",
+   "headline": "Illegal Dumping: How Cities Find, Stop and Prevent It",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.citydetect.com/blog/illegal-dumping-how-cities-find-stop-and-prevent-it"
+  },
+  {
    "date": "2026-09-02",
    "date_printed": true,
    "date_source": "time",
@@ -23,9 +34,11 @@
   },
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "How to Build an AI Task Force at the Municipal Level",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.citydetect.com/blog/how-to-build-an-ai-task-force-at-the-municipal-level"
@@ -43,36 +56,44 @@
   },
   {
    "date": "2026-07-30",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "One Survey, Five Departments: Getting More Value from Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.citydetect.com/blog/one-survey-five-departments-getting-more-value-from-municipal-data"
   },
   {
    "date": "2026-07-23",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Measuring What Matters: 7 KPIs Code Directors Should Track",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.citydetect.com/blog/measuring-what-matters-7-kpis-every-code-enforcement-director-should-track"
   },
   {
    "date": "2026-07-07",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "The Equity Problem with Complaint-Driven Code Enforcement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.citydetect.com/blog/the-equity-problem-with-complaint-driven-code-enforcement"
   },
   {
    "date": "2026-06-30",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "How Code Is Transforming Compliance in Cathedral City",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.citydetect.com/blog/how-ai-code-enforcement-is-transforming-municipal-compliance-in-cathedral-city"
@@ -83,6 +104,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Proactive Code Enforcement ROI: Building the Business Case",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.citydetect.com/blog/proactive-code-enforcement-roi-building-the-business-case"
@@ -103,19 +125,10 @@
    "date_source": "time",
    "first_seen": "2026-09-12",
    "headline": "City Detect Wins Outstanding Vendor Partner Award at WRITA",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.citydetect.com/blog/city-detect-wins-outstanding-vendor-partner-award-at-writa-2026"
-  },
-  {
-   "date": "2026-04-27",
-   "date_printed": true,
-   "date_source": "time",
-   "first_seen": "2026-09-12",
-   "headline": "The Documentation Infrastructure Cities Need to Win Grants",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.citydetect.com/blog/the-documentation-infrastructure-cities-need-to-win-grants"
   }
  ],
  "profile": {

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Crisis Communication: Designing an Effective Emergency Message",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "How to Conduct a Campus Emergency Readiness Audit in Three Steps",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Best Practices to Protect Against and Communicate Effectively During Cyberattacks",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "4 Essentials Every Facility Emergency Plan Needs",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "School Safety is Never Static: Key Takeaways from Alertus\u2019s Campus Safety Seminar",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-10-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "Prepare Your Organization for an Emergency Evacuation",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-10-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Checklist: 4 Steps to Prepare Your Alertus System before Severe Winter Weather Strikes",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-10-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Three Mass Notification Solutions to Modernize Museum Safety",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-09-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "National Preparedness Month Tips and Resources",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-09-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-12",
    "headline": "Three Ways Modern Mass Notification Solutions Protect Remote and On-the-Go Personnel",
@@ -92,18 +102,22 @@
   },
   {
    "date": "2026-08-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Best Practices for Implementing a Hybrid Mass Notification System",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://alertus.com/blog/best-practices-for-implementing-a-hybrid-mass-notification-system"
   },
   {
    "date": "2026-08-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Enhancing West Virginia School Safety: Navigating House Bill 4798",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://alertus.com/blog/enhancing-west-virginia-school-safety-navigating-house-bill-4798"

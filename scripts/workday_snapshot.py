@@ -2,6 +2,20 @@
 """Read every Workday board on file from THIS machine and write the snapshot
 the GitHub crawl reads instead of asking Workday itself.
 
+PAUSED (owner, 2026-12-25: "comply with cloudflare, pause the mac workday read
+until we are authorized"). Cloudflare's verified-bot review asked, among other
+things, that the crawler not retry refused targets from another machine or
+network, and named this: Workday refused GitHub's runners, and this script
+read it from the owner's Mac instead. So run() refuses before anything is
+asked - no git fetch, no robots.txt, no Workday request, no file written - and
+exits non-zero. The GitHub crawl no longer takes Workday from the snapshot
+(refresh.yml sets no GOVTECH_DOCK_WORKDAY_SNAPSHOT): it asks Workday itself,
+and a board Workday refuses there is unread, never zero roles. The launchd job
+on the Mac is unloaded and disabled. It may run again only when the owner adds
+an explicit switch for it, after the authorization; PAUSED below is not that
+switch, and emptying it without the owner's word is the retry Cloudflare asked
+us not to make.
+
     python3 scripts/workday_snapshot.py            # read, write data/workday_snapshot.json
     python3 scripts/workday_snapshot.py --push     # the nightly job: update, read, commit, push
 
@@ -55,6 +69,14 @@ REL = "data/workday_snapshot.json"
 WORKERS = 4                 # Workday is one gate (ats._gate_key); threads only overlap latency
 MOSTLY_FAILED = 0.5         # more than this share NOT read tonight: write nothing
 FETCH_TRIES, FETCH_WAIT = 10, 30   # a Mac that just woke may not have its network yet
+# THE PAUSE (owner, 2026-12-25). While this says anything, run() asks nothing
+# and exits PAUSED_EXIT. See the module's first paragraph.
+PAUSED = ("the Mac's Workday read is paused on the owner's word of 2026-12-25: \"comply with "
+          "cloudflare, pause the mac workday read until we are authorized\". A target that "
+          "refused the crawler is not read again from another machine or network. This runs "
+          "again only when the owner adds an explicit switch for it; nothing was asked and "
+          "nothing was written.")
+PAUSED_EXIT = 3
 
 
 def workday_refs(companies: list[dict]) -> dict[str, list]:
@@ -263,6 +285,11 @@ def main() -> int:
 
 
 def run(a) -> int:
+    if PAUSED:
+        # BEFORE ANYTHING IS ASKED: no git fetch, no robots.txt, no Workday
+        # request, no file written (2026-12-25, "comply with cloudflare")
+        print(f"{dt.datetime.now():%Y-%m-%d %H:%M} refused: {PAUSED}", file=sys.stderr)
+        return PAUSED_EXIT
     if a.push and not a.updated:
         # Move to origin/main, then start again: this process imported
         # yesterday's ats.py, and tonight's read should be main's.

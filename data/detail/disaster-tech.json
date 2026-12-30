@@ -5,12 +5,14 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "George Bamford Joins PRATUS\u00ae Team | Senior Advisor",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pratus.disastertech.com/blog/george-bamford-joins-pratus-team-senior-advisor"
   },
   {
    "date": "2025-08-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Modernizing Emergency Management: AI-Driven Hurricane Track Prediction and Analytics",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2025-07-30",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Data Analytics in Public Safety & Emergency Response | Key Takeaways",
@@ -32,12 +35,14 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Closing Out National Emergency Management Awareness Month: A Look Through History and Into the Future",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pratus.disastertech.com/blog/closing-out-national-emergency-management-awareness-month-a-look-through-history-and-into-the-future"
   },
   {
    "date": "2024-02-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Engineering Extreme Weather Hazard Risk to the Power Grid: A Thought Leadership Piece",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2023-11-28",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "The Power of Giving Tuesday in Crisis Management",
@@ -83,6 +89,7 @@
   },
   {
    "date": "2023-07-20",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-09",
    "headline": "Q&A with Intern, Shagun Sengupta",
@@ -92,6 +99,7 @@
   },
   {
    "date": "2021-07-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-10",
    "headline": "Disaster Tech Announces the Appointment of Carolyn Parent as New Board Member",
@@ -104,6 +112,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "PRATUS and Fathom: Better Together for Operational Readiness",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pratus.disastertech.com/blog/pratus-and-fathom-better-together-for-operational-readiness"

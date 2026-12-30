@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "How to Bid on Construction Jobs for State and Local Agencies",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Government Buying Signals: What to Investigate Before the RFP",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "GovSpend vs. Pursuit: Why GovSpend Wins and Which Pursuit Alternatives Fit",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "What\u2019s New, What\u2019s Next: GovSpend\u2019s Latest Innovations and a Look Ahead to 2027",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Federal Intelligence, Reimagined: What\u2019s New for GovSpend\u2019s Federal Datasets",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Construction Bidding: Find State and Local Projects Before the Solicitation",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-11-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "What Is an LEA? A Guide for Companies Selling to School Districts",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "How Lighthouse Therapy Turned GovSpend Data Into an AI-Powered Sales Workflow",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-10-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
    "headline": "Public Construction Spending by State: What GovSpend Data Shows",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-10-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "How to Bid on Government Contracts: A Federal and SLED Process",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-10-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-26",
    "headline": "Local Government Procurement Strategy for Government Buyers",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-10-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "GovSpend Hits 1 Million Active Contracts: What the Dataset Reveals",

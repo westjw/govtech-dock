@@ -73,6 +73,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Hidden Risk of Unsecured Communication in Public Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.leosight.com/blog/hidden-risk-of-unsecured-communication-public-safety"
@@ -92,6 +93,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "LeoSight and CRG Bring Responder-Ready Building Intelligence to Improve Critical Incident Response",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.leosight.com/newsroom/leosight-crg-building-intelligence-improve-critical-incident-response"

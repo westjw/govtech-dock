@@ -1,112 +1,136 @@
 {
  "news": [
   {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "Best AI Fluency Assessment Tools for Employees (2026)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-fluency-assessment-tools"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "AI Maturity Assessment: 5 Levels and How to Score Your Organization",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-maturity-assessment"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "Skill Proficiency Levels: 5-Level Scale, Examples and Template",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/skill-proficiency-levels"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "AI Assessment Tools: 6 Types for Hiring and Workforce (2026)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-assessment-tools"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "How to Measure AI Training Effectiveness: 5-Step Test Plan",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/how-to-measure-ai-training-effectiveness"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "AI Skills Gap Analysis Tools: 5 Platforms Compared for L&D",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-gap-analysis-tools"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "AI Fluency Assessment vs Prompt Engineering Test: Which to Use",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-fluency-assessment-vs-prompt-engineering-test"
-  },
-  {
-   "date": "2026-12-21",
+   "date": "2026-12-29",
+   "date_printed": true,
    "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Skills Assessment Template: Free Excel Download and Example",
+   "first_seen": "2026-12-29",
+   "headline": "Canditech alternatives for pre-employment testing in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/skills-assessment-template"
+   "url": "https://answerr.ai/blog/canditech-alternatives"
   },
   {
-   "date": "2026-12-21",
+   "date": "2026-12-29",
+   "date_printed": true,
    "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Interview Scorecard Template: Free Excel Download and Example",
+   "first_seen": "2026-12-29",
+   "headline": "Bryq alternatives for talent assessment and AI fluency in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/interview-scorecard-template"
+   "url": "https://answerr.ai/blog/bryq-alternatives"
   },
   {
-   "date": "2026-12-21",
+   "date": "2026-12-29",
+   "date_printed": true,
    "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Employee Skills Assessment: 7 Steps, Methods and Questions",
+   "first_seen": "2026-12-29",
+   "headline": "SHL alternatives for talent assessment in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/employee-skills-assessment"
+   "url": "https://answerr.ai/blog/shl-alternatives"
   },
   {
-   "date": "2026-12-21",
+   "date": "2026-12-29",
+   "date_printed": true,
    "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "AI Policy Template for Employees: Free Word Download",
+   "first_seen": "2026-12-29",
+   "headline": "HireVue alternatives for video interviews and assessments in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-policy-template"
+   "url": "https://answerr.ai/blog/hirevue-alternatives"
   },
   {
-   "date": "2026-12-21",
+   "date": "2026-12-29",
+   "date_printed": true,
    "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "AI Training for Employees: An 8-Week Upskilling Plan",
+   "first_seen": "2026-12-29",
+   "headline": "Workera alternatives for AI skills assessment in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-training-for-employees"
+   "url": "https://answerr.ai/blog/workera-alternatives"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Section AI alternatives for AI upskilling and measurement in 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/section-ai-alternatives"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Hiring Freeze: What It Is, Types and What to Do During One",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/hiring-freeze"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "How to Measure Employee Engagement: 5 Methods, Key Metrics and Survey Questions",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/how-to-measure-employee-engagement"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Situational Interview Questions: 30 Examples, Strong Answers and a Scoring Rubric",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/situational-interview-questions"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "New Employee Orientation: What to Include and a Sample Agenda",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/new-employee-orientation"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Employee Onboarding Checklist: Before Day One to Day 90",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/employee-onboarding-checklist"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "Employee Evaluation Examples: 32 Phrases and a Simple Template",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/employee-evaluation-examples"
   }
  ],
  "profile": {

@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "Good People, Great Partnerships, and a Few Software Updates Along the Way: 2026",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Updates",
    "url": "https://www.goeis.net/post/executive-information-services-2026"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Mobile Records Management for Law Enforcement: Connecting Field Operations and Agency Records",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goeis.net/post/mobile-records-management-for-law-enforcement"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "One CAD for Law, Fire, and EMS: Multi-Agency CAD Software",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goeis.net/post/multi-agency-cad-software"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
    "headline": "Fixing Jail Intake Bottlenecks With Connected Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goeis.net/post/fixing-jail-intake-bottlenecks-with-connected-data"
@@ -56,45 +60,55 @@
   },
   {
    "date": "2026-09-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Law Enforcement Data Integration: The Information Your Officers Need, When They Need It.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goeis.net/post/law-enforcement-data-integration-the-information-your-officers-need-when-they-need-it"
   },
   {
    "date": "2026-08-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Breaking Down Data Silos in Law Enforcement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goeis.net/post/breaking-down-data-silos-in-law-enforcement"
   },
   {
    "date": "2026-07-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why System Interoperability Is Make-or-Break for Law Enforcement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goeis.net/post/why-system-interoperability-is-make-or-break-for-law-enforcement"
   },
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Jail Management System Integration Is the Most Important Decision Your Agency Will Make This Year",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goeis.net/post/jail-management-system-integration"
   },
   {
    "date": "2026-06-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Civil Process Software: Structural Solutions for Court Administrators and Law Enforcement Officers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goeis.net/post/civil-process-software-structural-solutions"

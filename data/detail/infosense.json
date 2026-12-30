@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "July 2026: We\u2019re Moving!",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://infosense.com/news/movingannouncement/"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "New SL-DOG Mobile App Launches March 2026!",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://infosense.com/news/new-sl-dog-mobile-app-launches-march-2026/"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Bridge the Wastewater Infrastructure Gap",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://infosense.com/news/how-to-bridge-the-wastewater-infrastructure-gap/"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Tip of the Fatberg: How FOG Affects our Sewer System",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://infosense.com/news/the-tip-of-the-fatberg-how-fog-affects-our-sewer-system-2/"

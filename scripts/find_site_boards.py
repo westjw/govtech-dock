@@ -2170,16 +2170,60 @@ class _Pointed(Exception):
 
 
 def _request(url: str):
-    """One request, redirects off, paced and named like every other fetch."""
+    """One request, redirects off, paced and named like every other fetch.
+
+    A REFUSAL IS NOTED WHERE IT ARRIVES, AS EVERY ats REQUEST NOTES IT
+    (2026-12-25, the owner's "comply with cloudflare"): a challenge raises
+    ats.Challenged (ats._answer_refuses: read off the answer's first
+    CHALLENGE_SNIFF bytes, at any status since 2026-12-26 - land's own read
+    of a page is PEEK bytes, and a challenge page's marker can lie further in)
+    and a 401 or a 403 refuses the host for the run, so another company on
+    the same site, or another walk, is not asked it this job; a 429 is held
+    at the gate (ats._held), and one that came again after its hold, or
+    asked for longer than ats.HOLD_MAX, refuses the host the same way. (The
+    host gate, before the send, sends nothing to a host already refused.)
+
+    AND NO ANSWER IS AN ANSWER TO THE GATE'S ONE PROBE (2026-12-25, the same
+    words): where this request was the one ats let out when a 429's hold
+    ended, a network error left that probe unanswered, and every other
+    request at the gate waited out ats.PROBE_WAIT for it. It is heard
+    (ats.heard, None) as ats's own requests and robots.py hear theirs."""
     ats._host_gate(url)
-    return requests.get(url, headers=ats.UA, timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
-                        allow_redirects=False, stream=True)
+    try:
+        resp = requests.get(url, headers=ats.UA, timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
+                            allow_redirects=False, stream=True)
+    except Exception:
+        ats.heard(url, None)                 # (no answer: the gate's probe, if this was it)
+        raise
+    # (its first bytes are read for a challenge, and handed on: an answer a
+    # company's clock can hang up on while they arrive - _ARRIVING)
+    me = threading.get_ident()
+    _ARRIVING[me] = resp
+    try:
+        ats._answer_refuses(url, resp, read=False)
+    finally:
+        _ARRIVING.pop(me, None)
+    if getattr(resp, "status_code", None) == 429:
+        ats._held(url, resp)
+    return resp
+
+
+# THE ANSWER _request IS STILL LOOKING INTO, by the thread reading it
+# (2026-12-26, "comply with cloudflare"). ats._answer_refuses reads the first
+# bytes of every answer for a challenge before _request hands it back, so the
+# answer a company's clock must hang up on (land) can be one the walk has not
+# been given yet: land hangs up on this one too.
+_ARRIVING: dict = {}
 
 
 PEEK = 4096      # enough of a body to know a bot-check page from a real one
 # 202 is SiteGround's challenge; the rest are the usual refusals. A refusal
-# is an answer: nothing asks that site again this run, in either mode.
-REFUSALS = (202, 403, 429, 503)
+# is an answer: nothing asks that site again this run, in either mode. 401
+# too, and any answer with a cf-mitigated header whatever its status (a
+# Cloudflare challenge: render_fetch.refused_answer), since 2026-12-25 and
+# the owner's "comply with cloudflare" - a 401 was filed as an error, which
+# a browser might then be sent to.
+REFUSALS = (202, 401, 403, 429, 503)
 
 
 def _hang_up(resp) -> None:
@@ -2263,6 +2307,7 @@ def land(url: str, website: str, *, body: bool = True,
     if done:
         return done[0]
     state["stop"] = True
+    _hang_up(_ARRIVING.get(reader.ident))     # (an answer whose first bytes were still being read)
     _hang_up(state.get("resp"))
     return _gave_up(url, state)
 
@@ -2298,7 +2343,10 @@ def _land(url: str, website: str, body: bool, deadline: float | None, state: dic
         out["final"] = asked[-1] if asked else url
         code = getattr(resp, "status_code", 200)
         ctype = (getattr(resp, "headers", None) or {}).get("content-type", "") or ""
-        if code in REFUSALS:
+        mitigated = str((getattr(resp, "headers", None) or {}).get("cf-mitigated") or "").strip()
+        if mitigated:
+            out.update(status="blocked", note=f"a Cloudflare challenge (cf-mitigated: {mitigated[:40]})")
+        elif code in REFUSALS:
             out.update(status="blocked", note=f"HTTP {code}")
         elif code != 200:
             out.update(note=f"HTTP {code}")
@@ -2316,7 +2364,16 @@ def _land(url: str, website: str, body: bool, deadline: float | None, state: dic
                 text = raw.decode(enc, errors="replace")
             except LookupError:
                 text = raw.decode("utf-8", errors="replace")
-            if late and len(raw) < cap:
+            said = robots.challenge(code, getattr(resp, "headers", None) or {}, text)
+            if said:
+                # A CHALLENGE ANY PLAIN READ RECOGNISES (2026-12-26, "comply
+                # with cloudflare": robots.challenge, at any size): the host
+                # is refused for the run, as _request's look at the answer's
+                # first bytes refuses it (ats._answer_refuses), and nothing is
+                # read off it - a browser is not sent to it either
+                out.update(status="blocked", note=f"a challenge ({said}), served as HTTP {code}")
+                ats._note_seen(out["final"], f"HTTP {code}: a challenge ({said})")
+            elif late and len(raw) < cap:
                 # half a page is not a page: what it had not yet sent is
                 # where the board's frame usually is
                 out.update(note="the page was still arriving when this company's time was up")
@@ -2324,6 +2381,10 @@ def _land(url: str, website: str, body: bool, deadline: float | None, state: dic
             # answered 200 (discover_ats.BLOCK_PAT, and its size gate)
             elif len(text) < 2048 and discover_ats.BLOCK_PAT.search(text):
                 out.update(status="blocked", note="a bot-check page, served as HTTP 200")
+                # (a refusal like any other: the host is left alone for the
+                # job, and by the ledger after it - 2026-12-25, "comply with
+                # cloudflare")
+                ats._note_seen(out["final"], "a bot-check page, served as HTTP 200")
             else:
                 out.update(status="ok", html=text if body else "")
     except _Pointed as p:
@@ -2333,6 +2394,12 @@ def _land(url: str, website: str, body: bool, deadline: float | None, state: dic
     except ats.RobotsRefused as exc:
         out.update(status="robots", final=ahead["url"] or (asked[-1] if asked else url),
                    note=str(exc)[:160])
+    except (ats.Challenged, ats.RefusedEarlier) as exc:
+        # a challenge, or a host refused earlier this run (by this company's
+        # walk or another's, or another step): the site has said no, and no
+        # browser is sent to it either (2026-12-25, "comply with cloudflare")
+        out.update(status="blocked", final=ahead["url"] or (asked[-1] if asked else url),
+                   note=" ".join(str(exc).split())[:160])
     except ats.AtsError as exc:              # robots.txt did not answer; a redirect loop
         out.update(final=ahead["url"] or (asked[-1] if asked else url), note=str(exc)[:160])
     except Exception as exc:                 # noqa: BLE001 - DNS, TLS, a timeout
@@ -2529,11 +2596,35 @@ class _Session:
         self.walking = 0
         self.quiet = asyncio.Event()
         self.quiet.set()
+        # HOSTS THAT ANSWERED THIS PAGE WITH A REFUSAL, and the page's own
+        # refusal (2026-12-25, the owner's "comply with cloudflare"): a
+        # document, XHR or fetch answered 401/403/429 or a challenge
+        # (render_fetch.note_refusal) - nothing more is sent to that host
+        # from the page; the main document answered so - the page is not
+        # waited on (_settle), nothing is read off it
+        self.refused: dict = {}
+        self.refusal: str = ""
 
     def begin(self, page, website: str, deadline: float | None) -> None:
         self.page, self.website, self.deadline = page, website, deadline
         self.opened, self.stopped, self.moved, self.pointed = False, None, False, {}
         self.walks = 0
+        self.refused, self.refusal = {}, ""
+
+    def heard(self, resp) -> None:
+        """An answer the page was given: a refusal is written down for its
+        host (render_fetch.note_refusal: the page asks it nothing more, and a
+        401, 403 or challenge refuses it for the run), and one given to the
+        main document is the page's own refusal (`refusal`), read before the
+        page is waited on."""
+        try:
+            no = render_fetch.note_refusal(resp, self.refused)
+            req = resp.request
+            if no and self.page is not None and req.is_navigation_request() \
+                    and req.frame == self.page.main_frame and not self.refusal:
+                self.refusal = f"{no}, answered to the browser"
+        except Exception:                    # noqa: BLE001 - an answer with nothing to read
+            pass
 
     def end(self) -> None:
         self.page = None
@@ -2564,7 +2655,19 @@ class _Session:
           - anybody else's frame is asked of its own robots.txt at its
             first address. Where it redirects after that the router cannot
             see (the limit render_fetch documents), so where each frame
-            ENDED is asked again before anything is kept of it (`_Watch`).
+            ENDED is asked again before anything is kept of it (`_Watch`);
+          - EVERYTHING ELSE the page asks for (a script, a stylesheet, an XHR
+            or fetch) is asked of robots.txt before it goes, and a refused
+            one is aborted (2026-12-25, the owner's "comply with cloudflare":
+            only documents were asked). Pictures, video and fonts are not
+            loaded at all (_SKIP_RESOURCES);
+          - AND EVERY REDIRECT HOP OF WHATEVER IS LET THROUGH is asked before
+            it is sent (_send, render_fetch.pass_through_async, 2026-12-25):
+            the route fetches each request with redirects off, a document's
+            redirect comes back through this rule as a navigation of its
+            own, and anything else's hops are asked of robots.txt and of the
+            refusals one by one. The router's first-address limit above no
+            longer lets a frame or a script follow a redirect unasked.
 
         Nothing is submitted: a navigation that is not a GET is refused.
         """
@@ -2577,8 +2680,19 @@ class _Session:
         if not ours or req.resource_type in _SKIP_RESOURCES:
             await route.abort("blockedbyclient")
             return
+        if not render_fetch.may_ask(req.url, self.refused):
+            # A HOST THAT REFUSED THIS PAGE, OR WAS REFUSED THIS RUN, is asked
+            # nothing more (2026-12-25, the owner's "comply with cloudflare")
+            await route.abort("blockedbyclient")
+            return
         if req.resource_type != "document":
-            await route.continue_()
+            # A SCRIPT, A STYLESHEET, AN XHR OR fetch ASKS robots.txt TOO
+            # (2026-12-25, the owner's "comply with cloudflare"): they went
+            # out unasked, a page's calls to a board's JSON API among them
+            if await _allowed(req.url):
+                await self._send(route)
+            else:
+                await route.abort("blockedbyclient")
             return
         url, top = req.url, frame == page.main_frame
         if req.method != "GET":
@@ -2586,11 +2700,11 @@ class _Session:
             return
         if top and not self.opened:
             self.opened = True
-            await route.continue_()
+            await self._send(route)
             return
         if not top and not own_site(url, self.website):
             if await _allowed(url):
-                await route.continue_()
+                await self._send(route)
             else:
                 await route.abort("blockedbyclient")
             return
@@ -2630,13 +2744,35 @@ class _Session:
                 self.quiet.set()
         if res["status"] == "ok":
             self.moved = self.moved or top
-            await route.continue_()
+            await self._send(route)
             return
         if top:
             self.stopped = self.stopped or res
         elif res["status"] == "pointer":
             self.pointed[frame] = res
         await route.abort("blockedbyclient")
+
+    async def _send(self, route) -> None:
+        """Send a request this rule let through, each redirect hop asked
+        (render_fetch.pass_through_async), robots.txt on the clock
+        (_allowed).
+
+        A CHALLENGE IS NEVER HANDED TO THE BROWSER (2026-12-26, the owner's
+        "comply with cloudflare"): pass_through_async aborts a document or an
+        HTML answer to an XHR or fetch that is one, its host refused for the
+        page and the run; where it was the main frame's own navigation, that
+        is the page's refusal (`refusal`), so read_rendered files the page
+        "blocked", never an error ("the browser could not open it", as the
+        load the abort cut short would have had it)."""
+        no = await render_fetch.pass_through_async(route, self.refused, allowed=_allowed)
+        if no and not self.refusal:
+            try:
+                req = route.request
+                if self.page is not None and req.is_navigation_request() \
+                        and req.frame == self.page.main_frame:
+                    self.refusal = f"{no}, answered to the browser"
+            except Exception:                # noqa: BLE001 - a request with no frame to ask
+                pass
 
 
 _SESSIONS: "weakref.WeakKeyDictionary" = weakref.WeakKeyDictionary()
@@ -2665,6 +2801,10 @@ async def _session(ctx) -> _Session:
                 except Exception:            # noqa: BLE001
                     pass
         await ctx.route("**/*", only_allowed)
+        # NO WEBSOCKET REACHES A SERVER (2026-12-25, the owner's "comply with
+        # cloudflare"): a socket never passes through the route, so it is
+        # never opened (render_fetch.no_sockets)
+        await render_fetch.no_sockets_async(ctx)
         try:
             _SESSIONS[ctx] = sess
         except TypeError:
@@ -2801,6 +2941,54 @@ def _stopped(pr: dict, res: dict, trail: list[str]) -> dict:
             "note": f"{why} ({res['note']})" if res.get("note") else why}
 
 
+def _on_page(page, otherwise: str) -> str:
+    """The address the page is on, or `otherwise` where it is on none of the
+    web's (an aborted load leaves the browser on its own error page)."""
+    at = getattr(page, "url", "") or ""
+    return at if at.startswith(("http://", "https://")) else otherwise
+
+
+async def _sent(resp) -> str:
+    """The first ats.CHALLENGE_SNIFF bytes the server sent as the page's own
+    document (`resp`, the browser's answer for it), read as a plain read
+    reads them (UTF-8, what will not decode replaced): never the page as its
+    scripts drew it. The body is the one the route handed the browser
+    (render_fetch.pass_through_async): the server's, or, for a document
+    whose speculation rules the route took out, that body without them.
+    "" where there is no answer, or its body cannot be read (the page
+    closed meanwhile). MEASURED 2026-12-26: the body is read back both for
+    a text/html document the route looked into and for a text/plain one it
+    handed over unread."""
+    body = getattr(resp, "body", None)
+    if not callable(body):
+        return ""
+    try:
+        got = await body()
+    except Exception:                        # noqa: BLE001 - the body is gone
+        return ""
+    if not isinstance(got, (bytes, bytearray)):
+        return ""
+    return bytes(got[:ats.CHALLENGE_SNIFF]).decode("utf-8", errors="replace")
+
+
+def _refused_here(url: str, sess: _Session) -> str:
+    """Why the host of `url`, the page being opened, has refused this page or
+    the run, in read_rendered's words, or "": a host that answered this
+    page's browser with a refusal (sess.refused - render_fetch.note_refusal,
+    or a challenge the route refused, written down before the browser is
+    told of the abort, 2026-12-26) "answered to the browser"; one the run
+    holds refused (render_fetch.refused_earlier - the session's own plain
+    walk of a frame or an address the page went to, another company's page,
+    another step of the job) "refused this run". SAID BY WHERE IT WAS MET
+    (2026-12-26, "comply with cloudflare"; review round 8): a refusal the
+    run held was told as one the browser had been answered with."""
+    here = sess.refused.get(render_fetch.host_of(url)) if sess.refused else ""
+    if here:
+        return f"{here}, answered to the browser"
+    run = render_fetch.refused_earlier(url)
+    return f"refused this run: {run}" if run else ""
+
+
 async def read_rendered(ctx, url: str, website: str, deadline: float | None = None,
                         landed: dict | None = None) -> dict:
     """One address in the browser: what the page drew, where its frames went
@@ -2826,20 +3014,62 @@ async def read_rendered(ctx, url: str, website: str, deadline: float | None = No
     sess.begin(page, website, deadline)
     page.on("request", watch.asked)
     page.on("response", watch.answered)
+    page.on("response", sess.heard)
     page.on("popup", _shut)
     try:
+        if render_fetch.refused_earlier(pr["final"]):
+            # (a host refused this run since the walk asked it: not opened)
+            return {**pr, "status": "blocked", "html": "",
+                    "note": "refused earlier this run: " + render_fetch.refused_earlier(pr["final"])[:80]}
         try:
             await page.goto(pr["final"], wait_until="domcontentloaded", timeout=25000)
         except Exception:                    # noqa: BLE001
             # A page whose script moves it on before it has finished loading
             # interrupts the load that was asked for. That is not a page
             # failing to open: where it went (or was stopped from going) is
-            # still to be read below.
-            if sess.stopped is None and not (sess.moved or sess.walking):
+            # still to be read below. Nor is a page whose own document the
+            # route refused as a challenge, aborting the load (2026-12-26,
+            # "comply with cloudflare"): that is the site refusing us, read
+            # below (_refused_here, whichever of the abort and the failed
+            # load the browser told first).
+            if sess.stopped is None and not (sess.moved or sess.walking) and not sess.refusal \
+                    and not _refused_here(pr["final"], sess):
                 raise
+        # A REFUSAL IS READ BEFORE THE PAGE IS WAITED ON (2026-12-25, the
+        # owner's "comply with cloudflare"): a main document answered
+        # 401/403/429, a cf-mitigated header or SiteGround's challenge
+        # (sess.heard), a challenge the route refused before the browser had
+        # it (_send, 2026-12-26), or a challenge page by its title, stops the
+        # page here - its scripts are not left to run for _settle's twelve
+        # seconds, and nothing is read off it
+        early = sess.refusal or _refused_here(pr["final"], sess) \
+            or await render_fetch.challenge_seen(page, sess.refused)
+        if early:
+            # (where the browser was left on its own error page, the address
+            # it was refused at is the one written down - never chromewebdata)
+            return {**pr, "status": "blocked", "final": _on_page(page, pr["final"]), "html": "",
+                    "note": early[:160]}
         await _settle(page, sess)
         if sess.stopped is not None:
             return _stopped(pr, sess.stopped, watch.trail)
+        # AND ONE THAT CAME WHILE IT DREW (2026-12-26, "comply with
+        # cloudflare"): a later document of the main frame the route refused as
+        # a challenge (sess.refusal, _send), a refusal from the page's own host
+        # to anything it asked, or a challenge page by its title once its
+        # scripts ran - the page is "blocked", and nothing is read off it.
+        # AND THE RUN'S REFUSAL OF THE PAGE'S HOST, where the page opened or
+        # where it is now (_refused_here; review round 8): a same-host frame
+        # whose plain walk met a challenge while the page drew refuses the
+        # host for the run and nowhere else, and the page was then filed
+        # "robots" (robots.txt answers no for a host refused this run), so
+        # the company's walk did not stop at it
+        here = _on_page(page, pr["final"])
+        late = sess.refusal or _refused_here(pr["final"], sess) \
+            or (here != pr["final"] and _refused_here(here, sess)) \
+            or await render_fetch.challenge_seen(page, sess.refused)
+        if late:
+            return {**pr, "status": "blocked", "final": _on_page(page, pr["final"]), "html": "",
+                    "note": late[:160]}
         final = page.url or ""
         if not final.startswith("http"):
             return {**pr, "status": "error", "html": "",
@@ -2849,6 +3079,13 @@ async def read_rendered(ctx, url: str, website: str, deadline: float | None = No
                     "note": "the browser ended on a page robots.txt closes"}
         resp = watch.answer(final)
         code = resp.status if resp is not None else None
+        try:
+            mitigated = str((getattr(resp, "headers", None) or {}).get("cf-mitigated") or "").strip()
+        except Exception:                    # noqa: BLE001 - an answer with no headers to read
+            mitigated = ""
+        if mitigated:
+            return {**pr, "status": "blocked", "final": final, "html": "",
+                    "note": f"a Cloudflare challenge (cf-mitigated: {mitigated[:40]}), answered to the browser"}
         if code in REFUSALS:
             return {**pr, "status": "blocked", "final": final, "html": "",
                     "note": f"HTTP {code}, answered to the browser"}
@@ -2856,15 +3093,34 @@ async def read_rendered(ctx, url: str, website: str, deadline: float | None = No
             return {**pr, "status": "error", "final": final, "html": "",
                     "note": f"HTTP {code}, answered to the browser"}
         html = (await page.content())[:2 * PAGE_CAP]
-        # (the size gate is on what the server SENT, as it is without a
-        # browser: a page's drawn markup is swollen by its own scripts)
-        served = html
-        try:
-            if resp is not None and int(resp.headers.get("content-length") or 0) < 2048:
-                served = await resp.text()
-        except Exception:                    # noqa: BLE001 - the body is gone, or was never text
-            pass
-        if len(served) < 2048 and discover_ats.BLOCK_PAT.search(served):
+        # A CHALLENGE ANY PLAIN READ RECOGNISES TOO, AT ANY SIZE (2026-12-26,
+        # "comply with cloudflare": robots.challenge, the one rule - a known
+        # challenge page's own marker, which no ordinary page carries), READ
+        # OFF WHAT THE SERVER SENT (review round 8): the page's own answer,
+        # its first ats.CHALLENGE_SNIFF bytes as a plain read reads them
+        # (_sent), never the page as its scripts drew it. Read off the drawn
+        # page, an ordinary page whose script wrote a vendor's marker into
+        # itself (a JSON answer quoting px-captcha) was filed blocked and its
+        # host refused, for a refusal that never happened.
+        sent = await _sent(resp)
+        said = robots.challenge(code or 0, getattr(resp, "headers", None) or {}, sent)
+        if said:
+            ats._note_seen(final, f"HTTP {code or 0}: a challenge ({said}), shown to the browser")
+            return {**pr, "status": "blocked", "final": final, "html": "",
+                    "note": f"a challenge ({said}), shown to the browser"}
+        # THE BOT-CHECK WORDS, AND THEIR SIZE GATE, ON WHAT THE SERVER SENT
+        # TOO, as a plain read tests them (review round 9): this fell back to
+        # the page as drawn whenever the server sent 2 KB or more, so an
+        # ordinary page, sent large, whose script drew a small "Just a
+        # moment" view in place of itself was filed blocked and its host
+        # refused for the run and the ledger. `sent` is at most
+        # ats.CHALLENGE_SNIFF bytes, so a page sent larger is never under the
+        # gate; "" (no answer, or a body gone) tests nothing here, and the
+        # route's own test and the challenge title above still stand
+        if len(sent) < 2048 and discover_ats.BLOCK_PAT.search(sent):
+            # (a refusal like any other: the host is left alone for the job,
+            # and by the ledger after it - 2026-12-25, "comply with cloudflare")
+            ats._note_seen(final, "a bot-check page, shown to the browser")
             return {**pr, "status": "blocked", "final": final, "html": "",
                     "note": "a bot-check page, shown to the browser"}
         pr = {**pr, "opened": pr["final"], "final": final, "html": html,
@@ -3661,6 +3917,10 @@ def clearcompany_landing(url: str) -> dict:
         return no(privacy.redact(str(exc))[:160], day=True)
     except ats.RobotsRefused as exc:          # robots.txt says no - or would not say (a 5xx)
         return no(privacy.redact(str(exc))[:160], day=getattr(exc, "kind", "") != "disallowed")
+    except (ats.Challenged, ats.RefusedEarlier) as exc:
+        # a challenge, or a host refused earlier this run: a day's answer,
+        # never filed, and nothing more is sent there this job (_request)
+        return no(privacy.redact(str(exc))[:160], day=True)
     except ats.AtsError as exc:               # robots.txt unanswered, a hop off the host, a loop
         why = privacy.redact(str(exc))[:160]
         return no(why, day=why.startswith("network error"))
@@ -4109,7 +4369,9 @@ async def sweep(todo: list[dict], a, out: pathlib.Path, results: dict,
                          "python -m playwright install chromium") from exc
     gate = asyncio.Semaphore(RENDER_AT_ONCE)
     async with async_playwright() as p:
-        browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
+        # no secret in it, and no site it can reach itself (render_fetch.launch_args)
+        browser = await p.chromium.launch(env=render_fetch.browser_env(),
+                                          args=render_fetch.launch_args())
 
         async def one(c: dict) -> None:
             async with gate:
@@ -4120,10 +4382,14 @@ async def sweep(todo: list[dict], a, out: pathlib.Path, results: dict,
                 try:
                     # (no service workers: a request one makes has no page to
                     # its name, and the context's one route refuses whatever
-                    # it cannot trace to the page we opened)
+                    # it cannot trace to the page we opened; and no worker of
+                    # the page's, whose requests go round that route:
+                    # render_fetch.no_workers, 2026-12-25, "comply with
+                    # cloudflare")
                     ctx = await browser.new_context(user_agent=render_fetch.UA,
                                                     viewport={"width": 1280, "height": 1000},
                                                     service_workers="block")
+                    await render_fetch.no_workers_async(ctx)
 
                     async def read(url, website, deadline=None, landed=None):
                         return await read_rendered(ctx, url, website, deadline, landed)

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-07-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "NALP Features Rain Bird's Steve Barendt in \u201cMake Every Drop Count\u201d Article",
@@ -29,6 +30,7 @@
   },
   {
    "date": "2026-04-30",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Sprinkler Nerd Podcast at the Rain Bird Irrigation Pro Summit",
@@ -47,6 +49,7 @@
   },
   {
    "date": "2026-03-30",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Reaching Farther Than Ever: Rain Bird Golf Unveils a New Rotor That Inspires Larger, More Ambitious Course Designs",
@@ -65,6 +68,7 @@
   },
   {
    "date": "2026-03-05",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Rain Bird and Centaur Asia Pacific Expand Golf Irrigation Partnership into Malaysia and Brunei",

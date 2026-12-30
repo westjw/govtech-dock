@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Meet the 2027 JUSTYS Finalists: This Year\u2019s Best in Digital Investigations",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cellebrite.com/en/blog/2027-justys-finalists/"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -50,15 +60,6 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "\u2018It Was a True Gangster\u2019s Paradise:\u2019 Mississippi DPS Uses Technology to Unravel Criminal Enterprise Working Behind Prison Walls",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cellebrite.com/en/resources/press-releases/"
-  },
-  {
-   "date": "2026-11-11",
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
@@ -66,6 +67,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://cellebrite.com/en/blog/cellebrites-mission-is-to-protect-communities-nations-and-businesses/"
+  },
+  {
+   "date": "2026-11-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-29",
+   "headline": "\u2018It Was a True Gangster\u2019s Paradise:\u2019 Mississippi DPS Uses Technology to Unravel Criminal Enterprise Working Behind Prison Walls",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cellebrite.com/en/newsroom/in-the-news/"
   },
   {
    "date": "2026-11-02",
@@ -102,15 +112,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://cellebrite.com/en/blog/contraband-phone-triage-corrections-genesis/"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-09",
-   "headline": "AI for Investigations: 5 Myths, Debunked",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cellebrite.com/en/blog/ai-for-investigations-5-myths-debunked/"
   }
  ],
  "profile": {

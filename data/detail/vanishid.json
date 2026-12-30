@@ -1,10 +1,23 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Email Bomb Attacks: What They Are And How To Protect Your Business",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vanishid.com/resources/blog/email-bomb-attacks-what-they-are-and-how-to-protect-your-business/"
+  },
+  {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-23",
    "headline": "Cybersecurity And Online Brand Protection: What You Should Know In 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://vanishid.com/resources/blog/cybersecurity-and-online-brand-protection/"
@@ -14,6 +27,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "AI Data Security Concerns: The Hidden Risks Organizations Can No Longer Ignore",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://vanishid.com/resources/blog/ai-data-security-concerns-the-hidden-risks-organizations-can-no-longer-ignore/"
@@ -98,15 +112,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://vanishid.com/resources/blog/what-is-doxing/"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "index-text",
-   "first_seen": "2026-10-27",
-   "headline": "Inside the External Identity Attack Surface Series: Former CISO Jim Routh on When the Asset You\u2019re Protecting Is a Person Outside of a System",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vanishid.com/resources/blog/inside-the-external-identity-attack-surface-series-former-ciso-jim-routh/"
   }
  ],
  "profile": {

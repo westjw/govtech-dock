@@ -1,73 +1,99 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-30",
+   "headline": "Is your meetings platform meeting expectations?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoom.com/en/blog/is-your-meetings-platform-meeting-expectations/"
+  },
+  {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "Resolution over containment: Preparing your contact center for AI agents in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zoom.com/en/blog/ai-agents-customer-service-2027/"
   },
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Before your next renewal: what IT should consider",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zoom.com/en/blog/collaboration-contract-renewal-checklist/"
   },
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "The IT challenge of growing call volumes (and lean teams to match)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zoom.com/en/blog/growing-call-volumes-lean-it-teams/"
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "How to test an AI customer service agent before launch",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zoom.com/en/blog/test-ai-customer-service-agent/"
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "From call to conversation: Why your phone should do more than just ring",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zoom.com/en/blog/ai-phone-answering-services-for-small-businesses/"
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "AI quality assurance vs manual QA: Which one do you need?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zoom.com/en/blog/ai-quality-assurance-vs-manual-qa/"
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Zoom Scheduler for WordPress.com: add booking and AI support to your website",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zoom.com/en/blog/zoom-scheduler-wordpress-woocommerce/"
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "How to start a podcast: a step-by-step guide for beginners",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zoom.com/en/blog/how-to-start-a-podcast/"
@@ -98,15 +124,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zoom.com/en/blog/ccaas-buyers-guide/"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "The hidden cost of juggling multiple collaboration vendors",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.zoom.com/en/blog/hidden-cost-multiple-collaboration-vendors/"
   }
  ],
  "profile": {

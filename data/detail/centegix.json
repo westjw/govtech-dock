@@ -1,28 +1,67 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "6 School Safety Predictions for 2027: What District Leaders Should Prepare For",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.centegix.com/blog/school-safety-predictions-2027"
+  },
+  {
+   "date": "2026-12-21",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Beyond the Classroom: Is Your School Safety Plan Ready for Emergencies Across Campus?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.centegix.com/blog/school-safety-plan-beyond-the-classroom"
+  },
+  {
+   "date": "2026-12-18",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-28",
+   "headline": "How to Fund School Safety Through Energy Savings",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.centegix.com/blog/school-safety-funding-energy-savings"
+  },
+  {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "From Protecting Presidents to Protecting Schools: 6 Lessons in Proactive School Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.centegix.com/blog/from-protecting-presidents-to-protecting-schools-6-lessons-in-proactive-school-safety"
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Building the Future of Public Safety Together: Why CENTEGIX Joined Axon ARC",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.centegix.com/blog/building-the-future-of-public-safety-together-why-centegix-joined-axon-arc"
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "6 Essential Elements of an Effective Layered Approach to School Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.centegix.com/blog/6-essential-elements-of-an-effective-layered-approach-to-school-safety"
@@ -80,33 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.centegix.com/resources/healthcare-cross-functional-wpv-prevention-playbook"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "What Can Michigan Schools Purchase With Section 31aa Funding in 2026\u201327?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.centegix.com/blog/michigan-section-31aa-school-safety-funding-allowable-expenses"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "CITE 2026 Preview: School Safety, Innovation, and Connected Technology",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.centegix.com/blog/cite-2026-school-safety-technology-preview"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "What Does Smarter Healthcare Look Like? CENTEGIX Previews HLTH USA 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.centegix.com/blog/hlth-usa-2026-healthcare-innovation-emergency-management"
   }
  ],
  "profile": {

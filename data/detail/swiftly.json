@@ -42,6 +42,7 @@
   },
   {
    "date": "2026-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Oulu Public Transport Authority improves on-time performance and delivers more efficient service with Swiftly",
@@ -52,6 +53,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Swiftly names Will Anderson CEO as Jonny Simkin moves to CSO",
@@ -62,6 +64,7 @@
   },
   {
    "date": "2026-10-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Simplify NTD reporting: Start with data you can trust",

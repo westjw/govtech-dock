@@ -1,11 +1,62 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Deter Illegal Dumping in Camden, NJ",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/resources/city-of-camden-nj-case-study"
+  },
+  {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "Left of Bang Starts With Infrastructure: Making AI Work in the Physical World",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/left-of-bang-ai-physical-world-infrastructure"
+  },
+  {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "Physical Security Trends for 2027: AI, Mobile Security, and Smarter Coverage",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/physical-security-trends-for-2027-ai-mobile-security-and-smarter-coverage"
+  },
+  {
+   "date": "2026-12-24",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "Rethinking Security Spend: From Cost Center to Business Enabler",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/rethinking-security-spend-from-cost-center-to-business-enabler"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "Force Multipliers in Public Safety: How Mobile Surveillance Units Support Law Enforcement",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/force-multipliers-in-public-safety-how-mobile-surveillance-units-support-law-enforcement"
+  },
+  {
    "date": "2026-12-21",
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "You Can't Get That at Home Depot: Why Data Center Construction Needs Specialized Security",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/blog/you-cant-get-that-at-home-depot-why-data-center-construction-needs-specialized-security"
@@ -15,6 +66,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Food Processing Use Cases",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/resources/food-processing-use-cases"
@@ -24,6 +76,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "What Peak-Season Strain Means for Protecting Goods in Motion",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/blog/what-peak-season-strain-means-for-protecting-goods-in-motion"
@@ -34,6 +87,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Multi-Site Enterprise Security Monitoring",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/blog/multi-site-enterprise-security-monitoring"
@@ -67,55 +121,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/resources/physical-protection-without-the-digital-vulnerabilities"
-  },
-  {
-   "date": "2026-12-09",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "From Alert to Action: LVT's Latest Product Updates",
-   "kind": "product",
-   "kind_rule": "Updates",
-   "url": "https://www.lvt.com/blog/lvt-q3-2026-product-updates"
-  },
-  {
-   "date": "2026-12-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Shifting Loss Prevention Strategy from Reactive Recording to Active Deterrence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/shifting-loss-prevention-strategy-from-reactive-recording-to-active-deterrence"
-  },
-  {
-   "date": "2026-12-03",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "Physical Security Assessment Checklist for 2027 Planning",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/physical-security-assessment-checklist-for-2027-planning"
-  },
-  {
-   "date": "2026-12-03",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "An Empty Property Shouldn't Be an Open Invitation: How to Keep Vacant Properties Protected",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/an-empty-property-shouldnt-be-an-open-invitation-how-to-keep-vacant-properties-protected"
-  },
-  {
-   "date": "2026-12-03",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Auto Tracking Spotlight: Intelligent Targeting and Active Deterrence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/resources/auto-tracking-spotlight-intelligent-targeting-active-deterrence"
   }
  ],
  "profile": {

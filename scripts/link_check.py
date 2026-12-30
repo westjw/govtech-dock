@@ -48,8 +48,24 @@ build_board reads link_health.json and does not publish a link flagged spam or
 for_sale (the record is untouched; a person fixes it from the admin), unless the
 owner cleared that spam flag in data/link_rulings.json for the page as it was
 (the same title and final host; see cleared()). Paced
-per host through ats._get, identified, live (no HTTP cache - a cached 304
+per host through ats._page, identified, live (no HTTP cache - a cached 304
 hides the redirect that is the whole finding).
+
+ROBOTS.TXT AT EVERY HOP, AND A REFUSAL IS LEFT ALONE (owner, 2026-12-25:
+"comply with cloudflare"). Cloudflare's verified-bot review asked that the
+crawler obey robots.txt for every request and never try a refused target by
+another door. A liveness check was exempt from robots.txt; it is not any
+more: each link is walked through ats._page, robots.txt asked before every
+hop is sent. A link robots.txt refuses is `unread` with why "robots.txt asks
+us not to" (ROBOTS_REFUSED), and one the site refused in any other way with no
+status to show for it - robots.txt itself answering 403, a challenge, or a 429
+again after its wait (a robots.txt 401 or 404 is no rules, RFC 9309's
+"unavailable": the owner's Ashby ruling, 2026-12-26), a challenge at any
+status, a host the run already holds refused - with why
+"refused" (REFUSED): both are refusals in their pile, never "no answer" and
+never a dead site. A refused link (those, a 401/403/429, or a connection the
+site hung up) is never asked again over plain http or at its other spelling:
+those are other doors to the same site.
 """
 from __future__ import annotations
 
@@ -182,6 +198,17 @@ SILENCES = (
 )
 
 
+# The answers that are a site turning this check away rather than a site
+# being gone (2026-12-25, "comply with cloudflare"): counted as refusals, and
+# never asked again by another door (plain http, the other spelling).
+ROBOTS_REFUSED = "robots.txt asks us not to"
+REFUSED = "refused"
+# (the words a robots.txt refusal was filed under until 2026-12-25, which the
+# history still holds: still a refusal)
+_ROBOTS_REFUSED_BEFORE = "refused by robots.txt"
+REFUSALS = ("connection dropped", ROBOTS_REFUSED, REFUSED, _ROBOTS_REFUSED_BEFORE)
+
+
 def why_unanswered(err: str) -> str:
     """The reason a fetch got no HTTP answer at all, from the error's text."""
     for why, pat in SILENCES:
@@ -195,12 +222,28 @@ def fetch(url: str) -> tuple[int | None, str, str, str]:
     HTTP cache."""
     ats.HTTP_CACHE = None
     try:
-        r = ats._get(url)
+        # (every hop asked of robots.txt before it is sent: ats._page walks
+        # the redirects itself - 2026-12-25, "comply with cloudflare")
+        r = ats._page(url)
         return 200, getattr(r, "url", url) or url, getattr(r, "text", "") or "", ""
+    except ats.RobotsRefused as exc:
+        # (robots.txt asking us not to read the page; robots.txt ITSELF
+        # refusing us - a 401/403/429 or a challenge - is the site refusing)
+        return None, url, "", REFUSED if ats.refused_us(exc) else ROBOTS_REFUSED
     except ats.AtsError as exc:
-        m = re.search(r"HTTP (\d{3})", str(exc))
-        if m:
-            return int(m.group(1)), url, "", ""
+        # (the status this answer began with: "refused earlier this run: ...
+        # (HTTP 403)" names an earlier answer, not this one)
+        m = re.match(r"HTTP (\d{3})", str(exc)) or (None if ats.refused_us(exc) else
+                                                      re.search(r"HTTP (\d{3})", str(exc)))
+        code = int(m.group(1)) if m else None
+        if code in (401, 403, 429):
+            return code, url, "", ""             # a refusal with its status (state(): refused)
+        if ats.refused_us(exc):
+            # a challenge answered 200 or 202 (no answer to read), a host the
+            # run already holds refused: a refusal, never "no answer"
+            return None, url, "", REFUSED
+        if code:
+            return code, url, "", ""
         return None, url, "", why_unanswered(str(exc))
     except Exception as exc:                                # noqa: BLE001
         return None, url, "", why_unanswered(repr(exc))
@@ -270,7 +313,9 @@ def check(companies: list, get=fetch, workers: int = 8, names: dict | None = Non
         # - that is what a visitor gets - but where the same address goes over
         # http says whether the company moved, was bought, or let the domain
         # go to a for-sale page. A dead domain has nothing to ask.
-        if status is None and res["why"] != "no such domain" \
+        # NEVER OF A LINK THAT WAS REFUSED (2026-12-25, "comply with
+        # cloudflare"): plain http is another door to the same site.
+        if status is None and res["why"] != "no such domain" and res["why"] not in REFUSALS \
                 and url.lower().startswith("https://"):
             s2, f2, b2, _w = (tuple(get("http://" + url[8:])) + ("",))[:4]
             if s2 == 200 and b2:
@@ -286,7 +331,8 @@ def check(companies: list, get=fetch, workers: int = 8, names: dict | None = Non
         # all 40 on 2026-12-23 began the same week, a wall hanging up on this
         # network): no domain is about to be called gone, and a second
         # request at every wall, every week, is what gets a crawler refused.
-        twin = sibling_of(url) if status is None and res["why"] != "connection dropped" else None
+        # (nor of one robots.txt refused: 2026-12-25, "comply with cloudflare")
+        twin = sibling_of(url) if status is None and res["why"] not in REFUSALS else None
         if twin:
             s3, f3, b3, _w = (tuple(get(twin)) + ("",))[:4]
             # written either way: a pile row can only say "the other
@@ -412,7 +458,7 @@ def state(r: dict) -> str:
         return str(r.get("kind"))
     status = r.get("status")
     if status is None:
-        return "refused" if r.get("why") == "connection dropped" else "gone"
+        return "refused" if r.get("why") in REFUSALS else "gone"
     if status in (404, 410):
         return "gone"
     return "refused" if isinstance(status, int) and status >= 400 else "unread"
@@ -570,11 +616,18 @@ def _register_row(kind: str, rows: list, day: str) -> dict:
         says = (f"At the weekly link check of {day} the website on file for {n} published companies "
                 f"answered with a refusal or a server error, or hung up, each for at least {PILE_CHECKS} checks "
                 f"running; the longest since {oldest}. By answer: {reasons}. This is the site turning the "
-                f"check's network or its user agent away, not a dead site, and a browser may open every "
-                f"one: these are kept apart from the websites that do not answer at all. {listing}")
-        nxt = ("Nothing to fix on the records. Open a few in a browser to confirm they load. If the "
-               "count keeps growing the cure is on the crawler's side (signed requests, or running the "
-               "check from another network), never one record at a time.")
+                f"check's network or its user agent away, not a dead site: these are kept apart from the "
+                f"websites that do not answer at all. {listing}")
+        # (it proposed "running the check from another network" until 2026-12-25,
+        # and "open a few in a browser" until later that day: a site that
+        # refused the crawler is left alone - the owner, "comply with
+        # cloudflare" - no person's browser is a way round it, and the only
+        # cure is the crawler being let in)
+        nxt = ("Nothing to fix on the records, and none of them is opened by hand. A site that turns the "
+               "check away is left alone until Cloudflare verifies the crawler (Web Bot Auth) or the site "
+               "lets it in: no other door, machine or network asks it, nor a person's browser; only the "
+               "weekly check itself asks again, the same way. If the count keeps growing the cure is on "
+               "the crawler's side, never one record at a time.")
     elif kind == "hidden":
         subject = f"{n} published companies show no website: the link check hides it (spam or for sale)"
         says = (f"At the weekly link check of {day} the website on file for {n} published companies read as "
@@ -848,8 +901,13 @@ def main(argv: list | None = None) -> int:
         for r in rows:
             if r.get("why"):
                 whys[r["why"]] = whys.get(r["why"], 0) + 1
-    if whys:
-        print("  no answer: " + ", ".join(f"{n} {w}" for w, n in sorted(whys.items(), key=lambda x: -x[1])))
+    # (a refusal is not silence: said apart from the links that gave no answer)
+    said_no = {w: n for w, n in whys.items() if w in REFUSALS and w != "connection dropped"}
+    quiet = {w: n for w, n in whys.items() if w not in said_no}
+    if said_no:
+        print("  refused: " + ", ".join(f"{n} {w}" for w, n in sorted(said_no.items(), key=lambda x: -x[1])))
+    if quiet:
+        print("  no answer: " + ", ".join(f"{n} {w}" for w, n in sorted(quiet.items(), key=lambda x: -x[1])))
     rul = rulings()
     for kind in ("spam", "for_sale"):
         for cid, rows in sorted(flagged.items()):

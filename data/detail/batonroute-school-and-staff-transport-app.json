@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Gesti\u00f3n del transporte escolar: gu\u00eda para colegios",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-09-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "10 t\u00e9rminos clave para digitalizar el transporte escolar",
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Menos gesti\u00f3n manual, m\u00e1s control : c\u00f3mo reducir la carga administrativa en el transporte",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://batonroute.com/blog/reducir-gestion-manual-transporte-automatizarla/"
@@ -41,12 +44,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Estas son las novedades en BatOnRoute para septiembre",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://batonroute.com/blog/esto-es-lo-que-se-viene-en-batonroute-en-septiembre/"
   },
   {
    "date": "2026-07-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Here's what's new at BatOnRoute for September",
@@ -59,6 +64,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Colegios de verano con autob\u00fas: c\u00f3mo gestionar el transporte sin estr\u00e9s",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://batonroute.com/blog/colegios_de_verano_gestionar_transporte/"
@@ -68,6 +74,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "La importancia de una gesti\u00f3n eficiente del transporte en los centros de d\u00eda",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://batonroute.com/blog/gestion_eficiente_transporte_centros_de_dia/"
@@ -77,12 +84,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "C\u00f3mo Fidelizar Clientes y Optimizar tu Gesti\u00f3n de Transporte Escolar",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://batonroute.com/blog/como-fidelizar-clientes-y-optimizar-tu-gestion-de-transporte-escolar/"
   },
   {
    "date": "2026-05-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "How to Retain Customers and Optimize Your School Transport Management",

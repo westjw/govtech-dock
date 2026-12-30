@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "SysAid Founder Israel Lifshitz Returns as Chief Technology Officer",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as Chief",
    "url": "https://www.sysaid.com/news/sysaid-founder-israel-lifshitz-returns-as-cto"
@@ -24,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "SysAid Appoints Francis Li to Chief Revenue Officer as Growth Accelerates",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Appoints",
    "url": "https://www.sysaid.com/news/sysaid-appoints-francis-li-to-chief-revenue-officer-as-growth-accelerates"

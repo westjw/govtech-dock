@@ -11,45 +11,55 @@
   },
   {
    "date": "2026-06-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Talitrix Launches TalitrixONE, a New Standard for Supervision Technology",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://talitrix.com/news/talitrixone-launch-supervision-technology"
   },
   {
    "date": "2026-06-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Talitrix to Pursue Immediate Legal Action Against Georgia Values Leadership Fund, Inc. Over False and Misleading Statements",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://talitrix.com/news/talitrix-legal-action-false-misleading-claims"
   },
   {
    "date": "2026-04-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Talitrix Highlights 24/7/365 Command Center: The Backbone of Its Operations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://talitrix.com/news/talitrix-highlights-247365-command-center-the-backbone-of-its-operations"
   },
   {
    "date": "2025-11-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Talitrix Commends Douglas County for Continued Dedication to Public Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://talitrix.com/news/talitrix-commends-douglas-county-for-continued-dedication-to-public-safety"
   },
   {
    "date": "2025-10-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Talitrix and SC Monitoring Services Announce Partnership to Bring First SLED-Approved GPS Wrist Wearable to South Carolina",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://talitrix.com/news/talitrix-and-sc-monitoring-services-announce-partnership-to-bring-first-sled-approved-gps-wrist-wearable-to-south-carolina"

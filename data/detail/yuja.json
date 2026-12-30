@@ -1,6 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Purdue University Adds Unlimited YuJa Structural Remediation to Strengthen Document Accessibility",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.yuja.com/blog/news/purdue-university-yuja-structural-remediation/"
+  },
+  {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "University of Otago Expands YuJa Verity With Mobile Lockdown App to Support Secure Digital Assessments",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.yuja.com/blog/news/university-of-otago-yuja-verity-mobile-lockdown-app/"
+  },
+  {
    "date": "2026-12-25",
    "date_source": "near-h1",
    "first_seen": "2026-12-25",
@@ -25,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-20",
    "headline": "YuJa EqualGround v26.9.0 Release \u2013 AlwaysOn Compliance, Interaction Testing With Compass AI, Google Drive Integration, and More\u2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.yuja.com/blog/yuja-equalground-v26-9-0-release-alwayson-compliance-ai-powered-deep-scans-google-drive-integration-and-more/"
@@ -54,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-16",
    "headline": "5 Effective Strategies to Prevent Academic Misconduct in Online Assessments",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.yuja.com/blog/5-effective-strategies-to-prevent-academic-misconduct-in-online-assessments/"
@@ -63,6 +85,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "YuJa Panorama v26.9.0 Release \u2013 LaTeX Remediation and Reporting, Google Drive and OneDrive Scanning, and More\u2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.yuja.com/blog/yuja-panorama-v26-9-0-release-latex-remediation-and-reporting-google-drive-and-onedrive-scanning-and-more/"
@@ -73,6 +96,7 @@
    "date_source": "og:published",
    "first_seen": "2026-12-15",
    "headline": "YuJa Structural Remediation v26.9.0 Release \u2013 A new PDF Table Editor, and Heading Tagging in Word and PowerPoint files",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.yuja.com/blog/yuja-structural-remediation-v26-9-0-release-a-new-pdf-table-editor-and-heading-tagging-in-word-and-powerpoint-files/"
@@ -82,6 +106,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "YuJa Panorama AutoPilot v26.9.0 Release \u2013 Custom Templates, an Image Library, and Expanded Support",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.yuja.com/blog/yuja-panorama-autopilot-v26-9-0-release-custom-templates-an-image-library-and-expanded-support/"
@@ -95,25 +120,6 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.yuja.com/blog/news/grambling-state-university-yuja-panorama/"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "YuJa Verity v26.9.0 Release \u2013 Build Assessments Faster, Find Any Proctored Session, and More\u2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.yuja.com/blog/yuja-verity-v26-9-0-release-build-assessments-faster-find-any-proctored-session-and-more/"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "index-text",
-   "first_seen": "2026-12-12",
-   "headline": "El Camino College Chooses YuJa Panorama to Uphold LMS Accessibility Standards",
-   "headline_source": "article",
-   "kind": "contract",
-   "kind_rule": "Chooses",
-   "url": "https://www.yuja.com/blog/news/el-camino-college-yuja-panorama/"
   }
  ],
  "profile": {

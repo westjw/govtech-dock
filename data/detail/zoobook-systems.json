@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "What New Jersey's 2026 licensing rules ask of your EHR",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zoobooksystems.com/blog/what-new-jersey-licensing-rules-ask-of-your-ehr/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Can one EHR run an OTP, a residential program and outpatient care?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://zoobooksystems.com/blog/one-ehr-for-several-programs/"
@@ -14,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "What to ask any EHR vendor",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://zoobooksystems.com/blog/what-to-ask-any-ehr-vendor-about-njsams/"
@@ -23,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "How to choose an EHR for a mental health practice",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://zoobooksystems.com/blog/how-to-choose-an-ehr-for-a-mental-health-practice/"
@@ -32,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "How to choose an EHR for an opioid treatment program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://zoobooksystems.com/blog/how-to-choose-an-ehr-for-an-opioid-treatment-program/"
@@ -41,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Methadone vs. buprenorphine vs. naltrexone: MAT documentation requirements under N.J.A.C. 8:43K and 42 CFR Part 8",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://zoobooksystems.com/blog/mat-documentation-njac-843k-42-cfr-part-8/"
@@ -50,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "One license, one system: what the integrated license asks of your records and how Zoobook handles it",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://zoobooksystems.com/blog/one-license-one-system-njac-843k/"
@@ -59,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "What New Jersey outpatient facilities need to know about the new integrated license",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://zoobooksystems.com/blog/new-jersey-integrated-license-njac-843k/"
@@ -102,16 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://zoobooksystems.com/blog/strategies-to-resolve-the-co-236-denial-code/"
-  },
-  {
-   "date": "2026-02-09",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "A Cheat Sheet for Medical Billing Reason Codes: How to Interpret and Overturn Denials Faster",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://zoobooksystems.com/blog/how-to-interpret-and-overturn-denials-faster/"
   }
  ],
  "profile": {

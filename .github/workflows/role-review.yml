@@ -116,6 +116,7 @@ jobs:
         timeout-minutes: 80
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ROLE_REVIEW_MAX_USD: ${{ inputs.max_usd }}
           ROLE_REVIEW_DRY_RUN: ${{ inputs.dry_run }}
@@ -148,6 +149,19 @@ jobs:
         if: ${{ steps.review.outputs.landed == 'true' }}
         run: python scripts/selftest.py
 
+      - name: Keep the job's refusals in the ledger
+        # A REFUSAL OUTLIVES THE JOB (2026-12-25, the owner: "comply with cloudflare").
+        # The hosts this job saw refuse the crawler, from the job's file of refusals,
+        # folded into data/refusals/role-review.json (host names and short reasons
+        # only), which every later job and workflow reads and leaves those hosts
+        # alone for 20 hours (ats.REFUSED_FOR); the commit below stages it. Whatever
+        # failed above, and never the reason the crawl itself is not committed (a
+        # failure of its own is a warning).
+        if: always()
+        run: |
+          python scripts/refusals_ledger.py --merge "$RUNNER_TEMP/refused_hosts.json" --workflow role-review \
+            || echo "::warning::the job's refusals were not folded into the ledger (scripts/refusals_ledger.py)"
+
       - name: Commit the review
         id: commit
         env:
@@ -158,15 +172,16 @@ jobs:
           git config user.name "govtech-dock-bot"
           git config user.email "actions@users.noreply.github.com"
           if [ "$DRY_RUN" = "true" ]; then
-            # a dry run keeps the bill and nothing else
+            # a dry run keeps the bill, and the job's refusals (2026-12-25), and nothing else
             git add -- data/llm_log.jsonl
+            if [ -d data/refusals ]; then git add -- data/refusals; fi
           else
             # everything the run changed under data/, then held to the list of
             # what the review writes: never a hand-written list of names (the
             # journal prunes into whichever archive files main uses)
             git add -A -- data
           fi
-          ALLOWED='^data/(scope_decisions\.json|scope_reviews\.json|scope_profiles\.json|held_roles\.json|board\.json|buyer_reads\.json|llm_log\.jsonl|admin_journal\.jsonl|journal_archive/[^/]+|detail/[^/]+)$'
+          ALLOWED='^data/(refusals/role-review\.json|scope_decisions\.json|scope_reviews\.json|scope_profiles\.json|held_roles\.json|board\.json|buyer_reads\.json|llm_log\.jsonl|admin_journal\.jsonl|journal_archive/[^/]+|detail/[^/]+)$'
           EXTRA=$(git diff --cached --name-only | grep -Ev "$ALLOWED" || true)
           if [ -n "$EXTRA" ]; then
             echo "refusing to commit what the review does not write:"
@@ -195,6 +210,8 @@ jobs:
             if [ "$KEEP" = "true" ] && [ "$DRY_RUN" != "true" ]; then
               git add -- data/buyer_reads.json
             fi
+            # (the job's refusals are kept on such a night too: 2026-12-25)
+            if [ -d data/refusals ]; then git add -- data/refusals; fi
             if git diff --cached --quiet; then
               echo "nothing landed, nothing kept and no new spend line bills more than \$0: nothing committed"
               exit 0
@@ -228,23 +245,35 @@ jobs:
         # person can settle) would lose those lines with the runner, and the
         # month's record would under-count what the Console billed. Here they go
         # to main alone, on main as it is now: nothing else the run wrote.
+        # AND THE JOB'S REFUSALS (2026-12-25, the owner: "comply with
+        # cloudflare"): the ledger step folded them into
+        # data/refusals/role-review.json, which the reset would drop. It is set
+        # aside before it, put back over main's (no other workflow writes it) and
+        # goes in with the bill - alone, when nothing was spent.
         if: ${{ always() && steps.commit.outcome != 'success' }}
         run: |
           git config user.name "govtech-dock-bot"
           git config user.email "actions@users.noreply.github.com"
           git rebase --abort 2>/dev/null || true
           cp data/llm_log.jsonl "$RUNNER_TEMP/spend.mine"
+          LEDGER=data/refusals/role-review.json
+          if [ -f "$LEDGER" ]; then cp "$LEDGER" "$RUNNER_TEMP/refusals.mine"; fi
           git fetch -q origin main
           git reset -q --hard origin/main
+          if [ -f "$RUNNER_TEMP/refusals.mine" ]; then
+            mkdir -p data/refusals
+            cp "$RUNNER_TEMP/refusals.mine" "$LEDGER"
+            git add -- data/refusals/role-review.json
+          fi
           # the lines this run added: the ones main does not have
           grep -vxF -f data/llm_log.jsonl "$RUNNER_TEMP/spend.mine" > "$RUNNER_TEMP/spend.new" || true
-          if [ ! -s "$RUNNER_TEMP/spend.new" ]; then
-            echo "nothing was spent that main does not already record"
+          if [ ! -s "$RUNNER_TEMP/spend.new" ] && git diff --cached --quiet; then
+            echo "nothing was spent that main does not already record, and no refusal it does not"
             exit 0
           fi
           cat "$RUNNER_TEMP/spend.new" >> data/llm_log.jsonl
           git add -- data/llm_log.jsonl
-          git commit -q -m "Role review $(date +%F): not committed; its spend log only ($(wc -l < "$RUNNER_TEMP/spend.new" | tr -d ' ') line(s))"
+          git commit -q -m "Role review $(date +%F): not committed; its spend log only ($(wc -l < "$RUNNER_TEMP/spend.new" | tr -d ' ') line(s))$(git diff --cached --quiet -- data/refusals || echo ', and its refusals')"
           git pull --rebase origin main \
             || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
           git push

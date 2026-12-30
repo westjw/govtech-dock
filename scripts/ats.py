@@ -51,8 +51,8 @@ Where the description lives, per board (measured, 2026-08-23):
     breezy       the posting page      -> schema.org JobPosting
     jazzhr       the posting page      -> schema.org JobPosting
     icims        the posting page      -> schema.org JobPosting
-    rippling     the board API's record, .../board/<slug>/jobs/<uuid> -> description
-                 parts + payRangeDetails (the hosted page challenges us since 2026-12-18)
+    rippling     the posting page      -> __NEXT_DATA__ apiData.jobPost (the board page
+                 challenges us since 2026-12-18: the board is unread, no other door)
     successfactors  the posting page   -> its itemprop="description" element
                     (a Unify site's costs nothing more: its row is read from that page)
     phenom       the posting page      -> ddo.jobDetail.data.job.description, where the
@@ -81,6 +81,7 @@ Where the description lives, per board (measured, 2026-08-23):
 from __future__ import annotations
 
 import contextlib
+import contextvars
 import html as html_lib
 import json
 import gzip
@@ -120,8 +121,11 @@ except ImportError:                       # pragma: no cover - see comment above
 # This is the standard well-behaved-crawler format, not a browser impersonation.
 # Many WAFs reject anything without the Mozilla prefix outright, which is what was
 # turning Pavilion into a 405. Where a site blocks this too (Daxko returns 429),
-# that is a deliberate refusal and it goes to the manual worklist rather than
-# getting a spoofed Chrome string.
+# that is a deliberate refusal, and it never gets a spoofed Chrome string. A
+# REFUSED SITE IS LEFT ALONE (2026-12-25, the owner: "comply with cloudflare"):
+# it is not asked again by any door - not another address form, machine or
+# network, and never handed to a person's browser to read instead. Until then
+# this comment sent it "to the manual worklist", which is that browser.
 import brand  # noqa: E402  the domain lives in data/brand.json
 UA = {"User-Agent": "Mozilla/5.0 (compatible; govtech-dock/1.0; "
                     f"+{brand.SITE}/crawler)"}
@@ -146,6 +150,9 @@ TIMEOUT = 20
 # clock is asked per receive (_answer_chunks), so an answer that is slow is read and one that does not finish is an
 # AtsError in words, kept Unknown - never a part of a board, never a zero. The older streamed
 # readers (Phenom's, Workday's, the Jobvite and JobScore feeds) share the gap and are not changed.
+# The clock counts from the answer's first byte read (_answer_began, 2026-12-26, "comply with
+# cloudflare"): where _answer_refuses has looked at an answer's first bytes for a challenge
+# (_peeked), that look is inside the reader's clock, never a second clock before it.
 ANSWER_SECONDS = 60
 
 
@@ -188,26 +195,20 @@ def _answer_chunks(resp, size: int = 16384):
 FETCH_DETAILS = os.environ.get("GOVTECH_DOCK_JD_DETAILS", "") not in ("", "0")
 DETAIL_PAUSE = 0.2                        # seconds between per-posting requests
 
-# WORKDAY IS READ FROM THE OWNER'S MAC, AND THE CRAWL READS WHAT IT READ
-# (owner, 2026-11-17: "Read Workday from my Mac"). From 2026-11-16 Workday
-# answered 429 to GitHub's runners from the FIRST request of a run - 39 of 42
-# tenants, Motorola at index 11 included - while the same code read all 42 from
-# the owner's machine the same hour. GitHub's addresses are shared with every
-# scraper on Azure; ours are not. So scripts/workday_snapshot.py runs on the
-# Mac (launchd, deploy/launchd/) and commits data/workday_snapshot.json, and a
-# run with GOVTECH_DOCK_WORKDAY_SNAPSHOT=1 (refresh.yml sets it) takes a
-# Workday board from that file instead of asking Workday.
-#
-# The file never hides a failure. A board the Mac could not read is an error
-# here too, said as the Mac's error. A board it has not read in
-# WORKDAY_SNAPSHOT_MAX_AGE, or never read, is asked live - and when that live
-# read fails, the failure names the snapshot's age, because the fix is then
-# the Mac's job, not the board.
-WORKDAY_SNAPSHOT = os.environ.get("GOVTECH_DOCK_WORKDAY_SNAPSHOT", "") not in ("", "0")
-WORKDAY_SNAPSHOT_PATH = pathlib.Path(__file__).resolve().parent.parent / "data" / "workday_snapshot.json"
-WORKDAY_SNAPSHOT_MAX_AGE = dt.timedelta(hours=48)
-_WD_SNAP: dict | None = None
-_WD_SNAP_LOCK = threading.Lock()
+# WORKDAY IS ASKED LIVE, FROM WHERE THE CRAWL RUNS, AND NOWHERE ELSE (owner,
+# 2026-12-25: "comply with cloudflare, pause the mac workday read until we are
+# authorized"). From 2026-11-17 a run with GOVTECH_DOCK_WORKDAY_SNAPSHOT=1
+# (refresh.yml) took each Workday board from data/workday_snapshot.json, which
+# scripts/workday_snapshot.py wrote on the owner's Mac, because Workday
+# answered 429 to GitHub's runners. That is reading a refused target from
+# another machine and network, which Cloudflare's verified-bot review asks us
+# never to do. So the crawl no longer reads that file, whatever the variable
+# says: a Workday board is asked live like any other - robots.txt first, the
+# Workday gate's pacing, a Retry-After honoured - and a 429 that persists
+# leaves the board unread for the night (Unknown), never zero.
+# WORKDAY_SNAPSHOT stays, always False here, only because other scripts still
+# read the name; nothing in this file asks it.
+WORKDAY_SNAPSHOT = False
 
 # THE MAC'S OWN WORKDAY READ HOLDS A LOCK FOR AS LONG AS IT RUNS (review of
 # 2026-11-28). Workday's limit is on the caller, and the Mac is one caller,
@@ -293,42 +294,34 @@ def workday_key(ref) -> str:
     return json.dumps([str(x) for x in ref])
 
 
-def _workday_snapshot() -> dict:
-    global _WD_SNAP
-    with _WD_SNAP_LOCK:
-        if _WD_SNAP is None:
-            try:
-                _WD_SNAP = json.loads(WORKDAY_SNAPSHOT_PATH.read_text())
-            except (OSError, ValueError):
-                _WD_SNAP = {}
-        return _WD_SNAP
-
-
-def _workday_from_snapshot(ref, now: dt.datetime | None = None) -> tuple[list[dict] | None, str]:
-    """(rows, "") when the Mac read this board recently; (None, why not) otherwise.
-
-    Raises AtsError for a board the Mac read recently and could not read."""
-    entry = (_workday_snapshot().get("boards") or {}).get(workday_key(ref))
-    if not entry:
-        return None, "the Mac's Workday snapshot has no entry for this board"
-    try:
-        at = dt.datetime.fromisoformat(entry["read_at"])
-    except (KeyError, TypeError, ValueError):
-        return None, "the Mac's Workday snapshot entry has no readable date"
-    if at.tzinfo is None:
-        at = at.replace(tzinfo=dt.timezone.utc)
-    age = (now or _utcnow()) - at
-    if age > WORKDAY_SNAPSHOT_MAX_AGE:
-        return None, (f"the Mac last read this board {age.total_seconds() / 3600:.0f}h ago "
-                      f"(~/Library/Logs/sledjobs-workday.log says why)")
-    if entry.get("error"):
-        raise AtsError(f"{entry['error']} (read on the owner's machine, {entry['read_at'][:16]})")
-    # Copies: a caller that edits a row must not edit the next caller's row.
-    return [dict(r) for r in entry.get("rows") or []], ""
+# WHAT IS A REFUSAL, SAID ON THE ERROR ITSELF (2026-12-25, the owner: "comply
+# with cloudflare"). `.refusal` is True on every error that is a site turning
+# this crawler away - a 401 or a 403, a challenge (cf-mitigated at any
+# status, SiteGround's 202), a host refused earlier this run, robots.txt
+# saying no (RobotsRefused), a 429 that persists or asks for longer than the
+# gate holds - so a caller stops there and tries no other door. Said
+# explicitly where the error is made; read from the words for the readers'
+# own "HTTP 403 for ..." errors, which predate it.
+_REFUSAL_SAID = re.compile(r"HTTP (?:401|403)\b|refused earlier this run:")
 
 
 class AtsError(Exception):
-    pass
+
+    def __init__(self, *args, refusal: bool | None = None):
+        super().__init__(*args)
+        if refusal is not None:
+            self._refusal = bool(refusal)
+
+    @property
+    def refusal(self) -> bool:
+        said = self.__dict__.get("_refusal")
+        if said is not None:
+            return said
+        return bool(_REFUSAL_SAID.match(str(self)))
+
+    @refusal.setter
+    def refusal(self, value: bool) -> None:
+        self._refusal = bool(value)
 
 
 class OtherPosting(AtsError):
@@ -338,8 +331,53 @@ class OtherPosting(AtsError):
 
 class RobotsRefused(AtsError, robots.Refused):
     """robots.txt asks crawlers not to read the page, or its server would not
-    say (a 5xx). scripts/robots.py. A robots.txt that did not answer at all is
-    NOT this: it is a network error, raised as one, so it is retried as one."""
+    say (a 5xx), or it refused us outright (kind 'refused': a 403 or a
+    challenge answered for robots.txt itself, or a 429 again after its
+    wait, and the host is left alone for the run), or it answered a first
+    429 (kind 'held': the host is held at its gate for the wait it asked,
+    then asked once more; 2026-12-25, "yes keep ashby" - a robots.txt 401
+    is no rules). scripts/robots.py. A robots.txt that did not answer
+    at all is NOT this: it is a network error, raised as one, so it is
+    retried as one. Always a refusal (.refusal): nothing was sent."""
+
+    refusal = property(lambda self: True)
+
+
+class Challenged(AtsError):
+    """The site answered a challenge, not content: a cf-mitigated header at
+    any status, or SiteGround's 202 sgcaptcha (robots.challenge). Never
+    parsed as a page or a feed; the host is refused for the run."""
+
+    def __init__(self, url: str, status, said: str):
+        self.status, self.said, self.url = status, said, url
+        host = (urllib.parse.urlsplit(url).hostname or url) if isinstance(url, str) else url
+        cf = "a Cloudflare challenge, " if said.startswith("cf-mitigated") else ""
+        super().__init__(f"HTTP {status}: {host} answered a challenge ({cf}{said}), so it is left "
+                         f"alone for the run and no other door is tried ({url})", refusal=True)
+
+
+class RefusedEarlier(AtsError):
+    """A host this run already saw refuse us (note_refused): nothing is sent
+    to it again, from this process or any step sharing the run's file."""
+
+    def __init__(self, url: str, key: str, why: str):
+        self.url = url
+        super().__init__(f"refused earlier this run: {key} ({why}), so nothing more is sent to it "
+                         f"and no other door, machine or address form is tried ({url})", refusal=True)
+
+
+class RefusalsUnread(RefusedEarlier):
+    """The crawler's recorded refusals could not be read - the committed
+    ledger, or off GitHub the board's records (_seed_refusals) - so NOTHING
+    IS SENT until they can be (2026-12-25, "comply with cloudflare"): a
+    request that cannot be checked against them may be the retry of a
+    refused target that Cloudflare's review asked us never to make. It fails
+    closed. A RefusedEarlier, so every caller stops at it and none notes the
+    host refused for it: the host has refused nothing."""
+
+    def __init__(self, why: str, url: str = ""):
+        self.url = url
+        AtsError.__init__(self, f"nothing is sent: {why}", refusal=True)
 
 
 class RateLimited(AtsError):
@@ -351,12 +389,41 @@ class RateLimited(AtsError):
     then asked again at the same speed, having learned nothing.
 
     Carries `retry_after` in seconds when the server named one.
+
+    `too_long` (2026-12-25, "comply with cloudflare"): the Retry-After is
+    longer than the gate holds a host (HOLD_MAX), so a caller's one retry
+    would ask it again early - the caller skips it, and the host is refused
+    for the run (note_refused) whatever the caller does. `refusal` is True
+    then, and on a 429 that came again after its hold was honoured.
     """
 
-    def __init__(self, url: str, seconds: float | None):
-        self.retry_after = seconds
+    def __init__(self, url: str, seconds: float | None, *, too_long: bool | None = None,
+                 refusal: bool | None = None):
+        self.retry_after, self.url = seconds, url
+        self.too_long = bool(seconds is not None and seconds > HOLD_MAX) if too_long is None \
+            else bool(too_long)
         when = f", asked for {seconds:g}s" if seconds else ", no Retry-After given"
-        super().__init__(f"HTTP 429 rate limited for {url}{when}")
+        if self.too_long:
+            when += f", longer than the {HOLD_MAX:g}s this crawler holds a host: left alone for the run"
+        super().__init__(f"HTTP 429 rate limited for {url}{when}",
+                         refusal=bool(self.too_long or refusal))
+
+
+_ANSWERED_AT = re.compile(r"\bHTTP \d{3}(?: rate limited)? for (https?://[^\s'\"()<>,]+)|\((https?://[^\s'\"()<>]+)\)$")
+
+
+def answered_host(exc) -> str:
+    """The host that ANSWERED the request `exc` is the failure of (refusal_key),
+    or "" where it does not say: the error's own `.url` (Challenged,
+    RateLimited, RefusedEarlier), else the address its words name ("HTTP 403
+    for <address>", "... (<address>)"). A redirect's refusal is the last
+    hop's, never the address first asked (2026-12-25, "comply with
+    cloudflare")."""
+    url = getattr(exc, "url", None)
+    if isinstance(url, str) and url:
+        return refusal_key(url)
+    m = _ANSWERED_AT.search(" ".join(str(exc or "").split()))
+    return refusal_key(m.group(1) or m.group(2)) if m else ""
 
 
 def plain(s: str) -> str:
@@ -881,19 +948,513 @@ _GATE_MAY: dict = {}
 # The last 429 each gate was answered, (monotonic, the wall clock): what a
 # caller that must stop on one - the door's plan, on Workday - reads.
 _LAST_429: dict[str, tuple[float, dt.datetime]] = {}
+# THE LONGEST A 429 HOLDS A HOST, in seconds. A Retry-After longer than this
+# is not waited out mid-crawl, and the host is not asked again early either:
+# the 429 is a refusal for the run (_held, RateLimited.too_long).
+HOLD_MAX = 300.0
+# When each host's last 429 hold ends (monotonic), by refusal key: a 429
+# that arrives after it came again once its hold was honoured (_held).
+_HOST_429_UNTIL: dict[str, float] = {}
+# A 429 HOLD IS THE JOB'S, NOT ONE STEP'S (2026-12-25, the owner: "comply
+# with cloudflare"). Each 429's hold is written, with the wall-clock time it
+# ends, into the job's file of refusals ("holds", by refusal key, with the
+# gate it holds), beside the refusals: a later step of the same job that
+# asks the host honours the rest of the wait at its gate, and a 429 it is
+# answered once that wait has passed is "429 again" - a refusal - as it is
+# within one process. {refusal key: {"until": epoch seconds, "gate": gate
+# key, "why": ...}}, the file's as this process last read or wrote it.
+_HOLDS: dict[str, dict] = {}
+# ONE REQUEST WHEN A HOLD ENDS, AND ITS ANSWER BEFORE ANY OTHER (2026-12-25,
+# the owner: "comply with cloudflare"). The gate let every worker queued
+# behind a 429's hold out the moment it ended, HOST_PAUSE apart: ten build
+# workers at Workday's one gate sent ten requests in five seconds, so the
+# "ask once more" /crawler promises was ten asks, and the second to the
+# tenth went before the first one's answer - a 429 again, a refusal - was
+# known. Now a gate whose hold has ended (_HOLD_PENDING: a hold was set on it,
+# here or by an earlier step of the job) lets exactly one request out, the
+# probe (_PROBES[gate]: its thread, its answer), and every other worker at
+# that gate waits for that answer (_probe_wait, holding no lock): a 429 is
+# raised to each of them as the refusal it is (RefusedEarlier, or
+# RateLimited with .refusal), anything else lets them go on at the gate's
+# pace. The answer is heard where the crawler reads it (heard: _answer_refuses,
+# robots.py's robots.txt, a network error, any 429 at the gate); a worker
+# whose probe's answer was never said moves on to its next request, which
+# answers it, and a probe heard from in no PROBE_WAIT seconds (longer than a
+# request may take) is given up and the next worker asks, still one at a time.
+PROBE_WAIT = TIMEOUT + 10.0
+_HOLD_PENDING: set[str] = set()
+_PROBES: dict[str, dict] = {}
+
+
+# A REFUSAL IS REMEMBERED FOR THE RUN, ACROSS STEPS (owner, 2026-12-25:
+# "comply with cloudflare"). Cloudflare's verified-bot review: a target that
+# refused us is left alone - not asked again from another step, machine,
+# network, endpoint or address form. So every refusal ats sees - a 401 or
+# 403, a challenge (cf-mitigated at any status, SiteGround's 202, a known
+# challenge page), a 429 that came again after its hold or asked for longer
+# than HOLD_MAX, robots.txt itself answering any of those - notes the host
+# (note_refused), and nothing is sent to a noted host again: _asked, follow
+# and the host gate refuse it before anything leaves (RefusedEarlier,
+# "refused earlier this run: ..."). Kept in memory for the process, and in
+# the JSON file GOVTECH_DOCK_REFUSED_HOSTS names (every crawling step of
+# every workflow names one in the job's runner temp directory, never
+# committed), so refresh.py, fetch_logos.py, read_descriptions.py and
+# build_board.py of one night share it - the steps of one job; what outlives
+# the job is the committed ledger it is folded into (data/refusals/, below
+# REFUSED_FOR: honoured by every job and workflow for 20 hours on GitHub, for
+# the 14 days the ledger keeps an entry off it, and off GitHub the board's
+# records besides). One host is one target whatever
+# form its address takes: the key is the host name (refusal_key), lower case,
+# any port, trailing dot and leading 'www.' dropped, a name with a character
+# outside ASCII by its UTS 46 form - its xn-- form, or the plain name it maps
+# to (full-width letters, an ignored character) - and one that will not
+# encode keeps its lower-cased form, so the www/apex twin, http and a name's
+# two spellings are the same refused host.
+# robots.txt saying 'Disallow' is about a path, not the host, and is never
+# noted. NOTE_REFUSALS_SEEN: whether what a response shows is noted (the
+# suite turns it off, since its stand-ins answer 403s on real hosts' names
+# check after check; its checks of this turn it on). note_refused itself
+# always records. A RUN IS A NIGHT AT MOST: a refusal noted more than
+# REFUSED_FOR ago is no longer held, so a process that runs for days (the
+# owner's admin server) asks a site again the next day, as the next night's
+# crawl would.
+REFUSED_HOSTS_ENV = "GOVTECH_DOCK_REFUSED_HOSTS"
+REFUSED_FOR = dt.timedelta(hours=20)
+# HAND-RUNS ON ONE MACHINE SHARE ONE FILE (2026-12-26, "comply with
+# cloudflare": a refused target is not asked again). With no file named in
+# the environment, a process OFF GitHub, and not one the suite runs
+# (GOVTECH_DOCK_SELFTEST_NO_SEED), shares the file below with every other
+# hand-run on this machine: refresh.py --company run once per company, a
+# re-run after a fix, the desk's server. A host one of them was refused is
+# asked by none of the others for REFUSED_FOR. Outside the checkout, so never
+# committed; entries older than REFUSED_FOR are dropped when it is written.
+# On GitHub every crawling step names its job's file, and a step that names
+# none shares nothing, as before.
+HAND_RUN_REFUSALS = pathlib.Path(os.environ.get("XDG_CACHE_HOME") or pathlib.Path.home() / ".cache") \
+    / "govtech-dock" / "refused-hosts.json"
+NOTE_REFUSALS_SEEN = True
+_REFUSED: dict[str, dict] = {}
+_REFUSED_LOCK = threading.RLock()
+_REFUSED_READ: tuple | None = None           # (path, mtime_ns, size) of the file last read
+# A REFUSAL IS KEPT ACROSS JOBS AND WORKFLOWS FOR REFUSED_FOR, AND OFF GITHUB
+# FOR AS LONG AS THE BOARD'S RECORDS SAY SO (2026-12-25, the owner: "comply
+# with cloudflare"; Cloudflare's review: "Do not retry refused targets from
+# another machine or network"). The job's file above dies with its runner, so
+# a refusal one job met was asked again by the next workflow, and by every
+# script a person ran on the Mac. Now:
+#   - every workflow that crawls folds its job's file into a committed ledger,
+#     data/refusals/<workflow>.json (scripts/refusals_ledger.py --merge, before
+#     its commit), and at first use this process takes in every ledger entry
+#     noted within REFUSED_FOR (20 h) on GitHub - a refusal is honoured by
+#     every job and workflow for 20 hours - and OFF GITHUB every entry the
+#     ledger keeps (refusals_ledger.KEEP_DAYS, 14 days), read from origin/main
+#     beside the working tree, the newer entry for a host kept, so a checkout
+#     that is behind main still leaves alone what main knows refused (no git
+#     fetch is made here: a person's hand-run should `git fetch` first);
+#   - OFF GITHUB (GITHUB_ACTIONS is not 'true': the owner's Mac, a hand-run)
+#     it takes in the board's last records too, whatever their age
+#     (refusal_records.board_refusals: board.json's unreadable refusals,
+#     companies.json's refusing hiring notes, link_health.json and the
+#     conference scrub's tries, the desk's Blocked boards queue, the blocked
+#     sources), so refresh.py, build_board.py, the finders and readers, the
+#     desk and bot_auth --try ask none of them from this machine.
+#   - OFF GITHUB, Workday's job-board hosts (*.myworkdayjobs.com,
+#     *.myworkdaysite.com) while the owner's pause holds, and every address
+#     on ats.rippling.com and jobs.gusto.com, which refuse the crawler
+#     (MAC_PLATFORMS_REFUSED, below).
+# Kept apart from _REFUSED (_SEEDED), so a seeded refusal is never written
+# into this job's file and so into another workflow's ledger. Taken in again
+# once an hour by a process that outlives that (the desk's server). RECORDS
+# THAT WILL NOT READ SEND NOTHING (2026-12-25): a ledger or record file that
+# is there and does not read raises RefusalsUnread from refused_host, so
+# every request fails closed until it reads (asked again after
+# SEED_RETRY_AFTER), never a warning and a request sent unchecked.
+# SEED_REFUSALS: the suite turns it off in its preamble (its stand-ins answer
+# on real hosts' names) and on for the checks of it, with fixture ledgers
+# (REFUSAL_LEDGER_DIR) and records (REFUSAL_RECORDS_DIR); a process the suite
+# starts inherits GOVTECH_DOCK_SELFTEST_NO_SEED=1.
+SEED_REFUSALS = os.environ.get("GOVTECH_DOCK_SELFTEST_NO_SEED", "") != "1"
+SEED_AGAIN_AFTER = 3600.0
+SEED_RETRY_AFTER = 60.0                      # records that would not read: asked again after this
+REFUSAL_LEDGER_DIR = None                    # None: data/refusals/ beside these scripts
+REFUSAL_RECORDS_DIR = None                   # None: data/
+_SEEDED: dict[str, dict] = {}
+_SEEDED_AT: float | None = None              # (monotonic) when the records were last taken in
+_SEED_FAILED: tuple | None = None            # (monotonic, why) the records last failed to read
+
+# THE MAC ASKS NOTHING OF WHAT THE OWNER PAUSED, NOR OF A PLATFORM THAT REFUSES
+# THE CRAWLER TODAY (2026-12-25, the owner: "comply with cloudflare, pause the
+# mac workday read until we are authorized"). The pause stopped
+# workday_snapshot.py; a person's hand-run - README's `python
+# scripts/refresh.py`, build_board.py, read_descriptions.py, verify_boards -
+# still read every Workday tenant from this machine. So OFF GITHUB
+# (GITHUB_ACTIONS is not 'true') refused_host refuses, before anything is
+# sent, robots.txt included:
+#   - Workday's job-board hosts (the 'workday' gate: *.myworkdayjobs.com,
+#     *.myworkdaysite.com) while workday_snapshot.PAUSED says anything, or
+#     cannot be read - the desk's own rule (admin._mac_workday_paused);
+#   - every address on ats.rippling.com (a Cloudflare challenge) and on
+#     jobs.gusto.com (HTTP 403), until Cloudflare verifies the crawler.
+# In the desk's words (admin.DESK_WORKDAY_PAUSED, admin.DESK_PLATFORMS_REFUSED;
+# selftest holds them the same). On GitHub the runner asks them itself and
+# their answers there decide. Under SEED_REFUSALS, as the records are: the
+# suite's stand-ins answer on these platforms' names.
+MAC_WORKDAY_PAUSED = ("Workday is not read from this machine: the owner paused the Mac's Workday "
+                      "read until Cloudflare authorizes the crawler (2026-12-25: \"comply with "
+                      "cloudflare, pause the mac workday read until we are authorized\")")
+MAC_PLATFORMS_REFUSED = {
+    "ats.rippling.com": ("Rippling (ats.rippling.com) answers the crawler a Cloudflare challenge, and is "
+                         "asked again only once Cloudflare verifies the crawler"),
+    "jobs.gusto.com": ("Gusto (jobs.gusto.com) answers the crawler HTTP 403, and is asked again only once "
+                       "Cloudflare verifies the crawler"),
+}
+
+
+def _mac_workday_paused() -> bool:
+    """Is the Mac's Workday read paused (workday_snapshot.PAUSED says
+    anything)? A switch that cannot be read is taken as paused: it is the
+    owner's word (admin._mac_workday_paused's rule). Imported here, late:
+    workday_snapshot imports this module."""
+    try:
+        import workday_snapshot
+    except Exception:                              # noqa: BLE001 - unreadable switch: paused
+        return True
+    return bool(getattr(workday_snapshot, "PAUSED", True))
+
+
+def mac_refused(url_or_host) -> str | None:
+    """Why this machine sends nothing to the host of `url_or_host` whatever any
+    record says (the comment above MAC_WORKDAY_PAUSED), or None: always None
+    on GitHub, and where SEED_REFUSALS is off."""
+    if not SEED_REFUSALS or os.environ.get("GITHUB_ACTIONS") == "true":
+        return None
+    key = refusal_key(url_or_host)
+    if not key:
+        return None
+    why = MAC_PLATFORMS_REFUSED.get(key)
+    if why:
+        return why
+    if _SHARED_GATES[0][0].search(key) and _mac_workday_paused():
+        return MAC_WORKDAY_PAUSED
+    return None
+
+
+def refusal_key(url_or_host) -> str:
+    """The one name a host is refused under: lower case, no port, no
+    trailing dot, no leading 'www.'; "" for nothing that names a host.
+
+    A NAME IN ANOTHER SCRIPT IS KEYED BY ITS A-LABEL (2026-12-26, "comply
+    with cloudflare"; review round 11): a host with a character outside
+    ASCII is keyed by its xn-- form, idna.encode(host, uts46=True) - the
+    form plain_address requires the request itself to name it by - so
+    'b\u00fccher.example' and 'xn--bcher-kva.example' are one host: a
+    refusal of either refuses the other (a robots.txt redirect to the
+    A-label twin of a host refused under its U-label was sent). A host all
+    in ASCII is keyed exactly as before, never put through IDNA. One that
+    will not encode keeps its lower-cased form: plain_address refuses any
+    address naming it (the encoding it checks the request against fails),
+    and _host_gate paces it, and refuses it once noted, under that form."""
+    s = str(url_or_host or "").strip()
+    try:
+        host = urllib.parse.urlsplit(s if "://" in s else "//" + s).hostname or ""
+    except ValueError:
+        return ""
+    host = host.lower().rstrip(".")
+    if not host.isascii():
+        try:
+            import idna                            # (requests' own dependency)
+            host = idna.encode(host, uts46=True).decode("ascii").lower().rstrip(".")
+        except Exception:                          # noqa: BLE001 - will not encode: its lower-cased form
+            pass
+    return host[4:] if host.startswith("www.") and len(host) > 4 else host
+
+
+def _refused_path() -> str:
+    """The file of refusals this process shares: the one REFUSED_HOSTS_ENV
+    names; else, off GitHub and outside the suite, HAND_RUN_REFUSALS (one
+    per machine, above); else none ('')."""
+    path = os.environ.get(REFUSED_HOSTS_ENV, "")
+    if path:
+        return path
+    if os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("GOVTECH_DOCK_SELFTEST_NO_SEED", "") == "1":
+        return ""
+    return str(HAND_RUN_REFUSALS) if HAND_RUN_REFUSALS else ""
+
+
+def _refused_read() -> None:
+    """Take in what the run's file holds, where it changed since it was last
+    read (a stat a request: a step running beside this one is seen too).
+    Under _REFUSED_LOCK. A file that will not read keeps what memory holds,
+    and says so."""
+    global _REFUSED_READ
+    path = _refused_path()
+    if not path:
+        return
+    try:
+        st = os.stat(path)
+    except OSError:
+        return
+    sig = (path, st.st_mtime_ns, st.st_size)
+    if sig == _REFUSED_READ:
+        return
+    try:
+        got = json.loads(pathlib.Path(path).read_text(encoding="utf-8") or "{}")
+    except (OSError, ValueError) as exc:
+        print(f"warning: the run's refused hosts ({path}) did not read ({type(exc).__name__}); "
+              f"only this process's refusals are known", file=sys.stderr)
+        _REFUSED_READ = sig
+        return
+    hosts = got.get("hosts") if isinstance(got, dict) else None
+    for key, entry in (hosts.items() if isinstance(hosts, dict) else ()):
+        key = refusal_key(key)
+        if key and not _held_still(_REFUSED.get(key)):
+            why = entry.get("why") if isinstance(entry, dict) else entry
+            _REFUSED[key] = {"why": str(why or "refused")[:300],
+                             "at": str((entry or {}).get("at") or "") if isinstance(entry, dict) else ""}
+    holds = got.get("holds") if isinstance(got, dict) else None
+    for key, entry in (holds.items() if isinstance(holds, dict) else ()):
+        _hold_take(key, entry)
+    _REFUSED_READ = sig
+
+
+def _hold_take(key, entry) -> None:
+    """One 429 hold the job's file carries, taken in: kept in _HOLDS (the
+    later end wins), and set at this process's gate (_HOST_NOT_BEFORE, by
+    the gate it names) and in its "429 again" memory (_HOST_429_UNTIL, by
+    refusal key), so this process waits it out and reads the next 429 after
+    it as one that came again. Under _REFUSED_LOCK; takes _HOST_TABLE."""
+    key = refusal_key(key)
+    try:
+        until = float((entry or {}).get("until"))
+    except (AttributeError, TypeError, ValueError):
+        return
+    if not key or until != until:                # (no host, or NaN: nothing to hold)
+        return
+    gate = str((entry or {}).get("gate") or key)
+    have = _HOLDS.get(key)
+    newer = have is None or until > float(have.get("until") or 0.0)
+    if newer:
+        _HOLDS[key] = {"until": until, "gate": gate, "why": str((entry or {}).get("why") or "HTTP 429")[:200]}
+    mono = time.monotonic() + (until - time.time())
+    with _HOST_TABLE:
+        _HOST_LOCKS.setdefault(gate, threading.Lock())
+        _HOST_NOT_BEFORE[gate] = max(_HOST_NOT_BEFORE.get(gate, 0.0), mono)
+        _HOST_429_UNTIL[key] = max(_HOST_429_UNTIL.get(key, 0.0), mono)
+        if newer:
+            _HOLD_PENDING.add(gate)              # (one probe when it ends: _PROBES)
+
+
+def _refused_write() -> None:
+    """Add this process's refusals to the run's file: under an exclusive
+    lock on '<file>.lock' (other processes), merged with what the file holds
+    now, written whole to a temporary file beside it and moved over it, so
+    a reader never sees half a file. Under _REFUSED_LOCK (other threads). A
+    write that fails keeps the refusal in memory, and says so."""
+    global _REFUSED_READ
+    path = _refused_path()
+    if not path:
+        return
+    import fcntl
+    import tempfile
+    fd = None
+    try:
+        p = pathlib.Path(path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(f"{path}.lock", os.O_RDWR | os.O_CREAT, 0o644)
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        _REFUSED_READ = None
+        _refused_read()
+        tmp_fd, tmp = tempfile.mkstemp(prefix=p.name + ".", suffix=".tmp", dir=str(p.parent))
+        try:
+            hosts, holds = dict(sorted(_REFUSED.items())), dict(sorted(_HOLDS.items()))
+            if path != os.environ.get(REFUSED_HOSTS_ENV, ""):
+                # (the machine's own file outlives any run: what is no
+                # longer held is dropped, so it never grows without end)
+                hosts = {k: e for k, e in hosts.items() if _held_still(e)}
+                holds = {k: e for k, e in holds.items()
+                         if float((e or {}).get("until") or 0.0) > time.time()}
+            with os.fdopen(tmp_fd, "w", encoding="utf-8") as fh:
+                json.dump({"hosts": hosts, "holds": holds},
+                          fh, indent=1, sort_keys=True)
+                fh.write("\n")
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.replace(tmp, path)
+        except BaseException:
+            with contextlib.suppress(OSError):
+                os.unlink(tmp)
+            raise
+        st = os.stat(path)
+        _REFUSED_READ = (path, st.st_mtime_ns, st.st_size)
+    except OSError as exc:
+        print(f"warning: the run's refused hosts ({path}) could not be written "
+              f"({type(exc).__name__}: {' '.join(str(exc).split())[:120]}); this process keeps them",
+              file=sys.stderr)
+    finally:
+        if fd is not None:
+            with contextlib.suppress(OSError):
+                os.close(fd)
+
+
+def note_refused(url_or_host, why) -> None:
+    """The host of `url_or_host` refused us: nothing more is sent to it this
+    run, from this process or any step sharing the run's file. The first
+    reason given is the one kept."""
+    key = refusal_key(url_or_host)
+    if not key:
+        return
+    with _REFUSED_LOCK:
+        _refused_read()
+        if _held_still(_REFUSED.get(key)):
+            return
+        _REFUSED[key] = {"why": " ".join(str(why or "refused").split())[:300],
+                         "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+        _refused_write()
+    print(f"refused for the run: {key} ({' '.join(str(why or 'refused').split())[:160]}); "
+          f"nothing more is sent there", file=sys.stderr)
+
+
+def refused_host(url) -> str | None:
+    """Why the host of `url` is refused - for the run, by the committed ledger
+    (within REFUSED_FOR on GitHub, within its KEEP_DAYS off it), or off
+    GitHub by the board's records or this machine's own rule (mac_refused) -
+    or None where it is not. Raises RefusalsUnread where the records will
+    not read: nothing is sent unchecked."""
+    key = refusal_key(url)
+    if not key:
+        return None
+    mac = mac_refused(key)
+    if mac:
+        return mac
+    with _REFUSED_LOCK:
+        _refused_read()
+        _seed_refusals()
+        hit = _REFUSED.get(key)
+        seeded = _SEEDED.get(key)
+    if _held_still(hit):
+        return hit["why"]
+    return seeded["why"] if _held_still(seeded) else None
+
+
+def _seed_refusals() -> None:
+    """Take in the committed ledger's refusals - on GitHub those noted within
+    REFUSED_FOR, off it every entry the ledger keeps (KEEP_DAYS), origin/main's
+    beside the working tree's - and, off GitHub, the board's recorded
+    refusals (the comment above SEED_REFUSALS), into _SEEDED: once, and again
+    after SEED_AGAIN_AFTER. Under _REFUSED_LOCK. RECORDS THAT WILL NOT READ
+    RAISE RefusalsUnread - and again, unread, for SEED_RETRY_AFTER - so the
+    request that asked is never sent (it fails closed); what was taken in
+    before is kept for the checks that follow."""
+    global _SEEDED_AT, _SEED_FAILED
+    if not SEED_REFUSALS:
+        return
+    now = time.monotonic()
+    if _SEED_FAILED is not None and now - _SEED_FAILED[0] < SEED_RETRY_AFTER:
+        raise RefusalsUnread(_SEED_FAILED[1])
+    if _SEEDED_AT is not None and now - _SEEDED_AT < SEED_AGAIN_AFTER:
+        return
+    off = os.environ.get("GITHUB_ACTIONS") != "true"
+    got: dict = {}
+    try:
+        import refusal_records
+        import refusals_ledger
+        keep = dt.timedelta(days=refusals_ledger.KEEP_DAYS)
+        for key, e in refusal_records.ledger_refusals(REFUSAL_LEDGER_DIR, within=keep if off else REFUSED_FOR,
+                                                      main=off, strict=True).items():
+            if off:
+                # (no time on it: held for as long as the ledger keeps it, which
+                # the window above already decided)
+                got[key] = {"why": f"refused {e['at']} ({e['workflow']}: {e['why']}), within the "
+                                   f"ledger's {refusals_ledger.KEEP_DAYS} days", "at": ""}
+            else:
+                got[key] = {"why": f"refused {e['at']} ({e['workflow']}: {e['why']}), within "
+                                   f"{REFUSED_FOR.total_seconds() / 3600:g} hours", "at": e["at"]}
+        if off:
+            for key, why in refusal_records.board_refusals(REFUSAL_RECORDS_DIR, strict=True).items():
+                # (no time on it: held for as long as the records say it)
+                got.setdefault(key, {"why": f"the board's records: {why}"[:300], "at": ""})
+    except Exception as exc:                       # noqa: BLE001 - records that will not read: send nothing
+        why = (f"the crawler's record of the sites that turned it away could not be read "
+               f"({type(exc).__name__}: {' '.join(str(exc).split())[:120]}), and a request it cannot "
+               f"check against that record is not made")
+        _SEED_FAILED = (now, why)
+        print(f"refusals unread: {why}", file=sys.stderr)
+        raise RefusalsUnread(why) from exc
+    _SEED_FAILED = None
+    _SEEDED_AT = now
+    _SEEDED.clear()
+    _SEEDED.update(got)
+
+
+def _held_still(entry) -> bool:
+    """Is this refusal still held: noted within REFUSED_FOR, or at no time said?"""
+    if not entry:
+        return False
+    try:
+        at = dt.datetime.fromisoformat(entry.get("at") or "")
+    except ValueError:
+        return True                              # (no time it was noted: held)
+    return at.tzinfo is None or dt.datetime.now(dt.timezone.utc) - at <= REFUSED_FOR
+
+
+def _note_seen(url, why) -> None:
+    """note_refused for what a response showed (NOTE_REFUSALS_SEEN above)."""
+    if NOTE_REFUSALS_SEEN:
+        note_refused(url, why)
+
+
+def _not_refused(url) -> None:
+    """Raise RefusedEarlier, before anything is sent, for a host refused this run."""
+    why = refused_host(url) if isinstance(url, str) else None
+    if why:
+        raise RefusedEarlier(url, refusal_key(url), why)
+
+
+def _forget_refusals() -> None:
+    """This process's memory of refusals, emptied (the suite's, between its
+    own checks). The run's file is left as it is."""
+    global _REFUSED_READ
+    global _SEEDED_AT, _SEED_FAILED
+    with _REFUSED_LOCK:
+        _REFUSED.clear()
+        _HOLDS.clear()
+        _REFUSED_READ = None
+        _SEEDED.clear()
+        _SEEDED_AT = None
+        _SEED_FAILED = None
+    with _HOST_TABLE:
+        _HOST_429_UNTIL.clear()
+        for p in _PROBES.values():
+            p["event"].set()
+        _PROBES.clear()
+        _HOLD_PENDING.clear()
 
 
 def _gate_key(url: str) -> str:
-    """The gate a request queues at: its host, or the service it shares."""
+    """The gate a request queues at: the service it shares, or its host as
+    the run refuses it (refusal_key).
+
+    ONE HOST, ONE GATE, WHATEVER ITS ADDRESS FORM (2026-12-25, the owner:
+    "comply with cloudflare"). The gate was the address's netloc, so a 429
+    from www.acme.com held www.acme.com only, and acme.com, http://acme.com
+    and acme.com:443 were asked at once beside it - the same target asked
+    again by another door while it had said to wait. Its pace, its 429 hold
+    and the "429 again" memory are kept by refusal_key now: the www/apex
+    twin, the port and http are one gate (and, since review round 11, a name
+    in another script and its xn-- form). A shared gate (Workday's, Jobvite's
+    feed host) is kept as it was."""
     host = urllib.parse.urlsplit(url).netloc.lower()
     name = host.rsplit("@", 1)[-1].split(":")[0]
     for rx, key in _SHARED_GATES:
         if rx.search(name):
             return key
-    return host
+    return refusal_key(url) or host
 
 
 def _host_gate(url: str) -> None:
+    # (a host refused this run is never sent anything, robots.txt included:
+    # every request, robots.py's own, queues here)
+    _not_refused(url)
     host = _gate_key(url)
     if not host:
         return
@@ -902,59 +1463,233 @@ def _host_gate(url: str) -> None:
     # 2026-11-23: GOVTECH_DOCK_HOST_PAUSE=0 returned before either was read,
     # and two feed requests went to app.jobvite.com back to back)
     pause = max(HOST_PAUSE, _GATE_PAUSES.get(host, 0.0))
-    with _HOST_TABLE:                       # only guards the dicts, never a sleep
-        if pause <= 0 and _HOST_NOT_BEFORE.get(host, 0.0) <= time.monotonic():
-            lock = None
-        else:
-            lock = _HOST_LOCKS.setdefault(host, threading.Lock())
     may = _GATE_MAY.get(host)
-    if lock is None:
-        if may is not None:
-            may(url)
-        return
-    with lock:
-        now = time.monotonic()
-        last = _HOST_LAST.get(host)
-        wait = pause - (now - last) if last is not None else 0.0
-        # A SERVER'S OWN INSTRUCTION OUTRANKS OUR INTERVAL. The first version
-        # folded a 429's Retry-After into _HOST_LAST as a stamp in the future,
-        # written outside this lock - so a same-host worker already asleep
-        # here woke, stamped "now" over it, and the backoff was gone before
-        # anybody honoured it. A separate not-before time, read here and
-        # written under the table lock, cannot be overwritten by a waker.
+    while True:
+        # (another worker's probe after a hold, answered first: no lock held)
+        _probe_wait(url, host)
+        with _HOST_TABLE:                   # only guards the dicts, never a sleep
+            probing = host in _HOLD_PENDING or host in _PROBES
+            if pause <= 0 and not probing and _HOST_NOT_BEFORE.get(host, 0.0) <= time.monotonic():
+                lock = None
+            else:
+                lock = _HOST_LOCKS.setdefault(host, threading.Lock())
+        if lock is None:
+            if may is not None:
+                may(url)
+            return
+        with lock:
+            now = time.monotonic()
+            last = _HOST_LAST.get(host)
+            wait = pause - (now - last) if last is not None else 0.0
+            # A SERVER'S OWN INSTRUCTION OUTRANKS OUR INTERVAL. The first version
+            # folded a 429's Retry-After into _HOST_LAST as a stamp in the future,
+            # written outside this lock - so a same-host worker already asleep
+            # here woke, stamped "now" over it, and the backoff was gone before
+            # anybody honoured it. A separate not-before time, read here and
+            # written under the table lock, cannot be overwritten by a waker.
+            with _HOST_TABLE:
+                hold = _HOST_NOT_BEFORE.get(host, 0.0) - now
+            wait = max(wait, hold)
+            if wait > 0:
+                time.sleep(wait)
+                # (and a host another worker saw refuse us while this one waited
+                # is not sent this request)
+                _not_refused(url)
+            # (after the wait, right before the send: a request that waited past
+            # what its caller allows is never sent)
+            if may is not None:
+                may(url)
+            # (the one probe when a hold has ended; another worker's went out
+            # while this one waited, so this one waits for its answer)
+            if not _probe_claim(host):
+                continue
+            _HOST_LAST[host] = time.monotonic()
+            return
+
+
+def _probe_claim(gate: str) -> bool:
+    """At the gate, after the wait: False where another worker's probe is out
+    unanswered (this request must wait for it: _probe_wait), or a new hold
+    began while it waited. Where the gate's hold has ended and no request has
+    gone since, this request is the probe."""
+    me = threading.get_ident()
+    with _HOST_TABLE:
+        p = _PROBES.get(gate)
+        if p is not None and not p["event"].is_set():
+            if p["thread"] != me:
+                return False
+            # (this worker's own earlier probe: it has moved on, so it was answered)
+            _PROBES.pop(gate, None)
+            p["event"].set()
+        if gate in _HOLD_PENDING:
+            if _HOST_NOT_BEFORE.get(gate, 0.0) > time.monotonic():
+                return False                     # (a hold set while this one waited: it waits that out)
+            _HOLD_PENDING.discard(gate)
+            _PROBES[gate] = {"event": threading.Event(), "status": None, "thread": me}
+    return True
+
+
+def _probe_wait(url: str, gate: str) -> None:
+    """Wait, holding no lock, for the answer to another worker's probe at this
+    gate (the comment above PROBE_WAIT); raise the refusal a 429 to it is."""
+    me = threading.get_ident()
+    while True:
         with _HOST_TABLE:
-            hold = _HOST_NOT_BEFORE.get(host, 0.0) - now
-        wait = max(wait, hold)
-        if wait > 0:
-            time.sleep(wait)
-        # (after the wait, right before the send: a request that waited past
-        # what its caller allows is never sent)
-        if may is not None:
-            may(url)
-        _HOST_LAST[host] = time.monotonic()
+            p = _PROBES.get(gate)
+            if p is None:
+                return
+            if p["thread"] == me or p["event"].is_set():
+                # (this worker's own: it has moved on, so it was answered)
+                _PROBES.pop(gate, None)
+                p["event"].set()
+                return
+        if not p["event"].wait(PROBE_WAIT):
+            with _HOST_TABLE:
+                if _PROBES.get(gate) is p:       # never heard from: the next request asks
+                    _PROBES.pop(gate, None)
+                    _HOLD_PENDING.add(gate)
+                    p["event"].set()
+            continue
+        if p.get("status") == 429:
+            _not_refused(url)
+            raise RateLimited(url, None, refusal=True)
 
 
-def _held(url: str, resp) -> float | None:
+def heard(url, status) -> None:
+    """The answer to a request sent through the gate (its status; None for no
+    answer): where it was the gate's one probe after a hold, the workers
+    waiting for it go on - or, on a 429, stop (_probe_wait). A 429 at the
+    gate from any request answers the probe as one."""
+    gate = _gate_key(url) if isinstance(url, str) and url else ""
+    if not gate:
+        return
+    me = threading.get_ident()
+    with _HOST_TABLE:
+        p = _PROBES.get(gate)
+        if p is None or p["event"].is_set() or (p["thread"] != me and status != 429):
+            return
+        p["status"] = status
+        _PROBES.pop(gate, None)
+        p["event"].set()
+
+
+def probe_pending(url) -> bool:
+    """Is the one probe after a 429 hold still to be answered at `url`'s gate
+    - due to go out (the hold has been set and no request has gone since:
+    _HOLD_PENDING), or out and unanswered (_PROBES)? A browser cannot queue
+    at the gate, so it asks this and opens nothing while it is True: the
+    probe belongs to the gate (render_fetch.may_ask). The job's file's holds
+    are taken in first."""
+    if not isinstance(url, str) or not url:
+        return False
+    with _REFUSED_LOCK:
+        _refused_read()
+    gate = _gate_key(url)
+    with _HOST_TABLE:
+        p = _PROBES.get(gate)
+        return gate in _HOLD_PENDING or (p is not None and not p["event"].is_set())
+
+
+def hold_remaining(url) -> float:
+    """Seconds left of the 429 hold on `url`'s gate (0.0 for none): what a
+    browser reads, as it cannot queue at the gate (render_fetch.may_ask). The
+    job's file's holds are taken in first."""
+    if not isinstance(url, str) or not url:
+        return 0.0
+    with _REFUSED_LOCK:
+        _refused_read()
+    gate = _gate_key(url)
+    with _HOST_TABLE:
+        return max(0.0, _HOST_NOT_BEFORE.get(gate, 0.0) - time.monotonic())
+
+
+def _held(url: str, resp, *, what: str = "") -> float | None:
     """A 429 is an instruction: recorded where the gate reads it, and as the
-    gate's last 429 (_LAST_429). The Retry-After in seconds, where it named
-    one. robots.py records a robots.txt 429 here too (review of 2026-11-28:
-    filed as "no robots.txt", it held nothing and the requests it governed
-    went out half a second later)."""
-    wait = _retry_after((getattr(resp, "headers", None) or {}).get("Retry-After"))
+    gate's last 429 (_LAST_429), and in the job's file of refusals (_HOLDS).
+    The Retry-After in seconds, where it named one. robots.py records a
+    robots.txt 429 here too (review of 2026-11-28: filed as "no robots.txt",
+    it held nothing and the requests it governed went out half a second
+    later).
+
+    A 429 THAT PERSISTS IS A REFUSAL (2026-12-25, the owner: "comply with
+    cloudflare"). The host is refused for the run (note_refused) when this
+    429 came after the hold the last one set had ended - asked again once
+    the server's wait was honoured, and still "too many" - or when its
+    Retry-After is longer than HOLD_MAX, which the gate does not wait out
+    and a caller must not ask early.
+
+    `what`: the words a refusal noted here starts with, where the 429
+    answered something the words must name - robots.py's "robots.txt
+    answered " (the ledger then says 'robots.txt answered 429')."""
+    return _hold(url, _retry_after((getattr(resp, "headers", None) or {}).get("Retry-After")), what)
+
+
+def hold_429(url, retry_after_seconds) -> float | None:
+    """A 429 seen by a caller that holds no requests response - a browser's
+    request, the page reader's - recorded exactly as _held records one: the
+    host's gate held (at most HOLD_MAX), the job's file told, and the host
+    refused for the run where the 429 came again after its hold or asked for
+    longer than HOLD_MAX (ats.refused_host says so afterwards).
+    `retry_after_seconds`: the wait the server named, in seconds, or None
+    where it named none (RATE_LIMIT_PAUSE is held then). Returns it, as
+    _held returns the Retry-After (2026-12-25, "comply with cloudflare")."""
+    try:
+        wait = None if retry_after_seconds is None else max(0.0, float(retry_after_seconds))
+    except (TypeError, ValueError):
+        wait = None
+    if wait is not None and wait != wait:          # (NaN names no wait)
+        wait = None
+    return _hold(url, wait)
+
+
+def _hold(url, wait: float | None, what: str = "") -> float | None:
+    """_held and hold_429's one body: `wait` is the Retry-After in seconds;
+    `what` starts the words of a refusal noted here (_held)."""
     hold = wait or RATE_LIMIT_PAUSE
     host = _gate_key(url)
+    key = refusal_key(url)
+    with _REFUSED_LOCK:
+        # (a hold an earlier step of the job set counts here: its end is this
+        # 429's "again" line too)
+        _refused_read()
     with _HOST_TABLE:
-        _LAST_429[host] = (time.monotonic(), dt.datetime.now().astimezone())
+        now = time.monotonic()
+        _LAST_429[host] = (now, dt.datetime.now().astimezone())
         if hold:
             _HOST_LOCKS.setdefault(host, threading.Lock())
             _HOST_NOT_BEFORE[host] = max(_HOST_NOT_BEFORE.get(host, 0.0),
-                                         time.monotonic() + min(hold, 300))
+                                         now + min(hold, HOLD_MAX))
+            _HOLD_PENDING.add(host)              # (one probe when it ends: _PROBES)
+        p = _PROBES.pop(host, None)              # (a probe out at this gate: answered, a 429)
+        if p is not None:
+            p["status"] = 429
+            p["event"].set()
+        until = _HOST_429_UNTIL.get(key)
+        again = until is not None and now >= until
+        ends = max(until or 0.0, now + min(hold or 0.0, HOLD_MAX))
+        _HOST_429_UNTIL[key] = ends
+        ends_at = time.time() + (ends - now)
+    if key and _refused_path():
+        with _REFUSED_LOCK:
+            have = _HOLDS.get(key)
+            if have is None or ends_at > float(have.get("until") or 0.0) or have.get("gate") != host:
+                _HOLDS[key] = {"until": round(ends_at, 3), "gate": host,
+                               "why": "HTTP 429" + (f", Retry-After {wait:g}s" if wait is not None else "")}
+                _refused_write()
+    if wait is not None and wait > HOLD_MAX:
+        _note_seen(url, f"{what}HTTP 429 asking us to wait {wait:g}s, longer than the {HOLD_MAX:g}s "
+                        f"this crawler holds a host")
+    elif again:
+        _note_seen(url, f"{what}HTTP 429 again after its hold was honoured")
     return wait
 
 
 def _back_off(url: str, resp) -> None:
-    """A 429 is an instruction. Record it where the gate will read it."""
-    raise RateLimited(url, _held(url, resp))
+    """A 429 is an instruction. Record it where the gate will read it.
+    RateLimited.too_long where its Retry-After is past HOLD_MAX; a refusal
+    (.refusal) where the host is now refused for the run."""
+    wait = _held(url, resp)
+    raise RateLimited(url, wait, refusal=refused_host(url) is not None)
 
 
 def _retry_after(raw: str | None) -> float | None:
@@ -1001,6 +1736,37 @@ def ask_robots(url: str) -> None:
     raise RobotsRefused(v.why, v.kind, v.error)
 
 
+# EVERY REQUEST ASKS robots.txt, A JSON FEED'S AND A POST'S INCLUDED (owner,
+# 2026-12-25: "comply with cloudflare"). Cloudflare's verified-bot review
+# found the boards' JSON feeds sent with no robots.txt asked -
+# api.smartrecruiters.com says "Disallow: /" to every crawler, and its list
+# and records went out every night - because _get, _post_json and the
+# single-hop helpers trusted their callers to have asked. Now each asks
+# itself (_asked) unless follow() asked that very address the moment
+# before it called it, so a hop is asked once, never twice and never not
+# at all; and _get follows a redirect only through follow(), every hop
+# asked, where it used to let the library follow one to any host unasked.
+_ASKED_HOP: contextvars.ContextVar = contextvars.ContextVar("ats_asked_hop", default=None)
+
+
+def _asked(url: str) -> str:
+    """`url` as it will be sent, once robots.txt has let this crawler read
+    it: the rules follow() asks of every hop (the path a browser reads,
+    a plain address, never TriNet's career page, robots.txt), asked here
+    for a request sent alone. Raises as follow() does - RobotsRefused for
+    a robots.txt that says no, an AtsError "network error" for one that did
+    not answer - so a board files the refusal as robots.txt's, not as the
+    network's. Asks nothing again of the address follow() is sending."""
+    if isinstance(url, str) and _ASKED_HOP.get() == url:
+        return url
+    url = _browser_path(url)
+    plain_address(url)
+    trinethire_not_career(url)
+    _not_refused(url)                     # (a host refused this run: nothing is sent)
+    ask_robots(url)
+    return url
+
+
 def follow(url: str, one, *, hops: int = MAX_HOPS, may=None):
     """Fetch `url`, following redirects HERE so every hop asks robots.txt.
 
@@ -1025,8 +1791,17 @@ def follow(url: str, one, *, hops: int = MAX_HOPS, may=None):
         trinethire_not_career(url)
         if may is not None:
             may(url)
+        # a host refused this run is asked nothing, at any hop: not its
+        # robots.txt, not the page (note_refused)
+        _not_refused(url)
         ask_robots(url)
-        resp = one(url)
+        # (the hop is asked: a request helper sent for exactly this address
+        # does not ask again - _asked)
+        token = _ASKED_HOP.set(url)
+        try:
+            resp = one(url)
+        finally:
+            _ASKED_HOP.reset(token)
         # (a stand-in response with no status is not a redirect either)
         loc = (getattr(resp, "headers", None) or {}).get("Location") \
             if getattr(resp, "status_code", 200) in REDIRECTS else None
@@ -1147,33 +1922,269 @@ def plain_address(u: str) -> None:
                        f"{sent!r} when sent")
 
 
+# A CHALLENGE IS NEVER CONTENT, AND A REFUSAL IS NOTED WHERE IT ARRIVES
+# (2026-12-25, the owner: "comply with cloudflare"). Every request ats sends
+# - _one, _get, _post_json, _wd_send, _ph_send - hands its answer here before
+# anybody reads it, and so do the other doors' own senders (discover_ats.get,
+# find_site_boards._request, bot_auth's one signed GET). A challenge
+# (robots.challenge: a cf-mitigated header at any status, AWS WAF's header,
+# SiteGround's 202 sgcaptcha, a known challenge page) raises Challenged, a
+# refusal, and the host is refused for the run; a 401 or a 403 refuses the
+# host for the run and is left to the reader to raise in its own words (the
+# readers' "HTTP 403 for ...").
+# THE FIRST BYTES OF EVERY ANSWER, STREAMED OR NOT (2026-12-26, "comply with
+# cloudflare"). Only a body already in memory was looked at here, and a
+# streamed 202's first bytes, so a challenge page served at 200 to a streamed
+# reader - every vendor feed read in chunks, Workday's and Phenom's, the
+# sitemap, logo and board readers, the discovery probe, and the walk before a
+# browser (resolve) - was read as the site's own page, and a browser was then
+# opened on it. Now the first CHALLENGE_SNIFF bytes of a streamed answer are
+# read here (_peeked), looked at, and HANDED ON: its reader is served those
+# bytes first and then the rest of the stream, the whole body as it was sent,
+# never cut (_HandedOn). An answer already in memory - a body read whole, a
+# redirect requests has already read - is looked at where it lies. (A
+# stand-in a check builds with no stream behind it is read as before.)
+CHALLENGE_SNIFF = 65536
+
+
+def _stream_of(resp):
+    """The urllib3 stream a requests answer is still arriving on, or None:
+    a body already in memory, or a check's stand-in with none behind it."""
+    if getattr(resp, "_content", None) is not False or getattr(resp, "_content_consumed", True):
+        return None
+    raw = getattr(resp, "raw", None)
+    try:
+        import urllib3.response
+    except ImportError:                            # pragma: no cover - requests brings it
+        return None
+    return raw if isinstance(raw, urllib3.response.HTTPResponse) else None
+
+
+class _HandedOn:
+    """A streamed answer whose first bytes _peeked has read: read1, read and
+    stream serve those bytes first and then the rest of the stream, all of it
+    through the one call _peeked read with (urllib3 reads a chunked body two
+    ways - read1 through http.client, stream through its own parser - and a
+    body read partly one way and partly the other comes out torn). Every byte
+    is served decoded, as requests' iter_content and _answer_chunks read an
+    answer (nothing here reads one undecoded). A read error _peeked met is
+    raised where the reader reaches it. Everything else - close,
+    release_conn, the connection a clock hangs up on - is the stream's own."""
+
+    def __init__(self, raw, head: bytes, err, take, began: float):
+        self._raw, self._buf, self._err, self._take = raw, bytearray(head), err, take
+        self._began = began                        # (when its first byte was asked for: _answer_began)
+
+    def __getattr__(self, name):
+        if name in ("_raw", "_buf", "_err", "_take", "_began"):     # (not yet set: no recursion)
+            raise AttributeError(name)
+        return getattr(self._raw, name)
+
+    def read1(self, amt=None, decode_content=None) -> bytes:
+        if amt == 0:
+            return b""
+        if not self._buf:
+            if self._err is not None:
+                err, self._err = self._err, None
+                raise err
+            chunk = self._take(amt if amt and amt > 0 else 16384)
+            if not chunk:
+                return b""
+            self._buf += chunk
+        n = len(self._buf) if amt is None or amt < 0 else amt
+        out = bytes(self._buf[:n])
+        del self._buf[:n]
+        return out
+
+    def read(self, amt=None, decode_content=None, cache_content=False) -> bytes:
+        """As urllib3's read: `amt` bytes, fewer only at the end (all of it
+        for None)."""
+        out = bytearray()
+        while amt is None or amt < 0 or len(out) < amt:
+            chunk = self.read1(16384 if amt is None or amt < 0 else amt - len(out))
+            if not chunk:
+                break
+            out += chunk
+        return bytes(out)
+
+    def stream(self, amt=2 ** 16, decode_content=None):
+        """As urllib3's stream: read(amt) until the body ends."""
+        if amt == 0:
+            return
+        while True:
+            chunk = self.read(amt)
+            if not chunk:
+                return
+            yield chunk
+
+
+def _peeked(resp, raw) -> str:
+    """The first CHALLENGE_SNIFF bytes of an answer still arriving on `raw`
+    (its urllib3 stream), as text, read here and handed on (_HandedOn: the
+    answer's reader gets them first, then the rest). Read decoded, as every
+    reader reads, one receive at a time under the answer clock
+    (ANSWER_SECONDS): a host that drips is looked at for what it has sent by
+    then, and its reader goes on as it would have. A torn stream is no
+    challenge seen: what came is looked at, and the reader meets the error
+    where it would have met it."""
+    read1 = getattr(raw, "read1", None)
+    if callable(read1):
+        def take(n):
+            return read1(n, decode_content=True)
+    else:                                          # (a urllib3 with no read1: one stream, read one way)
+        chunks = raw.stream(16384, decode_content=True)
+
+        def take(n):
+            return next(chunks, b"")
+    head, err = bytearray(), None
+    began = time.monotonic()
+    clock = began + ANSWER_SECONDS
+    try:
+        while len(head) < CHALLENGE_SNIFF and time.monotonic() < clock:
+            chunk = take(min(16384, CHALLENGE_SNIFF - len(head)))
+            if not chunk:
+                break
+            head += chunk
+    except Exception as exc:                       # noqa: BLE001 - kept for the reader
+        err = exc
+    resp.raw = _HandedOn(raw, bytes(head), err, take, began)
+    return bytes(head[:CHALLENGE_SNIFF]).decode("utf-8", errors="replace")
+
+
+def _first_bytes(resp) -> str:
+    """The first CHALLENGE_SNIFF bytes of an answer that was not read whole,
+    as text: what is already in memory (a redirect requests has read, a
+    check's stand-in), else the stream's own first bytes, handed on
+    (_peeked). A stand-in with no stream behind it is read as before: a 202's
+    first bytes alone (_sniffed)."""
+    content = getattr(resp, "_content", None)
+    if getattr(resp, "_content_consumed", False) and isinstance(content, (bytes, bytearray)):
+        return bytes(content[:CHALLENGE_SNIFF]).decode("utf-8", errors="replace")
+    raw = _stream_of(resp)
+    if raw is not None:
+        return _peeked(resp, raw)
+    if getattr(resp, "status_code", None) == 202:
+        return _sniffed(resp)
+    return ""
+
+
+def _answer_began(resp) -> float:
+    """When a streamed answer's body began to be read, for its reader's answer
+    clock (ANSWER_SECONDS): where _answer_refuses looked at its first bytes
+    (_peeked), when that look began, so the look is inside the one clock and a
+    host that drips holds a reader ANSWER_SECONDS in all, not twice; else now."""
+    began = getattr(getattr(resp, "raw", None), "_began", None) \
+        if isinstance(getattr(resp, "raw", None), _HandedOn) else None
+    return began if isinstance(began, float) else time.monotonic()
+
+
+def _sniffed(resp) -> str:
+    """The first CHALLENGE_SNIFF bytes of a streamed answer, as text, kept
+    on the response as its whole body (a 202 is never content: no reader
+    reads one as a page). For a stand-in with no urllib3 stream behind it
+    (_first_bytes); a real stream is peeked at and handed on whole."""
+    raw = bytearray()
+    try:
+        for chunk in resp.iter_content(chunk_size=16384):
+            raw += chunk
+            if len(raw) >= CHALLENGE_SNIFF:
+                break
+    except Exception:                              # noqa: BLE001 - a torn 202 is no challenge seen
+        pass
+    with contextlib.suppress(AttributeError, TypeError):
+        resp._content, resp._content_consumed = bytes(raw), True
+    return bytes(raw[:CHALLENGE_SNIFF]).decode("utf-8", errors="replace")
+
+
+def _answer_refuses(url: str, resp, *, read: bool) -> None:
+    """Raise Challenged for an answer that is a challenge; note the host
+    refused for a 401 or a 403. `read`: the body is in memory to look at;
+    otherwise, unless its headers already say so, its first CHALLENGE_SNIFF
+    bytes are read and handed on to its reader (_first_bytes)."""
+    status = getattr(resp, "status_code", None)
+    heard(url, status)                    # (the gate's probe after a hold, answered)
+    headers = getattr(resp, "headers", None) or {}
+    body = ""
+    if read:
+        try:
+            body = bytes(resp.content or b"")[:CHALLENGE_SNIFF].decode("utf-8", errors="replace")
+        except Exception:                          # noqa: BLE001 - no body is no challenge page
+            body = ""
+    elif not robots.challenge(status, headers, ""):
+        body = _first_bytes(resp)
+    said = robots.challenge(status, headers, body)
+    if said:
+        _note_seen(url, f"HTTP {status}: a challenge ({said})")
+        with contextlib.suppress(Exception):
+            resp.close()
+        raise Challenged(url, status, said)
+    if status in (401, 403):
+        _note_seen(url, f"HTTP {status}")
+
+
 def _one(url: str, **kw):
-    """One request, no redirects followed, paced and named like _get."""
+    """One request, no redirects followed, paced and named like _get, and
+    asked of robots.txt (_asked: by follow, or here). A challenge raises
+    (_answer_refuses); a 401/403 refuses the host for the run."""
+    url = _asked(url)
     _host_gate(url)
     try:
-        return requests.get(url, headers=UA, timeout=TIMEOUT,
+        resp = requests.get(url, headers=UA, timeout=TIMEOUT,
                             allow_redirects=False, **kw)
     except requests.RequestException as exc:
+        heard(url, None)                  # (no answer: the gate's probe, if this was it)
         raise AtsError(f"network error: {exc}") from exc
+    _answer_refuses(url, resp, read=not kw.get("stream"))
+    return resp
 
 
 def resolve(url: str, *, may=None) -> str:
-    """Where `url` lands, every hop asked first, no body read. For a browser
-    that is about to open it: it follows redirects without asking anybody.
+    """Where `url` lands, every hop asked first, and of the answer it lands on
+    only the first CHALLENGE_SNIFF bytes read, to see it is no challenge. For
+    a browser that is about to open it: it follows redirects without asking
+    anybody.
 
     `may(u)`: a caller's own rule for every hop, asked before anything is
     sent to it (follow). The page reader's is "still on the company's own
-    site"."""
+    site".
+
+    A REFUSAL IS NOT AN ADDRESS (2026-12-25, "comply with cloudflare"):
+    where the walk ends in a 401, a 403 or a challenge - at any status, a
+    challenge page served as a 200 too, read off the answer's first
+    CHALLENGE_SNIFF bytes (_answer_refuses, since 2026-12-26) - the site has
+    said no, and a browser opened on it would be asking again by another
+    door. It raises a refusal (.refusal) and the host is refused for the run,
+    so no browser opens.
+
+    A FIRST 429 IS A HOLD, NOT A REFUSAL (2026-12-26, "comply with
+    cloudflare"), here as everywhere else (R2: a 429 that comes again after
+    its wait). It is held at the host's gate (_held: its Retry-After honoured,
+    up to HOLD_MAX, the job's file told) and RateLimited is raised, so no
+    browser opens on it now and the page is not drawn this time - unread,
+    never a zero; the host is not refused for it. A 429 that comes again once
+    its hold has passed, or asks for longer than HOLD_MAX, refuses the host
+    for the run as anywhere else (_held), and the RateLimited is a refusal
+    (.refusal). (It was noted refused on its first answer here.)"""
     resp = follow(url, lambda u: _one(u, stream=True), may=may)
-    resp.close()
-    return str(resp.url or url)
+    status = getattr(resp, "status_code", None)
+    where = str(getattr(resp, "url", None) or url)
+    try:
+        if status == 429:
+            _back_off(where, resp)        # (held; raises RateLimited, a refusal only where _held refused)
+        if status in (401, 403):
+            _note_seen(where, f"HTTP {status} before a browser was to open it")
+            raise AtsError(f"HTTP {status} for {where}: the site refused our crawler, so no browser "
+                           f"opens it and it is left alone for the run", refusal=True)
+    finally:
+        resp.close()
+    return where
 
 
 def _page(url: str, *, same_host: bool = False, may=None, **kw):
     """_get for a PAGE, which asks the site's robots.txt first, at every
     redirect hop (owner's ruling, 2026-10-09; scripts/robots.py). The boards'
-    JSON feeds go through _get directly: they are interfaces published for
-    programs.
+    JSON feeds are asked the same way since 2026-12-25 ("comply with
+    cloudflare"): _get itself asks robots.txt of every request and every hop.
 
     `same_host`: and never leave the host that was asked. A board's own
     address that redirects somewhere else is not the board - a dead Jobvite
@@ -1194,8 +2205,15 @@ def _page(url: str, *, same_host: bool = False, may=None, **kw):
 
 
 def _get(url: str, *, fresh: bool = False, **kw):
-    """`fresh`: ask without the cache's validators, for an answer whose headers
+    """One GET, robots.txt asked first (_asked), and its redirects followed
+    only through follow(), which asks robots.txt at every hop; with
+    allow_redirects=False the one request alone, a redirect handed back.
+
+    `fresh`: ask without the cache's validators, for an answer whose headers
     are wanted and which the cache replayed without them."""
+    if kw.pop("allow_redirects", True) is not False:
+        return follow(url, lambda u: _get(u, fresh=fresh, allow_redirects=False, **kw))
+    url = _asked(url)
     _host_gate(url)
     headers = dict(UA)
     meta = _cache_read(url) if HTTP_CACHE and not fresh else None
@@ -1205,9 +2223,13 @@ def _get(url: str, *, fresh: bool = False, **kw):
         if meta.get("last_modified"):
             headers["If-Modified-Since"] = meta["last_modified"]
     try:
-        resp = requests.get(url, headers=headers, timeout=TIMEOUT, **kw)
+        resp = requests.get(url, headers=headers, timeout=TIMEOUT, allow_redirects=False, **kw)
     except requests.RequestException as exc:
+        heard(url, None)                  # (no answer: the gate's probe, if this was it)
         raise AtsError(f"network error: {exc}") from exc
+    # (a challenge, at any status, is never read as the answer; a 401/403
+    # refuses the host for the run - _answer_refuses)
+    _answer_refuses(url, resp, read=not kw.get("stream"))
     if resp.status_code == 304:
         body = _cache_body(url)
         if body is not None:
@@ -1218,15 +2240,22 @@ def _get(url: str, *, fresh: bool = False, **kw):
         # is our bookkeeping failing, not the site refusing, so ask again
         # plainly rather than reporting a board we cannot read - and ask
         # through the gate, because it is a second request at the same host.
+        # (The same address, robots.txt already asked of it; no redirect
+        # followed.)
         _host_gate(url)
-        resp = requests.get(url, headers=UA, timeout=TIMEOUT, **kw)
+        try:
+            resp = requests.get(url, headers=UA, timeout=TIMEOUT, allow_redirects=False, **kw)
+        except requests.RequestException as exc:
+            heard(url, None)                  # (no answer: the gate's probe, if this was it)
+            raise AtsError(f"network error: {exc}") from exc
+        _answer_refuses(url, resp, read=not kw.get("stream"))
     if resp.status_code == 429:
         # HONOUR IT, not just report it. Per host, so one rude server does
         # not slow down 1,139 innocent ones.
         _back_off(url, resp)
-    # a redirect, handed back to follow() when the caller asked to see them
-    if (kw.get("allow_redirects") is False and resp.status_code in REDIRECTS
-            and resp.headers.get("Location")):
+    # a redirect, handed back: to follow(), which asks the next hop, or to a
+    # caller that asked to see it
+    if resp.status_code in REDIRECTS and (getattr(resp, "headers", None) or {}).get("Location"):
         return resp
     if resp.status_code != 200:
         raise AtsError(f"HTTP {resp.status_code} for {url}")
@@ -1272,14 +2301,23 @@ def _fix_encoding(resp) -> None:
 
 
 def _post_json(url: str, body: dict | list) -> dict | list:
+    """One POST of `body` as JSON, robots.txt asked first (_asked; owner,
+    2026-12-25: "comply with cloudflare"), and NO REDIRECT FOLLOWED: the
+    library would follow a 3xx to wherever it pointed, unasked, so a
+    redirect is the answer, and an error (Workday's list and count, Gem's)."""
+    url = _asked(url)
     _host_gate(url)
     try:
         resp = requests.post(url, json=body, headers={**UA, "Content-Type": "application/json"},
-                             timeout=TIMEOUT)
+                             timeout=TIMEOUT, allow_redirects=False)
     except requests.RequestException as exc:
+        heard(url, None)                  # (no answer: the gate's probe, if this was it)
         raise AtsError(f"network error: {exc}") from exc
+    _answer_refuses(url, resp, read=True)    # (a challenge is never parsed as JSON)
     if resp.status_code == 429:
         _back_off(url, resp)             # Workday pages ten deep; it will say so
+    if resp.status_code in REDIRECTS:
+        raise AtsError(f"HTTP {resp.status_code} for {url} (a redirect, not followed)")
     if resp.status_code != 200:
         raise AtsError(f"HTTP {resp.status_code} for {url}")
     try:
@@ -1445,6 +2483,27 @@ def _schema_posting(url: str) -> tuple[str, dict | None]:
     return "", None
 
 
+def refused_us(exc: BaseException) -> bool:
+    """Did a site turn this crawler away: a 401, a 403, a 429 (asked to slow
+    down, and its Retry-After honoured at the gate), or a Cloudflare
+    challenge? A target that did is left alone for the run - no other door,
+    machine or network is tried for it (owner, 2026-12-25: "comply with
+    cloudflare"; the Rippling reader stops at one). A robots.txt refusal is
+    its own kind (RobotsRefused): nothing was sent - except robots.txt
+    itself refusing us (kind 'refused': a 403 or a challenge answered for
+    it, or a 429 again after its wait - a robots.txt 401 is no rules and a
+    first 429 is held, 2026-12-25, "yes keep ashby"), which is the site
+    turning us away. A host refused earlier this run, or any error said to
+    be a refusal (.refusal), is one too."""
+    if isinstance(exc, RobotsRefused):
+        return getattr(exc, "kind", "") == "refused"
+    return isinstance(exc, RateLimited) or (
+        isinstance(exc, AtsError) and (
+            exc.refusal
+            or bool(re.match(r"HTTP (?:401|403|429)\b", str(exc)))
+            or "Cloudflare challenge" in str(exc)))
+
+
 def _details(rows: list[dict], read) -> list[dict]:
     """Fill jd/comp from one request per posting. Only ever called behind
     FETCH_DETAILS.
@@ -1454,13 +2513,21 @@ def _details(rows: list[dict], read) -> list[dict]:
     swallowed, because the row already holds its title, location and url, and
     those are the product - a description that would not load must never take
     the job listing down with it.
+
+    A REFUSAL ENDS IT (2026-12-25, the owner: "comply with cloudflare"). A
+    site that turned us away on one posting - a 401/403, a challenge, a 429
+    (refused_us), robots.txt, a host refused earlier this run (.refusal) -
+    is asked nothing more: the rest of the rows keep their title and no ad,
+    as any detail that would not load.
     """
     for i, row in enumerate(rows):
         if i:
             time.sleep(DETAIL_PAUSE)
         try:
             jd, comp = read(row)
-        except Exception:                 # noqa: BLE001 - see docstring
+        except Exception as exc:          # noqa: BLE001 - see docstring
+            if refused_us(exc) or getattr(exc, "refusal", False) is True:
+                break
             continue
         if jd:
             row["jd"] = jd
@@ -2302,12 +3369,16 @@ def _wd_send(url: str, body: dict):
     """One POST of `body`, as JSON, to a Workday host: paced at the host gate
     and named as _one names a request, no redirect followed, the answer left
     to be read as a stream (_wd_take)."""
+    url = _asked(url)                     # (follow asked it: asked once)
     _host_gate(url)
     try:
-        return requests.post(url, json=body, headers={**UA, "Content-Type": "application/json"},
+        resp = requests.post(url, json=body, headers={**UA, "Content-Type": "application/json"},
                              timeout=TIMEOUT, allow_redirects=False, stream=True)
     except requests.RequestException as exc:
+        heard(url, None)                  # (no answer: the gate's probe, if this was it)
         raise AtsError(f"network error: {exc}") from exc
+    _answer_refuses(url, resp, read=False)   # (a challenge raises; a 401/403 refuses the host)
+    return resp
 
 
 def _wd_take(url: str, one) -> dict:
@@ -2683,7 +3754,7 @@ def _ora_take(url: str, cap: int) -> tuple[bytes, str, str | None]:
         if status != 200:
             raise AtsError(f"HTTP {status} for {url}")
         raw = bytearray()
-        quit_at = time.monotonic() + ANSWER_SECONDS
+        quit_at = _answer_began(resp) + ANSWER_SECONDS      # (the look at its first bytes inside it)
         try:
             for chunk in _answer_chunks(resp):
                 raw += chunk
@@ -2980,72 +4051,56 @@ def _page_text(url: str) -> str:
 _NEXT_DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
 
 
-RIPPLING_API = "https://api.rippling.com/platform/api/ats/v1/board/{slug}/jobs"
+RIPPLING_HOST = "ats.rippling.com"
 RIPPLING_BOARD = "https://ats.rippling.com/{slug}/jobs"
+# THE BOARD API IS NOT ASKED (owner, 2026-12-25: "comply with cloudflare").
+# From 2026-12-19 to 12-25 the list and each ad were read from
+# api.rippling.com/platform/api/ats/v1/board/<slug>/jobs because the board page
+# answered a Cloudflare challenge: a refused target read by another door,
+# which Cloudflare's verified-bot review asks us never to do. The name stays,
+# naming the board page, for scripts that count the host Rippling requests go
+# to (read_descriptions.ASKED_HOST); nothing is sent to the API.
+# DEPRECATED (2026-12-25, "comply with cloudflare"): an alias of
+# RIPPLING_BOARD kept only while read_descriptions imports it; use
+# RIPPLING_BOARD (or RIPPLING_HOST), and take this out once nothing reads it.
+RIPPLING_API = RIPPLING_BOARD
 
 
 def fetch_rippling(slug: str) -> list[dict]:
-    """A Rippling board, read from the JSON its own board page reads.
+    """A Rippling board, read from its own public page on ats.rippling.com.
 
-    THE PAGE REFUSES US, THE API DOES NOT (2026-12-19). From the 2026-12-18
-    refresh on, ats.rippling.com/<slug>/jobs answers this crawler - named
-    honestly, robots.txt asked - with a Cloudflare challenge (HTTP 403,
-    cf-mitigated: challenge) on 40 of 42 boards, from GitHub and from a Mac
-    alike: a bot check, not a rate limit. The list that page renders is
-    api.rippling.com/platform/api/ats/v1/board/<slug>/jobs, which answers the
-    same crawler with its JSON (and has no robots.txt: no rules). So the list
-    is read there. A challenge or a 403 from the API is a refusal like the
-    page's: the board is unreadable tonight, and nothing here tries around it.
-    A 404 from the API (a board it does not expose) falls back to the page,
-    once. If the page does not serve the board either - since 2026-12-18 it
-    meets the challenge - the night's record is the API's 404, the page's
-    answer after it: an unknown slug answers that 404 (measured 2026-12-19),
-    so a dead or renamed board reads as gone, not hidden among the refused
-    (blind review, 2026-12-19).
+    THE PAGE, AND ONLY THE PAGE (owner, 2026-12-25: "comply with
+    cloudflare"). Rippling boards are server-rendered; job titles appear in
+    the page's embedded JSON, and are cut out of it, with the page text kept
+    where none is found. The page is asked as every page is: robots.txt at
+    every hop, the host gate's pacing, never off ats.rippling.com. Since the
+    2026-12-18 refresh it has answered this crawler with a Cloudflare
+    challenge (HTTP 403, cf-mitigated: challenge) on 40 of 42 boards. That is
+    the site refusing us, and the board is left UNREAD for the night - its
+    reason says so (_rippling_read) - never zero roles, and no other door
+    (the board API, a browser, another machine) is tried for it. The API
+    read of 2026-12-19 is undone.
 
-    THE ROW'S IDENTITY IS THE OLD PATH'S, ON PURPOSE. Posting ids are hashed
+    THE ROW'S IDENTITY IS THE BOARD'S, ON PURPOSE. Posting ids are hashed
     from url + location (build_board.posting_id), and every Rippling row has
     always carried the BOARD's url with no location. Promoting the posting's
-    own url, or the place the API now states, would re-key every Rippling role
-    and break every saved role and shared link pointing at one. Changing that
-    is the owner's call, not a side effect of changing where the list is read.
-    So the row is {title, "", board url}; the posting's own record rides as a
-    private key, for the description (FETCH_DETAILS).
-
-    ONE ROW A POSTING. The API lists a posting once per place it is offered
-    in, under one uuid; those are one requisition, kept once (its rows would
-    have shared an id anyway, url and location being the board's).
+    own url would re-key every Rippling role and break every saved role and
+    shared link pointing at one. Changing that is the owner's call. So the
+    row is {title, "", board url}; the posting's own page rides as a private
+    key, for the description (FETCH_DETAILS).
     """
-    board = RIPPLING_BOARD.format(slug=slug)
-    api = RIPPLING_API.format(slug=slug)
-    try:
-        resp = _page(api, same_host=True)
-    except AtsError as exc:
-        if str(exc) != f"HTTP 404 for {api}":
-            raise                    # a refusal, a 429, a network error: as it is
-        try:
-            return _rippling_page(slug)
-        except AtsError as page:
-            raise AtsError(f"HTTP 404 for {api} (the board API does not know the board; "
-                           f"its hosted page then answered: {str(page)[:160]})") from page
-    _rippling_not_challenged(resp, api)
-    items = _json(resp)
-    if not isinstance(items, list):
-        raise AtsError(f"{api} answered {type(items).__name__}, not the board's list")
-    out: list[dict] = []
-    seen: set = set()
-    for item in items:
-        if not isinstance(item, dict):
-            continue
-        name, uuid = item.get("name"), item.get("uuid")
-        if not isinstance(name, str) or not name.strip():
-            continue
-        if isinstance(uuid, str) and uuid:
-            if uuid in seen:
-                continue             # the same posting in another place
-            seen.add(uuid)
-        out.append({"title": name, "location": "", "url": board,
-                    "_detail_url": _rippling_detail_api(slug, uuid)})
+    url = RIPPLING_BOARD.format(slug=slug)
+    resp = _rippling_read(url)
+    titles = re.findall(r'"name"\s*:\s*"([^"]{4,90})"\s*,\s*"[^"]*url', resp.text)
+    if not titles:
+        return [{"title": "", "location": "", "url": url, "_pagetext": _strip(resp.text)}]
+    # The same __NEXT_DATA__ block those titles were cut out of also holds each
+    # posting's own url, which is where a Rippling description lives (the
+    # row's url stays the board's, see above).
+    detail = _rippling_urls(resp.text)
+    out = [{"title": t, "location": "", "url": url,
+            "_detail_url": _rippling_posting(slug, detail.get(plain(t), ""))}
+           for t in titles]
     if FETCH_DETAILS:
         _rippling_details(out)
     return out
@@ -3054,19 +4109,15 @@ def fetch_rippling(slug: str) -> list[dict]:
 def _rippling_refused(exc: BaseException) -> bool:
     """Did a request to Rippling answer a refusal: a challenge, robots.txt,
     a 401/403, or a 429 (slow down)? Any of those ends the night's asking."""
-    return isinstance(exc, RobotsRefused) or (
-        isinstance(exc, AtsError) and (
-            bool(re.match(r"HTTP (?:401|403|429)\b", str(exc)))
-            or "Cloudflare challenge" in str(exc)))
+    return isinstance(exc, RobotsRefused) or refused_us(exc)
 
 
 def _rippling_details(rows: list[dict]) -> None:
-    """Each posting's record, through _details, ONE AT A TIME so a refusal
-    stops the rest: after a challenge, a 403 or a 429 on one record nothing
-    more is sent to the host that refused (blind review, 2026-12-19: every
-    remaining posting was asked anyway). The rows already read keep what
-    they got; the rest keep their title and no ad, as any detail that would
-    not load."""
+    """Each posting's page, through _details, ONE AT A TIME so a refusal
+    stops the rest: after a challenge, robots.txt, a 403 or a 429 on one
+    posting nothing more is sent to the host that refused (blind review,
+    2026-12-19). The rows already read keep what they got; the rest keep
+    their title and no ad, as any detail that would not load."""
     refused: list = []
 
     def read(r):
@@ -3087,76 +4138,121 @@ def _rippling_details(rows: list[dict]) -> None:
 _RIPPLING_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
 
 
-def _rippling_detail_api(slug: str, uuid) -> str:
-    """The API's record of one posting, or "" for an id that is not one."""
+def _rippling_posting(slug: str, url) -> str:
+    """A posting's own page as the board's payload names it, or "" for an
+    address that is not one of this board's postings on ats.rippling.com
+    (its last part a posting's uuid): nothing else is ever asked for it."""
+    if not isinstance(url, str):
+        return ""
+    uuid = url.rstrip("/").rsplit("/", 1)[-1]
+    return _rippling_page_of(slug, uuid)
+
+
+def _rippling_page_of(slug: str, uuid) -> str:
+    """The board's own page of one posting, or "" for an id that is not one."""
     if not isinstance(uuid, str) or not _RIPPLING_UUID.fullmatch(uuid):
         return ""
-    return f"{RIPPLING_API.format(slug=slug)}/{uuid}"
+    return f"{RIPPLING_BOARD.format(slug=slug)}/{uuid}"
+
+
+def _rippling_challenged(status, said: str, url: str) -> AtsError:
+    """A challenge on Rippling, said as the site refusing us (the board unread)."""
+    cf = "a Cloudflare challenge, " if said.startswith("cf-mitigated") else ""
+    return AtsError(f"HTTP {status}: {RIPPLING_HOST} refused our crawler ({cf}{said}), so the board "
+                    f"is left unread tonight and no other door is tried ({url})", refusal=True)
 
 
 def _rippling_not_challenged(resp, url: str) -> None:
     """A Cloudflare challenge is a refusal, whatever status it came with
     (any cf-mitigated value, not only 'challenge'): the board is unreadable,
     and nothing is asked again to get past it (_rippling_details stops at
-    the first refused record)."""
-    said = ((getattr(resp, "headers", None) or {}).get("cf-mitigated") or "").strip()
+    the first refused posting). The shared rule (robots.challenge, as
+    _answer_refuses asks it of every answer), asked again here of an answer
+    a stand-in for _page handed over; the host is refused for the run."""
+    said = robots.challenge(getattr(resp, "status_code", None), getattr(resp, "headers", None) or {})
     if said:
-        raise AtsError(f"{url} answered with a Cloudflare challenge (cf-mitigated: {said[:40]}): "
-                       f"refused, read as unreadable")
+        _note_seen(url, f"HTTP {getattr(resp, 'status_code', '?')}: a challenge ({said})")
+        raise _rippling_challenged(getattr(resp, "status_code", "?"), said, url)
 
 
-def _rippling_page(slug: str) -> list[dict]:
-    """The board's hosted page, read as it was before the API: only where the
-    API does not expose the board (a 404). The page has answered a challenge
-    since 2026-12-18, which _get raises as the HTTP 403 it is."""
-    url = RIPPLING_BOARD.format(slug=slug)
-    resp = _page(url)
+def _rippling_read(url: str):
+    """One page on ats.rippling.com through _page (robots.txt at every hop,
+    the host gate, never off the host), or AtsError. A refusal is said as
+    the site refusing us - "HTTP 403: ats.rippling.com refused our
+    crawler ..." - so the board reads as unread, with the reason, and the
+    status still leads for whatever files it by status. robots.txt's own
+    refusal (RobotsRefused), a 429 (RateLimited, retried once at the gate
+    by the crawl) and a network error keep their own kinds."""
+    try:
+        resp = _page(url, same_host=True)
+    except (RobotsRefused, RateLimited):
+        raise
+    except Challenged as exc:
+        raise _rippling_challenged(exc.status, exc.said, url) from exc
+    except AtsError as exc:
+        m = re.match(r"HTTP (401|403)\b", str(exc))
+        if m:
+            raise AtsError(f"HTTP {m.group(1)}: {RIPPLING_HOST} refused our crawler, so the board "
+                           f"is left unread tonight and no other door is tried ({url})",
+                           refusal=True) from exc
+        raise
     _rippling_not_challenged(resp, url)
-    titles = re.findall(r'"name"\s*:\s*"([^"]{4,90})"\s*,\s*"[^"]*url', resp.text)
-    if not titles:
-        return [{"title": "", "location": "", "url": url, "_pagetext": _strip(resp.text)}]
-    # The same __NEXT_DATA__ block those titles were cut out of also holds each
-    # posting's own url, whose last part is the posting's uuid: its record in
-    # the API is where a description is read (the row's url stays the board's,
-    # see fetch_rippling).
-    detail = _rippling_urls(resp.text)
-    out = [{"title": t, "location": "", "url": url,
-            "_detail_url": _rippling_detail_api(
-                slug, detail.get(plain(t), "").rstrip("/").rsplit("/", 1)[-1])}
-           for t in titles]
-    if FETCH_DETAILS:
-        _rippling_details(out)
-    return out
+    return resp
+
+
+def _rippling_items(raw: str) -> list[tuple[str, str]]:
+    """[(title, posting url)] in the board's embedded Next.js payload, in its
+    order, two postings under one title both kept."""
+    m = _NEXT_DATA.search(raw)
+    if not m:
+        return []
+    try:
+        data = json.loads(m.group(1))
+    except ValueError:
+        return []
+    props = ((data.get("props") or {}).get("pageProps") or {}) if isinstance(data, dict) else {}
+    found: list[tuple[str, str]] = []
+    for query in ((props.get("dehydratedState") or {}).get("queries") or []):
+        body = (query.get("state") or {}).get("data") if isinstance(query, dict) else None
+        for item in (body or {}).get("items", []) if isinstance(body, dict) else []:
+            if isinstance(item, dict) and isinstance(item.get("name"), str) \
+                    and isinstance(item.get("url"), str) and item["name"] and item["url"]:
+                found.append((plain(item["name"]), item["url"]))
+    return found
 
 
 def _rippling_urls(raw: str) -> dict[str, str]:
     """title -> posting url, from the board's embedded Next.js payload."""
-    m = _NEXT_DATA.search(raw)
+    return dict(_rippling_items(raw))
+
+
+def _rippling_post(url: str) -> dict:
+    """The posting record a posting's own page carries in its embedded
+    Next.js payload (props.pageProps.apiData.jobPost, as this reader read it
+    before 2026-12-19), or {} where the page carries none."""
+    m = _NEXT_DATA.search(_rippling_read(url).text)
     if not m:
         return {}
     try:
         data = json.loads(m.group(1))
     except ValueError:
         return {}
-    props = ((data.get("props") or {}).get("pageProps") or {})
-    found: dict[str, str] = {}
-    for query in ((props.get("dehydratedState") or {}).get("queries") or []):
-        body = (query.get("state") or {}).get("data")
-        for item in (body or {}).get("items", []) if isinstance(body, dict) else []:
-            if item.get("name") and item.get("url"):
-                found[plain(item["name"])] = item["url"]
-    return found
+    api = (((data.get("props") or {}).get("pageProps") or {}).get("apiData") or {}) \
+        if isinstance(data, dict) else {}
+    post = api.get("jobPost") if isinstance(api, dict) else None
+    if not isinstance(post, dict):
+        return {}
+    if not post.get("payRangeDetails") and api.get("payRangeDetails"):
+        post = dict(post, payRangeDetails=api.get("payRangeDetails"))
+    return post
 
 
 def _rippling_detail(url: str) -> tuple[str, dict | None]:
-    """One posting's record in the board API (.../jobs/<uuid>): the ad, in
-    named HTML parts ({"company": ..., "role": ...}, seen 2026-12-19), and
-    payRangeDetails. A record that is not the posting asked for reads as
-    nothing."""
-    resp = _page(url, same_host=True)
-    _rippling_not_challenged(resp, url)
-    post = _json(resp)
-    if not isinstance(post, dict) or post.get("uuid") != url.rsplit("/", 1)[-1]:
+    """One posting's page: the ad, in named HTML parts ({"company": ...,
+    "role": ...}) or one text, and payRangeDetails. A record naming another
+    posting's uuid reads as nothing."""
+    post = _rippling_post(url)
+    if not post or (post.get("uuid") and post.get("uuid") != url.rsplit("/", 1)[-1]):
         return "", None
     return _rippling_text(post), _rippling_comp(post.get("payRangeDetails"))
 
@@ -3175,35 +4271,29 @@ def _rippling_text(post: dict) -> str:
 
 def rippling_records(slug: str) -> list[tuple[str, str]]:
     """[(title, uuid)] of a board's own list, each posting once, in its order -
-    one request - or AtsError. FOR THE NIGHTLY READER of ads
+    one request, the board's page - or AtsError. FOR THE NIGHTLY READER of ads
     (read_descriptions): a Rippling row carries the BOARD's address on purpose
     (fetch_rippling: promoting the posting's own would move every id), so the
-    posting's record id is looked up here, the night it is wanted, and never
-    kept on the board. A board only its hosted page knows is not read."""
-    api = RIPPLING_API.format(slug=slug)
-    resp = _page(api, same_host=True)
-    _rippling_not_challenged(resp, api)
-    items = _json(resp)
-    if not isinstance(items, list):
-        raise AtsError(f"{api} answered {type(items).__name__}, not the board's list")
+    posting's id is looked up here, the night it is wanted, and never kept on
+    the board. Read from the page, never the board API (2026-12-25)."""
+    resp = _rippling_read(RIPPLING_BOARD.format(slug=slug))
     out: dict[str, str] = {}
-    for item in items:
-        if isinstance(item, dict) and isinstance(item.get("name"), str) \
-                and _rippling_detail_api(slug, item.get("uuid")):
-            out.setdefault(item["uuid"], plain(item["name"]))
-    return [(title, uuid) for uuid, title in out.items() if title]
+    for title, url in _rippling_items(resp.text):
+        page = _rippling_posting(slug, url)
+        if page and title:
+            out.setdefault(page.rsplit("/", 1)[-1], title)
+    return [(title, uuid) for uuid, title in out.items()]
 
 
 def rippling_ad(slug: str, uuid: str, title: str) -> str:
-    """One posting's ad from its record (one request), or AtsError for a record
-    that is not that posting under that title."""
-    url = _rippling_detail_api(slug, uuid)
+    """One posting's ad from its own page (one request), or AtsError for a
+    page that is not that posting under that title."""
+    url = _rippling_page_of(slug, uuid)
     if not url:
         raise AtsError(f"{str(uuid)[:60]!r} is not a Rippling posting's id")
-    resp = _page(url, same_host=True)
-    _rippling_not_challenged(resp, url)
-    post = _json(resp)
-    if not isinstance(post, dict) or post.get("uuid") != uuid or plain(str(post.get("name") or "")) != plain(title):
+    post = _rippling_post(url)
+    if not post or (post.get("uuid") and post.get("uuid") != uuid) \
+            or plain(str(post.get("name") or "")) != plain(title):
         raise OtherPosting(f"{url} does not answer as that posting")
     return _rippling_text(post)
 
@@ -5558,7 +6648,7 @@ def _trakstar_read(url: str) -> bytes:
         if status != 200:
             raise AtsError(f"HTTP {status} for {url}")
         raw = bytearray()
-        quit_at = time.monotonic() + ANSWER_SECONDS
+        quit_at = _answer_began(resp) + ANSWER_SECONDS      # (the look at its first bytes inside it)
         try:
             for chunk in _answer_chunks(resp):
                 raw += chunk
@@ -8047,8 +9137,9 @@ def fetch_clearcompany(ref) -> list[dict]:
 # the crawler's own name at the host gate (_ph_send), any redirect refused
 # before anything is asked of where it points, the answer read as a stream
 # and refused past PHENOM_PAGE_MAX bytes as it arrives (the largest measured,
-# 435 rows, was 1.36 MB) - never ats._post_json, which asks robots.txt
-# nothing, lets the library follow redirects and takes a body whole. AN ANSWER
+# 435 rows, was 1.36 MB) - never ats._post_json, which takes a body whole
+# (and, until 2026-12-25, asked robots.txt nothing and let the library follow
+# redirects). AN ANSWER
 # IS READ ONLY WHOLE (phenom_answer): status 200, its hits its rows, its
 # totalHits its distinct postings by jobSeqNo, its eid.query the term sent
 # (the API echoes no data.keywords; eid.query stated the term on all nine
@@ -8365,20 +9456,24 @@ def _ph_send(url: str, body: dict):
     """One POST of `body`, as JSON, to the site's own API: paced at the host
     gate and named as _one names a request, no redirect followed, the answer
     left to be read as a stream (_ph_take)."""
+    url = _asked(url)                     # (follow asked it: asked once)
     _host_gate(url)
     try:
-        return requests.post(url, json=body, headers={**UA, "Content-Type": "application/json"},
+        resp = requests.post(url, json=body, headers={**UA, "Content-Type": "application/json"},
                              timeout=TIMEOUT, allow_redirects=False, stream=True)
     except requests.RequestException as exc:
+        heard(url, None)                  # (no answer: the gate's probe, if this was it)
         raise AtsError(f"network error: {exc}") from exc
+    _answer_refuses(url, resp, read=False)   # (a challenge raises; a 401/403 refuses the host)
+    return resp
 
 
 def _ph_post(url: str, body: dict) -> dict:
     """The site's API's answer to one POST, a JSON object, or AtsError: asked
     as a page is (_ph_take, one request a hop by _ph_send: robots.txt first,
     the crawler's own name, the host gate, no redirect, the stream cap) -
-    never by ats._post_json, which asks robots.txt nothing, lets the library
-    follow redirects and takes a body whole (2026-11-28)."""
+    never by ats._post_json, which takes a body whole (2026-11-28; until
+    2026-12-25 it also asked robots.txt nothing and followed redirects)."""
     raw, _ctype, _declared = _ph_take(url, lambda u: _ph_send(u, body))
     try:
         got = json.loads(raw.decode("utf-8"))
@@ -8959,7 +10054,7 @@ def _aj_get(url: str) -> dict:
         if status != 200:
             raise AtsError(f"HTTP {status} for {url}")
         raw = bytearray()
-        quit_at = time.monotonic() + ANSWER_SECONDS
+        quit_at = _answer_began(resp) + ANSWER_SECONDS      # (the look at its first bytes inside it)
         try:
             for chunk in _answer_chunks(resp):
                 raw += chunk
@@ -9325,7 +10420,7 @@ def amazonjobs_identity(ref) -> dict:
 # (www-api.ibm.com serves its home page at /robots.txt: no rules, allowed),
 # the crawler's own name at the host gate, no redirect followed, the answer
 # read as a stream refused past IBMC_PAGE_MAX bytes as it arrives. Never
-# ats._post_json, which asks robots.txt nothing.
+# ats._post_json, which takes a body whole.
 IBMC_PAGE = "https://www.ibm.com/careers/search"
 IBMC_HOSTS = ("ibm.com", "www.ibm.com")     # the whole network location a website on file may have (ibmcareers_off_site)
 IBMC_API = "https://www-api.ibm.com/search/api/v2"
@@ -9437,7 +10532,7 @@ def _ibmc_post(body: dict) -> dict:
         if status != 200:
             raise AtsError(f"HTTP {status} for {IBMC_API}")
         raw = bytearray()
-        quit_at = time.monotonic() + ANSWER_SECONDS
+        quit_at = _answer_began(resp) + ANSWER_SECONDS      # (the look at its first bytes inside it)
         try:
             for chunk in _answer_chunks(resp):
                 raw += chunk
@@ -11574,19 +12669,6 @@ def fetch(ats: dict) -> list[dict]:
     fn = FETCHERS.get(kind)
     if fn is None:
         raise AtsError(f"unsupported ats type: {kind}")
-    if kind == "workday" and WORKDAY_SNAPSHOT:
-        # Rows the Mac stored came out of plain_rows already; they go back as
-        # they were stored rather than through it twice.
-        rows, why_not = _workday_from_snapshot(ref)
-        if rows is not None:
-            return rows
-        try:
-            return plain_rows(fn(ref))
-        except RateLimited as exc:
-            exc.args = (f"{exc.args[0] if exc.args else exc}; {why_not}",)
-            raise
-        except AtsError as exc:
-            raise AtsError(f"{exc}; {why_not}") from exc
     # One normalisation point for sixteen fetchers. Doing it per fetcher means
     # the next one added quietly skips it, and the escape reaches the id - or,
     # now, the row comes back with no jd/comp keys at all and a consumer that

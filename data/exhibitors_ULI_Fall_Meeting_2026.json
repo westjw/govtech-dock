@@ -4,6 +4,12 @@
  "found": true,
  "source_url": "https://fall.uli.org/sponsor/",
  "source_note": "Read on 2026-12-16 by Claude in the built-in browser (the crawler is refused) from 'Sponsor the 2026 ULI Fall Meeting in Miami, FL', its Sponsors logo row (names from the logos' alt text). The site's header now shows the next meeting (Philadelphia, October 18-20). 54 name(s), 41 with a website the page linked. Names only.",
+ "held_after_refusal": {
+  "on": "2026-12-25",
+  "refused": "fall.uli.org and every ULI host answered HTTP 403 to the identified crawler (2026-10-14, 2026-10-16)",
+  "read": "read 2026-12-16 by Claude in the desktop app's built-in browser on the owner's Mac (4928ca01)",
+  "why": "Not a source. The owner, 2026-12-25: 'comply with cloudflare' - a site that refuses the crawler is left alone, never read from another machine, network or browser. These names are kept here unshipped (scripts/conference_trace.py holds every tag that rests only on them) and come back when an honest read - the crawler, robots.txt allowing, no refusal - finds them."
+ },
  "exhibitors": [
   {
    "name": "72East LLC",

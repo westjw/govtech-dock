@@ -1,10 +1,31 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "Conduent Announces an Upsized $225 Million Committed Receivables Sale Facility, Bolstering Liquidity and Cash Flow",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.news.conduent.com/news/conduent-announces-an-upsized-225-million-committed-receivables-sale-facility-bolstering-liquidity-and-cash-flow"
+  },
+  {
+   "date": "2026-12-24",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "Conduent Completes $70 Million Tolling Sale, Advancing Deleveraging and Portfolio Transformation",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.news.conduent.com/news/conduent-completes-70-million-tolling-sale-advancing-deleveraging-and-portfolio-transformation"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
    "headline": "Conduent Confirms Receipt of Director Nominations from the DD Revocable Trust",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.news.conduent.com/news/conduent-confirms-receipt-of-director-nominations-from-the-dd-revocable-trust"
@@ -92,25 +113,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.news.conduent.com/news/conduent-again-named-to-govtech-100-list-of-companies-for-helping-governments-deliver-effective-solutions-and-services"
-  },
-  {
-   "date": "2026-01-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Fragmented Journeys, Lost Loyalty: Fixing the Cracks in the Customer Journey",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.conduent.com/insights/fragmented-journeys-lost-loyalty/"
-  },
-  {
-   "date": "2026-01-13",
-   "date_source": "index-text",
-   "first_seen": "2026-09-09",
-   "headline": "Conduent Launches AI Experience Center to Showcase AI & GenAI-Powered Solutions for Commercial, Transportation and Government Clients",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://www.news.conduent.com/news/conduent-launches-ai-experience-center-to-showcase-ai-genai-powered-solutions-for-commercial-transportation-and-government-clients"
   }
  ],
  "profile": {

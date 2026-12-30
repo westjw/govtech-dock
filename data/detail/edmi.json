@@ -36,6 +36,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Can Southeast Asia Leapfrog the Traditional AMI Journey?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edmi-meters.com/insights/can-southeast-asia-leapfrog-the-traditional-ami-journey/"
@@ -46,6 +47,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "From AMI to Near Real-Time Grid Intelligence: Why Utilities Need More Than Meter Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edmi-meters.com/insights/from-ami-to-near-real-time-grid-intelligence-why-utilities-need-more-than-meter-data/"
@@ -66,6 +68,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "EDMI Publishes Sustainability Report 2025",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edmi-meters.com/about/news/edmi-publishes-sustainability-report-2025/"
@@ -76,6 +79,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Why ASEAN\u2019s Smart Grid Push Matters More Than Ever",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edmi-meters.com/insights/why-aseans-smart-grid-push-matters-more-than-ever/"
@@ -86,6 +90,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Designing Energy Systems That Work for All: A Public Policy Imperative",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edmi-meters.com/insights/designing-energy-systems-that-work-for-all-a-public-policy-imperative/"
@@ -96,6 +101,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "From Education to Enablement: Engaging the Energy Consumer More Effectively",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edmi-meters.com/insights/from-education-to-enablement-engaging-the-energy-consumer-more-effectively/"
@@ -106,6 +112,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Data Handling Practices That Set MSPs Apart",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edmi-meters.com/insights/data-handling-practices-that-set-msps-apart/"
@@ -116,6 +123,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Energy Policy, Implementation Gaps, and the Role of Technology Standards",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edmi-meters.com/insights/energy-policy-implementation-gaps-and-the-role-of-technology-standards/"

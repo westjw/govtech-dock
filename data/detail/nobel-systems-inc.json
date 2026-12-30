@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-10-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "GeoViewer: The Complete Guide to Smarter Infrastructure Management",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "The President of Nobel Systems CEO Selected to Join U.S. Business Delegation to Uzbekistan",
@@ -20,51 +22,62 @@
   },
   {
    "date": "2026-09-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hawthorne Utility Management Partners with Nobel Systems to Advance Connected Water Operations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nobel-systems.com/post/hawthorne-utility-management-2026"
   },
   {
    "date": "2026-08-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Risk Identification to Backflow Compliance with GeoViewer",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nobel-systems.com/post/hazard-backflow"
   },
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Orchard Dale Water District Selects Nobel Systems to Build a More Connected Future for Water Operations",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.nobel-systems.com/post/odwd2026"
   },
   {
    "date": "2026-08-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "City of Sierra Madre Partners with Nobel Systems to Advance GIS-Based Asset Management and Resilient City Operations",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "City of Sierra Madre Partners with",
    "url": "https://www.nobel-systems.com/post/sierramadre2026"
   },
   {
    "date": "2026-08-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Know What\u2019s Below Before You Dig: How DigMark Brings Locate Management into GeoViewer",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nobel-systems.com/post/digmark2026"
   },
   {
    "date": "2026-05-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nobel Systems Joins ACE26: Advancing the Future of Water Utility Management Through GIS Innovation",
@@ -74,6 +87,7 @@
   },
   {
    "date": "2026-05-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "GeoViewer Online Just Got a Major Upgrade: Smarter, AI-Powered, and Built for Actions",

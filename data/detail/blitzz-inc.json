@@ -1,6 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "Year-End Equipment and Asset Audits: Verifying Inventory on Video",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/year-end-equipment-and-asset-audits-verifying-inventory-on-video-1"
+  },
+  {
+   "date": "2026-12-27",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "Remote Inspections Before Year-End Deadlines: Closing Permits Before December 31",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/remote-inspections-before-year-end-deadlines-closing-permits-before-december-31"
+  },
+  {
    "date": "2026-12-24",
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
@@ -23,6 +43,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Agentic AI for Insurance Claims: AI-Assisted Remote Video Inspections",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/agentic-ai-for-insurance-claims-ai-assisted-remote-video-inspections"
@@ -41,6 +62,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Gift Setup Day: Guiding Customers Through New Electronics on Video",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/gift-setup-day-guiding-customers-through-new-electronics-on-video"
@@ -59,6 +81,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Frozen Pipes and Roof Collapse: What Policyholders Should Capture on Video Before Repairs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/frozen-pipes-and-roof-collapse-what-policyholders-should-capture-on-video-before-repairs"
@@ -68,6 +91,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Agentic AI for Telecom and Broadband: Self-Install Support Through Live Video",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/agentic-ai-for-telecom-and-broadband-self-install-support-through-live-video"
@@ -89,24 +113,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/how-to-keep-support-teams-holiday-ready-without-burning-out-agents"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-12",
-   "headline": "Integrate Blitzz with NICE CXone: Add Live Video Support to Your Contact Center Workflow",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/integrate-blitzz-with-nice-cxone-add-live-video-support-to-your-contact-center-workflow"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-12",
-   "headline": "Holiday Truck Roll Freeze: Resolving Router and Modem Issues Without a Technician Visit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/holiday-truck-roll-freeze-resolving-router-and-modem-issues-without-a-technician-visit"
   }
  ],
  "profile": {

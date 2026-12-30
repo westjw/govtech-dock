@@ -2,27 +2,33 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "2027 Conferences to Watch in Human Services + Tech",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.teamnorthwoods.com/resources/blog/2027-conferences-to-watch-in-human-services-tech/"
   },
   {
    "date": "2026-11-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "A Look Back: Our Top 5 Most-Read Blogs of 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.teamnorthwoods.com/resources/blog/a-look-back-our-top-5-most-read-blogs-of-2026/"
   },
   {
    "date": "2026-11-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "From Caseload to Capacity: Building Technology With the People Who Use It",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.teamnorthwoods.com/resources/blog/from-caseload-to-capacity-building-technology-with-the-people-who-use-it/"
@@ -32,15 +38,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "From Caseload to Capacity: How Automation Empowers the HHS Workforce, and How to Choose the Right Partner to Get There",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.teamnorthwoods.com/resources/from-caseload-to-capacity-how-automation-empowers-the-hhs-workforce-and-how-to-choose-the-right-partner-to-get-there/"
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Fresh From the Traverse Toolbox: What\u2019s New This Fall",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.teamnorthwoods.com/resources/blog/fresh-from-the-traverse-toolbox-whats-new-this-fall/"
@@ -50,60 +59,73 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "Talk to Your Case: Cited Answers from an Entire Case File",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.teamnorthwoods.com/resources/talk-to-your-case-cited-answers-from-an-entire-case-file/"
   },
   {
    "date": "2026-10-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Building Better Human Services Technology Starts With the People Who Use It",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.teamnorthwoods.com/resources/blog/building-better-human-services-technology-starts-with-the-people-who-use-it/"
   },
   {
    "date": "2026-10-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Policy Assist: Cited Policy Answers for Agency Workers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.teamnorthwoods.com/resources/policy-assist-cited-policy-answers-for-agency-workers/"
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-06",
    "headline": "From Spokane to Columbus: What We Heard at ISM 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.teamnorthwoods.com/resources/blog/from-spokane-to-columbus-what-we-heard-at-ism-2026/"
   },
   {
    "date": "2026-09-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Camp Northwoods: Taking Time to Recharge and Reconnect",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.teamnorthwoods.com/resources/blog/camp-northwoods-taking-time-to-recharge-and-reconnect/"
   },
   {
    "date": "2026-09-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "What if Finding the Answer Didn\u2019t Mean Searching an Entire Case File?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.teamnorthwoods.com/resources/blog/what-if-finding-the-answer-didnt-mean-searching-an-entire-case-file/"
   },
   {
    "date": "2026-08-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beyond the Recognition: What Meaningful AI Looks Like in Human Services",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.teamnorthwoods.com/resources/blog/beyond-the-recognition-what-meaningful-ai-looks-like-in-human-services/"

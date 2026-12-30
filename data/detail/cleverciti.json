@@ -2,15 +2,18 @@
  "news": [
   {
    "date": "2026-01-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Being Pulled Toward Something Bigger",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cleverciti.com/en/resources/blog/being-pulled-toward-something-bigger"
   },
   {
    "date": "2025-12-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Cleverciti Appoints Industry Visionary Tobias Marx as Director of Client Success, North America",
@@ -20,6 +23,7 @@
   },
   {
    "date": "2025-10-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Bethlehem Parking Authority & Cleverciti Expand Partnership With On-Street Detection, Guided Enforcement & Digital Signage for Wayfinding",
@@ -29,6 +33,7 @@
   },
   {
    "date": "2025-09-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Douglas Court Shopping Centre and Cleverciti Partner to Launch Smart Parking Initiative",
@@ -38,6 +43,7 @@
   },
   {
    "date": "2025-08-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Unlocking the Full Power of CleverPortal: What\u2019s New & Why it Matters!",
@@ -47,6 +53,7 @@
   },
   {
    "date": "2025-04-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "City of Pasadena Partners with Cleverciti for Curb Management Solutions",
@@ -56,6 +63,7 @@
   },
   {
    "date": "2025-04-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "City of Leavenworth Expands with Cleverciti to launch Navigation App & Guided Enforcement solutions",
@@ -65,6 +73,7 @@
   },
   {
    "date": "2025-03-24",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Bethlehem Parking Authority Partners with Cleverciti for Curb Management Pilot Project",
@@ -74,6 +83,7 @@
   },
   {
    "date": "2025-03-13",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "City of West Palm Beach Launches Cleverciti Solutions",
@@ -83,6 +93,7 @@
   },
   {
    "date": "2025-03-04",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Learn how the City of Bend optimized parking with guided enforcement",
@@ -92,6 +103,7 @@
   },
   {
    "date": "2025-01-24",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Park City, UT & Cleverciti",
@@ -101,6 +113,7 @@
   },
   {
    "date": "2024-12-18",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "CLEVERCITI: A Decade of Game-Changing Impact",

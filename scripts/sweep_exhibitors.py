@@ -642,7 +642,8 @@ def quality(names: list[dict]) -> tuple[str, str]:
     return "mixed", note + " - worth a look before running intake"
 
 
-def merge_into(fresh: dict, out: pathlib.Path, how: str | None = None) -> dict | None:
+def merge_into(fresh: dict, out: pathlib.Path, how: str | None = None, *,
+               honest: bool = False) -> dict | None:
     """What a re-read of a floor writes over its staged file. None: write nothing.
 
     A re-sweep used to rebuild the file from bare {name, website} rows, so
@@ -666,6 +667,8 @@ def merge_into(fresh: dict, out: pathlib.Path, how: str | None = None) -> dict |
     review of this change). A re-read over that ruling stages only the names
     the reader never dropped; when every name is one they dropped, the ruling
     stands and nothing is written.
+
+    `honest` is add_new's: True only from this file's own crawler read.
     """
     try:
         old = json.loads(out.read_text())
@@ -678,7 +681,7 @@ def merge_into(fresh: dict, out: pathlib.Path, how: str | None = None) -> dict |
               f"overwriting a find with a refusal ({str(fresh.get('why'))[:50]})")
         return None
     if old.get("found"):
-        merged = add_new(old, fresh, out, how)
+        merged = add_new(old, fresh, out, how, honest=honest)
         if merged is None:
             print(f"        kept: {out.name} already holds every name today's read found")
         return merged
@@ -689,7 +692,7 @@ def merge_into(fresh: dict, out: pathlib.Path, how: str | None = None) -> dict |
         return None if ruled else fresh
     # NO FLOOR ON FILE, AND TODAY'S READ FOUND ONE: what a reader dropped off
     # this address before stays dropped, what they judged comes back judged
-    seen = add_new({"exhibitors": []}, fresh, out, how)
+    seen = add_new({"exhibitors": []}, fresh, out, how, honest=honest)
     if seen is None:
         print(f"        kept: every name today's read found on {out.name} is one a reader "
               f"dropped" + (" - the page is still not a floor" if ruled else ""))
@@ -703,7 +706,7 @@ def merge_into(fresh: dict, out: pathlib.Path, how: str | None = None) -> dict |
     return st
 
 
-def add_new(old: dict, fresh: dict, out: pathlib.Path, how: str) -> dict | None:
+def add_new(old: dict, fresh: dict, out: pathlib.Path, how: str, *, honest: bool = False) -> dict | None:
     """The staged floor with only the names it lacks added. None: nothing new.
 
     THE SAME COMPANY SPELLED AGAIN IS NOT NEW. StormCon's browser read offered
@@ -713,10 +716,28 @@ def add_new(old: dict, fresh: dict, out: pathlib.Path, how: str) -> dict | None:
     dropped from this floor as not a company (its record in
     conference_intake/reads/) stays dropped when the page still shows it, and
     one a reader judged comes back with the verdict, so nobody reads it twice.
+
+    `honest`: this read is the plain crawler's own (sweep_exhibitors' sweep():
+    one page, robots.txt asked at every hop, nothing refused). Only such a read
+    releases a name held as read after a refusal (conference_trace.HOLD_KEY).
+    It is False unless a caller says so, and only this file's main() says so:
+    render_floor's browser read, or any other read that comes here through
+    merge_into, finds a held name and leaves it held (2026-12-25, the owner:
+    "comply with cloudflare" - a browser is not another door to a list whose
+    site refused the crawler, and what it finds proves nothing for the hold).
     """
     import promote_candidates as pc
     import read_floor as rf
     known = {pc.norm(e.get("name") or ""): e.get("name") for e in old.get("exhibitors") or []}
+    # A NAME HELD AS READ AFTER A REFUSAL COMES BACK WHEN AN HONEST READ FINDS IT
+    # (2026-12-25, the owner: "comply with cloudflare"; conference_trace.HOLD_KEY).
+    # Only a read the caller says is the crawler's own (`honest`), robots.txt asked and
+    # not refused: a held row it finds again is on the floor from now on; the row itself
+    # is never re-added. Any other read releases nothing.
+    import conference_trace as ct
+    held = ct.held_names(old)
+    held_known = {pc.norm(n): n for n in held}
+    released: set = set()
     reads, coded = {}, {}
     rec = DATA / "conference_intake" / "reads" / out.name.replace("exhibitors_", "")
     try:
@@ -732,6 +753,10 @@ def add_new(old: dict, fresh: dict, out: pathlib.Path, how: str) -> dict | None:
     new, skipped = [], 0
     for e in fresh.get("exhibitors") or []:
         k = pc.norm(e.get("name") or "")
+        if k and held_known and honest:
+            hit = pc.same_company(k, held_known)
+            if hit:
+                released.add(hit)
         if not k or pc.same_company(k, known):
             continue
         r = reads.get(k) or (coded.get(rf.name_sha(e.get("name"))) if coded else None)
@@ -752,14 +777,28 @@ def add_new(old: dict, fresh: dict, out: pathlib.Path, how: str) -> dict | None:
             e["read"] = {k2: r.get(k2) for k2 in ("verdict", "why", "by", "on")}
         known[k] = e.get("name")
         new.append(e)
-    if not new:
+    if not new and not released:
         return None
     merged = dict(old)
     merged["exhibitors"] = sorted((old.get("exhibitors") or []) + new,
                                   key=lambda r: (r.get("name") or "").lower())
-    note = f"Added {len(new)} name(s) {how} on {dt.date.today().isoformat()}"
+    note = (f"Added {len(new)} name(s) {how} on {dt.date.today().isoformat()}" if new
+            else f"Re-read {how} on {dt.date.today().isoformat()}")
     if skipped:
         note += f"; {skipped} a reader had dropped stayed dropped"
+    if held:
+        # the held rows are named from now on, so a name this read adds is never held
+        # under a whole-list marker it did not come by
+        still = sorted(held - released)
+        mark = dict(old.get(ct.HOLD_KEY) or {})
+        if still:
+            mark["names"] = still
+            merged[ct.HOLD_KEY] = mark
+        else:
+            merged.pop(ct.HOLD_KEY, None)
+        if released:
+            note += (f"; {len(released)} name(s) held as read after a refusal were found by this "
+                     f"read and released ({len(still)} still held)")
     merged["source_note"] = f"{old.get('source_note') or ''} {note}.".strip()
     return merged
 
@@ -953,17 +992,18 @@ def sweep(conf: dict) -> dict:
     return staged
 
 
-def stage_write(st: dict, tag) -> bool:
+def stage_write(st: dict, tag, *, honest: bool = False) -> bool:
     """Put one swept result into its staged file, through merge_into.
 
     The write half of the sweep, on its own so that a second caller
     (scripts/floor_recheck.py) stages a floor by exactly the same rules - a
     re-read ADDS names and never replaces a find, a refusal never overwrites a
     find - instead of by a copy of them. True when a file was written.
+    `honest`: merge_into's, True only from this file's own crawler read.
     """
     safe = re.sub(r"[^A-Za-z0-9]+", "_", str(tag)).strip("_")
     out = DATA / f"exhibitors_{safe}.json"
-    st = merge_into(st, out)
+    st = merge_into(st, out, honest=honest)
     if st is None:
         return False
     tmp = out.with_suffix(".tmp")
@@ -1025,7 +1065,9 @@ def main() -> int:
             missed += 1
             print(f"  {'refused':9} {str(tag)[:24]:26} {str(st['why'])[:58]}")
         if a.write:
-            stage_write(st, tag)
+            # (the crawler's own read, one page, robots.txt at every hop: the one
+            # read that may release a name held after a refusal - add_new)
+            stage_write(st, tag, honest=True)
 
     print(f"\n  {found} directory(ies) read, {missed} not")
     if a.write:

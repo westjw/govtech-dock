@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
    "headline": "North Dakota Tourism & Arrivalist Featured at Destinations International",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.arrivalist.com/news/north-dakota-destinations-international"
@@ -14,6 +16,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Digital Remedy Partners with Arrivalist",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.arrivalist.com/news/digital-remedy-partnership"
@@ -23,6 +26,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Enhancing Your Arrivalist Experience: A Stronger Foundation for Geolocation Insights",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.arrivalist.com/news/enhancing-your-arrivalist-experience"
@@ -32,6 +36,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Jacob Pewitt Yancey Joins Arrivalist",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.arrivalist.com/news/jacob-pewitt-yancey-joins-arrivalist"
@@ -41,6 +46,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Switching from Average to Median",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.arrivalist.com/news/switching-from-average-to-median"
@@ -50,6 +56,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Arrivalist is new again.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.arrivalist.com/news/reborn"

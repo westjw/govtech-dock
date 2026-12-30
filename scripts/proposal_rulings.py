@@ -242,6 +242,21 @@ def _accept_fact(p: dict, by: str, why: str, force: bool) -> dict:
     of the same idea; this file is keyed `<id>:<field>` so a location gets the
     same treatment, and it goes through save_decisions like every other
     decision file rather than the bare write_atomic that one still uses.
+
+    NOT FROM A SITE THAT REFUSED THE CRAWLER (2026-12-26, review round 11,
+    "comply with cloudflare"). The desk accepts these through
+    admin.act_proposal_ruling (/api/proposal-ruling, from a company's page
+    and the Proposals tab), and this kept a year read at a blocked source,
+    and one for a company act_set_founded refuses, asking nothing. Before
+    anything is written, by whichever caller rules it, a founding year or a
+    location asks admin.desk_source_refusal of the company and the quote's
+    url - the hold act_set_founded asks of a source (below) - and a url
+    that reads as no address is held as not written plainly
+    (DESK_UNPLAIN_WHY). Where it names a reason, or the crawler's record of
+    refused sites will not read, nothing is written and the error says why
+    in the desk's words (admin.desk_refused_founded for a year,
+    admin.desk_refused_location for a location); rule() then leaves the
+    proposal pending.
     """
     field, value = p.get("field"), p.get("value")
     if field not in agents.FACT_FIELDS:
@@ -261,6 +276,33 @@ def _accept_fact(p: dict, by: str, why: str, force: bool) -> dict:
     if c.get(field):
         return {"error": f"{c.get('name')} already reads {field}="
                          f"{c[field]!r}; change it in the admin, not here"}
+    # THE QUOTE'S URL AS THE BELT'S FOUNDED EDITOR READS A SOURCE (2026-12-27,
+    # review rounds 12 to 14's verifiers; R2: a refusal leaves the host alone,
+    # and nothing gets round it). ALIKE, being one function
+    # (admin.desk_source_refusal): the company with its own addresses
+    # (own=True), and the url as admin.desk_typed_addresses reads it - the url
+    # itself where it reads as an address (admin._reads_as_address) and every
+    # host its query, path and fragment name - so a year or a location quoted
+    # from an archived or cached copy of a refused site's page, or a search
+    # for it, is held here as act_set_founded holds it; and DESK_UNPLAIN_WHY
+    # where a host the url, its addresses or their queries name will not
+    # encode, the runs in paths and fragments aside. NOT ALIKE: act_set_founded
+    # alone refuses a source over admin.FOUNDED_SOURCE_MAX characters; a
+    # quote's url has no cap at all - agents.check_fact keeps only a url that
+    # is one of the pages fetched for the company, and this door's reading of
+    # one long host-like run grows with the square of its length (a run of
+    # letters alone: about 0.9 s at 4,000 characters and 4 s at 8,000,
+    # measured 2026-12-27). And a url
+    # that reads as no address (free words, "read it at ...") is held here as
+    # not written plainly, though the Founded editor keeps free words ("G2")
+    # as a source: a quote's url names the page the quote was read on, and
+    # round 13 held such a url (asking it as an address) where its words
+    # would not encode as a host.
+    held = admin.desk_source_refusal(p.get("id"), url, companies) or (
+        "" if admin._reads_as_address(url) else admin.DESK_UNPLAIN_WHY)
+    if held:
+        return (admin.desk_refused_founded(held) if field == "year_founded"
+                else admin.desk_refused_location(held))
     c[field] = int(value) if field == "year_founded" else str(value).strip()
     bad = admin.save_companies(companies, f"set-{field}",
                                why=(why or p.get("why") or "")[:300], by=by)
@@ -396,10 +438,12 @@ def _accept_claim(p: dict, by: str, why: str, force: bool) -> dict:
         # filters, the nav-lookalike warning, and the posting key build_board
         # re-derives - company::title::hash(url+location) - so two reqs with
         # one title stay two rows. Keying a claimant's job any other way is
-        # the Xplor trap in reverse.
+        # the Xplor trap in reverse. own=False (2026-12-26): the company's own
+        # correction reads nothing off its site, so a company whose own site
+        # refused the crawler can still send its job; the job's link is asked
         res = admin.act_capture({"company_id": cid, "page_url": url,
                                  "jobs": [{"title": title, "url": url,
-                                           "location": edit.get("location") or ""}]})
+                                           "location": edit.get("location") or ""}]}, own=False)
         if res.get("error"):
             return res
         return {"ok": True, "message": f"{c.get('name')}: {title} - "

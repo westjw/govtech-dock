@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "CrowdStrike Named a Visionary Leader in Two 2026 Frost Radar\u2122 Reports for Exposure Management",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-leader-frost-radar-exposure-management/"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "index-text",
    "first_seen": "2026-12-24",
    "headline": "ARTEX Has Called In Your Access Debt",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/artex-has-called-in-your-access-debt/"
@@ -14,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Investigate AI Threats with Falcon Guardian and CrowdStrike MCP",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/investigate-ai-threats-falcon-guardian-crowdstrike-mcp/"
@@ -23,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-16",
    "headline": "CrowdStrike Capabilities Aligned to the CISA Logging Reference Architecture",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-cisa-logging-reference-architecture/"
@@ -98,15 +111,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-advances-open-standards-ai-agent-security/"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-07",
-   "headline": "LLM-Assisted Campaign Against Apereo CAS Demonstrates Iterative AI Capabilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
   }
  ],
  "profile": {

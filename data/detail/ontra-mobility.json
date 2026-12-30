@@ -62,6 +62,7 @@
   },
   {
    "date": "2026-05-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Explaining the Impact of Better Transit Plans",

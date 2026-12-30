@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "How Norfolk Circuit Court, VA Improved Jury Management Efficiency With Neumo",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://neumo.com/resources/norfolk-circuit-court-jury-management-efficiency/"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "How Tigard Municipal Court Keeps Its Photo Enforcement Caseload Paper-Free",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://neumo.com/resources/how-tigard-municipal-court-keeps-its-photo-enforcement-caseload-paper-free/"
@@ -50,6 +52,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "What the Best Governments Do: Counties Edition",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://neumo.com/resources/what-the-best-governments-do-counties-edition/"
@@ -86,6 +89,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "How Oregon DMV Is Modernizing the Customer Experience",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://neumo.com/resources/oregon-dmv-kiosk-customer-experience/"
@@ -104,6 +108,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Boost Revenue With Simple Short-Term Rental Registration and Tax Collection",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://neumo.com/resources/boost-revenue-with-simple-short-term-rental-registration-and-tax-collections/"

@@ -451,6 +451,13 @@ def merge_text(path: str, base: str | None, ours: str | None,
     if theirs == base:
         return ours, []
     name = path.rsplit("/", 1)[-1]
+    if path.startswith("data/refusals/") and name.endswith(".json"):
+        # THE CRAWLER'S LEDGER OF REFUSALS (2026-12-26, "comply with
+        # cloudflare"): settled by host, the newest time kept - never by
+        # name (data/refusals/news.json is not news.json) and never stopping
+        # a push, so a busy night cannot cost the night's commit.
+        import refusals_ledger
+        return refusals_ledger.union_text(base, ours, theirs), []
     if is_generated(path):
         return None, [f"{path}: a generated file changed on both sides; it is "
                       f"redrawn, never merged"]

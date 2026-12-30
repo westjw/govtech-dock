@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "LineVision and Idaho Power Bring Dynamic Line Ratings to Critical Circuits",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "LineVision Joins Utilize Coalition to Advance Optimized Use of America's Electric Grid",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-09-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "LineVision Secures Capital to Accelerate Global Deployment",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-06-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "LineVision RS-1 Spec Sheet",
@@ -56,9 +60,11 @@
   },
   {
    "date": "2026-05-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How far have we really come on grid modernization?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linevisioninc.com/news/how-far-have-we-really-come-on-grid-modernization"
@@ -68,12 +74,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "We've Been Piloting Grid Solutions for 20 Years. It's Time to Deploy.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linevisioninc.com/news/weve-been-piloting-grid-solutions-for-20-years-its-time-to-deploy"
   },
   {
    "date": "2026-01-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Introducing LineVision\u2019s Integrated Grid Intelligence Solution",
@@ -83,6 +91,7 @@
   },
   {
    "date": "2026-01-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Grid Enhancing Technology Solutions for Policymakers",
@@ -92,6 +101,7 @@
   },
   {
    "date": "2025-11-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What is DLR? Understanding Dynamic Line Ratings for Modern Grid Optimization",

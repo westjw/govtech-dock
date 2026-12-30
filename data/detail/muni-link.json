@@ -1,64 +1,111 @@
 {
  "news": [
   {
+   "date": "2026-12-26",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Utility Billing Software Integrations: How Meters, GIS, Accounting, Payments, and Field Systems Should Connect",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://muni-link.com/blog/utility-billing-software-integrations/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "Evaluating Utility Customer Portals: 8 Scenario Tests to Run Before Choosing a Billing Platform",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://muni-link.com/blog/utility-billing-software-customer-portal-tests/"
+  },
+  {
+   "date": "2026-12-20",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-26",
+   "headline": "Office-to-Field Communication for Utilities: One Workflow From Dispatch to Account Update",
+   "headline_source": "article",
+   "kind": "product",
+   "kind_rule": "Update",
+   "url": "https://muni-link.com/blog/office-field-utility-communication-software/"
+  },
+  {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Utility Billing System Go-Live Checklist: 7 Controls That Protect Billing Accuracy at Cutover",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://muni-link.com/blog/utility-billing-system-go-live-checklist/"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What Makes a Utility Billing Implementation Easy: 5 Factors That Reduce Adoption Risk for Municipalities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://muni-link.com/blog/easy-utility-billing-implementation/"
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-28",
    "headline": "Legacy Utility Billing Data Migration: A Conversion Playbook for Municipal CIS Replacement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://muni-link.com/blog/legacy-utility-billing-data-migration-playbook/"
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-22",
    "headline": "Cloud Utility Billing: The Business Case for Finance and IT",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://muni-link.com/blog/cloud-based-utility-billing-benefits/"
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Municipal Utility Billing Software Explained: How It Works Across the Meter-to-Cash Cycle",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://muni-link.com/blog/municipal-utility-billing-software-guide/"
   },
   {
    "date": "2026-11-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Choosing Cloud Utility Billing Software for Municipalities: 6 Criteria That Matter More Than the SaaS Label",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://muni-link.com/blog/cloud-utility-billing-software-municipalities/"
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "How a Utility Billing Customer Portal Benefits Customers and Utilities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://muni-link.com/blog/utility-billing-customer-portal-features/"
@@ -74,39 +121,14 @@
   },
   {
    "date": "2026-10-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Essential Tools for Municipalities to Manage Utility Billing and Customer Information Efficiently",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://muni-link.com/blog/essential-municipal-utility-billing-tools/"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-17",
-   "headline": "Unlocking Seamless Communication: Local Government Utility Notification Strategies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://muni-link.com/blog/municipal-utility-notification-strategies/"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "index-text",
-   "first_seen": "2026-10-09",
-   "headline": "Integrating Accounting and Mapping Systems for Seamless Municipal Utility Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://muni-link.com/blog/municipal-utility-software-integration-guide/"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "index-text",
-   "first_seen": "2026-10-09",
-   "headline": "Maximizing Customer Engagement with Muni-Link\u2019s Utility Communication Tools",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://muni-link.com/blog/utility-customer-engagement-muni-link-communication-tools-mobile-apps/"
   }
  ],
  "profile": {

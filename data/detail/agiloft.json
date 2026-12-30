@@ -1,10 +1,32 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-30",
+   "headline": "What\u2019s Next for CLM in the New Year? 7 Predictions for 2027",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.agiloft.com/posts/2027-new-year-predictions-for-contract-management-teams"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "How to Close Deals Faster Without Losing Legal Control",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.agiloft.com/posts/how-to-close-deals-faster-without-losing-legal-control-salesforce-agiloft"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "near-h1",
    "first_seen": "2026-12-21",
    "headline": "Agiloft Recognised at Newsweek AI Impact Awards APAC & EMEA 2026 for Transforming Enterprise Contract Management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://agiloft.com/news/newsweek-ai-impact-awards-apac-emea-2026-clm"
@@ -14,15 +36,18 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "Agiloft Earns \"A\" Grade and Positive Outlook from MGI Research, Citing Above-Market Growth and Healthcare Strength",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://agiloft.com/news/agiloft-earns-a-grade-and-positive-outlook-from-mgi-research"
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Wer andere f\u00fchren will, muss sich zun\u00e4chst selbst f\u00fchren: Warum klare Ziele f\u00fcr F\u00fchrungskr\u00e4fte im Rechtswesen so wichtig sind",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://agiloft.com/de/posts/legal-executives-first-operating-decision"
@@ -32,6 +57,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-23",
    "headline": "Clause Libraries Explained: Standardizing Contracts for Faster Approvals",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.agiloft.com/posts/how-to-streamline-contract-management-with-a-clause-library"
@@ -41,6 +67,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-23",
    "headline": "Selecting and Scaling a Contract Management Solution For Your Enterprise",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.agiloft.com/posts/contract-management-for-enterprises"
@@ -50,6 +77,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-08",
    "headline": "Agiloft Named to Inc.\u2019s 2026 Best in Business List in Best AI Implementation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://agiloft.com/news/agiloft-named-to-inc-2026-best-in-business-list"
@@ -59,6 +87,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "You Negotiated the Contract Value. Who's Making Sure You Actually Get It?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.agiloft.com/posts/you-negotiated-the-contract-value-make-sure-you-actually-get-it"
@@ -68,6 +97,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-03",
    "headline": "Agiloft Named a Leader in IDC MarketScape for Worldwide Contract Life-Cycle Management Software for Corporate Legal 2026-2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://agiloft.com/news/agiloft-named-a-leader-in-idc-marketscape-2026-2027"
@@ -77,6 +107,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Before You Lead the Function, Lead Yourself: Why Purpose Is the Legal Executive\u2019s First Operating Decision",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://agiloft.com/blog/legal-executives-first-operating-decision"
@@ -85,28 +116,11 @@
    "date": "2026-11-17",
    "date_source": "near-h1",
    "first_seen": "2026-11-17",
-   "headline": "Agiloft Named a Leader in CLM Platforms Analyst Report",
+   "headline": "Agiloft Positioned as a Leader in Contract Lifecycle Management Platforms Report by Independent Research Firm",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://agiloft.com/news/positioned-as-a-leader-in-clm-platforms-report-by-independent-research-firm"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-12",
-   "headline": "Agiloft Named \u201cContract Management Platform of the Year\u201d by LegalTech Breakthrough",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://agiloft.com/news/named-contract-management-platform-of-the-year-by-legaltech-breakthrough"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-13",
-   "headline": "Agiloft Names Nick Bowles SVP, EMEA, to Lead Next Phase of Regional Growth",
-   "kind": "leadership",
-   "kind_rule": "Names",
-   "url": "https://agiloft.com/news/nick-bowles-named-svp-emea"
   }
  ],
  "profile": {

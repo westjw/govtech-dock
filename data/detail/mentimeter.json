@@ -2,56 +2,68 @@
  "news": [
   {
    "date": "2023-11-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
-   "headline": "New report finds meetings aren\u2019t dead, but low engagement is killing productivity",
+   "headline": "New State of Meetings Report finds meetings aren\u2019t dead, but low engagement is killing productivity",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mentimeter.com/blog/press-releases/new-state-of-meetings-report-finds-meetings-arent-dead-but-low-engagement-is"
   },
   {
    "date": "2023-08-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
-   "headline": "Mentimeter now available on Microsoft AppSource",
+   "headline": "Mentimeter Now Available on Microsoft AppSource",
+   "headline_source": "article",
    "kind": "product",
-   "kind_rule": "now available",
+   "kind_rule": "Now Available",
    "url": "https://www.mentimeter.com/blog/press-releases/mentimeter-now-available-on-microsoft-appsource"
   },
   {
    "date": "2023-05-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Former Slack and Dropbox executive Johann Butting joins Mentimeter\u2019s Board of Directors",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Board of Directors",
    "url": "https://www.mentimeter.com/blog/press-releases/former-slack-and-dropbox-executive-johann-butting-joins-mentimeters-board"
   },
   {
    "date": "2023-03-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
-   "headline": "Mentimeter announces expansion of new North American HQ as company scales for growth",
+   "headline": "Mentimeter Announces Expansion of New North American Headquarters in Toronto as Company Scales for Growth",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mentimeter.com/blog/press-releases/mentimeter-announces-expansion-of-new-north-american-headquarters-in-toronto"
   },
   {
    "date": "2022-08-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
-   "headline": "Anna Gullstrand appointed Mentimeter's acting CEO, co-founder Johnny Warstr\u00f6m goes on parental leave",
+   "headline": "Anna Gullstrand, current Chief People and Culture Officer, appointed Mentimeter's acting CEO, while co-founder Johnny Warstr\u00f6m goes on parental leave until January 2023",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "appointed",
    "url": "https://www.mentimeter.com/blog/press-releases/anna-gullstrand-current-chief-people-and-culture-officer-appointed"
   },
   {
    "date": "2022-06-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
-   "headline": "Mentimeter announces $42M Series C to expand presence in NAMER and APAC",
+   "headline": "Mentimeter Announces $42M Series C to Expand its Engaging, Inclusive and Productive Meeting Platform in U.S.",
+   "headline_source": "article",
    "kind": "funding",
-   "kind_rule": "announces $42M Series C",
+   "kind_rule": "Announces $42M Series C",
    "url": "https://www.mentimeter.com/blog/press-releases/mentimeter-announces-usd42m-series-c-to-expand-its-engaging-inclusive-and"
   }
  ],

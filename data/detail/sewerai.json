@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "How an El Ni\u00f1o winter becomes your best I&I data",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sewerai.com/resources/how-an-el-nino-winter-becomes-your-best-i-and-i-data"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "card-date",
    "first_seen": "2026-12-21",
    "headline": "Making a list, checking it twice: how two-pass review keeps submittals from bouncing",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sewerai.com/resources/how-two-pass-review-keeps-submittals-from-bouncing"
@@ -14,6 +25,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-14",
    "headline": "How leftover budget becomes next year's head start",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sewerai.com/resources/how-leftover-budget-becomes-next-years-head-start"
@@ -23,6 +35,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-07",
    "headline": "Inside the Black Box: Understanding How Command Center Works",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sewerai.com/resources/inside-the-black-box-understanding-how-command-center-works"
@@ -32,6 +45,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-30",
    "headline": "How a clean submittal turns into a paid invoice",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sewerai.com/resources/how-a-clean-submittal-turns-into-a-paid-invoice"
@@ -41,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "How one utility turned 108 hours of cross bore review into 32",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sewerai.com/resources/how-one-utility-turned-108-hours-of-cross-bore-review-into-32"
@@ -50,6 +65,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-16",
    "headline": "How to prep for the council vote on AI sewer inspection",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sewerai.com/resources/how-to-prep-for-the-council-vote-on-ai-sewer-inspection"
@@ -59,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "How one contractor got three extra months of production without adding a crew",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sewerai.com/resources/three-extra-months-production-without-adding-a-crew"
@@ -68,6 +85,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-03",
    "headline": "From Shelf to GIS: Putting Legacy Sewer Inspections to Work",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sewerai.com/resources/from-shelf-to-gis-putting-legacy-sewer-inspections-to-work"
@@ -77,6 +95,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-26",
    "headline": "Waterloop Podcast: AI Moves From Answers To Action",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sewerai.com/resources/waterloop-podcast-ai-moves-from-answers-to-action"
@@ -86,6 +105,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-19",
    "headline": "A $33 Million Rehab Program, Built on Data the Utility Could Actually Trust",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sewerai.com/resources/33-million-rehab-program-built-on-trusted-data"
@@ -98,15 +118,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sewerai.com/resources/from-cleaning-truck-to-inspection-truck"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "card-date",
-   "first_seen": "2026-10-05",
-   "headline": "Doing More With Less: Modernizing Without Adding Headcount",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sewerai.com/resources/doing-more-with-less-modernizing-without-adding-headcount"
   }
  ],
  "profile": {

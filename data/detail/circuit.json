@@ -74,27 +74,33 @@
   },
   {
    "date": "2026-08-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "3 Things to Consider When Choosing a Microtransit Provider for Mid-Sized US Cities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ridecircuit.com/blog/3-things-to-consider-when-choosing-a-microtransit-provider-for-mid-sized-us-cities"
   },
   {
    "date": "2026-08-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Which microtransit platforms do city governments in the United States use?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ridecircuit.com/blog/microtransit-platforms-city-governments-use"
   },
   {
    "date": "2026-07-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Circuit Champions: The People Moving Cities with Erin Wortman",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ridecircuit.com/blog/circuit-champions-erin"

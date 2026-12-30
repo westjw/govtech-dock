@@ -5,6 +5,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-21",
    "headline": "FIDO Tech partners with Aquabox to support clean water in a crisis",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fido.tech/news/fido-tech-partners-with-aquabox-to-support-clean-water-in-a-crisis/"
@@ -13,25 +14,18 @@
    "date": "2026-12-16",
    "date_source": "card-date",
    "first_seen": "2026-12-19",
-   "headline": "FIDO Tech and AqVerium Strategic Partnership Author Dec 16, 2026 Read 5 min",
+   "headline": "FIDO Tech and AqVerium Strategic Partnership",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fido.tech/articles/news/fido-tech-and-aqverium-strategic-partnership/"
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "FIDO Tech recognised as an Oxford Gold Standard Internship Host for 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://fido.tech/news/fido-tech-awarded-iso-14001-certification-for-commitment-to-environmental-excellence-2/"
-  },
-  {
-   "date": "2026-12-07",
    "date_source": "card-date",
    "first_seen": "2026-12-08",
-   "headline": "FIDO Tech recognised as an Oxford Gold Standard Internship Host for 2026 Author Dec 7, 2026 Read 1 min",
+   "headline": "FIDO Tech recognised as an Oxford Gold Standard Internship Host for 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fido.tech/news/fido-tech-recognised-as-an-oxford-gold-standard-internship-host-for-2026/"
@@ -41,6 +35,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-07",
    "headline": "Tom Norman joins FIDO Tech as Business Development Manager for the UK and APAC",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fido.tech/news/tom-norman-joins-fido-tech-as-business-development-manager-for-the-uk-and-apac/"
@@ -77,6 +72,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-13",
    "headline": "FIDO Tech wins joint EMMA award for AI-powered water leak reduction project",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fido.tech/news/fido-tech-northumbrian-water-win-joint-emma-award/"
@@ -86,6 +82,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-13",
    "headline": "What's new in the FIDO app version 3.5.0",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "version 3",
    "url": "https://fido.tech/news/whats-new-in-fidosmart-app-version-3-5-0/"
@@ -95,6 +92,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-08",
    "headline": "FIDO Tech appoints Jamie Stapleton as Chief Technology Officer",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as Chief",
    "url": "https://fido.tech/news/fido-tech-appoints-jamie-stapleton-as-chief-technology-officer/"
@@ -104,9 +102,20 @@
    "date_source": "card-date",
    "first_seen": "2026-09-10",
    "headline": "David Archard takes key FIDO US business development role",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fido.tech/news/david-archard-takes-key-fido-us-business-development-role/"
+  },
+  {
+   "date": "2026-07-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Mobilize your non-leak staff and unlock hidden field resource",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fido.tech/news/mobilize-non-leak-staff-and-unlock-hidden-field-resource/"
   }
  ],
  "profile": {

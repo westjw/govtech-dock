@@ -12,6 +12,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Your Visitor Management Questions, Answered",
@@ -22,6 +23,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "What Can You See With GoGuardian When Students Use AI?",
@@ -42,6 +44,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "6 Signs It's Time to Replace Your School's Visitor Management System",
@@ -52,6 +55,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "How to Introduce a New Visitor Check-In System to Parents and Guardians",
@@ -62,6 +66,7 @@
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Do Schools Need New Hardware for a Visitor Management System?",
@@ -82,6 +87,7 @@
   },
   {
    "date": "2026-11-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "How Long Does It Take to Implement a School Visitor Management System?",
@@ -92,6 +98,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Introducing GoGuardian Visitor: Visitor Management Built for K-12",
@@ -102,6 +109,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "How Do Schools Enforce Custody Orders at the Front Desk?",

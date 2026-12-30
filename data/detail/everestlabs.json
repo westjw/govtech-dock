@@ -50,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why 2026 Could Be The \"ChatGPT Moment\" For The Industrial World",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everestlabs.ai/blog/why-2026-could-be-the-chatgpt-moment-for-the-industrial-world"
@@ -95,6 +96,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "EverestLabs Launches First-Ever Agentic AI Platform For Materials Processing, Recovery and Recycling Facilities",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://everestlabs.ai/news/everestlabs-launches-first-ever-agentic-ai-platform-for-materials-processing-recovery-and-recycling-facilities"

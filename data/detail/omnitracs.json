@@ -11,6 +11,7 @@
   },
   {
    "date": "2025-03-10",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Dashcams are Coming to British Columbia",
@@ -20,42 +21,51 @@
   },
   {
    "date": "2025-01-23",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Fleet Camera Systems: A Comprehensive Guide to Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnitracs.com/blog/fleet-camera-systems-a-comprehensive-guide-to-safety"
   },
   {
    "date": "2025-01-16",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "The Best Truck for Hotshot Deliveries",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnitracs.com/blog/the-best-truck-for-hotshot-deliveries"
   },
   {
    "date": "2025-01-09",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "How to Use Supply Chain Predictive Analytics",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnitracs.com/blog/how-to-use-supply-chain-predictive-analytics"
   },
   {
    "date": "2025-01-02",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "How Will AI Trucking Disrupt the Supply Chain?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnitracs.com/blog/how-will-ai-trucking-disrupt-the-supply-chain"
   },
   {
    "date": "2024-12-26",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "What is a Bobtail Truck? Dangers of Trailer-Free Driving",
@@ -65,15 +75,18 @@
   },
   {
    "date": "2024-12-19",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
-   "headline": "How is Your Following Distance Measured? Avoid Tailgating Trouble",
+   "headline": "How is Your Following Distance Measured?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnitracs.com/blog/how-is-your-following-distance-measured-avoid-tailgating-trouble"
   },
   {
    "date": "2024-12-12",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Fleet Fuel Management Systems: Mastering Operational Efficiency",
@@ -83,6 +96,7 @@
   },
   {
    "date": "2024-12-09",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "The DOT 150 Air-Mile Exemption: Navigating Compliance and Fleet Safety",
@@ -92,18 +106,22 @@
   },
   {
    "date": "2024-12-09",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Creating a Fleet Safety Policy: 9 Steps for Success",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnitracs.com/blog/creating-a-fleet-safety-policy-9-steps-for-success"
   },
   {
    "date": "2024-12-09",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "9 Trucking Technology Trends Reshaping the Industry",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnitracs.com/blog/9-trucking-technology-trends-reshaping-the-industry"

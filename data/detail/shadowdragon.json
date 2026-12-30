@@ -4,7 +4,8 @@
    "date": "2026-12-18",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
-   "headline": "View How a regional bank's financial crime unit traced a crypto fraud network using OSINT investigation tools",
+   "headline": "How a regional bank\u2019s financial crime unit traced a crypto fraud network using OSINT investigation tools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shadowdragon.io/resources/crypto-fraud-investigation-with-osint/"
@@ -13,7 +14,8 @@
    "date": "2026-11-30",
    "date_source": "index-text",
    "first_seen": "2026-12-01",
-   "headline": "View ShadowDragon\u00ae Receives Frost and Sullivan\u2019s 2026 Global Transformational Innovation Leadership Recognition",
+   "headline": "ShadowDragon\u00ae Receives Frost and Sullivan\u2019s 2026 Global Transformational Innovation Leadership Recognition",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shadowdragon.io/resources/shadowdragon-frost-sullivan-2026-osint-recognition/"
@@ -22,16 +24,37 @@
    "date": "2026-11-13",
    "date_source": "index-text",
    "first_seen": "2026-11-13",
-   "headline": "View How a metropolitan police department closed cases faster with OSINT investigation tools",
+   "headline": "How a metropolitan police department closed cases faster with OSINT investigation tools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shadowdragon.io/resources/osint-investigation-tools-police-case-study/"
   },
   {
+   "date": "2026-11-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "22 Best Fraud Detection Software Tools: A Complete Buyer\u2019s Guide",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://shadowdragon.io/blog/best-fraud-detection-software-tools/"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "open source intelligence (OSINT)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://shadowdragon.io/resources/what-is-osint/"
+  },
+  {
    "date": "2026-10-22",
    "date_source": "index-text",
    "first_seen": "2026-10-22",
-   "headline": "View OSINT for law enforcement: The complete guide",
+   "headline": "OSINT for law enforcement: The complete guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shadowdragon.io/resources/osint-for-law-enforcement/"
@@ -40,7 +63,8 @@
    "date": "2026-10-22",
    "date_source": "index-text",
    "first_seen": "2026-10-22",
-   "headline": "View 10 top OSINT data sources and how to use them",
+   "headline": "10 top OSINT data sources and how to use them",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shadowdragon.io/resources/osint-data-sources/"
@@ -49,7 +73,8 @@
    "date": "2026-10-14",
    "date_source": "index-text",
    "first_seen": "2026-10-14",
-   "headline": "View OSINT for executive protection: reducing risk to executives",
+   "headline": "OSINT for executive protection: reducing risk to executives",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shadowdragon.io/resources/osint-for-executive-protection/"
@@ -58,7 +83,8 @@
    "date": "2026-10-14",
    "date_source": "index-text",
    "first_seen": "2026-10-14",
-   "headline": "View How to use OSINT for brand protection",
+   "headline": "How to use OSINT for brand protection",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shadowdragon.io/resources/osint-for-brand-protection/"
@@ -67,7 +93,8 @@
    "date": "2026-10-06",
    "date_source": "index-text",
    "first_seen": "2026-10-06",
-   "headline": "View 12 best OSINT username lookup tools for investigators",
+   "headline": "12 best OSINT username lookup tools for investigators",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shadowdragon.io/resources/osint-username-lookup-tools/"
@@ -76,37 +103,21 @@
    "date": "2026-10-05",
    "date_source": "index-text",
    "first_seen": "2026-10-05",
-   "headline": "View The best OSINT browser extensions: 10 tools every investigator should know",
+   "headline": "The best OSINT browser extensions: 10 tools every investigator should know",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shadowdragon.io/resources/best-osint-browser-extensions/"
   },
   {
    "date": "2026-09-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-10",
    "headline": "View 10 OSINT analysis techniques to accelerate investigations",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shadowdragon.io/resources/osint-analysis-techniques/"
-  },
-  {
-   "date": "2026-08-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "OSINT Framework: What is a better alternative?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://shadowdragon.io/resources/osint-framework-alternative/"
-  },
-  {
-   "date": "2026-08-26",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "View Google dorks: the ultimate list of search operators and commands",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://shadowdragon.io/resources/google-dorks/"
   }
  ],
  "profile": {

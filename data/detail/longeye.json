@@ -4,9 +4,10 @@
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
-   "headline": "The December product update \u2192",
+   "headline": "December Product Update \ud83c\udf84",
+   "headline_source": "article",
    "kind": "product",
-   "kind_rule": "update",
+   "kind_rule": "Update",
    "url": "https://www.longeye.com/blog/product-update-dec-2026"
   },
   {
@@ -14,6 +15,7 @@
    "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "Clearer roles and access in Longeye",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.longeye.com/blog/clearer-roles-and-access"
@@ -23,6 +25,7 @@
    "date_source": "time",
    "first_seen": "2026-11-03",
    "headline": "November Product Update \ud83e\udd83",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.longeye.com/blog/product-update-nov-2026"
@@ -32,6 +35,7 @@
    "date_source": "time",
    "first_seen": "2026-10-14",
    "headline": "October Product Update \ud83c\udf42",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.longeye.com/blog/product-update-oct-2026"
@@ -91,6 +95,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Can Investigators Use AI Without Breaking CJIS?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.longeye.com/blog/ai-without-breaking-cjis"

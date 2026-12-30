@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "MIH-CP Case Management: Do You Need a Nurse or a Care Navigator?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.julota.com/news/mih-cp-case-management-do-you-need-a-nurse-or-a-care-navigator/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "The Choice Before the Charge: Psychology, Behavior, and Police Response to a Mental Health Crisis",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.julota.com/news/the-choice-before-the-charge-psychology-behavior-and-police-response-to-a-mental-health-crisis/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Closed-Loop Referrals: How MIH-CP Programs Keep Patients Out of the ER",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.julota.com/news/closed-loop-referrals-mih-cp/"

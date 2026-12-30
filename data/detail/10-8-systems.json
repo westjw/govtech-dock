@@ -2,108 +2,132 @@
  "news": [
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "When More Makes the Job Harder",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.10-8systems.com/insights/dispatcher-workload-more-technology"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Fiscal Court awards 911 dispatch contract to 10-8 Systems",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "awards 911 dispatch contract",
    "url": "https://www.10-8systems.com/insights/harrison-county-kentucky-selects-10-8-systems-for-911-dispatch"
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "When Legacy Infrastructure Grounds a Nation, Public Safety Should Pay Attention",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.10-8systems.com/insights/faa-ground-stop-cad-continuity"
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Standing Still on Legacy CAD Isn\u2019t Free",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.10-8systems.com/insights/legacy-cad-cost"
   },
   {
    "date": "2026-10-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "In a Small Community, the Person Is the Redundancy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.10-8systems.com/insights/small-community-person-is-the-redundancy"
   },
   {
    "date": "2026-10-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Your CAD Runs on Deadlines You Don't Set",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.10-8systems.com/insights/your-cad-runs-on-deadlines-you-dont-set"
   },
   {
    "date": "2026-10-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Every Minute a System Can't Save Lands on a Dispatcher or a Responder",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.10-8systems.com/insights/dispatch-technology-gaps-cost-time"
   },
   {
    "date": "2026-10-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Between the AI Strategy and the 911 Console",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.10-8systems.com/insights/ai-strategy-911-dispatch"
   },
   {
    "date": "2026-09-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Rural Dispatch: When The System Has Gaps",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.10-8systems.com/insights/dispatch-technology-gaps"
   },
   {
    "date": "2026-08-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Your Legacy CAD Can\u2019t Do What\u2019s Next.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.10-8systems.com/insights/ai-ready-cad"
   },
   {
    "date": "2026-08-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Most \u201cCloud\u201d CAD Isn\u2019t. Here\u2019s How to Tell",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.10-8systems.com/insights/cloud-washing-cad"
   },
   {
    "date": "2026-07-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "A Short Evolutionary History of CAD (and Why Some Systems Never Left the Cave)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.10-8systems.com/insights/a-short-evolutionary-history-of-cad"

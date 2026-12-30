@@ -57,12 +57,23 @@ CARDS = {
 }
 
 
+# NOTHING THIRD-PARTY IS FETCHED TO DRAW A CARD (2026-12-25, the owner's
+# "comply with cloudflare"). The card is our own markup, but it linked Google
+# Fonts' stylesheet, so every redraw sent a browser of ours to
+# fonts.googleapis.com and fonts.gstatic.com with no robots.txt asked. The
+# link is gone: the face is Archivo where this machine has it installed, the
+# system's sans-serif where it has not (a redraw on a machine without Archivo
+# draws the cards in that face - install Archivo first to keep the look), and
+# the mascot is inline. The browser asks nothing of anybody: its context
+# aborts every request (main, NO_REQUESTS) and runs no service worker.
+NO_REQUESTS = "**/*"
+
+
 def card_html(title: str, sub: str, brand: dict, mascot_b64: str) -> str:
     p = brand["palette"]
     ink, ice, beak = p["penguin"]["hex"], p["ice"]["hex"], p["beak"]["hex"]
     badge = p["badge"]["hex"]
     return f"""<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
  *{{margin:0;padding:0;box-sizing:border-box}}
  body{{width:1200px;height:630px;background:{ink};color:{ice};
@@ -116,12 +127,19 @@ def main() -> int:
     sys.path.insert(0, str(ROOT / "scripts"))
     import render_fetch            # browser_env: no secret in a browser's environment
     with sync_playwright() as pw:
-        br = pw.chromium.launch(env=render_fetch.browser_env())
-        page = br.new_page(viewport={"width": 1200, "height": 630},
-                           device_scale_factor=1)
+        # no secret in its environment, and no site it could reach itself
+        # (render_fetch.launch_args), as every browser here is launched
+        br = pw.chromium.launch(env=render_fetch.browser_env(), args=render_fetch.launch_args())
+        # one honest identity, though it asks nothing of anybody (NO_REQUESTS)
+        ctx = br.new_context(user_agent=render_fetch.UA, service_workers="block",
+                             viewport={"width": 1200, "height": 630},
+                             device_scale_factor=1)
+        ctx.route(NO_REQUESTS, lambda route: route.abort("blockedbyclient"))
+        render_fetch.no_sockets(ctx)
+        page = ctx.new_page()
         for name, (title, sub) in CARDS.items():
             page.set_content(card_html(title, sub.format(orgs=orgs, hiring=hiring), brand, b64))
-            page.wait_for_timeout(650)           # the webfont
+            page.wait_for_timeout(650)           # the layout and the inline mascot
             page.screenshot(path=str(OUT / f"{name}.png"))
             print(f"  wrote assets/og/{name}.png")
         br.close()

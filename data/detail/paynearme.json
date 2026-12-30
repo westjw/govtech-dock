@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "The Hidden Cost of Payment Friction in Auto Lending",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.paynearme.com/blog/the-hidden-cost-of-payment-friction-in-auto-lending/"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "PayNearMe Named Highly Commended for Best Consumer Payments Solution at 2026 PayTech Awards USA",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://home.paynearme.com/blog/payments-paytech-awards-2026/"
@@ -14,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Payment Operations Costs: How Automation Helps Close The Payment Experience Gap",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://home.paynearme.com/blog/payment-operations-costs/"
@@ -23,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Payment Support Costs: How Support Helps Close the Payment Experience Gap",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://home.paynearme.com/blog/payment-support-costs/"
@@ -68,6 +81,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "PayNearMe Launches AI Servicing and Collections Agent to Help Support Teams Scale While Lowering the Cost to Serve",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://home.paynearme.com/press/paynearme-launches-ai-servicing-and-collections-agent-to-help-support-teams-scale-while-lowering-the-cost-to-serve/"
@@ -98,15 +112,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://home.paynearme.com/blog/agentic-ai-the-future-of-ai-in-payments/"
-  },
-  {
-   "date": "2026-09-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-11",
-   "headline": "What AI Looks Like in Payments in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://home.paynearme.com/blog/what-ai-looks-like-in-payments-in-2026/"
   }
  ],
  "profile": {

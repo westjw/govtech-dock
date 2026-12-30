@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-30",
+   "headline": "The Decision Supply Chain: How Information Becomes a Human Services Decision",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redmane.com/the-decision-supply-chain-how-information-becomes-a-human-services-decision/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "feed",
    "first_seen": "2026-12-19",

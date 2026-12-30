@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Top 3 Challenges Insurance Agencies Will Need to Overcome in 2027: Softer Rates, Record Switching and Stalled AI",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://entrinsik.com/blog/insurance-agency-challenges-2027/"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Commission Reconciliation in Insurance Agencies: How to Manage Discrepancies and Recover Lost Commissions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://entrinsik.com/blog/commission-reconciliation-insurance-agencies/"
@@ -14,6 +25,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-07",
    "headline": "Cal Lutheran Featured in Tambellini Group Case Study on AI-Assisted App Development",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://entrinsik.com/news/cal-lutheran-tambellini-case-study-ai-app-development/"
@@ -23,6 +35,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-04",
    "headline": "Right Data. Right Person. Right Time. Three Things Insurance Agencies Should Take Into 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://entrinsik.com/blog/right-data-right-person-right-time-insurance-agencies-2027/"
@@ -32,6 +45,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-01",
    "headline": "5 Lessons Insurance Agencies Should Take Away From 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://entrinsik.com/blog/insurance-agency-lessons-2026/"
@@ -41,6 +55,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-30",
    "headline": "How Informer GO Helps Agencies Improve Producer Performance and Client Retention",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://entrinsik.com/blog/how-informer-go-helps-agencies-improve-producer-performance-client-retention/"
@@ -50,6 +65,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-24",
    "headline": "Insurance Agency Modernization: Empowering Your Team to Build Smarter Solutions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://entrinsik.com/blog/insurance-agency-modernization-empowering-your-team/"
@@ -59,6 +75,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-21",
    "headline": "The Four Levels of Reporting Maturity: Where Does Your Agency Stand?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://entrinsik.com/blog/four-levels-reporting-maturity-insurance-agency/"
@@ -68,6 +85,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-21",
    "headline": "What Your Regional Manager Should See Every Monday Morning",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://entrinsik.com/blog/monday-morning-magic-report-equipment-rental/"
@@ -98,16 +116,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://entrinsik.com/blog/why-annual-planning-reporting-no-longer-work-insurance-industry/"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Brad Leupen on the Title Agents Podcast: Turning Title Agency Data Into Growth with AI and Business Intelligence",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://entrinsik.com/news/brad-leupen-title-agents-podcast-data-ai/"
   }
  ],
  "profile": {

@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Digital Forms Can Help Tackle the 2025 US Teacher Shortage",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://droplet.io/blog/how-digital-forms-can-help-tackle-the-us-teacher-shortage"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Embracing Your Digital Transformation Journey: Practical Guide for 2025",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://droplet.io/blog/embracing-your-digital-transformation-journey"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The No-BS Guide to Class Registration Software: 14 Tools for Every Business Model",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://droplet.io/blog/class-registration-software-guide"
@@ -77,6 +80,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Electronic Signatures Are Changing the Game",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://droplet.io/blog/how-electronic-signatures-are-changing-the-game"

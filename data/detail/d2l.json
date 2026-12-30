@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "AI in higher education: learning from research, students, and educators",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.d2l.com/blog/ai-in-higher-education-learning-from-research-students-and-educators/"
+  },
+  {
    "date": "2026-12-24",
    "date_source": "near-h1",
    "first_seen": "2026-12-25",
@@ -42,6 +52,7 @@
   },
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Why content portability shouldn\u2019t dictate learning design",
@@ -55,6 +66,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-21",
    "headline": "D2L earns five 2026 Brandon Hall Group\u2122 Excellence in EdTech Awards",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/newsroom/d2l-earns-five-2026-brandon-hall-group-excellence-in-edtech-awards/"
@@ -92,6 +104,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "D2L named a Leader in 40 G2 Winter 2027 Reports",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/newsroom/d2l-named-a-leader-in-40-g2-winter-2027-reports/"
@@ -104,16 +117,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/blog/d2l-research-minute-rethinking-assessment-with-specifications-grading/"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "Why now is the time to uncomplicate learning content creation",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/blog/native-lms-authoring/"
   }
  ],
  "profile": {

@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-30",
+   "headline": "3 Event Industry Trends That Will Shape 2027",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomomentus.com/blog/3-event-industry-trends-shaping-2027"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "near-h1",
    "first_seen": "2026-12-24",
-   "headline": "Core Features of an Effective Safety Event Reporting System",
+   "headline": "Event Risk: What It Is, Why It Matters & How to Reduce It",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomomentus.com/blog/what-is-event-risk-management"
@@ -14,6 +25,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-24",
    "headline": "Enhancing Safety Protocols with Arena and Sporting Event Software",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomomentus.com/blog/enhancing-safety-protocols-with-arena-and-sporting-event-software"
@@ -49,7 +61,8 @@
    "date": "2026-12-21",
    "date_source": "near-h1",
    "first_seen": "2026-12-24",
-   "headline": "biggest event risks venues face",
+   "headline": "The 8 Biggest Event Risks Venues Face in 2023",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomomentus.com/blog/the-8-biggest-event-risks-venues-face-in-2023"
@@ -59,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Unified Event Platform vs. Separate Tools: Which Is Better for Venues in 2026?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomomentus.com/blog/unified-event-platform"
@@ -68,6 +82,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "White Label Ticketing Software: Should Venues Own Their Ticketing Data?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomomentus.com/blog/white-label-ticketing-software"
@@ -77,6 +92,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "Event Budgeting Software for Venues: How to Compare Tools and Dashboards in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomomentus.com/blog/event-budgeting-software"
@@ -86,6 +102,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "AI Lead Scoring for Venues: How to Prioritize Inbound Event Inquiries",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomomentus.com/blog/ai-lead-scoring-for-venues"
@@ -98,15 +115,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomomentus.com/blog/venue-and-event-technology-innovation"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-10",
-   "headline": "event management software features",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomomentus.com/blog/10-features-to-look-for-in-event-management-software"
   }
  ],
  "profile": {

@@ -73,7 +73,10 @@ or approved, and no not/never/yet/waiting/pending; any other value - True,
 "yes", a status note - leaves signing off and fails the self-test) and
 signing returns exactly as before. Before that, `--try URL` sends ONE signed
 GET whatever the switch says, to test a signed read on purpose (CLAUDE.md, Web
-Bot Auth, has the steps).
+Bot Auth, has the steps) - from GitHub Actions only, and never of a host the
+run holds refused (2026-12-25, the owner: "comply with cloudflare": a target
+that refused the crawler is not asked from another machine or network, and
+the owner's Mac is one).
 """
 from __future__ import annotations
 
@@ -479,8 +482,20 @@ def try_signed(url: str, *, k=_UNSET, out=None) -> int:
     redirect followed, and never a Workday host while the Mac's own Workday
     job reads. Prints the status and whether cf-mitigated was set - never the
     key or a signature header's value. 0 = a 2xx with no cf-mitigated; 1 =
-    anything else; 2 = it could not be tried."""
+    anything else; 2 = it could not be tried.
+
+    ONLY ON GITHUB ACTIONS, AND NEVER OF A HOST THE RUN HOLDS REFUSED
+    (2026-12-25, the owner: "comply with cloudflare"). The crawler asks from
+    GitHub's runners; a --try from the owner's Mac or any other machine is a
+    request from another network, and a target that refused the crawler is
+    not asked from one. So it refuses, asking nothing (exit 2), unless
+    GITHUB_ACTIONS is 'true', and refuses a host ats.refused_host() names."""
     out = sys.stdout if out is None else out
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        print("not tried: --try runs on GitHub Actions only (GITHUB_ACTIONS is not 'true'). A target that "
+              "refused the crawler is not asked from another machine or network (owner, 2026-12-25: "
+              "\"comply with cloudflare\"); nothing was asked", file=sys.stderr)
+        return 2
     k = key() if k is _UNSET else k
     if k is None:
         print(f"no key: set {KEY_ENV} or put it at ~/{KEY_FILE}", file=sys.stderr)
@@ -494,6 +509,11 @@ def try_signed(url: str, *, k=_UNSET, out=None) -> int:
     ua = ats.UA["User-Agent"]
     if not _crawler_request(url, ua):
         print(f"not a page the crawler signs (http(s), not an API): {url}", file=sys.stderr)
+        return 2
+    earlier = ats.refused_host(url)
+    if earlier:
+        print(f"not tried: {ats.refusal_key(url)} refused the crawler earlier this run ({earlier[:120]}); "
+              f"nothing more is sent there", file=out)
         return 2
     if ats._gate_key(url) == "workday":
         # never in the middle of the Mac's own Workday read (23:40, 07:10): a
@@ -520,6 +540,7 @@ def try_signed(url: str, *, k=_UNSET, out=None) -> int:
     try:
         r = requests.get(url, headers=dict(ats.UA), timeout=ats.TIMEOUT, allow_redirects=False, stream=True)
     except requests.RequestException as exc:
+        ats.heard(url, None)                              # (no answer: the gate's probe, if this was it)
         print(f"no answer: {type(exc).__name__}", file=out)
         return 1
     finally:
@@ -527,6 +548,18 @@ def try_signed(url: str, *, k=_UNSET, out=None) -> int:
     try:
         signed = all(n in r.request.headers for n in HEADERS)
         mitigated = r.headers.get("cf-mitigated")
+        # A REFUSAL HERE IS A REFUSAL (2026-12-25, the owner: "comply with
+        # cloudflare"): read as every crawler answer is read (ats._answer_refuses:
+        # a 401 or 403 refuses the host, a challenge at any status too), and a
+        # 429 held at the gate as any 429 is, so this one GET is the last one
+        # the host is sent while it refuses - for the job, and by the ledger
+        # after it
+        try:
+            ats._answer_refuses(url, r, read=False)
+        except ats.Challenged:
+            mitigated = mitigated or "a challenge"
+        if r.status_code == 429:
+            ats._held(url, r)
     finally:
         r.close()
     where = " (a redirect, not followed)" if 300 <= r.status_code < 400 else ""

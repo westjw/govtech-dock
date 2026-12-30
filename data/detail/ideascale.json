@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-06-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Closing the Innovation Impact Gap: How Government Agencies Prove ROI on Citizen Engagement",
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Architecture of an Outcomes-Driven Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ideascale.com/blog/the-architecture-of-an-outcomes-driven-platform/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Government Innovation\u2019s Moneyball Moment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ideascale.com/blog/government-innovations-moneyball-moment/"
@@ -32,12 +35,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Black Box After Idea Selection: Why Innovation Programs Break in Execution",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ideascale.com/blog/the-black-box-after-idea-selection-why-innovation-programs-break-in-execution-2/"
   },
   {
    "date": "2026-03-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "IdeaScale Product Update: Reporting, Admin, and Custom Pages",
@@ -104,6 +109,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "NIH Awards IdeaScale $6M Contract to Close the Research Gap",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Awards IdeaScale $6M Contract",
    "url": "https://ideascale.com/blog/nih-awards-ideascale-6m-contract-to-close-the-research-gap/"

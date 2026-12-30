@@ -22,6 +22,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "VIVOTEK and March Networks Showcase Connected Intelligence at ISC East 2026",
@@ -32,6 +33,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Behind the Lens \u2013 October 2026",
@@ -42,6 +44,7 @@
   },
   {
    "date": "2026-10-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "PHP vulnerabilities CVE-2026-109618 and CVE-2026-109619",
@@ -52,6 +55,7 @@
   },
   {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-15",
    "headline": "VIVOTEK and March Networks Bring AI Video Intelligence to Security Canada Central",
@@ -62,6 +66,7 @@
   },
   {
    "date": "2026-10-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-14",
    "headline": "Jim Hamilton Named a 2026 SIA 25 on the RISE Honoree",
@@ -72,6 +77,7 @@
   },
   {
    "date": "2026-10-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-09",
    "headline": "Behind the Lens \u2013 September 2026",

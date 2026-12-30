@@ -5,6 +5,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Saying Goodbye to Ameelio Mail",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ameelio.org/posts/goodbye-mail"
@@ -14,6 +15,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Three National Leaders Join Ameelio Board of Directors!",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Board of Directors",
    "url": "https://www.ameelio.org/posts/ameelio-board-of-directors-welcomes-three-national-leaders"
@@ -23,6 +25,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Ameelio and Tech Goes Home Celebrate Grant Award from Massachusetts Broadband Institute",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ameelio.org/posts/ameelio-and-tech-goes-home-celebrate-grant-award-from-massachusetts-broadband-institute"
@@ -32,6 +35,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Ameelio Recommended for NTIA Digital Equity Competitive Grant to Transform Digital Access in Corrections",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ameelio.org/posts/ameelio-recommended-for-ntia-digital-equity-competitive-grant-to-transform-digital-access-in-corrections"
@@ -41,6 +45,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Free Calls for Massachusetts Incarcerated Loved Ones: A Vital Law Faces Budget Challenges",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ameelio.org/posts/free-calls-for-massachusetts-incarcerated-loved-ones-a-vital-law-faces-budget-challenges"

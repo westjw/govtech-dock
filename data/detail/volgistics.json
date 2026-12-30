@@ -1,70 +1,94 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "See How Many Submissions an Application Has Received in a Year",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.volgistics.com/blog/see-how-many-submissions-an-application-has-received-in-a-year/"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "How to Reduce Volunteer Turnover: Proven Strategies for Nonprofits",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/how-to-reduce-volunteer-turnover-proven-strategies-for-nonprofits/"
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Find a Volunteer\u2019s Last Access to VicNet",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/find-a-volunteers-last-access-to-vicnet/"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Go to the Schedule Tab of an Assignment From the Schedule Page",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/go-to-the-schedule-tab-of-an-assignment-from-the-schedule-page/"
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Track Additional Contact Information Using Contacts",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/track-additional-contact-information-using-contacts/"
   },
   {
    "date": "2026-11-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "Use Floating Subtotals to Track Service for Custom Times",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/use-floating-subtotals-to-track-service-for-custom-times/"
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Create a Set to Find Small or Large Service Entries",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/create-a-set-to-find-small-or-large-service-entries/"
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Create Automatic Report to Track Checklist Items",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/create-automatic-report-to-track-checklist-items/"
   },
   {
    "date": "2026-11-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Search the Event Log or a volunteer\u2019s Notes tab",
@@ -77,12 +101,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Volgistics vs. Better Impact Software Comparison: What Makes These Platforms Different?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/volgistics-vs-betterimpact-software-comparison/"
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Create Holidays to Close the Schedule on Certain Days",
@@ -98,15 +124,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/spread-holiday-cheer-with-greeting-cards/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-19",
-   "headline": "Access the Store from Setup",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.volgistics.com/blog/access-the-store-from-setup/"
   }
  ],
  "profile": {

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Why You Need to Be Using the Katapult Pro API in 2027",

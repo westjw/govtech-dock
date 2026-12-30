@@ -2,36 +2,44 @@
  "news": [
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-21",
    "headline": "GE Vernova Signs Agreement to Deploy SF6-Free Technology Across Poland\u2019s Power Grid",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Signs Agreement",
    "url": "https://www.gevernova.com/news/press-releases/ge-vernova-signs-agreement-deploy-sf6-free-technology-across-polands-power-grid"
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-16",
    "headline": "GE Vernova doubles dividend and appoints CEO Scott Strazik chair of the board",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "appoints",
    "url": "https://www.gevernova.com/news/press-releases/ge-vernova-doubles-dividend-appoints-ceo-scott-strazik-chair-board"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-09",
    "headline": "GE Vernova to modernize Shin Oita power station with advanced gas turbine technology in Japan",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gevernova.com/news/press-releases/ge-vernova-modernize-shin-oita-power-station-advanced-gas-turbine-technology-japan"
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-09",
    "headline": "GE Vernova sets GUINNESS WORLD RECORDS\u2122 title for \u201cLongest Toy Circuit\u201d to Inspire the Next Generation of Innovators",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gevernova.com/news/press-releases/ge-vernova-sets-guinness-world-recordstm-title-longest-toy-circuit-inspire-next"
@@ -53,6 +61,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gevernova.com/news/press-releases/ge-vernova-host-innovators-play-land-bostons-museum-science-december-8"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "card-date",
+   "first_seen": "2026-12-29",
+   "headline": "GE Vernova Hosts \u2018Innovators Play Land\u2019 in Bengaluru, Announces Local Grants to Inspire and Train Next Generation Innovators in India",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-hosts-innovators-play-land-bengaluru-announces-local-grants-inspire-train"
   },
   {
    "date": "2026-11-17",
@@ -92,21 +109,13 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Legs, Wings, and a Steady Hand: How the ARC Is Building Next-Generation Inspection Tools",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gevernova.com/news/articles/legs-wings-steady-hand-how-arc-building-next-generation-inspection-tools"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "How GE Vernova\u2019s New Technology Is Managing Power Swings at AI Data Centers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gevernova.com/news/articles/how-ge-vernovas-new-technology-managing-power-swings-ai-data-centers"
   }
  ]
 }

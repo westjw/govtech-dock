@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "AI in Residential Construction: Can ChatGPT Tell You if a Home Fits the Lot?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://canibuild.com/en-us/resources/insights/ai-in-residential-construction-risks/"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -84,6 +94,15 @@
    "url": "https://canibuild.com/en-us/resources/insights/construction-ai-from-software-to-service/"
   },
   {
+   "date": "2026-05-20",
+   "date_source": "index-text",
+   "first_seen": "2026-12-29",
+   "headline": "Celebrating canibuild's Remarkable Awards and Recognition in 2023",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://canibuild.com/en-us/resources/insights/celebrating-awards-in-2023/"
+  },
+  {
    "date": "2026-04-27",
    "date_source": "card-date",
    "first_seen": "2026-10-21",
@@ -91,24 +110,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://canibuild.com/en-us/resources/insights/wattle-court-checks-construction-site-zone-rules-without-consultant/"
-  },
-  {
-   "date": "2026-04-09",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Canibuild Builder Productivity 2025",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://canibuild.com/en-us/resources/insights/canibuild-builder-productivity-report/"
-  },
-  {
-   "date": "2026-04-09",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "AI Instantly Checks Site and Unlocks 195+ Rebuild Options for LA Families",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://canibuild.com/en-us/resources/insights/canibuild-x-builders-alliance-speeds-up-los-angeles-wildfire-rebuild/"
   }
  ],
  "profile": {

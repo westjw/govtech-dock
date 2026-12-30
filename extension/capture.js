@@ -723,7 +723,7 @@
       val.placeholder = none ? "nothing to type - that IS the finding"
         : { board: "https://boards.greenhouse.io/…",
             founded: "2014",
-            "posts-at": "linkedin",
+            "posts-at": "https://… - or: by email only / an outside recruiter",
             website: "https://…" }[kind.value] || "paste it";
     };
     kind.onchange = sync;

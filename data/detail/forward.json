@@ -1,10 +1,118 @@
 {
  "news": [
   {
+   "date": "2026-09-04",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "Built for What Comes Next: An Operating System for Economic Mobility",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.forwardplatform.com/post/operating-system-for-economic-mobility"
+  },
+  {
+   "date": "2026-09-04",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "Beyond the Resource Directory: The Future of 211 Service Navigation",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.forwardplatform.com/post/211-service-navigation"
+  },
+  {
+   "date": "2026-06-18",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "Closing the Navigation Gap: Connecting More Clients to the Right Resources With the Team You Have",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.forwardplatform.com/post/closing-the-navigation-gap-connecting-more-clients-to-the-right-resources-with-the-team-you-have"
+  },
+  {
+   "date": "2026-05-12",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "What Responsible AI Navigation Actually Looks Like for Nonprofits: A Practical Guide",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.forwardplatform.com/post/what-responsible-ai-navigation-actually-looks-like-for-nonprofits-a-practical-guide"
+  },
+  {
+   "date": "2026-05-12",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "The Hidden Cost of No Front Door: What Direct Service Nonprofits Lose Before Intake Ever Begins",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.forwardplatform.com/post/the-hidden-cost-of-no-front-door-what-direct-service-nonprofits-lose-before-intake-ever-begins"
+  },
+  {
+   "date": "2026-04-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "Nonprofit Program Administration: What to Get Right Before Your Budget Is Finalized",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.forwardplatform.com/post/nonprofit-program-administration-what-to-get-right-before-your-budget-is-finalized"
+  },
+  {
+   "date": "2026-04-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "Budget Season for Government Leaders: What to Get Right Before Funding Is Finalized",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.forwardplatform.com/post/budget-season-for-government-program-administrators-what-to-get-right-before-funding-is-finalized"
+  },
+  {
+   "date": "2026-03-26",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "Why One Front Door Matters for Nonprofit Stability",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.forwardplatform.com/post/why-one-front-door-matters-for-nonprofit-stability"
+  },
+  {
+   "date": "2026-02-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "Government Efficiency in 2026: HR1\u2019s Impact on City & County Program Operations",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.forwardplatform.com/post/government-efficiency-in-2026-hr1-s-impact-on-city-county-program-operations"
+  },
+  {
+   "date": "2026-01-27",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "Why Operational Reliability Will Define Nonprofit Success in 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.forwardplatform.com/post/why-operational-reliability-will-define-nonprofit-success-in-2026"
+  },
+  {
    "date": "2025-07-04",
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "HR1 in Plain Language: What State, County and City Leaders Need to Know Now",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.forwardplatform.com/post/hr1-in-plain-language-what-state-county-and-city-leaders-need-to-know-now"

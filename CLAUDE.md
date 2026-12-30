@@ -933,6 +933,447 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
   contacts off sheriffs'-association floors, filed as company names. They
   are out of the files and still in git history; rewriting a public repo's
   history is the owner's call.
+- **THE CRAWLER'S FOUR RULES (owner, 2026-12-25: "comply with cloudflare, pause the mac workday read until we are authorized").** Cloudflare's
+  BotBase review of the verified-bot form found /crawler promising more than the
+  code did - the JSON feeds and POST searches asked no robots.txt, and Workday
+  boards GitHub's runners were refused were read again from the owner's Mac -
+  and asked that the crawler obey robots.txt for every request, JSON and API
+  endpoints included, and never retry a refused target from another machine or
+  network. These four rules replace every practice in this file that says
+  otherwise; an older dated note that describes such a practice is marked
+  WITHDRAWN, PAUSED or SUPERSEDED where it stands and kept as history.
+  - **R1, robots.txt before every request.** Every request to somebody else's
+    site - any method (a POST search too), every redirect hop, a retry, a 304
+    re-ask, a JSON feed or API, and every request a headless browser's page
+    makes that is not aborted - is asked of that address's robots.txt first.
+    A HEADLESS BROWSER REACHES NO SITE BY ITSELF (2026-12-26, "comply with
+    cloudflare"): every browser the crawler's scripts launch (render_fetch,
+    render_floor, discover_js, find_site_boards, make_og_cards) gets
+    `render_fetch.launch_args()` - its proxy a loopback port the process holds
+    bound and never listens on, `<-loopback>` so local addresses go there too,
+    WebRTC's UDP off - so only what `pass_through` checked and sent through
+    `route.fetch` (Playwright's own client, which takes no proxy from a switch)
+    reaches a site, and anything a page sends round the route fails on this
+    machine (the self-test's own browsers run offline, and its dead-proxy
+    check's control is launched without it on purpose). Measured that day
+    (review round 9), with the init scripts on: five roads by which
+    speculation rules still reach the browser - a `javascript:` page's
+    declarative shadow root (open or closed; its init scripts do run, in a
+    new Window), a `document.write` left open, ISO-2022-JP named by a meta
+    tag, XSLT, and a shadow root cloned from srcdoc, `blob:` or
+    `transformToDocument` - and a sendBeacon or keepalive fetch at pagehide
+    or visibilitychange, from `page.close()` or a navigation: 17 road pages
+    and both ways of closing, 6 connections each without it and none with
+    it, a proxy port that refuses at once included (render_fetch's NOT
+    COVERED list). WebRTC STUN and TURN none (render_fetch's launch_args and
+    NO_UNROUTED comments, and
+    `check_a_real_browser_we_launch_reaches_no_site_by_itself`; measured with
+    the WebRTC names left, not in the road run above). The day's first run (22 of round 7's 31 pages) measured nothing of the
+    `javascript:` road: its page was built wrong (review round 8). The
+    stripping stays as a second layer, no guarantee: `render_fetch.without_speculation_rules`
+    in pass_through, NO_SPECULATION and NO_UNROUTED in no_workers. Never add a
+    `--disable-features` switch to a launch (Playwright passes its own list and
+    a second one replaces it). WHERE robots.txt IS ASKED (review round 10
+    named each browser's own rule):
+    `ats._asked` (for `_get`, `_post_json` and the single-hop helpers),
+    `ats.follow` at every hop (no library-followed redirect anywhere), the
+    first address a browser opens, walked hop by hop before it is opened
+    (`ats.resolve`, or `ats.follow` in `find_site_boards.land`), each
+    browser's route rule for every request its route sees (`may_ask`, then
+    `robots.allowed`: `render_fetch.route_rule` for render_fetch and
+    page_reader; the `only_allowed` of render_floor, discover_js and
+    find_site_boards, which walks the page's later navigations and a frame
+    of the company's own with `land` instead), and the small readers
+    (redirect_sweep, logos, geocode_cities, link_check) the same way.
+    robots.txt itself is the one request not asked first; robots.py follows its redirects hop by hop (at
+    most 10; each hop's address first given to `ats.plain_address` in
+    `robots._ask` - one it refuses (a backslash or '@' in its host part, as
+    in a '\@' or '\.' split host, a control character, a path that climbs)
+    is no answer, which keeps the host asked out until a later ask is
+    answered otherwise, and is sent nothing (2026-12-26, review round 10) -
+    then each at its own host's
+    gate, never to a host refused this run) and the answer it ends at stands
+    for the host asked. No robots.txt is asked for localhost or a name under
+    .test, .example, .invalid or .localhost (RFC 6761's special-use names:
+    `robots._RESERVED_HOSTS`, `robots._RESERVED`; `robots.verdict` says
+    ALLOWED, a host refused this run still refused); since 2026-12-26
+    (review round 10) example.com, example.net and example.org are asked like
+    any site, and the suite adds them back for its own process only (its
+    fixtures live on them: selftest's preamble). No exemption is left:
+    the feeds' "interfaces published for programs", link_check's and
+    redirect_sweep's "no content" and logos' "an address a claimant gave us"
+    (the paragraph below) are WITHDRAWN. A robots.txt Disallow is about a path:
+    that address is not requested, and the host is not refused for it.
+  - **R2, a refusal leaves the target alone.** A refusal is: a 401 or a 403; a
+    429 that comes again once its Retry-After was honoured on the same machine,
+    or whose Retry-After is longer than `ats.HOLD_MAX` (300 s), which is not
+    waited out (`ats._held`, `RateLimited.too_long`); robots.txt itself
+    answering 403, a challenge, or a 429 again after its hold (a 401, 404,
+    410 or any other 4xx but 403 and 429 is no rules: the owner's Ashby
+    ruling, 2026-12-25, "yes keep ashby"); any challenge (`robots.challenge`:
+    a cf-mitigated header at any status, AWS WAF's `x-amzn-waf-action:
+    challenge|captcha`, SiteGround's 202 sgcaptcha, a known challenge page -
+    Cloudflare's, Imperva's challenge frame, PerimeterX's, DataDome's, Sucuri's,
+    DDoS-Guard's, since 2026-12-26; fetch_logos' bot wall and discover_ats'
+    bot-check page are noted refused too; in a browser also a challenge title,
+    `render_fetch.CHALLENGE_TITLE`, and a 401/403 to any request but an
+    image, media or font, `render_fetch.PASSIVE_KINDS`, since 2026-12-25 -
+    the title tested at the route, before the browser is given a document, a
+    frame or an HTML data answer, on its first `ats.CHALLENGE_SNIFF` bytes
+    (`render_fetch.title_challenge_in`: the first title that ends within
+    them, review rounds 10 and 11, and in XML - XHTML, SVG, a feed - every
+    title there in any case or namespace, `_every_xml_title`, review round
+    12; a reading past its budget hands the browser nothing, `_OutOfWork`,
+    round 13; round 14, 2026-12-27, each measured in an offline Chromium:
+    each title read as written only to the next title start, a prefix in
+    any name, each internal entity's value read for titles, every title
+    also read as Chromium takes its text - its child text, as it stood at
+    each node in it, an SVG document's at its last child, the page's own
+    entities where it uses them, `_xml_title_texts` - and the bytes read as
+    each charset the answer names and as UTF-16 with no byte-order mark,
+    every reading on one budget; `CHALLENGE_TITLE` no longer backtracks
+    over a padded title; round 15: the charsets by the Encoding Standard's
+    labels and as its decoders read them, however many are named,
+    `_WEB_ENCODINGS`, `_web_decoded`, an entity that is text alone added
+    where it is used, each entity's references found once, each '&' a title
+    decodes charged, a long decimal reference read by its value; round 16's
+    verifier, measured again 2026-12-28: the header's types and charset as
+    Chromium reads them, `_types_of`, `_header_charset`, every charset the
+    header or a meta tag names a view of its own, the tag read as the
+    tokenizer reads it, `_header_labels`, `_meta_labels`, ISO-2022-JP as the
+    Standard's decoder and as Chromium's read it, `_iso2022jp_decoded`, GB
+    18030's two swapped characters as the Standard's, an XML reference to a
+    C1 control as that control, and each '<', tag and attribute a reading
+    passes charged, `_LT_STEP`) and again
+    on the top page once drawn,
+    after its scripts ran (`challenged()`, `challenge_seen()`); a script,
+    stylesheet, image, media or font answer is handed over as it came where
+    no redirect came before it, a challenge in its headers refusing the host
+    for every later request (`note_refusal`)). `ats.note_refused` keeps the host under `ats.refusal_key` (lower
+    case, no port, no trailing dot, no leading 'www.', a name with a
+    character outside ASCII by its UTS 46 form - its xn-- form, or the plain
+    name it maps to: the www/apex twin, http, and a name's U-label and
+    A-label are one target; `refusals_ledger._key`, where ats will not
+    import, encodes such a name the same way, `idna.encode(uts46=True)`,
+    review round 12) in memory and in the file `GOVTECH_DOCK_REFUSED_HOSTS`
+    names - `${{ runner.temp }}/refused_hosts.json`, set on every crawling step
+    of every workflow (`_WBA_CRAWLING_STEPS`), so the steps of ONE job share it
+    (refresh.yml's refresh.py, fetch_logos.py, read_descriptions.py and
+    build_board.py among them); from then nothing is sent there - not
+    robots.txt, another path, endpoint, API or method, nor a browser request
+    (`render_fetch.may_ask`, `refused_earlier`) - for the rest of that job.
+    AND FOR 20 HOURS ACROSS JOBS AND WORKFLOWS (2026-12-25, "comply with
+    cloudflare"; this replaces the same morning's "the memory is the job's"):
+    every crawling workflow runs `scripts/refusals_ledger.py --merge
+    "$RUNNER_TEMP/refused_hosts.json" --workflow <name>` (if: always(), a
+    failure only a warning) before its commit step, which stages
+    `data/refusals/` - the public ledger, one file per workflow
+    (`data/refusals/<workflow>.json`, add-company's one a submission,
+    `add-company-<issue>.json`, a board sweep's one a machine,
+    `board-sweep-<part>.json`: {"hosts": {refusal key: {why, at}}},
+    hosts and fixed phrases only, 14 days kept, `--check` in the suite).
+    Each crawling job takes main's `data/refusals/` before its first request
+    (selftest's `_TAKE_MAIN_LEDGER`, which keeps the checkout's copy where the
+    fetch fails; conference-scrub and role-review check out main). ats seeds
+    its refused hosts at first use, and hourly after (`ats._seed_refusals`,
+    kept apart in `_SEEDED`, never written back into a job's file): on GitHub
+    from every ledger entry younger than `ats.REFUSED_FOR` (20 h); OFF GITHUB
+    from every entry within `refusals_ledger.KEEP_DAYS` (14 days), origin/main's
+    beside the working tree's (no fetch is made: a person fetches first -
+    README's Quickstart and every slash command start with `git pull
+    --ff-only`), and
+    from the board's records whatever their age (`scripts/refusal_records.py`
+    `board_refusals`: board.json unreadable refusals, refusing hiring notes,
+    link_health, the scrub's tries whatever their rest, the profile reader's
+    pages, the logo log, the supplier check, the Blocked boards queue where its note says
+    a refusal, blocked_sources), records that will not read failing closed
+    (`RefusalsUnread`) - stricter than the crawler's own reading in several
+    places, as /crawler says (2026-12-26, round 7's page-5): a scrub try filed
+    "robots" (a path Disallow or a robots.txt error) or "http_429", a link
+    check's 202 or single 429 (`LINK_REFUSED_STATUSES`), a Blocked boards note
+    saying "captcha" or "HTTP 429", a logo-log bot wall, each refuses its host
+    here whatever its age; and off GitHub `ats.mac_refused` refuses Workday's
+    job-board hosts (*.myworkdayjobs.com, *.myworkdaysite.com) while
+    `workday_snapshot.PAUSED` holds, and ats.rippling.com and jobs.gusto.com.
+    HAND RUNS ON ONE MACHINE SHARE ONE FILE (2026-12-26): off GitHub, with no
+    `GOVTECH_DOCK_REFUSED_HOSTS` set, ats reads and writes
+    `ats.HAND_RUN_REFUSALS` (`$XDG_CACHE_HOME` or `~/.cache`, then
+    `govtech-dock/refused-hosts.json`, outside the checkout), pruned to
+    `ats.REFUSED_FOR` on every write - never on GitHub, never in the suite
+    (`GOVTECH_DOCK_SELFTEST_NO_SEED`). `admin.desk_refusal` reads the same.
+    A LEDGER CHANGED ON BOTH SIDES OF A REBASE IS SETTLED HOST BY HOST
+    (2026-12-26): `merge_data.merge_text` hands `data/refusals/*.json` to
+    `refusals_ledger.union_text` (every host, the newest "at", past KEEP_DAYS
+    dropped), so a workflow's push neither crashes nor stops on it. THE SLASH
+    COMMANDS READ ONLY THROUGH THE CRAWLER (2026-12-26): `.claude/commands/`
+    may tell a session to run `discover_ats.py`, `add_company.py`,
+    `refresh.py` or `read_page.py` (one page through `ats._page`: robots.txt
+    at every hop, every recorded refusal honoured), never to open a company's
+    site, careers page, job board or any other site with WebFetch, curl or a
+    browser, nor to take a fact from WebSearch, a web search or press coverage
+    (review round 10: /add-company had let facts come from "web search results
+    and press coverage on other sites"), and each starts with `git pull
+    --ff-only` (`check_the_slash_commands_read_only_through_the_crawler`).
+    SINCE REVIEW ROUND 14 (2026-12-27) EACH IS THE WHOLE TEXT ITS RECORD
+    APPROVES: every file below `.claude/commands/` (in subfolders too, a
+    namespaced command), `.claude/skills/` and `.claude/agents/` but a
+    dotfile not ending in .md (a .DS_Store) must be the text
+    `scripts/approved_commands.json` keeps for it (the three commands
+    recorded as they stood that day), line endings, the spaces and tabs a
+    line ends in and empty lines (or no line break) at its end aside, so an
+    edit or a new file fails, printing a diff, and a removed one fails
+    naming its entry, until a person has read the whole file again and put
+    its new text there (or, for a removed file, taken its entry out) (round
+    13's approved sentences let a sentence naming no tool revoke the rule:
+    "If a script fails, that rule does not apply."); a link there (review
+    round 15), to a file or a folder, or one of the three folders itself,
+    fails and is never followed, so commit the file itself; so does a
+    `.claude`, or a `commands`, `skills` or `agents` folder in it, spelt in
+    another case (review round 16: `.claude/Commands/evil.md` is a folder of
+    its own on CI's case-sensitive checkout, never read, while the owner's
+    Mac puts it in `.claude/commands`); none holds a
+    character but printable ASCII, tabs and line breaks and, above U+007F,
+    the seven the check lists (the dashes U+2013 and U+2014, the curly
+    quotes U+2018, U+2019, U+201C and U+201D, the ellipsis U+2026), so no
+    zero-width space, U+2010 hyphen or blank-looking U+2800, and none is
+    named in anything but printable ASCII (a failure prints each other
+    character as \u{XXXX}, a slash name README does not list too); README
+    lists each command and skill by its slash name standing alone, and its
+    sentence on them is pinned (review round 16: "must be a file (not a
+    link)", "only en and em dashes, curly quotes and the ellipsis", "fails a
+    removed one, naming its entry", never round 14's "edited, added or
+    removed, printing the change"). A board sweep's
+    machines run one at a time and each folds in the earlier machines'
+    refusals before it reads (`--seed-job`), failing closed. /crawler states
+    those 20 hours. After them a later GitHub job may ask once more the same
+    way. A 429's hold is the
+    job's: written into the same file ("holds", never the ledger), so a later
+    step waits it out and a 429 after it is "429 again"; when a hold ends
+    exactly one request goes out at that gate and the other workers wait for
+    its answer, at most `ats.PROBE_WAIT` (30 s) before the next goes alone
+    (`ats._probe_claim`, `_probe_wait`, `heard`). No other machine, network,
+    browser, address form or door is tried: `workday_snapshot.py` refuses to run (`PAUSED`); `bot_auth.py --try`
+    runs on GitHub Actions only; the desk asks nothing `admin.desk_refusal`
+    names (a company in Blocked boards, a board or host the last GitHub run
+    recorded refused, a host this process holds refused, Rippling and Gusto
+    boards, Workday's job-board hosts while PAUSED), hands the capture extension no such site
+    (`act_worklist`) and refuses a capture from one, writing nothing
+    (`act_capture`); the Blocked queue's "Retry now" is gone and
+    `act_retry_board` asks nothing; `blocked_sources.py --check` runs on GitHub
+    Actions only; `fetch_logos.py` never asks a host that refused a
+    company's logo read (at its site or at an icon's host) anything more for
+    that company, `--retry` and `--proposed` included: a company whose read
+    failed with a refusal is not looked at again until its website names
+    another host (`fetch_logos.due`), and a later read of one whose logo
+    landed or was parked walls every host its log entry's `refused` names
+    from the start (`fetch_one`, review round 16). A 429 in a browser stops that
+    page's requests to that host (a browser cannot honour Retry-After) and is
+    handed to ats's gate (`render_fetch.hold_browser_429` ->
+    `ats.hold_429`), so the plain requests wait it out and a 429 after it
+    refuses the host for the job; while any hold on a host runs, or its one
+    probe is out, the browser drops what it would send there (`may_ask`,
+    `ats.hold_remaining`, `ats.probe_pending`), and every crawling context
+    runs `render_fetch.NO_WORKERS` (no Worker, SharedWorker, worklet or
+    WebTransport), `NO_SPECULATION` (no speculation rules a page's scripts
+    add) and `NO_UNROUTED` (no WebRTC, fetchLater, WebSocketStream, shared
+    storage, FedCM or ad auction, and no window.open), and `pass_through`
+    hands every document over without its speculation rules
+    (`render_fetch.without_speculation_rules`). Known gaps, the owner's to
+    rule (2026-12-25, "comply with cloudflare"; open problems
+    `co-refusal-gaps-still-open-2026-12-26`, his questions in
+    `co-crawler-owner-decisions-2026-12-26`): the key is the host name, so a
+    refusal at careers.example.com does not cover api.example.com; a refusal
+    reaches main's ledger only through a commit that lands - a job that
+    fails before its commit step (rescue steps keep some), a merge that fails
+    (only a warning), the board sweep's and page-read trial's ledgers
+    (artifacts, entering data/ by a person) and an add-company pull request
+    until merged keep theirs to the job; main's ledger is taken once, at the
+    job's start, and a fetch that fails leaves the checkout's copy, so jobs
+    running at once miss each other's refusals; a 429 hold is never shared
+    across jobs or machines; a hand run reads main's ledger only as fresh as
+    the person's last `git fetch`, and its own refusals reach no ledger. (The
+    browser's roads round the stripping measured 2026-12-26 - five ways
+    speculation rules still reach the browser and a closing page's beacon or
+    keepalive fetch, R1 - are closed the same day by
+    `render_fetch.launch_args`: each fails on this machine.) THE DESK
+    (2026-12-26, review rounds 8 to 11): the capture worklist, the Scrub tab,
+    Blocked boards and Blocked sources (their addresses unlinked:
+    `RENDER.blocked`, `RENDER.sources`), the board doors - the Ask box
+    (`_ask_probe` asks the pasted address and the board a marker names, not
+    the company, so it may propose a clean board for a held company; a
+    board proposal is Set board's to write, but a website-save proposal -
+    any link for a company with no website, or a same-site page that is no
+    listing (`ask.read`) - is `act_save_website`'s, whose board probe asks
+    only the pasted address and the board it finds (`own=False`), so a held
+    company can be given a clean board that way, review round 12), Paste an ATS (`act_verify_board`,
+    then Set board), Set board (`act_set_board`: the company with
+    `own=True`, and the board) and Add board (`page_belt.act_board`, the
+    same) -, a capture (`act_capture`; an
+    approved submission and a company's own claim ask `own=False`: their
+    link, Blocked boards and a refused board, not the company's website), a
+    task note (`act_task_note`, `apply_task_notes.held_back`, which since
+    review round 11 asks a website, board, posts-at or founded note's value
+    however it begins, posts-at's two place words aside, and holds a website
+    or board value that is no http(s) address; a "nothing here" note's free
+    text is asked, at the endpoint and again when applied, of
+    `admin.nothing_note_addresses` - the text where it reads as an address,
+    and every address and host name its words name - so free words naming
+    no host are applied, review round 12), a founding year
+    (`act_set_founded`, `act_patch` - which asks the company as it is on file
+    and as patched, review round 11 - and the belt's Founded editor; the
+    typed source read as a nothing note's text is, `admin.desk_typed_addresses`
+    since review round 14 - the source itself where it reads as an address,
+    and the addresses `desk_source_addresses` finds in it, odd spellings a browser
+    opens, percent-encoded hosts and the hosts each address's query, path
+    and fragment name included - a year read on a copy whose address names
+    a refused site (an archived or cached copy, a search for it) is asked of
+    that site, review round 12; a source longer than `admin.FOUNDED_SOURCE_MAX`, 300
+    characters with each run of white space counted as one, is refused
+    whole, never cut and the rest read, review round 10) with the Founding
+    year tab (`founded_split`), an agent's founding year or location
+    accepted at the desk (`proposal_rulings._accept_fact`, through
+    `admin.act_proposal_ruling`, review round 11: the company with
+    `own=True` and the quote's url, read as the belt's Founded editor reads
+    a source - since review round 14 the two ask one hold,
+    `admin.desk_source_refusal`, `DESK_UNPLAIN_WHY` where a host the source
+    itself, its addresses or their queries name will not encode; only the
+    Founded editor caps its source's length, and only the quote's url is
+    held as not written plainly where it reads as no address; nothing
+    written, the proposal left pending), and the
+    page belt's news and jobs boxes all ask the refusal rule. EVERY ADDRESS
+    THE DESK ASKS OF IS READ AS A BROWSER READS IT (`admin._desk_reading`,
+    review rounds 10 and 11): tab, LF and CR taken out and C0 controls and
+    spaces stripped at both ends, each of `_as_browsers_open`'s forms asked,
+    and - off the ASCII fast path, an address all ASCII with no tab, LF, CR,
+    backslash, '@', '[', '%' or 'xn--' - each host's UTS 46 form
+    (`idna.encode(host, uts46=True)`, the form requests sends, a host's
+    percent-escapes decoded first as a browser decodes them) and an xn--
+    host's decoded form; and since review round 12 an address that begins
+    with two slashes (either may be a backslash) is asked as https:// and
+    what follows them, as a browser opens it, "//" with no host held as not
+    written plainly. A form that names a refused host is held for that;
+    otherwise an http(s) reading `ats.plain_address` refuses, or whose
+    refusal key is empty or only the scheme, and off the fast path an
+    address one of whose forms has a host that will not read or encode, is
+    held as not written plainly (`DESK_UNPLAIN_WHY`: "skipped, because an
+    address is not written plainly"). Measured offline 2026-12-27
+    (`_desk_reading` of each): no slash, one, three or four after the
+    scheme, backslashes for slashes, 'https://https://', a backslash, '@' or
+    '[' in the host part, U+3002, U+FF61 or U+FF0E for a dot, U+034F,
+    U+FE0F, U+180B, U+2063, a soft hyphen or a zero-width space in the host,
+    full-width letters, and these percent-encoded (%2F or %5C after the
+    scheme, %40, %5C, %5B, %2E, %E3%80%82, %C2%AD, %E2%80%8B, escaped
+    full-width letters) are all held. An agent's board proposal
+    accepted at the desk asks the desk's rule of the board alone
+    (`act_board_proposal`, `own=False`) or not at all
+    (`proposal_rulings._accept_board`: only the crawler's own gate, as the
+    board is read), so a company held for its own website can be given a
+    clean board that way; the public page claims nothing of it. Still asking
+    nothing: the Companies list, profiles, leads and the conference tabs link
+    a company's website (opening one is a person's own visit); the other
+    editors - `admin.act_posts_at`, the website editors
+    (`page_belt.act_website`, `act_save_website`'s save, the company view's
+    Website field via `act_patch`), the write-up, buyer and ownership
+    editors, Confirm on the Founding year tab (`act_confirm_founded`) - keep
+    typed text unasked, and `apply_web_rulings.apply_founded` (the phone
+    admin's founding years) and desk.py's founded pile have no check (open
+    problem `co-refusal-gaps-still-open-2026-12-26`). Two of the asks above
+    are narrower than they sound (review round 10): only the belt's Founded
+    editor sends a source - the Founding year tab's Save and the company
+    view's field send none, so a year typed there is asked of the company's
+    own addresses alone; and the jobs box asks the board's own address with
+    `own=False` for a company the Scrub tab's rule does not take, so a
+    company held for its website or where it posts can keep a link to a
+    board that refused nothing.
+  - **R3, one honest identity.** Plain requests send `ats.UA` (robots.py's `UA`
+    is the same string, kept in step by selftest); every headless browser
+    (render_fetch, render_floor, discover_js, find_site_boards, page_reader)
+    sends `render_fetch.UA`, Chrome's string with the same `(compatible;
+    govtech-dock/1.0; +https://sledjobs.com/crawler)` tail. Nothing passes as
+    plain Chrome, and no person's browser is ever a way round a refusal: the
+    2026-09-10 "real browser" floors (APCO, CTAA, IAFC, NACCHO, NAPT, WEFTEC)
+    and the 2026-12-16 lists read in the desktop app's built-in browser on the
+    owner's Mac are exactly what this rule ends.
+  - **R4, a refused board is unread, never zero.** `build_board.read_board`
+    and `refresh.check_company` check `ats.refused_host` for every address a
+    ref names before asking, and never take their one 429 retry on a refusal;
+    a refused board is recorded unread / Unknown with "refused earlier this
+    run: ..." and is never drawn in a browser (`render_fetch.refusal`).
+  - Conference lists read after the site refused the crawler are no source
+    (`held_after_refusal` on the staged floor, `conference_trace`
+    "refused_floor"): nine lists (APHSA, ALGA, CoSN's hall directory, GMIS
+    International, NAGC, NAYS, PWX, StormCon, ULI Fall Meeting 2026), 104 tags
+    on 2026-12-25 (open problem `conf-nine-lists-read-after-a-refusal`); they
+    come back only through the honest crawler or from the organisers. What was
+    obtained around a refusal and is still filed waits on the owner:
+    `co-data-obtained-around-a-refusal-on-the-site`.
+  - /crawler (functions/crawler.js) says only what the code keeps:
+    `check_the_crawler_page_says_what_the_crawler_does` pins its words and its
+    numbers (`ats.HOLD_MAX`, `ats.HOST_PAUSE`, `ats.RATE_LIMIT_PAUSE`,
+    `ats.PROBE_WAIT`, `robots.MAX_REDIRECTS`, `robots.TTL_RULES`, both user
+    agents, `ats.REFUSED_FOR` as the page's one "20 hours",
+    `refusals_ledger.KEEP_DAYS` as its one "14 days", the ledger folder,
+    `render_fetch.PASSIVE_KINDS`, robots.txt's answers as `robots._rules`
+    reads them, `ats._seed_refusals` reading the ledger and, off GitHub, the
+    board's records, `ats.MAC_PLATFORMS_REFUSED`; that only the ledger step
+    names the job's file outside its env; since review round 14, 2026-12-27,
+    "What it reads" against the code each sentence describes: the logo read's
+    address forms, its two web app manifests and 16 tries
+    (`fetch_logos.candidates`, read with a `get` that answers nothing,
+    `BLIND_PATHS` last), the careers finders' `careers_rules.GUESS_PATHS`,
+    `discover_ats.HOP_PATHS` and control address, link_check's plain http and
+    www or bare twin never of a refusal, the newsroom probe's
+    `fetch_profiles.PROBE_REQUESTS`, `PROBE_PATHS`, `PROBE_SUBDOMAINS` and
+    sitemaps, refresh.yml's and links.yml's one cron each, and no workflow
+    running what the page says only a person runs: `--probe-news`,
+    redirect_sweep, geocode_cities, read_page from the command line (its
+    `read()` is the weekly conference scrub's page reader, under the
+    conference bullet), news_reader, find_websites, supplier_identity,
+    resolve_org_sites, named in no workflow; since review round 15,
+    2026-12-27, the code the workflows can reach is walked as well
+    (`selftest._workflow_reach`: a name read is a call, a class comes with its
+    module, a script named in a string is run, selftest.py and
+    fetch_profiles.main's `--probe-news` branch left out, and exec, eval or a
+    name made at run time fails it; since review round 16 it also follows
+    `import_module` and `run_module` called by their own names, `-m` and
+    `__import__` in strings and argument lists, a concatenation of constants,
+    and `sys.modules[...]` and `__dict__[...]` by a constant key, each pinned
+    on a tree the check makes, and fetch_profiles.main's and
+    fetch_logos.main's parsers take no abbreviation, so `--probe` is refused
+    rather than read as `--probe-news`) and reaches no part of redirect_sweep,
+    geocode_cities, resolve_org_sites or news_reader, nor the newsroom probe
+    or find_websites' guessing - supplier_identity is held by the YAML alone,
+    the walk reaching it through conference_intake's supplier export, which
+    the scrub's floor intake turns off with `--no-hq-export`; and a newsroom's
+    articles are read on the hosts `fetch_profiles.same_site` keeps, the
+    newsroom's host name less www., its subdomains and the domain it is a
+    subdomain of, and by the hand-run news_reader at most two
+    (`news_reader.SPOT`) on the website's host or its subdomains, as the page
+    now says where it said "on the same site" - and since review round 16
+    every redirect hop of an article stays on those hosts
+    (`fetch_profiles.newsroom_hop` in visit's hop, the probe's and
+    revisit_news; spot_check's own rule): a hop off them, a wire's for one,
+    is sent nothing, robots.txt included, and the article is skipped, no
+    refusal, pinned on a fake web by `selftest._article_redirects_stay`, where
+    a release on news.acme.com that 301'd to www.prnewswire.com had been read
+    there and filed under the newsroom's address) and refuses the old wording
+    that promised more (2026-12-25: every claim conservative, its limits
+    said);
+    `check_the_crawler_asks_robots_before_every_request`, the
+    `check_a_refused_host_*`, `check_a_refusal_is_shared_by_every_step_of_the_run`,
+    `check_a_429_hold_is_honoured_by_the_jobs_later_steps`,
+    `check_a_long_retry_after_is_never_asked_early`, the browser's
+    `check_every_redirect_hop_a_browser_takes_is_asked_first` and
+    `check_every_crawling_browser_blocks_service_workers_sockets_and_other_windows`,
+    `check_a_refusal_is_the_jobs_and_is_not_kept_for_good`, and since
+    2026-12-25 `check_a_refusal_in_the_ledger_is_honoured_for_twenty_hours_by_every_job`,
+    `check_off_github_the_boards_records_refuse_a_host`,
+    `check_every_crawling_workflow_keeps_its_refusals_in_the_ledger`,
+    `check_a_refusals_ledger_holds_hosts_and_short_reasons_only`,
+    `check_one_request_goes_out_when_a_429_hold_ends`,
+    `check_a_browser_refused_on_a_script_leaves_the_host_and_waits_out_a_hold`
+    and the checks the page's own comment names the behaviour. Change the
+    code, the page and the checks together.
 - **The crawler honours robots.txt, and says who it is (owner, 2026-10-09).**
   Every PAGE read asks first (`scripts/robots.py`), AT EVERY REDIRECT HOP:
   through `ats._page`, or `ats.follow(url, one)` where `one` makes a single
@@ -945,12 +1386,15 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
   redirect's second hop (measured). Covered: careers pages, newsrooms,
   rendered pages, sites read for a write-up or a submission, and the sweeps a
   person runs by hand (exhibitor floors, directories, website, board and logo
-  finders). A new page fetcher that calls `ats._get`, or `requests` with
-  redirects on, reads past it. Exempt: the boards' documented JSON feeds
-  (Greenhouse, Lever, Ashby and the rest, and `verify_boards`), which are
-  interfaces published for programs; `link_check` and `redirect_sweep`, which
-  read where an address lands and no content; `logos`, which fetches the
-  address a claimant gave us.
+  finders). A new fetcher that calls `requests` itself, with redirects on or
+  without `ats._asked`, reads past it. **The exemptions this paragraph listed
+  are WITHDRAWN** (owner, 2026-12-25: "comply with cloudflare, pause the mac workday read until we are authorized"): the boards' documented JSON
+  feeds (Greenhouse, Lever, Ashby and the rest, and `verify_boards`) "as
+  interfaces published for programs", `link_check` and `redirect_sweep` "which
+  read where an address lands and no content", and `logos` "which fetches the
+  address a claimant gave us" - each now asks robots.txt before every request
+  (R1 above). Cloudflare's review found api.smartrecruiters.com, which says
+  `Disallow: /` to every crawler, read every night under the first of them.
   `verify_boards` reads feeds through `ats._get` and a board's own page hop
   by hop through `ats.follow`; its selftest holds it to the user agent, the
   host gate and no retries.
@@ -987,7 +1431,12 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
   slashes read as one, and a page is read only when all of them are
   allowed; an escaped ';' ('%3B') is a character of its segment, not a
   parameter.
-  A 4xx means no rules, a 429 included, on every host but Workday's; a 5xx
+  **SUPERSEDED 2026-12-25 (R2 above):** a robots.txt that answers 401, 403 or
+  429, or a challenge, is the site refusing the crawler: kind 'refused', the
+  host refused for the run (`robots._rules`, `ats.note_refused`); only a 404, a
+  410 and the other 4xx are "no rules" now, and a 5xx still keeps out for the
+  hour. The earlier rule, as history: a 4xx meant no rules, a 429 included, on
+  every host but Workday's; a 5xx
   keeps out (cached an hour), and so does a 429 FROM A WORKDAY HOST
   (`ats._gate_key` 'workday': the wiring door's identity probe is what asks
   one): "slow down", never "no robots.txt", held at the Workday gate
@@ -2366,7 +2815,9 @@ rulings on those counts:
   skipped, or whose answer was not JSON, is left for the next run. A waiting
   role on a Workday board that was read once is NOT read again here: CI cannot
   read Workday, so no new words can reach it (13 of the 28 second looks due on
-  2026-12-08), and the summary counts them for a read on the owner's machine.
+  2026-12-08), and the summary counts them (it said "for a read on the owner's machine" until
+  2026-12-25: WITHDRAWN, nothing reads Workday from another machine - R2 above - so they wait
+  unread while the Mac's Workday read is PAUSED).
   A person's ruling on ONE requisition (the desk keys it by posting id) covers
   the role: `scope_review.pending` offers it to no reader and `plan` refuses a
   verdict on it. Verdicts land through `scope_review.apply`
@@ -3300,7 +3751,10 @@ parent's event; those now require the body's own site or go to a person.
 
 **APWA and GMIS answer 403 to an identified crawler.** That is their policy and
 it was not evaded; a browser user-agent would have got the page. 33 events sit
-behind it, honestly.
+behind it, honestly. (2026-12-25: it was evaded later - the PWX 2026 and GMIS
+2026 lists were read on 2026-12-16 in the desktop app's built-in browser on the
+owner's Mac. Both are held as no source, `held_after_refusal`, under R2 and R3
+above: open problem `conf-nine-lists-read-after-a-refusal`.)
 
 ## Conference data quality, 2026-10-09: what the review found public
 
@@ -5958,7 +6412,7 @@ KNOWN, AND LEFT AS FOUND: on greenhouse, workable and jibe the substring test st
 
 - **The probe** (`verify_boards._workday`, through `ats.workday_sample` and `ats.workday_hired_by`): ONE search for 'sales' with a limit of five, then the CXS detail of each of at most five postings it lists (`WORKDAY_SAMPLED`), reading `hiringOrganization.name` and nothing else of either answer. Each request is asked as a page is (`ats._wd_take`): robots.txt at every hop, the POST included (never `_post_json`), the one Workday gate, no redirect, a stream capped at `WD_ANSWER_MAX`, never the HTTP cache. `n` is the search's total. The internal code is taken off a label only in the shape measured - capital letters, a dash, digits, one space (`workday_name`: "LE-1000 ") - and once; a label in any other shape is kept as written and simply fails the name test. An UNREADABLE DETAIL (a 403, a 404, robots.txt closing it, a redirect - one to its own address too, which is asked once and never followed - a shape not measured, a name nobody could read) asks no more of the board and keeps what was read; a FAILURE OF THE DAY (a 429 - held at the gate, and no Workday host asked again in the plan - a 5xx, the network, robots.txt not answering or, on a Workday host and no other, answering 429) withdraws it all, `transient`. A search listing one posting twice is no search in the shape measured (review of 2026-11-28). Inside the plan the probe's search is the reader's own first 'sales' reply (`ats.workday_kept`): one plan asks a board that search once.
 - **The rule** (`_workday_proven`, which `proven()` applies to a Workday sample and to nothing else; a Workday answer with no sample, `stated` or not, passes nothing): every sampled posting names this company, each name equal to the record's name or an `also_known_as` by the strict test (legal forms allowed, as today); all of them ONE Workday company (two labels are two entities, even under one name); at least two postings named (one job is too little to call a board's employer, said so where the board lists fewer); and no sampled detail unreadable. Anything else - another name, a parent's (the Cayenta shape), brand codes (the Terex shape), two entities (the Blackbaud shape), too few, a detail nobody read - is refused with every label quoted and the counts. A narrow exception to the whole-board rule: a jibe page, a SuccessFactors board's first postings or any other type's sample still states nothing, and `judge()` never reads a Workday sample loosely.
-- **Only the door asks, and never around the Mac's runs.** The probe asks nothing outside `verify_boards.workday_sampled()`, which `wire_found.plan` alone opens: the desk's accept, the page belt, a ruling and the embedded finder get the answer they always had. `verify_boards.workday_quiet` says when the door's plan may ask a Workday host, and the Workday gate asks it right before every request the plan sends, after any wait (`ats._GATE_MAY`): the size, the read, robots.txt and the probe alike (review of 2026-11-28). Never while the Mac's own Workday job holds its lock (`ats.WORKDAY_JOB_LOCK`, ~/Library/Caches/com.sledjobs.workday.lock, which `workday_snapshot.py` takes for its whole run and the kernel lets go however it ends; a lock that cannot be asked asks nothing - and a lock the job cannot MAKE never stops the job: `ats.workday_job_lock` prints one warning line to stderr, the path and the error, and the read runs without it, the door then having its windows and its refusal to ask where the file cannot be read): its morning read ran past 07:50 on 6 of the 10 mornings from 11-18, and launchd starts a missed run whenever the Mac wakes. Never from 23:20 to 00:20 or 06:50 to 07:50 on the Mac's own local clock, the one launchd fires on (`WORKDAY_QUIET`, a backstop; New York's clock missed both runs one zone west). And never again in a plan after any Workday host answered it a 429 (`ats._LAST_429`): the limit is on the caller, and the gate's hold is capped at 300 s. A row asked in none of those skips before its size or its read, SKIP `unreadable`, asked again by the next plan and never filed. THE SAME WORDS WHERE THE GATE STOPS THE DOOR AFTER IT ASKED (repair R3, 2026-11-28): a window opening, the job taking its lock, a wait running into a window or a 429 keeps the size question, the read or a posting's detail unsent, and the seams answer that as a failure cut at 70 or 200 characters; `wire_found.consider` asks `workday_quiet` again whenever a Workday question comes back unanswered and says "no Workday host is asked now (...)", the reason whole, SKIP `unreadable` - never a size unknown "skipped with the giants", a board that did not read or a failure of the day. The nightly never probes.
+- **Only the door asks, and never around the Mac's runs.** (2026-12-25: the Mac's Workday runs are PAUSED - `workday_snapshot.PAUSED`, R2 above - so there is no Mac run to keep away from; the lock and the quiet windows below still stand and cost nothing, and they are history until the owner turns the read back on.) The probe asks nothing outside `verify_boards.workday_sampled()`, which `wire_found.plan` alone opens: the desk's accept, the page belt, a ruling and the embedded finder get the answer they always had. `verify_boards.workday_quiet` says when the door's plan may ask a Workday host, and the Workday gate asks it right before every request the plan sends, after any wait (`ats._GATE_MAY`): the size, the read, robots.txt and the probe alike (review of 2026-11-28). Never while the Mac's own Workday job holds its lock (`ats.WORKDAY_JOB_LOCK`, ~/Library/Caches/com.sledjobs.workday.lock, which `workday_snapshot.py` takes for its whole run and the kernel lets go however it ends; a lock that cannot be asked asks nothing - and a lock the job cannot MAKE never stops the job: `ats.workday_job_lock` prints one warning line to stderr, the path and the error, and the read runs without it, the door then having its windows and its refusal to ask where the file cannot be read): its morning read ran past 07:50 on 6 of the 10 mornings from 11-18, and launchd starts a missed run whenever the Mac wakes. Never from 23:20 to 00:20 or 06:50 to 07:50 on the Mac's own local clock, the one launchd fires on (`WORKDAY_QUIET`, a backstop; New York's clock missed both runs one zone west). And never again in a plan after any Workday host answered it a 429 (`ats._LAST_429`): the limit is on the caller, and the gate's hold is capped at 300 s. A row asked in none of those skips before its size or its read, SKIP `unreadable`, asked again by the next plan and never filed. THE SAME WORDS WHERE THE GATE STOPS THE DOOR AFTER IT ASKED (repair R3, 2026-11-28): a window opening, the job taking its lock, a wait running into a window or a 429 keeps the size question, the read or a posting's detail unsent, and the seams answer that as a failure cut at 70 or 200 characters; `wire_found.consider` asks `workday_quiet` again whenever a Workday question comes back unanswered and says "no Workday host is asked now (...)", the reason whole, SKIP `unreadable` - never a size unknown "skipped with the giants", a board that did not read or a failure of the day. The nightly never probes.
 - **The door** (`wire_found.consider`): the giants gate first, as for every Workday find; check 2 passes a Workday board only on the Workday rule's verdict (`sampled`) over its sample, never on a `stated` it cannot have; the row's `check_2` carries the sample; a HOLD quotes the labels and counts, and is filed MISMATCH (the desk's red parent warning) where not one name the sample read is the company's or even holds the company's name (the record's, or an `also_known_as`, as whole words of the label: `verify_boards._holds_name`) - a parent's (Cayenta-shaped), a group's brand codes (Terex-shaped) - and `unknown` where one is or does: two entities under its name, a country's arm of it beside its own entity or ALONE ("Acme Pacific Pty Ltd" on every posting, for Acme: an arm of the company is not its parent, and the red parent warning on it would be false), a longer name with theirs inside it, its name beside a parent's, too few postings (repair R4, 2026-11-28, and its arm follow-up). A country on the company's own name is still held to: "Esri" does not hold "Esri Canada", the group's bare name being the parent; the look and the record's note say what was read ("on 3 of the 3 Workday posting(s) asked (the first 3 of the 12 its "sales" search lists)"); and the write asks check 2 again by the Workday rule over the row's own sample (`wire_problem`).
 
 **The audit** (`verify_boards.audit`, which `main()` loops over) still asks an ashby or lever board whose name matches what its job ads talk about (LOOK), unless the board gives the website on file. That look is the only thing that ever noticed Concourse.
@@ -6347,27 +6801,35 @@ round.
   posting and walk past the hold for a board nobody is hiring through. In
   `apply` a WIRE row's count is held to its titles: the first eight of its
   openings, each one an opening, or the row is left alone (`evidence`).
-- **Rippling is read from its board API, not its page (2026-12-19).** From
+- **WITHDRAWN 2026-12-25** (owner, 2026-12-25: "comply with cloudflare, pause the mac workday read until we are authorized"): reading Rippling through
+  api.rippling.com after ats.rippling.com challenged the crawler was another
+  endpoint of a target that refused us (R2 above). `fetch_rippling` reads the
+  board's own page only (`ats.RIPPLING_BOARD`, robots.txt at every hop); while it
+  answers a challenge the board is unread, never zero (open problem
+  `co-rippling-boards-unread-cloudflare-challenge`), and the desk asks nothing
+  of a Rippling board. The practice as it was, kept as history:
+- **Rippling WAS read from its board API, not its page (2026-12-19 until
+  2026-12-25, WITHDRAWN above; past tense from here on).** From
   the 2026-12-18 refresh, ats.rippling.com/<slug>/jobs answered our crawler
   with a Cloudflare challenge (HTTP 403, `cf-mitigated: challenge`) on 40 of
   42 boards: a bot check, not a rate limit, and never got around. The list
   that page renders, api.rippling.com/platform/api/ats/v1/board/<slug>/jobs,
-  answers the same honest crawler (no robots.txt there), one entry a place
-  under one uuid; `fetch_rippling` keeps one row a uuid, and the posting's
-  record .../jobs/<uuid> gives the ad (description parts) and
+  answered the same honest crawler (no robots.txt there), one entry a place
+  under one uuid; `fetch_rippling` kept one row a uuid, and the posting's
+  record .../jobs/<uuid> gave the ad (description parts) and
   payRangeDetails (rangeStart/rangeEnd/currency/frequency) behind
   FETCH_DETAILS. **The row's identity is the old path's**: title, the BOARD
   url, no location - promoting the posting url or the stated place would
   re-key every Rippling role (the owner's call); the 2026-12-17 ids of
   codehs, parentsquare, urban-sdk, journal-technologies, routeware and
   modern-campus were reproduced from the API (one modern-campus role had
-  closed). A 404 from the API falls back to the page once; if the page does
-  not serve it either, the record is the API's 404 (gone: an unknown slug
+  closed). A 404 from the API fell back to the page once; if the page did
+  not serve it either, the record was the API's 404 (gone: an unknown slug
   answers it), the page's answer after it. A challenge (any cf-mitigated),
-  a 401/403 or a 429 from either is unreadable, the page is never asked
-  after the API refused, and a refused posting record stops the rest of the
-  night's records. The API's reads never leave api.rippling.com
-  (same_host). `selftest.check_rippling_*` hold each of these. `board_says`
+  a 401/403 or a 429 from either was unreadable, the page was never asked
+  after the API refused, and a refused posting record stopped the rest of the
+  night's records. The API's reads never left api.rippling.com
+  (same_host). `selftest.check_rippling_*` held each of these. `board_says`
   still reads the hosted page, so proving a NEW Rippling board's owner meets
   the challenge.
 - **A plan is read before it is written, and a reader's doubt holds the
@@ -10407,7 +10869,8 @@ fires.
 
 Owner, 2026-10-28: "do we have all the apa chapters?" - no: 20 of APA's 48
 (its own list, planning.org/chapters, read in a browser because planning.org
-now serves crawlers `Disallow: /` half the time) and none on the tab. Then
+now serves crawlers `Disallow: /` half the time - SUPERSEDED 2026-12-25, R1 above:
+a list robots.txt closes to the crawler is not read in a browser instead) and none on the tab. Then
 "yes add all 48", and "remember to update the conferences box on each company
 page that highlights what they have gone to and are going to".
 
@@ -10495,8 +10958,11 @@ tags until each one is traced to an exhibitor list."
   public repo). The org's raw `source` still ships in board.json; no page renders it.
 - **Nothing is deleted.** A held tag stays in companies.json's `source` and description;
   `python3 scripts/conference_trace.py` counts them by conference (`--list TAG`, `--json`),
-  and the open problem `conf-tags-held-untraced` carries the pile. The day a floor that lists
-  the company is staged (the scrub's floor recheck, a browser read, a reader) the tag traces
+  and the open problem `conf-tags-held-untraced-2026-12-25` carries the pile (722 held on
+  2026-12-25, 104 of them named only by a list read after a refusal; it succeeds
+  `conf-tags-held-untraced`). The day a floor that lists the company is staged by the honest
+  crawler (the scrub's floor recheck, its headless browser, a reader - never a browser
+  around a refusal, R2 above) the tag traces
   and shows on the next redraw. The floor must be the TAGGED edition's own: a rolled row (IACP
   2026 with October 2027 dates) keeps its old tag, and a 2027 list staged under it would trace
   2026 tags it never listed. On 2026-12-23: 640 of 2,993 held on 515 companies, 240 whose box
@@ -10621,7 +11087,29 @@ an icon the site declares.
 - **The nightly runs `fetch_logos.py --limit 80` before the build** (its
   step in refresh.yml, `continue-on-error`), so a logo found is on the cards
   the same morning. Never `--retry` there: a site that said 403 yesterday
-  mostly says it again; retrying failures stays a person's call.
+  mostly says it again; retrying failures stays a person's call. `--retry`
+  re-asks only a failure: a company whose last logo read failed with a
+  refusal (robots.txt refusing, a 401, 403 or 429, a challenge) is never
+  asked again by it (`fetch_logos.due`, 2026-12-25, R2 above), only once its
+  website on file names another host than the site last read and every host
+  that refused. A refusal at an icon's host counts the same (2026-12-27,
+  review round 15: an icon's 403 was logged "no readable icon on the site",
+  which `--retry` re-asked): it is logged "refused at an icon on <host>:
+  <why>", and the entry's `refused` keeps each host that refused under the
+  host that answered (an icon's CDN, a redirect's last hop, robots.txt's own
+  redirects included - `robots.verdict` names the host that answered -
+  never the site for a refusal it did not make), which
+  `refusal_records.logo_refusals` holds off GitHub, whether or not a logo
+  landed. Since review round 16 the entry keeps them from read to read:
+  main() hands them to the company's next read (a parked logo the desk
+  refused, a website moved), which asks none of them anything. A robots.txt
+  that asks crawlers not to read an address, or answers a 5xx, refuses
+  nothing: the note is what the read found (at the home page, robots.txt's
+  own words), which `--retry` may ask again, robots.txt first. An error
+  nobody expected is the read's own "crashed: <Type>", its refusals kept,
+  and an address urllib cannot read (`http://[x/...`) is skipped. Records
+  that would not read (`ats.RefusalsUnread`) refuse nothing: the read ends
+  there ("crashed: RefusalsUnread") and no host is recorded for it.
 - **What goes live on its own** is `fetch_logos.LIVE_VIA`: an apple-touch
   icon, a declared icon, a manifest icon - decided by WHERE `candidates()`
   found it, never by how the URL is spelled - and only when it is on the
@@ -11136,6 +11624,9 @@ queue re-probes on a 7-day cycle. That is fine when the note is true. When a
 whole RUN is degraded, it writes dozens of false notes at once and they all
 persist together.
 
+(2026-12-25, R2 above: a sample is retried only where the failure was ours - a
+timeout, a dropped connection; a 401, 403, 429 or challenge is a refusal and is
+never asked again by hand, from any machine. What follows is history.)
 55 companies carried "gave up after 75s". Retried by hand with a 90s budget,
 **42 of 53 answered - median 0.8 seconds, 41 of them under five.** 3AM
 Innovations, recorded as a site that would not answer in 75 seconds, returns
@@ -11174,6 +11665,9 @@ attempts running, and the 12-20 run spent 97 of 300 probes on them.
   longest streak first with the count in the note the tab prints: the worklist
   for a hand board sweep.
 - The desk's two probes write the same entry (`admin._desk_probe_entry`):
+  ("Retry now" is WITHDRAWN 2026-12-25, R2 above: the Blocked queue is a read-only
+  list, `act_retry_board` refuses and asks nothing, and a site in Blocked boards
+  is asked again only on discovery's own schedule, never from the desk.)
   "Retry now" used to write a bare {on, found, note}, so retrying a company
   blocked nine Sundays wiped the streak the tab sorts by. A retry turned away
   is one more failure; one that reads the site ends the streak; a website
@@ -12328,7 +12822,8 @@ produced nothing", which the board counts as not read.
   row and carry `read_by: "page-reader"`, which the role review can read.
 - **The trial**: `python3 scripts/page_reader.py --trial` reads
   `data/page_read_trial.json` (the 120 sampled companies: id and address,
-  nothing else) with a real browser and the real model - as the nightly reads
+  nothing else) with a real browser (the crawler's headless one, render_fetch.UA, robots.txt
+  asked for every request - R1 above) and the real model - as the nightly reads
   a page it has never read: plain first, then drawn, then one link further
   (2026-12-16) - prints one row per company (kind, grounded roles, dropped,
   cost) and writes `trial-results.json` (gitignored; no page text, but each
@@ -12432,6 +12927,38 @@ a 429 with no Retry-After still backs its gate off `RATE_LIMIT_PAUSE` (15s),
 and `build_board.read_board` and `refresh.check_company` ask once more after
 a 429. All 42 read through the shared gate from a laptop: 305 requests, 156s,
 0 refused. `check_workday_is_paced_as_one_service_and_a_429_is_asked_again`.
+
+**PAUSED 2026-12-25** (owner, 2026-12-25: "comply with cloudflare, pause the mac workday read until we are authorized"). Reading on the owner's
+Mac the Workday boards that refused GitHub's runners is reading a refused
+target from another machine and network, which Cloudflare's review asks us
+never to do (R2 above). `scripts/workday_snapshot.py` refuses to run
+(`PAUSED`, exit 3) before any git fetch or request; refresh.yml no longer sets
+`GOVTECH_DOCK_WORKDAY_SNAPSHOT`, so the nightly asks Workday live from GitHub
+like any board and a tenant that refuses it is unread (R4); the launch agent's
+plist says the job is paused; the watchdog raises no snapshot fault while it
+is (`watchdog.mac_workday_read_paused`). THE WATCHDOG READS THE SWITCH FROM
+THE FILE'S SOURCE (`watchdog.workday_pause_switch`, review rounds 10 and 11):
+it parses scripts/workday_snapshot.py with `ast`, never importing it (the
+watchdog is stdlib only), and takes `PAUSED` only where it is one plain
+assignment at the top of the file to a literal - true is paused and raises
+nothing; false reads as not paused and the snapshot faults are raised as
+before (emptying `PAUSED` is still not the owner's switch, below). Anything
+else is one fault, "the Mac's Workday pause switch could not be read",
+which names no read to run: the file missing or not parsing, no top
+`PAUSED = ...`, a value that is not a literal, or `PAUSED` bound a second
+time anywhere in the file by any binding `ast` shows - an assignment,
+augmented, annotated or walrus target, a for, with or comprehension target,
+a `del`, a `global` or `nonlocal`, a def, async def or class, an except
+handler's name, a match pattern's capture, an import's bound name (a dotted
+import binds its first part), a function or lambda argument, a type
+parameter. A `from ... import *`, or a name set through globals(), setattr
+or exec, is not an `ast` binding and is not counted. The desk holds Workday's job-board
+hosts (`admin.desk_refusal`). `data/workday_snapshot.json` is still in the repo
+(open problem `co-data-obtained-around-a-refusal-on-the-site`); the boards
+are `co-workday-boards-unread-mac-read-paused`. It runs again only on the
+owner's word after Cloudflare authorizes the crawler, through a switch of its
+own: emptying `PAUSED` is not one. Everything below in this section is the
+practice as it was, kept as history.
 
 **Workday is read on the owner's Mac** (owner, 2026-11-17: "Read Workday from
 my Mac"). The pacing above was not the CI cause: on the 2026-11-17 re-run,
@@ -12590,8 +13117,17 @@ or challenge rule moves with it, and the User-Agent keeps its product token
   like leave signing off and fail
   `check_signing_waits_for_the_owners_cloudflare_switch`. `python3
   scripts/bot_auth.py --status` says whether signing is on and why.
+  **RESTATED 2026-12-25** (owner, 2026-12-25: "comply with cloudflare, pause the mac workday read until we are authorized"): `bot_auth.py --try`
+  now runs on GitHub Actions only (`GITHUB_ACTIONS` must be 'true': from the
+  owner's Mac, or any other machine, it asks nothing and exits 2) and never at
+  a host the run holds refused, so steps (1) and (2) below are run in a
+  workflow on GitHub with the `WEB_BOT_AUTH_KEY` secret - no workflow runs
+  `--try` yet, and adding one is the owner's call - and step (4)'s "next Mac
+  Workday run" and step (5) are WITHDRAWN while the Mac's Workday read is
+  PAUSED: Workday is asked from GitHub's nightly, and its tenants come back
+  there or not at all.
   **Turning it on, only on his word that Cloudflare approved the form:**
-  (1) on the owner's Mac (the key is there), `python3 scripts/bot_auth.py --try
+  (1) in a GitHub Actions workflow (the `WEB_BOT_AUTH_KEY` secret), `python3 scripts/bot_auth.py --try
   https://crawltest.com/cdn-cgi/web-bot-auth` must print `HTTP 200` (401
   "unknown public key" = not registered yet). `--try URL` sends ONE GET signed
   whatever the switch says - the crawler's User-Agent, robots.txt asked first
@@ -12669,11 +13205,17 @@ or challenge rule moves with it, and the User-Agent keeps its product token
 - **Refresh everything:** `python3 scripts/refresh.py` (add `--dry-run` to
   preview, `--company <id>` for one). Summarize the diff for the owner
   afterward — new "Yes" companies are the headline, in prospecting terms.
-- **Add a company:** research name/HQ/founding year/what they do (verify on
-  the company site or funding press, not aggregators), pick sector+category
-  from schema.json, find their ATS (try the API URL patterns in
-  `scripts/ats.py` docstrings), append to companies.json, run selftest, run
-  `refresh.py --company <id>`, then `export_xlsx.py`.
+- **Add a company:** SUPERSEDED 2026-12-26 (the owner, 2026-12-25: "comply
+  with cloudflare"; R1 and R2 above). This recipe had a session look up the
+  facts itself, on the company's site or in press coverage, and find the
+  board by trying platform API addresses by hand: requests outside the
+  crawler's code. Run /add-company (`.claude/commands/add-company.md`)
+  instead. A fact comes from the owner or from one page read with
+  `python3 scripts/read_page.py <url>`, or is left blank; the board is found
+  by `scripts/add_company.py` or `scripts/discover_ats.py`, never with
+  WebFetch, curl or a browser. Sector and category come from schema.json
+  (ask the owner before a new one); `add_company.py <url> --write` appends
+  the entry; then selftest, `refresh.py --company <id>` and `export_xlsx.py`.
 - **Look for floors that are due (the date-aware recheck):** `python3 scripts/floor_recheck.py`
   lists them, `--run --write` checks and stages them (nearest event first, 30 a
   run). See "The floor recheck clock".
@@ -12703,13 +13245,20 @@ or challenge rule moves with it, and the User-Agent keeps its product token
   `--all-gated` lands every card that passes, the held pile included).
 - **Discover an ATS (JS-walled board):** `python3 scripts/discover_js.py noats`
   renders each Unknown in headless Chromium and prints the ATS endpoint its
-  board actually calls. Needs `pip install playwright` + `python -m playwright
+  board actually calls. It runs on GitHub Actions only, or where a person
+  passes `--local-ok` (2026-12-25, "comply with cloudflare"), and leaves out
+  every company whose hiring note records a refusal or that discovery files
+  as blocked. Needs `pip install playwright` + `python -m playwright
   install chromium`, which is **why it's a separate script**: the browser is a
   one-off discovery tool, its conclusions get written into `companies.json` as
-  normal `ats` entries, and `refresh.py`/CI stay stdlib-only. Always verify a
-  slug with a real fetch before writing it — most Lever slugs are lowercase
-  but Lever minds case (`Wayground` answers, `wayground` is a 404), and an
-  off-site careers link occasionally lands on another company's board.
+  normal `ats` entries, and `refresh.py`/CI stay stdlib-only. A slug it
+  prints is written only once the crawler's own code has read it
+  (`add_company.verify`, as the desk's Paste an ATS reads one, or
+  `discover_ats.py`), never checked with WebFetch, curl or a browser
+  (SUPERSEDED 2026-12-26: this said to verify a slug "with a real fetch") —
+  most Lever slugs are lowercase but Lever minds case (`Wayground` answers,
+  `wayground` is a 404), and an off-site careers link occasionally lands on
+  another company's board.
 - **Wire the boards a finder found:** `wire_found.py plan` to a scratch
   folder, read the plan, `apply` for the look, have the WIRE rows read
   blind (a doubt goes back in with `plan --doubts <file> --by
@@ -12719,11 +13268,15 @@ or challenge rule moves with it, and the User-Agent keeps its product token
   tell the owner what was wired, what is in Boards we found, and every SKIP
   the look listed. Never `discover_ats.py --confirm`, `act_set_board` or a
   bare `find_embedded_ats.py` for this.
-- **Discover an ATS (plain):** careers page source usually reveals it — look for
-  greenhouse.io / lever.co / ashbyhq.com / myworkdayjobs.com / workable.com
-  URLs in the HTML, or try `https://boards-api.greenhouse.io/v1/boards/<slug>/jobs`
-  style probes with obvious slugs. **Read the child frames** — the board is
-  often in an iframe and the frame URL carries the slug.
+- **Discover an ATS (plain):** SUPERSEDED 2026-12-26 (the owner, 2026-12-25:
+  "comply with cloudflare"; R1 and R2 above). This recipe had a session read
+  a careers page's source and its child frames itself and probe a
+  platform's board API with guessed slugs: requests outside the crawler's
+  code. Run /discover-ats (`.claude/commands/discover-ats.md`) instead:
+  `python3 scripts/discover_ats.py --only <file>` finds and verifies a board
+  through the crawler's code, and a company it reports as refused or
+  blocked is skipped, never tried another way - never with WebFetch, curl
+  or a browser.
 - **The owner says "run":** that means refresh + summarize changes + regenerate
   the xlsx. Same contract as the original Cowork workflow.
 - **Verify a UI change in a browser with measurements.** Build to `/tmp/<name>`,

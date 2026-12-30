@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Why Now Is the Time to Rethink Scheduling",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Is Your Vendor Listening",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-09-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "What the Right System Delivers: Better Decision-Making",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-08-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "CONNECT 2026 Recap: Great Food, Fun, Useful Facts, and New Friends",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Right Scheduling Platform Makes All the Difference",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-05-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Faster, Smoother, Done: What the First Days of Implementing 25Live Really Look Like",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-04-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Proof Over Promises: Why So Many Scheduling Platforms Fall Short",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-03-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What Schedulers Need Today (That Legacy Systems Can\u2019t Deliver)",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-02-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "5 Signs Your Scheduling System Is Slowing You Down",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2025-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Transforming Academic and Event Scheduling in Higher Education: Integrating Technology for Student Success",

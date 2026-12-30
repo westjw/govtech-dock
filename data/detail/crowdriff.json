@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-06",
    "headline": "How Visit Sarasota Answers \u201cWhat Have You Done for Us?\u201d",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://crowdriff.com/resources/how-visit-sarasota-answers-what-have-you-done-for-us/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Always Be Sourcing: Inside Visit Chattanooga\u2019s Team-Wide Library",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://crowdriff.com/resources/chattanoogas-team-wide-library/"
@@ -23,6 +25,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-09",
    "headline": "Introducing partner licensing: share your creator content across your entire network",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://creators.crowdriff.com/posts/introducing-partner-licensing-share-your-creator-content-across-your-entire-network?utm_source=blog&utm_medium=direct&utm_campaign=7230625-marketer_spotlight"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "More Stories, Less Coordination. How a Small Social Team Covers All of Ontario",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://crowdriff.com/resources/more-stories-less-coordination-how-a-small-team-covers-all-of-ontario/"
@@ -50,6 +54,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Goodbye Spreadsheet Shuffle! Destination Madison\u2019s New Way to Plan & Produce Content",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://crowdriff.com/resources/goodbye-spreadsheet-shuffle-destination-madisons-new-way-to-plan-produce-content/"
@@ -68,6 +73,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Experience Waterloo Left CrowdRiff, Then Came Back",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://crowdriff.com/resources/why-experience-waterloo-left-crowdriff-then-came-back/"
@@ -86,6 +92,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Serving Up Impact: How the Culinary Tourism Alliance Uses Storytelling to Strengthen Communities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://crowdriff.com/resources/serving-up-impact-how-the-culinary-tourism-alliance-uses-storytelling-to-strengthen-communities/"

@@ -14,9 +14,15 @@ company. A browser draws them.
 WHAT IT KEEPS FROM THE CRAWLER, so a rendered floor is held to the same bar
 as a fetched one:
   - robots.txt is asked at every hop, the way render_fetch and discover_js
-    ask it: the address's redirects are walked first (ats.resolve), any
-    document the router sees a refused url for is aborted, and nothing is
-    kept from a page whose final url is refused. The user agent names us.
+    ask it: the address's redirects are walked first (ats.resolve), EVERY
+    request the router sees a refused url for is aborted - the floor app's
+    JSON and API calls included, not only its documents (2026-12-25, the
+    owner's "comply with cloudflare") - and nothing is kept from a page whose
+    final url is refused. The user agent names us.
+  - a floor that refuses the browser is a refusal: a document answered 401,
+    403 or 429, a cf-mitigated header, or a challenge page by its title
+    (render_fetch.refused_answer, challenge_seen) is not read, and nothing
+    more is asked of that host from the page (2026-12-25).
   - the names go through sweep_exhibitors' own harvest(), suspicious(),
     quality() and merge_into(): the same filters, the same grade, the same
     rule that a refusal never overwrites a find. A floor graded menu or
@@ -53,11 +59,10 @@ import render_fetch                                            # noqa: E402
 import robots                                                  # noqa: E402
 import sweep_exhibitors as sw                                  # noqa: E402
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import brand  # noqa: E402  the domain lives in data/brand.json
-UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36 "
-      f"(compatible; govtech-dock/1.0; +{brand.SITE}/crawler)")
+# ONE HONEST IDENTITY (2026-12-25, the owner's "comply with cloudflare"):
+# every browser of ours sends render_fetch.UA, the govtech-dock User-Agent
+# /crawler shows, never a string of its own that could drift from it.
+UA = render_fetch.UA
 MORE = re.compile(r"^\s*(show|view|see|load)\s+(all|more)\b", re.I)
 # a floor of a thousand loads "Load More Results" four or five times, after a
 # press or two spent on controls that redraw the same batch
@@ -191,6 +196,41 @@ def other_edition(url: str, tag: str | None) -> str | None:
     return None
 
 
+def floor_file(tag) -> pathlib.Path:
+    """Where a floor read for `tag` is staged (data/exhibitors_<tag>.json)."""
+    safe = re.sub(r"[^A-Za-z0-9]+", "_", str(tag)).strip("_")
+    return DATA / f"exhibitors_{safe}.json"
+
+
+def held_after_refusal(tag) -> dict | None:
+    """The `held_after_refusal` mark (conference_trace.HOLD_KEY) on the floor
+    staged for `tag`, or None. Such a floor was read after its site refused
+    the crawler, and is held unshipped until an honest read finds its names."""
+    import conference_trace
+    try:
+        d = json.loads(floor_file(tag).read_text())
+    except (OSError, ValueError):
+        return None
+    mark = d.get(conference_trace.HOLD_KEY) if isinstance(d, dict) else None
+    return mark if isinstance(mark, dict) else None
+
+
+def left_alone(c: dict) -> str:
+    """Why this floor is not drawn at all, or "" (2026-12-25, the owner's
+    "comply with cloudflare": a site that refused the crawler is left alone,
+    never read from another machine, network or browser). A floor whose
+    staged file carries held_after_refusal is one such site: its names came
+    from a read after a refusal, and a browser here would be that read again;
+    so is a floor whose host ats holds refused for the run."""
+    mark = held_after_refusal(c.get("event_tag"))
+    if mark is not None:
+        return f"held after a refusal ({str(mark.get('refused') or 'the site refused the crawler')[:70]})"
+    earlier = render_fetch.refused_earlier(address(c) or "")
+    if earlier:
+        return f"refused earlier this run ({earlier[:70]})"
+    return ""
+
+
 def walled(conf: list, tag: str | None = None) -> list:
     rows = [c for c in conf if c.get("fetchability") == "js-walled" and address(c)
             and not sw.never_swept(c)]
@@ -200,42 +240,111 @@ def walled(conf: list, tag: str | None = None) -> list:
 async def render(url: str) -> tuple[str, str | None]:
     """(the page and its frames' html, why not). robots.txt at every hop."""
     from playwright.async_api import async_playwright
+    # A HOST REFUSED THIS RUN IS NOT OPENED (2026-12-25, "comply with
+    # cloudflare"): not walked, not drawn (render_fetch.refused_earlier)
+    earlier = render_fetch.refused_earlier(url)
+    if earlier:
+        return "", f"refused earlier this run ({earlier[:80]}); not opened"
     try:
         url = await asyncio.to_thread(ats.resolve, url)
     except ats.RobotsRefused:
         return "", "robots.txt asks crawlers not to read this site"
     except Exception as exc:                                   # noqa: BLE001
         return "", f"{type(exc).__name__}: {str(exc)[:80]}"
+    earlier = render_fetch.refused_earlier(url)
+    if earlier:
+        return "", f"refused earlier this run ({earlier[:80]}); not opened"
     async with async_playwright() as p:
-        browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
+        # no secret in it, and no site it can reach itself (render_fetch.launch_args)
+        browser = await p.chromium.launch(env=render_fetch.browser_env(), args=render_fetch.launch_args())
         try:
-            ctx = await browser.new_context(user_agent=UA, viewport={"width": 1280, "height": 1000})
+            # no service worker, no WebSocket, no other window, no worker
+            # (2026-12-25, "comply with cloudflare": render_fetch.no_sockets,
+            # only_this_page, no_workers)
+            ctx = await browser.new_context(user_agent=UA, service_workers="block",
+                                            viewport={"width": 1280, "height": 1000})
+            await render_fetch.no_sockets_async(ctx)
+            await render_fetch.only_this_page_async(ctx)
+            await render_fetch.no_workers_async(ctx)
             page = await ctx.new_page()
 
+            # hosts that answered this page with a refusal (render_fetch.note_refusal)
+            refused: dict = {}
+            # the floor's own document, aborted by the route as a challenge
+            # (render_fetch.pass_through_async, 2026-12-26)
+            stopped: dict = {}
+
             async def only_allowed(route):
+                # EVERY REQUEST, not only a document (2026-12-25, the owner's
+                # "comply with cloudflare"): a floor app's list arrives from
+                # its JSON API, and that call is a request like any other
+                # (and nothing to a host refused for the run: may_ask)
+                # (and every redirect hop of it, asked before it is sent, and a
+                # challenge never handed to the browser:
+                # render_fetch.pass_through_async)
                 req = route.request
-                if req.resource_type == "document" and not await asyncio.to_thread(
+                if not render_fetch.may_ask(req.url, refused) or not await asyncio.to_thread(
                         robots.allowed, req.url):
                     await route.abort("blockedbyclient")
                 else:
-                    await route.continue_()
+                    no = await render_fetch.pass_through_async(route, refused)
+                    if no and render_fetch.top_document(route):
+                        stopped.setdefault("why", no)
+
+            async def refused_now() -> str:
+                # the floor's own document refused by the route, then the page
+                # as the browser drew it (render_fetch.challenge_seen: its host
+                # answered this page with a refusal, or a challenge title),
+                # then its host refused this run by another door
+                if stopped.get("why"):
+                    return f"the floor answered the browser with {stopped['why']}"
+                why = await render_fetch.challenge_seen(page, refused)
+                if why:
+                    return why
+                earlier = render_fetch.refused_earlier(page.url)
+                return f"the floor's site refused the crawler this run ({earlier[:80]})" if earlier else ""
             await page.route("**/*", only_allowed)
+            page.on("response", lambda resp: render_fetch.note_refusal(resp, refused))
             try:
-                await page.goto(url, wait_until="domcontentloaded", timeout=40000)
+                reply = await page.goto(url, wait_until="domcontentloaded", timeout=40000)
             except Exception as exc:                           # noqa: BLE001
+                # A FLOOR THE ROUTE REFUSED IS A REFUSAL, NOT A PAGE THAT DID
+                # NOT LOAD (2026-12-26, "comply with cloudflare"):
+                # render_fetch.page_refused
+                why = render_fetch.page_refused(url, stopped, refused)
+                if why:
+                    return "", f"the floor answered the browser with {why}; nothing is read off it"
                 return "", f"the page did not load: {str(exc)[:80]}"
+            no = await render_fetch.browser_refused_async(url, reply) or stopped.get("why", "")
+            if no:
+                return "", f"the floor answered the browser with {no}; nothing is read off it"
             try:
                 await page.wait_for_load_state("networkidle", timeout=15000)
             except Exception:                                  # noqa: BLE001
                 pass
             await page.wait_for_timeout(2500)
+            # A REFUSAL IS ASKED BEFORE robots.txt IS (2026-12-26, "comply with
+            # cloudflare"; review round 8): the floor's own document refused by
+            # the route while it drew, its host refusing the page (a frame, an
+            # XHR or an <object> the route refused as a challenge) or the run,
+            # a challenge title. robots.allowed answers no for a host refused
+            # this run, so asked first it told each of those as robots.txt
+            # closing the page.
+            no = await refused_now()
+            if no:
+                return "", f"{no}; nothing is read off it"
             if not await asyncio.to_thread(robots.allowed, page.url):
                 return "", "robots.txt asks crawlers not to read the page it landed on"
             if not await expand(page):
                 return "", "a control on the page left the list, and the browser could not come back to it"
+            no = await refused_now()
+            if no:
+                return "", f"{no}; nothing is read off it"
             parts = [await page.content()]
             for fr in page.frames[1:]:
                 try:
+                    if not render_fetch.may_ask(fr.url, refused):
+                        continue                               # a frame that refused us
                     if await asyncio.to_thread(robots.allowed, fr.url):
                         parts.append(await fr.content())
                 except Exception:                              # noqa: BLE001
@@ -304,6 +413,10 @@ def main() -> int:
     found = 0
     for c in todo:
         url, tag = address(c), c.get("event_tag")
+        alone = left_alone(c)
+        if alone:
+            print(f"  skipped  {str(tag)[:30]:32} {alone[:90]}")
+            continue
         yr = other_edition(url, tag)
         if yr:
             print(f"  skipped  {str(tag)[:30]:32} the address is the {yr} edition's, the tag is not")
@@ -316,8 +429,7 @@ def main() -> int:
         else:
             print(f"  refused  {str(tag)[:30]:32} {str(st['why'])[:70]}")
         if a.write:
-            safe = re.sub(r"[^A-Za-z0-9]+", "_", str(tag)).strip("_")
-            out = DATA / f"exhibitors_{safe}.json"
+            out = floor_file(tag)
             st = add_to(st, out)
             if st is None:
                 continue

@@ -1,7 +1,18 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Rethinking shared infrastructure for Medicaid: How states can share resources without sacrificing privacy, security, or flexibility",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://acentra.com/blog/rethinking-shared-infrastructure-for-medicaid"
+  },
+  {
    "date": "2026-11-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "Acentra Health to Expand Access of ASAM Criteria Fourth Edition Digital Assessments for Substance Use Disorder Care",
@@ -11,15 +22,18 @@
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "ABA Prior Authorization: How It Supports Access, Accountability, and Better Outcomes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://acentra.com/blog/aba-prior-authorization"
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Acentra Health CEO Todd Stottlemyer Named 2026 Virginia Business Icon Honoree",
@@ -29,33 +43,40 @@
   },
   {
    "date": "2026-11-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "NASDDDS 2026 Recap: The Case for Investing in the Direct Care Workforce",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://acentra.com/blog/nasddds-2026-recap"
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Same Situation, Different Perspective: How SAMA Puts AI into Practice",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://acentra.com/blog/how-sama-puts-ai-into-practice"
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "NAMD 2026 Recap: Strengthening Medicaid Through Collaboration, Technology, & Community Partnerships",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://acentra.com/blog/namd-2026-conference-recap"
   },
   {
    "date": "2026-10-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "Acentra Health Names Mihriban Brickner as Senior Vice President of Operations",
@@ -65,6 +86,7 @@
   },
   {
    "date": "2026-10-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Acentra Health\u2019s Chief Health and Informatics Officer Ryan Bosch, MD, FACP Named Fellow of the American College of Health Data Management",
@@ -74,39 +96,36 @@
   },
   {
    "date": "2026-10-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-09",
    "headline": "The Best Partnerships Begin with Curiosity and Lead to Better Outcomes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://acentra.com/blog/the-best-partnerships-begin-with-curiosity-and-lead-to-better-outcomes"
   },
   {
    "date": "2026-09-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Preparing for the Next Phase of the Rural Health Transformation Program: From Application Success to Performance Success",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://acentra.com/blog/preparing-for-the-next-phase-of-the-rural-health-transformation-program-from-application-success-to-performance-success"
   },
   {
    "date": "2026-09-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Modernizing Medicaid Systems Without Disrupting Care",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://acentra.com/blog/modernizing-medicaid-systems-without-disrupting-care"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Acentra Health CEO Todd Stottlemyer Named to Virginia 500 Power List for Fifth Consecutive Year",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://acentra.com/news/todd-stottlemyer-named-to-va-500-power-list-for-fifth-consecutive-year"
   }
  ],
  "profile": {

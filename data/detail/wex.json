@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-30",
+   "headline": "5 common FSA terms you should know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/5-common-fsa-terms/"
+  },
+  {
+   "date": "2026-12-28",
+   "date_source": "index-text",
+   "first_seen": "2026-12-28",
+   "headline": "WEX\u00ae Grows U.S. EV Charging Network with Applegreen Fast Charge, SWTCH, Autel Energy, and RED E Charge Integrations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/wex-grows-u-s-ev-charging-network-with-applegreen-fast-charge-swtch-autel-energy-and-red-e-charge-integrations/"
+  },
+  {
+   "date": "2026-12-28",
+   "date_source": "index-text",
+   "first_seen": "2026-12-28",
+   "headline": "OTR: Drivers on social building a second income",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/how-truckers-are-making-a-second-income-using-social-media/"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "index-text",
    "first_seen": "2026-12-23",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wexinc.com/resources/blog/fleet-economic-outlook-2026-fuel-trends-and-2027-projections/"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "How do you switch AP payments to virtual cards? 5 steps",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/how-to-transition-to-virtual-cards-in-five-simple-steps/"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "index-text",
-   "first_seen": "2026-12-12",
-   "headline": "What are best practices for fueling your ICE vehicles and charging your EVs?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/what-time-of-day-is-best-for-buying-fuel-or-charging-your-ev/"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "index-text",
-   "first_seen": "2026-12-11",
-   "headline": "What is a dependent care FSA?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/what-is-a-dependent-care-fsa/"
   }
  ],
  "profile": {

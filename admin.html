@@ -760,14 +760,17 @@ const INTRO = {
     + 'company that can start showing real postings.',
   blocked: 'Probed and turned away: a 403, a timeout, an SSL failure. Not evidence of '
     + 'anything except that the fetcher was refused - these re-probe themselves after '
-    + 'seven days. Retry now is for when the block looked transient or you just fixed '
-    + 'the website field.',
+    + 'seven days. A read-only list: a site that turned the crawler away is left alone, '
+    + 'never retried from this machine, and not opened from here in your browser either: '
+    + 'its website is shown, not linked.',
   sources: 'Websites we would like to cite that turn our readers away: the review and '
     + 'comparison sites a buyer actually uses. This is not the Blocked boards pile, which '
     + 'is companies; nothing here is retried for you. Each row says what the site answered, '
     + 'when, and what it costs: a competitor edge that could cite it cites an auto-generated '
-    + 'comparison page instead, or is not sourced at all. Open one in your own browser to see '
-    + 'what a reader would see. Dismiss a row when the block does not matter or has lifted.',
+    + 'comparison page instead, or is not sourced at all. The pages tried are shown, not '
+    + 'linked: a site that turned the crawler away is not opened from the desk, in your '
+    + 'browser either. Dismissing a row records only that it does not matter to you; only '
+    + 'the check on GitHub (blocked_sources.py --check) can find that a site answers again.',
   problems: 'What a working session found that no other tab can say for itself: a conference '
     + 'date that belongs to a sibling edition, booth prices nobody could read, a company on the '
     + 'board twice, a careers page read once by hand that never reached the board. The other '
@@ -1846,6 +1849,34 @@ function penguin(which, alt) {
 let QINFO = null;          // the queue payload on screen: state, agree, total
 const MODE = {};           // queue -> 'belt' | 'list', remembered while open
 
+/* ROWS HELD BACK FOR A REFUSAL, in one line (2026-12-26, "comply with
+   cloudflare"). A queue that would send a person's browser to a site that
+   refused the crawler - the Scrub tab, and the Founding year tab - leaves
+   those rows out of its list and out of every count; the server
+   says how many (`held`: n, how many of them are due where the badge counts
+   rows due, and whether the record of refused sites would not read) and this
+   says so, so a short list is never read as the whole job. A row held for its
+   board's platform - Workday while the Mac's read is paused, Rippling, Gusto -
+   was turned away by nothing of its own, and the line says that too; so is
+   a row in Blocked boards, some of which only timed out or would not fetch
+   (review round 9: the line called every one a refusal), and a row held for
+   an address written so a browser could open another host than it names
+   (admin.DESK_UNPLAIN_WHY, review round 10).
+   Nothing when none is held. */
+function heldNote(res) {
+  const h = res && res.held;
+  if (!h || !h.n) return null;
+  const rows = `${h.n.toLocaleString()} ${h.n === 1 ? 'row is' : 'rows are'} held back`
+    + (h.due ? ` (${h.due.toLocaleString()} due)` : '');
+  return el('p', 'intro', h.unread
+    ? `${rows} and in no count here: the crawler\u2019s record of the sites that refused it `
+      + 'could not be read, so no row it cannot check is listed.'
+    : `${rows} and in no count here: each is in Blocked boards, on a site that turned the crawler `
+      + 'away, on a platform the desk opens nothing of today (Workday while the Mac\u2019s read is '
+      + 'paused, Rippling, Gusto), or at an address written so a browser could open another host '
+      + 'than it names, and a person\u2019s browser is not a way round that.');
+}
+
 async function show(key) {
   TAB = key;
   beltOff();
@@ -1934,6 +1965,8 @@ async function show(key) {
     v.appendChild(el('p', 'intro',
       `showing the first ${items.length.toLocaleString()} of `
       + `${res.total.toLocaleString()} - the rest load as these are ruled`));
+  const held = heldNote(res);
+  if (held) v.appendChild(held);
   /* What this queue is holding up. Only duplicates reports a number: every
      other queue asks about a record on its own terms, but a duplicate pair
      asks whether one of the two should stop existing, and every decision
@@ -4172,24 +4205,29 @@ RENDER.blocked = c => {
   if (c.probe_note)
     n.appendChild(el('div', 'kv', `${c.probe_note} — last tried ${c.probed_on || '?'}`));
   if (c.website) {
+    /* SHOWN, NOT LINKED (2026-12-26, "comply with cloudflare"): a site that
+       turned the crawler away is not opened in a person's browser either.
+       The row says why the desk holds it (q_blocked's `refused`); only a row
+       the server says it holds nothing for (refused === '') is a link, and a
+       row that says nothing is not. Every row here is held today. */
     const w = el('div', 'kv');
-    const a = el('a', null, c.website.replace(/^https?:\/\//, ''));
-    a.href = c.website; a.target = '_blank'; a.rel = 'noopener';
-    w.appendChild(a); n.appendChild(w);
+    const shown = c.website.replace(/^https?:\/\//, '');
+    if (c.refused === '') {
+      const a = el('a', null, shown);
+      a.href = c.website; a.target = '_blank'; a.rel = 'noopener';
+      w.appendChild(a);
+    } else {
+      w.append(el('span', null, shown), document.createTextNode(
+        ' — not linked: a site that turned the crawler away is not opened from the desk, '
+        + 'in a person\u2019s browser either'));
+    }
+    n.appendChild(w);
   }
-  const row = el('div', 'row');
-  const retry = el('button', 'act good', 'Retry now');
-  retry.onclick = async () => {
-    retry.disabled = true; retry.textContent = 'Probing… (can take ~30s)';
-    const r = await api('/api/retry-board', {id: c.id});
-    retry.disabled = false; retry.textContent = 'Retry now';
-    if (r.error) return toast(r.error, true);
-    toast(r.message);
-    sayUnlocked(r, (typeof c !== 'undefined' && c && c.name) || (typeof p !== 'undefined' && p && p.name) || (typeof item !== 'undefined' && item && item.name) || '');
-    if (/found and verified/.test(r.message)) { n.remove(); refreshCounts(); }
-  };
-  row.appendChild(retry);
-  n.appendChild(row);
+  // READ-ONLY (owner, 2026-12-25: "comply with cloudflare"). The "Retry now"
+  // button re-probed from this machine a site that had turned the crawler
+  // away; a refused site is left alone and discovery asks it again on its own
+  // schedule, so this row has nothing to press.
+  n.appendChild(el('div', 'kv', 'Left alone: discovery asks it again on its own schedule.'));
   return n;
 };
 
@@ -5682,15 +5720,19 @@ RENDER.sources = s => {
   if (s.seen_in) e.appendChild(el('div', 'kv', s.seen_in));
   if ((s.instead || []).length)
     e.appendChild(el('div', 'kv', 'what worked instead: ' + s.instead.join(', ')));
+  /* SHOWN, NOT LINKED (2026-12-26, review round 10, "comply with cloudflare"),
+     as RENDER.blocked shows a website: every row here is a site that turned
+     our readers away, and a person's browser is not a way round that. The
+     pages tried are plain text; dismissing a row records a desk dismissal
+     and nothing else. */
   (s.pages_tried || []).slice(0, 3).forEach(u => {
-    const a = el('a', 'kv');
-    a.href = u; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = 'open in your own browser: ' + u.replace(/^https?:\/\//, '');
-    e.appendChild(a);
+    e.appendChild(el('div', 'kv', 'tried: ' + String(u).replace(/^https?:\/\//, '')
+      + ' — not linked: a site that turned the crawler away is not opened from the desk, '
+      + 'in a person\u2019s browser either'));
   });
   n.appendChild(e);
   const row = el('div', 'row');
-  row.appendChild(dismissBtn('sources', s.id, 'Does not matter / lifted'));
+  row.appendChild(dismissBtn('sources', s.id, 'Does not matter'));
   n.appendChild(row);
   return n;
 };
@@ -7265,12 +7307,7 @@ function pbEditor(item, r) {
   } else if (k === 'news') {
     const items = (r.news && r.news.items) || [];
     if (items.length) {
-      items.slice(0, 5).forEach(n => {
-        const line = el('div', 'kv', (n.date || '') + ' · ');
-        const a = el('a', null, n.headline || n.url);
-        a.href = n.url; a.target = '_blank'; a.rel = 'noopener';
-        line.appendChild(a); box.appendChild(line);
-      });
+      items.slice(0, 5).forEach(n => box.appendChild(pbNewsLine(n)));
     } else box.appendChild(el('div', 'kv', 'No dated news items on file.'));
     const job = r.news_job;
     const running = job && !job.done;
@@ -7408,6 +7445,47 @@ function pbWireAnyway(res, url, msg, name, redo) {
   msg.after(w);
 }
 
+/* THE WORDS AFTER A HOLD'S REASON (2026-12-26, "comply with cloudflare"):
+   the server says what kind of hold it is (admin.desk_hold_kind). A platform
+   the desk opens nothing of today - Workday while the Mac's read is paused,
+   Rippling, Gusto - is the owner's pause or the platform's answer to every
+   company on it, not a site that turned the crawler away, and is not called
+   one; a record that would not read is said as that; and so is an address
+   written so a browser could open another host than it names ('unplain',
+   review round 10), which no site refused. */
+function pbHeldClause(kind) {
+  if (kind === 'platform')
+    return ' — not linked: nothing on this platform is opened from the desk while it is held, '
+      + 'in a person\u2019s browser either';
+  if (kind === 'unread')
+    return ' — not linked: what cannot be checked against the sites that refused the crawler '
+      + 'is not opened from the desk';
+  if (kind === 'unplain')
+    return ' — not linked: an address written so a browser could open another host than it names '
+      + 'is not opened from the desk; it wants typing plainly';
+  return ' — not linked: a site that turned the crawler away is not opened from the desk, '
+    + 'in a person\u2019s browser either';
+}
+
+/* ONE NEWS ITEM IN THE NEWSROOM EDITOR (2026-12-26, "comply with cloudflare").
+   The server marks an item whose own address is on a site that refused the
+   crawler (page_belt.news_box: n.held, the reason; n.held_kind): its
+   headline is drawn as text with the reason, as the jobs box draws a held
+   board, and only an item the server cleared is a link. */
+function pbNewsLine(n) {
+  const line = el('div', 'kv', (n.date || '') + ' · ');
+  if (n.held || n.held === undefined || !/^https?:\/\//i.test(String(n.url || ''))) {
+    line.appendChild(el('span', null, n.headline || String(n.url || '').replace(/^https?:\/\//, '')));
+    line.appendChild(el('span', 'warn', ' — ' + (n.held || 'the desk did not say whether its site refused the crawler')
+      + pbHeldClause(n.held ? n.held_kind : 'unread')));
+    return line;
+  }
+  const a = el('a', null, n.headline || n.url);
+  a.href = n.url; a.target = '_blank'; a.rel = 'noopener';
+  line.appendChild(a);
+  return line;
+}
+
 function pbJobs(r) {
   const j = r.jobs || {};
   const c = r.company || {};
@@ -7419,8 +7497,23 @@ function pbJobs(r) {
     const a = el('a', null, j.name); a.href = j.url; a.target = '_blank'; a.rel = 'noopener';
     b.appendChild(a);
   } else b.appendChild(el('span', null, j.name));
+  /* SHOWN, NOT LINKED (2026-12-26, "comply with cloudflare"): where the desk
+     holds the address (j.held: for a company the Scrub tab would list, the
+     tab's own hold) the server sends no link, only the address, drawn as text
+     as Blocked boards draws one; j.held_back is why the tab holds the company
+     back, and Submit to workflow is not offered for it */
+  if (!j.url && j.held && j.address)
+    b.appendChild(el('span', 'kv', ' · ' + String(j.address).replace(/^https?:\/\//, '')));
   if (j.posts_at) b.appendChild(el('span', 'kv', ' · posts on ' + j.posts_at.label));
   box.appendChild(b);
+  if (j.held || j.held_back) {
+    const h = el('div', 'pbjrow');
+    h.appendChild(el('span', 'pblabel', 'Held back'));
+    h.appendChild(el('span', 'kv warn', j.held
+      ? j.held + pbHeldClause(j.held_kind)
+      : j.held_back + ' — not sent to the Scrub tab'));
+    box.appendChild(h);
+  }
   const rd = el('div', 'pbjrow');
   rd.appendChild(el('span', 'pblabel', 'Readable'));
   rd.appendChild(el('span', j.readable ? 'ok' : 'warn', j.readable ? 'yes' : 'no'));
@@ -7432,6 +7525,8 @@ function pbJobs(r) {
   if (j.on_scrub)
     sw.appendChild(el('span', j.due ? 'kv warn' : 'kv',
       ' · on the Scrub tab, ' + (j.due ? 'due now' : 'next sweep due ' + j.due_on)));
+  else if (j.scrub_held)
+    sw.appendChild(el('span', 'kv', ' · held back from the Scrub tab'));
   box.appendChild(sw);
   const msg = el('div', 'kv');
   const inp = el('input', 'txt');
@@ -7449,7 +7544,8 @@ function pbJobs(r) {
   wf.title = 'put it at the top of the Scrub tab, to sweep by hand with the extension';
   wf.disabled = !!j.sent_from_belt;
   wf.onclick = () => pbDo('page-scrub', {}, msg);
-  const row = el('div', 'row'); row.append(go, wf);
+  /* a company the Scrub tab holds back is sent to no Scrub list (page-scrub refuses it) */
+  const row = el('div', 'row'); row.append(...(j.held_back ? [go] : [go, wf]));
   box.append(inp, row, msg);
   box.appendChild(pbExplain({key: 'board'}));
   return box;

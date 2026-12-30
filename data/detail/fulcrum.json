@@ -1,91 +1,122 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "Why as built documentation should be finished in the field, not the office",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fulcrumapp.com/blog/as-built-documentation-should-be-finished-in-the-field/"
+  },
+  {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Data center load growth sets the dates. Field ops determine whether utilities hit them.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fulcrumapp.com/blog/load-growth-how-utility-field-ops-keep-up/"
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "10 best Field Operations Management software platforms for 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fulcrumapp.com/blog/best-field-operations-management-software/"
   },
   {
    "date": "2026-11-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "The Fulcrum Wetland Workflow: from sampling point to signed data sheet",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fulcrumapp.com/blog/fulcrum-wetland-workflow/"
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "How environmental teams turn paper forms into field-ready digital apps with AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fulcrumapp.com/blog/digitize-paper-forms-with-ai-and-keep-agency-rules-intact/"
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "What environmental soil boring data needs to survive an audit",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fulcrumapp.com/blog/what-environmental-soil-boring-data-needs-to-survive-an-audit/"
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "What Spatial Networks\u2019 ISO 27001 certification means for your Fulcrum data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fulcrumapp.com/blog/spatial-networks-iso-27001-certification/"
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Environmental remediation and restoration projects need defensible field records",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fulcrumapp.com/blog/environmental-remediation-projects-need-defensible-field-records/"
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "The role of field data in root cause analysis and CAPA process",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fulcrumapp.com/blog/the-role-of-field-data-in-root-cause-analysis-and-capa-process/"
   },
   {
    "date": "2026-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "Beyond the report: the lasting value of structured environmental data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fulcrumapp.com/blog/the-lasting-value-of-structured-environmental-data/"
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
    "headline": "How consultants use Fulcrum to prove environmental impact",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fulcrumapp.com/blog/how-consultants-use-fulcrum-to-prove-environmental-impact/"
@@ -98,15 +129,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fulcrumapp.com/newsroom/spatial-networks-achieves-iso-27001-certification/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "How the Fulcrum and Slalom partnership brings AI to utility field operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.fulcrumapp.com/blog/fulcrum-slalom-partnership/"
   }
  ],
  "profile": {

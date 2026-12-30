@@ -2,45 +2,55 @@
  "news": [
   {
    "date": "2025-11-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Perrone Robotics Files Patent Infringement Actions to Protect Foundational Robotic and Automated Vehicle Technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.perronerobotics.com/news/perrone-robotics-files-patent-infringement-actions-to-protect-foundational-robotic-and-automated-vehicle-technology"
   },
   {
    "date": "2025-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Perrone Robotics Surpasses One Year of Autonomous Transit Operations in Detroit",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.perronerobotics.com/news/perrone-robotics-surpasses-one-year-of-autonomous-transit-operations-in-detroit"
   },
   {
    "date": "2025-09-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "\u201cOne of the Safest Buses in the World\u201d",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.perronerobotics.com/news/one-of-the-safest-buses-in-the-world"
   },
   {
    "date": "2025-05-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Perrone Robotics Celebrates National AV Day with Milestone Achievements Across AV and ADAS Platforms",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.perronerobotics.com/news/perrone-robotics-celebrates-national-av-day-with-milestone-achievements-across-av-and-adas-platforms"
   },
   {
    "date": "2025-05-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Perrone Robotics and NEORide Awarded USDOT SMART Grant to Retrofit Six Ohio Transit Buses with Advanced Driver Assistance Technology",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Awarded USDOT SMART Grant",
    "url": "https://www.perronerobotics.com/news/perrone-robotics-and-neoride-awarded-usdot-smart-grant-to-retrofit-six-ohio-transit-buses-with-advanced-driver-assistance-technology"
@@ -101,6 +111,7 @@
   },
   {
    "date": "2023-05-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Perrone Robotics Unveils Groundbreaking Fusion of GPT AI and MAX Robotics Operating System for Autonomous Vehicles",

@@ -1,10 +1,22 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "How to run an air quality monitoring pilot: A guide for cities",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.clarity.io/blog/how-to-run-an-air-quality-monitoring-pilot-a-guide-for-cities"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Best solar-powered air quality sensors for outdoor use",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clarity.io/blog/best-solar-powered-air-quality-sensors-for-outdoor-use"
@@ -14,6 +26,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Air quality monitoring subscription services: Cost vs. buying air monitoring equipment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clarity.io/blog/air-quality-monitoring-subscription-services-cost-vs-buying-air-monitoring-equipment"
@@ -23,6 +36,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Multi-pollutant and air toxics monitoring: Measuring many pollutants at once",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clarity.io/blog/multi-pollutant-and-air-toxics-monitoring-measuring-many-pollutants-at-once"
@@ -32,6 +46,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Air quality monitoring in smart cities: How urban sensor networks clear the air",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clarity.io/blog/air-quality-monitoring-in-smart-cities-how-urban-sensor-networks-clear-the-air"
@@ -41,6 +56,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "PM10 vs PM2.5: Understanding the difference in particulate matter",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clarity.io/blog/pm10-vs-pm2-5-understanding-the-difference-in-particulate-matter"
@@ -50,6 +66,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "recap | Dust monitoring in the UK: MCERTS, IAQM, and the Clarity Dust Module",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clarity.io/blog/webinar-recap-dust-monitoring-in-the-uk-mcerts-iaqm-and-the-clarity-dust-module"
@@ -59,6 +76,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-31",
    "headline": "Understanding IAQM dust monitoring guidance: How to create a compliant dust management plan (DMP)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clarity.io/blog/understanding-iaqm-dust-monitoring-guidance-how-to-create-a-compliant-dust-management-plan-dmp"
@@ -68,6 +86,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "Sulfur dioxide monitoring 101: What SO2 is and how to measure it",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clarity.io/blog/sulfur-dioxide-monitoring-101-what-so2-is-and-how-to-measure-it"
@@ -77,6 +96,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Construction & demolition dust monitoring in the UK: Regulations, requirements and best practices",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clarity.io/blog/construction-demolition-dust-monitoring-in-the-uk-regulations-requirements-and-best-practices"
@@ -86,6 +106,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "How El Ni\u00f1o is affecting wildfires in Southeast Asia: The year so far and 2026/2027 outlook",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clarity.io/blog/how-el-nino-is-affecting-wildfires-in-southeast-asia-the-year-so-far-and-2026-2027-outlook"
@@ -98,15 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clarity.io/blog/voc-air-quality-monitoring-101-what-volatile-organic-compounds-are-and-how-to-measure-them"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Recap | Built for fire season: Wildfire smoke monitoring product update",
-   "kind": "product",
-   "kind_rule": "update",
-   "url": "https://www.clarity.io/blog/webinar-recap-built-for-fire-season-wildfire-smoke-monitoring-product-update"
   }
  ],
  "profile": {

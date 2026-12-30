@@ -23,6 +23,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Stop Burning Your Engineers on Subdivision Design",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://biarrinetworks.com/articles/stop-burning-your-engineers-on-subdivision-design?hsLang=en"
@@ -32,6 +33,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Starting Fast Isn't Always Right - Meet Biarri: The Brains Behind the Build",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://biarrinetworks.com/articles/starting-fast-isnt-always-right-meet-biarri-the-brains-behind-the-build?hsLang=en"
@@ -41,6 +43,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Planning to Permits - Meet Biarri: The Brains Behind the Build",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://biarrinetworks.com/articles/from-planning-to-permits-meet-biarri-the-brains-behind-the-build?hsLang=en"
@@ -50,6 +53,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Putting your design out into the world: How to ensure design artifacts can be easily promoted into third-party systems",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://biarrinetworks.com/articles/putting-your-design-out-into-the-world-how-to-ensure-design-artifacts-can-be-easily-promoted-into-third-party-systems?hsLang=en"
@@ -59,6 +63,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Blueprint to Build: Streamlining the Low-Level Design Process",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://biarrinetworks.com/articles/from-blueprint-to-build-streamlining-the-low-level-design-process-1?hsLang=en"

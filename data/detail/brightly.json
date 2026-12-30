@@ -32,6 +32,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "From machine data to maintenance action: Connecting SIMATIC and asset management in manufacturing",
@@ -52,6 +53,7 @@
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Why connected operations are essential in senior living communities",
@@ -62,6 +64,7 @@
   },
   {
    "date": "2026-10-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "5 signs it\u2019s time to ditch the spreadsheets in food & beverage manufacturing",
@@ -72,6 +75,7 @@
   },
   {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-15",
    "headline": "Three key considerations for choosing an asset management software partner",

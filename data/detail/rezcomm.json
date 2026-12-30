@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Rezcomm launches Theia, the first voice-activated AI built specifically for airport operations",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launches",
    "url": "https://rezcomm.com/news/rezcomm-launches-ai-assistant-theia"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Rezcomm Leads the Way in Airport Cybersecurity with Cyber Essentials Plus Accreditation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://rezcomm.com/news/rezcomm-leads-the-way-in-airport-cybersecurity"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Rezcomm Awarded National Contract by League of Oregon Cities via NPPGov",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Awarded National Contract",
    "url": "https://rezcomm.com/news/nppgov-contract-award"

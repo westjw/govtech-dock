@@ -70,6 +70,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Meet the Safety Network",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://rapidsos.com/blog/meet-the-safety-network/"
@@ -79,6 +80,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "From AT&T to North Carolina: The Future of 911 Is Already Here",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://rapidsos.com/blog/from-att-to-north-carolina-the-future-of-911-is-already-here/"

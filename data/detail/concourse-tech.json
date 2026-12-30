@@ -4,7 +4,8 @@
    "date": "2026-11-17",
    "date_source": "card-date",
    "first_seen": "2026-11-17",
-   "headline": "Hawai\u02bbi State Judiciary Makes Online Bail Payments Available on Weekends \u2192",
+   "headline": "Hawai\u02bbi State Judiciary Makes Online Bail Payments Available on Weekends",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://concoursetech.com/newsroom/hawaii-online-bail-payments"
@@ -13,7 +14,8 @@
    "date": "2026-10-27",
    "date_source": "card-date",
    "first_seen": "2026-10-27",
-   "headline": "Washington Makes It Easier for Students to Apply for State Financial Aid \u2192",
+   "headline": "Washington Makes It Easier for Students to Apply for State Financial Aid",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://concoursetech.com/newsroom/washington-student-financial-aid-application"
@@ -22,16 +24,28 @@
    "date": "2026-10-26",
    "date_source": "card-date",
    "first_seen": "2026-10-26",
-   "headline": "Los Angeles City Clerk Launches New Legislative Management System That Makes It Easier for Residents to Follow What\u2019s Happening in Their City \u2192",
+   "headline": "Los Angeles City Clerk Launches New Legislative Management System That Makes It Easier for Residents to Follow What\u2019s Happening in Their City",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "City Clerk Launches",
    "url": "https://concoursetech.com/newsroom/los-angeles-legislative-management-system"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "index-text",
+   "first_seen": "2026-12-29",
+   "headline": "Concourse partners with the National Academy of Public Administration on its podcast, Management Matters",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://concoursetech.com/newsroom/napa-management-matters-podcast"
   },
   {
    "date": "2026-07-23",
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "The City of Owosso, Michigan, Launches Online Portal to Help Residents Track Water Use and Catch Leaks",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "City of Owosso, Michigan, Launches",
    "url": "https://concoursetech.com/newsroom/owosso-water-tracking-portal"
@@ -41,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-08",
    "headline": "Oklahoma strengthens accountability in state staffing contracts",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://concoursetech.com/newsroom/oklahoma-myok-staffing-portal"

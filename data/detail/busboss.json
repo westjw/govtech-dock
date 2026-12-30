@@ -1,10 +1,41 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-30",
+   "headline": "Best School Bus Software for Route Change Reliability",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/best-school-bus-software-for-route-change-reliability"
+  },
+  {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Best School Bus Software for Special Ed Districts",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/best-school-bus-software-for-special-ed-districts"
+  },
+  {
+   "date": "2026-12-25",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "How to Choose Student Boarding Verification Software for Door-to-Door Service",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/how-to-choose-student-boarding-verification-software-for-door-to-door-service"
+  },
+  {
    "date": "2026-12-24",
    "date_source": "json-ld",
    "first_seen": "2026-12-25",
    "headline": "Field Trip Transportation Software: 3 Types Compared",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/field-trip-transportation-software-3-types-compared"
@@ -14,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "How to Choose School Bus Software for District and Contractor Fleets",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/how-to-choose-school-bus-software-for-district-and-contractor-fleets"
@@ -23,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "How to Evaluate School Routing Software for Real-World Demands",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/how-to-evaluate-school-routing-software-for-real-world-demands"
@@ -32,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "The Complete Guide to Routing Software Network Issues",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/the-complete-guide-to-routing-software-network-issues"
@@ -41,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Best Bus Tracking Apps for Private Schools in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/best-bus-tracking-apps-for-private-schools-in-2026"
@@ -50,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Best Student Transportation Software for District Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/best-student-transportation-software-for-district-safety"
@@ -59,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Best Field Trip Transportation Software for Schools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/best-field-trip-transportation-software-for-schools"
@@ -68,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "School Routing Software Bottlenecks in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/school-routing-software-bottlenecks-in-2026"
@@ -77,36 +115,10 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Best School Routing Software for Secure Data Sync",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/best-school-routing-software-for-secure-data-sync"
-  },
-  {
-   "date": "2026-12-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "Spring Semester Planning Checklist for School Transportation Directors",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/spring-semester-planning-checklist-for-school-transportation-directors"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-12",
-   "headline": "Best School Bus Routing Tools for Private Schools",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/best-school-bus-routing-tools-for-private-schools"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "School Bus Software for Parent and Ridership Visibility",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/school-bus-software-for-parent-and-ridership-visibility"
   }
  ],
  "profile": {

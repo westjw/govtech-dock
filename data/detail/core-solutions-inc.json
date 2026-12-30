@@ -1,112 +1,134 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Why Behavioral Health and IDD Organizations Choose Core Solutions",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.coresolutionsinc.com/blog/why-behavioral-health-and-idd-organizations-choose-core-solutions"
+  },
+  {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Inside Data Explorer: Ask Your Whole Organization a Question",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coresolutionsinc.com/blog/inside-data-explorer-ask-your-whole-organization-a-question"
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Integrated Behavioral Health: How Team-Based Care Complicates RCM",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coresolutionsinc.com/blog/integrated-behavioral-health-how-team-based-care-complicates-rcm"
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Inside the Forms Designer: How the Intelligent Care Record Keeps Documentation Current",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coresolutionsinc.com/blog/inside-the-forms-designer-how-the-intelligent-care-record-keeps-documentation-current"
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Improving Reimbursement in Compliance With Mental Health Parity Laws",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coresolutionsinc.com/blog/improving-reimbursement-in-compliance-with-mental-health-parity-laws"
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Behavioral Health Coding Audits: Protect Your RCM and Prevent Denials",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coresolutionsinc.com/blog/behavioral-health-coding-audits-protect-your-rcm-and-prevent-denials"
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Oregon's Community Counseling Solutions Selects Cx360 Intelligence: The Intelligent Care Record",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.coresolutionsinc.com/news/oregons-community-counseling-solutions-selects-cx360-intelligence-the-intelligent-care-record"
   },
   {
    "date": "2026-10-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "A Year of Polling Shows Where Behavioral Health Stands on AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coresolutionsinc.com/blog/a-year-of-polling-shows-where-behavioral-health-stands-on-ai"
   },
   {
    "date": "2026-10-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
    "headline": "Safe AI in Behavioral Health Starts With Controls You Own",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coresolutionsinc.com/blog/safe-ai-in-behavioral-health-starts-with-controls-you-own"
   },
   {
    "date": "2026-10-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Aligning Mental Health RCM With Quality and Outcomes Goals",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coresolutionsinc.com/blog/aligning-mental-health-rcm-with-quality-and-outcomes-goals"
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-06",
    "headline": "Inside the Workflows Designer: How the Intelligent Care Record Keeps Care Teams Moving",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coresolutionsinc.com/blog/inside-the-workflows-designer"
   },
   {
    "date": "2026-09-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Denial Management for Behavioral Health: Strategies That Work",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coresolutionsinc.com/blog/denial-management-for-behavioral-health-strategies-that-work"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "How to Improve Revenue Cycle Management Success in Behavioral Health",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.coresolutionsinc.com/blog/how-to-improve-revenue-cycle-management-success-in-behavioral-health"
   }
  ],
  "profile": {

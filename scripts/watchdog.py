@@ -960,9 +960,96 @@ def _hours(stamp, now: dt.datetime) -> float | None:
     return (now - at).total_seconds() / 3600
 
 
+def workday_pause_switch() -> tuple[bool | None, str]:
+    """(paused, why not read) for scripts/workday_snapshot.py's PAUSED, read
+    from the file's source, as a literal: this watchdog is stdlib only, and
+    importing that script imports the crawler.
+
+    True where PAUSED is one plain literal that is true (run() asks nothing
+    while `if PAUSED:` holds), False where it is one plain literal that is
+    false (the owner turned the read back on); None, with why, where the
+    switch cannot be read: the file missing or not parsing, no PAUSED in it,
+    PAUSED bound anywhere but in one plain assignment at the top of the file,
+    or bound to anything but a literal. A switch that cannot be read was
+    read as "not paused", and the faults then told the owner to run the
+    Mac's read (review round 10); now it is its own fault, which names no
+    read to run.
+
+    A BINDING IS ANY NODE ast SHOWS BINDING THE NAME, anywhere in the file
+    (review round 11: a `def PAUSED():` or `class PAUSED:` after the
+    assignment was not counted, so the switch read False and the faults
+    named the Mac's read again): a name stored or deleted - an assignment,
+    augmented, annotated or walrus target, a for, with or comprehension
+    target, a `del` - a `global` or `nonlocal`, a def, async def or class,
+    an except handler's name, a match pattern's capture (as, star or
+    mapping rest), an import's bound name, a function or lambda argument,
+    and a type parameter. More than one, or one that is not the plain top
+    assignment, reads as None. A `from ... import *`, or a name set through
+    globals(), setattr or exec, is not an ast binding of PAUSED and is not
+    counted."""
+    import ast
+    path = ROOT / "scripts" / "workday_snapshot.py"
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        return None, f"it could not be read ({type(exc).__name__})"
+    except (SyntaxError, ValueError) as exc:
+        return None, f"it does not parse ({type(exc).__name__})"
+    top = [n for n in tree.body
+           if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name)
+           and n.targets[0].id == "PAUSED"
+           or isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name) and n.target.id == "PAUSED"
+           and n.value is not None]
+    named = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.ExceptHandler, ast.MatchAs,
+             ast.MatchStar) + tuple(getattr(ast, t) for t in ("TypeVar", "ParamSpec", "TypeVarTuple")
+                                    if hasattr(ast, t))
+
+    def bound(n) -> bool:
+        if isinstance(n, ast.Name):
+            return n.id == "PAUSED" and isinstance(n.ctx, (ast.Store, ast.Del))
+        if isinstance(n, (ast.Global, ast.Nonlocal)):
+            return "PAUSED" in n.names
+        if isinstance(n, ast.alias):              # (`import a.b` binds `a`)
+            return (n.asname or n.name.split(".")[0]) == "PAUSED"
+        if isinstance(n, ast.arg):
+            return n.arg == "PAUSED"
+        if isinstance(n, ast.MatchMapping):
+            return n.rest == "PAUSED"
+        return isinstance(n, named) and getattr(n, "name", None) == "PAUSED"
+    binds = [n for n in ast.walk(tree) if bound(n)]
+    if not top:
+        return None, "it holds no plain `PAUSED = ...` at the top of the file"
+    if len(top) > 1 or len(binds) > 1:
+        return None, f"PAUSED is bound {max(len(top), len(binds))} times in it, so which one holds is not plain"
+    try:
+        said = ast.literal_eval(top[0].value)
+    except (ValueError, TypeError, SyntaxError, MemoryError, RecursionError):
+        return None, "its PAUSED is not a plain literal, so what it says cannot be read without running it"
+    return bool(said), ""
+
+
+def mac_workday_read_paused() -> bool | None:
+    """Does scripts/workday_snapshot.py hold the Mac's Workday read paused?
+    True, False, or None where its switch cannot be read
+    (workday_pause_switch, which says why)."""
+    return workday_pause_switch()[0]
+
+
 def workday_snapshot_faults(snap: dict | None = None, now: dt.datetime | None = None
                             ) -> list[tuple[str, str, bool]]:
     """The Mac's Workday read has stopped (owner, 2026-11-17).
+
+    NOTHING WHILE THE MAC'S READ IS PAUSED (2026-12-25, the owner: "comply
+    with cloudflare, pause the mac workday read until we are authorized").
+    The crawl no longer reads data/workday_snapshot.json at all - it asks
+    Workday live, and a board Workday refuses is unread, never zero - so the
+    snapshot's age is nobody's fault, and every remedy this used to name
+    (wake the Mac, run workday_snapshot.py --push) is the retry from another
+    machine Cloudflare's review asked us never to make. While
+    workday_snapshot.PAUSED holds it (mac_workday_read_paused), this raises
+    nothing; the day the owner adds his switch to read again, it watches the
+    snapshot as below. Where the switch cannot be read (workday_pause_switch),
+    it raises one fault saying so, and names no read to run (review round 10).
 
     The crawl reads Workday from data/workday_snapshot.json because Workday
     refuses GitHub's runners. Nothing on GitHub can run that job, so the only
@@ -989,6 +1076,20 @@ def workday_snapshot_faults(snap: dict | None = None, now: dt.datetime | None = 
     here an asleep Mac and a refused one look the same; the Mac's log tells
     them apart (workday_snapshot.kept_lines), and the fault says so.
     """
+    paused = mac_workday_read_paused()
+    if paused is None:
+        # A SWITCH THAT CANNOT BE READ IS ITS OWN FAULT (review round 10): it was
+        # read as "not paused", and the faults below then named the Mac's read as
+        # the remedy - the retry from another machine Cloudflare asked us never
+        # to make. One fault, naming the switch, and no read to run.
+        return [("the Mac's Workday pause switch could not be read",
+                 f"scripts/workday_snapshot.py: {workday_pause_switch()[1]}. Whether the owner's "
+                 f"pause of the Mac's Workday read (2026-12-25, \"comply with cloudflare\") still "
+                 f"holds cannot be told from here, so nothing is said of the snapshot's age and no "
+                 f"read is named to run. Put PAUSED back as one plain literal at the top of that "
+                 f"file", True)]
+    if paused:
+        return []
     now = now or dt.datetime.now(dt.timezone.utc)
     snap = load(DATA / "workday_snapshot.json") if snap is None else snap
     boards = (snap or {}).get("boards") or {}

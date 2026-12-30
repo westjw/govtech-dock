@@ -161,10 +161,12 @@ def _why_unreachable(exc: Exception) -> str:
 
 
 def fetch(url: str, hops: list | None = None) -> tuple[str, str]:
-    """Return (html, note). Discovery is not monitoring: a WAF that answers 403
-    while still sending the whole page is readable for identification purposes,
-    and discarding it on status alone loses real companies. zencity.io does
-    exactly this. A short body is a block page and stays discarded.
+    """Return (html, note). A 401, 403 or 429, or a challenge at any status, is
+    a refusal and returns no page however large its body (2026-12-25, the
+    owner: "comply with cloudflare"; until then a WAF that answered 403 while
+    still sending the whole page - zencity.io does exactly this - was read for
+    identification). Any other status but 200 gives its body only where it is
+    large and looks like a company's site, never a block page.
 
     `hops`, when given, gets every address this fetch asked appended, in
     order: the last is where it LANDED. A caller that reads the page for what
@@ -173,10 +175,29 @@ def fetch(url: str, hops: list | None = None) -> tuple[str, str]:
     (find_embedded_ats; review of the posting change, 2026-11-23)."""
     import requests
 
+    asked: list = []                  # (every hop sent, whether or not the caller keeps them)
+
     def one(u):
+        asked.append(u)
         if hops is not None:
             hops.append(u)
-        return requests.get(u, headers=ats.UA, timeout=ats.TIMEOUT, allow_redirects=False)
+        # PACED, AND EVERY ANSWER READ FOR A REFUSAL AT THE HOP THAT GAVE IT
+        # (2026-12-25, the owner: "comply with cloudflare"): the host gate
+        # first (its pace, a 429's hold, a host refused this run); then a 429
+        # is held there (ats._held), a challenge raises ats.Challenged, and a
+        # 401 or 403 notes the host that answered refused for the run.
+        ats._host_gate(u)
+        try:
+            r = requests.get(u, headers=ats.UA, timeout=ats.TIMEOUT, allow_redirects=False)
+        except requests.RequestException:
+            # (no answer: where this was the gate's one probe after a 429 hold,
+            # the requests waiting on it are told, 2026-12-25 "comply with cloudflare")
+            ats.heard(u, None)
+            raise
+        if r.status_code == 429:
+            ats._held(u, r)
+        ats._answer_refuses(u, r, read=True)
+        return r
     try:
         # every hop asks robots.txt first (owner's ruling, 2026-10-09)
         r = ats.follow(url, one)
@@ -191,6 +212,16 @@ def fetch(url: str, hops: list | None = None) -> tuple[str, str]:
         if exc.kind == "disallowed":
             return "", "robots.txt asks crawlers not to read this site"
         return "", str(exc)
+    except ats.AtsError as exc:
+        # (a host refused earlier this run is asked nothing: ats.follow says so;
+        # a challenge is said in fetch's own words for a refusal, so the caller
+        # stops at this host - refused_note)
+        if isinstance(exc, ats.Challenged):
+            return "", f"HTTP {exc.status}: {REFUSED_NOTE} ({str(exc.said)[:60]})"
+        if getattr(exc, "refusal", False):
+            return "", " ".join(str(exc).split())[:200]
+        note = _why_unreachable(exc.__cause__ or exc)
+        return "", note
     except Exception as exc:
         # A BROKEN CERTIFICATE CHAIN IS NOT A DEAD SITE, and until now it was
         # recorded as one. kunzleigh.com - state WIC systems, Medicaid
@@ -215,14 +246,44 @@ def fetch(url: str, hops: list | None = None) -> tuple[str, str]:
         # first now, and must not read as a site that said no.
         note = _why_unreachable(exc.__cause__ or exc)
         return "", note
+    # A REFUSAL IS AN ANSWER, NEVER A PAGE (2026-12-25, the owner: "comply
+    # with cloudflare"). A 401, 403 or 429 - or a challenge, at any status - is
+    # the site turning the crawler away: its body is not read, however large,
+    # and the host is noted for the run (ats._note_seen) so nothing more is
+    # sent there. zencity.io answers 403 with its whole 75KB homepage; that was
+    # read "for identification purposes" until today, and is not now. The
+    # refusal is noted under the host that ANSWERED - the last hop, where a
+    # redirect took the read - never the address first asked, whose own host
+    # may have said nothing but "go there".
+    where = str(getattr(r, "url", None) or (asked[-1] if asked else url))
+    said = ats.robots.challenge(r.status_code, getattr(r, "headers", None) or {}, (r.text or "")[:ats.CHALLENGE_SNIFF])
+    if said:
+        ats._note_seen(where, f"HTTP {r.status_code}: a challenge ({said})")
+        return "", f"HTTP {r.status_code}: {REFUSED_NOTE} ({said[:60]})"
+    if r.status_code in REFUSING_STATUSES:
+        ats._note_seen(where, f"HTTP {r.status_code}")
+        return "", f"HTTP {r.status_code}: {REFUSED_NOTE}"
     if r.status_code == 200:
         return r.text, ""
-    # A block page can be large: zencity.io answers 403 with 75KB whose title is
-    # just "403". Size alone is not evidence the real page came through, so check
-    # that it looks like a company site rather than a refusal.
+    # A block page can be large, and any other status is not this site's page
+    # either: check that it looks like a company site rather than an error.
     if len(r.text) > 4000 and not _is_block_page(r.text):
         return r.text, f"HTTP {r.status_code} but the real page was served anyway"
     return "", f"HTTP {r.status_code} (blocked)"
+
+
+# (fetch's words for a refusal, and the statuses that are one: render_fetch's)
+REFUSED_NOTE = "the site refused our crawler"
+REFUSING_STATUSES = frozenset({401, 403, 429})
+
+
+def refused_note(why: str) -> bool:
+    """Is a note fetch() gave the site refusing the crawler (a 401/403/429, a
+    challenge, robots.txt itself refusing, a host refused earlier this run)?
+    robots.txt asking crawlers not to read one path is not: other paths may
+    be asked."""
+    w = str(why or "")
+    return REFUSED_NOTE in w or w.startswith("refused earlier this run")
 
 
 _BLOCK_TITLE = re.compile(r"<title[^>]*>\s*(\d{3}|[^<]{0,60}?(?:forbidden|access denied|"
@@ -306,8 +367,12 @@ def find_ats(url: str, paths: list[str] | None = None
             # BOARD. Thrown away, it ended as "no careers page or ATS marker
             # found", and the admin filed the company none-found for 45 days.
             # "could not fetch" is the admin's own word for blocked.
-            if why and (not path or why.startswith("robots.txt")):
+            if why and (not path or why.startswith("robots.txt") or refused_note(why)):
                 notes.append(f"could not fetch {page_url}: {why}")
+            # A REFUSAL ENDS THE PROBE OF THE SITE (2026-12-25, "comply with
+            # cloudflare"): its next path is the same refused host
+            if refused_note(why):
+                return None, None, notes
             continue
         for kind, pat in ATS_MARKERS:
             m = re.search(pat, html, re.I)

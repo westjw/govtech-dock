@@ -1,0 +1,360 @@
+{
+ "hosts": {
+  "action1.com": {
+   "at": "2026-12-30T20:13:33+00:00",
+   "why": "a challenge"
+  },
+  "acuitybrands.com": {
+   "at": "2026-12-30T15:10:00+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "airdna.co": {
+   "at": "2026-12-30T15:11:45+00:00",
+   "why": "a challenge"
+  },
+  "almaviva.it": {
+   "at": "2026-12-30T07:47:24+00:00",
+   "why": "HTTP 403"
+  },
+  "amdigital.co.uk": {
+   "at": "2026-12-30T20:13:10+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "armis.com": {
+   "at": "2026-12-30T20:13:39+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "atom-ai.com": {
+   "at": "2026-12-30T07:43:49+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "autoagent.com": {
+   "at": "2026-12-30T20:10:27+00:00",
+   "why": "a challenge"
+  },
+  "badgermeter.com": {
+   "at": "2026-12-30T07:40:42+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "blitzpermits.ai": {
+   "at": "2026-12-30T07:47:30+00:00",
+   "why": "a challenge"
+  },
+  "box.com": {
+   "at": "2026-12-30T07:47:32+00:00",
+   "why": "a challenge"
+  },
+  "bruker.com": {
+   "at": "2026-12-30T15:14:16+00:00",
+   "why": "a challenge"
+  },
+  "calamp.com": {
+   "at": "2026-12-30T15:09:22+00:00",
+   "why": "HTTP 403"
+  },
+  "canva.com": {
+   "at": "2026-12-30T20:13:43+00:00",
+   "why": "a challenge"
+  },
+  "carfax.com": {
+   "at": "2026-12-30T07:47:32+00:00",
+   "why": "a challenge"
+  },
+  "cemsites.com": {
+   "at": "2026-12-30T15:16:51+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "citibot.io": {
+   "at": "2026-12-30T07:42:49+00:00",
+   "why": "a challenge"
+  },
+  "collinsaerospace.com": {
+   "at": "2026-12-30T07:49:18+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "copstrainingportal.org": {
+   "at": "2026-12-30T07:47:32+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "corp.kaltura.com": {
+   "at": "2026-12-30T20:14:38+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "currentlighting.com": {
+   "at": "2026-12-30T15:10:00+00:00",
+   "why": "a challenge"
+  },
+  "een.com": {
+   "at": "2026-12-30T15:15:00+00:00",
+   "why": "a challenge"
+  },
+  "egm.net": {
+   "at": "2026-12-30T20:18:22+00:00",
+   "why": "a challenge"
+  },
+  "energycap.com": {
+   "at": "2026-12-30T15:16:51+00:00",
+   "why": "a challenge"
+  },
+  "everark.io": {
+   "at": "2026-12-30T15:16:52+00:00",
+   "why": "a challenge"
+  },
+  "finalsite.com": {
+   "at": "2026-12-30T15:11:31+00:00",
+   "why": "a challenge"
+  },
+  "fleetio.com": {
+   "at": "2026-12-30T07:43:39+00:00",
+   "why": "a challenge"
+  },
+  "fleetworthy.com": {
+   "at": "2026-12-30T20:18:18+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "fonrochesolarlighting.com": {
+   "at": "2026-12-30T07:43:15+00:00",
+   "why": "HTTP 403"
+  },
+  "geotab.com": {
+   "at": "2026-12-30T07:41:20+00:00",
+   "why": "a 429 again after its wait"
+  },
+  "gofmx.com": {
+   "at": "2026-12-30T07:42:32+00:00",
+   "why": "a challenge"
+  },
+  "greenspacehealth.com": {
+   "at": "2026-12-30T20:12:12+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "guardianalliancetechnologies.com": {
+   "at": "2026-12-30T15:09:20+00:00",
+   "why": "a challenge"
+  },
+  "help.trackvia.com": {
+   "at": "2026-12-30T07:48:59+00:00",
+   "why": "a challenge"
+  },
+  "holmatro.com": {
+   "at": "2026-12-30T15:15:10+00:00",
+   "why": "a challenge"
+  },
+  "hotbsoftware.com": {
+   "at": "2026-12-30T20:17:06+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "investors.fiserv.com": {
+   "at": "2026-12-30T20:14:17+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "investors.planet.com": {
+   "at": "2026-12-30T15:18:01+00:00",
+   "why": "a challenge"
+  },
+  "investors.tylertech.com": {
+   "at": "2026-12-30T07:41:24+00:00",
+   "why": "a challenge"
+  },
+  "investors.valmont.com": {
+   "at": "2026-12-30T15:10:03+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "ir.muellerwaterproducts.com": {
+   "at": "2026-12-30T07:40:43+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "ir.quarterhill.com": {
+   "at": "2026-12-30T07:40:34+00:00",
+   "why": "a challenge"
+  },
+  "ivalua.com": {
+   "at": "2026-12-30T15:13:20+00:00",
+   "why": "HTTP 403"
+  },
+  "jaggaer.com": {
+   "at": "2026-12-30T07:45:05+00:00",
+   "why": "HTTP 403"
+  },
+  "libertydefense.com": {
+   "at": "2026-12-30T07:49:23+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "lumu.io": {
+   "at": "2026-12-30T20:14:46+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "magicschool.ai": {
+   "at": "2026-12-30T20:12:03+00:00",
+   "why": "a challenge"
+  },
+  "mitel.com": {
+   "at": "2026-12-30T07:48:16+00:00",
+   "why": "a challenge"
+  },
+  "ms2soft.com": {
+   "at": "2026-12-30T20:18:17+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "muellerwaterproducts.com": {
+   "at": "2026-12-30T07:40:48+00:00",
+   "why": "HTTP 403"
+  },
+  "nationalgrid.com": {
+   "at": "2026-12-30T15:16:50+00:00",
+   "why": "a challenge"
+  },
+  "neumo.com": {
+   "at": "2026-12-30T07:43:02+00:00",
+   "why": "a challenge"
+  },
+  "niche.com": {
+   "at": "2026-12-30T20:10:27+00:00",
+   "why": "a challenge"
+  },
+  "oneplan.io": {
+   "at": "2026-12-30T20:16:51+00:00",
+   "why": "a challenge"
+  },
+  "outsight.ai": {
+   "at": "2026-12-30T07:49:24+00:00",
+   "why": "a challenge"
+  },
+  "powerschool.com": {
+   "at": "2026-12-30T07:41:58+00:00",
+   "why": "a challenge"
+  },
+  "prepass.com": {
+   "at": "2026-12-30T20:19:32+00:00",
+   "why": "HTTP 403"
+  },
+  "razormetrics.com": {
+   "at": "2026-12-30T20:16:38+00:00",
+   "why": "a challenge"
+  },
+  "reel-scout.com": {
+   "at": "2026-12-30T15:11:49+00:00",
+   "why": "a challenge"
+  },
+  "rhythmtraffic.com": {
+   "at": "2026-12-30T15:10:47+00:00",
+   "why": "a challenge"
+  },
+  "sentinelone.com": {
+   "at": "2026-12-30T07:49:01+00:00",
+   "why": "a 429 again after its wait"
+  },
+  "simsushare.com": {
+   "at": "2026-12-30T20:18:29+00:00",
+   "why": "a challenge"
+  },
+  "sirsidynix.com": {
+   "at": "2026-12-30T20:10:52+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "snowflake.com": {
+   "at": "2026-12-30T20:15:43+00:00",
+   "why": "a challenge"
+  },
+  "sonicwall.com": {
+   "at": "2026-12-30T20:18:50+00:00",
+   "why": "a challenge"
+  },
+  "stackbench.com": {
+   "at": "2026-12-30T07:48:48+00:00",
+   "why": "a challenge"
+  },
+  "static.classdojo.com": {
+   "at": "2026-12-30T20:09:53+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "support.iamresponding.com": {
+   "at": "2026-12-30T15:12:27+00:00",
+   "why": "a challenge"
+  },
+  "support.maptionnaire.com": {
+   "at": "2026-12-30T20:17:51+00:00",
+   "why": "a challenge"
+  },
+  "support.monday.com": {
+   "at": "2026-12-30T07:48:20+00:00",
+   "why": "a challenge"
+  },
+  "support.tokentransit.com": {
+   "at": "2026-12-30T07:42:09+00:00",
+   "why": "a challenge"
+  },
+  "syniverse.com": {
+   "at": "2026-12-30T20:16:43+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "teamsideline.com": {
+   "at": "2026-12-30T07:41:49+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "thenewstack.io": {
+   "at": "2026-12-30T20:15:20+00:00",
+   "why": "a challenge"
+  },
+  "transoftsolutions.com": {
+   "at": "2026-12-30T07:49:32+00:00",
+   "why": "HTTP 403"
+  },
+  "truecomp.com": {
+   "at": "2026-12-30T07:41:32+00:00",
+   "why": "a challenge"
+  },
+  "turnitin.com": {
+   "at": "2026-12-30T20:19:10+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "ubicquia.com": {
+   "at": "2026-12-30T07:42:09+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "ukg.com": {
+   "at": "2026-12-30T07:41:32+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "vertigis.com": {
+   "at": "2026-12-30T15:12:13+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "virtra.com": {
+   "at": "2026-12-30T07:44:34+00:00",
+   "why": "a challenge"
+  },
+  "vrsystems.com": {
+   "at": "2026-12-30T15:10:37+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "way.com": {
+   "at": "2026-12-30T07:49:33+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "wayground.com": {
+   "at": "2026-12-30T20:19:05+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "withpavilion.com": {
+   "at": "2026-12-30T07:41:25+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "woodsandpoole.com": {
+   "at": "2026-12-30T20:18:30+00:00",
+   "why": "a challenge"
+  },
+  "workiva.com": {
+   "at": "2026-12-30T20:16:00+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "xylem.com": {
+   "at": "2026-12-30T07:40:42+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "yellowdig.co": {
+   "at": "2026-12-30T20:19:13+00:00",
+   "why": "a challenge"
+  }
+ }
+}

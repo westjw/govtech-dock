@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Lanark Highlands Joins Univerus Rec",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
    "headline": "Central Frontenac Joins Univerus Rec",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-26",
    "headline": "University of Victoria Joins Univerus iWork",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-10-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-26",
    "headline": "St. Mary's University Joins Univerus Sport",
@@ -38,45 +42,55 @@
   },
   {
    "date": "2026-09-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-30",
    "headline": "Carleton Dominion-Chalmers Centre Joins Univerus Rec",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.univerussportandrecreation.com/post/carleton-dominion-chalmers-centre-joins-univerus-rec"
   },
   {
    "date": "2026-09-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-30",
    "headline": "Township of Champlain Joins Univerus Rec",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.univerussportandrecreation.com/post/township-of-champlain-joins-univerus-rec"
   },
   {
    "date": "2026-09-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-30",
    "headline": "National Coaches Week Feature: The Work Beyond the Whistle",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.univerussportandrecreation.com/post/national-coaches-week-feature-the-work-beyond-the-whistle"
   },
   {
    "date": "2026-09-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-30",
    "headline": "Township of Perth East Joins Univerus iWork",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.univerussportandrecreation.com/post/township-of-perth-east-joins-univerus-iwork"
   },
   {
    "date": "2026-09-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-30",
    "headline": "Municipality of Killarney-Turtle Mountain Joins Univerus Rec",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.univerussportandrecreation.com/post/municipality-of-killarney-turtle-mountain-joins-univerus-rec"

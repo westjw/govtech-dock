@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "One Concern Announces Strategic Partnership with Swiss Re to Reveal Nat Cat Business Interruption Risk",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://oneconcern.com/en/news/one-concern-announces-strategic-partnership-with-swiss-re-to-reveal-nat-cat-business-interruption-risk/"
@@ -95,6 +96,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "One Concern Launches Digital Twin in Japan to Build Climate Resilience",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://oneconcern.com/en/news/one-concern-launches-digital-twin-in-japan-to-build-climate-resilience/"
@@ -104,6 +106,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "One Concern and Veolia Join Forces to Foster Climate Resilience in the Water Sector in Japan",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://oneconcern.com/en/news/one-concern-veolia-join-to-foster-resilience-in-japan-water-sector/"

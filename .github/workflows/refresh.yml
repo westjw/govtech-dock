@@ -50,17 +50,29 @@ jobs:
     # would otherwise be stamped tomorrow and sort ahead of a same-evening
     # local run. Pin to the owner's clock so dates match their calendar.
     #
-    # WORKDAY IS READ ON THE OWNER'S MAC (owner, 2026-11-17). Workday answers
-    # 429 to GitHub's runners from the first request; the Mac's nightly job
-    # (scripts/workday_snapshot.py --push, deploy/launchd/) commits
-    # data/workday_snapshot.json and every step here that reads a board takes
-    # Workday from it. A board the Mac has not read in 48h is asked live, and
-    # its failure says how old the snapshot is (ats.WORKDAY_SNAPSHOT).
+    # WORKDAY IS NO LONGER READ ON THE OWNER'S MAC (owner, 2026-12-25: "comply
+    # with cloudflare, pause the mac workday read until we are authorized").
+    # From 2026-11-17 the Mac's nightly job read Workday, which refused
+    # GitHub's runners, and every step here took Workday from its snapshot.
+    # Cloudflare's verified-bot review asked that a refused target not be
+    # read again from another machine or network, so the Mac's job is paused
+    # (scripts/workday_snapshot.py refuses to run) and this job sets no
+    # GOVTECH_DOCK_WORKDAY_SNAPSHOT: Workday is asked from here, like every
+    # other board, and a board it refuses is unread, never zero roles.
     env:
       TZ: America/New_York
-      GOVTECH_DOCK_WORKDAY_SNAPSHOT: "1"
     steps:
       - uses: actions/checkout@v5
+
+      - name: Take main's ledger of refusals
+        # A RUN THAT WAITED ASKS NOTHING MAIN'S LEDGER REFUSES (2026-12-25, the
+        # owner: "comply with cloudflare"). The checkout above is of the commit
+        # this run was started on, and a run queued behind another can be hours
+        # behind main: a refusal another workflow committed meanwhile is not in
+        # its data/refusals/, and the crawl would ask that site again. So the
+        # ledger alone is taken from main as it is now, before the first request
+        # (main with no ledger yet, or a fetch that fails, leaves the checkout's).
+        run: git fetch -q --no-tags --depth=1 origin main && git checkout FETCH_HEAD -- data/refusals 2>/dev/null || true
 
       - uses: actions/setup-python@v6
         with:
@@ -129,10 +141,19 @@ jobs:
         # claimant. Without the secrets the script prints that claiming is not
         # configured and exits 0 - a refresh must never fail because nobody
         # set up claiming.
+        #
+        # IT CRAWLS, SO IT SIGNS AND SHARES THE JOB'S REFUSALS (2026-12-25, the
+        # owner: "comply with cloudflare"): a logo a claimant sent is fetched
+        # from the address they gave (logos.py, through ats), like every other
+        # request of this job - asking robots.txt first, leaving alone a site
+        # an earlier step was refused by, and noting one that refuses here for
+        # the steps after it.
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_KV_NAMESPACE_ID: ${{ secrets.CF_KV_NAMESPACE_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
         run: |
           if [ -n "$CF_API_TOKEN" ]; then
             python scripts/sync_claims.py --write
@@ -161,6 +182,7 @@ jobs:
         # below takes it instead of asking again (ats.UNIFY_NIGHT).
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
           GOVTECH_DOCK_UNIFY_NIGHT: ${{ runner.temp }}/unify_night.json
         run: python scripts/refresh.py --ci --force --render-budget 600
 
@@ -203,6 +225,7 @@ jobs:
         timeout-minutes: 20
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
         run: python scripts/fetch_logos.py --limit 80
 
       - name: Read the job ads the board's list answer leaves out
@@ -215,8 +238,9 @@ jobs:
         # and the commit step to keep. It ran nowhere from 2026-08-29 to
         # 2026-12-24: 1,440 of 3,026 postings were unread that night.
         # Before the build, so tonight's reads are on tonight's board. Workday
-        # is skipped here (the job's GOVTECH_DOCK_WORKDAY_SNAPSHOT): only the
-        # owner's machine asks Workday. No model, no key but the signing one.
+        # is no longer skipped here (2026-12-25: the Mac's read is paused and
+        # the job sets no GOVTECH_DOCK_WORKDAY_SNAPSHOT), so its postings are
+        # asked from here like any board's. No model, no key but the signing one.
         # continue-on-error because an ad is never worth a day's crawl; the
         # step itself exits 2 when a board type with ten or more attempts reads
         # under 30% - a reader that has stopped working, or a board that has
@@ -231,6 +255,7 @@ jobs:
         timeout-minutes: 15
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
         run: python scripts/read_descriptions.py --limit 300 --minutes 12
 
       - name: Build the job board
@@ -276,6 +301,7 @@ jobs:
         # says when.
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
           GOVTECH_DOCK_UNIFY_NIGHT: ${{ runner.temp }}/unify_night.json
           PAGE_READER: "1"
           PAGE_READER_MAX_CALLS: "350"
@@ -291,6 +317,19 @@ jobs:
         # that.
         continue-on-error: true
         run: python scripts/queue_stats.py
+
+      - name: Keep the job's refusals in the ledger
+        # A REFUSAL OUTLIVES THE JOB (2026-12-25, the owner: "comply with cloudflare").
+        # The hosts this job saw refuse the crawler, from the job's file of refusals,
+        # folded into data/refusals/refresh.json (host names and short reasons
+        # only), which every later job and workflow reads and leaves those hosts
+        # alone for 20 hours (ats.REFUSED_FOR); the commit below stages it. Whatever
+        # failed above, and never the reason the crawl itself is not committed (a
+        # failure of its own is a warning).
+        if: always()
+        run: |
+          python scripts/refusals_ledger.py --merge "$RUNNER_TEMP/refused_hosts.json" --workflow refresh \
+            || echo "::warning::the job's refusals were not folded into the ledger (scripts/refusals_ledger.py)"
 
       - name: Commit the refreshed data
         id: data
@@ -644,6 +683,13 @@ jobs:
         # was lost (review, 2026-12-08). merge_decisions.py --carry puts on
         # main only the records this run changed against $GITHUB_SHA, by
         # merge_data's rule; where main changed the same record, main's stands.
+        #
+        # AND THE JOB'S REFUSALS (2026-12-25, the owner: "comply with
+        # cloudflare"). The ledger step folded them into data/refusals/refresh.json,
+        # which only the data commit carried; the reset below would drop it, and
+        # the next workflow would ask those sites again. It is set aside before
+        # the reset, put back over main's (no other workflow writes it) and goes
+        # in this commit - alone, when the reader read and spent nothing.
         if: ${{ always() && steps.build.outcome != 'skipped' && steps.data.outcome != 'success' }}
         run: |
           git config user.name "govtech-dock-bot"
@@ -663,8 +709,15 @@ jobs:
               READS=1
             fi
           fi
+          LEDGER=data/refusals/refresh.json
+          if [ -f "$LEDGER" ]; then cp "$LEDGER" "$KEEP/refusals.mine"; fi
           git fetch -q origin main
           git reset -q --hard origin/main
+          if [ -f "$KEEP/refusals.mine" ]; then
+            mkdir -p data/refusals
+            cp "$KEEP/refusals.mine" "$LEDGER"
+            git add -- data/refusals/refresh.json
+          fi
           touch data/llm_log.jsonl
           grep -vxF -f data/llm_log.jsonl "$KEEP/spend.mine" > "$KEEP/spend.new" || true
           if [ -s "$KEEP/spend.new" ]; then cat "$KEEP/spend.new" >> data/llm_log.jsonl; fi
@@ -676,10 +729,10 @@ jobs:
           git add -- data/llm_log.jsonl
           if [ -f data/page_reads.json ]; then git add -- data/page_reads.json; fi
           if git diff --cached --quiet; then
-            echo "Nothing the page reader read or spent is missing from main."
+            echo "Nothing the page reader read or spent, and no refusal, is missing from main."
             exit 0
           fi
-          git commit -q -m "page reader $(date +%F): the night's data was not committed; its answers and spend log only ($(wc -l < "$KEEP/spend.new" | tr -d ' ') spend line(s))"
+          git commit -q -m "page reader $(date +%F): the night's data was not committed; its answers and spend log only ($(wc -l < "$KEEP/spend.new" | tr -d ' ') spend line(s))$(git diff --cached --quiet -- data/refusals || echo ', and its refusals')"
           git pull --rebase origin main \
             || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
           git push

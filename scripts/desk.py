@@ -1040,7 +1040,11 @@ def _check_launch() -> dict:
     import requests
     import brand
     site = f"https://{brand.DOMAIN}/"
-    ua = {"User-Agent": "govtech-dock/1.0 (+https://github.com/westjw/govtech-dock) desk launch check"}
+    # ONE CRAWLER IDENTITY (2026-12-26, "comply with cloudflare"): this asks the
+    # board's own site whether it is public, signed out. It is not the crawler,
+    # so it does not carry the crawler's govtech-dock token: /crawler says the
+    # crawler has exactly one User-Agent (ats.UA, render_fetch.UA in a browser).
+    ua = {"User-Agent": f"{brand.NAME} desk launch check"}
     out = {"at": time.time(), "checked": admin.now(), "site": site}
     try:
         home = requests.get(site, headers=ua, timeout=4, allow_redirects=False)

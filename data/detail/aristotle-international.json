@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2024-11-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Native Advertising Approaches to Advocacy",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2024-11-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Advantages of Political Fundraising Software",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2024-11-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Campaign Financing: Hard Money vs. Soft Money",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2024-10-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What Is a Hybrid PAC?",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2024-10-29",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Most Effective Way to Reach Early Voters",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2024-10-25",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Understanding Trends in Absentee Voting",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2024-10-24",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "\u201cDouble Negative\u201d Voters and How to Reach Them",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2024-10-23",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "How to Use Voter Data for Fundraising",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2024-10-22",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Advocacy Via Thought Leadership",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2024-09-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "What Is a Political Action Committee?",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2024-09-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "PAC vs Super PAC Differences",

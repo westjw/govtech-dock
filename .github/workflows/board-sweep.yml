@@ -20,6 +20,15 @@ name: board-sweep
 # a cron's. One sweep at a time (the group below), so two dispatches never
 # read the same sites at once.
 #
+# ONE MACHINE AT A TIME, TOO (2026-12-25, the owner: "comply with
+# cloudflare"; Cloudflare's review: "Do not retry refused targets from another
+# machine or network"). The list is split by site, but a site's page loads
+# others' (a shared board, a CDN), and a machine that was refused by one of
+# those kept that to itself: the next machine asked it again. So the machines
+# run one after another (max-parallel: 1), each hands its refusals back, and
+# each later machine takes in every one handed back so far before its first
+# request. A sweep now takes the machines' times added up, not the longest.
+#
 # THE RESULTS FILES ARE NOT PRIVATE. The log below carries counts only, but
 # an artifact of a public repository can be downloaded by any signed-in
 # GitHub account until it expires. Each file names companies beside what
@@ -90,6 +99,8 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false            # one machine's bad hour is not the others'
+      # one after another: each leaves alone what the earlier ones were refused (the header)
+      max-parallel: 1
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     env:
@@ -97,6 +108,16 @@ jobs:
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v5
+
+      - name: Take main's ledger of refusals
+        # A RUN THAT WAITED ASKS NOTHING MAIN'S LEDGER REFUSES (2026-12-25, the
+        # owner: "comply with cloudflare"). The checkout above is of the commit
+        # this run was started on, and a run queued behind another can be hours
+        # behind main: a refusal another workflow committed meanwhile is not in
+        # its data/refusals/, and the crawl would ask that site again. So the
+        # ledger alone is taken from main as it is now, before the first request
+        # (main with no ledger yet, or a fetch that fails, leaves the checkout's).
+        run: git fetch -q --no-tags --depth=1 origin main && git checkout FETCH_HEAD -- data/refusals 2>/dev/null || true
 
       - uses: actions/setup-python@v6
         with:
@@ -112,9 +133,38 @@ jobs:
           pip install playwright
           python -m playwright install --with-deps chromium
 
+      - name: Take the refusals the earlier machines handed back
+        # (2026-12-25, "comply with cloudflare": the header, ONE MACHINE AT A
+        # TIME) Every refusals file this run's machines have handed back so
+        # far, into one folder. The first machine finds none, which is no
+        # failure; a download that fails is, and the step below then stops
+        # this machine before it reads anything.
+        id: earlier
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: refusals-board-sweep-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/earlier-refusals
+
+      - name: Leave alone what they were refused
+        # Folded into this machine's own file of refusals, which the browser
+        # step reads before every request: a host an earlier machine was
+        # refused by is never asked from this one. Records that will not
+        # read stop this machine too (fail closed): it reads nothing.
+        env:
+          EARLIER: ${{ steps.earlier.outcome }}
+        run: |
+          if [ "$EARLIER" != "success" ]; then
+            echo "::error::the refusals the earlier machines met could not be fetched: this machine reads nothing"
+            exit 1
+          fi
+          python scripts/refusals_ledger.py --seed-job "$RUNNER_TEMP/earlier-refusals" --into "$RUNNER_TEMP/refused_hosts.json"
+
       - name: Read each company's own site in a browser
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
           PART: ${{ matrix.part }}
           PARTS: ${{ strategy.job-total }}
           BUDGET: ${{ inputs.budget }}
@@ -131,6 +181,31 @@ jobs:
           mkdir -p sweep
           python scripts/find_site_boards.py --render --shard "$PART/$PARTS" \
             --budget "$BUDGET" --limit "$LIMIT" --out "sweep/site-boards-$PART.json"
+
+      - name: Keep this machine's refusals
+        # A REFUSAL OUTLIVES THE JOB (2026-12-25, the owner: "comply with cloudflare").
+        # This job commits nothing, so the hosts this machine saw refuse the crawler
+        # leave as an artifact of their own beside its findings:
+        # data/refusals/board-sweep-<part>.json, host names and short reasons only,
+        # one file a machine so no two collide. The machines after this one in the
+        # run take it in before they read anything (the two steps before the
+        # browser's); it enters data/ the way the findings do, by a person, and is
+        # then read by every job (ats.REFUSED_FOR, 20 hours).
+        if: always()
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          python scripts/refusals_ledger.py --merge "$RUNNER_TEMP/refused_hosts.json" --workflow "board-sweep-$PART" \
+            || echo "::warning::the job's refusals were not folded into the ledger (scripts/refusals_ledger.py)"
+
+      - name: Hand the refusals back
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refusals-board-sweep-${{ matrix.part }}
+          path: data/refusals/board-sweep-${{ matrix.part }}.json
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Hand the findings back
         # even when the step above failed or ran out of time: the file is

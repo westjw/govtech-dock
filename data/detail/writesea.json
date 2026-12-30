@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "From AI Awareness to AI Competence in Higher Education",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://writesea.com/blog/embed-ai-competence-across-university-degrees/"
+  },
+  {
    "date": "2026-12-23",
    "date_printed": true,
    "date_source": "json-ld",
@@ -38,6 +49,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "How Universities Can Measure Student Career Readiness Before Graduation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://writesea.com/blog/measure-student-career-readiness/"
@@ -47,6 +59,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "Why Experiential Learning Is Becoming Essential to Career Readiness",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://writesea.com/blog/experiential-learning-career-readiness/"
@@ -105,15 +118,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://writesea.com/blog/higher-education-fvt-ge-reporting-deadline-2027/"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "The Career Center of 2030: Predictions Every University Should Know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://writesea.com/blog/career-center-of-2030/"
   }
  ],
  "profile": {

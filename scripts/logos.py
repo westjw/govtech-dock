@@ -95,11 +95,36 @@ def _fetch(url: str) -> tuple[bytes, str]:
     the connection mid-body would have raised out of here, out of
     land_self_serve, and ended the sync - so one broken server would hold up
     every other claimant's edits.
+
+    ROBOTS.TXT FIRST, THE CRAWLER'S OWN NAME, THE HOST GATE (owner,
+    2026-12-25: "comply with cloudflare"). Cloudflare's verified-bot review
+    asked that the crawler obey robots.txt for every request; this one went
+    out under a private agent string ("sledjobs-logo/1.0") and asked nobody.
+    So the address is asked of its site's robots.txt before anything is sent
+    (ats.ask_robots), and the one request is ats._one: paced at the host
+    gate, ats.UA, redirects off. A refusal is said and the logo is left
+    alone - nothing else is tried for it.
     """
-    import requests
+    import ats
     try:
-        r = requests.get(url, timeout=20, stream=True, allow_redirects=False,
-                         headers={"user-agent": "sledjobs-logo/1.0"})
+        ats.plain_address(url)
+        ats.ask_robots(url)
+    except ats.RobotsRefused as e:
+        return b"", (f"is on a site whose robots.txt asks crawlers not to read it ({e}), "
+                     f"so it is not fetched. Host it where crawlers may read it")
+    except Exception as e:                                  # noqa: BLE001
+        return b"", f"could not be fetched ({type(e).__name__}: {str(e)[:120]})"
+    try:
+        r = ats._one(url, stream=True)
+        if r.status_code == 429:
+            # A 429 IS AN INSTRUCTION, HERE TOO (2026-12-25, the owner: "comply
+            # with cloudflare"): held at the host's gate (ats._held: its
+            # Retry-After honoured, the job's file told, and a 429 that comes
+            # again after the hold refuses the host for the run), and nothing
+            # else is asked for this logo
+            ats._held(url, r)
+            r.close()
+            return b"", "answered 429: the site asked us to slow down, so it is not asked again for now"
         if 300 <= r.status_code < 400:
             return b"", ("redirects, and we only check the address you give "
                          "us. Send the address it ends at")

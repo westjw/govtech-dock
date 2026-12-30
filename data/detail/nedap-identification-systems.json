@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "Leading the Way: product development behind the scenes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nedapidentification.com/news/leading-the-way-product-development-behind-the-scenes/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Nedap launches Nedap Way: secure building access with its next-generation reader line",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launches",
    "url": "https://www.nedapidentification.com/news/nedap-launches-nedap-way-secure-building-access-with-its-next-generation-reader-line/"
@@ -23,24 +25,27 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-17",
    "headline": "Nedap and HID Celebrate Seamless Integration for High-Security Vehicle Access Control",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nedapidentification.com/news/nedap-and-hid-celebrate-seamless-integration-for-high-security-vehicle-access-control/"
   },
   {
-   "date": "2024-01-23",
+   "date": "2024-06-18",
    "date_source": "json-ld",
-   "first_seen": "2026-10-17",
+   "first_seen": "2026-12-28",
    "headline": "Navigating vehicle access control: Long-range RFID vs. ANPR",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.nedapidentification.com/insights/navigating-vehicle-access-control-long-range-rfid-vs-anpr/"
+   "url": "https://www.nedapidentification.com/nl/insights/navigating-vehicle-access-control-long-range-rfid-vs-anpr/"
   },
   {
    "date": "2018-06-22",
    "date_source": "json-ld",
    "first_seen": "2026-10-17",
    "headline": "Choosing between ANPR and transponder based vehicle ID",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nedapidentification.com/insights/choosing-between-anpr-and-transponder-based-vehicle-id/"

@@ -16,6 +16,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Morrow, GA Recoups Backlog of Business License Fees with Comcate",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.comcate.com/blog/morrow-ga-recoup-business-license-fees"
@@ -37,6 +38,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Closing the Loop with Public Requests for Service",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.comcate.com/blog/visibility-important-work-completed-public-service"

@@ -1,10 +1,40 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Confidently plan your migration to the Databricks Lakehouse with Genie Migrate Assessment, now generally available",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/confidently-plan-your-migration-databricks-lakehouse-genie-migrate-assessment-now-generally"
+  },
+  {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "How a global trading firm runs real-time dashboards on 100x more data",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/how-global-trading-firm-runs-real-time-dashboards-100x-more-data"
+  },
+  {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Engineering December 28, 2026 Deconstructing Lakebase",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/deconstructing-lakebase"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "Mind the gap between rocket ships and reality",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.databricks.com/blog/mind-gap-between-rocket-ships-and-reality"
@@ -14,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "AI for insurance underwriting, built on your own data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.databricks.com/blog/ai-insurance-underwriting-built-your-own-data"
@@ -23,6 +54,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Multi-AI on Databricks: the 2026 models and how to choose",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.databricks.com/blog/multi-ai-databricks-2026-models-and-how-choose"
@@ -80,33 +112,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Context is an enterprise-wide project, not a departmental one",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/context-enterprise-wide-project-not-departmental-one"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "How we upgraded thousands of databases to MySQL 8.4 at Databricks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/how-we-upgraded-thousands-databases-mysql-84-databricks"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "AI for investment research, built on your own data",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/ai-investment-research-built-your-own-data"
   }
  ],
  "profile": {

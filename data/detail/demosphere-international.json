@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-08-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Excelsior Empire Region Selects SportWrench as Event Management Partner",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-08-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "North Country Region Selects SportWrench as Event Management Partner",

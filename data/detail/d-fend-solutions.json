@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Beyond the Fence: Prioritizing Outdoor Operational Zones for Industrial Protection from Drones",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://d-fendsolutions.com/blog/cindustrial-drone-security/"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Cost of Waiting: Building a Strong Business Case for Effective C-UAS Before a Drone Incident",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://d-fendsolutions.com/blog/counter-uas-business-case/"
@@ -26,6 +28,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "What\u2019s Driving Civilian and Homeland Security Counter-UAS Adoption in 2027?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://d-fendsolutions.com/blog/counter-uas-adoption-2027/"
@@ -36,6 +39,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Defense Against Drone Attacks: Why the Mitigation Method Matters",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://d-fendsolutions.com/blog/defense-against-drone-attacks/"
@@ -46,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "A Lead Engineer on Counter-UAS Integration and Customer Requirements",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://d-fendsolutions.com/blog/counter-uas-integration-clint-holloway/"
@@ -56,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Why Sensitive Sites Cannot Wait for Proof of Drone Intent",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://d-fendsolutions.com/blog/drone-threat-assessment-sensitive-sites/"
@@ -66,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Rogue Drone Response: When Decisions Cannot Wait",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://d-fendsolutions.com/blog/drone-incident-briefing-october-2026/"
@@ -76,6 +83,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "340 Drone Incidents Near UK Military Sites: Hobbyist or Hostile?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://d-fendsolutions.com/blog/uk-military-drone-incidents-counter-uas/"
@@ -86,6 +94,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "Securing Your Airspace: How SLTT Agencies Can Leverage FEMA\u2019s C-UAS Grant Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://d-fendsolutions.com/blog/fema-c-uas-grant-program/"

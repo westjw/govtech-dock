@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "First Student Celebrates Giving Tuesday by Showcasing Charitable Impact Across North America",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://firststudentinc.com/resources/newsroom/first-student-celebrates-giving-tuesday-by-showcasing-charitable-impact-across-north-america/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
    "headline": "First Student\u2019s Transformational Technology Raises the Bar for Student Transportation, Earns Four National Honors",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://firststudentinc.com/resources/newsroom/first-students-transformational-technology-raises-the-bar-for-student-transportation-earns-four-national-honors/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
    "headline": "First Student Reports 63% Reduction in Forward Collision Risk Through Connected Safety Technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://firststudentinc.com/resources/newsroom/first-student-reports-63-reduction-in-forward-collision-risk-through-connected-safety-technology/"
@@ -32,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "First Student and Con Edison Advance Electric School Bus Infrastructure in New York City",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://firststudentinc.com/resources/newsroom/first-student-and-con-edison-advance-electric-school-bus-infrastructure-in-new-york-city/"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "First Student Enhances First View, the Leading Parent Tracking App That Connects Yellow Bus and Alternative Transportation into One Experience",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://firststudentinc.com/resources/newsroom/first-student-enhances-first-view-the-leading-parent-tracking-app-that-connects-yellow-bus-and-alternative-transportation-into-one-experience/"
@@ -68,6 +73,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "First Student Named to Inc. 5000 for Second Consecutive Year, Reflecting Leadership in Modernizing and Transforming the Home-to-School Transportation Experience",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://firststudentinc.com/resources/newsroom/first-student-named-to-inc-5000-for-second-consecutive-year-reflecting-leadership-in-modernizing-and-transforming-the-home-to-school-transportation-experience/"
@@ -77,6 +83,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "First Student Enters the New School Year with Strong Safety, Technology, and Operational Performance",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://firststudentinc.com/resources/newsroom/first-student-enters-the-new-school-year-with-strong-safety-technology-and-operational-performance/"
@@ -86,6 +93,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "First Student Named Official New York New Jersey World Cup 2026 Host City Supporter",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://firststudentinc.com/resources/newsroom/first-student-named-official-new-york-new-jersey-world-cup-2026-host-city-supporter/"

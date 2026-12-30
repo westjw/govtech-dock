@@ -1,10 +1,32 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-30",
+   "headline": "Rogue, Bug, or Happy Accident? What 1,000 Americans Told Us About AI Agents",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pantheon.io/blog/what-1000-americans-told-us-about-ai-agents"
+  },
+  {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "time",
+   "first_seen": "2026-12-28",
+   "headline": "More Than Half of Americans Worry AI Agents Will Be Given Too Much Freedom - New Pantheon Survey Finds",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pantheon.io/press-releases/more-half-americans-worry-ai-agents-will-be-given-too-much-freedom-new-pantheon"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "New Year, New You: Set Your Sites Up for Success in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/upgrade-next-generation-global-cdn"
@@ -14,6 +36,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Your Agency's Hours Are Moving. See Where Alloy's P1 Build Puts Them.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/your-agencys-hours-are-moving-see-where-alloy-p1-build-puts-them"
@@ -24,6 +47,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Don't let Next.js become a shadow IT headache",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/dont-let-nextjs-become-shadow-it-headache"
@@ -42,6 +66,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "What AI Bots Are Doing to Your Cache",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/what-ai-bots-are-doing-your-cache"
@@ -51,6 +76,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "The AI Realist\u2019s Take on Cybersecurity",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/ai-realists-take-cybersecurity"
@@ -60,6 +86,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "How to Ship Websites Faster Without Chasing New Coding Models",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/how-ship-websites-faster-without-chasing-new-coding-models"
@@ -69,6 +96,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "The Optimizely Incident Is a CMO Problem",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/optimizely-incident-cmo-problem"
@@ -78,6 +106,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Headless Beyond the Hype: How americaneagle.com and Planeteria Make Decoupling Work",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/headless-beyond-hype-how-americaneaglecom-and-planeteria-make-decoupling-work"
@@ -90,24 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/no-one-asks-thermostat-show-its-work-ai-agents-should"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "Beyond the Technology: How LACMA and Urban Insight Share the Release",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pantheon.io/blog/beyond-technology-how-lacma-and-urban-insight-share-release"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Your Web Portfolio Needs an Operating Model",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pantheon.io/blog/your-web-portfolio-needs-operating-model"
   }
  ],
  "profile": {

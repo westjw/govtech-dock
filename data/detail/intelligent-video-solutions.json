@@ -55,6 +55,26 @@
    "url": "https://blog.ipivs.com/news/valt-6-7-is-here-a-more-secure-platform-and-the-next-step-in-valt-s-localized-ai-models"
   },
   {
+   "date": "2026-07-16",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "Why More Community Colleges Are Investing in Simulation and Video Right Now",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.ipivs.com/blog/why-more-community-colleges-are-investing-in-simulation-and-video-right-now"
+  },
+  {
+   "date": "2026-06-15",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "How Community Colleges Fund Simulation Labs and Video Technology: Perkins V, CTE Funding & Grants",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.ipivs.com/blog/how-community-colleges-fund-simulation-labs-and-video-technology-perkins-v-cte-funding-grants"
+  },
+  {
    "date": "2026-04-09",
    "date_source": "reader",
    "first_seen": "2026-12-18",
@@ -64,6 +84,26 @@
    "url": "https://blog.ipivs.com/news/valt-6.6-now-available"
   },
   {
+   "date": "2026-04-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "From Observation to Evidence: The Case for Video in Clinical Supervision",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.ipivs.com/blog/from-observation-to-evidence-the-case-for-video-in-clinical-supervision"
+  },
+  {
+   "date": "2026-03-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-26",
+   "headline": "How Video Is Transforming Nursing Education and the Future Healthcare Workforce",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.ipivs.com/blog/how-video-is-transforming-nursing-education-and-the-future-healthcare-workforce"
+  },
+  {
    "date": "2025-12-04",
    "date_source": "reader",
    "first_seen": "2026-12-18",
@@ -71,24 +111,6 @@
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://blog.ipivs.com/news/introducing-valt-6.5-the-most-powerful-upgrade-yet"
-  },
-  {
-   "date": "2025-07-08",
-   "date_source": "reader",
-   "first_seen": "2026-12-18",
-   "headline": "Intelligent Video Solutions and ACES Announce $5,000 Research Grant to Advance Counselor Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blog.ipivs.com/news/intelligent-video-solutions-and-aces-announce-5000-research-grant-to-advance-counselor-education"
-  },
-  {
-   "date": "2025-06-17",
-   "date_source": "reader",
-   "first_seen": "2026-12-18",
-   "headline": "Top Leading University Elevates Nursing Simulation with VALT",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blog.ipivs.com/news/top-leading-university-elevates-nursing-simulation-with-valt"
   }
  ],
  "profile": {

@@ -55,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "From Hype to Impact: AI\u2019s Role in Learning",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.atomicjolt.com/post/from-hype-to-impact-ais-role-in-learning"
@@ -64,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Course Content at Scale: USU\u2019s Secret to LMS Cleanup Success",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.atomicjolt.com/post/course-content-at-scale-usus-secret-to-lms-cleanup-success"
@@ -73,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Atomic Jolt at InstructureCon 2025: Visit us at Booth #38",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.atomicjolt.com/post/atomic-jolt-at-instructurecon-2025-visit-us-at-booth-38"

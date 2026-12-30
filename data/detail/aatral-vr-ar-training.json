@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-06-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Featured 7 June 2026 Aatral Newsroom Aatral company news, product announcements, partnerships, and enterprise XR deployment updates. View news",

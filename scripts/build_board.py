@@ -928,7 +928,8 @@ def kept_ids(cid: str, jobs: list, was: dict, ever=()) -> dict:
     return out
 
 
-# the night Paylocity's rows took links of their own. An id first snapped before it
+# the day Paylocity's rows took links of their own (written 2026-12-25, on main
+# since 2026-12-30: no id of theirs was first snapped between). An id first snapped before it
 # was hashed from an address the board stated then, and says nothing of who has which
 # id now: counted, it moved one of the 148 roles on the board (measured 2026-12-25).
 LINKS_MOVED = "2026-12-25"
@@ -4120,6 +4121,31 @@ def main() -> int:
                 return ats.fetch_html_titles(ref)
             return ats.fetch(c["ats"])
 
+        # A BOARD ON A HOST REFUSED THIS RUN IS NOT ASKED (2026-12-25, the
+        # owner's "comply with cloudflare"): any step's 401, 403, challenge or
+        # lasting 429 tonight (ats.refused_host, the run's file) leaves that
+        # host alone, and the board is unread with the refusal as its error -
+        # never a company with no jobs, never drawn. The addresses a ref names
+        # are asked here (an html page, a host-shaped ref, an Oracle pod
+        # before its '|', a Workday tenant); a slug's reader host is held by
+        # ats itself, which raises RefusedEarlier before anything is sent.
+        def refused_earlier():
+            import re as _re
+            if isinstance(ref, (list, tuple)) and len(ref) >= 2 \
+                    and all(isinstance(x, str) for x in ref[:2]):
+                urls = [f"https://{ref[0]}.{ref[1]}.myworkdayjobs.com/"]
+            elif isinstance(ref, str) and ref.strip():
+                head = ref.strip().split("|")[0]
+                urls = [head] if head.startswith(("http://", "https://")) else \
+                    [f"https://{head}/"] if _re.fullmatch(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", head) else []
+            else:
+                urls = []
+            for u in urls:
+                why = ats.refused_host(u)
+                if why:
+                    return f"refused earlier this run: {ats.refusal_key(u)} ({why})"
+            return ""
+
         # WHAT IS KEPT OF AN ERROR: its first `room` characters, except a
         # robots.txt that answered 5xx, which is kept whole. second_asks reads
         # the HOST out of that sentence to ask it once more at the end of the
@@ -4136,6 +4162,26 @@ def main() -> int:
             if "robots.txt on " in said and " answered HTTP 5" in said:
                 return said[:300]
             return said[:room]
+
+        # WHETHER THE BROWSER MAY DRAW IT: an html board whose plain read
+        # FAILED, and never one whose plain read was REFUSED (2026-12-25, the
+        # owner's "comply with cloudflare"). Every non-transient html error
+        # used to go to the render pre-pass and the page reader's browser, a
+        # 403 bot wall, a Cloudflare challenge and a 429 among them, so a site
+        # that said no to the crawler was asked again by Chromium - the
+        # "another door" Cloudflare's review asks us to close. A refusal
+        # (render_fetch.refusal: robots.txt, HTTP 401/403/429, a challenge)
+        # is the night's answer: the board is unread, never drawn. A page that
+        # answered 200 and drew nothing without its scripts still is. (Imported
+        # here, not above: a check runs this function on its own.)
+        def drawable(exc):
+            if kind != "html":
+                return False
+            try:
+                import render_fetch as _rf
+            except ImportError:
+                return False
+            return not _rf.refusal(exc)
 
         # ONE RETRY, AND ONLY FOR A TRANSPORT FAILURE. On 2026-08-26 this run
         # marked 64 boards unreadable against 18 the day before. 47 of the 64
@@ -4154,18 +4200,32 @@ def main() -> int:
         # with it in one crawl, and each was about to publish as a company
         # with no openings. The retry queues at the same gate, which holds it
         # until the server's backoff has passed (ats._back_off).
+        #
+        # BUT NEVER A 429 THAT IS A REFUSAL (2026-12-25, the owner's "comply
+        # with cloudflare"): one whose Retry-After is longer than the gate
+        # holds a host (exc.too_long) would be asked early, and one that came
+        # again after its hold (exc.refusal) has said no. Nor a board whose
+        # host was refused while this one waited.
+        earlier = refused_earlier()
+        if earlier:
+            return c, [], earlier[:60], True, False
         try:
             return c, once(), None, True, False
         except Exception as exc:
             transient = ("network error" in str(exc) or "timed out" in str(exc).lower()
                          or isinstance(exc, ats.RateLimited))
+            if isinstance(exc, ats.RateLimited) and (exc.too_long or exc.refusal):
+                transient = False
             if not transient:
-                return c, [], kept(exc, 60), True, kind == "html"
+                return c, [], kept(exc, 60), True, drawable(exc)
             time.sleep(1.5)
+            earlier = refused_earlier()
+            if earlier:
+                return c, [], f"twice: {earlier[:52]}", True, False
             try:
                 return c, once(), None, True, False
             except Exception as exc2:
-                return c, [], f"twice: {kept(exc2, 52)}", True, kind == "html"
+                return c, [], f"twice: {kept(exc2, 52)}", True, drawable(exc2)
 
     # Everything an org record reads that is not the company: shared-board
     # attribution (board_owners - a shared board is one board), claims, news,
@@ -4230,6 +4290,8 @@ def main() -> int:
     if not a.no_render and render_fetch is not None and render_fetch.available():
         attempts = _load_render_attempts()
         today = dt.date.today().isoformat()
+        # (may_render: an html board whose plain read failed and was not
+        # refused - read_board's drawable; a refused board is never drawn)
         wanted = [c for c, jobs, err, enumerable, may_render in fetched
                   if err and may_render and c["id"] not in owns]
         # Recent yielders first, then least recently attempted (render_order).
@@ -4280,10 +4342,15 @@ def main() -> int:
     if a.page_reader and not a.dry_run:
         import page_reader
         if page_reader.enabled(a.page_reader):
+            # (never a board whose plain read tonight was REFUSED - an error
+            # that read_board says may not be drawn: the reader would ask the
+            # page again, plain and then in a browser. 2026-12-25, the
+            # owner's "comply with cloudflare")
             unread = [c for c, jobs, err, enumerable, may_render in fetched
                       if (c.get("ats") or {}).get("type") == "html"
                       and isinstance((c.get("ats") or {}).get("ref"), str)
                       and c["id"] not in owns
+                      and not (err and not may_render)
                       and not jobs and not rendered_rows.get(c["id"])]
             # THE READER DOES NOT END THE NIGHT. It is an addition to a crawl
             # that has already read every board; whatever goes wrong inside it

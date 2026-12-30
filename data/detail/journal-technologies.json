@@ -59,6 +59,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Technology Q&A: Core vs. Customization",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.journaltech.com/blog/technology-qa-core-vs-customization"
@@ -68,6 +69,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Cook County Public Defender Does More with Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.journaltech.com/blog/cook-county-public-defender-does-more-with-data"
@@ -77,6 +79,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Technology Q&A: Reveals from the 2025 User Conference Plenary",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.journaltech.com/blog/technology-qa-reveals-from-2025-user-conference-plenary"
@@ -86,6 +89,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Understanding Holistic Defense with Santa Barbara County\u2019s Public Defenders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.journaltech.com/blog/understanding-holistic-defense-with-santa-barbara-countys-public-defenders"
@@ -95,12 +99,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Connecticut Claims Commissioner Improves Efficiency & Transparency with eCourt",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.journaltech.com/blog/connecticut-claims-commissioner-improves-efficiency-transparency-with-ecourt"
   },
   {
    "date": "2026-01-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Technology Q&A: The State of AI in Legal Technology",

@@ -25,8 +25,9 @@ THE SAME METHOD, STEP FOR STEP (the local task's STEP 2-4):
     most --max-pages a run, never a link several openings share or the company's own
     board: that is a list of jobs, and another role's words on it are not this
     role's) -> [{opening_id, verdict, why, quote}]. A Workday role is never read here
-    (the owner's Mac reads Workday), so a waiting Workday role already read once is
-    not bought again: no new words can have reached it;
+    (Workday refuses GitHub's runners, and since 2026-12-25 nothing reads it from
+    anywhere else: the owner, "comply with cloudflare"), so a waiting Workday role
+    already read once is not bought again: no new words can have reached it;
   - a SKEPTIC call that tries to REFUTE every B2B, FEDERAL, SLED and MIXED call
     (public buyers behind a B2B call, private buyers behind a SLED call) and gives a
     final verdict per item. THE VERDICT APPLIED IS THE SKEPTIC'S (merge); a call the
@@ -1029,7 +1030,9 @@ def call(budget: Budget, system: str, user: str, kind: str, max_tokens: int):
 # ------------------------------------------------------------------ the network
 
 def _workday(url: str) -> bool:
-    """Workday is read on the owner's Mac only (ats.WORKDAY_SNAPSHOT; owner, 2026-11-17)."""
+    """A Workday address: never asked here. Workday refuses GitHub's runners, and nothing
+    reads it from any other machine or network (the owner, 2026-12-25: "comply with
+    cloudflare, pause the mac workday read until we are authorized")."""
     return sr.workday_url(url)
 
 
@@ -1048,7 +1051,8 @@ NIGHT_FETCHED: set = set()
 def fetch_ads(want: dict, cos: dict) -> dict:
     """{opening_id: ad} from each company's own board feed (scope_review.ads_for), for
     the openings asked about. Never a Workday board: GitHub's runners are refused
-    there, the owner's snapshot carries no ads, and Workday is read on his Mac.
+    there, and a refused site is not read from another machine (2026-12-25, the
+    owner: "comply with cloudflare").
 
     Each ad is kept to BUYER_AD_CAP characters, the buyer read's cut (2026-12-15): a
     seller's or a non-seller's read sends its first AD_CAP of them, as before."""
@@ -1108,7 +1112,8 @@ def posting_text(url: str) -> str:
 
     def may(u: str) -> None:
         if _workday(u):
-            raise ats.AtsError("a Workday page; Workday is read on the owner's machine")
+            raise ats.AtsError("a Workday page; Workday refuses this crawler and is not read from "
+                               "anywhere else until Cloudflare authorizes it")
     try:
         resp = ats._page(url, may=may)
     except Exception:                                        # noqa: BLE001 - an unread page is no page
@@ -1868,7 +1873,7 @@ def buyer_openings(board: dict, cos: dict) -> dict:
 
 def _readable(p: dict, co) -> bool:
     """Can this job read the row's ad: not a hand capture, an HQ job or a page-read row
-    (no feed gives their ad), never a Workday board (read on the owner's Mac)."""
+    (no feed gives their ad), never a Workday board (refused, and not read elsewhere)."""
     return (p.get("source") not in ("manual", "hq") and p.get("read_by") != "page-reader"
             and not sr.on_workday(co, p.get("url") or ""))
 
@@ -2240,10 +2245,11 @@ def run(*, budget: Budget, dry_run: bool, by: str, require_key: bool = False) ->
     items = sr.brief(board, companies, scope, reviews, fetch=False, profiles=profiles,
                      waiting=waiting, held=held)["openings"]
     # A SECOND LOOK AT A WORKDAY ROLE IS NOT BOUGHT HERE: this job never reads Workday (its
-    # runners are refused there; the owner's Mac reads it), so no new words can have
-    # reached the role since its last read, and another title-only read would be the same
-    # UNCLEAR, paid for again every fortnight. Its first read still happens (a title can
-    # settle it); after that it waits for a read on the owner's machine.
+    # runners are refused there, and since 2026-12-25 no other machine reads it either:
+    # the owner, "comply with cloudflare"), so no new words can have reached the role
+    # since its last read, and another title-only read would be the same UNCLEAR, paid
+    # for again every fortnight. Its first read still happens (a title can settle it);
+    # after that it waits until Workday lets the crawler read its ads.
     again = [it for it in items if it.get("earlier_read") and _on_workday(cos.get(it["company_id"]), it)]
     report["workday_again"] = len(again)
     if again:
@@ -2431,8 +2437,8 @@ def summary(report: dict, budget: Budget, today: str) -> str:
         lines.append(f"- Stopped: {budget.stopped}. The rest are read on the next run.")
     if report.get("workday_again"):
         lines.append(f"- {report['workday_again']} waiting role(s) on Workday boards, read before, not read "
-                     f"again: this job cannot read Workday, so no new words can have reached them (the "
-                     f"owner's machine can read them).")
+                     f"again: Workday refuses this crawler, so no new words can have reached them (they "
+                     f"wait until Cloudflare authorizes the crawler or Workday lets it in).")
     if report.get("listing_skipped"):
         lines.append(f"- {report['listing_skipped']} opening(s) whose link is a list of jobs (shared by several "
                      f"openings, or the company's board) were judged without that page.")

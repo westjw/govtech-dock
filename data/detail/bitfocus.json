@@ -23,6 +23,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "A Better PIT Count Starts With What Happens After the Count",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bitfocus.com/blog/a-better-pit-count-starts-with-what-happens-after-the-count"
@@ -32,6 +33,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Your Clarity Data Has More to Say",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bitfocus.com/blog/your-clarity-data-has-more-to-say"
@@ -41,6 +43,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Visibility Builds Better Access: What Real-Time Inventory Means for Homeless Response",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bitfocus.com/blog/visibility-builds-better-access-what-real-time-inventory-means-for-homeless-response"
@@ -50,6 +53,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "How PIT Location Data Protects Unsheltered Neighbors",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bitfocus.com/blog/how-pit-location-data-protects-unsheltered-neighbors"
@@ -59,6 +63,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Protecting Privacy as PIT Data Moves Into the Field",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bitfocus.com/blog/protecting-privacy-as-pit-data-moves-into-the-field"

@@ -1,10 +1,31 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "What enterprise CSR leaders are getting wrong when they evaluate platforms",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bonterratech.com/blog/what-enterprise-csr-leaders-are-getting-wrong-when-they-evaluate-platforms"
+  },
+  {
+   "date": "2026-12-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Types of nonprofit organizations: 501(c) classifications explained",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bonterratech.com/blog/types-of-nonprofit-organizations"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "5 signs you\u2019re applying for grants you can\u2019t win and what to do instead",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bonterratech.com/blog/5-signs-youre-applying-for-grants-you-cant-win"
@@ -14,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "CRM data migration: What nonprofits need to know before switching systems",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bonterratech.com/blog/crm-data-migration"
@@ -23,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-12",
    "headline": "Reduce your regulatory risk with medical grants software",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bonterratech.com/blog/reduce-your-regulatory-risk-medical-grants-software"
@@ -77,6 +100,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "Social work case notes format: Examples, key elements, and best practices",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bonterratech.com/blog/social-work-case-notes-format"
@@ -89,24 +113,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bonterratech.com/blog/being-bonterra-honoring-a-legacy-with-veteran-sarah-newton"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "How to write a grant proposal that helps nonprofits win funding",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bonterratech.com/blog/how-to-write-a-grant-proposal"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "How to start a nonprofit: A step-by-step guide for first-time founders",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bonterratech.com/blog/how-to-start-a-nonprofit"
   }
  ],
  "profile": {

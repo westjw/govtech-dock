@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "combatting price controls through increased manager spans of control",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fyld.ai/resources/case-study-combatting-price-controls-through-increased-manager-spans-of-control"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "FYLD appoints Sonam Kala as Vice President of Strategy and Growth to help infrastructure organizations deliver every job right the first time",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as Vice President",
    "url": "https://fyld.ai/resources/fyld-appoints-sonam-kala-as-vice-president-of-strategy-and-growth-to-help-infrastructure-organizations-deliver-every-job-right-the-first-time"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "FYLD for energy: AI-powered frontline intelligence for operational excellence",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fyld.ai/resources/fyld-for-energy-ai-powered-frontline-intelligence-for-operational-excellence"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The UK Home Energy Installation Competitiveness Gap",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fyld.ai/resources/the-uk-home-energy-installation-competitiveness-gap"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Amey deploys FYLD\u2019s AI-native platform to transform highways operations",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "deploys",
    "url": "https://fyld.ai/resources/amey-fyld-transforming-highways-operations"

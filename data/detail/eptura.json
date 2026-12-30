@@ -1,16 +1,30 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "What is Space Utilization and How Can You Measure it?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eptura.com/discover-more/blog/what-is-space-utilization/"
+  },
+  {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "The USE IT Act: How to verify federal office utilization data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eptura.com/discover-more/blog/use-it-act-and-how-to-verify-federal-office-utilization-data/"
   },
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "Eptura Delivers New Era of Operational Intelligence in High-Growth Archibus Platform",
@@ -19,52 +33,74 @@
    "url": "https://eptura.com/news/archibus-facility-ai-innovations-december-2026/"
   },
   {
+   "date": "2026-12-22",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "What is periodic maintenance? How scheduled maintenance supports asset reliability",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eptura.com/discover-more/blog/what-is-periodic-maintenance/"
+  },
+  {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "What is IWMS software?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eptura.com/discover-more/blog/what-is-iwms-software/"
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How to implement a prescriptive maintenance plan",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eptura.com/discover-more/blog/how-to-implement-a-prescriptive-maintenance-plan/"
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How to make AI agents part of everyday workplace workflows",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eptura.com/discover-more/blog/making-ai-agents-part-of-workplace-workflows/"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "How to tackle operational drag in the workplace",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eptura.com/discover-more/blog/tackling-operational-drag-in-the-workplace/"
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
    "headline": "How IT can scale identity, access, and administration across locations for enterprise workplace onboarding",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eptura.com/discover-more/blog/how-it-scales-iaa-for-workplace-onboarding/"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Eptura Named a Leader in IDC MarketScape for AI-Enabled CMMS Applications",
@@ -74,39 +110,25 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Booked but empty: How to identify and fix meeting room availability problems",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eptura.com/discover-more/blog/how-to-identify-and-fix-meeting-room-availability-problems/"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "How to plan shutdown maintenance with safety, uptime, and restart readiness",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eptura.com/discover-more/blog/planning-shutdown-maintenance-with-readiness/"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "This year in FM trends: How lessons from 2026 should shape priorities for 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/this-year-in-fm-trends-2026/"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "The Expansion Paradox: How to choose space planning software for dynamic demand",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/how-to-choose-space-planning-software/"
   }
  ],
  "profile": {

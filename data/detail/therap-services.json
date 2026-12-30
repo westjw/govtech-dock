@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-30",
+   "headline": "Group Home Management Software: What Operators Should Look For",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.therapservices.net/blog/group-home-management-software-what-operators-should-look-for/"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Day Program Documentation: Tracking Attendance, Activities, and Outcomes Electronically",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.therapservices.net/blog/day-program-documentation-tracking-attendance-activities-and-outcomes-electronically/"
@@ -14,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "How to Evaluate an EVV System for Home Care Agencies",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.therapservices.net/blog/how-to-evaluate-an-evv-system-for-home-care-agencies/"
@@ -23,24 +35,29 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Supported Employment Documentation: Tracking Job Coaching, Wages, and VR Outcomes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.therapservices.net/blog/supported-employment-documentation-tracking-job-coaching-wages-and-vr-outcomes/"
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Incident Reporting Software for Human Services: What to Look For",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.therapservices.net/blog/incident-reporting-software-for-human-services-what-to-look-for/"
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Human Services Software 101: Documentation, Billing, and Compliance in One System",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.therapservices.net/blog/human-services-software-101-documentation-billing-and-compliance-in-one-system/"
@@ -50,6 +67,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Charting the LifeCourse: What It Is and How to Put It Into Practice in Daily Documentation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.therapservices.net/blog/charting-the-lifecourse-what-it-is-and-how-to-put-it-into-practice-in-daily-documentation/"
@@ -59,6 +77,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Integrated Billing vs. Standalone Billing Software: What HCBS Providers Should Know",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.therapservices.net/blog/integrated-billing-vs-standalone-billing-software-what-hcbs-providers-should-know/"
@@ -68,6 +87,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "eMAR Explained: How Electronic Medication Administration Records Reduce Errors for IDD Providers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.therapservices.net/blog/emar-explained-how-electronic-medication-administration-records-reduce-errors-for-idd-providers/"
@@ -98,15 +118,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.therapservices.net/blog/business-intelligence-for-human-services-turning-documentation-into-decisions/"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "DSP Burnout: How Documentation Design Can Reduce It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.therapservices.net/blog/dsp-burnout-how-documentation-design-can-reduce-it/"
   }
  ],
  "profile": {

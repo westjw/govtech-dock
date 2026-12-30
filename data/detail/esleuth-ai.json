@@ -46,36 +46,44 @@
   },
   {
    "date": "2026-05-07",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "eSleuth AI Appoints Former Secret Service Director Julia Pierson to Advisory Board",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Appoints",
    "url": "https://esleuth.ai/press-releases/juliapierson"
   },
   {
    "date": "2026-05-06",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Mindhunter Inspiration Dr. Ann Wolbert Burgess Joins eSleuth.ai Board",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://esleuth.ai/press-releases/drannburgess"
   },
   {
    "date": "2026-05-06",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "eSleuth Sponsors Bicyclists Honoring Fallen Law Enforcement Officers Across Delaware and Pennsylvania",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://esleuth.ai/press-releases/esleuth-sponsors-honorroll"
   },
   {
    "date": "2025-11-26",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Law Enforcement Investigative AI Startup eSleuth Inc. Appoints Smita Nair as Senior Vice President of Software Engineering",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Appoints",
    "url": "https://esleuth.ai/press-releases/smitanairannoucement"

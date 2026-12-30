@@ -278,6 +278,19 @@ def brand_tokens(cid: str, name: str, site: str) -> set[str]:
     return toks
 
 
+def _address(base: str, ref: str) -> str | None:
+    """`ref` read against `base`, or None where urllib.parse cannot read it:
+    a candidate skipped, never a crash (review round 16: a page naming
+    <img src="http://[x/logo.png"> raised ValueError out of the read, which
+    then lost the refusals it had met)."""
+    try:
+        url = urllib.parse.urljoin(base, ref)
+        urllib.parse.urlsplit(url)
+    except ValueError:
+        return None
+    return url
+
+
 def markup_logos(base: str, page: str, cid: str, name: str,
                  site: str) -> list[tuple[int, str]]:
     """Images the page's own markup calls a logo, best first.
@@ -294,8 +307,8 @@ def markup_logos(base: str, page: str, cid: str, name: str,
     seen = set()
     for m in ASSET_RE.finditer(page):
         raw = htmllib.unescape(m.group(1)).strip()
-        url = urllib.parse.urljoin(base, raw)
-        if url in seen:
+        url = _address(base, raw)
+        if url is None or url in seen:
             continue
         seen.add(url)
         path = urllib.parse.urlsplit(url).path.lower()
@@ -334,9 +347,10 @@ def manifest_icons(base: str, page: str, get) -> list[tuple[int, str]]:
     for tag in MANIFEST_RE.findall(page or ""):
         m = HREF_RE.search(tag)
         if m and not m.group(1).startswith("data:"):
-            urls.append(urllib.parse.urljoin(base, htmllib.unescape(m.group(1))))
+            urls.append(_address(base, htmllib.unescape(m.group(1))))
     for blind in ("/site.webmanifest", "/manifest.json"):
-        urls.append(urllib.parse.urljoin(base, blind))
+        urls.append(_address(base, blind))
+    urls = [u for u in urls if u]
     out: list[tuple[int, str]] = []
     for u in urls[:2]:                      # two requests, never a crawl
         blob = get(u)
@@ -358,7 +372,9 @@ def manifest_icons(base: str, page: str, get) -> list[tuple[int, str]]:
             # 512 is a splash image more often than a mark; 180-256 is the
             # sweet spot for a 42px tile at 2x.
             rank = 120 - abs(192 - px) // 16
-            out.append((rank, urllib.parse.urljoin(u, htmllib.unescape(src))))
+            at = _address(u, htmllib.unescape(src))
+            if at:
+                out.append((rank, at))
         if out:
             break
     out.sort(reverse=True)
@@ -386,7 +402,7 @@ def candidates(site: str, page: str, cid: str = "", name: str = "",
         source = "declared-icon"
         if "apple-touch" in tag.lower():
             size, source = max(size, 180), "apple-touch-icon"
-        out.append((size, urllib.parse.urljoin(site, htmllib.unescape(href)), source))
+        out.append((size, _address(site, htmllib.unescape(href)), source))
     if get is not None:
         out += [(r, u, "manifest") for r, u in manifest_icons(site, page, get)]
     out += [(r, u, "markup-logo") for r, u in markup_logos(site, page or "", cid, name, site)]
@@ -395,14 +411,14 @@ def candidates(site: str, page: str, cid: str = "", name: str = "",
     for tag in OG_RE.findall(page or ""):
         m = CONTENT_RE.search(tag)
         if m and not m.group(1).startswith("data:"):
-            out.append((40, urllib.parse.urljoin(site, htmllib.unescape(m.group(1).strip())),
+            out.append((40, _address(site, htmllib.unescape(m.group(1).strip())),
                         "og-image"))
     out.sort(key=lambda t: t[0], reverse=True)
     pairs = [(u, s) for _, u, s in out]
-    pairs += [(urllib.parse.urljoin(site, path), "blind-path") for path in BLIND_PATHS]
+    pairs += [(_address(site, path), "blind-path") for path in BLIND_PATHS]
     seen, uniq = set(), []
     for u, s in pairs:
-        if u not in seen:
+        if u and u not in seen:
             seen.add(u)
             uniq.append((u, s))
     return uniq[:16]
@@ -435,26 +451,192 @@ def looks_blocked(status: int, page: str) -> bool:
     """
     if status in (401, 403, 429):
         return True
+    # (a known challenge page by its title: render_fetch.CHALLENGE_TITLE, the
+    # rule the browser reads by - 2026-12-25, "comply with cloudflare")
+    m = re.search(r"<title[^>]*>(.*?)</title>", (page or "")[:20000], re.I | re.S)
+    if m and _challenge_title(htmllib.unescape(m.group(1))):
+        return True
     return len(page) < 1500 and 'href="data:;"' in page
 
 
-def fetch_one(row: tuple[str, str, str, bool]) -> dict:
-    cid, site, name, pending = row
-    import requests
+def _challenge_title(title: str) -> bool:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import render_fetch
+    return bool(render_fetch.CHALLENGE_TITLE.match(" ".join(str(title or "").split())))
+
+
+def refused_by(exc) -> str:
+    """Why `exc` is the site refusing this crawler (robots.txt, 401/403/429, a
+    challenge, a host refused earlier this run), or "" for a transport failure
+    or any other error: render_fetch.refusal, the rule every reader keeps."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import render_fetch
+    return render_fetch.refusal(exc)
+
+
+def refused_at(exc) -> str:
+    """The host (ats.refusal_key) whose answer the refusal `exc` is: where
+    robots.txt refused, the host whose robots.txt answered ("robots.txt on
+    <host> answered ...": robots.verdict names the host robots.txt's own
+    redirects reached, review round 16), else the hop that answered
+    (ats.answered_host), else "" where the error names none. A redirect's
+    refusal is the host it reached, never the address first asked
+    (2026-12-25, "comply with cloudflare")."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import ats
+    m = re.match(r"robots\.txt on (\S+) answered\b", " ".join(str(exc or "").split()))
+    return ats.refusal_key(m.group(1)) if m else ats.answered_host(exc)
+
+
+def fetch_one(row: tuple) -> dict:
+    """One company's logo read: (id, website, name, pending[, refused]) -> its
+    result, which log_entry writes into the log. `refused` is the company's
+    log entry's record of the hosts that refused an earlier read of it
+    ({host: why}, main() hands it on): each is walled from this read's
+    start, so the logo reader asks it nothing more for this company - a
+    logo that landed or was parked is looked for again once the desk
+    refuses it or the website moves (due), and that read skips them - and
+    the result keeps them (review round 16).
+
+    ONE SITE'S SURPRISE IS ONE MISS, ITS REFUSALS KEPT (review round 16):
+    an error the read did not expect is its result, "crashed: <Type>", with
+    the refusals met before it and the earlier ones - main()'s safe() built
+    a fresh result, which lost them - and so is the crawler's records not
+    reading (ats.RefusalsUnread: the read ends there, nothing more is sent,
+    and no host is recorded for it)."""
+    cid, site, name, pending = row[:4]
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ats
+    carried = row[4] if len(row) > 4 and isinstance(row[4], dict) else {}
+    before: dict = {}
+    for host, why in carried.items():
+        key = ats.refusal_key(host) if isinstance(host, str) else ""
+        if key:
+            before.setdefault(key, " ".join(str(why or "refused").split())[:80])
     res = {"id": cid, "ok": False, "note": "", "via": None, "url": None,
-           "pending": pending, "review": False}
+           "pending": pending, "review": False, "refused": dict(before)}
+    try:
+        return _read_logo(cid, site, name, pending, before, res)
+    except Exception as exc:                            # noqa: BLE001 - one miss, its refusals kept
+        res.update(ok=False, note=f"crashed: {type(exc).__name__}", via=None, url=None, review=False)
+        return res
+
+
+def _read_logo(cid: str, site: str, name: str, pending: bool, before: dict, res: dict) -> dict:
+    """fetch_one's read: fills `res` and returns it."""
+    import requests
+    import ats
+    import refusal_records
+    # THE HOSTS THAT REFUSED THIS READ, for the record (2026-12-27, review
+    # round 15: an icon's 403 was logged "no readable icon on the site", so
+    # --retry asked the site again and the board's records held nothing).
+    # Each under the host that ANSWERED (refused_at: a redirect's last hop,
+    # the host whose robots.txt answered; a 401/403/429 under the address it
+    # came from), which may be an icon's host other than the site, and only
+    # where the answer is one the board's records hold as a host refusing us
+    # (refusal_records._LOGO_REFUSED: a 401, 403 or 429, a challenge) -
+    # never robots.txt asking crawlers not to read a path, or answering a
+    # 5xx. main() writes them, beside the earlier reads' (`before`), into the
+    # company's log entry ("refused": {host: why}); refusal_records.
+    # logo_refusals holds each off GitHub, ok or not; due() never asks again,
+    # --retry included, a company whose read failed while its entry names
+    # one, until its website on file names another host than the site last
+    # read and every one of them; and a later read of the company walls
+    # them from its start (fetch_one).
+    record = res["refused"]                 # the entry's: the earlier reads' and this one's
+    refusers: dict = {}                     # the refusals this read met: its note names the first
+
+    def met(host: str, why: str) -> None:
+        """`host` answered this read with `why`: recorded where it is a refusal."""
+        why = " ".join(str(why or "").split())
+        if host and refusal_records._LOGO_REFUSED.search(why):
+            refusers.setdefault(host, why[:80])
+            record.setdefault(host, why[:80])
+
     refused = refused_hashes()
     page, base, status = "", site, 0
     last = "site unreachable"
     sess = requests.Session()
 
+    # A REFUSAL ENDS THE READ OF THAT HOST (2026-12-25, the owner: "comply
+    # with cloudflare"). Cloudflare's verified-bot review asked that a target
+    # that refused us is left alone: no other address form, machine or door.
+    # `walled` holds the hosts that refused this company's read (keyed as the
+    # run keys them, ats.refusal_key: the www/apex twin and http are one host),
+    # the host asked and the host that answered, and read() sends nothing more
+    # to one; the run's own list (ats.refused_host) is asked by ats.follow
+    # before every hop. It starts with the hosts that refused an earlier read
+    # of this company (`before`, the log entry's "refused"; review round 16).
+    walled: dict = dict(before)
+
+    class Walled(ats.AtsError):
+        """An address on a host in `walled`: nothing was sent there."""
+
+    def wall(u: str) -> None:
+        """Raises Walled for an address on a host that refused this read
+        already, or an earlier read of this company (it is then a refusal this
+        read met). read() asks it of the address it is handed, and ats.follow
+        (as its `may`) of every redirect hop BEFORE anything is sent there,
+        robots.txt included: a site's icon that redirected to a CDN an earlier
+        night's read had walled sent that CDN its robots.txt and the icon
+        (review round 17). The site that redirected refused nothing, so it is
+        neither walled nor recorded for it."""
+        k = ats.refusal_key(u)
+        if k in walled:
+            if k in before:
+                refusers.setdefault(k, before[k])
+            when = "an earlier logo read of this company" if k in before else "earlier this run"
+            raise Walled(f"refused {when}: {k} ({walled[k]}), so nothing more is sent there",
+                         refusal=True)
+
     def read(url: str, timeout: int):
         """One page or file, every redirect hop asking robots.txt first
-        (owner's ruling, 2026-10-09). Raises ats.RobotsRefused when refused."""
-        return ats.follow(url, lambda u: sess.get(u, headers=ats.UA, timeout=timeout,
-                                                  allow_redirects=False))
+        (owner's ruling, 2026-10-09). Raises ats.RobotsRefused when refused,
+        ats.Challenged for a challenge, and Walled (an ats.AtsError) for an
+        address, or a redirect hop, on a host that refused this read already,
+        or an earlier read of this company; a 401 or 403 notes the host for
+        the run. ats.RefusalsUnread (the crawler's records would not read, so
+        nothing was sent) walls and records no host: it ends the read, as it
+        does at ats.refused_host below, and nobody refused anything."""
+        key = ats.refusal_key(url)
+        wall(url)
+
+        def one(u):
+            # PACED AT THE HOST GATE like every other reader (2026-12-25,
+            # "comply with cloudflare"): its pace, a 429's hold - this job's
+            # earlier steps' included - and a host refused this run, before
+            # anything is sent; a 429 is then held there (ats._held).
+            ats._host_gate(u)
+            try:
+                r = sess.get(u, headers=ats.UA, timeout=timeout, allow_redirects=False)
+            except requests.RequestException:
+                # (no answer: where this was the gate's one probe after a 429
+                # hold, the requests waiting on it are told, 2026-12-25)
+                ats.heard(u, None)
+                raise
+            if r.status_code == 429:
+                ats._held(u, r)
+            ats._answer_refuses(u, r, read=True)
+            return r
+        try:
+            r = ats.follow(url, one, may=wall)
+        except (ats.RefusalsUnread, Walled):
+            raise
+        except ats.AtsError as exc:
+            why = refused_by(exc)
+            if why:
+                at = refused_at(exc) or key
+                walled.setdefault(key, why)
+                walled.setdefault(at, why)
+                met(at, why)
+            raise
+        if getattr(r, "status_code", 0) in (401, 403, 429):
+            at = ats.refusal_key(getattr(r, "url", None) or url) or key
+            walled.setdefault(at, f"HTTP {r.status_code}")
+            met(at, f"HTTP {r.status_code}")
+            if r.status_code == 429:
+                ats._note_seen(getattr(r, "url", None) or url, "HTTP 429")
+        return r
 
     def get(url: str, timeout: int = 12) -> bytes | None:
         """One small file. Politeness lives here so every path pays it."""
@@ -464,26 +646,36 @@ def fetch_one(row: tuple[str, str, str, bool]) -> dict:
             if not r.ok or len(r.content) > MAX_BYTES * 3:
                 return None
             return r.content
+        except ats.RefusalsUnread:
+            raise
         except Exception:
             return None
 
-    # A failure on one host form is a fact about that host form. A
-    # certificate that fails on www often passes on the apex and the reverse,
-    # and a 403 on one is frequently a 200 on the other - so an HTTP error
-    # earns the sibling attempt just as an exception does.
+    # ANOTHER ADDRESS FORM ONLY AFTER A TRANSPORT FAILURE (2026-12-25, the
+    # owner: "comply with cloudflare"). A certificate that fails on www often
+    # passes on the apex and the reverse, so a failure to connect at all - a
+    # name that does not resolve, a TLS handshake that fails, a connection
+    # refused or timed out - earns the sibling, and then plain http. A site
+    # that ANSWERED is never asked at another form: a 403 on one used to be
+    # retried on the other as "frequently a 200", and that is the retry
+    # Cloudflare's review asked us not to make. robots.txt refusing, a 401,
+    # 403 or 429, a challenge, a bot wall's page: the read stops there. A 404
+    # or a 5xx is an answer too.
     sibling = (site.replace("://www.", "://") if "://www." in site
                else site.replace("://", "://www."))
-    # Last resort: plain http. A good number of these vendors let a
-    # certificate lapse years ago and still serve the site, and several of
-    # them redirect straight back up to https on the domain they use now. The
-    # trade is an unauthenticated hop for one public image, against leaving a
-    # live company blank - and same_brand() below is what stops that hop from
-    # being followed somewhere it should not go.
+    # Last resort: plain http, after a transport failure only. A good number
+    # of these vendors let a certificate lapse years ago and still serve the
+    # site, and several of them redirect straight back up to https on the
+    # domain they use now. The trade is an unauthenticated hop for one public
+    # image, against leaving a live company blank - and same_brand() below is
+    # what stops that hop from being followed somewhere it should not go.
     plain = "http://" + site.split("://", 1)[-1] if site.startswith("https") else None
-    attempts = [(site, False), (sibling, False)] + ([(plain, True)] if plain else [])
-    for attempt, is_plain in attempts:
-        if is_plain and not last.startswith("site unreachable"):
-            break               # it answered over https; http tells us nothing
+    attempts = [site, sibling] + ([plain] if plain else [])
+    earlier = ats.refused_host(site)
+    if earlier:
+        res["note"] = f"refused earlier this run ({earlier[:80]}): not asked"
+        return res
+    for attempt in attempts:
         try:
             r = read(attempt, 20)
             status, base = r.status_code, (r.url or attempt)
@@ -495,8 +687,20 @@ def fetch_one(row: tuple[str, str, str, bool]) -> dict:
                 page = r.text
                 break
             last = f"site answered {r.status_code}"
-        except ats.RobotsRefused as exc:
-            last = str(exc)
+            break                   # it answered: another form tells us nothing
+        except ats.RefusalsUnread:
+            raise
+        except ats.AtsError as exc:
+            if refused_by(exc):
+                said = " ".join(str(exc).split())[:120]
+                # (a robots.txt that answered a 5xx, or anything but its rules,
+                # refused nothing: the read stops - kept out until it answers -
+                # and its note is robots.txt's own words, which --retry asks
+                # again; review round 16)
+                server = isinstance(exc, ats.RobotsRefused) and getattr(exc, "kind", "") == "server"
+                last = said if server else f"refused: {said}"
+                break
+            last = f"site unreachable ({type(exc.__cause__ or exc).__name__})"
         except Exception as exc:
             last = f"site unreachable ({type(exc.__cause__ or exc).__name__})"
         time.sleep(0.3)
@@ -509,6 +713,13 @@ def fetch_one(row: tuple[str, str, str, bool]) -> dict:
     if looks_blocked(status, page):
         # We are looking at a challenge page, not the company's site.
         res["note"] = f"bot wall, not the site ({status}, {len(page)}b)"
+        if status not in (401, 403, 429):
+            # A CHALLENGE IS A REFUSAL (2026-12-26, "comply with cloudflare"):
+            # a known challenge page by its title, or the tiny challenge shell,
+            # leaves the site alone for the job like any other refusal (a
+            # 401/403/429 was noted where it was answered).
+            ats._note_seen(base or site, "a challenge (a known challenge page)")
+        met(ats.refusal_key(base or site), "a challenge (a known challenge page)")
         return res
 
     tried, oversize = 0, ""
@@ -575,8 +786,26 @@ def fetch_one(row: tuple[str, str, str, bool]) -> dict:
             res.update(ok=True, note=tidy(url)[:120], url=tidy(url)[:300],
                        ext=ext, via=via, review=review, sha256=digest)
             return res
+        except ats.RefusalsUnread:
+            raise
         except Exception:
             continue
+    # A REFUSAL AT AN ICON IS LOGGED AS ONE (2026-12-27, review round 15),
+    # naming the first host that refused this read (`refusers`: a 401, 403
+    # or 429, a challenge, robots.txt answering one, or a host an earlier
+    # read's refusal walled), in words refused_logged and
+    # refusal_records._LOGO_REFUSED read as a refusal, so --retry passes it
+    # by (due). A read stopped only by robots.txt asking crawlers not to read
+    # an address, or answering a 5xx, met no refusal (review round 16): its
+    # note is what it found, below, which --retry may ask again - robots.txt
+    # is asked first every time. The hosts themselves are the entry's
+    # "refused" (log_entry), which the board's records hold.
+    first = next(iter(refusers), None)
+    if first:
+        why = " ".join(str(refusers.get(first) or walled.get(first) or "").split())
+        why = re.sub(r"^robots\.txt on \S+ answered\b", "robots.txt answered", why)
+        res["note"] = f"refused at an icon on {first}: {why}"[:120]
+        return res
     res["note"] = (oversize or ("no readable icon on the site" if tried
                                 else "no candidate urls on the page"))
     return res
@@ -649,6 +878,27 @@ def svg_runs(text: str) -> bool:
                 or re.search(r"=\s*[\"']?[\x00-\x20]*javascript:", u, re.I))
 
 
+# THE NOTES A REFUSAL LEAVES IN THE LOG (fetch_one's words, and the words
+# of the logs written before 2026-12-25): robots.txt or the run refusing
+# ("refused: ...", "refused earlier this run ..."), an icon's host refusing
+# ("refused at an icon on <host>: HTTP 403", since 2026-12-27), a 401/403/429
+# ("blocked to non-browser clients (403)"), a bot wall's page, and any note
+# that names a 401/403/429 or a challenge (robots.txt itself answering one).
+_REFUSED_LOGGED = re.compile(r"^(?:refused\b|blocked to non-browser clients\b|bot wall\b)|"
+                             r"\bHTTP (?:401|403|429)\b|\bchalleng(?:e|ed|es)\b|cf-mitigated", re.I)
+
+
+def refused_logged(e) -> bool:
+    """Was this log entry's last failure the site refusing us (robots.txt,
+    a 401/403/429, a challenge, a bot wall, a host refused that run, an
+    icon's host refusing)? Its note says so, or it names a host that refused
+    a read of the company ("refused", fetch_one's record: that read's and
+    the earlier ones'). A transport failure - no answer at all - is not, and
+    neither is an entry whose logo landed or was parked (ok)."""
+    return isinstance(e, dict) and not e.get("ok") and (
+        bool(e.get("refused")) or bool(_REFUSED_LOGGED.search(str(e.get("note") or ""))))
+
+
 def due(cid: str, log: dict, have: set, parked: set, retry: bool,
         site: str = "") -> bool:
     """Whether a run should look for this company's logo.
@@ -658,15 +908,44 @@ def due(cid: str, log: dict, have: set, parked: set, retry: bool,
     (the desk's website save fetches nothing itself), or when the last thing
     found was parked and is gone - the desk refused it, so the page's next
     candidate gets its turn (the refused image is skipped by its hash).
+
+    A SITE THAT REFUSED US IS NEVER ASKED AGAIN BY --retry (2026-12-25, the
+    owner: "comply with cloudflare"). --retry re-asks a failure; a refusal is
+    not one - robots.txt, a 401/403/429, a challenge, a bot wall - and asking
+    it again from another run, or from a person's Mac, is the retry
+    Cloudflare's review asked us not to make. Only a transport failure (and
+    the outcomes that are no refusal) is retried; a refused company is asked
+    again only once its website on file names another host.
+
+    A REFUSAL AT AN ICON IS THE COMPANY'S (2026-12-27, review round 15): a
+    read that met one is logged as one (fetch_one), so --retry passes it by
+    like a refusal at the site. "Another host" is another than the site last
+    read AND than every host that refused that read ("refused": an icon's
+    host may be a CDN's): a website on file naming either is not asked.
+
+    A LOGO THAT LANDED OR WAS PARKED IS NO FAILURE (review round 16): that
+    company is looked for again as above - once its website changes, or the
+    parked image is gone - whatever hosts refused the read that found it.
+    The read that follows walls every host in the entry's "refused" from its
+    start (fetch_one), so none of them is asked anything more for this
+    company, and its entry keeps them. A robots.txt that answered a 5xx, or
+    asked crawlers not to read an icon's address, refused nothing: that
+    read's note is what it found, which is no refusal to --retry (robots.txt
+    is asked first every time).
     """
     if cid in have or cid in parked:
         return False
     e = log.get(cid)
-    if e is None or retry:
+    if e is None:
         return True
     if not isinstance(e, dict):
         return True
-    if site and e.get("site") and e["site"] != site:
+    moved = bool(site and e.get("site") and e["site"] != site)
+    if refused_logged(e):
+        import ats
+        held = {ats.refusal_key(h) for h in (e.get("refused") or ()) if isinstance(h, str)}
+        return moved and ats.refusal_key(site) not in held | {ats.refusal_key(e["site"])}
+    if retry or moved:
         return True
     return bool(e.get("review"))
 
@@ -774,8 +1053,32 @@ def load_proposed() -> dict[str, str]:
     return out
 
 
+def log_entry(res: dict, site, today: str) -> dict:
+    """The log's record of one fetch_one result: what it found or why not,
+    the website it read, the day, and the hosts that refused the read or an
+    earlier read of the company ("refused": {host: why}, ok or not - what
+    refusal_records.logo_refusals holds, due() reads and the next read walls)."""
+    entry = {"ok": res["ok"], "note": res["note"][:120], "site": site, "on": today}
+    if isinstance(res.get("refused"), dict) and res["refused"]:
+        entry["refused"] = dict(sorted(res["refused"].items()))
+    if res["ok"]:
+        entry["via"] = res["via"]
+        entry["url"] = res["url"]
+        entry["sha256"] = res.get("sha256")
+        if res["pending"]:
+            # not live, and the log must say so or the next reader
+            # will count it as coverage it does not have
+            entry["pending"] = True
+        if res.get("review"):
+            entry["review"] = True      # parked for the desk, not live
+    return entry
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser()
+    # (no abbreviations: --retry is a person's call, and argparse took '--ret'
+    # for it - the nightly's pin reads its run line for the whole word;
+    # review round 16)
+    ap = argparse.ArgumentParser(allow_abbrev=False)
     ap.add_argument("--limit", type=int, default=400)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--all", action="store_true",
@@ -833,9 +1136,16 @@ def main() -> int:
             site, pending = proposed.get(cid), True
             if not site or cid in parked:
                 continue
+            # a refusal stands for a proposed website too (due(): asked again
+            # only once it names another host)
+            if refused_logged(log.get(cid)) and not due(cid, log, have, waiting, a.retry, site):
+                continue
         elif not due(cid, log, have, waiting, a.retry, site):
             continue
-        todo.append((cid, site, c.get("name") or cid, pending))
+        # (the hosts that refused an earlier read of it: fetch_one walls them)
+        e = log.get(cid)
+        held = e.get("refused") if isinstance(e, dict) and isinstance(e.get("refused"), dict) else {}
+        todo.append((cid, site, c.get("name") or cid, pending, held))
     # Companies with open roles first: they are the ones actually on screen.
     todo.sort(key=lambda t: -hiring.get(t[0], 0))
     if not a.all:
@@ -855,26 +1165,19 @@ def main() -> int:
         # ONE SITE'S SURPRISE IS ONE MISS. An exception out of a worker ended
         # ex.map and with it the run, after its files were written and before
         # its log was - so the same companies were fetched every night.
+        # (fetch_one returns its own result for one, the refusals it met kept;
+        # this is the backstop, and it keeps the earlier reads' the row holds)
         try:
             return fetch_one(row)
         except Exception as exc:                    # noqa: BLE001
             return {"id": row[0], "ok": False, "note": f"crashed: {type(exc).__name__}",
-                    "via": None, "url": None, "pending": row[3], "review": False}
+                    "via": None, "url": None, "pending": row[3], "review": False,
+                    "refused": dict(row[4]) if len(row) > 4 and isinstance(row[4], dict) else {}}
 
     with cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
         for i, res in enumerate(ex.map(safe, todo), 1):
-            entry = {"ok": res["ok"], "note": res["note"][:120],
-                     "site": sites.get(res["id"]), "on": today}
+            entry = log_entry(res, sites.get(res["id"]), today)
             if res["ok"]:
-                entry["via"] = res["via"]
-                entry["url"] = res["url"]
-                entry["sha256"] = res.get("sha256")
-                if res["pending"]:
-                    # not live, and the log must say so or the next reader
-                    # will count it as coverage it does not have
-                    entry["pending"] = True
-                if res.get("review"):
-                    entry["review"] = True      # parked for the desk, not live
                 got += 1
                 by_via[res["via"]] = by_via.get(res["via"], 0) + 1
             log[res["id"]] = entry

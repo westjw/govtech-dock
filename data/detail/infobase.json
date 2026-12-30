@@ -45,6 +45,17 @@
    "url": "https://infobase.com/news/infobase-expands-educational-media-partnership-with-criterion-pictures-in-canada/"
   },
   {
+   "date": "2026-01-05",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "Infobase Acquires News-O-Matic, Expanding Its Commitment to Information Literacy in Grades K-8",
+   "headline_source": "article",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://infobase.com/news/infobase-acquires-news-o-matic-expanding-its-commitment-to-information-literacy-in-grades-k-8/"
+  },
+  {
    "date": "2025-07-23",
    "date_printed": true,
    "date_source": "json-ld",
@@ -120,16 +131,6 @@
    "kind": "product",
    "kind_rule": "Releases",
    "url": "https://infobase.com/news/vault-law-releases-2025-rankings-for-its-top-100-law-firms-best-law-firms-by-region-and-best-law-firms-by-practice-area/"
-  },
-  {
-   "date": "2024-05-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "CareerEco Announces Two New Features for Virtual Recruiting",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://infobase.com/news/careereco-announces-two-new-features-for-virtual-recruiting/"
   }
  ],
  "profile": {

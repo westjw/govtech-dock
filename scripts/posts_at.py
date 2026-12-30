@@ -45,10 +45,14 @@ WHERE = {
     "builtin":   ("Built In", r"builtin\."),
     # WELLFOUND, formerly AngelList Talent, and the startup default. Its
     # company pages are per-company (wellfound.com/company/<slug>/jobs), so
-    # unlike a multi-tenant board the link really is only their openings -
-    # but the whole domain sits behind a Cloudflare bot check that answers
-    # 403 to any fetcher, so it cannot be an `ats` entry. A person opening
-    # the page sees the jobs; that is what capture is for.
+    # unlike a multi-tenant board the link really is only their openings.
+    # There is no Wellfound reader. The weekly link check asks the page on
+    # file (link_check.links_of): it answered HTTP 403 at every check from
+    # 2026-10-05 to 2026-11-04 and a page at every check from 2026-11-11 to
+    # 2026-12-23 (data/link_health.json lists only the links that are not
+    # ok). A 202, 401, 403 or 429 to the link check there again refuses the
+    # host at the desk (refusal_records.LINK_REFUSED_STATUSES), and the
+    # capture list then leaves the company out.
     "wellfound": ("Wellfound", r"wellfound\.com|angel\.co"),
     "govportal": ("a government jobs portal", r"governmentjobs\.com|neogov|"
                                               r"\.gov/|usajobs\.gov"),
@@ -188,6 +192,29 @@ def check(where: str, url: str, owner: str = "") -> str | None:
         return ("that is their LinkedIn page, not their jobs page. Add /jobs "
                 "to the end so the link lands on the openings.")
     return None
+
+
+def from_note(value: str) -> tuple[str, str | None, str]:
+    """(where, url, note) for what a person typed into a posts-at note.
+
+    A person types either an address or a word. An address says which service
+    it is; a word is matched against the places this file already knows. What
+    does not match is kept as the note, not invented into a category. (Moved
+    here from apply_task_notes._where, 2026-12-26, so the capture endpoint
+    that stages a note and the script that applies it read it one way.)
+    """
+    v = str(value or "").strip()
+    if v.lower().startswith(("http://", "https://")):
+        return guess_where(v) or "other", v, ""
+    key = v.lower().replace(" ", "")
+    for k, (label_, _pat) in WHERE.items():
+        if key in (k, label_.lower().replace(" ", "")):
+            return k, None, ""
+    if "email" in key or "mail" in key:
+        return "email", None, v
+    if "recruit" in key or "agency" in key:
+        return "recruiter", None, v
+    return "other", None, v
 
 
 def build(where: str, url: str, by: str = "owner", note: str = "",

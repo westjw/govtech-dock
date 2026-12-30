@@ -14,16 +14,24 @@ a one-off discovery tool and CI stays stdlib-only.
 Read-only: prints findings, writes nothing. Verify a slug with a real fetch
 before trusting it - `lever` slugs are lowercase, and a careers link that goes
 off-site sometimes lands on a *different company's* board.
+
+A SITE THAT REFUSED THE CRAWLER IS LEFT ALONE, AND THIS RUNS ON GITHUB
+(2026-12-25, the owner's "comply with cloudflare"). Cloudflare's verified-bot
+review asked that a refused target is never retried from another machine,
+network or browser - and every company this reads is one the crawler could
+not read. So a company whose hiring note records a refusal (render_fetch.
+refusal_note: a 401, 403, 429 or challenge), or that discovery files as
+blocked (admin's Blocked queue: discovery_log's retry_soon or a "blocked at"
+note), is skipped and counted; and it will not run off GitHub Actions
+(GITHUB_ACTIONS=true) unless --local-ok is passed.
 """
-import asyncio, json, re, sys
+import asyncio, json, os, re, sys
 from urllib.parse import urljoin, urlparse
 
 import pathlib
 REPO = str(pathlib.Path(__file__).resolve().parent.parent)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import brand  # noqa: E402  the domain lives in data/brand.json
-import render_fetch  # noqa: E402  browser_env: no secret in a browser's environment
-from playwright.async_api import async_playwright
+import render_fetch  # noqa: E402  browser_env (no secret in a browser's environment), UA
 
 ATS_URL_PATS = [
     ("ashby",   r"(?:jobs|api)\.ashbyhq\.com/(?:posting-api/job-board/)?(?:embed\?org=)?([a-z0-9._-]+)"),
@@ -124,36 +132,95 @@ def fingerprint(text):
 async def load(ctx, url, seen):
     # every page this opens asks robots.txt first, the start page and every
     # careers link it follows, at every redirect hop, the way render_fetch
-    # does and for the same reasons (owner's ruling, 2026-10-09; robots.py)
+    # does and for the same reasons (owner's ruling, 2026-10-09; robots.py),
+    # and every request the page makes after it (only_allowed, 2026-12-25)
     if REPO + "/scripts" not in sys.path:
         sys.path.insert(0, REPO + "/scripts")
     import ats
     import robots
+    # a host refused this run is not opened (2026-12-25, "comply with cloudflare")
+    earlier = render_fetch.refused_earlier(url)
+    if earlier:
+        return "", "", [], f"refused earlier this run ({earlier})"[:160]
     try:
         url = await asyncio.to_thread(ats.resolve, url)
     except ats.RobotsRefused:
         return "", "", [], "robots.txt asks crawlers not to read this site"
     except Exception as e:
-        return "", "", [], str(e)[:60]
+        return "", "", [], str(e)[:160]
+    earlier = render_fetch.refused_earlier(url)
+    if earlier:
+        return "", "", [], f"refused earlier this run ({earlier})"[:160]
     page = await ctx.new_page()
-    page.on("request", lambda r: seen.append(r.url)
-            if r.resource_type in ("xhr", "fetch", "document", "script") else None)
+    # hosts that answered this page with a refusal (render_fetch.note_refusal)
+    refused: dict = {}
+    # the page's own document, aborted by the route as a challenge
+    # (render_fetch.pass_through_async, 2026-12-26)
+    stopped: dict = {}
 
     async def only_allowed(route):
+        # EVERY REQUEST ASKS robots.txt, not only a document (2026-12-25, the
+        # owner's "comply with cloudflare"): a JS board's list is an XHR to a
+        # JSON endpoint, and api.smartrecruiters.com, for one, closes itself
+        # to every crawler. A refused request is aborted, and only a request
+        # that went out is written down (`seen`): what robots.txt did not let
+        # through is never read, its address included.
+        # (and nothing to a host refused for the run: render_fetch.may_ask)
         req = route.request
-        if req.resource_type == "document" and not await asyncio.to_thread(
+        if not render_fetch.may_ask(req.url, refused) or not await asyncio.to_thread(
                 robots.allowed, req.url):
             await route.abort("blockedbyclient")
-        else:
-            await route.continue_()
+            return
+        if req.resource_type in ("xhr", "fetch", "document", "script"):
+            seen.append(req.url)
+        # (and every redirect hop of it, asked before it is sent, 2026-12-25,
+        # and a challenge never handed to the browser, 2026-12-26:
+        # render_fetch.pass_through_async)
+        no = await render_fetch.pass_through_async(route, refused)
+        if no and render_fetch.top_document(route):
+            stopped.setdefault("why", no)
     await page.route("**/*", only_allowed)
+    page.on("response", lambda resp: render_fetch.note_refusal(resp, refused))
     try:
-        await page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        try:
+            reply = await page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        except Exception:
+            # A PAGE THE ROUTE REFUSED IS A REFUSAL, NOT A PAGE THAT DID NOT
+            # LOAD (2026-12-26, "comply with cloudflare"): render_fetch.page_refused
+            why = render_fetch.page_refused(url, stopped, refused)
+            if why:
+                await page.close()
+                return "", "", [], f"the page answered the browser with {why}"
+            raise
+        no = await render_fetch.browser_refused_async(url, reply) or stopped.get("why", "")
+        if no:
+            # A PAGE THAT REFUSED THE BROWSER is a refusal, not a page to read
+            # (2026-12-25): nothing is kept off it
+            await page.close()
+            return "", "", [], f"the page answered the browser with {no}"
         try:
             await page.wait_for_load_state("networkidle", timeout=12000)
         except Exception:
             pass
         await page.wait_for_timeout(1500)
+        # A REFUSAL IS ASKED BEFORE robots.txt IS (2026-12-26, "comply with
+        # cloudflare"; review round 8): the page's own document refused by the
+        # route while it drew, its host refusing the page (a frame, an XHR or
+        # an <object> the route refused as a challenge: challenge_seen) or the
+        # run, a challenge title. robots.allowed answers no for a host refused
+        # this run, so asked first it told each of those as robots.txt closing
+        # the site; and the reason is kept whole enough to say "challenge"
+        # (cut at 60 it ended "a challe").
+        if stopped.get("why"):
+            no = f"the page answered the browser with {stopped['why']}"
+        else:
+            no = await render_fetch.challenge_seen(page, refused)
+            earlier = "" if no else render_fetch.refused_earlier(page.url)
+            if earlier:
+                no = f"the site refused the crawler this run ({earlier[:80]})"
+        if no:
+            await page.close()
+            return "", "", [], no[:160]
         if not await asyncio.to_thread(robots.allowed, page.url):
             await page.close()
             return "", "", [], "robots.txt asks crawlers not to read this site"
@@ -168,7 +235,7 @@ async def load(ctx, url, seen):
         return dom, text, links, None
     except Exception as e:
         await page.close()
-        return "", "", [], str(e)[:60]
+        return "", "", [], str(e)[:160]
 
 
 async def probe_one(browser, comp, sem):
@@ -180,11 +247,18 @@ async def probe_one(browser, comp, sem):
         return cid, "-", {}, [], "no website", 0
     async with sem:
         ctx = await browser.new_context(
-            # names itself, as render_fetch.UA does (owner's ruling, 2026-10-09)
-            user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-                       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36 "
-                       f"(compatible; govtech-dock/1.0; +{brand.SITE}/crawler)",
+            # names itself (owner's ruling, 2026-10-09), in render_fetch.UA's
+            # words: one honest identity for every browser of ours (2026-12-25,
+            # the owner's "comply with cloudflare")
+            user_agent=render_fetch.UA,
+            # no service worker, no WebSocket, no other window, no worker
+            # (2026-12-25, "comply with cloudflare": render_fetch.no_sockets,
+            # only_this_page, no_workers)
+            service_workers="block",
             viewport={"width": 1280, "height": 900})
+        await render_fetch.no_sockets_async(ctx)
+        await render_fetch.only_this_page_async(ctx)
+        await render_fetch.no_workers_async(ctx)
         seen, best_text, err = [], 0, None
         try:
             dom, text, links, err = await load(ctx, start, seen)
@@ -223,9 +297,56 @@ async def probe_one(browser, comp, sem):
         return cid, start, hits, api[:3], err, best_text
 
 
+def blocked_ids(log: dict) -> set:
+    """The companies discovery files as blocked: the desk's Blocked queue
+    (admin._probe: the log's retry_soon, or a note with one of admin's
+    BLOCKED_MARKERS - "blocked at", "could not fetch", "gave up after")."""
+    import admin
+    return {cid for cid in (log or {}) if admin._probe(cid, log)["state"] == "blocked"}
+
+
+def left_alone(companies: list, log: dict) -> tuple[list, list]:
+    """(the companies this may draw, the ones it leaves alone): a company
+    whose hiring note records a refusal (render_fetch.refusal_note), or in
+    discovery's blocked set (blocked_ids), is never drawn (2026-12-25, the
+    owner's "comply with cloudflare": a site that refused the crawler is not
+    asked again by a browser, from any machine)."""
+    walled = blocked_ids(log)
+    keep, alone = [], []
+    for c in companies:
+        note = (c.get("hiring") or {}).get("note") or ""
+        (alone if c.get("id") in walled or render_fetch.refusal_note(note) else keep).append(c)
+    return keep, alone
+
+
+def may_run(argv: list, env=None) -> str:
+    """"" when this may run here, else why not: on GitHub Actions only
+    (GITHUB_ACTIONS=true), or with --local-ok (2026-12-25, the owner's
+    "comply with cloudflare": a site GitHub's crawl could not read is not
+    read again from the owner's machine)."""
+    env = os.environ if env is None else env
+    if env.get("GITHUB_ACTIONS") == "true" or "--local-ok" in argv:
+        return ""
+    return ("discover_js runs on GitHub Actions only (GITHUB_ACTIONS=true): a company the "
+            "crawler could not read is not drawn from another machine. Pass --local-ok to "
+            "run here; a refused or blocked company is skipped either way.")
+
+
 async def main():
+    no = may_run(sys.argv)
+    if no:
+        print(no, file=sys.stderr)
+        return 2
+    from playwright.async_api import async_playwright
     cs = json.load(open(REPO + "/data/companies.json"))
     targets = [c for c in cs if c["hiring"]["status"] == "Unknown"]
+    try:
+        log = json.load(open(REPO + "/data/discovery_log.json"))
+    except (OSError, ValueError):
+        log = {}
+    targets, alone = left_alone(targets, log)
+    print(f"{len(alone)} company(ies) left alone: their site refused the crawler or "
+          f"discovery files them as blocked", flush=True)
     grp = sys.argv[1] if len(sys.argv) > 1 else None
     if grp == "noats":
         targets = [c for c in targets if c["ats"]["type"] == "unknown"]
@@ -240,7 +361,8 @@ async def main():
     print(f"rendering {len(targets)} companies\n", flush=True)
     sem = asyncio.Semaphore(2)
     async with async_playwright() as p:
-        browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
+        # no secret in it, and no site it can reach itself (render_fetch.launch_args)
+        browser = await p.chromium.launch(env=render_fetch.browser_env(), args=render_fetch.launch_args())
         res = await asyncio.gather(*[probe_one(browser, c, sem) for c in targets])
         await browser.close()
     found = 0
@@ -254,7 +376,8 @@ async def main():
         else:
             print(f"--  {cid:<26} {n} chars" + (f", error: {err}" if err else "") + f"  ({url})")
     print(f"\n{found}/{len(res)} fingerprinted")
+    return 0
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    raise SystemExit(asyncio.run(main()))

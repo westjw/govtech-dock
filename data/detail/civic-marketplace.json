@@ -5,15 +5,37 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "Buying IT hardware on Civic Marketplace with an audit-ready file",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/buying-it-hardware-on-civic-marketplace-with-an-audit-ready-file"
+  },
+  {
+   "date": "2026-12-20",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "New TXShare contract for aquatic staffing, training and operations",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/txshare-aquatic-staffing-training-operations-contract"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "How a large suburban county in a Mid-Atlantic state turned a CIO vacancy into a prioritized IT roadmap",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/large-suburban-county-turned-cio-vacancy-into-prioritized-it-roadmap"
   },
   {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How residents are using AI to interact with their local governments",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/how-residents-are-using-ai-to-interact-with-their-local-governments"
@@ -23,15 +45,27 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "How a Texas municipality built a data-driven roadmap to strengthen its P-Card program with Calyptus Consulting Group",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/texas-municipality-strengthens-p-card-program-with-calyptus"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "Patch, authenticate, contract: What the 2026 breach data should change in your procurement office",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/procurement-cybersecurity-patch-authenticate-contract"
   },
   {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Answer on time. Get seen first.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/responsive-supplier-badge"
@@ -41,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Getting quotes just got easier",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/whats-new-getting-quotes-just-got-easier"
@@ -50,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "When the applicant is an AI agent: identifying and authorizing AI agents in government",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/when-the-applicant-is-an-ai-agent-identifying-and-authorizing-ai-agents-in-government"
@@ -59,54 +95,30 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "How two cities made their websites work for every resident",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/how-two-cities-made-their-websites-work-for-every-resident"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-28",
+   "headline": "How San Mateo County strengthened financial continuity by moving to the cloud with CentralSquare",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/how-san-mateo-county-moved-its-finances-to-the-cloud"
   },
   {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Co-op contract pages, rebuilt around how agencies buy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/co-op-contract-pages"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "How Coastal Carolina University Is using Word Wizards to deliver accessible STEM course materials before semester launch",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/how-coastal-carolina-university-is-using-word-wizards-to-deliver-accessible-stem-course-materials-before-semester-launch"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "What Local Governments Can Take Into 2027: Five Lessons on AI Adoption",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/what-local-governments-can-take-into-2027-five-lessons-on-ai-adoption"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "See your quote requests without logging in",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/see-quote-requests-without-logging-in"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "How a K-12 School Turned Its Existing Microsoft 365 Licenses Into an AI-Powered Security Operation in 10 Weeks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/how-a-k-12-school-turned-its-existing-microsoft-365-licenses-into-an-ai-powered-security-operation-in-10-weeks"
   }
  ],
  "profile": {

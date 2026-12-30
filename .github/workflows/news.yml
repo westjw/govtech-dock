@@ -50,6 +50,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Take main's ledger of refusals
+        # A RUN THAT WAITED ASKS NOTHING MAIN'S LEDGER REFUSES (2026-12-25, the
+        # owner: "comply with cloudflare"). The checkout above is of the commit
+        # this run was started on, and a run queued behind another can be hours
+        # behind main: a refusal another workflow committed meanwhile is not in
+        # its data/refusals/, and the crawl would ask that site again. So the
+        # ledger alone is taken from main as it is now, before the first request
+        # (main with no ledger yet, or a fetch that fails, leaves the checkout's).
+        run: git fetch -q --no-tags --depth=1 origin main && git checkout FETCH_HEAD -- data/refusals 2>/dev/null || true
+
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -98,6 +108,7 @@ jobs:
       - name: Re-read the newsrooms and the feeds
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
           CACHE_HIT: ${{ steps.http-cache.outputs.cache-hit }}
         run: |
           # BOUNDED BY THE CLOCK, because that is what the job is bounded by.
@@ -118,11 +129,26 @@ jobs:
           python scripts/news.py --write
           test -f data/news.json || { echo "news.py wrote no file"; exit 1; }
 
+      - name: Keep the job's refusals in the ledger
+        # A REFUSAL OUTLIVES THE JOB (2026-12-25, the owner: "comply with cloudflare").
+        # The hosts this job saw refuse the crawler, from the job's file of refusals,
+        # folded into data/refusals/news.json (host names and short reasons
+        # only), which every later job and workflow reads and leaves those hosts
+        # alone for 20 hours (ats.REFUSED_FOR); the commit below stages it. Whatever
+        # failed above, and never the reason the crawl itself is not committed (a
+        # failure of its own is a warning).
+        if: always()
+        run: |
+          python scripts/refusals_ledger.py --merge "$RUNNER_TEMP/refused_hosts.json" --workflow news \
+            || echo "::warning::the job's refusals were not folded into the ledger (scripts/refusals_ledger.py)"
+
       - name: Commit what changed
         run: |
           git config user.name  "westjw"
           git config user.email "67345260+westjw@users.noreply.github.com"
           git add data/news.json data/site_pages_index.json
+          # and the job's refusals (the ledger step above; 2026-12-25)
+          if [ -d data/refusals ]; then git add -- data/refusals; fi
           # NOT `git diff --cached --quiet && ... && exit 0`. Actions runs
           # bash with -e, and when there IS something staged that diff exits
           # 1, the && list evaluates to 1, and the step aborts BEFORE the

@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Hidden Level Expands Commercial Airspace Monitoring Portfolio with AE Shoals Contract",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hiddenlevel.com/press/hidden-level-expands-commercial-airspace-monitoring-portfolio-with-ae-shoals-contract"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Department of War Awards Hidden Level $100 Million OTA to Scale Passive Sensing Technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hiddenlevel.com/press/department-of-war-awards-hidden-level-100-million-ota-to-scale-passive-sensing-technology"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hidden Level Showcases Passive RF Sensing at SOF Week",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hiddenlevel.com/press/hidden-level-sof-week-2026"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hidden Level Completes Two-Year U.S. Air Force Evaluation of Airspace Monitoring Against Group 1 UAS",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hiddenlevel.com/press/hidden-level-usaf-detects-tracks-group-1-drones-live-demo"
@@ -50,6 +54,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hidden Level Expands Advanced Manufacturing Capacity to Accelerate Delivery of RF Sensing Systems Protecting the U.S. and Allies Worldwide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hiddenlevel.com/press/advanced-manufacturing-capacity-anechoic-chamber"
@@ -59,6 +64,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Antoinett Dufort, Vice President of Operations, has been named MACNY\u2019s 2026 Innovator of the Year",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hiddenlevel.com/press/antoinett-dufort-macny-2026-innovator-of-the-year"
@@ -68,6 +74,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hidden Level and Moog Inc. Showcase Advanced Air Defense and Sensing Solutions at AUSA Global Force Symposium & Exposition",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hiddenlevel.com/press/ausa-global-force-symposium-exposition-2026"
@@ -77,6 +84,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Jeff Cole Addresses Golden Dome and Integrated Air Defense at Tectonic Defense Summit",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hiddenlevel.com/press/golden-dome-and-integrated-air-defense-at-tectonic-defense-summit"
@@ -95,6 +103,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hidden Level Unveils Power in the Sky: A Next-Generation RF Detection Capability for Total Situational Awareness",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Unveils",
    "url": "https://hiddenlevel.com/press/power-in-the-sky"
@@ -104,6 +113,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hidden Level Named a Top Performer in DIU\u2019s C-sUAS Low-Cost Sensing Challenge",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hiddenlevel.com/press/hidden-level-named-a-top-performer-in-dius-c-suas-low-cost-sensing-challenge"

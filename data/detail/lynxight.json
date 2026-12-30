@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What ISO 20288 means for pool operators: a plain-English guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/what-iso-20288-means-for-pool-operators"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The AI Backbone for Aquatic Operations: Lynxight\u2019s Breakthrough Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/the-ai-backbone-for-aquatic-operations-lynxights-breakthrough-platform"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "How a pool entry alert helped save a four-year-old at Solabadet",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/solabadet-pool-entry-alert"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Which pools will stay open?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/pool-closures-which-pools-will-stay-open"
@@ -50,6 +54,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Embracing Technology to Improve Aquatic Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/embracing-technology-to-improve-aquatic-safety"
@@ -59,6 +64,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Importance of Predictive Analytics in Pool Operations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/the-importance-of-predictive-analytics-in-pool-operations"
@@ -68,6 +74,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Prevention Over Detection: How Machine Learning Saves Lives",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/prevention-over-detection-how-machine-learning-saves-lives"
@@ -104,6 +111,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "What a day at Freeflow taught me about where UK swimming is heading",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/what-a-day-at-freeflow-taught-me-about-where-uk-swimming-is-heading"

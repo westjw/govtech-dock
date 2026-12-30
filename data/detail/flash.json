@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-10-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Denver International Airport | Parking at Denver International Airport Just Got Easier",
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Flash Transforms Parking at Denver International Airport",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.flashparking.com/news/flash-transforms-parking-at-denver-international-airport/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Flash Partners with Waze: 30,000+ Parking Locations Now Available to Millions of Drivers",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Now Available",
    "url": "https://www.flashparking.com/news/flash-partners-with-waze/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Flash Wins California Energy Commission $5.8M Grant for EV Charger \u2018Innovation Lab\u2019 in Oakland",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.flashparking.com/news/flash-wins-california-energy-commission-5-8m-grant-for-ev-charger-innovation-lab-in-oakland/"

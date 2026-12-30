@@ -96,6 +96,11 @@ user-agent. The 403 was user-agent dependent, not a wall. That is the same
 shape as the APWA/GMIS finding already in CLAUDE.md, and I should have
 retried before recording a refusal.
 
+*Note of 2026-12-25 (the owner: "comply with cloudflare"): that retry is no
+longer done. A 403 or a challenge to the crawler's own User-Agent is a refusal,
+and the site is left alone for the run: it is never asked again under a browser
+User-Agent, from a browser, or from another machine or network.*
+
 ### What is actually true
 
 City Detect runs **two live boards in parallel**:

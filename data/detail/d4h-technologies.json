@@ -73,6 +73,16 @@
    "url": "https://d4h.com/blog/20130618-d4h-wins-landmark-contract-with-canadian-government"
   },
   {
+   "date": "2021-07-06",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-30",
+   "headline": "D4H Ranked the #1 Emergency Management Software on G2",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://d4h.com/blog/d4h-ranked-the-1-emergency-management-software-on-g2"
+  },
+  {
    "date": "2020-10-29",
    "date_source": "near-h1",
    "first_seen": "2026-10-15",
@@ -95,18 +105,10 @@
    "date_source": "near-h1",
    "first_seen": "2026-11-10",
    "headline": "Using Mass Notification to Help Reopen Your Organization",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://d4h.com/blog/20200623-using-mass-notification-to-help-reopen-your-organization"
-  },
-  {
-   "date": "2020-06-12",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-10",
-   "headline": "How the South Leicester Community First Responders Deployed D4H to Support Critical Medical Callouts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d4h.com/blog/20200612-how-the-south-leicester-community-first-responders-deployed-d4h-to-support-critical-medical-callouts"
   }
  ],
  "profile": {
