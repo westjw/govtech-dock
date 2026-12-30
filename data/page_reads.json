@@ -1,42 +1,42 @@
 {
  "10-8-systems": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "95e96ba642219d720a3aa0f489c0d89802b5231e402452c70a9eac912ba15bd0",
+  "hash": "ac807fbab5271b284558dac4267775b7ac23b5225a44825e67e576cc7c29276a",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.10-8systems.com/careers",
   "via": "drawn",
   "why": "the page has lines that read as job titles"
  },
  "120water": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "182116b0b18f4557ced4f26c68d2b64e631d22872c27a9e56014c83c472a34f8",
+  "hash": "c8b44e61ca861c7692244390b23c88a613f66bf74a47d117fe2e73e18e70c48b",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://120water.com/careers",
   "via": "drawn"
  },
  "24-7-software": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "cc238e4bfc297ebe025b077fa247637ca53f7effb068336a25ac5112b5708de2",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.247software.com/careers-india",
   "via": "drawn",
   "why": "a link is about jobs and leads somewhere else"
  },
  "2getthere": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "458f59a7e21878ddb6a4728e77ce59dc6290febec719a311cbe9a87ed254e86b",
   "kind": "listings",
@@ -110,7 +110,7 @@
  },
  "abre": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "d92e090a538f41b6e0db9d0e1eae0b68a863da53343f60d411cc704120b9d3aa",
   "kind": "listings",
@@ -121,7 +121,7 @@
     "url": "https://jobs.abre.com/regional-account-executive-2/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://jobs.abre.com/",
   "via": "drawn"
  },
@@ -228,7 +228,7 @@
  },
  "adsystech": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "cce57e0f55a9a61d5b5793a78949ea6ce80366365a454b0d14d4b231408a1089",
   "kind": "listings",
@@ -279,7 +279,7 @@
  },
  "aeries-software": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "6b60add76c64fdc4bbd5fa4efe470baa5f74e86177c2a0e45877bc5c84bdc8d5",
   "kind": "listings",
@@ -290,7 +290,7 @@
     "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=37c4fafb-e1e2-4540-ae12-08dc228f3f77&ccId=19000101_000001&lang=en_US&selectedMenuKey=CurrentOpenings&jobId=586393"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.aeries.com/careers",
   "via": "drawn"
  },
@@ -331,7 +331,7 @@
  },
  "airbadge": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "0238810df61c30fdeacef0fdd6e28387b2ee919568c1c9e2d8ed1cdcd0c0edf8",
   "kind": "listings",
@@ -376,7 +376,7 @@
  },
  "alcatraz": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "8036fafa109284a1a4a5b51971e4e8fa0d7b2b5bddeca76dcb637b5e16fc347a",
   "kind": "listings",
@@ -403,7 +403,7 @@
  },
  "alden-systems": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "4ec579740f7123409625167bfe5430ee673020e1647366abb1acd9f2e3d390fa",
   "kind": "listings",
@@ -444,7 +444,7 @@
  },
  "altumint-inc": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "ed308413906222bd65c976013aa9f667b0cb080a88dde714e2f28dabff8ac3a0",
   "kind": "listings",
@@ -509,7 +509,7 @@
  },
  "aquanuity-inc": {
   "asked": "2026-12-18",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "ccb92af229d66a6924691a14ea0537bc06083e76248bd41460cb186b53a4ea34",
   "kind": "listings",
@@ -530,7 +530,7 @@
     "url": "https://aquanuity.com/about/careers/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "unread_hashes": [
    "a984a3b419d1ca8e5916745c0b427d8d422586adc7e0a3b2ebba81d50c0b7b33"
   ],
@@ -539,7 +539,7 @@
  },
  "aquasight": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "3eaddfc1141aaeb9402ddf6fac36824f8000de9ccdaa89e5d200dbbcad4e4b88",
   "kind": "listings",
@@ -565,13 +565,13 @@
     "url": "https://www.aquasight.io/careers"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.aquasight.io/careers",
   "via": "drawn"
  },
  "assaia-international": {
   "asked": "2026-12-17",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "abc2896e732bd3e1423904855fbedc04c6630d9cb7dd12b8a14721ec596d19e1",
   "kind": "listings",
@@ -616,7 +616,7 @@
  },
  "astral8": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 1,
   "hash": "86d4b68d8aef03481578b8d996badbce15cb8b86e92f6186ec371827a5b95483",
   "kind": "listings",
@@ -638,7 +638,7 @@
  },
  "atac-corporation": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "3f82a6529d89ef6076b42a41f422cfe8603dd6db2532a95c6959568f4bcb6023",
   "kind": "listings",
@@ -659,10 +659,10 @@
   "via": "plain"
  },
  "athena-security": {
-  "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "95286e86846719f6333810489dbd32f67b1ebadae622ef591ff86a998022269b",
+  "hash": "c58fc2e80b8cb38e4443ef539c4cc70f6055379ba5421c8defa5d3c7970f093f",
   "kind": "listings",
   "roles": [
    {
@@ -706,7 +706,7 @@
     "url": "https://www.athena-security.com/company/careers/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://athena-security.com/careers",
   "via": "plain"
  },
@@ -722,6 +722,17 @@
   "via": "drawn",
   "why": "a job board is linked on the page"
  },
+ "atlassian": {
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
+  "dropped": 0,
+  "hash": "c1828bfbd57420bb20587b43be79e5722e25de894dd090f5978a548b43245249",
+  "kind": "not_a_careers_page",
+  "roles": [],
+  "tried": "2026-12-30",
+  "url": "https://www.atlassian.com/company/careers/resources",
+  "via": "plain"
+ },
  "atlasview": {
   "asked": "2026-12-23",
   "checked": "2026-12-23",
@@ -736,7 +747,7 @@
  },
  "attenti": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "0845ccd0b21824f2c46b8cfafa350d717eb69b5d40301ac406e009646344b3f2",
   "kind": "listings",
@@ -753,7 +764,7 @@
  },
  "aurrigo": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 1,
   "hash": "9cde01cad7cf566dd6730e2926ea6eefd183de044c51c82314f432497f219500",
   "kind": "listings",
@@ -775,7 +786,7 @@
  },
  "auve-tech": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "17c0a612a305ce1af7cabc8c81b91c67916694da14eeb79c06bf5c0955a860a0",
   "kind": "listings",
@@ -856,7 +867,7 @@
  },
  "ballotready": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "20d95e110b99b26e215fb7cc7aba8c69873ca8e3d8c173db26cec9edfd1f7735",
   "kind": "listings",
@@ -885,7 +896,7 @@
  },
  "basemap": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "b84288d5288e0df659232648fea5a0e64d2275e05eb9301e901e854561feca5d",
   "kind": "listings",
@@ -912,10 +923,10 @@
   "via": "drawn"
  },
  "beam-global": {
-  "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "69e1345868cf8f94b00682ac520d96f1b73e7397d569a6e2a793893a1dce7d45",
+  "hash": "7fa005ad777612d81b17c7d9ba8d6047170effa5807686682d110bfe6dca4eb6",
   "kind": "listings",
   "roles": [
    {
@@ -924,7 +935,7 @@
     "url": "https://beamforall.com/careers/sales-executive/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://beamforall.com/careers",
   "via": "plain"
  },
@@ -1093,7 +1104,7 @@
  },
  "boodlebox": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "5380dfbe15541fe9dc27b61b7ec3f76fd54df0d2a34cd20408e773ba30f9b196",
   "hop": "https://careers.boodlebox.ai",
@@ -1131,7 +1142,7 @@
     "url": "https://careers.boodlebox.ai/apply/account-manager"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://boodlebox.ai/careers",
   "via": "drawn"
  },
@@ -1170,6 +1181,23 @@
   "url": "https://home.brainfuse.com/jobs/",
   "via": "drawn",
   "why": "no sentence says nothing is open, and reading a page as empty without one is off (PAGE_READER_UNQUOTED=1 turns it on)"
+ },
+ "brickfield-education-labs": {
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
+  "dropped": 0,
+  "hash": "7bc6f350d52fc4bef84e90fbb73dcca98e05654f4bf3070493feb540b6773322",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Senior Moodle Developer",
+    "url": "https://brickfield.ie/careers-moodle-developer/"
+   }
+  ],
+  "tried": "2026-12-30",
+  "url": "https://brickfield.ie/careers/",
+  "via": "plain"
  },
  "bullard": {
   "asked": "2026-12-15",
@@ -1308,9 +1336,10 @@
     "url": "https://canibuild.com/en-us/careers"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "unread_hashes": [
-   "c992baffe192c2f6a9721cb036d18380a89e7454156a38c88bc2e38c715b1be6"
+   "c992baffe192c2f6a9721cb036d18380a89e7454156a38c88bc2e38c715b1be6",
+   "77c47d82414dafe75fbc98050b09ebcff9cc5aeb710cac52f0e48c71d1bb651a"
   ],
   "url": "https://canibuild.com/en-us/careers",
   "via": "drawn"
@@ -1328,7 +1357,7 @@
  },
  "cardinality-ai": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "a60c2661580a81be401a82b6fa20f5a0c34f9e714577166bf377c1a947991398",
   "kind": "listings",
@@ -1597,7 +1626,7 @@
  },
  "clear-ballot-group": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "5919d46360ab8cbd5b3a811dc50c7fdd1c608eebf09ac78d92d464165945cfbf",
   "kind": "listings",
@@ -1618,7 +1647,7 @@
     "url": "https://www.clearballot.com/careers-devops-engineer?hsLang=en"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://clearballot.com/careers",
   "via": "drawn"
  },
@@ -1646,10 +1675,10 @@
   "via": "drawn"
  },
  "cloudpermit": {
-  "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "65103905b120783bcc74a196cf984e98efd8d343c177c3ed15707b59f55d08de",
+  "hash": "540b4c7bbec7f635b039365919ad1f59aacaf7f9fd42fb047e55d80a9a1d2a7d",
   "kind": "listings",
   "roles": [
    {
@@ -1678,13 +1707,13 @@
     "url": "https://cloudpermit.com/open-positions/sales-development-representative"
    }
   ],
-  "tried": "2026-12-24",
+  "tried": "2026-12-30",
   "url": "https://cloudpermit.com/open-positions",
   "via": "plain"
  },
  "cobblestone-software": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "1e9bf7a79458ace1c26da5ae053a7c37d0fc47321e02a2087608eb39448f0464",
   "kind": "listings",
@@ -1710,7 +1739,7 @@
     "url": "https://www.indeed.com/viewjob?jk=dba26ddf10575408"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.cobblestonesoftware.com/company/careers",
   "via": "drawn"
  },
@@ -1727,10 +1756,10 @@
   "why": "the page has lines that read as job titles"
  },
  "collective-data": {
-  "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "6b0364c956e8210d3446a931fc237ed2a8358cffceb9296cb9eb4d9d5a4fdc8f",
+  "hash": "3252d163c46a10d6b1762797a41de3c2e8d0b904c61b86770c244356515c058d",
   "kind": "listings",
   "roles": [
    {
@@ -1739,13 +1768,13 @@
     "url": "https://collectivedata.com/careers/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://collectivedata.com/careers",
   "via": "plain"
  },
  "colorado-time-systems": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "d9b67264dfea1086cafc68be06898364fdf4d6f699d639d79710c7b8f5904c55",
   "kind": "listings",
@@ -1767,7 +1796,7 @@
  },
  "common-sense-ai": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "cb016cada039b690c2b04d43a798c2c819c3a494a3127bcd8d8850cbd1062a86",
   "kind": "listings",
@@ -1783,7 +1812,7 @@
     "url": "https://www.commonsensetech.ai/careers"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.commonsensetech.ai/careers",
   "via": "drawn"
  },
@@ -1873,7 +1902,7 @@
  },
  "copa-data": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "7bfa725913c4b044e910239cdccce537defb1ac372efd39ccc3d583f6c7de09f",
   "hop": "https://jobs.copadata.com/job-offers.html",
@@ -1926,7 +1955,7 @@
     "url": "https://jobs.copadata.com/Tecnico-software-HMISCADA-fmd-de-j61.html"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.copadata.com/en/career/",
   "via": "drawn"
  },
@@ -1943,7 +1972,7 @@
  },
  "correctek-inc": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "3e9e16ade3465bad7fc297c1f86953e992e227c38743d0b9200665fe2e6866dc",
   "kind": "listings",
@@ -1976,10 +2005,10 @@
   "why": "the page has lines that read as job titles"
  },
  "corveris": {
-  "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "88b602daa93997e39d6a920d3ae5209901268c1c36a52269c059b206467d7f76",
+  "hash": "c6bf1a89005bb79e9b0fd7ec95afdf43fc49b086db7e71e981b411a0470efa8d",
   "kind": "listings",
   "roles": [
    {
@@ -1988,7 +2017,7 @@
     "url": "https://www.corveris.com/careers"
    }
   ],
-  "tried": "2026-12-24",
+  "tried": "2026-12-30",
   "url": "https://www.corveris.com/careers",
   "via": "plain"
  },
@@ -2017,7 +2046,7 @@
  },
  "courtreserve": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "bcfbc4b3860a652280805d2f24ce192ba78ab7386a81b0aa0e1ded915140c0ab",
   "kind": "listings",
@@ -2028,13 +2057,13 @@
     "url": "https://courtreserve.com/about/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://courtreserve.com/about",
   "via": "drawn"
  },
  "courtsmart": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "521add9c6b2ff1872e17aabd454f2b611817b62c67572c2bcadd51efc970bcca",
   "kind": "listings",
@@ -2446,7 +2475,7 @@
     "url": "https://www.creatio.com/company/careers/job-openings"
    }
   ],
-  "tried": "2026-12-28",
+  "tried": "2026-12-30",
   "url": "https://www.creatio.com/company/careers",
   "via": "drawn"
  },
@@ -2508,7 +2537,7 @@
  },
  "cusi": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "05efe0ffa73a322648c7b88542507c860de0c5b152e98be45221ba75fc32a307",
   "kind": "listings",
@@ -2541,7 +2570,7 @@
  },
  "cyberfox": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "5fd9b91ab1ce98ac6e171664a3b5b3d5fff8370b0d2c1f97e545357715ad4eb2",
   "kind": "listings",
@@ -2580,6 +2609,20 @@
   "via": "drawn",
   "why": "a link is about jobs and leads somewhere else"
  },
+ "d2l": {
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
+  "dropped": 0,
+  "hash": "39d0f42ef43b8c8ddb475e956e58979bcef7e27567b7ebbc7f6e8f713fac098c",
+  "hop": "https://www.d2l.com/careers/jobs",
+  "hop_hash": "6def1cd7f7465cb4cb4222827e70a86e57f50fa4c80d204de3aa415b23b35291",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-30",
+  "url": "https://www.d2l.com/careers/",
+  "via": "drawn",
+  "why": "its list, one link from the careers page, is split over several pages, and a list split over pages is held for a person, never published as its first page"
+ },
  "dacratech": {
   "asked": "2026-12-24",
   "checked": "2026-12-24",
@@ -2617,7 +2660,7 @@
  },
  "darwin-ai": {
   "asked": "2026-12-28",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "1cbad5723c857fcde1b86128a2c59caf3fb859f0fead68bc1082441ca4158481",
   "kind": "listings",
@@ -2678,7 +2721,7 @@
  },
  "deccan-international": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "adf388f9047756427f147644a16e0254cd18c34c708998180e88eed4b592fc35",
   "kind": "listings",
@@ -2699,7 +2742,7 @@
     "url": "https://deccanintl.com/who-we-are/careers/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://deccanintl.com/who-we-are/careers/",
   "via": "drawn"
  },
@@ -2716,7 +2759,7 @@
  },
  "deighton-associates": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "27a9c9ff5a1a455ec36098cc577cc3f382f523ab28492df4768ca188ef02ce3a",
   "kind": "listings",
@@ -2747,7 +2790,7 @@
  },
  "deleteme": {
   "asked": "2026-12-28",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "cb67cce6d1abc65f0dda9ffb5f00ac30ddb822542f7dc0196832f2007d7f7f19",
   "kind": "listings",
@@ -2769,7 +2812,7 @@
  },
  "delta-bravo-ai": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "2a11b98eb227dddbd86e04d0c79d3db55dff901846a4291f9edabe919036f930",
   "kind": "listings",
@@ -2813,10 +2856,10 @@
   "via": "drawn"
  },
  "detect-inc": {
-  "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 1,
-  "hash": "b0ea816f3f3e5573a87d4db773fabd186c757809e7adee4a603c92047f51d246",
+  "hash": "5d679ba508a4c5c9b3121dde76c72747e1128170265421559544c3b60d001c01",
   "kind": "listings",
   "roles": [
    {
@@ -2845,7 +2888,7 @@
     "url": "https://detect-inc.com/careers/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://detect-inc.com/careers",
   "via": "plain"
  },
@@ -2898,7 +2941,7 @@
  },
  "divot-assets": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "1e1c420a3cfb504d5c5fa1dd4ec8a0fb6c404642007d13d193556729bd467184",
   "kind": "listings",
@@ -2941,7 +2984,7 @@
  },
  "doorman": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "ae62db49913faee69cf3ed73da77ac148bc477b39c2d3c3cfafb83cdbdb83ce0",
   "kind": "listings",
@@ -2973,7 +3016,7 @@
  },
  "druid-ai": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "6e794c7ec3001a7c35ba9238f4f9482fb02003fdbb7695084e9c81a873112b49",
   "kind": "listings",
@@ -2990,7 +3033,7 @@
  },
  "dryad-networks": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "5217a7598102c12029f0e7244dfe9dd3c53a90c928ca1a75f66339d38ba462d7",
   "kind": "listings",
@@ -3005,6 +3048,18 @@
   "url": "https://www.dryad.net/jobs",
   "via": "plain"
  },
+ "dynatrace": {
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
+  "dropped": 0,
+  "hash": "4b9ac086d75dc0d3c61ee8e26bd232635ec59e2a0517c8db767653b9840a7880",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-30",
+  "url": "https://www.dynatrace.com/careers/",
+  "via": "drawn",
+  "why": "the page has a job-shaped link"
+ },
  "e-one": {
   "asked": "2026-12-24",
   "checked": "2026-12-24",
@@ -3018,7 +3073,7 @@
  },
  "e-plansoft": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "7f1d5291e5bd67822c616f9a0b1b19a434e126a3cefbaa8213ba85beacc780c9",
   "kind": "listings",
@@ -3045,7 +3100,7 @@
  },
  "e-ring-software-solutions-inc": {
   "asked": "2026-12-18",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "3ee6ba3028c00cd17e95ed6e6cf84fd28d47d25ceecf7dab42ce07efadb3f2eb",
   "kind": "listings",
@@ -3088,7 +3143,7 @@
  },
  "ebridge-procurement": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "c859b3a831ec83b3ded4837e1eb3cd5297f09682d48114d28c83eeee9b8a2a64",
   "kind": "listings",
@@ -3163,7 +3218,7 @@
  },
  "edgital": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "32d7a981e288d841ea16a4feaff32d6f6900f8a3429815e9e0a6abf4049b59df",
   "kind": "listings",
@@ -3248,7 +3303,7 @@
  },
  "effigov": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "c16d1ae999ff9492199ed223ecd3d9ac229b9cd49685d8c1f87ddcaa67b4fcd6",
   "kind": "listings",
@@ -3364,7 +3419,7 @@
  },
  "engage-by-cell": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "0721da06275658e4f38c2662cd20ccc6e4fac1c57b1c3bd63bf4daeef8774cd7",
   "kind": "listings",
@@ -3393,7 +3448,7 @@
  },
  "entrinsik-inc": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "916e29500dfb1a89273fb6d4ecd7d76ee25e01a942d04f9d977b1fd602795478",
   "kind": "listings",
@@ -3410,7 +3465,7 @@
  },
  "epermithub": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "d03c98e614dc2a45d791eb6bdef1abca15bd8aa8ccf7aadf8dc3862a0a63061c",
   "kind": "listings",
@@ -3439,7 +3494,7 @@
  },
  "eproval": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "33e477e4f8d55a412ba73a4cda1af23023816d7b067400f428f143426d448463",
   "kind": "listings",
@@ -3472,7 +3527,7 @@
  },
  "eta": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "348ba512a650a2824ca53b63f5fc1fef011e10a5239c9df04239894785145f27",
   "kind": "listings",
@@ -3501,7 +3556,7 @@
  },
  "everestlabs": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "bd3d583fc8aa15f1c0c4f1f6900c1ee7c750f84855e536ef5f45c8b99b0d4212",
   "kind": "listings",
@@ -3530,7 +3585,7 @@
  },
  "evreka": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "b7429d4831d823ce7d909c9979b524f479b0af25cd8bb07936e1d2ba482820c9",
   "kind": "listings",
@@ -3563,7 +3618,7 @@
  },
  "executive-information-services": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "b6a1a5c994c0bc29ac4d28596df55b1d0b6045a1b02ef20343ac67f27aa49d5d",
   "kind": "listings",
@@ -3584,7 +3639,7 @@
     "url": "https://www.goeis.net/companycareers"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.goeis.net/companycareers",
   "via": "drawn"
  },
@@ -3601,7 +3656,7 @@
  },
  "exygy": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "248ef3bf02bfc94150d2cf813034ee9d7e8b717b0bc899676ca4127b440356b2",
   "kind": "listings",
@@ -3639,8 +3694,8 @@
   "via": "drawn"
  },
  "facilitron": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "a753d6225d58ef049159664ebc7c7ca4a46fc16b9674dd5101a4ebbaef9e1c72",
   "kind": "listings",
@@ -3656,7 +3711,7 @@
     "url": "https://www.facilitron.com/resources/careers"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.facilitron.com/resources/careers",
   "via": "plain"
  },
@@ -3686,7 +3741,7 @@
  },
  "felt": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "c545829ca0256a69c8c3c53c04158ae9f74d9b45a8a31d14bda428a6a9e28851",
   "kind": "listings",
@@ -3719,7 +3774,7 @@
  },
  "fido-tech": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "d8ad3642b31e13ff62c85856a39379cb1b7de22b355eb7c129914ab7a00f23bf",
   "kind": "listings",
@@ -3764,7 +3819,7 @@
  },
  "firescape-inc": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "207aa76836dc7b4b945e0057fce5256a399b71abf6dec3bc05ca2aca992300cd",
   "kind": "listings",
@@ -3833,7 +3888,7 @@
  },
  "fort-orange-press": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "d025865d8e761039e58b6cd6bba07c1ab60ae4dc18623252452e18fa2853456e",
   "kind": "listings",
@@ -3881,7 +3936,7 @@
  },
  "forward-thinking-systems": {
   "asked": "2026-12-28",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "54b0a66a6d35b854c7f270b6841c1d82339a34b78de8b6bb4bacb992bbc2c477",
   "kind": "listings",
@@ -3932,7 +3987,7 @@
  },
  "fyld": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "e8444f26cde1b835298641db3c9fa2b97cc777c216dcefcf182364047b8d87bb",
   "kind": "listings",
@@ -4019,7 +4074,7 @@
  },
  "genesis-educational-services": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "a9757167d64e3a49035ef56d2525295b4e17abde5630815544c6bd1ffe4b0e1c",
   "kind": "listings",
@@ -4058,7 +4113,7 @@
     "url": "https://geocivix.com/web-application-developer"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.geocivix.com/careers",
   "via": "drawn"
  },
@@ -4075,7 +4130,7 @@
  },
  "geosatis": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "7a2612168165b0b13dd30562c4396fbf9bd3f4582f3895f791c0d9d3efeb6f2a",
   "kind": "listings",
@@ -4108,10 +4163,10 @@
   "why": "quoted"
  },
  "gl-solutions": {
-  "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "c47f04b6c2b9a6e3680cdaa41fee7c012e42a20617163712117f6b8658f6a081",
+  "hash": "3bf334c08ff2270d06ed91aef420b8564b46772f7b9e17e4bf5548ff93f052ca",
   "kind": "listings",
   "roles": [
    {
@@ -4120,13 +4175,13 @@
     "url": "https://glsolutions.com/jobs/quality-assurance-specialist/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://glsolutions.com/careers",
   "via": "drawn"
  },
  "go-vocal": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "764b7d059ac42e6ac2333743844121617f520a8416b79b60743c8edae01b7468",
   "kind": "listings",
@@ -4147,13 +4202,13 @@
     "url": "https://jobs.govocal.com/o/value-added-reseller-var-partnership"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://jobs.govocal.com",
   "via": "plain"
  },
  "gogov": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "29e975ae4ffe5eecdea6b92a43de0b9e6c29794cf4f29208806adde67ea62f33",
   "kind": "listings",
@@ -4185,7 +4240,7 @@
  },
  "gomeddo": {
   "asked": "2026-12-18",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "3ed7ea6c2116d4e57102bee099764d465c1f5c9adef7a8968619c828a06d5095",
   "kind": "listings",
@@ -4219,7 +4274,7 @@
  },
  "govhost": {
   "asked": "2026-12-22",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 1,
   "hash": "49d5896802eb096389c168a6399fa3a619e9ba630bde07b2ee8798ebafcf3196",
   "kind": "listings",
@@ -4246,7 +4301,7 @@
  },
  "govsense": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "53aa9e537eecdfcb58febf794be6c1098bf5b66fc1a663a6f16781f689972544",
   "kind": "listings",
@@ -4314,7 +4369,7 @@
  },
  "greensight": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "9ce194d9d83a819bacee6dd49a0269799dfea492e10187970e769b74ac67e8e9",
   "kind": "listings",
@@ -4414,7 +4469,7 @@
  },
  "haas-alert": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "cff8b180f7a4c17067c2dccb4d023e3a3db0ac769b52647710bb200b50fb68e8",
   "kind": "listings",
@@ -4538,7 +4593,7 @@
  },
  "helios-ed": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "aff41beb45b7df49c316a84996c32ef5ad968c4c538394812bfcabde3f2795c3",
   "kind": "listings",
@@ -4567,7 +4622,7 @@
  },
  "higherground-inc": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "fd9a7f0f9792a49115322be1552076cb8324da238df57313e5be3c95f0b2f9ea",
   "kind": "listings",
@@ -4681,7 +4736,7 @@
     "url": "https://hqesystems.com/careers"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "unread_hashes": [
    "d2527c612d5f4d839beb7a976cab996a0e6d2b977e9af9ba6fb1a0a89122fbe3"
   ],
@@ -4690,7 +4745,7 @@
  },
  "hydropoint-data-systems": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "26a80a80f1b1144e06e8dde6a16df71f0886754ceb727fb32416fb046e6abb1b",
   "kind": "listings",
@@ -4773,7 +4828,7 @@
  },
  "ikegps": {
   "asked": "2026-12-19",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "f8c4c15911f91eeba67ec15728a8bcede95802ade9984a2d02553582837476b2",
   "kind": "listings",
@@ -4850,7 +4905,7 @@
  },
  "infax-inc": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "ab13c7af8d0615f5a13045bd4eb3fdf5f3a8b30997bc19401da20ac0eb5057d6",
   "kind": "listings",
@@ -4867,7 +4922,7 @@
  },
  "infilla": {
   "asked": "2026-12-28",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "c6769e6b72fbc887f5c78b64f34581d381c5bb7c6960b31528d6048317e75400",
   "kind": "listings",
@@ -4917,7 +4972,7 @@
  },
  "infoready": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "4e9cbf70d27867cc287499571aae07295a35c1a0f634753e36a8a45753035695",
   "kind": "listings",
@@ -4961,7 +5016,7 @@
  },
  "inrix": {
   "asked": "2026-12-21",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "ac536f9d80bfa06a909de881b9a73d34eae7e8be0c5edc5c25b42dd22970ed80",
   "kind": "listings",
@@ -5034,7 +5089,7 @@
  },
  "interloc-solutions": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "15a99532deaf2495e5b6c0e5ed4ba4262753e3245e2559ef59e4ef1ab78f457f",
   "kind": "listings",
@@ -5071,7 +5126,7 @@
  },
  "intermatic": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "c0edd97a2f17dfe1976febcbd8c852d3c66b2b27dee7535b554367610d65e899",
   "kind": "listings",
@@ -5099,7 +5154,7 @@
  },
  "intertalk": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "87de3260fbea8d4960a53059cd002ccd90dc770abce776736ede713eb1b3250b",
   "kind": "listings",
@@ -5127,7 +5182,7 @@
  },
  "iris-id-systems": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "41ea395138a9d0b1253bad0006ae34adee90488b7a550ca5ee87e523909a9e1e",
   "kind": "listings",
@@ -5155,7 +5210,7 @@
  },
  "ito-health": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "3bf76d7e3739db0fb7a409e76378139ac62a08ba26ddd228d866a17013fc27cb",
   "kind": "listings",
@@ -5188,7 +5243,7 @@
  },
  "ivu-traffic-technologies": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "6f436cdb3e2a5d4eb9cb24f7d67913232af45061ff13ef0ffa79284d3e5cf4fe",
   "hop": "https://www.ivu.com/en/jobs/open-positions",
@@ -5221,7 +5276,7 @@
     "url": "https://www.ivu.com/en/jobs/open-positions/sales-managerkey-account-manager-mvx"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.ivu.com/en/jobs",
   "via": "drawn"
  },
@@ -5308,7 +5363,7 @@
  },
  "justice-av-solutions": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "bd59ae35a1b5e9d750f05681ee9125215f4d2d3d1827277e6a740725ae859aea",
   "kind": "listings",
@@ -5394,7 +5449,7 @@
  },
  "kaseware": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "7413122a4e8cf117a71f037c1505273c54d67e1876b108c972627febef1d8dc5",
   "kind": "listings",
@@ -5405,7 +5460,7 @@
     "url": "https://apply.workable.com/j/183F0E0DBB"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.kaseware.com/careers",
   "via": "drawn"
  },
@@ -5456,10 +5511,10 @@
   "why": "quoted"
  },
  "kisters": {
-  "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "49e1eca577e271e3088c72a2e88b8e53cbad8bb4ea92579ae07d4db07629004e",
+  "hash": "4b0613e2efa707de74ba95ffd7798df7f4303fa299d3f2acd2aca5ba8d637f6e",
   "kind": "listings",
   "roles": [
    {
@@ -5468,7 +5523,7 @@
     "url": "https://www.kisters.net/job-vacancy/cad-visualization-application-specialist-f-m-d/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.kisters.net/careers/",
   "via": "plain"
  },
@@ -5519,7 +5574,7 @@
     "url": "https://kofile.com/careers/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "unread_hashes": [
    "2e78cb8a430bea22a4b3f9fa6b90c0ea5075d2b99e8a350313d058ae07517e73"
   ],
@@ -5540,7 +5595,7 @@
  },
  "kynd": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "b2bced20a750ed10704605b7eef7212cd0a5c973bd5ef1e9523b97d16f17f46d",
   "kind": "listings",
@@ -5557,7 +5612,7 @@
  },
  "labrie-group": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "c5a948706bc7595b5086d08f69bb87513de2f02d9d442fb945ae4b6a1b8e58dd",
   "kind": "listings",
@@ -5621,7 +5676,7 @@
  },
  "laserfiche": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "ef4312b8a19cfc8f9060dc826ee3029ae966f7d604f670433227f465975c7cfc",
   "hop": "https://jobs.laserfiche.com/jobs",
@@ -5689,7 +5744,7 @@
     "url": "https://jobs.laserfiche.com/Jobs/Details/oOrcAfwL"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://jobs.laserfiche.com",
   "via": "drawn"
  },
@@ -5705,13 +5760,13 @@
   "via": "drawn"
  },
  "leadsonline": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "fe9982544582e78e2ee828aaa2b54102e16d9e9fe7f9552880b15e264627886f",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://leadsonline.com/careers.html",
   "via": "drawn"
  },
@@ -5760,7 +5815,7 @@
  },
  "leosight": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "2ca473603eb8a83e955b56d98e3794a86d06fb0585e49efc0c982e55bcabd045",
   "kind": "listings",
@@ -5852,7 +5907,7 @@
  },
  "locususa": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "c8e03175c742e5dfdd99e1004a7559053bda749b499c58a71faa64a5e8470d33",
   "kind": "listings",
@@ -5893,7 +5948,7 @@
  },
  "lyssn": {
   "asked": "2026-12-26",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "954c1a6000fac0c1fd5cc0b291250089e70c8ea5dc52d24f0559ba6f840d7c50",
   "kind": "listings",
@@ -5920,8 +5975,8 @@
   "via": "drawn"
  },
  "mappedin": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "2016494590a56b314b4395d2332a17ffb2b3332ab09712f009681743b81db85c",
   "kind": "listings",
@@ -5937,7 +5992,7 @@
     "url": "https://careers.kula.ai/mappedin/57621"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.mappedin.com/careers/",
   "via": "drawn"
  },
@@ -6063,7 +6118,7 @@
  },
  "mentorapm": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "4168ea12a64262f1fd309a01f0295815ca91970dcc57c4cfc8d9b5ddfaafe4c8",
   "kind": "listings",
@@ -6158,7 +6213,7 @@
  },
  "mprest": {
   "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "8907053ebfaadeb77d7d2066ee85b7d21a6b5cdfe3aa3a45ecba40529fc038de",
   "kind": "listings",
@@ -6249,7 +6304,7 @@
  },
  "munetrix": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "5bc4f52e12b6001d3df73d89d904799570df84fc5e1a6ecf0ba4321bf276f6ae",
   "kind": "listings",
@@ -6260,7 +6315,7 @@
     "url": "https://solutions.munetrix.com/data-engineer"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://munetrix.com/k-12-careers",
   "via": "drawn"
  },
@@ -6302,7 +6357,7 @@
  },
  "myriota": {
   "asked": "2026-12-22",
-  "checked": "2026-12-28",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "3946e675f7217330106df16b46c6d8b0dab03924e490043c2e1191461360294a",
   "kind": "listings",
@@ -6377,13 +6432,13 @@
   "hash": "6ad787a3b23ae19785daaa543bab14c1dd800e103c9103facaafd4aeca960d29",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-15",
+  "tried": "2026-12-30",
   "url": "https://navigate360.com/careers",
   "via": "drawn"
  },
  "navilens": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "86b85b5f064ba2fededa75388b61f1a5c267019f367f9769172be80c0afcba56",
   "kind": "listings",
@@ -6415,7 +6470,7 @@
  },
  "nec-software-solutions": {
   "asked": "2026-12-19",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "a245e17edb965bf766cebe7984a61c32e06578fa50cc187b68943ec61f323983",
   "kind": "listings",
@@ -6486,7 +6541,7 @@
  },
  "netchex": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 1,
   "hash": "b18c9f0bf89bd0fe526ec33bbf478de37481c0a7bb8b5c8453be8b663360899a",
   "kind": "listings",
@@ -6554,7 +6609,7 @@
  },
  "neubrain": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "3a2aa63657cad7cd56380bec9d4752e0823944ee9bba2f2482d37a4efcbfe6d2",
   "kind": "listings",
@@ -6613,15 +6668,15 @@
   "hash": "cdcab53ebf4b5a8ca32ea822285e2c5766a1c65fbdebe1ab31830b737283dce7",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-15",
+  "tried": "2026-12-30",
   "url": "https://nctinc.com/careers/",
   "via": "drawn"
  },
  "nimble": {
-  "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "032d301740f5542e20392454512167f1422dcb17e5d415fccd369b796d376a0e",
+  "hash": "a04e698e70dadfa8fb0179d5c497a013e7c97676635c52b3d1ea74132f5f09a4",
   "kind": "listings",
   "roles": [
    {
@@ -6635,13 +6690,13 @@
     "url": "https://www.hirenimble.com/roles/senior-software-engineer-contract"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.hirenimble.com/careers",
   "via": "plain"
  },
  "nisc": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "40ed24abb3bcc8c3c70b9a59e3ab31d2c45602d138ec3be5ab94a7948cb8f89f",
   "hop": "https://www.nisc.coop/careers/open-positions",
@@ -6784,13 +6839,13 @@
     "url": "https://www.nisc.coop/nisc/careers/greenhouse-details/?id=8486052"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.nisc.coop/careers",
   "via": "drawn"
  },
  "njbsoft": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "36f834da4effe1d73654762c4e5f2d4b60d308876cf734d958936291836d5b8d",
   "kind": "listings",
@@ -6828,7 +6883,7 @@
  },
  "novo-solutions": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "5aa6c8643c901faed2f609cc7f7251568844a9d14b4b9b41025d525738012ba2",
   "kind": "listings",
@@ -6943,7 +6998,7 @@
  },
  "omnitronics-inc": {
   "asked": "2026-12-21",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "11a4d039a9f05120993bbddcf240a622f7195f08078e508996760a90763967aa",
   "kind": "listings",
@@ -7016,7 +7071,7 @@
  },
  "opencivic": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "78a27c07f03a9712c963c4d439fceebd16cbd92fb0b74451ecc854107a985b27",
   "kind": "listings",
@@ -7027,7 +7082,7 @@
     "url": "https://www.opencivic.io/careers"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.opencivic.io/careers",
   "via": "drawn"
  },
@@ -7045,7 +7100,7 @@
  },
  "operator-xr": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "ae2bd21366430a33c3b0d1eb205e7f240f11a9ae3ba238768c381a08a306b821",
   "kind": "listings",
@@ -7094,7 +7149,7 @@
  },
  "orlo": {
   "asked": "2026-12-17",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "fb28271adea3b07ea13df46c006594ec6dd4e86cf2851af634cdef0c794e0ef2",
   "kind": "listings",
@@ -7182,7 +7237,7 @@
  },
  "overgrad": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "acc4b2c8c93b8c8d79faa8c8b1d9437f9775f313abe017f07c3e21a67db3dfb2",
   "kind": "listings",
@@ -7208,6 +7263,33 @@
   "roles": [],
   "tried": "2026-12-29",
   "url": "https://oxa.tech/careers/",
+  "via": "drawn"
+ },
+ "padam-mobility": {
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
+  "dropped": 0,
+  "hash": "29a74c9259761257508caab6d03d7a75e64c3aa588187e34d2a32c55380f144a",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "Paris",
+    "title": "Business Development – France & Suisse francophone",
+    "url": "https://padam-mobility.welcomekit.co/jobs/head-of-strategic-accounts_paris"
+   },
+   {
+    "location": "Paris",
+    "title": "Solution Architect MaaS - Integration",
+    "url": "https://padam-mobility.welcomekit.co/jobs/solution-architect-maas-integration_paris"
+   },
+   {
+    "location": "Paris",
+    "title": "Team Lead R&D - Algos",
+    "url": "https://padam-mobility.welcomekit.co/jobs/team-lead-algos_paris"
+   }
+  ],
+  "tried": "2026-12-30",
+  "url": "https://www.padam-mobility.com/en/join-us",
   "via": "drawn"
  },
  "padmission": {
@@ -7236,7 +7318,7 @@
  },
  "pantonium": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "e69b734d4ff82a1d9957b6bb39ec3a961934fcd2a1b0b4bdc6af1e73419e4175",
   "kind": "listings",
@@ -7265,7 +7347,7 @@
  },
  "paradox-engineering": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "3dc8dfcb2eb7afcb7855bcf62c6784381053886560fdf7c16e02d61ca0c79d88",
   "kind": "listings",
@@ -7282,7 +7364,7 @@
  },
  "partage": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "110e5e869ae08f11a559d5ccf4d293f8d797a6c00a390739380b5df35c63fd0c",
   "kind": "listings",
@@ -7439,7 +7521,7 @@
     "url": "https://payroll.justworks.com/jobs/6be2320d-b890-47df-a95f-789beade890b-job"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "unread_hashes": [
    "plain:1c629ea83d5b5baa7ee1dedbb6d84a048595d97b900ffc56190dd79f154738d0",
    "388e2dd83140a0a0061d2bf9e709edab112b6a7522a5cd2482b981d48739e9eb"
@@ -7501,7 +7583,7 @@
  },
  "perrone-robotics": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "0bdeea045f33caecc51f32c0f598ff78b39b72767041d94589a4ebfad2138a2c",
   "kind": "listings",
@@ -7533,7 +7615,7 @@
  },
  "piazza": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "561782f38d92b4ea446c707c4b818ea7ef5cadb43b61981518a00632d3332448",
   "kind": "listings",
@@ -7566,7 +7648,7 @@
     "url": "https://careers.pimloc.com/jobs/5991987-us-sales-east-west-territory-manager"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "unread_hashes": [
    "2ae24c70f0a5bf4a57cdc81b929f7a945028a2bac54abd495ad73dd976df1d03",
    "plain:a9b7d1c5a11cb3b677ffc3c3c4687c19c5ffcb49ce74f91c24fb01aafbf2c58f",
@@ -7588,7 +7670,7 @@
  },
  "planit-geo": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "4b44c992b2330b9edfc58967a59e38183f98f2a789d495706f8e516a072b72e6",
   "kind": "listings",
@@ -7605,7 +7687,7 @@
  },
  "planstreet": {
   "asked": "2026-12-23",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "269597cbe9f0b7d69bee87967b0f217c29c7d0f1796748b3816613b15b2081d0",
   "kind": "listings",
@@ -7746,7 +7828,11 @@
     "url": "https://powerfront.com/company/jobs/system-administrators-aws-global-remote/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
+  "unread_hashes": [
+   "a1bab277496cf3be5d953995e527336ea0125009857d9b918509b79876e11ae1",
+   "plain:8e5fdbbabc0f6fdb081f09034ae519470e07bfab35803b123deb68948b7369fa"
+  ],
   "url": "https://powerfront.com/company/jobs",
   "via": "plain"
  },
@@ -7787,8 +7873,8 @@
   "why": "its list, one link from the careers page, is split over several pages, and a list split over pages is held for a person, never published as its first page"
  },
  "procurated": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "6901213d90a03a7b8c1787f4ec9fc073a36a2ff0d1e8910fa2f92cfaea615aa8",
   "kind": "listings",
@@ -7799,13 +7885,13 @@
     "url": "https://home.procurated.com/jobs/enterprise-public-sector-account-executive/"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.procurated.com/careers",
   "via": "plain"
  },
  "prodata-ptexcellence": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "9e6571435540bbc929ac554f5906fa7bcd671468d791009b2d977a1e58f0ed45",
   "kind": "listings",
@@ -7816,13 +7902,13 @@
     "url": "https://www.pptexcellence.com/jobs/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.pptexcellence.com/jobs",
   "via": "drawn"
  },
  "prodigiq-inc": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "a3d447a240c3dc59f381ec525ba055905af58bb9d32f378ce298255a30eaa009",
   "kind": "listings",
@@ -7878,13 +7964,13 @@
     "url": "https://www.prodigiq.com/company/careers/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.prodigiq.com/company/careers/",
   "via": "drawn"
  },
  "professional-computer-solutions-llc": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "e28b6db75f3f9ba6e565ab5c385f4f13aa7c60481f4be53c00489b4130190362",
   "kind": "listings",
@@ -7923,7 +8009,7 @@
  },
  "prophoenix": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 1,
   "hash": "7bfc6ac080e8b084a45461e3a8c0c1d52eadc5f400034bf95a178817403cc904",
   "kind": "listings",
@@ -7991,7 +8077,7 @@
  },
  "psyrin": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "1549c94891b6ed3413853c084bb7146afe742b6c15f4a7c2fa4c5476d657d3ff",
   "kind": "listings",
@@ -8049,7 +8135,7 @@
  },
  "pulpstream": {
   "asked": "2026-12-17",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "0bd04c78cc426fe8f9fae49194be815256be34e49d298006a7ec826621788362",
   "kind": "listings",
@@ -8071,7 +8157,7 @@
  },
  "pulse-for-good": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "fcaf83f3a6cf0bc6f908051c58892f5d5762c341ae97bd35e30163c0d8208732",
   "kind": "listings",
@@ -8128,7 +8214,7 @@
  },
  "pulsiam": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "3a782c4f5beda1783963a9ffbfa5d9f9dc6f1abfb7a4fe68b97568dda4af8ef2",
   "kind": "listings",
@@ -8180,7 +8266,7 @@
  },
  "quester-tangent": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "6f94e90526da7ffc2f96f7eb4e4cb29c032c052baabc9243403800927630cbf8",
   "kind": "listings",
@@ -8197,7 +8283,7 @@
  },
  "quicklaunch": {
   "asked": "2026-12-28",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "f93910f118996277b2e90d252d155f0cf83c5ecc6f1e3356ec85a5b7ecf1460d",
   "kind": "listings",
@@ -8208,13 +8294,13 @@
     "url": "https://quicklaunch.io/careers/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://quicklaunch.io/careers",
   "via": "drawn"
  },
  "r2p": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "22facf6ed2802b0fb353ca88856eb0b0a35ccc4138b25a681ca7adcae1f1c9b8",
   "kind": "listings",
@@ -8311,7 +8397,7 @@
  },
  "recycle-coach": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "7bf9c281012047f13a812208ec8c5134c5ad8630119dcb5722a2804323d4241c",
   "kind": "listings",
@@ -8338,8 +8424,8 @@
   "via": "drawn"
  },
  "redzone-robotics": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "75af12d899eddaea5e9cf0695b470bad2fe5bb16fc9ee619917cd06b8c8d7d02",
   "kind": "listings",
@@ -8355,13 +8441,13 @@
     "url": "https://redzone.com/wp-content/uploads/2026/10/Field-Operations-Technician2026.pdf"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://redzone.com/company/employment/",
   "via": "plain"
  },
  "reframe": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "636b2ded685dab145ffa459231c441a14515a35342ab20edb9786b9252d2b850",
   "kind": "listings",
@@ -8433,7 +8519,7 @@
  },
  "renvizon-qed": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "22bdf87967ced3a2e300d526ae57149f05cba9f2bbcf40711d0fc455d8677eca",
   "kind": "listings",
@@ -8554,8 +8640,8 @@
   "why": "quoted"
  },
  "robis-elections": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "da40f57403fd3d3a3c10eaf39294173528c5983ea26bc9fbb1ca833fcfe033cb",
   "kind": "listings",
@@ -8576,7 +8662,7 @@
     "url": "https://www.robiselections.com/careers"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.robiselections.com/careers",
   "via": "drawn"
  },
@@ -8674,7 +8760,7 @@
  },
  "sagitec-solutions": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 4,
   "hash": "c07615aa6c3ed0e552eb58e57efb4993d7b7cccc1b0caae11dcc9a2da2329f4d",
   "kind": "listings",
@@ -8705,7 +8791,7 @@
     "url": "https://www.sagitec.com/careers"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.sagitec.com/careers",
   "via": "drawn"
  },
@@ -8807,7 +8893,7 @@
     "url": "https://screencomply.ai/company/careers"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "unread_hashes": [
    "a0c38a29d7ea169b7d7d804295a2fa10151c3857f172b3192bf446673d1a6e2c"
   ],
@@ -8872,9 +8958,10 @@
     "url": "https://scylla.peopleforce.io/careers/v/10304-devops-engineer/a/new"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "unread_hashes": [
-   "2361dbe4c2b2eb831001b22439fba60f4fe4323d580d6a47a50c7eb50ebe60e5"
+   "2361dbe4c2b2eb831001b22439fba60f4fe4323d580d6a47a50c7eb50ebe60e5",
+   "7a0a98600d6c1cc0645bd4a1c286d5bdaed83684124eafb3ab5133e1a44433ef"
   ],
   "url": "https://www.scylla.ai/careers/",
   "via": "drawn"
@@ -8902,10 +8989,10 @@
   "via": "drawn"
  },
  "sensoneo": {
-  "asked": "2026-12-28",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "80f52929b549219211693706fe92c95fc61b9429ea79dd3deee5cb6b56e4755b",
+  "hash": "ecad0bf0a4255110fada79a8edb9a914b82d6b2ae1ec098395086a39647b074d",
   "kind": "listings",
   "roles": [
    {
@@ -8939,15 +9026,15 @@
     "url": "https://www.sensoneo.com/jobs-careers/user-experience-designer/"
    }
   ],
-  "tried": "2026-12-28",
+  "tried": "2026-12-30",
   "url": "https://sensoneo.com/career/",
   "via": "plain"
  },
  "sentrycs": {
-  "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "44c0af014838016a6a68f81768ed0d9ff32e7dd206dfbcbe5ff023d864133f99",
+  "hash": "5bec8d5e8351192f46d71c29a548673c38af9904b0a0e8acf2460f7d84275c38",
   "kind": "listings",
   "roles": [
    {
@@ -9049,9 +9136,14 @@
     "location": "TLV, israel",
     "title": "Software Architect",
     "url": "https://sentrycs.com/careers/co/tlv-israel/6E.475/software-architect/all"
+   },
+   {
+    "location": "TLV, israel",
+    "title": "VP CoRF SW",
+    "url": "https://sentrycs.com/careers/co/tlv-israel/03.174/vp-corf-sw/all"
    }
   ],
-  "tried": "2026-12-24",
+  "tried": "2026-12-30",
   "url": "https://sentrycs.com/careers",
   "via": "plain"
  },
@@ -9068,7 +9160,7 @@
  },
  "sharestream": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "844053eb41085866d4b929544dc79975c08131695ffdce07c2a84cc7baa6d062",
   "kind": "listings",
@@ -9100,7 +9192,7 @@
  },
  "shark-robotics": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "c67b71294cf7d766328fc9ab3814df5fd90dd8bdcfb55495cb702e704f720db8",
   "kind": "listings",
@@ -9163,7 +9255,7 @@
  },
  "simply-voting": {
   "asked": "2026-12-18",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "37869772f8390bdfbe04c234ef08332754b5521feb12f5dff20d2651734ebccc",
   "kind": "listings",
@@ -9190,49 +9282,16 @@
   "via": "drawn"
  },
  "siteimprove": {
-  "asked": "2026-12-15",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "83b7baef6402a5ab9bc3535163d109b122703044b80a767d5622420d021ceb35",
-  "kind": "listings",
-  "roles": [
-   {
-    "location": "Copenhagen · Full Time",
-    "title": "Principal Software Engineer",
-    "url": "https://careers.siteimprove.com/open-positions/position?id=7c10202a-fb19-4566-9efe-c248ed4e320c"
-   },
-   {
-    "location": "Copenhagen · Full Time",
-    "title": "Senior Engineering Manager, Accessibility",
-    "url": "https://careers.siteimprove.com/open-positions/position?id=ffb48add-967b-4ed9-8880-cca465fc4aeb"
-   },
-   {
-    "location": "Copenhagen · Full Time",
-    "title": "Senior Engineering Manager, Content Platform",
-    "url": "https://careers.siteimprove.com/open-positions/position?id=3989497a-9a11-4ffa-8be2-27f96abd6976"
-   },
-   {
-    "location": "Copenhagen · Full Time",
-    "title": "Senior Engineering Manager, Search Insights",
-    "url": "https://careers.siteimprove.com/open-positions/position?id=af12acbf-5c25-4d45-aa06-83858e63a3e0"
-   },
-   {
-    "location": "Germany · Full Time",
-    "title": "Account Executive (DACH) - German Speaking",
-    "url": "https://careers.siteimprove.com/open-positions/position?id=0e1585af-dc06-4cc7-93a9-cae389ace737"
-   },
-   {
-    "location": "London · Full Time",
-    "title": "Account Executive (DACH) - German Speaking",
-    "url": "https://careers.siteimprove.com/open-positions/position?id=e68f5f0e-4c98-492a-ae8c-55d49fa1c057"
-   }
-  ],
-  "tried": "2026-12-29",
-  "unread_hashes": [
-   "21b1a36fcb52b8fcc6858da6beb22eab7a4ab4151594e04fa3eda49c5b16c1f1"
-  ],
+  "hash": "21b1a36fcb52b8fcc6858da6beb22eab7a4ab4151594e04fa3eda49c5b16c1f1",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-30",
   "url": "https://careers.siteimprove.com/",
-  "via": "drawn"
+  "via": "drawn",
+  "why": "a link is about jobs and leads somewhere else"
  },
  "sitetracker": {
   "asked": "2026-12-15",
@@ -9252,14 +9311,14 @@
   "hash": "bbbfcd3bd88b9ef8d29104f6decde034b352f7e34ef7fc72041a6fda2c22c505",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.sizeup.com/archived-pages/jobs/",
   "via": "drawn",
   "why": "a line of the page names a list or a control for one"
  },
  "skidata": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "ff51ee5f455affa6fa0635b8834defc5fb738ef933d122da9c91984a367ff9dd",
   "kind": "listings",
@@ -9360,53 +9419,53 @@
     "url": "https://www.skidata.com/jobs/career"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.skidata.com/jobs",
   "via": "drawn"
  },
  "skillsmart": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "0ebb1866c8c50d4b1a69f30e7d000556531893fadc5c0151ecc4aabd5b76087b",
+  "hash": "39c9424c4bb1a4fb0ca674bbf373365b99479ae103d96462fd7a048fa092477e",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://skillsmart.us/careers",
   "via": "drawn",
   "why": "a link is about jobs and leads somewhere else"
  },
  "skopenow": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "e968900bccd41651691606340af39e03ef0c4154b2d05a84e4c74b985bc501f9",
+  "hash": "eb05a0a6299f54a2e37d280eab1abf91b615c87e12002ace02201f5e71faea89",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.skopenow.com/careers",
   "via": "drawn"
  },
  "skyfireai": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 1,
   "hash": "c9619713c1675862fb373d9f27ddbe417b219da08747654102d000f4f7a23572",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.skyfireai.com/careers",
   "via": "drawn",
   "why": "more than half the roles are not on the page"
  },
  "smart-energy-water": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "6f706f957a719d5e55d6a33ac15d9dcd4ad20080b09d4834f4f8bbf4c323c0c7",
+  "hash": "7918bf9c2d81bf082956a38fdcef888553f81382186e87b94ed2d5d7454c2ed4",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.sew.ai/sew-career",
   "via": "drawn"
  },
@@ -9423,19 +9482,19 @@
   "why": "quoted"
  },
  "smartcover-systems": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "cdb7663227b864f44a2268f7b33c1b3cb5d2b00e35120dd4897e33226f648bc9",
+  "hash": "a56d0e1bf21824257231ec913e929806446fd755dfba10342625e924253b3ab5",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://smartcoversystems.com/join-our-team/",
   "via": "drawn"
  },
  "smartdocs": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "2b715c1370287e23d52b5ddbf073c949cee0459002ee5a21df237dcb7399bbe3",
   "kind": "listings",
@@ -9465,9 +9524,108 @@
   "url": "https://www.smartdocs.ai/about/careers",
   "via": "plain"
  },
+ "smartsheet": {
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
+  "dropped": 0,
+  "hash": "4a531fa356bf12d9e672f767b26fc0862ec21c7d7abfc6f6b54fe81b9e7e67e1",
+  "hop": "https://www.smartsheet.com/careers-list",
+  "hop_hash": "9d5a5210d343f694b96a8a2e1be489274de0759c29c145029797f11b01b65063",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Sales Internship - Go-To-Market Team",
+    "url": "https://www.smartsheet.com/careers/position/8486460/sales-internship-go-market-team"
+   },
+   {
+    "location": "Bellevue, WA, USA",
+    "title": "Revenue Operations Analytics Internship",
+    "url": "https://www.smartsheet.com/careers/position/8486422/revenue-operations-analytics-internship"
+   },
+   {
+    "location": "",
+    "title": "Product Designer Internship - UX Team",
+    "url": "https://www.smartsheet.com/careers/position/8477474/product-designer-internship-ux-team"
+   },
+   {
+    "location": "Bellevue, WA, USA",
+    "title": "Senior Software Engineer (Backend Development)",
+    "url": "https://www.smartsheet.com/careers/position/8474399/senior-software-engineer-backend-development"
+   },
+   {
+    "location": "",
+    "title": "Manager, Engineering - Front End",
+    "url": "https://www.smartsheet.com/careers/position/8474300/manager-engineering-front-end"
+   },
+   {
+    "location": "Bellevue, WA, USA",
+    "title": "Sr. Systems Engineer II (Remote Eligible)",
+    "url": "https://www.smartsheet.com/careers/position/8464704/sr.-systems-engineer-ii-remote-eligible"
+   },
+   {
+    "location": "Bellevue, WA, USA",
+    "title": "Communications Internship",
+    "url": "https://www.smartsheet.com/careers/position/8457744/communications-internship"
+   },
+   {
+    "location": "Bellevue, WA, USA",
+    "title": "Benefits and Leave Partner",
+    "url": "https://www.smartsheet.com/careers/position/8247701/benefits-and-leave-partner"
+   },
+   {
+    "location": "Bellevue, WA, USA",
+    "title": "VP, Total Rewards",
+    "url": "https://www.smartsheet.com/careers/position/8418055/vp-total-rewards"
+   },
+   {
+    "location": "",
+    "title": "Director, Revenue Enablement - Consultative Skills Enablement (Remote Eligible)",
+    "url": "https://www.smartsheet.com/careers/position/8400576/director-revenue-enablement-consultative-skills-enablement-remote-eligible"
+   },
+   {
+    "location": "",
+    "title": "Director, Revenue Enablement - Technical Skills Enablement (Remote Eligible)",
+    "url": "https://www.smartsheet.com/careers/position/8369070/director-revenue-enablement-technical-skills-enablement-remote-eligible"
+   },
+   {
+    "location": "Bellevue, WA, USA",
+    "title": "Director, Payroll",
+    "url": "https://www.smartsheet.com/careers/position/8357651/director-payroll"
+   },
+   {
+    "location": "",
+    "title": "People Business Partner - Product & Tech",
+    "url": "https://www.smartsheet.com/careers/position/8220352/people-business-partner-product-tech"
+   },
+   {
+    "location": "Bellevue, WA, USA",
+    "title": "Engineering Manager, Dashboards",
+    "url": "https://www.smartsheet.com/careers/position/8250268/engineering-manager-dashboards"
+   },
+   {
+    "location": "",
+    "title": "Enterprise Account Executive - State/Local Government (PNW)",
+    "url": "https://www.smartsheet.com/careers/position/8192452/enterprise-account-executive-statelocal-government-pnw"
+   },
+   {
+    "location": "Bellevue, WA, USA",
+    "title": "VP, User Experience and Design Innovation",
+    "url": "https://www.smartsheet.com/careers/position/8172203/vp-user-experience-and-design-innovation"
+   },
+   {
+    "location": "",
+    "title": "Principal Software Engineer - Observability & Telemetry Data",
+    "url": "https://www.smartsheet.com/careers/position/8172240/principal-software-engineer-observability-telemetry-data"
+   }
+  ],
+  "tried": "2026-12-30",
+  "url": "https://www.smartsheet.com/careers",
+  "via": "drawn"
+ },
  "softrax": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "6f7a455167e694dc35b23be8f561187a765efbd681b8cc02b7bf77f1453433f2",
   "kind": "listings",
@@ -9483,49 +9641,49 @@
   "via": "plain"
  },
  "software-solutions-inc": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 2,
-  "hash": "233f364b9b27358d1cc75eea9fc4ffc9a84402e7e75e786fec41f5aba5ffb3fc",
+  "hash": "06092faa718d76dda63bb600f07684746776e9d78a84a073f0497c6dba49b6b1",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.mysoftwaresolutions.com/careers",
   "via": "drawn",
   "why": "more than half the roles are not on the page"
  },
  "sol-by-sunna-design": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "01bb9d8934b599269905e32b0c62806f8388e8c79f586f380b43ef65088136f2",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.solarlighting.com/join-us",
   "via": "drawn",
   "why": "a link is about jobs and leads somewhere else"
  },
  "solusguard": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "d3c0884c9de0f77caff6bcc17743ffec4486ace1ab5300eca19012c7a0db779b",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.solusguard.com/company/careers",
   "via": "drawn",
   "why": "no sentence says nothing is open, and reading a page as empty without one is off (PAGE_READER_UNQUOTED=1 turns it on)"
  },
  "southern-folger-detention-equipment": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "2f6bb335af251c11c10a264fbb4be821bb790deb727cc0e1514d5ecf0cbbca4d",
+  "hash": "bce3977676bc541dbbc6ebfb3ede59128d19d9c64932ee5af04d9b4f6f681f8e",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.southernfolger.com/Careers",
   "via": "drawn"
  },
@@ -9542,25 +9700,25 @@
   "why": "quoted"
  },
  "speridian": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "b75d3cfac18225db07b97a39ee935221b04f143f6e7790c0526e0bd068400312",
+  "hash": "5993d7efc96301246613872fc19542bc7b4d088611191e9d08bc404633f2d672",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.speridian.com/careers/",
   "via": "drawn",
   "why": "no sentence says nothing is open, and reading a page as empty without one is off (PAGE_READER_UNQUOTED=1 turns it on)"
  },
  "spider-strategies": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "1ffc64aab3c874835ccf3a07714e96779a5badc471e56845edec1a46ca3d16df",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.spiderstrategies.com/careers",
   "via": "drawn",
   "why": "the page is longer than what was read (its text or its links were cut), and a list may follow the cut"
@@ -9572,13 +9730,13 @@
   "hash": "6f622d7d18f2e48a11648c3a71812d5437a2636ae698618d37642e1152c0142c",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.spond.com/careers",
   "via": "drawn"
  },
  "springshare": {
   "asked": "2026-12-17",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "711a282b3da0ac7a7ec6876005e473cc98ba98c0edc5f522daff028c51e36743",
   "kind": "listings",
@@ -9594,19 +9752,19 @@
   "via": "plain"
  },
  "stage-cares": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "85839d160f7dc646c28013f93f60acd89c1d6a69ca30d5fe0d513c9ee02def55",
+  "hash": "0557ca5d3151e5b205351cc848c66fd0df3b17384320638c52016a7226cdadd9",
   "kind": "not_a_careers_page",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://stagecares.com/about/careers",
   "via": "drawn"
  },
  "status-solutions": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "e8cf22248b3c96762f6af20a2ef01d5a4c07a1fb539e185ac7e464f7bcc16095",
   "kind": "listings",
@@ -9644,77 +9802,77 @@
   "hash": "1a9c47cd75c27526c69bf94eded0ae84d554790513a2287772d83f18e61bac18",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://stchealth.com/stccareers/",
   "via": "drawn"
  },
  "steelcloud": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "edc8328794aeb03e185b8d509fa90ac05c86faa7b4ef62a5ccb1727731d49bb5",
+  "hash": "f03d6e3b7e3dfb67fc5c0c57dd42995cbcf47b1944d17c5010b74d8a4da5b75d",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.steelcloud.com/careers/",
   "via": "drawn",
   "why": "a link leads to a document"
  },
  "stqry": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "11352ceeedb8481cee1d0cdc3c1de8641dcf41c8e9b5a4a79ac9d88183c3c02d",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://stqry.com/careers",
   "via": "drawn",
   "why": "no sentence says nothing is open, and reading a page as empty without one is off (PAGE_READER_UNQUOTED=1 turns it on)"
  },
  "strategic-mapping": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 2,
   "hash": "e0413f13fe3388fbbce0adbf25050dd98ba5e97473565631585f9d2c15f9dd17",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.mapstrat.com/careers.html",
   "via": "drawn",
   "why": "more than half the roles are not on the page"
  },
  "strategic-solutions-group": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "1148c6cab121f9d2e76279bbb8d6a62029babd60f7a67286f838414f243df969",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.ssg-llc.com/about/careers-ssg/",
   "via": "drawn",
   "why": "the page has a frame, which is where a board is embedded"
  },
  "streetlight-data": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "8a2dd00ec0e04996c29320a8ea9168a09e450d9d1748ef6e5ba44596cb1b3ac1",
+  "hash": "3680a2a3cc97a7b631a63098aab01cd4d5cdfb40a33a8ce865e69ff9473b2d12",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.streetlightdata.com/careers/",
   "via": "drawn"
  },
  "student-transportation-of-america": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "181b425f73baee97d9ce37f82339ce976057df8b970528c9906df3d5a5d355bf",
+  "hash": "7cab2541a639f063f94d2014cd01040417885f9a6e82dcee3eb0a787111759da",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://rideSTA.com/careers",
   "via": "drawn"
  },
@@ -9731,54 +9889,57 @@
   "why": "quoted"
  },
  "swarco": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "e4e5d4e2a56893560e4928dbef050c4d79c2505e142ffee72019f37dd3f1834f",
-  "kind": "unclear",
-  "roles": [],
-  "tried": "2026-12-16",
-  "url": "https://www.swarco.com/careers",
-  "via": "drawn"
- },
- "swissphone-llc": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
-  "dropped": 0,
-  "hash": "5731cf904088fe281b24cedc9fe19dc820659d6f0020aa03e3184c92272fc4e4",
-  "kind": "unclear",
-  "roles": [],
-  "tried": "2026-12-16",
-  "url": "https://www.swissphone.com/about-us/career",
-  "via": "drawn"
- },
- "synect": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
-  "dropped": 0,
-  "hash": "e68da75e73b48cd5207e7869c56cb0e5a25ba447669a7638b421e8889dd60d59",
+  "hash": "bea90685e271ec5d5ea680a43473265a11a3f47ca023f7eeab3525b29f61180c",
+  "hop": "https://www.swarco.com/careers-its",
+  "hop_hash": "eb27ae0db48a8c2283ccb1bc69e60d13e0fab238f255fc70e9730722f561507b",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
+  "url": "https://www.swarco.com/careers",
+  "via": "drawn",
+  "why": "its list, one link from the careers page, is split over several pages, and a list split over pages is held for a person, never published as its first page"
+ },
+ "swissphone-llc": {
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
+  "dropped": 0,
+  "hash": "5731cf904088fe281b24cedc9fe19dc820659d6f0020aa03e3184c92272fc4e4",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-30",
+  "url": "https://www.swissphone.com/about-us/career",
+  "via": "drawn",
+  "why": "a link is about jobs and leads somewhere else"
+ },
+ "synect": {
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
+  "dropped": 0,
+  "hash": "2b0a9c14a0bb9cf21eb223e6e66d1bcebabda5584cbced4a2fbbba7a60efb179",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-30",
   "url": "https://www.synectmedia.com/careers",
   "via": "drawn",
   "why": "the page has a frame, which is where a board is embedded"
  },
  "systems-definition-inc": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
-  "dropped": 3,
-  "hash": "d7392679527f715b1fc85ea41c4783115ac993d249851b5346aa41f96d23dc88",
-  "kind": "rejected",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
+  "dropped": 0,
+  "hash": "b7aa0197da502109f822e94b584ad4d510494cb17f59bb233fa596a8203576a3",
+  "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.systemsdefinition.com/careers",
-  "via": "drawn",
-  "why": "more than half the roles are not on the page"
+  "via": "drawn"
  },
  "tagmaster": {
   "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "4653900cff85f73f177fec6dd45648422e424b4ecf066b48727cabc887119233",
   "kind": "listings",
@@ -9830,22 +9991,22 @@
   "via": "drawn"
  },
  "tav-technologies": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "4701b5602bacfdc6057329388492c178d1e075c42a7a5f64649817c07886b472",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://tavtechnologies.aero/en-EN/about-us/pages/career",
   "via": "drawn",
-  "why": "the page has a frame, which is where a board is embedded"
+  "why": "a link is about jobs and leads somewhere else"
  },
  "tcp-software": {
-  "asked": "2026-12-25",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "47ed3b691bef972cd5a9917e6dae48075081e0318eba7de875af7883ba93d775",
+  "hash": "a4a212a426e9bd9271b966a7eef38aaa89f8916d549dd3e25a391e96daff1e2d",
   "kind": "listings",
   "roles": [
    {
@@ -9949,36 +10110,36 @@
     "url": "https://tcpsoftware.com/careers/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.tcpsoftware.com/careers",
   "via": "drawn"
  },
  "teamgenius": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "831582927829edbedbf5078fa5132fc88c22461254913f1b9dfa068472f61dbd",
+  "hash": "74bb39bfec1cc1476952c7b335b8e979d957129683ae335b654c3f944e4d841d",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://teamgenius.com/careers/",
   "via": "drawn",
   "why": "the page has lines that read as job titles"
  },
  "teamlinkt": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "9a5ca3d675ca67af9e0d0091e880393c6642eaad45bc5460db9a2f675534b3f9",
+  "hash": "04ca30bdb714e6780e1ec8a656c25845792246fb59089fe635ffb083fb04438f",
   "kind": "not_a_careers_page",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://teamlinkt.com/careers",
   "via": "drawn"
  },
  "tecore": {
   "asked": "2026-12-24",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "3546b55a5cff8ecab153561777b08e52f7df55eec02dd15b97c91888effdc8eb",
   "kind": "listings",
@@ -10019,13 +10180,13 @@
     "url": "https://tecore.com/job_listing/software-engineer/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://tecore.com/careers/",
   "via": "drawn"
  },
  "tele-town-hall": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "a3d3ba457456cf20a4b614b82f8d7b0a13d71a90993866c3e37493144da6b121",
   "kind": "listings",
@@ -10041,24 +10202,24 @@
     "url": "https://www.indeed.com/cmp/Tele--town-Hall,-LLC-3/jobs?jk=7b92008aea0cd594&start=0&clearPrefilter=1"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://teletownhall.com/careers",
   "via": "plain"
  },
  "telos-corporation": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "d1e77f218fff9751b1c943731674653cf4f48158dc940ded15517236dcc1ea36",
+  "hash": "d22b1e97d195f14e1b97c771fc6e5520c17dc508286e7bcb6b6b2ba8c2b0a566",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://telos.com/careers",
   "via": "drawn"
  },
  "tempest": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "44e2b3394549ef57709fcf12aa159f81b4b21a090ecf30d86290f829b717e2a5",
   "kind": "listings",
@@ -10069,36 +10230,36 @@
     "url": "https://www.tempest.im/careers/client-success-specialist-sports-tourism-index/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://www.tempest.im/company/careers",
   "via": "drawn"
  },
  "tenex-software-solutions": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "1de94f929f1a54905d22de4bca165f1ceab1d8f94e28ffc7833b424094ffa6a4",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.tenexsolutions.com/tenex-careers.html",
   "via": "drawn",
   "why": "the page has lines that read as job titles"
  },
  "terminalfour": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "d2fffe70bc0692b144fae1c4f7fe6881f10e3531b5db46211be6bea54286139d",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.terminalfour.com/careers/",
   "via": "drawn"
  },
  "terrago-technologies": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "5092b4c340e9ccafe79f7bca489e7be7e01284994aa32bf77735a5b657f49afd",
   "kind": "listings",
@@ -10114,34 +10275,34 @@
     "url": "https://terragotech.com/careers/"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://terragotech.com/careers",
   "via": "plain"
  },
  "the-library-corporation": {
-  "asked": "2026-12-29",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "526fefaa3b404a264f38324ae62ab4a0c2f73a2dd51d0e15ec105bf0471c6606",
+  "hash": "b087e5ec8badb0d45aaafa1321c7996df7f9ac4b04d60f2f2c98e4f7164b929e",
   "kind": "listings",
   "roles": [
    {
     "location": "Remote",
-    "title": "Marketing Specialist",
-    "url": "https://tlcdelivers.com/job/marketing-specialist/"
-   },
-   {
-    "location": "Remote",
     "title": "Support Technician, K-12 School Support Specialist",
-    "url": "https://tlcdelivers.com/job/support-technician-k-12-school-support-specialist-remote/"
+    "url": "https://tlcdelivers.com/job/support-technician-k-12-school-support-specialist/"
    },
    {
     "location": "Remote",
     "title": "Support Technician",
-    "url": "https://tlcdelivers.com/job/support-technician-remote/"
+    "url": "https://tlcdelivers.com/job/support-technician/"
+   },
+   {
+    "location": "Remote",
+    "title": "Marketing Specialist",
+    "url": "https://tlcdelivers.com/job/marketing-specialist/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "url": "https://tlcdelivers.com/career-opportunities/",
   "via": "drawn"
  },
@@ -10157,31 +10318,31 @@
   "via": "drawn"
  },
  "the-mortgage-office": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "5951d99ac24f4595b18ee52a1917b8386f7033f41027810702c655be253f47c1",
+  "hash": "e6161c196de19dce73fe2d9749f4675d23802cbb5d20b2a54e5b6ba03c1629d9",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.themortgageoffice.com/about/careers/",
   "via": "drawn"
  },
  "the-routing-company": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "fde305b17a9974e837c2afec145f69940b217b3386d409f1bf545bf065ec9bff",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://theroutingcompany.com/careers",
   "via": "drawn",
   "why": "the page has a frame, which is where a board is embedded"
  },
  "the-sidwell-company": {
   "asked": "2026-12-17",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "44e979bd125a863b467c85ca4c958c913ab5762cb0c5b51498cd4c25cdd33de4",
   "kind": "listings",
@@ -10202,20 +10363,20 @@
   "via": "plain"
  },
  "thomas-built-buses": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "7824947077eab947a0b418004f65b34047e95cdc9e7d554fae6a361e4b58d598",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://thomasbuiltbuses.com/about-us/careers",
   "via": "drawn",
-  "why": "the page has a frame, which is where a board is embedded"
+  "why": "a job board is linked on the page"
  },
  "threatlocker": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-28",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "621673fd079d9c17bfb9468d58ef763c557612bba752356dd67441ca0848d170",
   "kind": "listings",
@@ -10391,13 +10552,13 @@
     "url": "https://www.threatlocker.com/company/careers.html"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.threatlocker.com/company/careers",
   "via": "plain"
  },
  "tip411": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "7f460f938eeb04b755268b73d130cbdc4150d8fcd94674d934b28352415d66f6",
   "kind": "listings",
@@ -10408,18 +10569,18 @@
     "url": "https://home.tip411.com/tip411jobs"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://home.tip411.com/tip411jobs",
   "via": "plain"
  },
  "tolemi": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "7bc9bba69bdeb050d678c94d199cc9a38c5ae3834fb834fa8fd4a83ebf4c5a8d",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.tolemi.com/careers",
   "via": "drawn"
  },
@@ -10430,18 +10591,111 @@
   "hash": "bb344c289fc33390f3ba88fb7a59bc5ff9386328d67225a924d81c1015f51d3d",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.tomra.com/careers",
   "via": "drawn"
  },
  "tomtom-international": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "f9dc59a2220e5374f7b3d7322b12651e44fdd5721f298f0486467c2c23411b0a",
-  "kind": "unclear",
-  "roles": [],
-  "tried": "2026-12-16",
+  "hash": "bcb13776487011d25ecd389c0d4acce2b5f5dff365c9c16396e8526a9c3314ef",
+  "hop": "https://www.tomtom.com/careers/joboverview",
+  "hop_hash": "9b8612c07b95095015e01d0c2c74d8c766da5e426521f76d1664045e14d08175",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "AI Software Engineer",
+    "url": "https://www.tomtom.com/careers/jobdetails/2063a25b-51e1-424f-b2fa-455654c28151/ai-software-engineer/"
+   },
+   {
+    "location": "Madrid, Spain",
+    "title": "Cybersecurity Compliance Officer",
+    "url": "https://www.tomtom.com/careers/jobdetails/71bdd9b7-6856-4c1a-81a8-c8926ee87d1c/cybersecurity-compliance-officer/"
+   },
+   {
+    "location": "",
+    "title": "Corporate Accounting Manager",
+    "url": "https://www.tomtom.com/careers/jobdetails/d03c8354-a479-4f27-8311-cd4d77c1451a/corporate-accounting-manager/"
+   },
+   {
+    "location": "Madrid, Spain",
+    "title": "Senior Data Scientist",
+    "url": "https://www.tomtom.com/careers/jobdetails/b210eab0-bb70-4a4c-a4a3-1d3f32367bf9/senior-data-scientist/"
+   },
+   {
+    "location": "",
+    "title": "Senior AI Full Stack Engineer",
+    "url": "https://www.tomtom.com/careers/jobdetails/f68df92f-6cbb-4ffb-9a3f-1ce22156c389/senior-ai-full-stack-engineer/"
+   },
+   {
+    "location": "Madrid, Spain",
+    "title": "Expert Applied Scientist (Tech Lead)",
+    "url": "https://www.tomtom.com/careers/jobdetails/e2a79aac-467f-4fe0-b754-d8de6c660d35/expert-applied-scientist-tech-lead/"
+   },
+   {
+    "location": "Amsterdam, The Netherlands",
+    "title": "Senior Applied Scientist",
+    "url": "https://www.tomtom.com/careers/jobdetails/88c1b807-1b6d-439e-9700-4d7a8711927a/senior-applied-scientist/"
+   },
+   {
+    "location": "Amsterdam, The Netherlands",
+    "title": "Senior AI Engineer",
+    "url": "https://www.tomtom.com/careers/jobdetails/56f54a8f-ae0a-4c6f-9419-2f791d0874c7/senior-ai-engineer/"
+   },
+   {
+    "location": "Amsterdam, The Netherlands",
+    "title": "Machine Learning Applied Scientist - ADAS Online",
+    "url": "https://www.tomtom.com/careers/jobdetails/5904e41d-797d-482f-81a8-f4c09a86851f/machine-learning-applied-scientist-adas-online/"
+   },
+   {
+    "location": "",
+    "title": "Senior Applied Scientist / Machine Learning Engineer",
+    "url": "https://www.tomtom.com/careers/jobdetails/f41b80ee-984f-4e71-9cb7-869900e34249/senior-applied-scientist-machine-learning-engineer/"
+   },
+   {
+    "location": "Madrid, Spain",
+    "title": "AI Engineer",
+    "url": "https://www.tomtom.com/careers/jobdetails/c915eb8b-6cc3-4093-8294-bb3f9c79f3bf/ai-engineer/"
+   },
+   {
+    "location": "Madrid, Spain",
+    "title": "Applied Scientist",
+    "url": "https://www.tomtom.com/careers/jobdetails/09398201-bbc6-4f92-8951-3d7622aa0762/applied-scientist/"
+   },
+   {
+    "location": "Shanghai, China",
+    "title": "Solution Architect",
+    "url": "https://www.tomtom.com/careers/jobdetails/b138dcab-b46d-4d57-b8b6-ec114b465d61/solution-architect/"
+   },
+   {
+    "location": "",
+    "title": "Data Scientist - II ( 3- 5 Yrs, Databricks, Pyspark, Statistical Analysis, ML, DL)",
+    "url": "https://www.tomtom.com/careers/jobdetails/8aa05b97-8887-4a07-a480-fe1f86c76479/data-scientist-ii-3-5-yrs-databricks-pyspark-statistical-analysis-ml-dl/"
+   },
+   {
+    "location": "",
+    "title": "Senior Applied Scientist - Graph Optimization & Trace Alignment",
+    "url": "https://www.tomtom.com/careers/jobdetails/669fa744-174e-4682-81b3-fa85322cafc5/senior-applied-scientist-graph-optimization-trace-alignment/"
+   },
+   {
+    "location": "Madrid, Spain",
+    "title": "Tech Lead Applied Scientist",
+    "url": "https://www.tomtom.com/careers/jobdetails/7c4b504e-7600-4473-adcb-4278aebb41d0/tech-lead-applied-scientist/"
+   },
+   {
+    "location": "Tokyo, Japan",
+    "title": "Customer Success Manager",
+    "url": "https://www.tomtom.com/careers/jobdetails/677cc96e-6772-4b73-9140-08fbb7412bad/customer-success-manager/"
+   },
+   {
+    "location": "Shanghai, China",
+    "title": "Senior Account Manager",
+    "url": "https://www.tomtom.com/careers/jobdetails/8fce221d-0686-4511-92df-3eee6b9731b9/senior-account-manager/"
+   }
+  ],
+  "tried": "2026-12-30",
   "url": "https://www.tomtom.com/careers/",
   "via": "drawn"
  },
@@ -10452,20 +10706,20 @@
   "url": "https://tootris.com/careers"
  },
  "topodot": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "af5c2382408cf5522f314d73d1e7d011e634955405a6c2d0c54b7fcde4860e8b",
+  "hash": "007d563a47b6fbaad33487fc5fb0138a47f658711e5b038f631ce4c298738ab1",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.topodot.com/community/careers",
   "via": "drawn",
-  "why": "a link is about jobs and leads somewhere else"
+  "why": "the page has lines that read as job titles"
  },
  "torsh": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "af2cfbe9423c3fa2f50cb164b1800bbf1073d42b3fe57c3acdb22181e4245c0f",
   "kind": "listings",
@@ -10481,60 +10735,60 @@
     "url": "https://www.torsh.co/jobs/"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.torsh.co/jobs/",
   "via": "plain"
  },
  "trackvia": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "33f01219a54fc43f6cbc5027074f114249a586ccc278739c008b614d007751c1",
+  "hash": "8e5de85829e6bcdb27209f7d9eb413c56355c380b7a602752481f326d37d4fe4",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://trackvia.com/careers",
   "via": "drawn",
   "why": "a link is about jobs and leads somewhere else"
  },
  "tracwire-inc": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "69c6acd7f1f0bf971b1a8e9b4325e6498f6ac7dd6e7cdec372366f9551badd57",
+  "hash": "cd143d3728a0fdcf3471a050fec785ad971bdd46e988429e10bacd324423097d",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.tracwire.com/about/careers",
   "via": "drawn",
   "why": "a link is about jobs and leads somewhere else"
  },
  "transcend": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "29a461392cf1e05c18a712f863c29f2349628afff50075474731e8c625bcb70f",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.transcendinfra.com/careers/",
   "via": "drawn",
   "why": "a link leads to a document"
  },
  "transcore": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "ed7c7e89aac885a14437ff1cb933459fd9f92aa6c51c437d22cf86f9a1f42fc3",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.transcore.com/careers",
   "via": "drawn"
  },
  "transfinder": {
   "asked": "2026-12-18",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "e11805e3f73a75ed62910a593072f6341af3791093abcfb2c6089f3f7a033ead",
   "kind": "listings",
@@ -10570,8 +10824,8 @@
   "via": "plain"
  },
  "transify": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "4b32fa38f777241a12e77be8435f535871e099fb40f9c5e8a81896cdc33150e9",
   "kind": "listings",
@@ -10587,7 +10841,7 @@
     "url": "https://www.transify.com/careers/software-developer"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.transify.com/careers",
   "via": "plain"
  },
@@ -10604,67 +10858,67 @@
   "why": "a link is about jobs and leads somewhere else"
  },
  "transloc": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "296f2189ed6e1ac1c766cca1b1babe03544a65853bc5d366afa2c14d17b74c88",
+  "hash": "345b905f98e3947889a74e942a4744d0622eaad19cc2b78f5838a94f5a8befb0",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://transloc.com/careers",
   "via": "drawn"
  },
  "traumasoft": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 3,
-  "hash": "b729cb3e3e34b031dc18f8ddabce44e83c76d9b081c3ff9ec5f5e0a74f8e0be2",
+  "hash": "be29a833510ffddfaefdb671d54b56564c3e16c0109410a87ec882cd0f4ae62e",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://traumasoft.com/careers/",
   "via": "drawn",
   "why": "more than half the roles are not on the page"
  },
  "trihedral-engineering": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 5,
   "hash": "284b3c342eb57dac288e096617eaff10202d8d711f0b5b6952c8c116fc66551c",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.vtscada.com/careers/",
   "via": "drawn",
   "why": "more than half the roles are not on the page"
  },
  "trinnex": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "b31635f4e57daca3d9e6550d36d4f29c5250c2c5e58e903fbb3dcf724d083114",
+  "hash": "4934aa50dc4f60b78c501324fb4db75cc84952aab8354b4f18ae316a67d4692e",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.trinnex.io/careers",
   "via": "drawn"
  },
  "tripspark-technologies": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "4d4452c7ceb602107b2a33b219cacde194247fe57d987be11ef9b56dfe3a0aef",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.tripspark.com/careers",
   "via": "drawn"
  },
  "trueroll": {
-  "asked": "2026-12-22",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "d83cbe61c144692a9bdc16212ee7951d3805f63857320651f77efa5dd0bc41b6",
+  "hash": "e5cab358010193b38074db763248373b9c730ce2415f24517da8056e5f97921c",
   "kind": "listings",
   "roles": [
    {
@@ -10674,7 +10928,7 @@
    },
    {
     "location": "",
-    "title": "Quality Assurance Enginner",
+    "title": "Quality Assurance Engineer",
     "url": "https://www.trueroll.io/_files/ugd/3c8862_e36a2d1fe81845cfb12dac3359c71102.pdf"
    },
    {
@@ -10683,24 +10937,24 @@
     "url": "https://www.trueroll.io/_files/ugd/3c8862_a56713bea3ef4a4987de6ce57abaf1e9.pdf"
    }
   ],
-  "tried": "2026-12-22",
+  "tried": "2026-12-30",
   "url": "https://www.trueroll.io/careers",
   "via": "plain"
  },
  "tuapath": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "b52bb51ed6f1bc186d2e8b02c95032a13eccbeadd2e7d1ac66a898746fb8941a",
   "kind": "not_a_careers_page",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.tuapath.com/college-career-centers/",
   "via": "drawn"
  },
  "tvilight": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "b3b8ce580cfc0e9fb8265518fbe906d10f86926f8e373249d09b429bee73044e",
   "kind": "listings",
@@ -10746,13 +11000,13 @@
     "url": "https://tvilight.com/wp-content/uploads/2024/08/Job-Opening_Sales-Engineer.pdf"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://tvilight.com/career/",
   "via": "plain"
  },
  "tybera-development-group": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "761b93ff86c41003376cf208666e2d96df2f6efda5a7646c749b80c54a42db1d",
   "kind": "listings",
@@ -10768,7 +11022,7 @@
     "url": "https://www.tybera.com/careers/"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.tybera.com/careers/",
   "via": "plain"
  },
@@ -10784,24 +11038,24 @@
   "via": "drawn"
  },
  "unisyn-voting-solutions": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "0d8769a44467be85f9cd483712f9de62cc4de69c15a21ef3526eb22a3faff88e",
   "kind": "not_a_careers_page",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.unisynvoting.com/company/careers",
   "via": "drawn"
  },
  "univerus": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "94e0b69aa299f2ce31efe6d07d04c7a314bf8ea2f43ca4bb67e53aba4b5d3153",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.univerus.com/careers",
   "via": "drawn"
  },
@@ -10817,25 +11071,25 @@
   "via": "drawn"
  },
  "utilimarc": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "cf1757cf1030ccd519f5cccd4f3eb395d5756ee02f20a53e8ef4388e7f684bd7",
+  "hash": "f1403731dde2d9439a1c69a711f12aa670f6c81fb541d4734a6cd8abfd070aae",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.utilimarc.com/careers",
   "via": "drawn",
   "why": "the page has lines that read as job titles"
  },
  "utilismart-corporation": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "042fe75f8b0ebbaccb90f885f4761b8e2861af20d4ad8594f980caaa91a441b9",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.utilismartcorp.com/careers/",
   "via": "drawn",
   "why": "a line of the page names a list or a control for one"
@@ -10864,7 +11118,7 @@
     "url": "https://vantiq.com/job/director-content-ai-led-marketing/"
    }
   ],
-  "tried": "2026-12-29",
+  "tried": "2026-12-30",
   "unread_hashes": [
    "61d57f590832ce2cb0002d49e80eb38fa934fc410eecd165bba826cdde76dde3"
   ],
@@ -10872,59 +11126,59 @@
   "via": "drawn"
  },
  "vapar": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "ad15c8ffbcfbbea1b50a513669e9fdf96524c59c27b31b0f4e2fd91b1c0e3edc",
+  "hash": "bea3d5a87341a5549b49ce537737c4f09834e1f30591d6525585f3b9d84d9a04",
   "kind": "not_a_careers_page",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://vapar.co/careers",
   "via": "drawn"
  },
  "vault-technologies-inc": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "fc74dddc5f223eecb5b4f5f56d91d98e757e0c0a255de63c2421fa974b2a476a",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.vaulttechinc.com/about-us/careers",
   "via": "drawn"
  },
  "vector-airport-systems": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
-  "dropped": 1,
-  "hash": "ca6600737f04a75f7678dcf337ea7e0aaffa529690d11c685c1fdf0da585d409",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
+  "dropped": 0,
+  "hash": "c45dfe8888d59260593270e3db8d1a2d9575e20df42617088cfc19d6e87b2ed4",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.vector-us.com/careers",
   "via": "drawn",
-  "why": "more than half the roles are not on the page"
+  "why": "the page has lines that read as job titles"
  },
  "vendnovation": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 2,
   "hash": "18b0d5bf67696fb2a167fb844d4e4234b79fa019516e62bdbea98dfdf5bb728a",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://vendnovation.com/jobs/",
   "via": "drawn",
   "why": "more than half the roles are not on the page"
  },
  "veoci": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "9b35e0f25725475fbfd6762cb230cf3f23cf8f79e81b7ac533c0e09ae345da15",
+  "hash": "8e1fdffa658f8091d5f4ae3f3b496bac3b6abb32f7d439a5fbffe539a2c38d36",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.veoci.com/careers",
   "via": "drawn"
  },
@@ -10935,13 +11189,13 @@
   "hash": "2468ae7dc0750f36d4d57aaa5955e536f8096a6a63d83fb4c1ab684e29b0d671",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.verizonconnect.com/company/careers",
   "via": "drawn"
  },
  "vexcel-imaging": {
   "asked": "2026-12-17",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "168c3cbe3a4c474a1ae87f34013eb886c920548702f0d3b859bb13766564e9c0",
   "kind": "listings",
@@ -10963,7 +11217,7 @@
   "hash": "2943ef7c914232a2e2fc7ab7f08b5414cd62d2239b934d049fbbc7918eed8d9b",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.visionairelighting.com/careers",
   "via": "drawn",
   "why": "a link leads to a document"
@@ -10975,7 +11229,7 @@
   "hash": "55a3cc15ae3082e16aa1bb69c9ace4f52ce4b787bf6715867910ecf972b6cf40",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.visualcounter.com/about/careers/",
   "via": "drawn",
   "why": "no sentence says nothing is open, and reading a page as empty without one is off (PAGE_READER_UNQUOTED=1 turns it on)"
@@ -10987,7 +11241,7 @@
   "hash": "6e97ef7ff0c04e16a47386ff2029d2ce0036fd2b6403bb4c5d58e8e388be1160",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://get.vitalsource.com/about-us/careers",
   "via": "drawn"
  },
@@ -10998,14 +11252,14 @@
   "hash": "cc26c571fcfaf606cf4f939f4455c60c5041749b4e2c77b86e3ef7c52a756262",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.vitronic.com/en-us/corporation/career",
   "via": "drawn",
   "why": "the page has a frame, which is where a board is embedded"
  },
  "vocal-technologies-inc": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "0061c328c317020c75f6609f825d4d78614fb34197e336d0df850e6876d4a3e9",
   "kind": "listings",
@@ -11046,13 +11300,13 @@
     "url": "https://vocal.com/about-us/careers/"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://vocal.com/about-us/careers/",
   "via": "plain"
  },
  "volgistics": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "30ca89e383c7d8e537fb39beb007e4b8fc39551cacab4631afa395512ed77aae",
   "kind": "listings",
@@ -11063,7 +11317,7 @@
     "url": "https://www.volgistics.com/jobs/"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.volgistics.com/jobs/",
   "via": "plain"
  },
@@ -11074,13 +11328,13 @@
   "hash": "bdb5e6b744d677781bedef7c793e5a108b5cb44214d0cdbd4230c48b87f40b32",
   "kind": "not_a_careers_page",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.voyatek.com/our-culture/",
   "via": "drawn"
  },
  "vulcan-technologies": {
   "asked": "2026-12-22",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "75f355bf7bb6f65d61249db260df7623490726119ff50aa59dfec838438abc4f",
   "kind": "listings",
@@ -11201,8 +11455,8 @@
   "via": "plain"
  },
  "wastehero": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "7fd77d84071267cf97cb9438579f270d9084344960586ce23a9635c0c164d706",
   "kind": "listings",
@@ -11233,13 +11487,13 @@
     "url": "https://www.linkedin.com/jobs/view/4436065924/"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://wastehero.io/company/jobs",
   "via": "plain"
  },
  "waterly-inc": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "fe827a9925701e6736b728f78966ebc8e77c219e2801d00575bdc6f169d977c6",
   "kind": "listings",
@@ -11250,7 +11504,7 @@
     "url": "https://www.waterly.com/s/Waterly-Sales_Manager.pdf"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.waterly.com/careers",
   "via": "plain"
  },
@@ -11261,7 +11515,7 @@
   "hash": "3c3d59eaf78f12d44afdd922d6aa8fb4820755e713a5db135bc09bf7904ba841",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.waymapnav.com/careers",
   "via": "drawn",
   "why": "a link is about jobs and leads somewhere else"
@@ -11273,7 +11527,7 @@
   "hash": "d4ec6a63f2251c3da747750fa329366b973aae37ff57ddfd44243e69aea64e9b",
   "kind": "not_a_careers_page",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.weathermatic.com/careers",
   "via": "drawn"
  },
@@ -11284,7 +11538,7 @@
   "hash": "663c0d7a0ec8c13bc86f2691fc1b138ce1c070635a4082a9ab1c460c45acb7a9",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://westnetpublicsafety.com/about-us-careers",
   "via": "drawn",
   "why": "the page has lines that read as job titles"
@@ -11296,7 +11550,7 @@
   "hash": "b155593198de118ed89d4b5aa0a220d57cd7d8f516c85d543dc15d53d6c4dd01",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://careers.wexinc.com/us/en",
   "via": "drawn"
  },
@@ -11307,7 +11561,7 @@
   "hash": "909d60a55482397b2a389e55128a915f1b480eb46f138f78927040188a8d7181",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://whooster.com/careers",
   "via": "drawn",
   "why": "the page says in words that nothing is open, and not in a sentence quoted whole"
@@ -11319,7 +11573,7 @@
   "hash": "4c3f7277462f7c693f143febe21a3ed7618298c7e0554b15fa9718005e7458a2",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://bewith.io/careers",
   "via": "drawn"
  },
@@ -11330,7 +11584,7 @@
   "hash": "ffa2f84eff1caea8107783dc932e151b2f74455197deb1960e656676af4d9453",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://writesea.com/careers",
   "via": "drawn"
  },
@@ -11341,7 +11595,7 @@
   "hash": "cbeb8335aa0ea79aefb652469ea56d218cc4fe47ee419b93cfb2844f750a1673",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.xakiatech.com/about/careers",
   "via": "drawn",
   "why": "no sentence says nothing is open, and reading a page as empty without one is off (PAGE_READER_UNQUOTED=1 turns it on)"
@@ -11353,7 +11607,7 @@
   "hash": "b5162fcdf89c927cfab29c6550177277c9e1ddee2d5af9d17487ed963964a3b1",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.xovis.com/careers",
   "via": "drawn"
  },
@@ -11364,7 +11618,7 @@
   "hash": "8bd2321c1eaaadbabf1223974fdff4df046c216ab115947bf36a54b18700b7d8",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://xpressbillpay.com/jobs",
   "via": "drawn"
  },
@@ -11375,14 +11629,14 @@
   "hash": "dda7ed2170d807f12aefa50db54508df793b536c4a3638a9bc6fd95ac2ee4da4",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://xsightsys.com/careers/",
   "via": "drawn",
   "why": "a job board is linked on the page"
  },
  "zactax": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "4d52fdc3b0e75ad43bcbf307391fbe0e33d4eeec8a5d3cf717ed95723b796835",
   "kind": "listings",
@@ -11393,20 +11647,36 @@
     "url": "https://zactax.com/careers/senior-software-engineer"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://zactax.com/careers",
   "via": "plain"
  },
  "zagaran-software": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-16",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
-  "hash": "6f9071d7ad92b0e57f90ea74d9ab6edc4d0be814eeb87c54b28136cadb8a54e2",
-  "kind": "unclear",
-  "roles": [],
-  "tried": "2026-12-16",
+  "hash": "39d09bc6094756047d190fd4b1c14c73b65829572d41ac82c5cf247ac6906353",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Founding Business Development Representative (BDR)",
+    "url": "https://zagaran.com/join-us/application/6731bae0-ff2f-4f11-828e-65aed23561fc/"
+   },
+   {
+    "location": "",
+    "title": "Full-Time Software Engineer",
+    "url": "https://zagaran.com/join-us/application/d6ce7707-ce26-4312-91bd-bfba2cdd9dbf/"
+   },
+   {
+    "location": "",
+    "title": "Software Engineering Intern",
+    "url": "https://zagaran.com/join-us/application/057d3361-5009-4ab9-b413-36edbe8da373/"
+   }
+  ],
+  "tried": "2026-12-30",
   "url": "https://zagaran.com/join-us/",
-  "via": "drawn"
+  "via": "plain"
  },
  "zartico": {
   "asked": "2026-12-16",
@@ -11415,14 +11685,14 @@
   "hash": "beef3e8f502e2486555d9ab19085785ea04ab7bf0667f9405666f20ebda84aa1",
   "kind": "rejected",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://zartico.com/careers",
   "via": "drawn",
   "why": "the page is longer than what was read (its text or its links were cut), and a list may follow the cut"
  },
  "zed-digital": {
-  "asked": "2026-12-16",
-  "checked": "2026-12-29",
+  "asked": "2026-12-30",
+  "checked": "2026-12-30",
   "dropped": 0,
   "hash": "62914b7826b205d5f2101ca9e1251f2830e8f0f01f95b736c099efbb1c4c807c",
   "kind": "listings",
@@ -11448,7 +11718,7 @@
     "url": "https://zed.digital/sales-business-development-associate/"
    }
   ],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://zed.digital/careers/",
   "via": "plain"
  },
@@ -11459,7 +11729,7 @@
   "hash": "9073aadfcc099972d234a02a87c411fb27a12eed9a332ad8a6ed28bf3b94c657",
   "kind": "not_a_careers_page",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.zeptive.com/about/careers",
   "via": "drawn"
  },
@@ -11470,7 +11740,7 @@
   "hash": "74125eb0e90cba35fb0f31bdeff7f0c4d4d3ba700bfd52ac99366c23453d9550",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.ridezum.com/company/careers/",
   "via": "drawn"
  },
@@ -11481,7 +11751,7 @@
   "hash": "6d802c7203768f8de04df2f4934b82252978b7c045c844bdfa60e9e7ee84e145",
   "kind": "unclear",
   "roles": [],
-  "tried": "2026-12-16",
+  "tried": "2026-12-30",
   "url": "https://www.zycus.com:443/company/careers",
   "via": "drawn"
  }

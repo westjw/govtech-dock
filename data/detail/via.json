@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "Why We're Long on Transit",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridewithvia.com/resources/why-were-long-on-transit"
@@ -26,6 +27,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "2026: A year of moving transit forward.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridewithvia.com/resources/2026-a-year-of-moving-transit-forward"
@@ -36,6 +38,7 @@
    "date_source": "time",
    "first_seen": "2026-12-10",
    "headline": "Rethinking public transit in a changing Rochester",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridewithvia.com/resources/rethinking-public-transit-in-a-changing-rochester"
@@ -46,6 +49,7 @@
    "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Taking Control of AWS NAT Gateway Costs Through Better Traffic Visibility",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridewithvia.com/resources/taking-control-of-aws-nat-gateway-costs-through-better-traffic-visibility?hsLang=en"
@@ -103,6 +107,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "How New Braunfels built microtransit from scratch and hit 80,000 rides in year one.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridewithvia.com/resources/how-new-braunfels-built-microtransit-from-scratch-and-hit-80000-rides-in-year-one"

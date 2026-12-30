@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "The 2027 Cybercrime Report: Nearly 1 in 5 Organizations Saw Attacks on Their AI Infrastructure",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/cybercrime-trends-2027"
+  },
+  {
    "date": "2026-12-28",
    "date_printed": true,
    "date_source": "json-ld",
@@ -109,15 +120,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/aurora-ransomware"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "Hostile Harbor Phishing Kit: Scripted Account Takeover | Huntress",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
   }
  ],
  "profile": {

@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Web Filtering and Device Geolocation for K-12 Schools",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.senturo.com/blog/web-filtering-device-geolocation-schools"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "near-h1",
    "first_seen": "2026-12-22",
    "headline": "How to Track School Devices Across Google Admin, Intune, and Jamf",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/how-to-track-school-devices-across-google-admin-intune-and-jamf"
@@ -14,6 +25,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "Device Tracking vs. MDM for Schools: What Is the Difference?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/device-tracking-vs-mdm-for-schools"
@@ -23,6 +35,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "How to Choose Device Tracking Software for K-12 Schools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/k12-device-tracking-software-guide"
@@ -32,6 +45,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-03",
    "headline": "How Screenshots Help Schools Recover Lost or Stolen Devices",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/how-screenshots-help-recover-lost-school-devices"
@@ -41,6 +55,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-01",
    "headline": "How to Create Audit-Ready Device Reports for K-12 Schools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/school-device-audit-reports"
@@ -50,6 +65,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-11-24",
    "headline": "How to Track Location History on iPhone, iPad, and MacBook",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/how-to-track-location-history-on-iphone-ipad-macbook"
@@ -59,6 +75,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-11-17",
    "headline": "iOS, iPadOS, and macOS Geolocation Tracking for Schools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/ios-geolocation-tracking-for-schools"
@@ -68,6 +85,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-11-10",
    "headline": "Shared Device Cart Management: How K-12 Districts Track Missing Devices",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/shared-device-cart-management"
@@ -77,6 +95,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-11-05",
    "headline": "How to Run a Device Inventory Audit Across a School District",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/device-inventory-audit-school-district"
@@ -86,6 +105,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-10-27",
    "headline": "How to Detect School Devices on Unapproved Networks",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/detect-school-devices-on-unapproved-networks"
@@ -95,18 +115,10 @@
    "date_source": "near-h1",
    "first_seen": "2026-10-22",
    "headline": "How to Remotely Wipe a Lost School Laptop Without Ending the Recovery",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/blog-how-to-remotely-wipe-a-lost-school-laptop"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-27",
-   "headline": "10 Ways Schools Use Automated Security Policies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.senturo.com/blog/blog-automated-security-policies-school-devices"
   }
  ],
  "profile": {

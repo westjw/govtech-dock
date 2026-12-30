@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-20",
    "headline": "How to reach the silent majority. Lessons from Liverpool City Council",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orlo.tech/blog/how-to-reach-the-silent-majority-8-lessons-from-liverpool-city-council/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "AI in public sector comms: your questions answered",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orlo.tech/blog/ai-in-public-sector-comms-your-questions-answered/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "12 Councils into Two: How Surrey Comms is Navigating Local Government Reorganisation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orlo.tech/blog/12-councils-into-two-how-surrey-comms-is-navigating-local-government-reorganisation/"

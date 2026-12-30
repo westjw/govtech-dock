@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-11-27",
+   "date_printed": true,
+   "date_source": "time",
+   "first_seen": "2026-12-29",
+   "headline": "Full-Text Access Labels: Open Access and Provided by Your Library",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://help.keenious.com/en/articles/930529-full-text-access-labels-open-access-and-provided-by-your-library"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "time",
    "first_seen": "2026-10-05",
@@ -47,15 +58,18 @@
    "date_source": "time",
    "first_seen": "2026-09-11",
    "headline": "Keenious and Systematic Reviews",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://help.keenious.com/en/articles/273126-keenious-and-systematic-reviews"
   },
   {
    "date": "2026-10-12",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-09",
    "headline": "The Search Map: A Visual View of Your Results",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://help.keenious.com/en/articles/755412-the-search-map-a-visual-view-of-your-results"
@@ -108,17 +122,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://help.keenious.com/en/articles/175069-how-do-i-create-a-keenious-account"
-  },
-  {
-   "date": "2025-08-31",
-   "date_printed": true,
-   "date_source": "time",
-   "first_seen": "2026-09-09",
-   "headline": "How do I use bookmarks on Keenious?\ud83d\udcd1",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://help.keenious.com/en/articles/178972-how-do-i-use-bookmarks-on-keenious"
   }
  ],
  "profile": {

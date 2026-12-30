@@ -1,6 +1,39 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "WI.Plat Receives Prime Minister\u2019s Commendation for AI Leak Detection in Indonesia",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wiplat.com/blog/ai-leak-detection-indonesia-prime-minister-commendation/"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "WI.Plat and KOMIPO Sign Agreement on AI Leak Detection at Boryeong",
+   "headline_source": "article",
+   "kind": "contract",
+   "kind_rule": "Sign Agreement",
+   "url": "https://wiplat.com/blog/komipo-boryeong-ai-leak-detection-mou/"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "[Indonesia/Palembang] Performance-Based NRW Reduction in Makrayu and Suro",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wiplat.com/blog/palembang-nrw-reduction-indonesia/"
+  },
+  {
    "date": "2026-09-23",
    "date_printed": true,
    "date_source": "json-ld",
@@ -97,33 +130,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://wiplat.com/blog/from-pilot-to-community-p-link-thailand-smart-water-management-project-transitions-to-local-ownership/"
-  },
-  {
-   "date": "2025-07-31",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "WI.Plat Signs Performance-Based NRW Reduction Agreement with Palembang PDAM in Indonesia",
-   "kind": "contract",
-   "kind_rule": "Signs Performance-Based NRW Reduction Agreement",
-   "url": "https://wiplat.com/blog/wi-plat-signs-performance-based-nrw-reduction-agreement-with-palembang-pdam-in-indonesia/"
-  },
-  {
-   "date": "2025-07-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "WI.Plat Strengthens Foundation for Leak Management in Thailand through Thai Water Expo 2025",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wiplat.com/blog/wi-plat-strengthens-foundation-for-leak-management-in-thailand-through-thai-water-expo-2025/"
-  },
-  {
-   "date": "2025-07-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "WI.Plat Expands Southeast Asia Strategy at IWWEF 2025 in Indonesia",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wiplat.com/blog/wi-plat-expands-southeast-asia-strategy-at-iwwef-2025-in-indonesia/"
   }
  ],
  "profile": {

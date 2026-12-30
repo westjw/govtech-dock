@@ -1,6 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "His Hands Were Up. When Did the Officer Decide to Shoot?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lexipol.com/resources/blog/his-hands-were-up-when-did-the-officer-decide-to-shoot/"
+  },
+  {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "When an Informant\u2019s Tip Supports a Warrantless Vehicle Search",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lexipol.com/resources/blog/when-an-informants-tip-supports-a-warrantless-vehicle-search/"
+  },
+  {
    "date": "2026-12-28",
    "date_source": "near-h1",
    "first_seen": "2026-12-28",
@@ -106,26 +126,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lexipol.com/resources/blog/fcc-approves-cellphone-jamming-in-jails-and-prisons-what-corrections-leaders-need-to-know/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "Tracking a Phone Without a Warrant: Searches and Cell-Site Simulators",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lexipol.com/resources/blog/tracking-a-phone-without-a-warrant-searches-and-cell-site-simulators/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "The Next Airspace Problem: When Drones Become Weapons",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lexipol.com/resources/blog/the-next-airspace-problem-when-drones-become-weapons/"
   }
  ],
  "profile": {

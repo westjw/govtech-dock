@@ -2,9 +2,10 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "byline",
    "first_seen": "2026-12-19",
-   "headline": "Big Expectations, Small Crews: Keeping Up With System Health as an RUS Borrower",
+   "headline": "Big expectations, small crews: keeping up with system health as an RUS borrower",
    "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
@@ -12,9 +13,10 @@
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "dateline",
    "first_seen": "2026-12-19",
-   "headline": "Noteworthy AI Partners with MEUA to Bring Grid Intelligence to New York State\u2019s 40 Publicly-Owned Municipal Utilities",
+   "headline": "Noteworthy AI partners with MEUA to bring grid intelligence to New York State\u2019s 40 publicly-owned municipal utilities",
    "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
@@ -22,40 +24,89 @@
   },
   {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "dateline",
    "first_seen": "2026-12-19",
-   "headline": "Noteworthy AI Statewide Grid Intelligence Program Now Available to 32 Municipal Utilities",
+   "headline": "Noteworthy AI statewide grid intelligence program now available to 32 municipal utilities",
    "headline_source": "article",
    "kind": "product",
-   "kind_rule": "Now Available",
+   "kind_rule": "now available",
    "url": "https://www.noteworthy.ai/blog/noteworthy-ai-statewide-grid-intelligence-program-now-available-to-32-municipal-utilities"
   },
   {
    "date": "2026-08-06",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-19",
-   "headline": "From Reactive to Proactive: How AI Is Changing the Way Utilities Maintain Their Grid",
+   "headline": "From reactive to proactive: How AI is changing the way utilities maintain their grid",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.noteworthy.ai/blog/from-reactive-to-proactive"
   },
   {
    "date": "2026-07-07",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-19",
-   "headline": "Build vs. Buy with Andy Quick: How Asking the Wrong Questions Leads to the Wrong Answers",
+   "headline": "Build vs. buy with Andy Quick: How asking the wrong questions leads to the wrong answers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.noteworthy.ai/blog/build-vs-buy-with-andy-quick"
   },
   {
    "date": "2026-07-01",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-19",
-   "headline": "Noteworthy AI Achieves SOC 2\u00ae Type II Compliance, Reinforcing Commitment to Secure AI for Critical Utility Infrastructure",
+   "headline": "Noteworthy AI achieves SOC 2\u00ae Type II attestation, reinforcing commitment to secure AI for critical utility infrastructure",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.noteworthy.ai/blog/noteworthy-ai-achieves-soc-2-r-type-ii-compliance-reinforcing-commitment-to-secure-ai-for-critical-utility-infrastructure"
+  },
+  {
+   "date": "2026-06-11",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "From paper maps to real-time grid intelligence: How the City of Starke transformed its utility operations",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noteworthy.ai/blog/from-paper-maps-to-real-time-grid-intelligence-the-city-of-starke"
+  },
+  {
+   "date": "2026-04-27",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Weathering the elements: How AI-powered inspection delivers in every condition",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noteworthy.ai/blog/weathering-the-elements-how-ai-powered-inspection-delivers-in-every-condition"
+  },
+  {
+   "date": "2026-04-21",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Noteworthy AI works with American Municipal Power to offer AI-powered grid inspection to 130+ municipal utilities",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noteworthy.ai/blog/noteworthy-ai-works-with-american-municipal-power-to-offer-ai-powered-grid-inspection-to-130-municipal-utilities"
+  },
+  {
+   "date": "2026-03-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Thermal vs. visual: Rethinking how utilities identify risk on the grid",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noteworthy.ai/blog/thermal-vs-visual"
   }
  ],
  "profile": {

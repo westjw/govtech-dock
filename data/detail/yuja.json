@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Purdue University Adds Unlimited YuJa Structural Remediation to Strengthen Document Accessibility",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.yuja.com/blog/news/purdue-university-yuja-structural-remediation/"
+  },
+  {
    "date": "2026-12-28",
    "date_source": "near-h1",
    "first_seen": "2026-12-28",
@@ -105,15 +115,6 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.yuja.com/blog/news/grambling-state-university-yuja-panorama/"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "YuJa Verity v26.9.0 Release \u2013 Build Assessments Faster, Find Any Proctored Session, and More\u2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.yuja.com/blog/yuja-verity-v26-9-0-release-build-assessments-faster-find-any-proctored-session-and-more/"
   }
  ],
  "profile": {

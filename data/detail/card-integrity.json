@@ -35,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Compliance Best Practices, eGuides, and White Papers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cardintegrity.com/resources/eguides-and-whitepapers/"
@@ -44,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Upcoming and On-Demand Webinars",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cardintegrity.com/resources/upcoming-and-on-demand-webinars/"

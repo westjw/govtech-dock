@@ -1,7 +1,18 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "The Coin Flip Nobody Wants: How to Handle a Tie Bid",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.colbitech.com/post/tie-bids-in-california"
+  },
+  {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Proposition 2: What California School Districts Need to Know About Five-Year Facilities Master Plan",
@@ -116,17 +127,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.colbitech.com/post/school-budget-presentation"
-  },
-  {
-   "date": "2026-08-25",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "E\u2011Procurement for Public Agencies: What to Look For and Why It Matters",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.colbitech.com/post/e-procurement-for-public-agencies"
   }
  ],
  "profile": {

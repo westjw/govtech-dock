@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "AI in higher education: learning from research, students, and educators",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.d2l.com/blog/ai-in-higher-education-learning-from-research-students-and-educators/"
+  },
+  {
    "date": "2026-12-24",
    "date_source": "near-h1",
    "first_seen": "2026-12-25",
@@ -107,16 +117,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/blog/d2l-research-minute-rethinking-assessment-with-specifications-grading/"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "Why now is the time to uncomplicate learning content creation",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/blog/native-lms-authoring/"
   }
  ],
  "profile": {

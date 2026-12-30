@@ -1,11 +1,22 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Closing the gap between AI spend and AI results: The workforce question for boards",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.diligent.com/resources/blog/closing-gap-ai-spend-results"
+  },
+  {
    "date": "2026-12-22",
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "How a state government agency modernized internal audit and improved efficiency with Diligent",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diligent.com/resources/blog/state-agency-modernized-audit-case-study"
@@ -107,16 +118,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diligent.com/resources/blog/public-sector-events"
-  },
-  {
-   "date": "2026-12-08",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "Don\u2019t miss celebrating these seasonal events for public boards",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/seasonal-events-public-sector"
   }
  ],
  "profile": {

@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "Make yourself small before the holidays",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/blog/make-yourself-small-before-the-holidays"
@@ -15,6 +16,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Moving up the gradient of autonomy: An update to the Sophos AI Threats Taxonomy",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "update",
    "url": "https://www.sophos.com/en-us/blog/moving-up-the-gradient-of-autonomy-an-update-to-the-sophos-ai-threats-taxonomy"
@@ -24,6 +26,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Cybersecurity\u2019s Pandemic Moment: The Growing Strain on Incident Response Capacity",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/blog/cybersecurity-s-pandemic-moment-the-growing-strain-on-incident-response-capacity"
@@ -34,24 +37,29 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Additional details on Cisco FMC attacks delivering Cyclops Blink",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/blog/additional-details-on-cisco-fmc-attacks-delivering-cyclops-blink"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-10",
    "headline": "Two days to domain admin: An ARTEX experiment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/en-us/blog/two-days-to-domain-admin-an-artex-experiment"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-09",
    "headline": "An Inkling that looped transformers change the game for Mini Thinking Machines",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/en-us/blog/an-inkling-that-looped-transformers-change-the-game-for-mini-thinking-machines"
@@ -62,6 +70,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "NemesIIS (CVE-2026-142748) exploitation targets ASP.NET machine keys",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/blog/nemesiis-exploitation-targets-asp-net-machine-keys"
@@ -82,6 +91,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "As AI Widens Attacks on Network Devices, Sophos Brings Appliance Integrity Monitoring (AIM) to Linux Appliance Manufacturers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/en-us/press/press-releases/2026/12/sophos-brings-appliance-integrity-monitoring-aim-to-linux-appliance-manufacturers"

@@ -68,6 +68,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Albuquerque deploys automated 'safety sticks' for parking enforcement",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "deploys",
    "url": "https://municipalparkingservices.com/press/koat-action-news-albuquerque-deploys-automated-safety-sticks-for-parking-enforcement"

@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-23",
    "headline": "The six biggest things we shipped at Kodex in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kodexglobal.com/blog/kodex-top-six-launches-2026"
@@ -14,6 +15,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Treat the Car Like a Cell Phone: Q&A with Kipp Loving",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kodexglobal.com/blog/connected-vehicle-investigations-kipp-loving"
@@ -23,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Requests for Car Data Up 450%",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kodexglobal.com/blog/connected-cars-law-enforcement-data-requests"
@@ -32,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Kodex Product Update | November 2026",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.kodexglobal.com/blog/kodex-product-update-november-2026"
@@ -41,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-25",
    "headline": "Kalshi Joins the Kodex Network",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Joins the",
    "url": "https://www.kodexglobal.com/blog/kalshi-joins-kodex"
@@ -50,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-27",
    "headline": "Kodex Product Update | October 2026",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.kodexglobal.com/blog/kodex-product-update-october-2026"
@@ -60,6 +66,7 @@
    "date_source": "time",
    "first_seen": "2026-10-27",
    "headline": "Kodex Product Update | September 2026",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.kodexglobal.com/blog/kodex-product-update-september-2026"
@@ -69,6 +76,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-27",
    "headline": "Revolut Breach: Day 5 Update",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.kodexglobal.com/blog/revolut-breach-day-5-update"
@@ -78,6 +86,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-27",
    "headline": "Revolut Breach Shows: Criminals Don\u2019t Need AI to Steal Customer Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kodexglobal.com/blog/revolut-law-enforcement-email-compromise"
@@ -87,6 +96,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-27",
    "headline": "Why I Joined Kodex",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kodexglobal.com/blog/why-i-joined-kodex-brad-brooker"

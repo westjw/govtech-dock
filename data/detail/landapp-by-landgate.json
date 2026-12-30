@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "What the 2026 Farm Bill Means for Landowners",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landapp.com/post/what-the-2026-farm-bill-means-for-landowners"
+  },
+  {
    "date": "2026-12-24",
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
@@ -9,6 +19,16 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.landapp.com/post/largest-solar-farms-in-the-us"
+  },
+  {
+   "date": "2026-12-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Largest Wind Farms in the U.S.",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landapp.com/post/largest-wind-farms-in-the-us"
   },
   {
    "date": "2026-12-17",
@@ -100,25 +120,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.landapp.com/post/vacant-land-seller-fraud-how-to-spot-it-and-protect-your-property"
-  },
-  {
-   "date": "2026-11-03",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Best Property Research Apps for Land Realtors in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.landapp.com/post/best-property-research-apps-for-land-realtors-in-2026"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Largest Landowners in the United States 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.landapp.com/post/largest-landowners-in-the-united-states-2026"
   }
  ],
  "profile": {

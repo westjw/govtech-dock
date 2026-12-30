@@ -1,7 +1,18 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-30",
+   "headline": "NCPD Connecting Those in Need with Community Resources",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/sc/charleston/north-charleston-pd/311885/post/ncpd-connecting-those-need-community-resources"
+  },
+  {
    "date": "2026-12-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-29",
    "headline": "Upocoming Traffic Enforcement Detail Announced...",
@@ -12,6 +23,7 @@
   },
   {
    "date": "2026-12-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-29",
    "headline": "NEW YEAR'S EVE EVENT",
@@ -19,6 +31,83 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/pa/chester/parkesburg-boro-pd/15924/post/new-years-eve-event"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "ONE EVENING. THREE HOURS. TWO DUI ARRESTS. ZERO TOLERANCE.",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/lancaster/lancaster-twp-pd/299349/post/one-evening-three-hours-two-dui-arrests-zero-tolerance"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "POLICE ACTIVITY DECEMBER 26 - 28, 2026!!!",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-26-28-2026"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Megan's Law Community Notification",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/franklin/chambersburg-pd/21193/post/megans-law-community-notification-6"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "LBPD DAILY EVENT LOG 12/23/26 TO 12/28/26",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/lancaster/lititz-boro-pd/11450/post/lbpd-daily-event-log-122326-122826"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "SENATOR FARRY RECOGNIZES TWO BENSALEM POLICE MILESTONES",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/bucks/bensalem-pd/15488/post/senator-farry-recognizes-two-bensalem-police-milestones"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "A message from Chief David Splain",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/delaware/nether-providence-pd/16127/post/message-chief-david-splain"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Prayer Mission Road remains closed until Thursday 12/31/2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/york/lower-windsor-twp-pd/42207/post/prayer-mission-road-remains-closed-until-thursday-12312026"
   },
   {
    "date": "2026-12-28",
@@ -41,93 +130,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/pa/delaware/nether-providence-pd/16127/post/look-back-2026"
-  },
-  {
-   "date": "2026-12-28",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-29",
-   "headline": "Middletown Township Man Arrested, Held Without Bail, in Multi-State Child Exploitation Investigation",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/bucks/da/29567/post/middletown-township-man-arrested-held-without-bail-multi-state-child-exploitation"
-  },
-  {
-   "date": "2026-12-28",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-29",
-   "headline": "Police Blotter: December 14 - December 20",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/delaware/brookhaven-boro-pd/379830/post/police-blotter-december-14-december-20"
-  },
-  {
-   "date": "2026-12-26",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-26",
-   "headline": "POLICE ACTIVITY DECEMBER 24 & 25, 2026!!!",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-24-25-2026"
-  },
-  {
-   "date": "2026-12-26",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-26",
-   "headline": "THANK YOU MAMA RUSSO'S",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/bucks/bensalem-pd/15488/post/thank-you-mama-russos-1"
-  },
-  {
-   "date": "2026-12-25",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-25",
-   "headline": "Merry Christmas and a Happy Holiday Season!",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/delaware/brookhaven-boro-pd/379830/post/merry-christmas-and-happy-holiday-season"
-  },
-  {
-   "date": "2026-12-25",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-25",
-   "headline": "MERRY CHRISTMAS & HAPPY HOLIDAYS",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/chester/parkesburg-boro-pd/15924/post/merry-christmas-happy-holidays"
-  },
-  {
-   "date": "2026-12-25",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-26",
-   "headline": "Thank You Chocolates on Broadway!",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/northampton/bangor-boro-pd/292430/post/thank-you-chocolates-broadway"
-  },
-  {
-   "date": "2026-12-24",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-24",
-   "headline": "Daily Blotter. 12.22.26 -12.23.26",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/allegheny/brentwood-boro-pd/17167/post/daily-blotter-122226-122326"
   }
  ],
  "profile": {

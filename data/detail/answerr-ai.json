@@ -1,6 +1,72 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Canditech alternatives for pre-employment testing in 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/canditech-alternatives"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Bryq alternatives for talent assessment and AI fluency in 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/bryq-alternatives"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "SHL alternatives for talent assessment in 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/shl-alternatives"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "HireVue alternatives for video interviews and assessments in 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/hirevue-alternatives"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Workera alternatives for AI skills assessment in 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/workera-alternatives"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Section AI alternatives for AI upskilling and measurement in 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/section-ai-alternatives"
+  },
+  {
    "date": "2026-12-28",
    "date_printed": true,
    "date_source": "json-ld",
@@ -65,72 +131,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/employee-evaluation-examples"
-  },
-  {
-   "date": "2026-12-28",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-28",
-   "headline": "Talent Management Strategy: Components, Steps and Examples",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/talent-management-strategy"
-  },
-  {
-   "date": "2026-12-28",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-28",
-   "headline": "What Is Talent Acquisition? How to Build a Talent Acquisition Strategy",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/talent-acquisition-strategy"
-  },
-  {
-   "date": "2026-12-28",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-28",
-   "headline": "Talent Mapping: What It Is and How to Build a Talent Map",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/talent-mapping"
-  },
-  {
-   "date": "2026-12-28",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-28",
-   "headline": "Aptitude Test: Types, Example Questions and How Employers Use Them",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/aptitude-test"
-  },
-  {
-   "date": "2026-12-26",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-26",
-   "headline": "What Are AI Skills? 12 Skills Employers Want (2026)",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/what-are-ai-skills"
-  },
-  {
-   "date": "2026-12-26",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-26",
-   "headline": "AI Skills Gap: What It Is, How to Measure It and How to Close It",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-gap"
   }
  ],
  "profile": {

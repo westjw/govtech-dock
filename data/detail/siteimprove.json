@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "date_printed": true,
+   "date_source": "time",
+   "first_seen": "2026-12-29",
+   "headline": "EAA compliance guide: How to meet the European Accessibility Act",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.siteimprove.com/blog/eaa-compliance-guide/"
+  },
+  {
    "date": "2026-12-24",
    "date_printed": true,
    "date_source": "time",
@@ -107,16 +117,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.siteimprove.com/blog/agentic-seo/"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Siteimprove Named a Leader in IDC MarketScape for AI Discoverability Applications for Midsize Organizations",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.siteimprove.com/press/siteimprove-idc-marketscape-ai-discoverability-leader/"
   }
  ],
  "profile": {

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-29",
+   "date_printed": true,
    "date_source": "near-h1",
    "first_seen": "2026-12-29",
    "headline": "How to calculate cost per mile for trucks, vans, and service vehicles.",
@@ -11,7 +12,19 @@
    "url": "https://gomotive.com/blog/calculate-cost-per-mile/"
   },
   {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Reduce liability and security risks with AI-powered Passenger Detection.",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomotive.com/blog/ai-passenger-detection-fleet-safety/"
+  },
+  {
    "date": "2026-12-28",
+   "date_printed": true,
    "date_source": "near-h1",
    "first_seen": "2026-12-28",
    "headline": "How do disconnected systems create fleet management challenges in 2027?",
@@ -118,17 +131,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/team-member-spotlight-prashant-jaiswal/"
-  },
-  {
-   "date": "2026-12-09",
-   "date_printed": true,
-   "date_source": "time",
-   "first_seen": "2026-12-09",
-   "headline": "Lost or stolen fleet card? What to do next \u2014 and how to prevent unauthorized purchases.",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomotive.com/blog/fleet-card-fraud-prevention-best-practices/"
   }
  ],
  "profile": {

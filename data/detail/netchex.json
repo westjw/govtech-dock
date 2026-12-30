@@ -1,6 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Employee Scheduling Program for Hotels, Restaurants and Fitness Clubs",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/employee-scheduling-program-hotels-restaurants-fitness/"
+  },
+  {
+   "date": "2026-12-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-29",
+   "headline": "Home Care Payroll: Turning Visit and EVV Hours Into Paychecks",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/home-care-payroll-visit-evv-hours/"
+  },
+  {
    "date": "2026-12-28",
    "date_source": "near-h1",
    "first_seen": "2026-12-28",
@@ -98,24 +118,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/weekend-payroll-support-hotels-restaurants/"
-  },
-  {
-   "date": "2026-12-23",
-   "date_source": "index-text",
-   "first_seen": "2026-12-23",
-   "headline": "Netchex Now Offers Live Human Phone and Chat Support 7 Days a Week",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/phone-and-chat-support-7-days-a-week/"
-  },
-  {
-   "date": "2026-12-23",
-   "date_source": "index-text",
-   "first_seen": "2026-12-23",
-   "headline": "Payroll Companies With Weekend Support: 21 Providers Compared",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/payroll-companies-with-weekend-support/"
   }
  ],
  "profile": {

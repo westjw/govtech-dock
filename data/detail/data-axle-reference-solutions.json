@@ -1,10 +1,22 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Answer Engine Optimization: Why search visibility no longer means website traffic",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/answer-engine-optimization-website-traffic/"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Year-end data hygiene checklist for 2027 readiness",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.data-axle.com/resources/blog/the-ins-and-outs-of-data-hygiene/"
@@ -13,7 +25,8 @@
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
-   "headline": "ARC explained: The email passport stamp you didn\u2019t know you needed",
+   "headline": "ARC explained: The email passport stamp you didn't know you needed",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.data-axle.com/resources/blog/authenticated-received-chain-arc-email/"
@@ -23,6 +36,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "My Fair Email: Giving an ugly send an AI makeover",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.data-axle.com/resources/blog/ai-email-audit-makeover/"
@@ -32,6 +46,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Health plan growth strategy: When membership growth isn\u2019t sustainable",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.data-axle.com/resources/blog/health-plan-growth-strategy-membership-sustainability/"
@@ -40,7 +55,8 @@
    "date": "2026-09-28",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
-   "headline": "Find your growth markets",
+   "headline": "Health plan growth strategy: The state looks flat. The counties aren\u2019t.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.data-axle.com/resources/blog/health-plan-growth-strategy-county-data/"
@@ -50,6 +66,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Holiday email deliverability in the age of AI spam filters",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.data-axle.com/resources/blog/holiday-email-deliverability-ai-spam-filters/"
@@ -100,16 +117,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.data-axle.com/resources/recognition/"
-  },
-  {
-   "date": "2020-06-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "How a smart home tech company exceeded ROAS goals by 37%",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.data-axle.com/resources/case-studies/"
   }
  ],
  "profile": {

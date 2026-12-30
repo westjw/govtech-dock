@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Meet the people behind C\u00faram: Our 2026 employee spotlights",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/2026-employee-spotlights"
@@ -14,6 +16,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Four lessons from co-creating with caseworkers: how to drive meaningful modernization in health and human services",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/4-lessons-from-co-creating-with-caseworkers"
@@ -23,6 +26,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "How Minnesota created a more connected health coverage experience for residents",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/how-minnesota-created-a-more-connected-health-coverage-experience-for-residents"
@@ -32,15 +36,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "5 key success factors for outcomes-driven public sector transformation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/5-key-success-factors-outcomes-driven-transformation"
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Better data, better decisions: Why child welfare outcomes depend on connected information",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/better-data-better-decisions"
@@ -50,6 +57,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "How C\u00faram is using AI to strengthen open-source software security analysis",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/oss-vulnerability-analysis-ai"
@@ -59,6 +67,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Introducing C\u00faram Catalyst: purpose-built artificial intelligence for health and human services",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.curaminnovations.com/blog/introducing-curam-catalyst-ai"
@@ -68,6 +77,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Eight months after TB14: the real test is execution",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/eight-months-after-tb14"
@@ -77,6 +87,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Where to start with AI in health and human services",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/where-to-start-with-ai"
@@ -86,6 +97,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "CCWIS at an inflection point: what the latest ASPE findings mean for states",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/ccwis-at-an-inflection-point"
@@ -95,6 +107,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "A human-first vision for AI in child welfare",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/a-human-first-vision-for-ai-in-child-welfare"
@@ -104,6 +117,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Social Work Month: honoring the workforce at the heart of child welfare",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/social-work-month-honoring-the-workforce-at-the-heart-of-child-welfare"

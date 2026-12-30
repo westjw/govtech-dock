@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-29",
+   "headline": "Deter Illegal Dumping in Camden, NJ",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/resources/city-of-camden-nj-case-study"
+  },
+  {
    "date": "2026-12-28",
    "date_source": "near-h1",
    "first_seen": "2026-12-28",
@@ -56,6 +66,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Food Processing Use Cases",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/resources/food-processing-use-cases"
@@ -110,17 +121,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/resources/physical-protection-without-the-digital-vulnerabilities"
-  },
-  {
-   "date": "2026-12-09",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "From Alert to Action: LVT's Latest Product Updates",
-   "headline_source": "article",
-   "kind": "product",
-   "kind_rule": "Updates",
-   "url": "https://www.lvt.com/blog/lvt-q3-2026-product-updates"
   }
  ],
  "profile": {

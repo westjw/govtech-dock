@@ -2,27 +2,33 @@
  "news": [
   {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "2026 in Review: The Global Threat Landscape and What to Expect in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/2026-in-review-the-global-threat-landscape-and-what-to-expect-in-2027/"
   },
   {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "What 2026 Revealed About Healthcare Cyber Threats Heading Into 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/what-2026-revealed-about-healthcare-cyber-threats-heading-into-2027/"
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "How OSINT Can Help Security Teams Identify Drone Threats to Data Centers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/how-osint-can-help-security-teams-identify-drone-threats-to-data-centers/"
@@ -32,24 +38,29 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Weekly Vulnerability Prioritization Report",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/weekly-vulnerability-prioritization-report/"
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Geopolitical and Physical Security Threats: 2026 in Review",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/geopolitical-and-physical-security-threats-2026-in-review/"
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Connecting the Dots in Elder Fraud: How Flashpoint Supports NEFCC Investigations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/connecting-the-dots-in-elder-fraud-how-flashpoint-supports-nefcc-investigations/"
