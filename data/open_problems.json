@@ -1713,7 +1713,7 @@
     ],
     "resolved_on": "2026-12-25",
     "resolved_by": "owner",
-    "resolved_why": "Owner, 2026-12-25: switch them, and 2026-12-30: update it and push it. Each role links to its own page and keeps the id it had, so no saved role or shared link broke (every id on the board of 2026-12-30 is the same). 106 of the 135 Paylocity roles have their ad on file; the nightly reads the rest under its 120-a-host cap."
+    "resolved_why": "Owner, 2026-12-25: switch them, and 2026-12-30: update it and push it. 134 of the 135 roles on the board of 2026-12-30 link to their own page (the other, Edmunds GovTech's IT Engineer I, is off the company's list and is left to the crawl), and each keeps the id it had, so no saved role or shared link broke. 106 of the 135 Paylocity roles have their ad on file; the nightly reads the rest under its 120-a-host cap."
   },
   {
     "id": "co-jd-workday-ads-from-the-mac",
@@ -2693,11 +2693,11 @@
     "area": "companies",
     "topic": "process",
     "kind": "pile",
-    "count": 6,
+    "count": 57,
     "status": "open",
-    "subject": "Six roles may show on-target pay as base pay: five from the employer's own pay field, one by its job type",
-    "says": "The ad calls the figure on-target earnings or total compensation, but the job board's own pay field (comp source 'ats') carries it bare, so the board shows it as pay: Rec (Enterprise Account Executive), Clearview AI (three roles) and Pathify (Sales Account Manager, SMB). Boomi's SLED Partner Sales Director states one range that 'represents base salary or On-Target Earnings (OTE) for commission-based roles', and the text reader cannot tell which the job is. The wordings found on file on 2026-12-25 are refused where the ad's text is the source (salary._called_together); a new wording can still get through.",
-    "next": "The owner decides whether a pay field is taken off when the ad itself calls the same figure on-target or total. If so, an agent applies salary._called_together where the crawl takes a board's pay field and the ad is on file, with a selftest case.",
+    "subject": "57 roles may show on-target pay as base pay: 56 from the employer's own pay field, one by its job type",
+    "says": "The ad says the figure is on-target earnings or includes variable pay, but the job board's own pay field (comp source 'ats') carries it bare, so the board shows it as pay. OpenGov, 49 roles: under the range each ad says 'On target ranges above include base plus a portion of variable compensation'. Clearview AI, 3; Rec, 2 (Enterprise Account Executive, Business Development Representative); Pathify, 1 (Sales Account Manager, SMB); SewerAI, 1 (Account Executive, Municipal: '$100,000 base + $100,000 variable'). Boomi's SLED Partner Sales Director states one range that 'represents base salary or On-Target Earnings (OTE) for commission-based roles', and the text reader cannot tell which the job is. Counted by reading the ads on file on 2026-12-30; other wordings may still be unnoticed. The wordings found on file are refused where the ad's text is the source (salary._called_together).",
+    "next": "The owner decides whether a pay field is taken off, or labelled on-target, when the ad itself says the figure includes variable pay. If so, an agent applies salary._called_together where the crawl takes a board's pay field and the ad is on file, first teaching it OpenGov's, SewerAI's and Rec's wordings (it does not match them yet), with selftest cases.",
     "filed_by": "agent:paylocity-links-2026-12-25",
     "filed_on": "2026-12-25",
     "evidence": [

@@ -1483,7 +1483,9 @@ is the difference between an honest headline and a flattering one.
 - `opening_id` = `company::title`. One advertisement, however many places it
   was posted to.
 - `posting_id` = `company::title::hash(url + location)`. One row as the board
-  handed it to us.
+  handed it to us. A Paylocity row links to its job's own page and is hashed
+  from its board's address (`build_board.kept_ids`, 2026-12-25), so its id
+  cannot be worked out from its `url`: carry the id.
 
 Both must stay stable across runs. The hash is taken from the posting's own
 content, never from its position in a list, because an id that churns when a
@@ -10385,7 +10387,8 @@ fires.
   the build (it ran nowhere from 2026-08-29 to 12-24): each board type by its
   own reader in `ats.py`, every attempt a named outcome, exit 2 when a type
   with 10+ attempts reads under 30%; never Workday there, never linkedin.com,
-  never Paylocity or TriNet Hire (the owner's call, by address too). `--fill` is the one-time, no-crawl fill
+  never TriNet Hire (the owner's call, by address too); Paylocity is read from
+  each job's own page since the owner's word of 2026-12-25. `--fill` is the one-time, no-crawl fill
   (dry unless `--write`). `check_the_description_reader_asks_each_board_its_own_way`.
   After the review of 2026-12-24: the store takes out what a reader cannot
   see (zero-width characters, lone surrogates) BEFORE it looks for an
