@@ -88850,15 +88850,15 @@
   {
     "id": "monday-com",
     "name": "Monday.com",
-    "website": "https://monday.com/partners/lang/fr/inter/project/new/?utm_source=Partner&utm_campaign=partneritswitzerland",
+    "website": "https://monday.com/",
     "location": "Tel Aviv, Israel",
     "year_founded": 2012,
     "sector": "General Gov",
     "category": "IT & AI Platforms",
     "description": "Work management and collaboration software - exhibited at NACo 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://monday.com/careers"
+      "type": "ashby",
+      "ref": "monday.com"
     },
     "hiring": {
       "status": "Yes",
@@ -296671,5 +296671,51 @@
     "vendor_type": "GovTech Product",
     "source": "conference sweep: NATOA 2026",
     "researched": true
+  },
+  {
+    "id": "asana",
+    "name": "Asana",
+    "website": "https://asana.com/",
+    "sector": "General Gov",
+    "category": "IT & AI Platforms",
+    "description": "Work and project management software.",
+    "ats": {
+      "type": "greenhouse",
+      "ref": "asana"
+    },
+    "location": null,
+    "year_founded": null,
+    "hiring": {
+      "status": "Unknown",
+      "note": "just added",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: owner request 2026-12-30"
+  },
+  {
+    "id": "ramp",
+    "name": "Ramp",
+    "website": "https://ramp.com/",
+    "sector": "General Gov",
+    "category": "Finance & ERP",
+    "description": "Corporate cards, expense management, travel and accounts payable software.",
+    "ats": {
+      "type": "ashby",
+      "ref": "ramp"
+    },
+    "location": null,
+    "year_founded": null,
+    "hiring": {
+      "status": "Unknown",
+      "note": "just added",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: owner request 2026-12-30"
   }
 ]

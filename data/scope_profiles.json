@@ -32378,5 +32378,123 @@
   ],
   "read_on": "2026-12-29",
   "by": "agent:role-review-ci-2026-12-29"
+ },
+ "asana": {
+  "does": "Sells AI-enabled work and project management software (Asana platform, AI Teammates, Asana Gov) to enterprises, nonprofits, and government agencies across industries, used for cross-functional project, program, and workflow coordination.",
+  "buyers_why": "The homepage markets broadly to enterprises ('85% of Fortune 100 companies choose Asana'), with government and nonprofit/education as distinct named verticals among many (also agencies, client services, IT/HR/legal). A dedicated government page and FedRAMP-certified Asana Gov product show real public-sector business, and a nonprofit/education discount page shows some SLED-adjacent use, but the core go-to-market and proof points center on large commercial enterprises.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Asana almost certainly targets commercial/enterprise accounts by default; roles tied to government or public-sector customers are explicitly labeled (e.g., 'Asana Gov', 'government' industry/vertical, public-sector AE) rather than implied by a plain title.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Asana for Government",
+   "Asana Gov"
+  ],
+  "gov_markers": [
+   "government",
+   "public sector",
+   "agencies",
+   "FedRAMP",
+   "Asana Gov",
+   "city",
+   "state",
+   "K-12",
+   "public libraries",
+   "higher education"
+  ],
+  "non_gov_markers": [
+   "Fortune 100",
+   "enterprise",
+   "agency work",
+   "client delivery",
+   "IT, HR, facilities, and legal"
+  ],
+  "federal_markers": [
+   "FedRAMP\u00ae certification",
+   "federal security and compliance requirements",
+   "Salesforce Government Cloud"
+  ],
+  "sources": [
+   {
+    "url": "https://asana.com/",
+    "quote": "85% of Fortune 100 companies choose Asana 1"
+   },
+   {
+    "url": "https://asana.com/industry/government-solutions",
+    "quote": "Asana Gov is a FedRAMP\u00ae Certified offering designed for organizations with federal security and compliance requirements."
+   },
+   {
+    "url": "https://asana.com/industry/nonprofit",
+    "quote": "Nonprofits, academic institutions, and libraries"
+   },
+   {
+    "url": "https://asana.com/industry/government-solutions",
+    "quote": "Trusted by government organizations across the nation"
+   }
+  ],
+  "read_on": "2026-12-30",
+  "by": "agent:three-companies-2026-12-30"
+ },
+ "monday-com": {
+  "does": "Sells an AI-powered work management and collaboration software platform (boards, workflows, automation, AI agents) used broadly across business functions like sales, marketing, IT, HR, and project management, targeted at enterprises and industries such as retail and media.",
+  "buyers_why": "The pages show industry solutions for retail and media/entertainment companies and general business functions (marketing, IT, HR, sales, PMO), with testimonials from commercial brands. No mention of government, education, or public sector buyers appears anywhere on these pages.",
+  "generic_title_rule": "A generic title like 'Account Executive' at monday.com most likely refers to a commercial/enterprise sales seat selling work management software to businesses across industries (retail, media, tech), not a public-sector-specific role, since no SLED-specific line of business is shown.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "retail",
+   "media & entertainment",
+   "Fortune 500",
+   "marketing agents",
+   "sales agents",
+   "commercial business"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://monday.com/",
+    "quote": "Trusted by over 60% of the Fortune 500"
+   },
+   {
+    "url": "https://monday.com/w/industries/media",
+    "quote": "Trusted by the industry's top media & entertainment companies"
+   },
+   {
+    "url": "https://monday.com/w/industries/retail",
+    "quote": "Where retail grows and flows"
+   }
+  ],
+  "read_on": "2026-12-30",
+  "by": "agent:three-companies-2026-12-30"
+ },
+ "ramp": {
+  "does": "Corporate cards, expense management, travel, accounts payable, procurement and banking software sold to businesses, from startups to enterprise.",
+  "buyers_why": "The page markets to 'businesses' (100,000+ businesses) and segments customers by Startups, Small business, Mid market, Enterprise, plus accounting firms, private equity, venture capital, and system integrators. No mention of government, state, local, or education buyers anywhere on the page.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Ramp almost certainly targets private-sector business segments (startup, SMB, mid-market, or enterprise), not government or education buyers, since the page shows no SLED-specific sales motion.",
+  "buyers": "business-first",
+  "confidence": "high",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "Startups",
+   "Small business",
+   "Mid market",
+   "Enterprise",
+   "businesses"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://ramp.com/",
+    "quote": "Join the 100,000 + businesses simplifying their finances with Ramp."
+   },
+   {
+    "url": "https://ramp.com/",
+    "quote": "Startups Small business Mid market Enterprise"
+   }
+  ],
+  "read_on": "2026-12-30",
+  "by": "agent:three-companies-2026-12-30"
  }
 }
