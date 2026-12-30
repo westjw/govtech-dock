@@ -2570,7 +2570,7 @@
     "kind": "one",
     "subject": "One board read in part (Gainwell Technologies, SuccessFactors) on 2026-12-22, 12-28 and 12-30; since the gate's 2026-12-24 leg each time stops the deploy and the digests (12-28, 12-30)",
     "says": "Gainwell's list states its postings and its pages carry fewer, which the reader counts as read in part, so not read. On 12-22, 12-28 and 12-30 its one stored role stood in and the rest counted as lost; on 12-30 the gate refused (140 boards unread, about 440 postings lost against a limit of 141; Gainwell 333 of them) and no digests went out. The owner chose on 12-30: 'keep the last full read for Gainwell'. Built the same day (build_board.CARRY_BOARDS, data/whole_reads.json): on a night its read fails the board shows its last whole read, for at most 2 days after it, marked carried_from, and read_failed stays. Seeded from the 12-29 board, 316 rows.",
-    "next": "Watch the 2026-12-31 daily refresh. If Gainwell reads whole, nothing is carried. If it fails, the run summary names it as carried from 2026-12-29, its page says so, and the gate should pass if the other unread boards stay near 107 postings. Resolve this row after a carried night passes the gate. If it fails three nights running, the rule stops carrying and the old choices come back: build_site.py --force or a rescope, both the owner's call. Never probe Gainwell by hand from the Mac.",
+    "next": "Watch the 2026-12-31 daily refresh. If Gainwell reads whole, nothing is carried. If it fails, the run summary names it as carried from 2026-12-29, each of its roles' pages says so, and the gate should pass if the other unread boards stay near 107 postings. Resolve this row after a carried night passes the gate. If it fails three nights running, the rule stops carrying and the old choices come back: build_site.py --force or a rescope, both the owner's call. Never probe Gainwell by hand from the Mac.",
     "evidence": [
       "scripts/build_site.py",
       "scripts/ats.py",
@@ -2707,5 +2707,26 @@
       "scripts/salary.py",
       "scripts/build_board.py"
     ]
+  },
+  {
+    "id": "co-profile-reader-drops-a-companys-government-page-2026-12-30",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "The company-profile reader can miss a company's own government page, so a profile says it sells to businesses only",
+    "says": "Found 2026-12-30 profiling monday.com and Ramp, both first read as 'no government buyers'. In review_roles.site_pages: (1) it takes the first two buyer links in page order, and monday's retail and media pages came before /w/industries/public-sector; (2) fetch_profiles.dechrome counts a page as a copy when 85% of the SMALLER page's lines are in it, and 25 of the 29 sentence lines of Ramp's short homepage are on ramp.com/government, so it was dropped. A re-read with Ramp's government link put first still saw only the homepage (business-first again, set aside, in data/llm_log.jsonl); the stored read stripped each page on its own. The owner then ruled all three mixed. Other profiles may have missed their government page the same way.",
+    "next": "A session builds and measures the fix: in site_pages put government and public-sector buyer links first; in dechrome count a copy only where the line sets overlap over 85% of BOTH pages (Ramp's: 34% of the larger). dechrome also feeds the write-ups and supplier categories, so re-measure on the 25-site sample its commit recorded before shipping, then list the profiles that read no government page on a site that has one.",
+    "evidence": [
+      "scripts/review_roles.py",
+      "scripts/fetch_profiles.py",
+      "data/scope_profiles.json"
+    ],
+    "subject_ids": [
+      "monday-com",
+      "ramp"
+    ],
+    "filed_by": "agent:three-companies-2026-12-30",
+    "filed_on": "2026-12-30",
+    "status": "open"
   }
 ]

@@ -32381,9 +32381,9 @@
  },
  "asana": {
   "does": "Sells AI-enabled work and project management software (Asana platform, AI Teammates, Asana Gov) to enterprises, nonprofits, and government agencies across industries, used for cross-functional project, program, and workflow coordination.",
-  "buyers_why": "The homepage markets broadly to enterprises ('85% of Fortune 100 companies choose Asana'), with government and nonprofit/education as distinct named verticals among many (also agencies, client services, IT/HR/legal). A dedicated government page and FedRAMP-certified Asana Gov product show real public-sector business, and a nonprofit/education discount page shows some SLED-adjacent use, but the core go-to-market and proof points center on large commercial enterprises.",
+  "buyers_why": "The homepage markets broadly to enterprises ('85% of Fortune 100 companies choose Asana'), with government and nonprofit/education as distinct named verticals among many (also agencies, client services, IT/HR/legal). A dedicated government page and FedRAMP-certified Asana Gov product show real public-sector business, and a nonprofit/education discount page shows some SLED-adjacent use, but the core go-to-market and proof points center on large commercial enterprises. The owner (2026-12-30), who knows these companies: \"they have a mix, although gov sales is small small\".",
   "generic_title_rule": "A generic title like 'Account Executive' at Asana almost certainly targets commercial/enterprise accounts by default; roles tied to government or public-sector customers are explicitly labeled (e.g., 'Asana Gov', 'government' industry/vertical, public-sector AE) rather than implied by a plain title.",
-  "buyers": "business-first",
+  "buyers": "mixed",
   "confidence": "medium",
   "gov_line": [
    "Asana for Government",
@@ -32432,33 +32432,48 @@
    }
   ],
   "read_on": "2026-12-30",
-  "by": "agent:three-companies-2026-12-30"
+  "by": "owner"
  },
  "monday-com": {
-  "does": "Sells an AI-powered work management and collaboration software platform (boards, workflows, automation, AI agents) used broadly across business functions like sales, marketing, IT, HR, and project management, targeted at enterprises and industries such as retail and media.",
-  "buyers_why": "The pages show industry solutions for retail and media/entertainment companies and general business functions (marketing, IT, HR, sales, PMO), with testimonials from commercial brands. No mention of government, education, or public sector buyers appears anywhere on these pages.",
-  "generic_title_rule": "A generic title like 'Account Executive' at monday.com most likely refers to a commercial/enterprise sales seat selling work management software to businesses across industries (retail, media, tech), not a public-sector-specific role, since no SLED-specific line of business is shown.",
-  "buyers": "business-first",
+  "does": "Sells an AI-enabled work management and collaboration platform (project, marketing, sales, IT, HR workflows) used broadly across industries, with a dedicated public sector offering for state/local government and education agencies.",
+  "buyers_why": "The homepage markets to general business functions (sales, IT, marketing, HR, PMO) and cites Fortune 500 adoption, while a distinct public sector page claims 800+ state and local government agency clients and a San Diego County case study, and the retail page targets private retailers. Government is a real, named vertical but not the dominant buyer across the site. The owner (2026-12-30), who knows these companies: \"they have a mix, although gov sales is small small\".",
+  "generic_title_rule": "A generic title like 'Account Executive' with no buyer qualifier most likely reads as a commercial/enterprise seller; roles tied to government buyers are typically labeled with 'Public Sector' or similar, per the dedicated public sector page.",
+  "buyers": "mixed",
   "confidence": "medium",
-  "gov_line": [],
-  "gov_markers": [],
+  "gov_line": [
+   "Public Sector"
+  ],
+  "gov_markers": [
+   "public sector",
+   "state and local government",
+   "government agency",
+   "citizen",
+   "county",
+   "city"
+  ],
   "non_gov_markers": [
    "retail",
-   "media & entertainment",
    "Fortune 500",
-   "marketing agents",
-   "sales agents",
-   "commercial business"
+   "enterprise",
+   "SMB",
+   "marketing",
+   "sales",
+   "HR",
+   "IT"
   ],
   "federal_markers": [],
   "sources": [
    {
-    "url": "https://monday.com/",
-    "quote": "Trusted by over 60% of the Fortune 500"
+    "url": "https://monday.com/w/industries/public-sector",
+    "quote": "800+ state and local government agency clients"
    },
    {
-    "url": "https://monday.com/w/industries/media",
-    "quote": "Trusted by the industry's top media & entertainment companies"
+    "url": "https://monday.com/w/industries/public-sector",
+    "quote": "Trusted by government organizations across the nation"
+   },
+   {
+    "url": "https://monday.com/",
+    "quote": "Trusted by over 60% of the Fortune 500"
    },
    {
     "url": "https://monday.com/w/industries/retail",
@@ -32466,35 +32481,47 @@
    }
   ],
   "read_on": "2026-12-30",
-  "by": "agent:three-companies-2026-12-30"
+  "by": "owner"
  },
  "ramp": {
-  "does": "Corporate cards, expense management, travel, accounts payable, procurement and banking software sold to businesses, from startups to enterprise.",
-  "buyers_why": "The page markets to 'businesses' (100,000+ businesses) and segments customers by Startups, Small business, Mid market, Enterprise, plus accounting firms, private equity, venture capital, and system integrators. No mention of government, state, local, or education buyers anywhere on the page.",
-  "generic_title_rule": "A generic title like 'Account Executive' at Ramp almost certainly targets private-sector business segments (startup, SMB, mid-market, or enterprise), not government or education buyers, since the page shows no SLED-specific sales motion.",
-  "buyers": "business-first",
-  "confidence": "high",
-  "gov_line": [],
-  "gov_markers": [],
+  "does": "Sells corporate card, expense management, travel, accounts payable and procurement software, primarily to businesses, but with a dedicated public sector product line for state/local government and education agencies.",
+  "buyers_why": "The main site frames Ramp broadly as a finance platform for '100,000+ businesses' across startups, mid-market, and enterprise. However, a dedicated /government page describes '1,600+ government and education organizations' using Ramp, with customer stories from a city, a charter school network, and a public university, plus FedRAMP/TX-RAMP compliance features, showing SLED is a real but secondary line of business. The owner (2026-12-30), who knows these companies: \"they have a mix, although gov sales is small small\".",
+  "generic_title_rule": "A generic title like 'Account Executive' most likely sells Ramp's core corporate card/expense platform to private businesses; only titles explicitly tied to 'public sector' or 'government' sell into state/local/education accounts.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Ramp for Public Sector"
+  ],
+  "gov_markers": [
+   "public sector",
+   "government",
+   "state & local government",
+   "education",
+   "agency",
+   "K-12",
+   "grant"
+  ],
   "non_gov_markers": [
-   "Startups",
-   "Small business",
-   "Mid market",
-   "Enterprise",
+   "startups",
+   "small business",
+   "mid market",
+   "enterprise",
    "businesses"
   ],
-  "federal_markers": [],
+  "federal_markers": [
+   "FedRAMP"
+  ],
   "sources": [
    {
     "url": "https://ramp.com/",
     "quote": "Join the 100,000 + businesses simplifying their finances with Ramp."
    },
    {
-    "url": "https://ramp.com/",
-    "quote": "Startups Small business Mid market Enterprise"
+    "url": "https://ramp.com/government",
+    "quote": "1,600+ innovative government and education organizations run on Ramp:"
    }
   ],
   "read_on": "2026-12-30",
-  "by": "agent:three-companies-2026-12-30"
+  "by": "owner"
  }
 }

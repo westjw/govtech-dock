@@ -11447,8 +11447,12 @@
   {
    "supplier_id": "ramp",
    "name": "Ramp",
-   "status": "publish",
-   "website": "https://ramp.com"
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "ramp"
+    }
+   }
   },
   {
    "supplier_id": "rampart-usa-corporation",
@@ -74585,24 +74589,6 @@
    "source": {
     "url": "https://abshow.expocad.com/Events/abc26/index.html",
     "quote": "Ramaker & Associates Inc."
-   }
-  },
-  {
-   "supplier_id": "ramp",
-   "industry": "general-gov/finance-and-erp",
-   "basis": "own_site",
-   "source": {
-    "url": "https://ramp.com",
-    "quote": "Corporate cards Expense management Spend management Budgets Banking Travel Reimbursements Procurement Accounts payable Vendor management Approvals Security Trust Mobile app Ramp Sheets"
-   }
-  },
-  {
-   "supplier_id": "ramp",
-   "industry": "higher-education/business-and-finance",
-   "basis": "conference",
-   "source": {
-    "url": "https://exhibits.nacuboannualmeeting.org/2026/exhibitor_list.cfm",
-    "quote": "Ramp"
    }
   },
   {

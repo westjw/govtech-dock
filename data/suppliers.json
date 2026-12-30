@@ -43568,30 +43568,6 @@
   "researched": false
  },
  {
-  "id": "ramp",
-  "name": "Ramp",
-  "website": null,
-  "location": null,
-  "year_founded": null,
-  "sector": "General Gov",
-  "category": "Suppliers & Services",
-  "description": "Equipment / Components - exhibited at NIGP 2026, NACUBO 2026, GFOA 2026",
-  "ats": {
-   "type": "unknown",
-   "ref": null
-  },
-  "hiring": {
-   "status": "Unknown",
-   "note": "not researched",
-   "roles": [],
-   "checked": null
-  },
-  "govtech": false,
-  "vendor_type": "Equipment / Components",
-  "source": "NIGP 2026; GFOA 2026; NACUBO 2026",
-  "researched": false
- },
- {
   "id": "rampart-usa-corporation",
   "name": "Rampart USA Corporation",
   "website": null,

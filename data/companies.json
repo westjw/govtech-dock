@@ -296701,7 +296701,7 @@
     "website": "https://ramp.com/",
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "Corporate cards, expense management, travel and accounts payable software.",
+    "description": "Corporate cards, expense management, travel and accounts payable software. - exhibited at NIGP 2026, GFOA 2026, NACUBO 2026",
     "ats": {
       "type": "ashby",
       "ref": "ramp"
@@ -296716,6 +296716,6 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "research pass: owner request 2026-12-30"
+    "source": "research pass: owner request 2026-12-30; NIGP 2026; GFOA 2026; NACUBO 2026"
   }
 ]
