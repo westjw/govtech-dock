@@ -1,9 +1,19 @@
 #!/usr/bin/env python3
-"""Export the dock to the classic 6-tab styled workbook (GovTech_Company_Tracker.xlsx).
+"""Export the dock to the styled workbook (GovTech_Company_Tracker.xlsx).
 
-Reads data/companies.json + data/schema.json; writes exports/GovTech_Company_Tracker.xlsx.
-Layout matches the original Cowork spreadsheet: one filterable table per sector tab,
-Arial, banded rows, category dropdown, bold-green hiring column.
+Reads data/companies.json + data/schema.json (and, where they are, data/scope_profiles.json
+and data/board.json); writes exports/GovTech_Company_Tracker.xlsx. Layout matches the
+original Cowork spreadsheet: one filterable table per sector tab, Arial, banded rows,
+category dropdown, bold-green hiring column.
+
+THE RUNNING LIST OF EVERY COMPANY (the owner, 2026-12-30: "we need a large running list of
+companies and their catagories saved somewhere"). The workbook opens on ALL_TAB: every
+company on file in one filterable table, A to Z, with its group (sector and category, and
+every other group it is filed under), who buys from it, its website and its open roles on
+the board. Every tab also says who buys. WHO BUYS is the company's profile
+(data/scope_profiles.json: government first, mixed, business first), and "Not read yet"
+where no profile is on file: never guessed from the group. The nightly rebuilds it after
+the data commit, also on a night the site gate refuses the deploy (refresh.yml).
 """
 from __future__ import annotations
 
@@ -26,7 +36,20 @@ OUT = ROOT / "exports"
 
 FONT = "Arial"
 HEADERS = ["Company", "Location", "Year Founded", "Category", "Description", None,  # [5] set at runtime
-           "Also filed under"]
+           "Also filed under", "Who buys", "Open roles on the board"]
+
+ALL_TAB = "All companies"
+ALL_HEAD, ALL_BAND = "34495E", "F2F4F4"
+ALL_HEADERS = ["Company", "Sector", "Category", "Also filed under", "Who buys",
+               "Government line", "Sells to government?", "Open roles on the board",
+               "Website", None, "Location", "Description"]          # [9] the hiring column
+ALL_WIDTHS = [34, 22, 30, 40, 16, 30, 14, 12, 34, 34, 26, 78]
+
+# the profile's own words, as a person reads them; anything else on file is said as it is
+WHO = {"government-first": "Government first", "mixed": "Mixed",
+       "business-first": "Business first", "unknown": "Unknown"}
+NOT_READ = "Not read yet"
+SELLS = {"yes": "Yes", "no": "No", "unclear": "Unclear"}
 STATUS_COLOR = {"Yes": "1E8449", "Sales (non-AE)": "B9770E",
                 "None found": "7F8C8D", "Unknown": "7F8C8D"}
 THIN = Side(style="thin", color="D9D9D9")
@@ -67,13 +90,70 @@ def row_values(comp: dict, trace: tuple | None = None) -> list:
             comp["category"], desc, hire_text, also]
 
 
+def _read(name: str, empty):
+    """A data file the workbook ADDS to (profiles, the board): `empty` where it is not
+    there or will not read, so a missing one costs its columns, never the workbook."""
+    try:
+        got = json.load(open(DATA / name))
+    except (OSError, ValueError):
+        return empty
+    return got if isinstance(got, type(empty)) else empty
+
+
+def who_buys(comp: dict, profiles: dict) -> str:
+    """Who buys from a company, by its profile: "Not read yet" where there is none."""
+    p = profiles.get(comp.get("id"))
+    b = p.get("buyers") if isinstance(p, dict) else None
+    return WHO.get(b, str(b)) if b else NOT_READ
+
+
+def gov_line(comp: dict, profiles: dict) -> str:
+    """What the company calls its government line, by its profile ("" where none)."""
+    p = profiles.get(comp.get("id"))
+    words = p.get("gov_line") if isinstance(p, dict) else None
+    return "; ".join(str(w) for w in words if str(w).strip()) if isinstance(words, list) else ""
+
+
+def open_roles(board: dict) -> dict:
+    """{company id: the open roles the board shows for it}, off its organization record."""
+    out = {}
+    for o in board.get("organizations") or []:
+        if isinstance(o, dict) and isinstance(o.get("open_roles"), int):
+            out[o.get("id")] = o["open_roles"]
+    return out
+
+
+def all_values(comp: dict, profiles: dict, roles: dict, trace: tuple | None = None) -> list:
+    """One row of ALL_TAB, in ALL_HEADERS order: the sector tab's own fields (row_values)
+    with the company's sector, who buys and its board beside them."""
+    name, location, _year, category, desc, hire_text, also = row_values(comp, trace)[:7]
+    sells = comp.get("sells_to_gov")
+    return [name, comp.get("sector", ""), category, also, who_buys(comp, profiles),
+            gov_line(comp, profiles), SELLS.get(sells, str(sells or "")),
+            roles.get(comp.get("id"), 0), comp.get("website") or "", hire_text, location, desc]
+
+
+def _header(ws, headers: list, head: str) -> None:
+    for c, h in enumerate(headers, start=1):
+        cell = ws.cell(row=1, column=c, value=h)
+        cell.font = Font(name=FONT, size=11, bold=True, color="FFFFFF")
+        cell.fill = PatternFill("solid", fgColor=head)
+        cell.alignment = Alignment(horizontal="left", vertical="center")
+        cell.border = BORDER
+    ws.row_dimensions[1].height = 20
+
+
 def main() -> None:
     companies = json.load(open(DATA / "companies.json"))
+    profiles = _read("scope_profiles.json", {})
+    roles = open_roles(_read("board.json", {}))
     schema = json.load(open(DATA / "schema.json"))
     meta = json.load(open(DATA / "meta.json"))
     stamp = dt.date.fromisoformat(meta["last_run"]).strftime("%-m/%-d/%y") \
         if meta.get("last_run") else "never"
-    headers = HEADERS[:5] + [f"Hiring AEs? ({stamp})"] + HEADERS[6:]
+    hiring = f"Hiring AEs? ({stamp})"
+    headers = HEADERS[:5] + [hiring] + HEADERS[6:]
+    all_headers = ALL_HEADERS[:9] + [hiring] + ALL_HEADERS[10:]
     try:
         cat = json.load(open(DATA / "conferences.json")).get("conferences") or []
     except (OSError, ValueError):
@@ -84,31 +164,56 @@ def main() -> None:
     wb = openpyxl.Workbook()
     wb.remove(wb.active)
 
+    # THE RUNNING LIST: every company, A to Z, opened first
+    ws = wb.create_sheet(ALL_TAB)
+    ws.sheet_properties.tabColor = ALL_HEAD
+    _header(ws, all_headers, ALL_HEAD)
+    r = 2
+    for comp in sorted(companies, key=lambda c: (str(c.get("name") or "").casefold(), str(c.get("id")))):
+        status = comp["hiring"]["status"]
+        for c, v in enumerate(all_values(comp, profiles, roles, trace), start=1):
+            cell = ws.cell(row=r, column=c, value=v)
+            cell.border = BORDER
+            if c == 8:
+                cell.alignment = Alignment(horizontal="center")
+            if c == 10:
+                cell.font = Font(name=FONT, size=11, color=STATUS_COLOR.get(status, "7F8C8D"),
+                                 bold=(status == "Yes"))
+            else:
+                cell.font = Font(name=FONT, size=11)
+            if r % 2 == 0:
+                cell.fill = PatternFill("solid", fgColor=ALL_BAND)
+        r += 1
+    for i, w in enumerate(ALL_WIDTHS, start=1):
+        ws.column_dimensions[get_column_letter(i)].width = w
+    ws.auto_filter.ref = f"A1:{get_column_letter(len(all_headers))}{r - 1}"
+    ws.freeze_panes = "B2"
+    ws.cell(row=1, column=1).comment = Comment(
+        "Every company on file, rebuilt each night from the govtech-dock repo. Who buys is the "
+        "company's profile (Not read yet where it has none). Filter any column; edit "
+        "data/companies.json, never this file.", "govtech-dock")
+
     for k, sec in enumerate(schema["sectors"], start=1):
         col = get_column_letter(k)        # this tab's column on LISTS
         head, band = sec["xlsx"]["head"], sec["xlsx"]["band"]
         ws = wb.create_sheet(sec["name"])
         ws.sheet_properties.tabColor = head
 
-        for c, h in enumerate(headers, start=1):
-            cell = ws.cell(row=1, column=c, value=h)
-            cell.font = Font(name=FONT, size=11, bold=True, color="FFFFFF")
-            cell.fill = PatternFill("solid", fgColor=head)
-            cell.alignment = Alignment(horizontal="left", vertical="center")
-            cell.border = BORDER
-        ws.row_dimensions[1].height = 20
+        _header(ws, headers, head)
 
         rows = [c for c in companies if c["sector"] == sec["name"]]
         rows.sort(key=lambda c: sec["categories"].index(c["category"]))  # stable: keeps file order within category
         r = 2
         for comp in rows:
-            values = row_values(comp, trace)
+            values = row_values(comp, trace) + [who_buys(comp, profiles), roles.get(comp.get("id"), 0)]
             h = comp["hiring"]
             for c, v in enumerate(values, start=1):
                 cell = ws.cell(row=r, column=c, value=v)
                 cell.border = BORDER
                 if c == 3:
                     cell.number_format = "0"
+                    cell.alignment = Alignment(horizontal="center")
+                if c == 9:
                     cell.alignment = Alignment(horizontal="center")
                 if c == 6:
                     cell.font = Font(name=FONT, size=11,
@@ -120,7 +225,7 @@ def main() -> None:
                     cell.fill = PatternFill("solid", fgColor=band)
             r += 1
 
-        for i, w in enumerate([34, 26, 14, 24, 78, 34, 40], start=1):
+        for i, w in enumerate([34, 26, 14, 24, 78, 34, 40, 16, 12], start=1):
             ws.column_dimensions[get_column_letter(i)].width = w
         ws.auto_filter.ref = f"A1:{get_column_letter(len(headers))}{r - 1}"
         ws.freeze_panes = "A2"
@@ -149,8 +254,13 @@ def main() -> None:
 
     path = OUT / "GovTech_Company_Tracker.xlsx"
     wb.save(path)
-    print(f"wrote {path.relative_to(ROOT)} ({len(companies)} companies, "
-          f"{len(schema['sectors'])} tabs)")
+    said = {}
+    for comp in companies:
+        k = who_buys(comp, profiles)
+        said[k] = said.get(k, 0) + 1
+    print(f"wrote {path.relative_to(ROOT)} ({len(companies)} companies: {ALL_TAB!r} and "
+          f"{len(schema['sectors'])} sector tabs; who buys: "
+          + ", ".join(f"{k} {n}" for k, n in sorted(said.items(), key=lambda kv: -kv[1])) + ")")
 
 
 if __name__ == "__main__":

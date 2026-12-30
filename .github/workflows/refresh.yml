@@ -372,9 +372,15 @@ jobs:
         run: python scripts/build_site.py --check-only
 
       - name: Regenerate spreadsheet
+        # THE RUNNING LIST OF EVERY COMPANY (owner, 2026-12-30), rebuilt ALSO on a night
+        # the alarm above sounds: the data is committed by then, and the workbook only
+        # mirrors it. On 12-28 and 12-30 the gate refused and the list stayed a day old.
+        # Never when the data commit did not land (a failed crawl, a failed push).
+        if: ${{ !cancelled() && steps.data.outcome == 'success' }}
         run: python scripts/export_xlsx.py
 
       - name: Commit the spreadsheet
+        if: ${{ !cancelled() && steps.data.outcome == 'success' }}
         run: |
           git add -A
           if git diff --cached --quiet; then

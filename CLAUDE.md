@@ -20,7 +20,10 @@ Cowork spreadsheet, and the board is now the product being launched. Three parts
    `scripts/roles.py` (family / seniority / work mode), `scripts/salary.py`
    (pay out of prose), `scripts/build_board.py` (postings → board.json),
    `scripts/build_site.py` (what ships to `public/`),
-   `scripts/export_xlsx.py`, `scripts/selftest.py` (offline QA).
+   `scripts/export_xlsx.py` (the nightly workbook `exports/GovTech_Company_Tracker.xlsx`,
+   which opens on "All companies": the owner's running list of every company, its groups and
+   who buys, 2026-12-30, `check_the_workbook_is_a_running_list_of_every_company_and_who_buys`),
+   `scripts/selftest.py` (offline QA).
 3. **Site** — `index.html`, a single-file static app reading `data/` at
    runtime, plus `alerts.html` and a few Cloudflare Pages Functions under
    `functions/`.
@@ -3101,7 +3104,8 @@ rulings on those counts:
   685 -> 375 a 45% fall against `MAX_HIRING_DROP` 40%. It runs as the Cloudflare Pages build
   command (`python3 scripts/build_site.py`: a refusal fails the build and leaves the old site
   up) and as refresh.yml's "Sound the alarm" step (`--check-only`, after the data commit; a
-  red step there also skips the spreadsheet, the AE email and the digests, and the role
+  red step there also skips the AE email and the digests, but not the spreadsheet since
+  2026-12-30, which runs on `steps.data.outcome == 'success'`; and the role
   review follows only a refresh that succeeded). Its baseline is the best of the 7 newest
   snapshots before tonight's (`previous_snapshot`), so it keeps refusing until a week of
   smaller snapshots has replaced them, and `build_site.py --force` would leave it blind on

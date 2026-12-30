@@ -15999,6 +15999,100 @@ def check_the_spreadsheet_says_where_else_a_company_is_filed() -> int:
     return errors
 
 
+def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
+    """The owner, 2026-12-30: "we need a large running list of companies and their catagories
+    saved somewhere". The nightly workbook opens on export_xlsx.ALL_TAB, every company on file
+    A to Z with its sector, category, every other group, who buys (its profile, "Not read
+    yet" where none: never guessed), its government line, whether it sells to government,
+    its open roles on the board and its website; every sector tab says who buys and its open
+    roles after "Also filed under". A missing profiles file or board costs those columns,
+    never the workbook. And the nightly rebuilds it on a night the site gate's alarm sounds,
+    never on one whose data commit did not land."""
+    import openpyxl
+    import export_xlsx as xl
+    errors = 0
+    base = {"category": "Patrol", "sector": "Fixture Safety", "hiring": {"status": "Yes", "note": "AE"}}
+    cos = [dict(base, id="zeta", name="Zeta Works", website="https://zeta.example/", sells_to_gov="yes"),
+           dict(base, id="acme", name="acme", website="https://acme.example/"),
+           dict(base, id="mid", name="Mid Co", sells_to_gov="unclear", hiring={"status": "Unknown"})]
+    profiles = {"zeta": {"buyers": "government-first", "gov_line": ["City Services", "K-12"]},
+                "acme": {"buyers": "mixed", "gov_line": []}}
+    board = {"organizations": [{"id": "zeta", "open_roles": 4}, {"id": "acme", "open_roles": 0}],
+             "postings": []}
+    keep = (xl.OUT, xl.ROOT, xl.DATA)
+
+    def build(extra: dict) -> dict:
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+        try:
+            (tmp / "data").mkdir()
+            for name, doc in dict({"companies.json": cos, "schema.json": _placement_schema(),
+                                   "meta.json": {"last_run": "2026-12-30"}}, **extra).items():
+                (tmp / "data" / name).write_text(doc if isinstance(doc, str) else json.dumps(doc))
+            xl.OUT, xl.ROOT, xl.DATA = tmp / "out", tmp, tmp / "data"
+            with contextlib.redirect_stdout(io.StringIO()):
+                xl.main()
+            wb = openpyxl.load_workbook(tmp / "out" / "GovTech_Company_Tracker.xlsx", read_only=True)
+            got = {"names": wb.sheetnames, "active": wb.active.title,
+                   "all": list(wb[xl.ALL_TAB].iter_rows(values_only=True)),
+                   "tab": list(wb["Fixture Safety"].iter_rows(values_only=True))}
+            wb.close()
+            return got
+        finally:
+            xl.OUT, xl.ROOT, xl.DATA = keep
+            shutil.rmtree(tmp, ignore_errors=True)
+    try:
+        got = build({"scope_profiles.json": profiles, "board.json": board})
+        bare = build({"scope_profiles.json": "{not json"})
+    except Exception as exc:                       # noqa: BLE001 - a crash is the failure
+        return fail(f"export_xlsx.main() crashed building the running list: {type(exc).__name__}: {exc}")
+    if got["names"][0] != xl.ALL_TAB or got["active"] != xl.ALL_TAB:
+        errors += fail(f"the workbook does not open on the running list: tabs {got['names']}, "
+                       f"opens on {got['active']!r}")
+    head, rows = got["all"][0], got["all"][1:]
+    want = ("Company", "Sector", "Category", "Also filed under", "Who buys", "Government line",
+            "Sells to government?", "Open roles on the board", "Website", "Hiring AEs? (12/30/26)",
+            "Location", "Description")
+    if tuple(head) != want:
+        errors += fail(f"the running list's columns are {head}, not {want}")
+    by = {r[0]: r for r in rows}
+    if [r[0] for r in rows] != ["acme", "Mid Co", "Zeta Works"]:
+        errors += fail(f"the running list is not every company A to Z, case aside: {[r[0] for r in rows]}")
+    z, a, m = by.get("Zeta Works") or (), by.get("acme") or (), by.get("Mid Co") or ()
+    if z[1:3] != ("Fixture Safety", "Patrol") or z[4:9] != ("Government first", "City Services; K-12",
+                                                            "Yes", 4, "https://zeta.example/") \
+            or z[9] != "Yes - AE":
+        errors += fail(f"a profiled company's row does not carry its group, who buys, its government "
+                       f"line, its buyer read, its open roles, its website and its hiring: {z}")
+    if a[4:8] != ("Mixed", None, None, 0) or m[4:8] != ("Not read yet", None, "Unclear", 0):
+        errors += fail(f"who buys is not the profile's word, or 'Not read yet' where there is none "
+                       f"(never guessed), or a company off the board does not show 0 roles: {a}, {m}")
+    tab = got["tab"]
+    if tab[0][6:9] != ("Also filed under", "Who buys", "Open roles on the board") \
+            or {r[0]: r[7:9] for r in tab[1:]} != {"Zeta Works": ("Government first", 4),
+                                                    "acme": ("Mixed", 0), "Mid Co": ("Not read yet", 0)}:
+        errors += fail(f"a sector tab does not say who buys and the open roles after 'Also filed "
+                       f"under': {tab[0]}")
+    if {r[0]: r[4] for r in bare["all"][1:]} != {"acme": "Not read yet", "Mid Co": "Not read yet",
+                                                  "Zeta Works": "Not read yet"} \
+            or any(r[7] != 0 for r in bare["all"][1:]):
+        errors += fail("a profiles file that will not read, or no board, does not leave who buys "
+                       "'Not read yet' and the roles at 0")
+    # the nightly: the spreadsheet steps run after the data commit, also when the alarm sounded
+    flow = (ROOT / ".github" / "workflows" / "refresh.yml").read_text()
+    cond = "if: ${{ !cancelled() && steps.data.outcome == 'success' }}"
+    for step in ("Regenerate spreadsheet", "Commit the spreadsheet"):
+        i = flow.find(f"      - name: {step}\n")
+        j = flow.find("\n      - name:", i + 1)
+        if i < 0 or cond not in flow[i:j]:
+            errors += fail(f"refresh.yml's {step!r} step does not run on a night the gate's alarm "
+                           f"sounded ({cond}): the running list goes a day stale every refused night")
+    if not (0 <= flow.find("id: data") < flow.find("- name: Sound the alarm if the board collapsed")
+            < flow.find("- name: Regenerate spreadsheet")):
+        errors += fail("refresh.yml no longer commits the data, then sounds the alarm, then rebuilds "
+                       "the spreadsheet")
+    return errors
+
+
 def check_every_reader_sees_every_group_a_company_is_filed_under() -> int:
     """A company is filed under its main group and its extras (placements.
     filings, index.html coFilings), and the readers that knew the main group
@@ -60740,13 +60834,14 @@ def check_the_workbook_category_dropdowns_read_a_hidden_list() -> int:
         export_xlsx.ROOT, export_xlsx.OUT = keep
         shutil.rmtree(tmp, ignore_errors=True)
     names = [s["name"] for s in schema["sectors"]]
-    if wb.sheetnames != names + [export_xlsx.LISTS]:
-        return fail(f"the workbook's tabs are {wb.sheetnames}; one per sector in schema.json "
-                    f"order, then the list sheet {export_xlsx.LISTS!r}")
+    if wb.sheetnames != [export_xlsx.ALL_TAB] + names + [export_xlsx.LISTS]:
+        return fail(f"the workbook's tabs are {wb.sheetnames}; the running list "
+                    f"{export_xlsx.ALL_TAB!r}, one per sector in schema.json order, then the "
+                    f"list sheet {export_xlsx.LISTS!r}")
     lists = wb[export_xlsx.LISTS]
-    if lists.sheet_state != "hidden" or wb.active.title != names[0]:
+    if lists.sheet_state != "hidden" or wb.active.title != export_xlsx.ALL_TAB:
         errors += fail(f"the list sheet is {lists.sheet_state} and the workbook opens on "
-                       f"{wb.active.title!r}; it is hidden and the first sector tab opens")
+                       f"{wb.active.title!r}; it is hidden and the running list opens")
     for sec in schema["sectors"]:
         ws = wb[sec["name"]]
         dvs = [dv for dv in ws.data_validations.dataValidation if dv.type == "list"]
@@ -154220,6 +154315,7 @@ def main() -> int:
                            f"crashed: {type(e).__name__}: {e}")
             break
     errors += check_the_workbook_category_dropdowns_read_a_hidden_list()
+    errors += check_the_workbook_is_a_running_list_of_every_company_and_who_buys()
 
     import roles as _roles
     for title, expected in FAMILY_CASES:
