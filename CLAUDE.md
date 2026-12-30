@@ -3134,6 +3134,24 @@ rulings on those counts:
   and `sanity_check` counts `unreadable or read_failed`. Not `roles_from_storage` alone: a
   board that answered empty with a role on file did not fail.
   `check_the_gate_sees_a_failed_read_under_a_stored_role`.
+  A BOARD THE OWNER CHOSE SHOWS ITS LAST WHOLE READ WHEN ITS READ FAILS (2026-12-30, the
+  owner: "keep the last full read for Gainwell"). Gainwell's SuccessFactors list read in
+  part on 12-22, 12-28 and 12-30 and a stored role stood in for 316-333 postings; 12-22
+  passed the gate (before the unread leg above), and on 12-28 and 12-30 it stopped the
+  night's deploy and digests. For a company in `build_board.CARRY_BOARDS`
+  (Gainwell only; another needs his word) the crawl keeps the rows of the last night its
+  board read with no error in `data/whole_reads.json` (title, place, address and the
+  employer's posted date as the fetcher gave them; an empty answer as no rows) and, on a
+  night its read fails, shows them
+  in place of the stored role for at most `CARRY_DAYS` (2) days after that read. A carried
+  night never renews the date. The rows go through every rule tonight's rows do and keep
+  their ids (posting_id), so saved roles hold and `history_first_seen` dates them: never
+  mailed as new. The organization keeps `read_failed` (the watchdog and the gate's unread
+  leg still count it, against the week's best; the desk's unread queue keys on
+  `unreadable`, which a carry clears as a stored role does) and says `carried_from`, which
+  ships: each role's page says it is from that read. Seeded 2026-12-30 from the 12-29
+  refresh's board (6950661b), the last night it read whole.
+  `check_a_board_the_owner_chose_carries_its_last_whole_read`.
   THE RECORD IS ANCHORED TO THE SCOPE, NOT ONLY THE DATE (2026-12-08): it carries `scope`
   (`roles.BOARD_SCOPE`), the crawl writes the same name into every snapshot, and only a
   snapshot after `on` with the record's scope counts, so an old-code nightly dated after

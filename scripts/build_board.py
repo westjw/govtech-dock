@@ -1878,7 +1878,7 @@ def conference_rows(cat: list, orgs: list, companies: list, floors: dict | None 
 CRAWL_FIELDS = ("unreadable", "roles_from_storage", "enumerable",
                 "offtopic_dropped", "federal_dropped", "scan_lead",
                 "page_read", "on_giants_board", "read_failed",
-                "unreadable_since", "unreadable_since_at_least")
+                "unreadable_since", "unreadable_since_at_least", "carried_from")
 
 # A company nobody has crawled yet. Every crawl-owned field is None - not the
 # False or the count a read would have produced - because nothing was read.
@@ -1895,6 +1895,128 @@ def read_failed(fetch_err, from_storage: bool) -> str | None:
     A board that ANSWERED with an empty list and has a role on file is not a
     failed read (seven companies show stored roles every night that way)."""
     return str(fetch_err)[:60] if (from_storage and fetch_err) else None
+
+
+# THE LAST WHOLE READ OF A BOARD THAT READS IN PART (the owner, 2026-12-30: "keep the
+# last full read for Gainwell"). Gainwell's SuccessFactors list states its total, and on
+# 2026-12-22, 12-28 and 12-30 its pages carried fewer rows than that, so the walk refused
+# the read (ats.successfactors_walk: "read in part, so not read") and one stored role
+# stood in for 316 to 333 postings. 12-22 passed the site gate (before its unread leg of
+# 12-24); on 12-28 and 12-30 the gate (build_site.sanity_check) stopped the night's
+# deploy and its digests. So for a company in CARRY_BOARDS the crawl keeps the rows of
+# the last night its board read WHOLE (data/whole_reads.json: title, place, address and
+# the employer's posted date, as the fetcher gave them), and on a night its read FAILS it
+# shows those rows
+# in place of the stored role, for at most CARRY_DAYS days after that read:
+#  - ONLY A READ WITH NO ERROR IS KEPT. An empty answer is kept as no rows, so a board
+#    that closed every role carries nothing on a failure after it.
+#  - A CARRIED NIGHT NEVER RENEWS THE READ. The date kept is the read's, so a board that
+#    goes on failing falls back, after CARRY_DAYS days, to its stored role and the gate.
+#  - THE ROWS GO THROUGH EVERY RULE TONIGHT'S ROWS DO (titles, rulings, families, scope),
+#    as a stored role does. Their ids are the ones that read gave (posting_id hashes the
+#    title, the address and the place), so saved roles hold and history_first_seen dates
+#    each one: a carried posting is never mailed as new.
+#  - THE ORGANIZATION SAYS SO: `carried_from`, the night of that read, beside
+#    `read_failed`, which stays (the read did fail: the watchdog counts it, and the
+#    gate's unread leg counts what is still missing against the week's best). Each
+#    role's page says it is from that night's read. (The desk's unread-board queue keys
+#    on `unreadable`, which a carry clears as a stored role does, so the desk does not
+#    list a carried board.)
+#  - ONLY THE COMPANIES NAMED HERE: the owner chose it for Gainwell.
+CARRY_BOARDS = frozenset({"gainwell-technologies"})
+CARRY_DAYS = 2
+# in DATA as it stands when a function here is CALLED (the suite's sandbox moves it; a
+# path bound at import would read and write the real file from inside the sandbox)
+WHOLE_READS = "whole_reads.json"
+_WHOLE_READS_NOTE = (
+    "Written by scripts/build_board.py, never by hand: the rows of the last night each "
+    "board in build_board.CARRY_BOARDS read whole (title, place, address and the "
+    "employer's posted date, as its fetcher gave them), shown in place of a read that fails for at most "
+    "build_board.CARRY_DAYS days after `read_on` (the owner, 2026-12-30: \"keep the last "
+    "full read for Gainwell\").")
+
+
+def whole_read_rows(jobs) -> list[dict]:
+    """The rows a whole read is kept as: title, place and address exactly as the fetcher
+    gave them (posting_id hashes those three, so a carried row keeps its id), and the
+    employer's own posted date where the row has one (a SuccessFactors row always says
+    it, and derived() takes it only from the row: a carried night without it would drop
+    "employer posted" from every role). Sorted so the file changes only where the board
+    did. A row with no title or address is no posting and is not kept. These are the
+    SuccessFactors row's fields; a company added to CARRY_BOARDS on another vendor needs
+    its rows' fields checked against derived() first (pay, the ad)."""
+    out = []
+    for j in jobs or ():
+        if not isinstance(j, dict):
+            continue
+        t, u = j.get("title"), j.get("url")
+        if isinstance(t, str) and t.strip() and isinstance(u, str) and u.strip():
+            r = {"title": t, "location": str(j.get("location") or ""), "url": u}
+            if isinstance(j.get("posted"), str) and j["posted"]:
+                r["posted"] = j["posted"]
+            out.append(r)
+    return sorted(out, key=lambda r: (r["url"], r["title"], r["location"]))
+
+
+def load_whole_reads(path: pathlib.Path | None = None) -> dict:
+    """{company id: {"read_on": day, "rows": [...]}} off data/whole_reads.json. {} for no
+    file, or one that will not read: a carry is a stand-in, and a file that will not read
+    carries nothing (the next whole read writes it anew)."""
+    path = DATA / WHOLE_READS if path is None else path
+    try:
+        doc = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+    boards = doc.get("boards") if isinstance(doc, dict) else None
+    return {k: v for k, v in boards.items() if isinstance(v, dict)} if isinstance(boards, dict) else {}
+
+
+def note_whole_read(reads: dict, cid: str, fetch_err, jobs, today: str) -> bool:
+    """Keep tonight's read of a CARRY_BOARDS company when its board answered with no
+    error (a read with an error is never kept: see CARRY_BOARDS). True where it changed."""
+    if cid not in CARRY_BOARDS or fetch_err:
+        return False
+    entry = {"read_on": today, "rows": whole_read_rows(jobs)}
+    if reads.get(cid) == entry:
+        return False
+    reads[cid] = entry
+    return True
+
+
+def carried_read(reads: dict, cid: str, fetch_err, today: str) -> tuple[list, str | None]:
+    """(rows, the night they were read) of the last whole read, standing in for tonight's
+    FAILED read of a CARRY_BOARDS company, or ([], None): no failure, no whole read on
+    file, none with a row, or one read more than CARRY_DAYS days before `today`."""
+    if cid not in CARRY_BOARDS or not fetch_err:
+        return [], None
+    e = reads.get(cid)
+    if not isinstance(e, dict) or not isinstance(e.get("rows"), list):
+        return [], None
+    on = str(e.get("read_on") or "")
+    try:
+        age = (dt.date.fromisoformat(today) - dt.date.fromisoformat(on)).days
+    except ValueError:
+        return [], None
+    if not 0 <= age <= CARRY_DAYS:
+        return [], None
+    rows = [dict(r) for r in e["rows"] if isinstance(r, dict)
+            and isinstance(r.get("title"), str) and r["title"].strip()
+            and isinstance(r.get("url"), str) and r["url"].strip()]
+    return (rows, on) if rows else ([], None)
+
+
+def write_whole_reads(reads: dict, path: pathlib.Path | None = None) -> bool:
+    """data/whole_reads.json, rewritten only where it changed. True where it was."""
+    path = DATA / WHOLE_READS if path is None else path
+    text = json.dumps({"_comment": _WHOLE_READS_NOTE,
+                       "boards": {k: reads[k] for k in sorted(reads)}}, indent=1) + "\n"
+    try:
+        if path.read_text() == text:
+            return False
+    except OSError:
+        pass
+    path.write_text(text)
+    return True
 
 
 def page_went_dark(c: dict, fetch_err, shown: bool, listed: int,
@@ -2438,6 +2560,11 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     # postings last night and reads nothing tonight (page_went_dark()).
     if crawl.get("read_failed"):
         o["read_failed"] = crawl["read_failed"]
+        # ...AND THE NIGHT OF THE WHOLE READ WHOSE ROWS STAND IN FOR IT (carried_read).
+        # A key only beside a failed read, and it ships: the page says the roles are
+        # from that night's read.
+        if crawl.get("carried_from"):
+            o["carried_from"] = crawl["carried_from"]
     # THE FIRST NIGHT IN A ROW THEIR BOARD WOULD NOT READ (unreadable_since()),
     # beside either mark above. A key only where there is one.
     if crawl.get("unreadable_since") and (crawl.get("unreadable") or crawl.get("read_failed")):
@@ -4105,6 +4232,9 @@ def main() -> int:
     # careers pages that listed postings last night and read nothing tonight
     # (page_went_dark), named in the run summary
     pages_dark: list[str] = []
+    # the CARRY_BOARDS whose failed read tonight showed their last whole read instead
+    # (carried_read), named in the run summary
+    carried: list[str] = []
 
     # Fetch in parallel. Sequentially, 362 boards plus renders took 71 minutes,
     # which does not fit a daily job. Most of that is waiting on sockets, so
@@ -4251,6 +4381,9 @@ def main() -> int:
     last_url = last_links(read_cache(), prev_let + prev_notes, prev_board.get("postings") or [])
     snapped = history_first_seen()
     snapped_own = {i for i, day in snapped[0].items() if day >= LINKS_MOVED}
+    # THE LAST WHOLE READ of each board the owner chose to carry (CARRY_BOARDS): what
+    # stands in for a read that fails tonight, and what a whole read tonight renews
+    whole_reads = load_whole_reads()
 
     fetched = []
     with cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
@@ -4403,6 +4536,10 @@ def main() -> int:
         # down, which is the only thing that reads this.
         fetch_err = err
         shared = c["id"] in owns
+        # A WHOLE READ OF A BOARD THE OWNER CHOSE TO CARRY, kept for the night it fails
+        # (CARRY_BOARDS). The rows as the fetcher gave them, before any rule below.
+        if not shared:
+            note_whole_read(whole_reads, c["id"], fetch_err, jobs, today)
         if shared:
             # Somebody else's board. Keep the company on the list with its real
             # state, and no postings: a shared board is one board.
@@ -4440,6 +4577,16 @@ def main() -> int:
         # those jobs were removed on purpose because one board is one board,
         # and putting them back under the second name is the double count
         # that rule exists to prevent.
+        # ...AND ON THE NIGHT IT FAILS, THAT READ'S ROWS IN PLACE OF A STORED ROLE, for
+        # CARRY_DAYS days after it (carried_read). `err` is cleared as for a stored role:
+        # there are roles to show. The failure is kept as read_failed below, beside the
+        # night they were read (`carried_from`).
+        carried_from = None
+        if not jobs and not shared:
+            rows, on = carried_read(whole_reads, c["id"], fetch_err, today)
+            if rows:
+                jobs, err, carried_from = rows, None, on
+                carried.append(f"{c['name']} ({len(rows)} row(s) read whole on {on})")
         from_storage = False
         if not jobs and c["id"] not in owns:
             stored = _stored_roles_as_jobs(c)
@@ -4707,10 +4854,10 @@ def main() -> int:
         # role (read_failed), or at a careers page that listed postings last
         # night and reads nothing tonight (page_went_dark). `jobs` is still
         # every row this company was read with, before the title filters.
-        failed_read = read_failed(fetch_err, from_storage) or page_went_dark(
+        failed_read = read_failed(fetch_err, from_storage or bool(carried_from)) or page_went_dark(
             c, fetch_err, bool(jobs) or bool(page_read) or shared, had.get(c["id"], 0),
             prev_orgs.get(c["id"]), prev_night)
-        if failed_read and not from_storage:
+        if failed_read and not from_storage and not carried_from:
             pages_dark.append(f"{c['name']} ({failed_read})")
 
         # THE ORGANIZATION, built by org_record() - the one builder a redraw
@@ -4719,6 +4866,7 @@ def main() -> int:
             "unreadable": err,
             "roles_from_storage": from_storage or None,
             "read_failed": failed_read,
+            "carried_from": carried_from,
             "unreadable_since": unreadable_since(err or failed_read,
                                                  prev_orgs.get(c["id"]), prev_night, today),
             "unreadable_since_at_least": since_at_least(err or failed_read,
@@ -4877,6 +5025,13 @@ def main() -> int:
               f"list, but refresh had already read the role:")
         for nm in sorted(promoted_names):
             print(f"     {nm}")
+    if carried:
+        # NAMED: each read failed tonight, and the rows of its last whole read stand in
+        # for it (carried_read), for at most CARRY_DAYS days after that read
+        print(f"  {len(carried)} board(s) the owner chose to carry failed to read tonight "
+              f"and show their last whole read instead (data/whole_reads.json):")
+        for nm in sorted(carried):
+            print(f"     {nm}")
     if pages_dark:
         # NAMED: these are careers pages that listed postings on last night's
         # board and read nothing tonight (or have errored every night since
@@ -4988,6 +5143,11 @@ def main() -> int:
     # the ads, beside the board that marks them (jd_store.write: only what
     # changed is rewritten, and a company with no ad left loses its file)
     jd_store.write(jd_plan["bodies"], DATA / "jd")
+    # the last whole read of each board the owner chose to carry, beside the board
+    # that used it (write_whole_reads: only where it changed)
+    if write_whole_reads(whole_reads):
+        print("  wrote data/whole_reads.json (the last whole read of "
+              + ", ".join(sorted(k for k in whole_reads)) + ")")
     prev_path.write_text(json.dumps(payload, indent=1) + "\n")
     waiting = write_held_roles(held_rows, today, let_in=let_in, since=prev_notes + prev_let)
     if waiting:

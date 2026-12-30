@@ -275,8 +275,11 @@ def merge_lines(base: list[str], ours: list[str], theirs: list[str]) -> list[str
 
 # Files a build DRAWS. They are never merged: the side that is building takes
 # its own, and the publisher's quick rebuild redraws the board afterwards.
+# data/whole_reads.json (2026-12-30) is drawn by the crawl alone: the bot's copy
+# is that night's read, and the next whole read rewrites it anyway.
 GENERATED = ("data/board.json", "data/held_roles.json", "data/removed.json", "data/latest_diff.json",
-             "data/render_attempts.json", "data/refresh_render_attempts.json")
+             "data/render_attempts.json", "data/refresh_render_attempts.json",
+             "data/whole_reads.json")
 GENERATED_DIRS = ("data/detail/", "data/history/", "data/hiring_history/",
                   "exports/")
 

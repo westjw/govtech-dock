@@ -3510,6 +3510,10 @@ function roleView(id){
     ${o.roles_from_storage?`<div class="kv"><span class="chip warn">their board did not
       answer this run &mdash; these roles are what we read last time, not confirmed
       on this run</span></div>`:""}
+    ${o.carried_from?`<div class="kv"><span class="chip warn">their board did not read
+      in full this run &mdash; these roles are from its last full read${longDate(String(o.carried_from).slice(0,10))
+      ?`, on ${esc(longDate(String(o.carried_from).slice(0,10)))}`:""}, not confirmed
+      on this run</span></div>`:""}
 
     ${siblings.length?`<h2 style="font-size:13px;margin-top:22px">Also open at ${esc(p.company)}</h2>
       <div class="list" id="r-sibs"></div>`:""}`;

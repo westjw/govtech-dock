@@ -1,0 +1,1906 @@
+{
+ "_comment": "Written by scripts/build_board.py, never by hand: the rows of the last night each board in build_board.CARRY_BOARDS read whole (title, place, address and the employer's posted date, as its fetcher gave them), shown in place of a read that fails for at most build_board.CARRY_DAYS days after `read_on` (the owner, 2026-12-30: \"keep the last full read for Gainwell\").",
+ "boards": {
+  "gainwell-technologies": {
+   "read_on": "2026-12-29",
+   "rows": [
+    {
+     "title": "Claims Specialist- Anchorage, AK (Hybrid)",
+     "location": "Anchorage, AK, US, 99503",
+     "url": "https://jobs.gainwelltechnologies.com/job/Anchorage-Claims-Specialist-Anchorage%2C-AK-%28Hybrid%29-AK-99503/1453901400/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Provider Field Representative - Anchorage, AK",
+     "location": "Anchorage, AK, US, 99503",
+     "url": "https://jobs.gainwelltechnologies.com/job/Anchorage-Provider-Field-Representative-Anchorage%2C-AK-AK-99503/1368963500/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Account Business Manager",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Account-Business-Manager-TX-99999/1449546500/",
+     "posted": "2026-12-09"
+    },
+    {
+     "title": "Advisor, Architectural Engineer",
+     "location": "OH, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor%2C-Architectural-Engineer-OH-99999/1458381200/",
+     "posted": "2026-12-14"
+    },
+    {
+     "title": "Advisor, System Operations Manager",
+     "location": "TN, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor%2C-System-Operations-Manager-TN-99999/1439072100/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Advisor Application Architect",
+     "location": "KY, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor-Application-Architect-KY-99999/1436000500/",
+     "posted": "2026-12-27"
+    },
+    {
+     "title": "Advisor Business Analyst - BPA",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor-Business-Analyst-BPA-TX-99999/1455348500/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "Advisor Business Analyst - Requirement Validation (RV)",
+     "location": "IN, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor-Business-Analyst-Requirement-Validation-%28RV%29-IN-99999/1461243600/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Advisor Data Analyst",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor-Data-Analyst-TX-99999/1452555100/",
+     "posted": "2026-12-19"
+    },
+    {
+     "title": "Advisor Data Analyst",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor-Data-Analyst-TX-99999/1453073900/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Advisor Data Analyst",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor-Data-Analyst-TX-99999/1461413800/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "Advisor Data Exchange Operations Engineer",
+     "location": "DE, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor-Data-Exchange-Operations-Engineer-DE-99999/1459543000/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Advisor Disaster Recovery Architect",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor-Disaster-Recovery-Architect-TX-99999/1453042300/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Advisor Full Stack Java Developer (Irving, Texas)",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor-Full-Stack-Java-Developer-%28Irving%2C-Texas%29-TX-99999/1422454900/",
+     "posted": "2026-12-18"
+    },
+    {
+     "title": "Advisor Information Systems Architect",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor-Information-Systems-Architect-TX-99999/1459976500/",
+     "posted": "2026-12-18"
+    },
+    {
+     "title": "Advisor .NET Full Stack Developer (C#, ASP.NET, SQL)",
+     "location": "OK, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor-_NET-Full-Stack-Developer-%28C%2C-ASP_NET%2C-SQL%29-OK-99999/1461081300/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Application Developer (Java, C, SQL)",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Application-Developer-%28Java%2C-C%2C-SQL%29-TX-99999/1459587600/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Associate Help Desk Technician - Hybrid Gold River, CA",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Associate-Help-Desk-Technician-Hybrid-Gold-River%2C-CA-CA-99999/1452805800/",
+     "posted": "2026-12-19"
+    },
+    {
+     "title": "Associate Professional, Business Analyst - Camp Hill PA - Onsite",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Associate-Professional%2C-Business-Analyst-Camp-Hill-PA-Onsite-TX-99999/1459341800/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Associate Professional Application Designer - (Hybrid - Gold River, CA)",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Associate-Professional-Application-Designer-%28Hybrid-Gold-River%2C-CA%29-CA-99999/1447619000/",
+     "posted": "2026-12-05"
+    },
+    {
+     "title": "Associate Professional Programmer Analyst",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Associate-Professional-Programmer-Analyst-TX-99999/1459296800/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Associate Professional Quality - Remote WI",
+     "location": "WI, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Associate-Professional-Quality-Remote-WI-WI-99999/1447982800/",
+     "posted": "2026-12-04"
+    },
+    {
+     "title": "Batch Application Programmer (C, UNIX/Linux)",
+     "location": "MO, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Batch-Application-Programmer-%28C%2C-UNIXLinux%29-MO-99999/1443855600/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Batch Developer (COBOL, UNIX/C/SQL)",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Batch-Developer-%28COBOL%2C-UNIXCSQL%29-CA-99999/1456925100/",
+     "posted": "2026-12-08"
+    },
+    {
+     "title": "Batch Developer (LINUX/C/SQL)",
+     "location": "IN, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Batch-Developer-%28LINUXCSQL%29-IN-99999/1456881600/",
+     "posted": "2026-12-08"
+    },
+    {
+     "title": "Batch Developer (UNIX/C/Oracle)",
+     "location": "AL, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Batch-Developer-%28UNIXCOracle%29-AL-99999/1460097000/",
+     "posted": "2026-12-18"
+    },
+    {
+     "title": "Bilingual Call Center Representative (Medical) - Remote California",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Bilingual-Call-Center-Representative-%28Medical%29-Remote-California-CA-99999/1425735300/",
+     "posted": "2026-12-27"
+    },
+    {
+     "title": "Bilingual Call Center Representative (Medical) - Remote US",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Bilingual-Call-Center-Representative-%28Medical%29-Remote-US-TX-99999/1428912600/",
+     "posted": "2026-12-07"
+    },
+    {
+     "title": "Bilingual Members & Providers Call Center Agent- CA- Remote",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Bilingual-Members-&-Providers-Call-Center-Agent-CA-Remote-CA-99999/1394427800/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Black Belt Business Process Consultant",
+     "location": "FL, US +3 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Black-Belt-Business-Process-Consultant-FL-99999/1457508700/",
+     "posted": "2026-12-10"
+    },
+    {
+     "title": "Black Belt Business Process Consultant",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Black-Belt-Business-Process-Consultant-TX-99999/1460685000/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Business Analyst - Claims Adjudication / Financial",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Business-Analyst-Claims-Adjudication-Financial-TX-99999/1440523600/",
+     "posted": "2026-12-12"
+    },
+    {
+     "title": "Business Analyst - Claims",
+     "location": "IN, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Business-Analyst-Claims-IN-99999/1456899300/",
+     "posted": "2026-12-08"
+    },
+    {
+     "title": "Business Analyst - Requirement Validation",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Business-Analyst-Requirement-Validation-TX-99999/1440653000/",
+     "posted": "2026-12-12"
+    },
+    {
+     "title": "Business Analytics, Advisor",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Business-Analytics%2C-Advisor-TX-99999/1457266700/",
+     "posted": "2026-12-09"
+    },
+    {
+     "title": "Business System Architect (Pharmacy Benefit Management)",
+     "location": "GA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Business-System-Architect-%28Pharmacy-Benefit-Management%29-GA-99999/1368329100/",
+     "posted": "2026-12-13"
+    },
+    {
+     "title": "C Language/ASP.Net Programmer Analyst",
+     "location": "IN, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-C-LanguageASP_Net-Programmer-Analyst-IN-99999/1458048400/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "C# .NET Developer",
+     "location": "TX, US +3 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-C-_NET-Developer-TX-99999/1440141200/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "C# .NET Developer",
+     "location": "TX, US +2 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-C-_NET-Developer-TX-99999/1440141700/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "C# .Net Application Developer",
+     "location": "AR, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-C-_Net-Application-Developer-AR-99999/1459367000/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "C# .Net Application Developer",
+     "location": "TX, US +2 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-C-_Net-Application-Developer-TX-99999/1461462400/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "C/Linux Programmer Analyst",
+     "location": "MN, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-CLinux-Programmer-Analyst-MN-99999/1455777600/",
+     "posted": "2026-12-03"
+    },
+    {
+     "title": "C/Linux Programmer Analyst",
+     "location": "OH, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-CLinux-Programmer-Analyst-OH-99999/1455778300/",
+     "posted": "2026-12-03"
+    },
+    {
+     "title": "CX Solution Consultant",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-CX-Solution-Consultant-TX-99999/1437989500/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Call Center Healthcare Representative - Remote US",
+     "location": "WI, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Call-Center-Healthcare-Representative-Remote-US-WI-99999/1425011400/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Call Center Quality Assurance Supervisor - Remote CA",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Call-Center-Quality-Assurance-Supervisor-Remote-CA-CA-99999/1450745000/",
+     "posted": "2026-12-29"
+    },
+    {
+     "title": "Call Center Representative (Healthcare) - Remote California",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Call-Center-Representative-%28Healthcare%29-Remote-California-CA-99999/1426288900/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "Call Center Representative - Healthcare - Remote US",
+     "location": "FL, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Call-Center-Representative-Healthcare-Remote-US-FL-99999/1459240900/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Call Center Representative - Remote US",
+     "location": "GA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Call-Center-Representative-Remote-US-GA-99999/1454561900/",
+     "posted": "2026-12-29"
+    },
+    {
+     "title": "Call Center Representative - Remote WV",
+     "location": "WV, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Call-Center-Representative-Remote-WV-WV-99999/1458964000/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Call Center Representative- Reno, Nevada- Remote",
+     "location": "NV, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Call-Center-Representative-Reno%2C-Nevada-Remote-NV-99999/1453655300/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Case Management - Remote US",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Case-Management-Remote-US-TX-99999/1459532100/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Claims Business Analyst",
+     "location": "KY, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Claims-Business-Analyst-KY-99999/1453250700/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Claims Business Analyst",
+     "location": "WI, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Claims-Business-Analyst-WI-99999/1446758600/",
+     "posted": "2026-12-01"
+    },
+    {
+     "title": "Clinical DRG Auditor - Remote US",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Clinical-DRG-Auditor-Remote-US-TX-99999/1381452100/",
+     "posted": "2026-12-27"
+    },
+    {
+     "title": "Cloud Application Support",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Cloud-Application-Support-TX-99999/1410499600/",
+     "posted": "2026-12-12"
+    },
+    {
+     "title": "Cloud Data Solutions Architect",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Cloud-Data-Solutions-Architect-TX-99999/1417062200/",
+     "posted": "2026-12-01"
+    },
+    {
+     "title": "Contact Center Provider Services Remote USA",
+     "location": "FL, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Contact-Center-Provider-Services-Remote-USA-FL-99999/1450416600/",
+     "posted": "2026-12-29"
+    },
+    {
+     "title": "Contact Center Provider Services Remote USA",
+     "location": "MO, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Contact-Center-Provider-Services-Remote-USA-MO-99999/1448688500/",
+     "posted": "2026-12-29"
+    },
+    {
+     "title": "DAPO Specialist (Pharmacy) - Remote US",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-DAPO-Specialist-%28Pharmacy%29-Remote-US-TX-99999/1344960500/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "DRG Nurse Reviewer Appeals and Hearings- Remote",
+     "location": "FL, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-DRG-Nurse-Reviewer-Appeals-and-Hearings-Remote-FL-99999/1355056100/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Data Architect (Medicaid / Healthcare)",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Data-Architect-%28Medicaid-Healthcare%29-TX-99999/1457986100/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "Data Engineer, Advisor",
+     "location": "MD, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Data-Engineer%2C-Advisor-MD-99999/1460748400/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Data Entry Clerk - Remote US",
+     "location": "WI, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Data-Entry-Clerk-Remote-US-WI-99999/1459771800/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Dental Consultant: Oral Surgeon- California (Part-time)",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Dental-Consultant-Oral-Surgeon-California-%28Part-time%29-CA-99999/1450744300/",
+     "posted": "2026-12-12"
+    },
+    {
+     "title": "Director, Client Delivery Leader",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Director%2C-Client-Delivery-Leader-TX-99999/1201369300/",
+     "posted": "2026-12-01"
+    },
+    {
+     "title": "Drug Rebate Analyst - Remote US",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Drug-Rebate-Analyst-Remote-US-TX-99999/1453641600/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Drug Rebate Data Entry Clerk - Remote US",
+     "location": "LA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Drug-Rebate-Data-Entry-Clerk-Remote-US-LA-99999/1456904500/",
+     "posted": "2026-12-08"
+    },
+    {
+     "title": "Drug Rebate Product Manager",
+     "location": "FL, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Drug-Rebate-Product-Manager-FL-99999/1446441600/",
+     "posted": "2026-12-27"
+    },
+    {
+     "title": "EDI Helpdesk Representative - Remote MT",
+     "location": "MT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-EDI-Helpdesk-Representative-Remote-MT-MT-99999/1429337900/",
+     "posted": "2026-12-09"
+    },
+    {
+     "title": "Early Career Business Analyst",
+     "location": "NY, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Early-Career-Business-Analyst-NY-99999/1455777800/",
+     "posted": "2026-12-03"
+    },
+    {
+     "title": "Early Career Software Developer",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Early-Career-Software-Developer-TX-99999/1460540200/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "Escalation & Resolution Specialist- West Sacramento, CA (Hybrid)",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Escalation-&-Resolution-Specialist-West-Sacramento%2C-CA-%28Hybrid%29-CA-99999/1456188600/",
+     "posted": "2026-12-04"
+    },
+    {
+     "title": "Experienced Integrated Delivery Program Manager",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Experienced-Integrated-Delivery-Program-Manager-TX-99999/1439062800/",
+     "posted": "2026-12-09"
+    },
+    {
+     "title": "Experienced Nurse - Medicaid Clinical Operations",
+     "location": "MS, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Experienced-Nurse-Medicaid-Clinical-Operations-MS-99999/1457369600/",
+     "posted": "2026-12-09"
+    },
+    {
+     "title": "Experienced Project Management",
+     "location": "WI, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Experienced-Project-Management-WI-99999/1443112400/",
+     "posted": "2026-12-20"
+    },
+    {
+     "title": "Experienced Project Manager (Data Exchange)",
+     "location": "TN, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Experienced-Project-Manager-%28Data-Exchange%29-TN-99999/1460762700/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Experienced Project Manager",
+     "location": "AL, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Experienced-Project-Manager-AL-99999/1459659400/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Experienced Project Manager",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Experienced-Project-Manager-CA-99999/1460697100/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Experienced Project Manager",
+     "location": "KS, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Experienced-Project-Manager-KS-99999/1453152100/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Experienced Project Manager",
+     "location": "MT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Experienced-Project-Manager-MT-99999/1453490200/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Experienced Project Manager",
+     "location": "MT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Experienced-Project-Manager-MT-99999/1461422400/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "Experienced Project Manager",
+     "location": "RI, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Experienced-Project-Manager-RI-99999/1456513300/",
+     "posted": "2026-12-07"
+    },
+    {
+     "title": "Experienced Project Manager",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Experienced-Project-Manager-TX-99999/1460778000/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Experienced Project Manager for Customer Experience Operations",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Experienced-Project-Manager-for-Customer-Experience-Operations-CA-99999/1432445100/",
+     "posted": "2026-12-18"
+    },
+    {
+     "title": "Expert System Operations Manager",
+     "location": "IL, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Expert-System-Operations-Manager-IL-99999/1439481700/",
+     "posted": "2026-12-10"
+    },
+    {
+     "title": "Green Belt Business Process Consultant",
+     "location": "MO, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Green-Belt-Business-Process-Consultant-MO-99999/1432635900/",
+     "posted": "2026-12-18"
+    },
+    {
+     "title": "Healthcare Call Center Representative - Remote",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Healthcare-Call-Center-Representative-Remote-TX-99999/1436255100/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "Healthcare Claims, Application Designer (Montgomery, AL)",
+     "location": "GA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Healthcare-Claims%2C-Application-Designer-%28Montgomery%2C-AL%29-GA-99999/1455698300/",
+     "posted": "2026-12-03"
+    },
+    {
+     "title": "Healthcare Contact Center Agent - Remote US",
+     "location": "FL, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Healthcare-Contact-Center-Agent-Remote-US-FL-99999/1460960700/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Healthcare Customer Service Representative - Remote US",
+     "location": "FL, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Healthcare-Customer-Service-Representative-Remote-US-FL-99999/1460823600/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Healthcare Customer Support Manager - CA-US/Remote-US",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Healthcare-Customer-Support-Manager-CA-USRemote-US-CA-99999/1461337700/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "Healthcare Data Entry Specialist - Remote MT",
+     "location": "MT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Healthcare-Data-Entry-Specialist-Remote-MT-MT-99999/1401833100/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "Healthcare Systems Analyst",
+     "location": "NH, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Healthcare-Systems-Analyst-NH-99999/1439769900/",
+     "posted": "2026-12-10"
+    },
+    {
+     "title": "Identity & Access Management (IAM) Subject Matter Expert",
+     "location": "VA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Identity-&-Access-Management-%28IAM%29-Subject-Matter-Expert-VA-99999/1434575200/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Incident Responder",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Incident-Responder-TX-99999/1442732000/",
+     "posted": "2026-12-19"
+    },
+    {
+     "title": "Information Security Officer",
+     "location": "GA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Information-Security-Officer-GA-99999/1453719400/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Information Security Officer",
+     "location": "OH, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Information-Security-Officer-OH-99999/1442827400/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Information Security Officer",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Information-Security-Officer-TX-99999/1457080700/",
+     "posted": "2026-12-09"
+    },
+    {
+     "title": "Information Security Officer",
+     "location": "WI, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Information-Security-Officer-WI-99999/1454690100/",
+     "posted": "2026-12-01"
+    },
+    {
+     "title": "Infrastructure Delivery Lead",
+     "location": "CA, US +5 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Infrastructure-Delivery-Lead-CA-99999/1432320900/",
+     "posted": "2026-12-18"
+    },
+    {
+     "title": "Inpatient Coding Auditor",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Inpatient-Coding-Auditor-TX-99999/1423771400/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "Integrated Delivery Program Manager",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Integrated-Delivery-Program-Manager-TX-99999/1439051600/",
+     "posted": "2026-12-09"
+    },
+    {
+     "title": "Itemized Bill Review Coder Auditor, Lead Associate- Remote",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Itemized-Bill-Review-Coder-Auditor%2C-Lead-Associate-Remote-TX-99999/1429840100/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "LA Clinical Insight Pharmacist",
+     "location": "LA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-LA-Clinical-Insight-Pharmacist-LA-99999/1457677400/",
+     "posted": "2026-12-10"
+    },
+    {
+     "title": "LA Clinical Pharmacist",
+     "location": "LA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-LA-Clinical-Pharmacist-LA-99999/1457685900/",
+     "posted": "2026-12-10"
+    },
+    {
+     "title": "Lead AI Engineer",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Lead-AI-Engineer-TX-99999/1430626400/",
+     "posted": "2026-12-13"
+    },
+    {
+     "title": "Lead Application Architect (.NET & AWS)",
+     "location": "TX, US +2 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Lead-Application-Architect-%28_NET-&-AWS%29-TX-99999/1435390800/",
+     "posted": "2026-12-26"
+    },
+    {
+     "title": "Lead Business Analyst - BPM Trainer / eLearning",
+     "location": "PA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Lead-Business-Analyst-BPM-Trainer-eLearning-PA-99999/1425563600/",
+     "posted": "2026-12-26"
+    },
+    {
+     "title": "Lead Business Architect (Medicaid Provider)",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Lead-Business-Architect-%28Medicaid-Provider%29-TX-99999/1453722600/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Lead C/Unix/Linux Developer (Medicaid Provider)",
+     "location": "TX, US +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Lead-CUnixLinux-Developer-%28Medicaid-Provider%29-TX-99999/1451937000/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Lead Escalation & Resolution Specialist- West Sacramento, CA (Hybrid)",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Lead-Escalation-&-Resolution-Specialist-West-Sacramento%2C-CA-%28Hybrid%29-CA-99999/1456190000/",
+     "posted": "2026-12-04"
+    },
+    {
+     "title": "Medicaid Fraud, Waste & Abuse (FWA) Analyst",
+     "location": "NV, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Medicaid-Fraud%2C-Waste-&-Abuse-%28FWA%29-Analyst-NV-99999/1443261900/",
+     "posted": "2026-12-20"
+    },
+    {
+     "title": "Medical Claims Recovery Specialist (Subrogation) - Hybrid - Phoenix, AZ",
+     "location": "AZ, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Medical-Claims-Recovery-Specialist-%28Subrogation%29-Hybrid-Phoenix%2C-AZ-AZ-99999/1400339600/",
+     "posted": "2026-12-07"
+    },
+    {
+     "title": "Medical Claims Resolution Analyst - Remote US",
+     "location": "MT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Medical-Claims-Resolution-Analyst-Remote-US-MT-99999/1399526100/",
+     "posted": "2026-12-03"
+    },
+    {
+     "title": "NCPDP Application Designer",
+     "location": "LA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-NCPDP-Application-Designer-LA-99999/1447178400/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "NCPDP Application Designer",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-NCPDP-Application-Designer-TX-99999/1447177900/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "Nurse Reviewer Appeals and Hearing",
+     "location": "OH, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Nurse-Reviewer-Appeals-and-Hearing-OH-99999/1448520900/",
+     "posted": "2026-12-05"
+    },
+    {
+     "title": "Outreach & Education Supervisor- West Sacramento, CA (Hybrid)",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Outreach-&-Education-Supervisor-West-Sacramento%2C-CA-%28Hybrid%29-CA-99999/1461055400/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "PBM Clinical Account Manager",
+     "location": "CT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-PBM-Clinical-Account-Manager-CT-99999/1459936700/",
+     "posted": "2026-12-18"
+    },
+    {
+     "title": "Pediatrician - Medical Review (Part-Time, Hybrid) - California",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Pediatrician-Medical-Review-%28Part-Time%2C-Hybrid%29-California-CA-99999/1423490300/",
+     "posted": "2026-12-20"
+    },
+    {
+     "title": "Pharmacist, Advisor",
+     "location": "NJ, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Pharmacist%2C-Advisor-NJ-99999/1448501600/",
+     "posted": "2026-12-05"
+    },
+    {
+     "title": "Pharmacist, Principal",
+     "location": "LA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Pharmacist%2C-Principal-LA-99999/1431141400/",
+     "posted": "2026-12-04"
+    },
+    {
+     "title": "Pharmacy Technician Call Center - Remote US",
+     "location": "IL, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Pharmacy-Technician-Call-Center-Remote-US-IL-99999/1446611300/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "Principal, Program Management",
+     "location": "NJ, US +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Principal%2C-Program-Management-NJ-99999/1440958900/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Principal Business Analyst - Claims Configuration QNXT",
+     "location": "MT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Principal-Business-Analyst-Claims-Configuration-QNXT-MT-99999/1460463500/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "Principal Data Architect",
+     "location": "OK, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Principal-Data-Architect-OK-99999/1456847800/",
+     "posted": "2026-12-08"
+    },
+    {
+     "title": "Principal Project Manager",
+     "location": "MT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Principal-Project-Manager-MT-99999/1455758600/",
+     "posted": "2026-12-03"
+    },
+    {
+     "title": "Principal Project Manager",
+     "location": "MT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Principal-Project-Manager-MT-99999/1461440100/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "Prior Authorization & Utilization Management Specialist-Reno, Nevada- Remote",
+     "location": "NV, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Prior-Authorization-&-Utilization-Management-Specialist-Reno%2C-Nevada-Remote-NV-99999/1459233600/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Prior Authorization Pharmacist - Oregon Medicaid (Remote)",
+     "location": "MD, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Prior-Authorization-Pharmacist-Oregon-Medicaid-%28Remote%29-MD-99999/1440152600/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "Prior Authorization Pharmacy Technician - Remote US",
+     "location": "OR, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Prior-Authorization-Pharmacy-Technician-Remote-US-OR-99999/1461195100/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Prior Authorization Specialist - Remote US",
+     "location": "WI, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Prior-Authorization-Specialist-Remote-US-WI-99999/1458057300/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "Product Management (NCPDP & Pharmacy Technology)",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Product-Management-%28NCPDP-&-Pharmacy-Technology%29-TX-99999/1452160700/",
+     "posted": "2026-12-18"
+    },
+    {
+     "title": "Professional Customer Support Lead",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Professional-Customer-Support-Lead-CA-99999/1460508100/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "Proposal Production Specialist",
+     "location": "CA, US +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Proposal-Production-Specialist-CA-99999/1401185000/",
+     "posted": "2026-12-12"
+    },
+    {
+     "title": "Proposal Writer",
+     "location": "FL, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Proposal-Writer-FL-99999/1398777400/",
+     "posted": "2026-12-25"
+    },
+    {
+     "title": "Provider / Domain Lead Principal Application Architect",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Domain-Lead-Principal-Application-Architect-TX-99999/1432055900/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Provider Enrollment Analyst - Remote CA",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Enrollment-Analyst-Remote-CA-CA-99999/1446606200/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "Provider Enrollment Field Representative- Nevada (Remote)",
+     "location": "NV, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Enrollment-Field-Representative-Nevada-%28Remote%29-NV-99999/1461458900/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "Provider Enrollment Specialist - Nevada / Remote",
+     "location": "NV, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Enrollment-Specialist-Nevada-Remote-NV-99999/1409788400/",
+     "posted": "2026-12-08"
+    },
+    {
+     "title": "Provider Enrollment Specialist - Remote US",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Enrollment-Specialist-Remote-US-TX-99999/1370190100/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "Provider Enrollment Team Lead- Nevada / Remote",
+     "location": "NV, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Enrollment-Team-Lead-Nevada-Remote-NV-99999/1460447400/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "Provider Field Representative - Remote Central California",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Field-Representative-Remote-Central-California-CA-99999/1433750800/",
+     "posted": "2026-12-09"
+    },
+    {
+     "title": "Provider Field Representative - Remote Missouri",
+     "location": "MO, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Field-Representative-Remote-Missouri-MO-99999/1403871900/",
+     "posted": "2026-12-18"
+    },
+    {
+     "title": "Provider Field Representative - Remote Southern California",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Field-Representative-Remote-Southern-California-CA-99999/1433747900/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "Provider Relations Associate Manager - Remote US",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Relations-Associate-Manager-Remote-US-TX-99999/1454410400/",
+     "posted": "2026-12-29"
+    },
+    {
+     "title": "Provider Relations Representative Hybrid Williston, VT",
+     "location": "VT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Relations-Representative-Hybrid-Williston%2C-VT-VT-99999/1442563800/",
+     "posted": "2026-12-18"
+    },
+    {
+     "title": "Provider Revalidation Field Representative - Remote Northern Louisiana",
+     "location": "LA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Revalidation-Field-Representative-Remote-Northern-Louisiana-LA-99999/1401039500/",
+     "posted": "2026-12-09"
+    },
+    {
+     "title": "Quality Assurance Associate - Remote in California",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Quality-Assurance-Associate-Remote-in-California-CA-99999/1460517700/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "Quality Improvement Specialist",
+     "location": "OH, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Quality-Improvement-Specialist-OH-99999/1431749400/",
+     "posted": "2026-12-20"
+    },
+    {
+     "title": "Remote Call Center Representative (US)",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Remote-Call-Center-Representative-%28US%29-TX-99999/1439448700/",
+     "posted": "2026-12-03"
+    },
+    {
+     "title": "SSRS/SSIS Reporting Business Analyst",
+     "location": "MS, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-SSRSSSIS-Reporting-Business-Analyst-MS-99999/1442089900/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "SaS Developer",
+     "location": "FL, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-SaS-Developer-FL-99999/1459318300/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Senior AI Engineer",
+     "location": "NC, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-AI-Engineer-NC-99999/1442667000/",
+     "posted": "2026-12-18"
+    },
+    {
+     "title": "Senior AWS Cloud Solutions Engineer",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-AWS-Cloud-Solutions%C2%A0Engineer-TX-99999/1456008900/",
+     "posted": "2026-12-04"
+    },
+    {
+     "title": "Senior Application DevOps Engineer",
+     "location": "TN, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Application-DevOps-Engineer-TN-99999/1459725900/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Senior Application Developer",
+     "location": "WA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Application-Developer-WA-99999/1460542800/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "Senior Backend Software Engineer (Java/Spring Boot)",
+     "location": "UT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Backend-Software-Engineer-%28JavaSpring-Boot%29-UT-99999/1455664600/",
+     "posted": "2026-12-03"
+    },
+    {
+     "title": "Senior Batch Developer (C/Unix/Linux)",
+     "location": "TX, US +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Batch-Developer-%28CUnixLinux%29-TX-99999/1450980600/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Senior Batch Developer (LINUX/C/SQL)",
+     "location": "NC, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Batch-Developer-%28LINUXCSQL%29-NC-99999/1418594900/",
+     "posted": "2026-12-08"
+    },
+    {
+     "title": "Senior Business Analyst (Medicaid Managed Care) - Wisconsin",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-%28Medicaid-Managed-Care%29-Wisconsin-TX-99999/1451176700/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Senior Business Analyst (Pharmacy Claims & NCPDP)",
+     "location": "TX, US +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-%28Pharmacy-Claims-&-NCPDP%29-TX-99999/1452127900/",
+     "posted": "2026-12-18"
+    },
+    {
+     "title": "Senior Business Analyst - Hybrid / Onsite Puerto Rico",
+     "location": "PR, PR, 00000",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Hybrid-Onsite-Puerto-Rico-PR-00000/1457742700/",
+     "posted": "2026-12-10"
+    },
+    {
+     "title": "Senior Business Analyst - Long-Term Care Encounters",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Long-Term-Care-Encounters-TX-99999/1461134900/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Senior Business Analyst - Pharmacy Claims",
+     "location": "WV, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Pharmacy-Claims-WV-99999/1451633200/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Senior Business Analyst - Pharmacy",
+     "location": "PR, PR, 00000 +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Pharmacy-PR-00000/1460850500/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Senior Business Analyst - Pharmacy",
+     "location": "TX, US +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Pharmacy-TX-99999/1457683200/",
+     "posted": "2026-12-10"
+    },
+    {
+     "title": "Senior Business Analyst - Provider Domain SME",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Provider-Domain-SME-TX-99999/1454949000/",
+     "posted": "2026-12-01"
+    },
+    {
+     "title": "Senior Business Analyst Provider",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Provider-TX-99999/1458099600/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "Senior Business Analyst",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-TX-99999/1455326000/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "Senior Business Analyst - WFA & Drug Rebate",
+     "location": "ME, US +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-WFA-&-Drug-Rebate-ME-99999/1460843700/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Senior Business System Analyst",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-System-Analyst-TX-99999/1432056000/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Senior Business Systems Analyst",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Systems-Analyst-TX-99999/1457811500/",
+     "posted": "2026-12-10"
+    },
+    {
+     "title": "Senior C Language/ASP.Net Programmer Analyst",
+     "location": "IN, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-C-LanguageASP_Net-Programmer-Analyst-IN-99999/1458047700/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "Senior C/Pro*C Developer (Provider Systems)",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-CProC-Developer-%28Provider-Systems%29-TX-99999/1451384100/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Senior C/Unix Developer",
+     "location": "OR, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-CUnix-Developer-OR-99999/1458533400/",
+     "posted": "2026-12-14"
+    },
+    {
+     "title": "Senior C/Unix Developer",
+     "location": "OR, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-CUnix-Developer-OR-99999/1458536600/",
+     "posted": "2026-12-14"
+    },
+    {
+     "title": "Senior C/Unix Developer",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-CUnix-Developer-TX-99999/1450184300/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "Senior C/Unix Developer",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-CUnix-Developer-TX-99999/1450188100/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "Senior Cloud Application Support Engineer",
+     "location": "DE, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Cloud-Application-Support-Engineer-DE-99999/1444769500/",
+     "posted": "2026-12-25"
+    },
+    {
+     "title": "Senior Configuration Management",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Configuration-Management-TX-99999/1443185500/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Senior Data Mining & Payment Integrity Analyst",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Data-Mining-&-Payment-Integrity-Analyst-TX-99999/1357001600/",
+     "posted": "2026-12-19"
+    },
+    {
+     "title": "Senior DevOps Engineer (Configuration & Release Management)",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-DevOps-Engineer-%28Configuration-&-Release-Management%29-CA-99999/1443589900/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Senior Director, Engineering - Contact Center Platforms and Conversational AI",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Director%2C-Engineering-Contact-Center-Platforms-and-Conversational-AI-TX-99999/1458413800/",
+     "posted": "2026-12-14"
+    },
+    {
+     "title": "Senior Full Stack Engineer (.NET, React, Cloud)",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Full-Stack-Engineer-%28_NET%2C-React%2C-Cloud%29-TX-99999/1434764400/",
+     "posted": "2026-12-25"
+    },
+    {
+     "title": "Senior Manager, Application Delivery",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Manager%2C-Application-Delivery-TX-99999/1452998800/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Senior Manager, Clinical Pharmacy",
+     "location": "MO, US +3 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Manager%2C-Clinical-Pharmacy-MO-99999/1455306200/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "Senior Manager - Healthcare Service Delivery - CA-US/Remote-US",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Manager-Healthcare-Service-Delivery-CA-USRemote-US-CA-99999/1461134300/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Senior Manager Service Delivery",
+     "location": "AR, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Manager-Service-Delivery-AR-99999/1458343500/",
+     "posted": "2026-12-14"
+    },
+    {
+     "title": "Senior Medicaid Pharmacy Systems Developer",
+     "location": "NJ, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Medicaid-Pharmacy-Systems-Developer-NJ-99999/1435854000/",
+     "posted": "2026-12-27"
+    },
+    {
+     "title": "Senior Network Security Engineer",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Network-Security-Engineer-TX-99999/1455268600/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "Senior Network Security Engineer",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Network-Security-Engineer-TX-99999/1455502900/",
+     "posted": "2026-12-03"
+    },
+    {
+     "title": "Senior Principal, Incident Response",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Principal%2C-Incident-Response-TX-99999/1461008200/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Senior Professional Business Analyst - Claims Configuration (QNXT)",
+     "location": "MT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Professional-Business-Analyst-Claims-Configuration-%28QNXT%29-MT-99999/1460312300/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "Senior Professional Business Analyst - Claims Configuration QNXT",
+     "location": "MT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Professional-Business-Analyst-Claims-Configuration-QNXT-MT-99999/1460325500/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "Senior Professional Business Analyst",
+     "location": "OK, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Professional-Business-Analyst-OK-99999/1459718400/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Senior Professional Business Analyst - Provider+",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Professional-Business-Analyst-Provider%2B-TX-99999/1458120600/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "Senior Professional Business Analyst - Remote in California",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Professional-Business-Analyst-Remote-in-California-TX-99999/1460836300/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Senior Professional Programmer Analyst",
+     "location": "NJ, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Professional-Programmer-Analyst-NJ-99999/1459487800/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Senior Professional Quality Assurance - Remote US",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Professional-Quality-Assurance-Remote-US-TX-99999/1455165400/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "Senior Project Manager",
+     "location": "NC, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Project-Manager-NC-99999/1460362000/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "Senior Provider Enrollment Analyst - Nevada / Remote",
+     "location": "NV, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Provider-Enrollment-Analyst-Nevada-Remote-NV-99999/1458474200/",
+     "posted": "2026-12-14"
+    },
+    {
+     "title": "Senior QA Analyst (Drug Rebate)",
+     "location": "LA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-QA-Analyst-%28Drug-Rebate%29-LA-99999/1440269600/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "Senior Systems Analyst - Provider+",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Systems-Analyst-Provider%2B-TX-99999/1459262800/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Senior Test Engineer - SQL / Python",
+     "location": "CA, US +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Test-Engineer-SQL-Python-CA-99999/1457822900/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "Senior .NET Applications Manager",
+     "location": "KS, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-_NET-Applications-Manager-KS-99999/1455589200/",
+     "posted": "2026-12-03"
+    },
+    {
+     "title": "Senior .NET C# Application Developer",
+     "location": "KS, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-_NET-C-Application-Developer-KS-99999/1460771200/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Senior .NET Full Stack Developer (C#, ASP.NET, SQL)",
+     "location": "OK, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-_NET-Full-Stack-Developer-%28C%2C-ASP_NET%2C-SQL%29-OK-99999/1461080400/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Senior .NET/C# Application Programmer",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-_NETC-Application-Programmer-TX-99999/1449319300/",
+     "posted": "2026-12-09"
+    },
+    {
+     "title": "Service Representative - Remote US",
+     "location": "WI, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Service-Representative-Remote-US-WI-99999/1456803300/",
+     "posted": "2026-12-08"
+    },
+    {
+     "title": "Sr. Batch Developer (Linux/C/SQL)",
+     "location": "GA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Sr_-Batch-Developer-%28LinuxCSQL%29-GA-99999/1456896000/",
+     "posted": "2026-12-08"
+    },
+    {
+     "title": "Subrogation Case Specialist (Hybrid - Dublin, OH)",
+     "location": "OH, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Subrogation-Case-Specialist-%28Hybrid-Dublin%2C-OH%29-OH-99999/1451580900/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Supervisor Customer Support",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Supervisor-Customer-Support-CA-99999/1460495800/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "T-MMIS Application Designer",
+     "location": "VT, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-T-MMIS-Application-Designer-VT-99999/1446717700/",
+     "posted": "2026-12-01"
+    },
+    {
+     "title": "TFAL Managed Care Batch Developer",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-TFAL-Managed-Care-Batch-Developer-TX-99999/1457892600/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "TSQL Developer",
+     "location": "CO, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-TSQL-Developer-CO-99999/1415891700/",
+     "posted": "2026-12-27"
+    },
+    {
+     "title": "Tax Director",
+     "location": "IL, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Tax-Director-IL-99999/1447809600/",
+     "posted": "2026-12-03"
+    },
+    {
+     "title": "Technical Project Manager",
+     "location": "WI, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Technical-Project-Manager-WI-99999/1460171600/",
+     "posted": "2026-12-19"
+    },
+    {
+     "title": "Testing Engineer Lead",
+     "location": "AZ, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Testing-Engineer-Lead-AZ-99999/1456620900/",
+     "posted": "2026-12-07"
+    },
+    {
+     "title": "Trainer - California Remote",
+     "location": "CA, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Trainer-California-Remote-CA-99999/1460649700/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Vice President, Provider Solutions DDI Business Architecture",
+     "location": "TX, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Vice-President%2C-Provider-Solutions-DDI-Business-Architecture-TX-99999/1433348600/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Workforce Scheduling and Real Time Analyst",
+     "location": "TX, US +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Workforce-Scheduling-and-Real-Time-Analyst-TX-99999/1460734800/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "ePA Adoption & Interoperability Field Rep - Remote Wisconsin",
+     "location": "WI, US",
+     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-ePA-Adoption-&-Interoperability-Field-Rep-Remote-Wisconsin-WI-99999/1457494200/",
+     "posted": "2026-12-10"
+    },
+    {
+     "title": "AWS Developer (serverless applications and microservices)",
+     "location": "Bangalore, KA, IN, 560100 +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Bangalore-AWS-Developer-%28serverless-applications-and-microservices%29-KA-560100/1461548300/",
+     "posted": "2026-12-29"
+    },
+    {
+     "title": "Advisor Risk",
+     "location": "Bangalore, KA, IN, 560100",
+     "url": "https://jobs.gainwelltechnologies.com/job/Bangalore-Advisor-Risk-KA-560100/1443491400/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Dot Net Core Developer",
+     "location": "Bangalore, KA, IN, 560100",
+     "url": "https://jobs.gainwelltechnologies.com/job/Bangalore-Dot-Net-Core-Developer-KA-560100/1458251000/",
+     "posted": "2026-12-14"
+    },
+    {
+     "title": "Performance Test Engineer",
+     "location": "Bangalore, KA, IN, 560100",
+     "url": "https://jobs.gainwelltechnologies.com/job/Bangalore-Performance-Test-Engineer-KA-560100/1452209600/",
+     "posted": "2026-12-23"
+    },
+    {
+     "title": "Senior Professional, Workforce Management",
+     "location": "Bangalore, KA, IN, 560100",
+     "url": "https://jobs.gainwelltechnologies.com/job/Bangalore-Senior-Professional%2C-Workforce-Management-KA-560100/1457907900/",
+     "posted": "2026-12-11"
+    },
+    {
+     "title": "Administrative Assistant - Healthcare - Baton Rouge, LA",
+     "location": "Baton Rouge, LA, US, 70809-0204",
+     "url": "https://jobs.gainwelltechnologies.com/job/Baton-Rouge-Administrative-Assistant-Healthcare-Baton-Rouge%2C-LA-LA-70809-0204/1438525000/",
+     "posted": "2026-12-13"
+    },
+    {
+     "title": "Call Center Representative (Healthcare) - Baton Rouge, LA - Remote",
+     "location": "Baton Rouge, LA, US, 70809-0204",
+     "url": "https://jobs.gainwelltechnologies.com/job/Baton-Rouge-Call-Center-Representative-%28Healthcare%29-Baton-Rouge%2C-LA-Remote-LA-70809-0204/1366764400/",
+     "posted": "2026-12-07"
+    },
+    {
+     "title": "Call Center Representative - Baton Rouge, LA - Remote",
+     "location": "Baton Rouge, LA, US, 70809-0204",
+     "url": "https://jobs.gainwelltechnologies.com/job/Baton-Rouge-Call-Center-Representative-Baton-Rouge%2C-LA-Remote-LA-70809-0204/1333165300/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Provider Enrollment Field Representative - Baton Rouge (Louisiana Site Visits)",
+     "location": "Baton Rouge, LA, US, 70809-0204",
+     "url": "https://jobs.gainwelltechnologies.com/job/Baton-Rouge-Provider-Enrollment-Field-Representative-Baton-Rouge-%28Louisiana-Site-Visits%29-LA-70809-0204/1335171400/",
+     "posted": "2026-12-27"
+    },
+    {
+     "title": "Provider Enrollment Field Representative - New Orleans (Louisiana Site Visits)",
+     "location": "Baton Rouge, LA, US, 70809-0204 +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Baton-Rouge-Provider-Enrollment-Field-Representative-New-Orleans-%28Louisiana-Site-Visits%29-LA-70809-0204/1454146000/",
+     "posted": "2026-12-26"
+    },
+    {
+     "title": "Operations Supervisor Healthcare Onsite Camphill, PA",
+     "location": "Camp Hill, PA, US, 17011-3718",
+     "url": "https://jobs.gainwelltechnologies.com/job/Camp-Hill-Operations-Supervisor-Healthcare-Onsite-Camphill%2C-PA-PA-17011-3718/1447049300/",
+     "posted": "2026-12-01"
+    },
+    {
+     "title": "Advisor Application Designer",
+     "location": "Chennai, TN, IN, 600032",
+     "url": "https://jobs.gainwelltechnologies.com/job/Chennai-Advisor-Application-Designer-TN-600032/1452573300/",
+     "posted": "2026-12-19"
+    },
+    {
+     "title": "Manual Tester",
+     "location": "Chennai, TN, IN, 600032",
+     "url": "https://jobs.gainwelltechnologies.com/job/Chennai-Manual-Tester-TN-600032/1459094900/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Lead Call Center Representative - Arkansas",
+     "location": "Conway, AR, US, 72034-9501",
+     "url": "https://jobs.gainwelltechnologies.com/job/Conway-Lead-Call-Center-Representative-Arkansas-AR-72034-9501/1324179000/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Financial Business Analyst",
+     "location": "El Paso, TX, US, 79912-8520",
+     "url": "https://jobs.gainwelltechnologies.com/job/El-Paso-Financial-Business-Analyst-TX-79912-8520/1461510900/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "Lead Technical Business Analyst (FHIR & Medicaid)",
+     "location": "El Paso, TX, US, 79912-8520",
+     "url": "https://jobs.gainwelltechnologies.com/job/El-Paso-Lead-Technical-Business-Analyst-%28FHIR-&-Medicaid%29-TX-79912-8520/1455304500/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "Call Center Manager Hybrid Farmington, CT",
+     "location": "Farmington, CT, US, 06032",
+     "url": "https://jobs.gainwelltechnologies.com/job/Farmington-Call-Center-Manager-Hybrid-Farmington%2C-CT-CT-06032/1460652600/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Operations Manager, Provider Enrollment - Hybrid - Farmington, CT",
+     "location": "Farmington, CT, US, 06032 +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Farmington-Operations-Manager%2C-Provider-Enrollment-Hybrid-Farmington%2C-CT-CT-06032/1450683300/",
+     "posted": "2026-12-12"
+    },
+    {
+     "title": "Bilingual Contact Center Business Analyst - Hybrid Gold River, CA",
+     "location": "Gold River, CA, US, 95670",
+     "url": "https://jobs.gainwelltechnologies.com/job/Gold-River-Bilingual-Contact-Center-Business-Analyst-Hybrid-Gold-River%2C-CA-CA-95670/1436028000/",
+     "posted": "2026-12-27"
+    },
+    {
+     "title": "Senior AWS Full Stack Developer (Hybrid - Gold River, CA)",
+     "location": "Gold River, CA, US, 95670",
+     "url": "https://jobs.gainwelltechnologies.com/job/Gold-River-Senior-AWS-Full-Stack-Developer-%28Hybrid-Gold-River%2C-CA%29-CA-95670/1400701600/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "ServiceNow Developer - Gold River, California",
+     "location": "Gold River, CA, US, 95670",
+     "url": "https://jobs.gainwelltechnologies.com/job/Gold-River-ServiceNow-Developer-Gold-River%2C-California-CA-95670/1445160500/",
+     "posted": "2026-12-26"
+    },
+    {
+     "title": "Business Analyst - Onsite: Hamilton, NJ",
+     "location": "Hamilton, NJ, US, 08619-1288",
+     "url": "https://jobs.gainwelltechnologies.com/job/Hamilton-Business-Analyst-Onsite-Hamilton%2C-NJ-NJ-08619-1288/1456587000/",
+     "posted": "2026-12-07"
+    },
+    {
+     "title": "Provider Enrollment Specialist - REMOTE USA",
+     "location": "Hamilton, NJ, US, 08619-1288",
+     "url": "https://jobs.gainwelltechnologies.com/job/Hamilton-Provider-Enrollment-Specialist-REMOTE-USA-NJ-08619-1288/1429684900/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Mailroom Scanning & Processing Clerk - Onsite - Helena, MT",
+     "location": "Helena, MT, US, 59601",
+     "url": "https://jobs.gainwelltechnologies.com/job/Helena-Mailroom-Scanning-&-Processing-Clerk-Onsite-Helena%2C-MT-MT-59601/1456219200/",
+     "posted": "2026-12-05"
+    },
+    {
+     "title": "Claims Manager - Indianapolis, IN - Hybrid",
+     "location": "Indianapolis, IN, US, 46204-1077 +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Indianapolis-Claims-Manager-Indianapolis%2C-IN-Hybrid-IN-46204-1077/1444320700/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Production Print Operator 3rd Shift - Indianapolis, Indiana",
+     "location": "Indianapolis, IN, US, 46250",
+     "url": "https://jobs.gainwelltechnologies.com/job/Indianapolis-Production-Print-Operator-3rd-Shift-Indianapolis%2C-Indiana-IN-46250/1457503100/",
+     "posted": "2026-12-10"
+    },
+    {
+     "title": "Provider Revalidation Field Representative - Indiana",
+     "location": "Indianapolis, IN, US, 46204-1077 +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Indianapolis-Provider-Revalidation-Field-Representative-Indiana-IN-46204-1077/1401137800/",
+     "posted": "2026-12-09"
+    },
+    {
+     "title": "Call Center Representative - Ridgeland, MS (Onsite)",
+     "location": "Jackson, MS, US, 39157",
+     "url": "https://jobs.gainwelltechnologies.com/job/Jackson-Call-Center-Representative-Ridgeland%2C-MS-%28Onsite%29-MS-39157/1287986000/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Provider Field Representative - Jackson, MS",
+     "location": "Jackson, MS, US, 39157",
+     "url": "https://jobs.gainwelltechnologies.com/job/Jackson-Provider-Field-Representative-Jackson%2C-MS-MS-39157/1317180400/",
+     "posted": "2026-12-20"
+    },
+    {
+     "title": "Administrative Assistant - Onsite Madison, Wisconsin",
+     "location": "Madison, WI, US, 53784-0001 +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Administrative-Assistant-Onsite-Madison%2C-Wisconsin-WI-53784-0001/1446697200/",
+     "posted": "2026-12-01"
+    },
+    {
+     "title": "Data Entry Clerk - Madison, WI (HYBRID)",
+     "location": "Madison, WI, US, 53784-0001",
+     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Data-Entry-Clerk-Madison%2C-WI-%28HYBRID%29-WI-53784-0001/1459768900/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Data Entry Clerk - Madison, WI (Onsite)",
+     "location": "Madison, WI, US, 53784-0001",
+     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Data-Entry-Clerk-Madison%2C-WI-%28Onsite%29-WI-53784-0001/1459762400/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Disability Associate Team Lead - Madison, WI",
+     "location": "Madison, WI, US, 53703-3445",
+     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Disability-Associate-Team-Lead-Madison%2C-WI-WI-53703-3445/1444208000/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Disability Examiner - Madison, Wisconsin",
+     "location": "Madison, WI, US, 53703-3445",
+     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Disability-Examiner-Madison%2C-Wisconsin-WI-53703-3445/1440426400/",
+     "posted": "2026-12-12"
+    },
+    {
+     "title": "Disability Examiner - Madison, Wisconsin",
+     "location": "Madison, WI, US, 53784-0001",
+     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Disability-Examiner-Madison%2C-Wisconsin-WI-53784-0001/1430612200/",
+     "posted": "2026-12-12"
+    },
+    {
+     "title": "Experienced Project Manager",
+     "location": "Madison, WI, US, 53784-0001 +6 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Experienced-Project-Manager-WI-53784-0001/1459345500/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Financial Services Cash Clerk - Onsite Madison, WI",
+     "location": "Madison, WI, US, 53784-0001",
+     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Financial-Services-Cash-Clerk-Onsite-Madison%2C-WI-WI-53784-0001/1456000200/",
+     "posted": "2026-12-04"
+    },
+    {
+     "title": "Financial Services Premium Lead - Onsite Madison, WI",
+     "location": "Madison, WI, US, 53784-0001",
+     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Financial-Services-Premium-Lead-Onsite-Madison%2C-WI-WI-53784-0001/1449372900/",
+     "posted": "2026-12-09"
+    },
+    {
+     "title": "Senior Business Analyst (Medicaid Pharmacy) Part-Time - Wisconsin",
+     "location": "Madison, WI, US, 53784-0001",
+     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Senior-Business-Analyst-%28Medicaid-Pharmacy%29%C2%A0Part-Time-Wisconsin-WI-53784-0001/1451185500/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Senior Business Analyst (Medicaid Rate & Reimbursement)",
+     "location": "Madison, WI, US, 53784-0001",
+     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Senior-Business-Analyst-%28Medicaid-Rate-&-Reimbursement%29-WI-53784-0001/1441886300/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Special Projects Assistant - On-Site Madison, WI",
+     "location": "Madison, WI, US, 53784-0001",
+     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Special-Projects-Assistant-On-Site-Madison%2C-WI-WI-53784-0001/1446340500/",
+     "posted": "2026-12-27"
+    },
+    {
+     "title": "Call Center Representative (Healthcare) - Onsite - Montgomery, AL",
+     "location": "Montgomery, AL, US, 36106",
+     "url": "https://jobs.gainwelltechnologies.com/job/Montgomery-Call-Center-Representative-%28Healthcare%29-Onsite-Montgomery%2C-AL-AL-36106/1429305500/",
+     "posted": "2026-12-08"
+    },
+    {
+     "title": "Call Center Representative - Montgomery, AL (Onsite)",
+     "location": "Montgomery, AL, US, 36117-6008",
+     "url": "https://jobs.gainwelltechnologies.com/job/Montgomery-Call-Center-Representative-Montgomery%2C-AL-%28Onsite%29-AL-36117-6008/1385478100/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "Mailroom Clerk - Montgomery, AL",
+     "location": "Montgomery, AL, US, 36117-6008",
+     "url": "https://jobs.gainwelltechnologies.com/job/Montgomery-Mailroom-Clerk-Montgomery%2C-AL-AL-36117-6008/1458420800/",
+     "posted": "2026-12-14"
+    },
+    {
+     "title": "Provider Enrollment Specialist - Montgomery, AL (Onsite)",
+     "location": "Montgomery, AL, US, 36117-6008",
+     "url": "https://jobs.gainwelltechnologies.com/job/Montgomery-Provider-Enrollment-Specialist-Montgomery%2C-AL-%28Onsite%29-AL-36117-6008/1409085800/",
+     "posted": "2026-12-07"
+    },
+    {
+     "title": "Provider Enrollment Specialist - Montgomery, AL (Onsite)",
+     "location": "Montgomery, AL, US, 36117-6008",
+     "url": "https://jobs.gainwelltechnologies.com/job/Montgomery-Provider-Enrollment-Specialist-Montgomery%2C-AL-%28Onsite%29-AL-36117-6008/1461247300/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Provider Enrollment Specialist - Nashville, TN (On-site)",
+     "location": "Nashville, TN, US, 37228",
+     "url": "https://jobs.gainwelltechnologies.com/job/Nashville-Provider-Enrollment-Specialist-Nashville%2C-TN-%28On-site%29-TN-37228/1403124000/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Bilingual Call Center Representative - Oklahoma City, OK (On-Site)",
+     "location": "Oklahoma City, OK, US, 73107-2411",
+     "url": "https://jobs.gainwelltechnologies.com/job/Oklahoma-City-Bilingual-Call-Center-Representative-Oklahoma-City%2C-OK-%28On-Site%29-OK-73107-2411/1423457500/",
+     "posted": "2026-12-20"
+    },
+    {
+     "title": "Call Center Representative - Oklahoma City, OK (On-Site)",
+     "location": "Oklahoma City, OK, US, 73105-5101",
+     "url": "https://jobs.gainwelltechnologies.com/job/Oklahoma-City-Call-Center-Representative-Oklahoma-City%2C-OK-%28On-Site%29-OK-73105-5101/1404875800/",
+     "posted": "2026-12-22"
+    },
+    {
+     "title": "Help Desk Technician (Onsite, Oklahoma City, OK)",
+     "location": "Oklahoma City, OK, US, 73107-2411",
+     "url": "https://jobs.gainwelltechnologies.com/job/Oklahoma-City-Help-Desk-Technician-%28Onsite%2C-Oklahoma-City%2C-OK%29-OK-73107-2411/1445131000/",
+     "posted": "2026-12-26"
+    },
+    {
+     "title": "Insure Oklahoma Program Coordinator - Oklahoma City, OK (On-site)",
+     "location": "Oklahoma City, OK, US, 73107-2411",
+     "url": "https://jobs.gainwelltechnologies.com/job/Oklahoma-City-Insure-Oklahoma-Program-Coordinator-Oklahoma-City%2C-OK-%28On-site%29-OK-73107-2411/1439325700/",
+     "posted": "2026-12-09"
+    },
+    {
+     "title": "Member Workflow/Helpdesk Agent - Oklahoma City, OK (On-Site)",
+     "location": "Oklahoma City, OK, US, 73107-2411",
+     "url": "https://jobs.gainwelltechnologies.com/job/Oklahoma-City-Member-WorkflowHelpdesk-Agent-Oklahoma-City%2C-OK-%28On-Site%29-OK-73107-2411/1386353100/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Mail Room Supervisor - Onsite - Rancho Cordova, CA",
+     "location": "Rancho Cordova, CA, US, 95670-6241",
+     "url": "https://jobs.gainwelltechnologies.com/job/Rancho-Cordova-Mail-Room-Supervisor-Onsite-Rancho-Cordova%2C-CA-CA-95670-6241/1431766300/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Mail Room Team Lead - Onsite - Rancho Cordova, CA",
+     "location": "Rancho Cordova, CA, US, 95670-6241",
+     "url": "https://jobs.gainwelltechnologies.com/job/Rancho-Cordova-Mail-Room-Team-Lead-Onsite-Rancho-Cordova%2C-CA-CA-95670-6241/1431765200/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Data Entry Specialist - Rochester Hills, Michigan",
+     "location": "Rochester Hills, MI, US, 48309-3801",
+     "url": "https://jobs.gainwelltechnologies.com/job/Rochester-Hills-Data-Entry-Specialist-Rochester-Hills%2C-Michigan-MI-48309-3801/1460306600/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "Data Entry Clerk - Roseville, CA",
+     "location": "Roseville, CA, US, 95747-6645",
+     "url": "https://jobs.gainwelltechnologies.com/job/Roseville-Data-Entry-Clerk-Roseville%2C-CA-CA-95747-6645/1313280200/",
+     "posted": "2026-12-07"
+    },
+    {
+     "title": "EDI Application Support - Roseville, CA",
+     "location": "Roseville, CA, US, 95747-6645",
+     "url": "https://jobs.gainwelltechnologies.com/job/Roseville-EDI-Application-Support-Roseville%2C-CA-CA-95747-6645/1460316400/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "Information Security Officer (Roseville, CA)",
+     "location": "Roseville, CA, US, 95747-6645",
+     "url": "https://jobs.gainwelltechnologies.com/job/Roseville-Information-Security-Officer-%28Roseville%2C-CA%29-CA-95747-6645/1441773700/",
+     "posted": "2026-12-10"
+    },
+    {
+     "title": "Mailroom Operator - Roseville, CA",
+     "location": "Roseville, CA, US, 95747-6645",
+     "url": "https://jobs.gainwelltechnologies.com/job/Roseville-Mailroom-Operator-Roseville%2C-CA-CA-95747-6645/1311122500/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Provider Enrollment Specialist - Saint Thomas, U.S. Virgin Islands (Onsite)",
+     "location": "Saint Thomas, VI, US, 00802-5003",
+     "url": "https://jobs.gainwelltechnologies.com/job/Saint-Thomas-Provider-Enrollment-Specialist-Saint-Thomas%2C-U_S_-Virgin-Islands-%28Onsite%29-VI-00802-5003/1425365200/",
+     "posted": "2026-12-26"
+    },
+    {
+     "title": "Bilingual Call Center Representative (Healthcare) - Tallahassee, FL - Hybrid",
+     "location": "Tallahassee, FL, US, 32301-5020",
+     "url": "https://jobs.gainwelltechnologies.com/job/Tallahassee-Bilingual-Call-Center-Representative-%28Healthcare%29-Tallahassee%2C-FL-Hybrid-FL-32301-5020/1378918100/",
+     "posted": "2026-12-18"
+    },
+    {
+     "title": "Bilingual Customer Service Representative - Tallahassee, FL - Hybrid",
+     "location": "Tallahassee, FL, US, 32301-5020",
+     "url": "https://jobs.gainwelltechnologies.com/job/Tallahassee-Bilingual-Customer-Service-Representative-Tallahassee%2C-FL-Hybrid-FL-32301-5020/1386390700/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Bilingual EDI/Helpdesk Tier 1 Specialist (Hybrid)",
+     "location": "Tallahassee, FL, US, 32301-5020",
+     "url": "https://jobs.gainwelltechnologies.com/job/Tallahassee-Bilingual-EDIHelpdesk-Tier-1-Specialist-%28Hybrid%29-FL-32301-5020/1436493500/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "Bilingual Healthcare Customer Service Representative - Remote Florida",
+     "location": "Tallahassee, FL, US, 32301-5020",
+     "url": "https://jobs.gainwelltechnologies.com/job/Tallahassee-Bilingual-Healthcare-Customer-Service-Representative-Remote-Florida-FL-32301-5020/1373816400/",
+     "posted": "2026-12-20"
+    },
+    {
+     "title": "Healthcare Customer Service Representative - Tallahassee, FL - Hybrid",
+     "location": "Tallahassee, FL, US, 32301-5020",
+     "url": "https://jobs.gainwelltechnologies.com/job/Tallahassee-Healthcare-Customer-Service-Representative-Tallahassee%2C-FL-Hybrid-FL-32301-5020/1373825700/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "Provider Enrollment Clerk - Tallahassee, FL - Hybrid",
+     "location": "Tallahassee, FL, US, 32301-5020",
+     "url": "https://jobs.gainwelltechnologies.com/job/Tallahassee-Provider-Enrollment-Clerk-Tallahassee%2C-FL-Hybrid-FL-32301-5020/1370228600/",
+     "posted": "2026-12-04"
+    },
+    {
+     "title": "Remote Healthcare Customer Service Representative - Topeka, KS",
+     "location": "Topeka, KS, US, 66603",
+     "url": "https://jobs.gainwelltechnologies.com/job/Topeka-Remote-Healthcare-Customer-Service-Representative-Topeka%2C-KS-KS-66603/1460477200/",
+     "posted": "2026-12-21"
+    },
+    {
+     "title": "Call Center Representative - Tucker, GA (Hybrid)",
+     "location": "Tucker, GA, US, 30084-7060",
+     "url": "https://jobs.gainwelltechnologies.com/job/Tucker-Call-Center-Representative-Tucker%2C-GA-%28Hybrid%29-GA-30084-7060/1329600100/",
+     "posted": "2026-12-04"
+    },
+    {
+     "title": "Call Center Representative - Tucker, GA - Hybrid",
+     "location": "Tucker, GA, US, 30084-7060",
+     "url": "https://jobs.gainwelltechnologies.com/job/Tucker-Call-Center-Representative-Tucker%2C-GA-Hybrid-GA-30084-7060/1364484400/",
+     "posted": "2026-12-28"
+    },
+    {
+     "title": "Case Management Check Processing - Tucker, GA - On Site",
+     "location": "Tucker, GA, US, 30084-7060",
+     "url": "https://jobs.gainwelltechnologies.com/job/Tucker-Case-Management-Check-Processing-Tucker%2C-GA-On-Site-GA-30084-7060/1456892000/",
+     "posted": "2026-12-08"
+    },
+    {
+     "title": "EDI Helpdesk Representative - Tucker, GA (Hybrid)",
+     "location": "Tucker, GA, US, 30084-7060",
+     "url": "https://jobs.gainwelltechnologies.com/job/Tucker-EDI-Helpdesk-Representative-Tucker%2C-GA-%28Hybrid%29-GA-30084-7060/1346449800/",
+     "posted": "2026-12-13"
+    },
+    {
+     "title": "Medicaid Call Center Representative-Tucker, GA (Hybrid)",
+     "location": "Tucker, GA, US, 30084-7060",
+     "url": "https://jobs.gainwelltechnologies.com/job/Tucker-Medicaid-Call-Center-Representative-Tucker%2C-GA-%28Hybrid%29-GA-30084-7060/1457516500/",
+     "posted": "2026-12-10"
+    },
+    {
+     "title": "Provider Enrollment Specialist - Tucker, GA (Hybrid)",
+     "location": "Tucker, GA, US, 30084-7060",
+     "url": "https://jobs.gainwelltechnologies.com/job/Tucker-Provider-Enrollment-Specialist-Tucker%2C-GA-%28Hybrid%29-GA-30084-7060/1459685100/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Claims Resolution Representative, Onsite Warwick, RI",
+     "location": "Warwick, RI, US, 02886-1782",
+     "url": "https://jobs.gainwelltechnologies.com/job/Warwick-Claims-Resolution-Representative%2C-Onsite-Warwick%2C-RI-RI-02886-1782/1433373000/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Prior Authorization Operations Associate - Hybrid (Warwick, RI)",
+     "location": "Warwick, RI, US, 02886-1782",
+     "url": "https://jobs.gainwelltechnologies.com/job/Warwick-Prior-Authorization-Operations-Associate-Hybrid-%28Warwick%2C-RI%29-RI-02886-1782/1441504300/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Appeals Examiner - Hybrid (Remote Eligible After 90 Days) - West Sacramento, CA",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Appeals-Examiner-Hybrid-%28Remote-Eligible-After-90-Days%29-West-Sacramento%2C-CA-CA-95605-1630/1311121700/",
+     "posted": "2026-12-02"
+    },
+    {
+     "title": "Call Center Clerk - Hybrid - West Sacramento, CA",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Call-Center-Clerk-Hybrid-West-Sacramento%2C-CA-CA-95605-1630/1429181300/",
+     "posted": "2026-12-07"
+    },
+    {
+     "title": "Call Center Supervisor - West Sacramento, CA (Hybrid)",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Call-Center-Supervisor-West-Sacramento%2C-CA-%28Hybrid%29-CA-95605-1630/1416462000/",
+     "posted": "2026-12-29"
+    },
+    {
+     "title": "Call Center Team Lead - West Sacramento, CA (Hybrid)",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Call-Center-Team-Lead-West-Sacramento%2C-CA-%28Hybrid%29-CA-95605-1630/1416728800/",
+     "posted": "2026-12-29"
+    },
+    {
+     "title": "Claims Appeals Supervisor - Onsite - West Sacramento, CA",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Claims-Appeals-Supervisor-Onsite-West-Sacramento%2C-CA-CA-95605-1630/1431766400/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Claims Appeals Team Lead - Onsite - West Sacramento, CA",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Claims-Appeals-Team-Lead-Onsite-West-Sacramento%2C-CA-CA-95605-1630/1431766800/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Claims Suspense Supervisor - Hybrid - West Sacramento, CA",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Claims-Suspense-Supervisor-Hybrid-West-Sacramento%2C-CA-CA-95605-1630/1431765600/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Claims Suspense Team Lead - Remote CA",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Claims-Suspense-Team-Lead-Remote-CA-CA-95605-1630/1431766000/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Litigation Support Analyst (Expert Witness) - Remote - West Sacramento, CA",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Litigation-Support-Analyst-%28Expert-Witness%29-Remote-West-Sacramento%2C-CA-CA-95605-1630/1441682100/",
+     "posted": "2026-12-17"
+    },
+    {
+     "title": "Mailroom Scanning & Processing Clerk - Onsite - Rancho Cordova, CA",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Mailroom-Scanning-&-Processing-Clerk-Onsite-Rancho-Cordova%2C-CA-CA-95605-1630/1436553600/",
+     "posted": "2026-12-01"
+    },
+    {
+     "title": "Medi-Cal Conlan Supervisor - Hybrid - West Sacramento, CA",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Medi-Cal-Conlan-Supervisor-Hybrid-West-Sacramento%2C-CA-CA-95605-1630/1431772800/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Medi-Cal Conlan Team Lead - Hybrid - West Sacramento, CA",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Medi-Cal-Conlan-Team-Lead-Hybrid-West-Sacramento%2C-CA-CA-95605-1630/1431774300/",
+     "posted": "2026-12-15"
+    },
+    {
+     "title": "Medical Claims Appeals Examiner - Hybrid (Remote Eligible After 90 Days) - West Sacramento, CA",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Medical-Claims-Appeals-Examiner-Hybrid-%28Remote-Eligible-After-90-Days%29-West-Sacramento%2C-CA-CA-95605-1630/1436552100/",
+     "posted": "2026-12-01"
+    },
+    {
+     "title": "Out-of-State Provider Specialist - Onsite - West Sacramento, CA",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Out-of-State-Provider-Specialist-Onsite-West-Sacramento%2C-CA-CA-95605-1630/1445225500/",
+     "posted": "2026-12-27"
+    },
+    {
+     "title": "Quality Management Director - Remote CA",
+     "location": "West Sacramento, CA, US, 95605-1630",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Quality-Management-Director-Remote-CA-CA-95605-1630/1459311800/",
+     "posted": "2026-12-16"
+    },
+    {
+     "title": "Research and Financial Supervisor- Hybrid- West Sacramento, CA",
+     "location": "West Sacramento, CA, US, 95605-1630 +1 more\u2026",
+     "url": "https://jobs.gainwelltechnologies.com/job/West-Sacramento-Research-and-Financial-Supervisor-Hybrid-West-Sacramento%2C-CA-CA-95605-1630/1444371600/",
+     "posted": "2026-12-24"
+    },
+    {
+     "title": "Claims Reconsideration/Appeal Analyst Hybrid Williston, VT",
+     "location": "Williston, VT, US, 05495-2086",
+     "url": "https://jobs.gainwelltechnologies.com/job/Williston-Claims-ReconsiderationAppeal-Analyst-Hybrid-Williston%2C-VT-VT-05495-2086/1459874500/",
+     "posted": "2026-12-18"
+    }
+   ]
+  }
+ }
+}
