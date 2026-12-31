@@ -16001,24 +16001,48 @@ def check_the_spreadsheet_says_where_else_a_company_is_filed() -> int:
 
 def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
     """The owner, 2026-12-30: "we need a large running list of companies and their catagories
-    saved somewhere". The nightly workbook opens on export_xlsx.ALL_TAB, every company on file
-    A to Z with its sector, category, every other group, who buys (its profile, "Not read
-    yet" where none: never guessed), its government line, whether it sells to government,
-    its open roles on the board and its website; every sector tab says who buys and its open
-    roles after "Also filed under". A missing profiles file or board costs those columns,
-    never the workbook. And the nightly rebuilds it on a night the site gate's alarm sounds,
-    never on one whose data commit did not land."""
+    saved somewhere", then "Same sheet should say what service they use, if it can be read,
+    and if it's ever pulled jobs". The nightly workbook opens on export_xlsx.ALL_TAB, every
+    company on file A to Z with its sector, category, every other group, who buys (its
+    profile, "Not read yet" where none: never guessed), its government line, whether it
+    sells to government, its job board service, whether the nightly can read it and why
+    not (in the company page's own words, the cut-off reason looked up in the refusals
+    ledger, never the endpoint), its open roles (blank where nobody could count them, never
+    0), whether it has ever had postings on the board and the first night, last night and
+    most in one night (off data/history; "Unknown" with no record, never "No"), its board's
+    link and its website; every sector tab says who buys and its open roles after "Also
+    filed under". A missing profiles file, board or history costs those columns, never the
+    workbook. And the nightly rebuilds it on a night the site gate's alarm sounds, never on
+    one whose data commit did not land."""
     import openpyxl
     import export_xlsx as xl
     errors = 0
     base = {"category": "Patrol", "sector": "Fixture Safety", "hiring": {"status": "Yes", "note": "AE"}}
     cos = [dict(base, id="zeta", name="Zeta Works", website="https://zeta.example/", sells_to_gov="yes"),
            dict(base, id="acme", name="acme", website="https://acme.example/"),
-           dict(base, id="mid", name="Mid Co", sells_to_gov="unclear", hiring={"status": "Unknown"})]
+           dict(base, id="mid", name="Mid Co", sells_to_gov="unclear", hiring={"status": "Unknown"}),
+           dict(base, id="gone", name="Gone Co", out_of_scope={"on": "2026-12-08", "by": "owner"}),
+           dict(base, id="newco", name="New Co", ats={"type": "lever", "ref": "newco"}),
+           dict(base, id="carry", name="Carry Co")]
     profiles = {"zeta": {"buyers": "government-first", "gov_line": ["City Services", "K-12"]},
                 "acme": {"buyers": "mixed", "gov_line": []}}
-    board = {"organizations": [{"id": "zeta", "open_roles": 4}, {"id": "acme", "open_roles": 0}],
-             "postings": []}
+    host = "acme.wd1.fixture-jobs.example"
+    board = {"generated": "2026-12-30T06:00:00+00:00", "postings": [], "organizations": [
+        {"id": "zeta", "ats": "greenhouse", "enumerable": True, "open_roles": 4,
+         "board_url": "https://boards.fixture.example/zeta", "board_owner": "Fixture Parent Holdings"},
+        {"id": "acme", "ats": "workday", "enumerable": True, "open_roles": 0, "board_owner": "Acme, Inc.",
+         "unreadable": f"refused earlier this run: {host[:-4]} (ro", "unreadable_since": "2026-12-28"},
+        {"id": "mid", "ats": "unknown", "enumerable": True, "open_roles": 0, "no_board_on_file": True,
+         "probe": "blocked", "board_checked_on": "2026-12-20", "posts_at": {"label": "LinkedIn"}},
+        {"id": "carry", "ats": "successfactors", "enumerable": True, "open_roles": 3,
+         "carried_from": "2026-12-29"}]}
+    nights = {"2026-12-01": ["zeta::A::1", "zeta::B::2", "zeta::C::3", "acme::A::1", "acme::B::2",
+                             "gone::A::1"],
+              "2026-12-02": [f"zeta::{k}::{k}" for k in "ABCDE"] + ["carry::A::1"]}
+    files = {"scope_profiles.json": profiles, "board.json": board,
+             "refusals/refresh.json": {"hosts": {host: {"at": "2026-12-28T05:40:00+00:00",
+                                                        "why": "robots.txt answered a challenge"}}},
+             **{f"history/{d}.json": {"date": d, "ids": ids} for d, ids in nights.items()}}
     keep = (xl.OUT, xl.ROOT, xl.DATA)
 
     def build(extra: dict) -> dict:
@@ -16027,6 +16051,7 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
             (tmp / "data").mkdir()
             for name, doc in dict({"companies.json": cos, "schema.json": _placement_schema(),
                                    "meta.json": {"last_run": "2026-12-30"}}, **extra).items():
+                (tmp / "data" / name).parent.mkdir(parents=True, exist_ok=True)
                 (tmp / "data" / name).write_text(doc if isinstance(doc, str) else json.dumps(doc))
             xl.OUT, xl.ROOT, xl.DATA = tmp / "out", tmp, tmp / "data"
             with contextlib.redirect_stdout(io.StringIO()):
@@ -16041,7 +16066,7 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
             xl.OUT, xl.ROOT, xl.DATA = keep
             shutil.rmtree(tmp, ignore_errors=True)
     try:
-        got = build({"scope_profiles.json": profiles, "board.json": board})
+        got = build(files)
         bare = build({"scope_profiles.json": "{not json"})
     except Exception as exc:                       # noqa: BLE001 - a crash is the failure
         return fail(f"export_xlsx.main() crashed building the running list: {type(exc).__name__}: {exc}")
@@ -16050,33 +16075,102 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
                        f"opens on {got['active']!r}")
     head, rows = got["all"][0], got["all"][1:]
     want = ("Company", "Sector", "Category", "Also filed under", "Who buys", "Government line",
-            "Sells to government?", "Open roles on the board", "Website", "Hiring AEs? (12/30/26)",
-            "Location", "Description")
+            "Sells to government?", "Job board service", "Can we read it?", "What the reader found",
+            "Open roles on the board", "Ever had postings on the board", "First night with postings",
+            "Last night with postings", "Most postings in one night", "Job board link", "Website",
+            "Hiring AEs? (12/30/26)", "Location", "Description")
     if tuple(head) != want:
         errors += fail(f"the running list's columns are {head}, not {want}")
-    by = {r[0]: r for r in rows}
-    if [r[0] for r in rows] != ["acme", "Mid Co", "Zeta Works"]:
+    if [r[0] for r in rows] != ["acme", "Carry Co", "Gone Co", "Mid Co", "New Co", "Zeta Works"]:
         errors += fail(f"the running list is not every company A to Z, case aside: {[r[0] for r in rows]}")
-    z, a, m = by.get("Zeta Works") or (), by.get("acme") or (), by.get("Mid Co") or ()
-    if z[1:3] != ("Fixture Safety", "Patrol") or z[4:9] != ("Government first", "City Services; K-12",
-                                                            "Yes", 4, "https://zeta.example/") \
-            or z[9] != "Yes - AE":
-        errors += fail(f"a profiled company's row does not carry its group, who buys, its government "
-                       f"line, its buyer read, its open roles, its website and its hiring: {z}")
-    if a[4:8] != ("Mixed", None, None, 0) or m[4:8] != ("Not read yet", None, "Unclear", 0):
-        errors += fail(f"who buys is not the profile's word, or 'Not read yet' where there is none "
-                       f"(never guessed), or a company off the board does not show 0 roles: {a}, {m}")
+    day = lambda v: str(v)[:10] if v is not None else None   # noqa: E731 - a date cell reads back as a datetime
+    by = {r[0]: {h: (day(v) if h in xl.ALL_DATES else v) for h, v in zip(want, r)} for r in rows}
+    expect = {
+        "Zeta Works": {"Sector": "Fixture Safety", "Category": "Patrol", "Who buys": "Government first",
+                       "Government line": "City Services; K-12", "Sells to government?": "Yes",
+                       "Job board service": "Greenhouse, under Fixture Parent Holdings",
+                       "Can we read it?": "Yes", "What the reader found": "read every night",
+                       "Open roles on the board": 4, "Ever had postings on the board": "Yes",
+                       "First night with postings": "2026-12-01", "Last night with postings": "2026-12-02",
+                       "Most postings in one night": 5, "Job board link": "https://boards.fixture.example/zeta",
+                       "Website": "https://zeta.example/", "Hiring AEs? (12/30/26)": "Yes - AE"},
+        "acme": {"Who buys": "Mixed", "Government line": None, "Job board service": "Workday",
+                 "Can we read it?": "No",
+                 "What the reader found": "it turns our reader away with a bot challenge; not read since "
+                                          "28 December 2026",
+                 "Open roles on the board": None, "Ever had postings on the board": "Yes",
+                 "First night with postings": "2026-12-01", "Last night with postings": "2026-12-01",
+                 "Most postings in one night": 2, "Job board link": None},
+        "Mid Co": {"Who buys": "Not read yet", "Sells to government?": "Unclear",
+                   "Job board service": "None on file; posts on LinkedIn", "Can we read it?": "No board on file",
+                   "What the reader found": "their site turned our reader away on 2026-12-20",
+                   "Open roles on the board": None, "Ever had postings on the board": "No",
+                   "First night with postings": None, "Most postings in one night": None},
+        "Gone Co": {"Can we read it?": "Off the board", "What the reader found": "taken off the board on 2026-12-08",
+                    "Open roles on the board": None, "Ever had postings on the board": "Yes",
+                    "Last night with postings": "2026-12-01", "Most postings in one night": 1},
+        "New Co": {"Job board service": "Lever", "Can we read it?": "Not on the board yet",
+                   "Open roles on the board": None, "Ever had postings on the board": "No"},
+        "Carry Co": {"Job board service": "SAP SuccessFactors", "Can we read it?": "Partly",
+                     "What the reader found": "last night's read came back incomplete; the board shows "
+                                              "its last whole read, of 2026-12-29",
+                     "Open roles on the board": 3, "Last night with postings": "2026-12-02"}}
+    for name, want_row in expect.items():
+        have = by.get(name) or {}
+        off = {h: (have.get(h), v) for h, v in want_row.items() if have.get(h) != v}
+        if off:
+            errors += fail(f"the running list's row for {name!r} is wrong, (got, want) by column: {off}")
     tab = got["tab"]
     if tab[0][6:9] != ("Also filed under", "Who buys", "Open roles on the board") \
-            or {r[0]: r[7:9] for r in tab[1:]} != {"Zeta Works": ("Government first", 4),
-                                                    "acme": ("Mixed", 0), "Mid Co": ("Not read yet", 0)}:
-        errors += fail(f"a sector tab does not say who buys and the open roles after 'Also filed "
-                       f"under': {tab[0]}")
-    if {r[0]: r[4] for r in bare["all"][1:]} != {"acme": "Not read yet", "Mid Co": "Not read yet",
-                                                  "Zeta Works": "Not read yet"} \
-            or any(r[7] != 0 for r in bare["all"][1:]):
-        errors += fail("a profiles file that will not read, or no board, does not leave who buys "
-                       "'Not read yet' and the roles at 0")
+            or {r[0]: r[7:9] for r in tab[1:]} != {
+                "Zeta Works": ("Government first", 4), "acme": ("Mixed", None),
+                "Mid Co": ("Not read yet", None), "Gone Co": ("Not read yet", None),
+                "New Co": ("Not read yet", None), "Carry Co": ("Not read yet", 3)}:
+        errors += fail(f"a sector tab does not say who buys and the open roles (blank where nobody "
+                       f"could count them) after 'Also filed under': {tab[0]} {tab[1:]}")
+    # WHY A BOARD DOES NOT READ, in plain words and never the endpoint, host or raw error:
+    # the workbook is public and build_site.sanitize keeps those off the public board
+    ledger = {"jobs.fixture-two.example": {"why": "robots.txt answered 403"}}
+    words = {
+        "HTTP 500 for https://api.fixture.example/v1/boards/acme": "the read failed",
+        "HTTP 404 for https://api.fixture.example/posting-api/job-board/w":
+            "the board address on file answers 'not found' (HTTP 404)",
+        "robots.txt asks crawlers not to read api.fixture.example": "its robots.txt asks crawlers not to read it",
+        "twice: network error: robots.txt on careers.fixture.example did n":
+            "its robots.txt did not answer, and the reader reads nothing a robots.txt has not cleared",
+        "refused earlier this run: jobs.fixture-two.exam":
+            "its robots.txt turns our reader away, and the reader reads nothing a robots.txt has not cleared",
+        "HTTP 429: x.fixture.example answered a cha": "it asked our reader to slow down (HTTP 429)",
+        "non-JSON response": "it answered, but no postings could be read off it",
+    }
+    for raw, said in words.items():
+        if xl.read_trouble(raw, ledger) != said:
+            errors += fail(f"read_trouble({raw!r}) says {xl.read_trouble(raw, ledger)!r}, not {said!r}")
+    def _doc(path: pathlib.Path):
+        try:
+            return json.loads(path.read_text())
+        except (OSError, ValueError):
+            return {}
+    real = _doc(DATA / "board.json")
+    real_ledger = (_doc(DATA / "refusals" / "refresh.json") or {}).get("hosts") or {}
+    host = re.compile(r"://|\b[a-z0-9-]+\.(?:com|io|net|org|aero|co|ai|example)\b", re.I)
+    for o in (real.get("organizations") or []) if isinstance(real, dict) else []:
+        for k in ("unreadable", "read_failed"):
+            if o.get(k):
+                said = xl.read_trouble(o[k], real_ledger)
+                if host.search(said):
+                    errors += fail(f"the public workbook would print an endpoint for {o.get('id')}: {said!r}")
+                    break
+    plain = {r[0]: dict(zip(want, r)) for r in bare["all"][1:]}
+    if {n: r["Who buys"] for n, r in plain.items()} != dict.fromkeys(plain, "Not read yet") \
+            or any(r["Open roles on the board"] is not None for r in plain.values()) \
+            or {r["Ever had postings on the board"] for r in plain.values()} != {"Unknown"} \
+            or {n: r["Can we read it?"] for n, r in plain.items()} != {
+                "acme": "Not on the board yet", "Carry Co": "Not on the board yet",
+                "Gone Co": "Off the board", "Mid Co": "Not on the board yet",
+                "New Co": "Not on the board yet", "Zeta Works": "Not on the board yet"}:
+        errors += fail(f"a profiles file that will not read, no board and no history do not leave who "
+                       f"buys 'Not read yet', the roles blank and the postings record 'Unknown': {plain}")
     # the nightly: the spreadsheet steps run after the data commit, also when the alarm sounded
     flow = (ROOT / ".github" / "workflows" / "refresh.yml").read_text()
     cond = "if: ${{ !cancelled() && steps.data.outcome == 'success' }}"

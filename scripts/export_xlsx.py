@@ -14,12 +14,25 @@ the board. Every tab also says who buys. WHO BUYS is the company's profile
 (data/scope_profiles.json: government first, mixed, business first), and "Not read yet"
 where no profile is on file: never guessed from the group. The nightly rebuilds it after
 the data commit, also on a night the site gate refuses the deploy (refresh.yml).
+
+WHERE EACH COMPANY POSTS AND WHAT THE BOARD HAS EVER READ THERE (the owner, 2026-12-30:
+"Same sheet should say what service they use, if it can be read, and if it's ever pulled
+jobs"). ALL_TAB also says the job board service (board.json's `ats`, named as page_belt
+names it), whether the nightly can read it and why not (build_site's own rules: board_state,
+no_board_note, unread_since, last_looked, so the sheet says what the company page says), and
+the board's record of it: whether it has ever had postings on the board, the first and last
+night it did and the most in one night, off the nightly snapshots in data/history. Why a
+board does not read is said in plain words only, never the endpoint or the raw error: the
+public copy of the board never carries those (build_site.sanitize), and this workbook is
+committed to the public repo. A count the board could not take is left blank, never 0
+(board_state: ONLY a board we read makes a zero a fact).
 """
 from __future__ import annotations
 
 import datetime as dt
 import json
 import pathlib
+import re
 
 import openpyxl
 from openpyxl.comments import Comment
@@ -41,9 +54,23 @@ HEADERS = ["Company", "Location", "Year Founded", "Category", "Description", Non
 ALL_TAB = "All companies"
 ALL_HEAD, ALL_BAND = "34495E", "F2F4F4"
 ALL_HEADERS = ["Company", "Sector", "Category", "Also filed under", "Who buys",
-               "Government line", "Sells to government?", "Open roles on the board",
-               "Website", None, "Location", "Description"]          # [9] the hiring column
-ALL_WIDTHS = [34, 22, 30, 40, 16, 30, 14, 12, 34, 34, 26, 78]
+               "Government line", "Sells to government?", "Job board service",
+               "Can we read it?", "What the reader found", "Open roles on the board",
+               "Ever had postings on the board", "First night with postings",
+               "Last night with postings", "Most postings in one night", "Job board link",
+               "Website", None, "Location", "Description"]          # None: the hiring column
+ALL_HIRING = ALL_HEADERS.index(None)
+ALL_WIDTHS = [34, 22, 30, 40, 16, 30, 14, 24, 18, 70, 12, 14, 14, 14, 12, 44, 34, 34, 26, 78]
+ALL_CENTER = {"Sells to government?", "Can we read it?", "Open roles on the board",
+              "Ever had postings on the board", "First night with postings",
+              "Last night with postings", "Most postings in one night"}
+ALL_DATES = {"First night with postings", "Last night with postings"}
+
+# whether the nightly can read a company's board, in a few filterable words
+READ_YES, READ_PART, READ_NO = "Yes", "Partly", "No"
+READ_NONE, READ_OFF, READ_NEW = "No board on file", "Off the board", "Not on the board yet"
+SERVICE_NONE, SERVICE_OWN = "None on file", "Own careers page"
+EVER_YES, EVER_NO, EVER_UNKNOWN = "Yes", "No", "Unknown"
 
 # the profile's own words, as a person reads them; anything else on file is said as it is
 WHO = {"government-first": "Government first", "mixed": "Mixed",
@@ -114,23 +141,210 @@ def gov_line(comp: dict, profiles: dict) -> str:
     return "; ".join(str(w) for w in words if str(w).strip()) if isinstance(words, list) else ""
 
 
-def open_roles(board: dict) -> dict:
-    """{company id: the open roles the board shows for it}, off its organization record."""
-    out = {}
-    for o in board.get("organizations") or []:
-        if isinstance(o, dict) and isinstance(o.get("open_roles"), int):
-            out[o.get("id")] = o["open_roles"]
-    return out
+def orgs_by_id(board: dict) -> dict:
+    """{company id: its organization record on the board}."""
+    return {o.get("id"): o for o in board.get("organizations") or [] if isinstance(o, dict)}
 
 
-def all_values(comp: dict, profiles: dict, roles: dict, trace: tuple | None = None) -> list:
-    """One row of ALL_TAB, in ALL_HEADERS order: the sector tab's own fields (row_values)
-    with the company's sector, who buys and its board beside them."""
+def open_roles(org: dict | None):
+    """The open roles the board shows for a company, or None (a blank cell) where nobody
+    could count them: a board on file that did not read, no board on file, or no record on
+    the board at all. build_site.open_count prints an em dash in the same places."""
+    import build_site
+    if not isinstance(org, dict):
+        return None
+    n = org.get("open_roles")
+    n = n if isinstance(n, int) else 0
+    return n if n or build_site.board_state(org) == "read" else None
+
+
+def _ats_names() -> dict:
+    try:
+        import page_belt
+        return dict(page_belt.ATS_NAME)
+    except Exception:                              # noqa: BLE001 - a name is a nicety
+        return {}
+
+
+def board_service(comp: dict, org: dict | None, names: dict) -> str:
+    """The job board service a company posts on, as a person names it: "Greenhouse",
+    "Workday (Fortive's board)", "Own careers page", "None on file; posts on LinkedIn"."""
+    t = org.get("ats") if isinstance(org, dict) else (comp.get("ats") or {}).get("type")
+    t = str(t or "unknown")
+    if t == "unknown":
+        name = SERVICE_NONE
+        pa = org.get("posts_at") if isinstance(org, dict) else None
+        if isinstance(pa, dict) and pa.get("label"):
+            name += f"; posts on {pa['label']}"
+        return name
+    name = SERVICE_OWN if t == "html" else names.get(t, t)
+    owner = str((org.get("board_owner") if isinstance(org, dict) else None) or "").strip()
+    return name + (f", under {owner}" if owner and not same_firm(comp.get("name"), owner) else "")
+
+
+def same_firm(name, owner) -> bool:
+    """Whether a board's owner is only the company's own name over again. The board
+    names its owner as the board itself does, so "Gainwell Technologies LLC" owns
+    Gainwell's, "Eightfold" Eightfold AI's and "Veralto" that of "Hach (Veralto)",
+    beside real parents (Brightly's board is Siemens', Accruent's Fortive's). The same
+    firm when one name starts with the other ("VR Systems, Inc", "4M") or either's first
+    word of three letters or more is inside the other, as letters and digits. An acronym
+    stays shown ("Edulog" under "Education Logistics"): a wrong "under" there is the
+    same firm's long name, never a stranger's."""
+    def words(x):
+        return re.findall(r"[a-z0-9]+", str(x or "").casefold())
+    a, b = words(name), words(owner)
+    if not a or not b:
+        return True
+    ja, jb = "".join(a), "".join(b)
+    return (ja.startswith(jb) or jb.startswith(ja)
+            or (len(b[0]) >= 3 and b[0] in ja) or (len(a[0]) >= 3 and a[0] in jb))
+
+
+_HOST = re.compile(r"[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+", re.I)
+
+
+def read_trouble(text, ledger: dict) -> str:
+    """Why a board would not read, in plain words and never the endpoint or the raw error
+    (build_site.sanitize keeps both off the public copy). The board cuts its reason at 60
+    characters ("refused earlier this run: bonterra.wd1.myworkdayjobs.com (ro"), so the
+    host it names is looked up, by its start, in the refusals ledger
+    (data/refusals/refresh.json), which keeps the whole answer the host gave."""
+    raw = str(text or "")
+    full = raw
+    for frag in _HOST.findall(raw):
+        frag = frag.lower().rstrip(".-")
+        hits = [h for h in ledger if h == frag] or [h for h in ledger if h.startswith(frag)]
+        if len(hits) == 1:
+            full += " " + str((ledger[hits[0]] or {}).get("why") or "")
+            break
+    t = full.lower()
+    if "robots.txt" in t and ("network error" in t or "did not" in t or " did n" in t):
+        return "its robots.txt did not answer, and the reader reads nothing a robots.txt has not cleared"
+    if "challenge" in t:
+        return "it turns our reader away with a bot challenge"
+    if "robots.txt" in t and ("asks crawlers not" in t or "disallow" in t):
+        return "its robots.txt asks crawlers not to read it"
+    if "robots.txt answered 4" in t or ("robots.txt" in t and "403" in t):
+        return "its robots.txt turns our reader away, and the reader reads nothing a robots.txt has not cleared"
+    if "429" in t:
+        return "it asked our reader to slow down (HTTP 429)"
+    if "404" in t:
+        return "the board address on file answers 'not found' (HTTP 404)"
+    if "403" in t or "refused" in t:
+        return "it turns our reader away (HTTP 403)"
+    if "list states" in t:
+        return "its list names more postings than it let us read"
+    if "non-json" in t or "no jobs parsed" in t or "no enumerable" in t:
+        return "it answered, but no postings could be read off it"
+    return "the read failed"
+
+
+def can_read(comp: dict, org: dict | None, generated, ledger: dict) -> tuple:
+    """(can the nightly read this company's board, what it found), in the words the
+    company page uses: build_site.board_state, no_board_note, unread_since, last_looked."""
+    import build_site
+    if not isinstance(org, dict):
+        oos = comp.get("out_of_scope")
+        if oos:
+            on = oos.get("on") if isinstance(oos, dict) else None
+            return READ_OFF, "taken off the board" + (f" on {on}" if on else "")
+        return READ_NEW, "on file since the last board was built; the next nightly reads it"
+    state = build_site.board_state(org)
+    if state == "none":
+        return READ_NONE, build_site.no_board_note(org)
+    if org.get("carried_from"):
+        return READ_PART, ("last night's read came back incomplete; the board shows its "
+                           f"last whole read, of {org['carried_from']}")
+    fail = org.get("read_failed")
+    since = build_site.unread_since(org, generated)
+    since = f"; not read since {since}" if since else ""
+    if state == "read" and fail:
+        if org.get("roles_from_storage"):
+            return READ_PART, (f"last night's read failed ({read_trouble(fail, ledger)}); "
+                               "the board shows the roles stored from its last good read")
+        return READ_NO, read_trouble(fail, ledger) + " last night" + since
+    if state == "read":
+        pr = org.get("page_read")
+        if isinstance(pr, dict) and pr.get("kind"):
+            return READ_YES, ("its careers page is read by the page reader"
+                              + (f", last on {pr['on']}" if pr.get("on") else ""))
+        return READ_YES, "read every night"
+    if org.get("unreadable"):
+        return READ_NO, read_trouble(org["unreadable"], ledger) + since
+    last = build_site.last_looked(org)
+    note = "a custom careers page the nightly reader cannot list"
+    if fail:
+        note += f" ({read_trouble(fail, ledger)} last night)"
+    return READ_NO, note + (f"; last looked at on {last}" if last else "") + since
+
+
+def postings_history(folder: pathlib.Path) -> tuple:
+    """({company id: (first night, last night, most postings in one night)}, the first
+    night on record or None), off the board's nightly snapshots (data/history, one
+    `ids` list a night, each id "<company id>::<title>::<hash>"). None where there is no
+    record at all: then nobody can say a company never had a posting."""
+    by: dict = {}
+    start = None
+    for f in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+        try:
+            snap = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        ids = snap.get("ids") if isinstance(snap, dict) else None
+        day = str((snap.get("date") if isinstance(snap, dict) else None) or f.stem)[:10]
+        if not isinstance(ids, list) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+            continue
+        start = day if start is None or day < start else start
+        night: dict = {}
+        for i in ids:
+            if isinstance(i, str) and "::" in i:
+                co = i.split("::", 1)[0]
+                night[co] = night.get(co, 0) + 1
+        for co, n in night.items():
+            first, last, most = by.get(co, (day, day, 0))
+            by[co] = (min(first, day), max(last, day), max(most, n))
+    return by, start
+
+
+def ever_values(comp: dict, history: dict, start) -> list:
+    """[ever had postings, first night, last night, most in one night] for ALL_TAB."""
+    if start is None:
+        return [EVER_UNKNOWN, None, None, None]
+    got = history.get(comp.get("id"))
+    if not got:
+        return [EVER_NO, None, None, None]
+    first, last, most = got
+    return [EVER_YES, dt.date.fromisoformat(first), dt.date.fromisoformat(last), most]
+
+
+def all_values(comp: dict, profiles: dict, orgs: dict, trace: tuple | None = None,
+               reads: dict | None = None) -> list:
+    """One row of ALL_TAB, in ALL_HEADERS order (the hiring text where the header is
+    None): the sector tab's own fields (row_values) with the company's sector, who buys,
+    its job board and the board's record of it beside them. `reads` carries what the
+    board columns need ({"names", "ledger", "generated", "history", "start"}); without
+    it they say nobody knows rather than guess."""
+    reads = reads or {}
     name, location, _year, category, desc, hire_text, also = row_values(comp, trace)[:7]
+    org = orgs.get(comp.get("id"))
     sells = comp.get("sells_to_gov")
-    return [name, comp.get("sector", ""), category, also, who_buys(comp, profiles),
-            gov_line(comp, profiles), SELLS.get(sells, str(sells or "")),
-            roles.get(comp.get("id"), 0), comp.get("website") or "", hire_text, location, desc]
+    state, found = can_read(comp, org, reads.get("generated"), reads.get("ledger") or {})
+    link = (org or {}).get("board_url") if isinstance(org, dict) else None
+    ever = ever_values(comp, reads.get("history") or {}, reads.get("start"))
+    row = {"Company": name, "Sector": comp.get("sector", ""), "Category": category,
+           "Also filed under": also, "Who buys": who_buys(comp, profiles),
+           "Government line": gov_line(comp, profiles),
+           "Sells to government?": SELLS.get(sells, str(sells or "")),
+           "Job board service": board_service(comp, org, reads.get("names") or {}),
+           "Can we read it?": state, "What the reader found": found,
+           "Open roles on the board": open_roles(org),
+           "Ever had postings on the board": ever[0], "First night with postings": ever[1],
+           "Last night with postings": ever[2], "Most postings in one night": ever[3],
+           "Job board link": str(link) if link and str(link).startswith("http") else "",
+           "Website": comp.get("website") or "", None: hire_text, "Location": location,
+           "Description": desc}
+    return [row[h] for h in ALL_HEADERS]
 
 
 def _header(ws, headers: list, head: str) -> None:
@@ -146,14 +360,19 @@ def _header(ws, headers: list, head: str) -> None:
 def main() -> None:
     companies = json.load(open(DATA / "companies.json"))
     profiles = _read("scope_profiles.json", {})
-    roles = open_roles(_read("board.json", {}))
+    board = _read("board.json", {})
+    orgs = orgs_by_id(board)
+    history, start = postings_history(DATA / "history")
+    ledger = _read("refusals/refresh.json", {}).get("hosts")
+    reads = {"names": _ats_names(), "ledger": ledger if isinstance(ledger, dict) else {},
+             "generated": board.get("generated"), "history": history, "start": start}
     schema = json.load(open(DATA / "schema.json"))
     meta = json.load(open(DATA / "meta.json"))
     stamp = dt.date.fromisoformat(meta["last_run"]).strftime("%-m/%-d/%y") \
         if meta.get("last_run") else "never"
     hiring = f"Hiring AEs? ({stamp})"
     headers = HEADERS[:5] + [hiring] + HEADERS[6:]
-    all_headers = ALL_HEADERS[:9] + [hiring] + ALL_HEADERS[10:]
+    all_headers = [hiring if h is None else h for h in ALL_HEADERS]
     try:
         cat = json.load(open(DATA / "conferences.json")).get("conferences") or []
     except (OSError, ValueError):
@@ -171,12 +390,15 @@ def main() -> None:
     r = 2
     for comp in sorted(companies, key=lambda c: (str(c.get("name") or "").casefold(), str(c.get("id")))):
         status = comp["hiring"]["status"]
-        for c, v in enumerate(all_values(comp, profiles, roles, trace), start=1):
+        for c, v in enumerate(all_values(comp, profiles, orgs, trace, reads), start=1):
+            h = ALL_HEADERS[c - 1]
             cell = ws.cell(row=r, column=c, value=v)
             cell.border = BORDER
-            if c == 8:
+            if h in ALL_CENTER:
                 cell.alignment = Alignment(horizontal="center")
-            if c == 10:
+            if h in ALL_DATES:
+                cell.number_format = "yyyy-mm-dd"
+            if h is None:
                 cell.font = Font(name=FONT, size=11, color=STATUS_COLOR.get(status, "7F8C8D"),
                                  bold=(status == "Yes"))
             else:
@@ -190,8 +412,11 @@ def main() -> None:
     ws.freeze_panes = "B2"
     ws.cell(row=1, column=1).comment = Comment(
         "Every company on file, rebuilt each night from the govtech-dock repo. Who buys is the "
-        "company's profile (Not read yet where it has none). Filter any column; edit "
-        "data/companies.json, never this file.", "govtech-dock")
+        "company's profile (Not read yet where it has none). Can we read it? is last night's "
+        "read of its job board. The postings columns are the board's nightly record"
+        + (f", which starts {start}" if start else " (none on file)") + ". A blank count "
+        "is one nobody could take. Filter any column; edit data/companies.json, never this "
+        "file.", "govtech-dock")
 
     for k, sec in enumerate(schema["sectors"], start=1):
         col = get_column_letter(k)        # this tab's column on LISTS
@@ -205,7 +430,7 @@ def main() -> None:
         rows.sort(key=lambda c: sec["categories"].index(c["category"]))  # stable: keeps file order within category
         r = 2
         for comp in rows:
-            values = row_values(comp, trace) + [who_buys(comp, profiles), roles.get(comp.get("id"), 0)]
+            values = row_values(comp, trace) + [who_buys(comp, profiles), open_roles(orgs.get(comp.get("id")))]
             h = comp["hiring"]
             for c, v in enumerate(values, start=1):
                 cell = ws.cell(row=r, column=c, value=v)

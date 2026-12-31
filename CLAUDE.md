@@ -22,7 +22,11 @@ Cowork spreadsheet, and the board is now the product being launched. Three parts
    `scripts/build_site.py` (what ships to `public/`),
    `scripts/export_xlsx.py` (the nightly workbook `exports/GovTech_Company_Tracker.xlsx`,
    which opens on "All companies": the owner's running list of every company, its groups and
-   who buys, 2026-12-30, `check_the_workbook_is_a_running_list_of_every_company_and_who_buys`),
+   who buys, 2026-12-30, and "what service they use, if it can be read, and if it's ever
+   pulled jobs": the job board service, can we read it and why not (build_site's own rules,
+   in plain words, never an endpoint), and the first/last night and most postings it ever
+   had on the board off data/history;
+   `check_the_workbook_is_a_running_list_of_every_company_and_who_buys`),
    `scripts/selftest.py` (offline QA).
 3. **Site** — `index.html`, a single-file static app reading `data/` at
    runtime, plus `alerts.html` and a few Cloudflare Pages Functions under
