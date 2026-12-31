@@ -114099,6 +114099,13 @@ def _conf_range(dates: str):
     return None
 
 
+def _page_copy(html: str) -> str:
+    """The front page with each role card's own words taken out: the title
+    and the place (fp-t, fp-lead-t, fp-meta) are the posting's text, so a
+    test of what the page itself says reads everything else (2026-12-31: a
+    role placed "Remote in the United States" failed the nightly)."""
+    return re.sub(r'<span class="fp-(?:t|lead-t|meta)">[^<]*</span>', "", html)
+
 def check_the_front_page_counts_what_its_links_open() -> int:
     """Every front-page number a click turns into another page counts what
     that page opens on. The jobs tab's default set is every SLED role under
@@ -114192,7 +114199,8 @@ def check_the_front_page_counts_what_its_links_open() -> int:
     elif want and not (qt.startswith(f"{_spelled(want)} role")
                        and " at govtech companies." in qt) or re.search(r"\bsales\b", qt):
         errors += fail(f"a quiet run's headline says {qt[:70]!r}; the board holds {want}")
-    if "in the United States" in quiet or "not placed outside the US" not in re.sub(r"\s+", " ", quiet):
+    if "in the United States" in _page_copy(quiet) \
+            or "not placed outside the US" not in re.sub(r"\s+", " ", quiet):
         errors += fail("a quiet run's front page misstates where its roles are")
     since = len({p["opening_id"] for p in q
                  if (p.get("first_seen") or "") > front.get("lastVisit", "~")})
@@ -114200,9 +114208,20 @@ def check_the_front_page_counts_what_its_links_open() -> int:
     if since and (not m2 or num(m2.group(1)) != since):
         errors += fail(f"the since-your-last-visit line says {m2 and m2.group(1)}; its "
                        f"link opens {since}")
-    if "in the United States" in home:
+    if "in the United States" in _page_copy(home):
         errors += fail("the front page says its roles are in the United States, and "
                        "the count includes roles we could not place")
+    # a role's own words are the posting's, not the page's: a card whose ad
+    # says "Remote in the United States" (Career TEAM's, the 2026-12-31
+    # nightly) is not the page claiming its count is in the US
+    if "in the United States" in _page_copy('<span class="fp-meta">A · Remote in the United '
+                                            'States</span><span class="fp-t">X in the United '
+                                            'States</span><span class="fp-lead-t">Y in the '
+                                            'United States</span>'):
+        errors += fail("the front page's own-words test still reads a role card's title or place")
+    if "in the United States" not in _page_copy('<p class="fp-note">Roles in the United '
+                                                'States</p><span class="fp-meta">A</span>'):
+        errors += fail("the front page's own-words test drops the page's own words with a card's")
 
     # the role cards: openings on the default board, the new ones first, and
     # the lead the best-paid of the new ones where any states a yearly figure
