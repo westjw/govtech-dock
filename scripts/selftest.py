@@ -77242,6 +77242,12 @@ out.now = (() => {
                "August","September","October","November","December"];
   const s = new Date(d), e = new Date(d);
   s.setDate(s.getDate() - 1); e.setDate(e.getDate() + 1);
+  /* calRange refuses a range that runs across New Year ("it gets a person, not a
+     guess"), so on 31 December and 1 January the span stays inside today's year:
+     yesterday-to-tomorrow failed this check on those two days every year, and the
+     nightly's first self-test with it (2026-12-31). */
+  if (s.getFullYear() !== d.getFullYear()) s.setTime(d.getTime());
+  if (e.getFullYear() !== d.getFullYear()) e.setTime(d.getTime());
   const span = s.getMonth() === e.getMonth()
     ? `${MON[s.getMonth()]} ${s.getDate()}-${e.getDate()}, ${e.getFullYear()}`
     : `${MON[s.getMonth()]} ${s.getDate()} - ${MON[e.getMonth()]} ${e.getDate()}, ${e.getFullYear()}`;
