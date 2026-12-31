@@ -35118,7 +35118,8 @@ console.log(JSON.stringify(pairs.map(([s, c]) =>
     # (a ?co= naming nobody keeps its address: the notice is about it)
     loose = [m.group(0)[:60] for m in re.finditer(
         r'tab="(?:jobs|companies|how|home|map|intel|saved)";[^;\n]*;?\s*render\(\)', js)
-        if "CO_MISSING" not in js[max(0, m.start() - 40):m.start()]]
+        if "CO_MISSING" not in js[max(0, m.start() - 40):m.start()]
+        and not re.match(r";\s*writeUrl\(\)", js[m.end():])]
     if loose:
         errors += fail(f"{len(loose)} place(s) switch tab without writing the "
                        f"address: {loose[:3]}")
@@ -40962,6 +40963,9 @@ def check_how_listings_get_here_is_the_owners_alone() -> int:
     branch = who and re.search(r'if\(roles\.includes\("owner"\)\|\|roles\.includes\("admin"\)\)\{(.*?)\n  \}', who.group(1), re.S)
     if len(sets) != 1 or not branch or "IS_OWNER=true" not in branch.group(1):
         errors += fail("IS_OWNER is set somewhere other than whoAmI's owner or admin branch")
+    if not branch or not re.search(r'if\(D&&HOW_ASKED[^{]*\)\{ tab="how"; PUSH_NEXT=false; render\(\); writeUrl\(\); \}', branch.group(1)):
+        errors += fail("an owner's ?tab=how, drawn once whoAmI answers, no longer takes "
+                       "its address back from the jobs board drawn before it")
     return errors
 
 

@@ -11176,7 +11176,9 @@ async function whoAmI(){
     door("/admin/","Admin");
     IS_OWNER=true;
     // a ?tab=how that drew the jobs board before this answer came draws now
-    if(D&&HOW_ASKED&&tab==="jobs"){ tab="how"; render(); }
+    // and takes its address back (the jobs board wrote its own), as a
+    // correction to this entry rather than a new one Back would undo
+    if(D&&HOW_ASKED&&tab==="jobs"&&!ROLE&&!CO){ tab="how"; PUSH_NEXT=false; render(); writeUrl(); }
   }
   /* JOB HUNTER IS LIVE at hunter.<this host> (2026-10-14), so the door goes
      there, and an owner or beta user gets a Flag on every role. */
