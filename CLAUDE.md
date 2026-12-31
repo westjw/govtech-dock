@@ -40,7 +40,8 @@ Cowork spreadsheet, and the board is now the product being launched. Three parts
    twice on a night is one posting, an early (hashless) id's repeats each one; a raw hiring
    note is said in plain words (third and fourth reviews, 2026-12-31); where the company
    page is wrong the sheet says what is true (fifth review): a careers page's own read error
-   off that night's hiring note, the night the board last listed it, "Pulled jobs, none
+   off that night's hiring note (a hold, 'refused earlier this run', dated, never 'last
+   night': sixth review), the night the board last listed it, "Pulled jobs, none
    listed" where read roles are all held, no link that is only the homepage again; the file
    is swapped in whole and kept as it was when only openpyxl's save time differs;
    `check_the_workbook_is_a_running_list_of_every_company_and_who_buys`),

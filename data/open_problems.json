@@ -2806,5 +2806,25 @@
     "filed_by": "agent:running-list-2026-12-31",
     "filed_on": "2026-12-31",
     "status": "open"
+  },
+  {
+    "id": "co-aatral-held-roles-are-page-headings-2026-12-31",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "one",
+    "subject": "Aatral VR AR Training's 3 held roles look like page headings, not job postings",
+    "subject_ids": [
+      "aatral-vr-ar-training"
+    ],
+    "says": "Found 2026-12-31 by the running-list review. data/held_roles.json holds 3 roles for Aatral VR AR Training, titled 'PRESIDENT SLOT', 'Partner & Affiliate' and 'WhatsApp Support', each pointing at the careers page itself, first seen 2026-12-10 by the nightly's own page scan (the board flipped to enumerable that night). The page reader's 2026-12-23 read of the same page came back 'unclear' with no roles. They keep unread_waiting at 3, so the workbook says 'Pulled jobs, none listed' for a page it also says cannot be listed.",
+    "next": "A session reads the 3 held notes against the page (offline copy only, never a re-read of a refused host) and drops them from held_roles.json if they are page text, and checks whether the page scan takes other headings as roles.",
+    "evidence": [
+      "data/held_roles.json",
+      "data/page_reads.json",
+      "data/board.json"
+    ],
+    "filed_by": "agent:running-list-2026-12-31",
+    "filed_on": "2026-12-31",
+    "status": "open"
   }
 ]

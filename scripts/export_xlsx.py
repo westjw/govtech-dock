@@ -498,8 +498,15 @@ def can_read(comp: dict, org: dict | None, generated, ledger: dict,
     away = turned_away(org, every)
     if not fail and tonight and h.get("status") == "Unknown" and RAW_NOTE.search(err):
         why = read_trouble(err, ledger)
-        note = why + " last night"
-        if away.startswith(f"; {why}"):        # the same refusal, said once
+        same = away.startswith(f"; {why}")     # the same refusal, said once
+        if re.search(r"refused earlier this run", err, re.I):
+            # A HOLD, NOT A READ (sixth review): the nightly sent nothing to a host another
+            # crawler was refused by within the day (ats.RefusedEarlier), so never "last
+            # night": the refusal as the ledger dates it
+            note = away[2:] if same else why
+        else:
+            note = why + " last night"
+        if same:
             away = ""
     elif listed:
         note = (read_trouble(fail, ledger) if fail else
@@ -668,8 +675,8 @@ def same_book(new: pathlib.Path, old: pathlib.Path) -> bool:
             if names != sorted(set(y.namelist()) - {"docProps/core.xml"}):
                 return False
             return all(x.read(n) == y.read(n) for n in names)
-    except (OSError, zipfile.BadZipFile, KeyError):
-        return False
+    except Exception:                          # noqa: BLE001 - a book that will not compare is
+        return False                           # no reason to keep it (zlib.error, EOFError: sixth review)
 
 
 def all_values(comp: dict, profiles: dict, orgs: dict, trace: tuple | None = None,
