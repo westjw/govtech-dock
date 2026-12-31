@@ -15500,7 +15500,7 @@
     "category": "Youth Sports & Leagues",
     "description": "Youth sports league and club management platform used by local sports organizations",
     "ats": {
-      "type": "greenhouse",
+      "type": "jazzhr",
       "ref": "leagueapps"
     },
     "hiring": {
@@ -15639,7 +15639,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "switched 2026-12-31 on the owner's word: the board on file (greenhouse/leagueapps) answers 404, and their own site loads the JazzHR board 'leagueapps'; 6 postings, and the board calls itself LeagueApps"
   },
   {
     "id": "sportsengine",
@@ -15651,8 +15652,8 @@
     "category": "Youth Sports & Leagues",
     "description": "NBC Sports-owned registration, scheduling, and website platform for youth sports",
     "ats": {
-      "type": "html",
-      "ref": "https://www.sportsengine.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -15788,7 +15789,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-31: the board on file 'https://www.sportsengine.com/careers' answers 404; their own site links only careers.versantmedia.com, the careers site of Versant Media, which sold SportsEngine to PlayMetrics (its parent on file); not theirs to read"
   },
   {
     "id": "teamsnap",
@@ -29330,8 +29332,8 @@
     "category": "Citizen Services",
     "description": "AI assistants for municipal staff: records research, staff report drafting, benchmarking",
     "ats": {
-      "type": "ashby",
-      "ref": "prophecygov"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -29426,7 +29428,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-31: the board on file 'ashby/prophecygov' answers 404; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "govinity",
@@ -32626,8 +32629,8 @@
     "category": "Fleet & Asset Mgmt",
     "description": "Mobile inspection software: facilities, parks, roads, and fire prevention for small munis",
     "ats": {
-      "type": "html",
-      "ref": "https://www.cityreportersoftware.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -32765,7 +32768,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-31: the board on file 'https://www.cityreportersoftware.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "tenzing-one",
@@ -36428,8 +36432,8 @@
     "category": "Elections",
     "description": "Poll Pad electronic poll books - the market leader - plus election-day management tools - exhibited at NASS Winter/Summer 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://knowink.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -36528,7 +36532,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-31: the board on file 'https://knowink.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "runbeck-election-services",
@@ -37904,8 +37909,8 @@
     "category": "Fleet & Asset Mgmt",
     "description": "FASTER Web fleet maintenance and management, the government fleet standard - exhibited at PWX 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://fasterasset.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -38051,7 +38056,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-31: the board on file 'https://fasterasset.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "fleetio",
@@ -40660,8 +40666,8 @@
     "category": "Streets",
     "description": "Smartphone-mounted AI road condition assessment and management for municipalities (US: Edison, NJ) - exhibited at NACE 2026, Maryland Municipal League 2026, NLC City Summit 2026, PWX 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.vialytics.com/careers"
+      "type": "teamtailor",
+      "ref": "https://career.vialytics.com"
     },
     "hiring": {
       "status": "Unknown",
@@ -40759,7 +40765,8 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pw-2026-12-03",
       "ruled_on": "2026-12-03"
-    }
+    },
+    "ats_note": "switched 2026-12-31 on the owner's word: the page on file (https://www.vialytics.com/careers) answers 404; their own site links career.vialytics.com, a Teamtailor career site that reads 2 postings and names vialytics"
   },
   {
     "id": "blyncsy",
@@ -43862,7 +43869,7 @@
     "description": "Pathfinder RMS/CAD and COBRA real-time data sharing for police agencies",
     "ats": {
       "type": "html",
-      "ref": "https://www.codysystems.com/careers"
+      "ref": "https://www.codysystems.com/about-cody/career-opportunities"
     },
     "hiring": {
       "status": "Unknown",
@@ -43983,7 +43990,8 @@
       "by": "agent:profile-police-2026-09-03",
       "ruled_by": "agent:review-police-2026-09-03",
       "ruled_on": "2026-09-03"
-    }
+    },
+    "ats_note": "careers page moved 2026-12-31: the page on file (https://www.codysystems.com/careers) answers 404, and their own site links https://www.codysystems.com/about-cody/career-opportunities (find_site_boards)"
   },
   {
     "id": "365labs",
@@ -57624,8 +57632,8 @@
     "category": "Corrections",
     "description": "Inmate phone systems and video visitation plus commissary operations for adult and juvenile facilities - exhibited at Michigan Sheriffs Association 2026, North Carolina Sheriffs' Association 2026, ACA Congress 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.cpcjail.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -57672,7 +57680,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-31: the board on file 'https://www.cpcjail.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "jailgeek",
@@ -60290,8 +60299,8 @@
     "category": "Police",
     "description": "Deploy-anywhere MFA including air-gapped and on-prem, sold into CJIS-driven law enforcement IT",
     "ats": {
-      "type": "html",
-      "ref": "https://surepassid.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -60404,7 +60413,8 @@
       "by": "agent:profile-police-2026-09-03",
       "ruled_by": "agent:review-police-2026-09-03",
       "ruled_on": "2026-09-03"
-    }
+    },
+    "ats_note": "unwired 2026-12-31: the board on file 'https://surepassid.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "fieldware",
@@ -65730,7 +65740,7 @@
     "description": "Automated fare collection plus parking and rail signalling systems (US office Lowell, MA) - exhibited at APTA 2026",
     "ats": {
       "type": "html",
-      "ref": "https://www.scheidt-bachmann-usa.com/careers"
+      "ref": "https://www.scheidt-bachmann-usa.com/en/career/living-team-spirit"
     },
     "hiring": {
       "status": "Unknown",
@@ -65866,7 +65876,8 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "ats_note": "careers page moved 2026-12-31: the page on file (https://www.scheidt-bachmann-usa.com/careers) answers 404, and their own site links https://www.scheidt-bachmann-usa.com/en/career/living-team-spirit (find_site_boards)"
   },
   {
     "id": "littlepay",
@@ -66902,8 +66913,8 @@
     "category": "Fleet & Operations",
     "description": "CAD/AVL, dispatching, service planning, and fare collection for transit agencies (INIT SE, Karlsruhe) - exhibited at APTA 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.initse.com/enus/career"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -67050,7 +67061,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-31: the board on file 'https://www.initse.com/enus/career' answers 404; their own site links only a students' page, no careers page or job board"
   },
   {
     "id": "avail-technologies",
@@ -69968,8 +69980,8 @@
     "category": "Fleet & Operations",
     "description": "ConnX Maestro unified communications and contact center for transit agencies (SEPTA) - exhibited at APTA 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://connxai.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -70087,7 +70099,8 @@
     },
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "ats_note": "unwired 2026-12-31: the board on file 'https://connxai.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "csit",
@@ -75440,7 +75453,7 @@
     "description": "White-label multimodal TDM and commute platform for regional agencies, employers, and campuses - exhibited at APTA 2026",
     "ats": {
       "type": "html",
-      "ref": "https://www.rideshark.com/careers"
+      "ref": "https://www.rideshark.com/blank-8"
     },
     "hiring": {
       "status": "Unknown",
@@ -75529,7 +75542,8 @@
     },
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "ats_note": "careers page moved 2026-12-31: the page on file (https://www.rideshark.com/careers) answers 404, and their own site links https://www.rideshark.com/blank-8, seen in a browser (find_site_boards --render); the page answers and lists nothing the page reader takes"
   },
   {
     "id": "applied-information",
@@ -81472,8 +81486,8 @@
     "category": "Suppliers & Services",
     "description": "Public safety CAD, RMS, jail software - exhibited at IACP 2026, APCO 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.cis.com/careers/"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -81613,7 +81627,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-31: the board on file 'https://www.cis.com/careers/' answers 404; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "coreforce",
@@ -94165,8 +94180,8 @@
     "category": "Suppliers & Services",
     "description": "Roadway and infrastructure management software - exhibited at PWX 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://roadman.tech/careers/"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -94289,7 +94304,8 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://roadman.tech",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The homepage states in one sentence who the company provides its solution to, naming government agencies and engineering firms, and the solution pages describe equipping city- or county-owned vehicles."
+    "scope_note": "The homepage states in one sentence who the company provides its solution to, naming government agencies and engineering firms, and the solution pages describe equipping city- or county-owned vehicles.",
+    "ats_note": "unwired 2026-12-31: the board on file 'https://roadman.tech/careers/' answers 404; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "route4me",
@@ -124220,8 +124236,8 @@
     "category": "HR & Workforce",
     "description": "ERP, payroll and HR systems for municipal and county government",
     "ats": {
-      "type": "html",
-      "ref": "https://harrislocalgov.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -124320,7 +124336,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-31: the board on file 'https://harrislocalgov.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "fast-enterprises",
@@ -126189,7 +126206,7 @@
     "description": "Election management SaaS for county election offices, poll workers and supplies",
     "ats": {
       "type": "html",
-      "ref": "https://www.easyvotesolutions.com/about/career-opportunities"
+      "ref": "https://easyvotesolutions.com/about/careers/"
     },
     "hiring": {
       "status": "Unknown",
@@ -126331,7 +126348,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "careers page moved 2026-12-31: the page on file (https://www.easyvotesolutions.com/about/career-opportunities) answers 404, and their own site links https://easyvotesolutions.com/about/careers/ (find_site_boards)"
   },
   {
     "id": "enhanced-voting",
@@ -126344,7 +126362,7 @@
     "description": "Ballot tracking, electronic ballot delivery and election tools for jurisdictions",
     "ats": {
       "type": "html",
-      "ref": "https://enhancedvoting.com/careers"
+      "ref": "https://www.enhancedvoting.com/about-us/careers/"
     },
     "hiring": {
       "status": "Unknown",
@@ -126492,7 +126510,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "careers page moved 2026-12-31: the page on file (https://enhancedvoting.com/careers) answers 404, and their own site links https://www.enhancedvoting.com/about-us/careers/ (find_site_boards)"
   },
   {
     "id": "voatz",
@@ -141272,8 +141291,8 @@
     "category": "Fleet & Asset Mgmt",
     "description": "Fuel management and vehicle ID systems for municipal and state fleets",
     "ats": {
-      "type": "html",
-      "ref": "https://www.ejward.com/assets/careers.png"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -141398,7 +141417,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-31: the board on file 'https://www.ejward.com/assets/careers.png' answers 404; the address on file was an image (careers.png); their website on file now opens wardfuel.com, a question for the owner"
   },
   {
     "id": "sawatch-labs",
@@ -155084,8 +155104,8 @@
     "category": "School Safety",
     "description": "AI weapon and intruder detection layered on school security cameras",
     "ats": {
-      "type": "html",
-      "ref": "https://actuate.ai/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -155185,7 +155205,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-31: the board on file 'https://actuate.ai/careers' answers 410; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "scylla-ai",
@@ -184282,8 +184303,8 @@
     "category": "Demand-Response & AV",
     "description": "Transit operations, on-demand and shuttle management software for agencies and campuses",
     "ats": {
-      "type": "html",
-      "ref": "https://tripshot.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -184386,7 +184407,8 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "ats_note": "unwired 2026-12-31: the board on file 'https://tripshot.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "mjm-innovations",
@@ -195938,8 +195960,8 @@
     "category": "Emergency Mgmt",
     "description": "AI decision support and disaster analytics for emergency management agencies",
     "ats": {
-      "type": "html",
-      "ref": "https://pratus.disastertech.com/careers-hiring"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -196059,7 +196081,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-31: the board on file 'https://pratus.disastertech.com/careers-hiring' now forwards to careers-hiring-2024, which answers 404; their own site links no careers page or job board"
   },
   {
     "id": "one-concern",
@@ -199320,8 +199343,8 @@
     "category": "Broadband & Connectivity",
     "description": "Privately funded citywide open-access fiber built in partnership with municipalities",
     "ats": {
-      "type": "html",
-      "ref": "https://sifinetworks.com/corporate/available-career-opportunities-sifi-networks"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -199398,7 +199421,8 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "ats_note": "unwired 2026-12-31: the board on file 'https://sifinetworks.com/corporate/available-career-opportunities-sifi-networks' answers 404; their website on file now opens arclinkfiber.com, a question for the owner"
   },
   {
     "id": "boldyn-networks",
@@ -229603,8 +229627,8 @@
     "category": "Finance & ERP",
     "description": "Commercial off-the-shelf software for state government agencies covering grant management, unemployment insurance tax audit and child nutrition program administration - exhibited at SNA ANC 2027",
     "ats": {
-      "type": "html",
-      "ref": "https://www.mtwsolutions.com/about/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -229720,7 +229744,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-31: the board on file 'https://www.mtwsolutions.com/about/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "ascend-analytics",
@@ -249983,7 +250008,7 @@
     "description": "Sells telemetry pipeline and log management software (Cribl Stream, Edge, Search and Lake) to state and local government and higher education IT and security teams - exhibited at EDUCAUSE 2026",
     "ats": {
       "type": "ashby",
-      "ref": "93226790-dcd0-4630-98ca-1c079e437a36"
+      "ref": "cribl"
     },
     "hiring": {
       "status": "Unknown",
@@ -250007,7 +250032,7 @@
     ],
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": false,
-    "ats_note": "switched 2026-12-15 on the owner's word: the board on file (greenhouse/cribl) no longer answers, and the company's own cribl.io careers page links this one",
+    "ats_note": "switched 2026-12-31 on the owner's word: the board on file (ashby/93226790-dcd0-4630-98ca-1c079e437a36) answers 404, and cribl.io/careers asks api.ashbyhq.com for the board 'cribl' (seen in a browser); 64 postings, and the board calls itself Cribl with the website cribl.io",
     "board_owner": "Cribl",
     "profile": {
       "paragraphs": [
@@ -265941,8 +265966,8 @@
     "category": "Waste & Recycling",
     "description": "Paradigm Software sells WeighStation scale-house software for weighing, billing and routing to municipal solid waste and recycling operations - exhibited at SWANA WASTECON 2025",
     "ats": {
-      "type": "html",
-      "ref": "https://www.paradigmsoftware.com/Company/Careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -266042,7 +266067,8 @@
     "sells_to_gov": "unclear",
     "buyer_source": "https://www.paradigmsoftware.com/",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The pages show maps of US and Canadian clients by state and province but never name a specific government entity or any specific non-government company as a buyer."
+    "scope_note": "The pages show maps of US and Canadian clients by state and province but never name a specific government entity or any specific non-government company as a buyer.",
+    "ats_note": "unwired 2026-12-31: the board on file 'https://www.paradigmsoftware.com/Company/Careers' answers 404; their own site, read plain and in a browser, links no careers page or job board"
   },
   {
     "id": "patagonia-health",
