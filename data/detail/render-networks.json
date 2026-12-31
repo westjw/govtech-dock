@@ -1,4 +1,86 @@
 {
+ "news": [
+  {
+   "date": "2026-08-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Data Center Construction: A Paradigm Shift for Critical Infrastructure",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rendernetworks.com/resources/articles/data-center-construction"
+  },
+  {
+   "date": "2026-08-04",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Every planning decision is a capital allocation decision",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rendernetworks.com/resources/articles/every-planning-decision-is-a-capital-allocation-decision"
+  },
+  {
+   "date": "2026-05-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Infrastructure investment surges, but inefficiencies squelch ROI",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rendernetworks.com/resources/articles/infrastructure-investment-surges"
+  },
+  {
+   "date": "2026-03-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "The BEAD clock has started",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rendernetworks.com/resources/articles/the-bead-clock-has-started"
+  },
+  {
+   "date": "2025-12-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Digital doesn\u2019t mean intelligent",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rendernetworks.com/resources/articles/digital-doesnt-mean-intelligent"
+  },
+  {
+   "date": "2024-06-04",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "ADB expands partnership with Render to accelerate customer projects",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rendernetworks.com/resources/customer-adb"
+  },
+  {
+   "date": "2024-06-04",
+   "date_printed": true,
+   "date_source": "time",
+   "first_seen": "2026-12-31",
+   "headline": "Back to In the media",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rendernetworks.com/resources/in-the-media"
+  },
+  {
+   "date": "2023-06-20",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Render + VETRO: Streamlining end-to-end connectivity",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rendernetworks.com/resources/vetro-render"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Render Networks sells construction management software for telecom and utility network infrastructure. The platform converts network designs into verified field work, captures proof of what was built, and reconciles that record to financial milestones. The pages describe coverage of every phase of infrastructure deployment, from design through construction and long term operations.",

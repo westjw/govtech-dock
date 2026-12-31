@@ -1,10 +1,22 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Network management: What 2026 taught us and where we go in 2027",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.3-gis.com/blog/what-2026-taught-us-and-where-we-go-in-2027"
+  },
+  {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-19",
    "headline": "Cyient, 3-GIS partner to help telecom and utility operators turn network data into operational control",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3-gis.com/blog/cyient-3-gis-partner-to-help-telecom-and-utility-operators-turn-network-data-into-operational-control"
@@ -14,69 +26,84 @@
    "date_source": "index-text",
    "first_seen": "2026-11-06",
    "headline": "SAM acquires SSP Innovations and 3-GIS to support continued innovation and expand AI-enabled digital solutions",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "acquires",
    "url": "https://www.3-gis.com/blog/sam-acquires-3-gis-and-ssp-innovations-to-support-continued-innovation-and-expand-digital-solutions"
   },
   {
    "date": "2026-10-23",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-28",
    "headline": "ArcGIS and the Telecom Domain Network: How Esri & 3-GIS Are Building the Foundation for the Connected Telecom Enterprise",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3-gis.com/blog/arcgis-and-the-telecom-domain-network-how-esri-3-gis-are-building-the-foundation-for-the-connected-telecom-enterprise"
   },
   {
    "date": "2026-10-07",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-08",
    "headline": "What's new in the 3-GIS | Web Lio 2 release",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3-gis.com/blog/whats-new-in-3-gis-web-lio-2"
   },
   {
    "date": "2026-09-30",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "What\u2019s new in the 3-GIS Utilities 5.6 release",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3-gis.com/blog/whats-new-in-the-3-gis-utilities-5.6-release"
   },
   {
    "date": "2026-07-29",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Inside our week at the 2026 Esri UC",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3-gis.com/blog/inside-our-week-at-the-2026-esri-uc"
   },
   {
    "date": "2026-07-02",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Centillion Solutions, an Osmose Company, and 3-GIS partner to unlock more advanced network management for telecom operators",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3-gis.com/blog/centillion-solutions-an-osmose-company-and-3-gis-partner-to-unlock-more-advanced-network-management-for-telecom-operators"
   },
   {
    "date": "2026-05-29",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Telecom industry pulse: May 2026 recap",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3-gis.com/blog/telecom-industry-pulse-may-2026-recap"
   },
   {
    "date": "2026-05-22",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "What network operators are weighing after Fiber Connect 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3-gis.com/blog/our-top-takeaways-from-fiber-connect-2026"
@@ -98,15 +125,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.3-gis.com/blog/whats-new-in-the-lio-1-release-of-3-gis-web"
-  },
-  {
-   "date": "2026-05-01",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Our key takeaways from Esri IMGIS International 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.3-gis.com/blog/our-key-takeaways-from-esri-imgis-international-2026"
   }
  ],
  "profile": {

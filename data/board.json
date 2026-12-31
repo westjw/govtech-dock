@@ -6370,8 +6370,8 @@
    "state": null,
    "approx_count": null,
    "companies": 145,
-   "hiring": 30,
-   "open_roles": 131
+   "hiring": 29,
+   "open_roles": 130
   },
   {
    "tag": "GMIS International 2026",
@@ -8137,8 +8137,8 @@
    "state": null,
    "approx_count": null,
    "companies": 73,
-   "hiring": 16,
-   "open_roles": 37
+   "hiring": 15,
+   "open_roles": 36
   },
   {
    "tag": "PWX 2026",
@@ -8181,8 +8181,8 @@
    "state": null,
    "approx_count": null,
    "companies": 19,
-   "hiring": 8,
-   "open_roles": 134
+   "hiring": 7,
+   "open_roles": 133
   },
   {
    "tag": "ULI Fall Meeting 2026",
@@ -8395,8 +8395,8 @@
    "state": null,
    "approx_count": null,
    "companies": 21,
-   "hiring": 5,
-   "open_roles": 155
+   "hiring": 4,
+   "open_roles": 154
   },
   {
    "tag": "NSBA 2026",
@@ -8616,8 +8616,8 @@
    "state": null,
    "approx_count": 211,
    "companies": 16,
-   "hiring": 2,
-   "open_roles": 12
+   "hiring": 3,
+   "open_roles": 13
   },
   {
    "tag": "WasteExpo 2027",
@@ -9512,8 +9512,8 @@
    "state": null,
    "approx_count": null,
    "companies": 126,
-   "hiring": 28,
-   "open_roles": 322
+   "hiring": 27,
+   "open_roles": 321
   },
   {
    "tag": "NAST 2026",
@@ -9796,18 +9796,18 @@
  "unreadable": 134,
  "rendered": 3,
  "no_board_on_file": 903,
- "manual_postings": 5,
+ "manual_postings": 6,
  "manual_already_fetched": 0,
  "totals": {
-  "postings": 2819,
-  "quota_carrying_postings": 556,
-  "openings": 2444,
-  "quota_carrying": 451,
-  "us": 1640,
-  "non_us": 314,
+  "postings": 2812,
+  "quota_carrying_postings": 548,
+  "openings": 2437,
+  "quota_carrying": 443,
+  "us": 1636,
+  "non_us": 311,
   "families": {
    "engineering": 497,
-   "gtm": 759,
+   "gtm": 752,
    "ops": 54,
    "cs": 190,
    "field": 229,
@@ -9820,17 +9820,17 @@
   },
   "sectors": {
    "Public Safety": 382,
-   "Public Works": 164,
-   "Transit & Parking": 353,
+   "Public Works": 165,
+   "Transit & Parking": 351,
    "General Gov": 654,
    "Housing & Community Dev": 42,
    "Courts & Justice": 25,
    "Parks & Rec": 24,
    "K-12 Schools": 270,
-   "Utilities & Energy": 40,
+   "Utilities & Energy": 35,
    "Airports & Aviation": 12,
    "Health & Human Services": 377,
-   "Higher Education": 136
+   "Higher Education": 135
   },
   "pay_stated": 1213,
   "pay_stated_postings": 1365,
@@ -9838,8 +9838,8 @@
    "ats": 415,
    "text": 950
   },
-  "jd_read_postings": 2608,
-  "jd_unread_postings": 211
+  "jd_read_postings": 2606,
+  "jd_unread_postings": 206
  },
  "claim_at": null,
  "hq_post_at": "https://hq.sledjobs.com/recruit",
@@ -18535,7 +18535,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "switched 2026-12-31 on the owner's word: the board on file (greenhouse/leagueapps) answers 404, and their own site loads the JazzHR board 'leagueapps'; 6 postings, and the board calls itself LeagueApps",
    "brands": [
     {
      "name": "National Center for Safety Initiatives (NCSI)",
@@ -18634,7 +18634,7 @@
     "govtech-product"
    ],
    "parent": "PlayMetrics",
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://www.sportsengine.com/careers' answers 404; their own site links only careers.versantmedia.com, the careers site of Versant Media, which sold SportsEngine to PlayMetrics (its parent on file); not theirs to read",
    "brands": null,
    "acquired": {
     "parent": "PlayMetrics",
@@ -24745,7 +24745,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -26443,7 +26442,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "switched 2026-12-31 on the owner's word: the board on file (ashby/wordly) answers 404; their own site loads the Ashby board 'Wordly.ai Careers', which reads 2 postings, calls itself \"Wordly.ai\" and gives its website as wordly.ai, the one on file; the name test held it and the owner said \"yes attach wordly\"",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -26917,7 +26916,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'ashby/prophecygov' answers 404; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -28649,7 +28648,6 @@
    "researched": true,
    "claimed": null,
    "unreadable_since": "2026-12-29",
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -28906,7 +28904,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://www.cityreportersoftware.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": [
@@ -31150,7 +31148,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://knowink.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -32025,7 +32023,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://fasterasset.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": [
@@ -33396,7 +33394,7 @@
     "sled"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "switched 2026-12-31 on the owner's word: the page on file (https://www.vialytics.com/careers) answers 404; their own site links career.vialytics.com, a Teamtailor career site that reads 2 postings and names vialytics",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -35196,7 +35194,6 @@
    "source": "IACP 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -35324,7 +35321,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "careers page moved 2026-12-31: the page on file (https://www.codysystems.com/careers) answers 404, and their own site links https://www.codysystems.com/about-cody/career-opportunities (find_site_boards)",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -40894,7 +40891,6 @@
    "source": "NRPA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -43067,7 +43063,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://www.cpcjail.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -44827,7 +44823,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://surepassid.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -48110,7 +48106,7 @@
     "sled"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "careers page moved 2026-12-31: the page on file (https://www.scheidt-bachmann-usa.com/careers) answers 404, and their own site links https://www.scheidt-bachmann-usa.com/en/career/living-team-spirit (find_site_boards)",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -48969,7 +48965,7 @@
     "sled"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://www.initse.com/enus/career' answers 404; their own site links only a students' page, no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": [
@@ -49264,18 +49260,16 @@
     "APTA 2026"
    ],
    "conference": "APTA 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 4,
+   "offtopic_dropped": 5,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -49293,8 +49287,11 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 4,
-   "phase_unlisted": 4
+   "unread_waiting": 5,
+   "unlisted": {
+    "abroad": 4
+   },
+   "phase_unlisted": 5
   },
   {
    "id": "modaxo",
@@ -49822,8 +49819,7 @@
    "source": "APTA 2026; CTAA EXPO 2026",
    "researched": true,
    "claimed": null,
-   "unreadable_since": "2026-12-28",
-   "unread_waiting": 2
+   "unreadable_since": "2026-12-28"
   },
   {
    "id": "csched",
@@ -50754,7 +50750,7 @@
     "sled"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://connxai.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -51602,18 +51598,16 @@
     "NAPT Summit 2026"
    ],
    "conference": "CTAA EXPO 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "mixed: building and selling at once",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 7,
+   "offtopic_dropped": 8,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -51631,9 +51625,8 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "seller_debut": true,
-   "unread_waiting": 7,
-   "phase_unlisted": 7
+   "unread_waiting": 8,
+   "phase_unlisted": 8
   },
   {
    "id": "gatekeeper-systems",
@@ -54213,7 +54206,7 @@
     "sled"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "careers page moved 2026-12-31: the page on file (https://www.rideshark.com/careers) answers 404, and their own site links https://www.rideshark.com/blank-8, seen in a browser (find_site_boards --render); the page answers and lists nothing the page reader takes",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -57050,7 +57043,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://www.cis.com/careers/' answers 404; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -63810,7 +63803,7 @@
     "sled"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://roadman.tech/careers/' answers 404; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -69062,7 +69055,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -70933,18 +70925,16 @@
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
    "conference": null,
-   "open_roles": 4,
-   "open_postings": 4,
-   "quota_roles": 4,
-   "quota_postings": 4,
-   "families": {
-    "gtm": 4
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 10,
+   "offtopic_dropped": 14,
    "federal_dropped": 1,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -70962,9 +70952,12 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "seller_debut": true,
-   "unread_waiting": 9,
-   "phase_unlisted": 9
+   "unread_waiting": 13,
+   "unlisted": {
+    "b2b": 9,
+    "abroad": 1
+   },
+   "phase_unlisted": 13
   },
   {
    "id": "airworks",
@@ -72545,7 +72538,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
    "conferences": [],
@@ -72626,7 +72619,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
    "conferences": [],
@@ -72703,7 +72696,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
    "conferences": [],
@@ -72768,7 +72761,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
    "conferences": [],
@@ -73044,7 +73037,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
    "conferences": [],
@@ -73324,7 +73317,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
    "conferences": [],
@@ -73454,7 +73447,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-09-02",
    "conferences": [],
@@ -73520,7 +73513,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -73590,7 +73583,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -73740,7 +73733,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -73817,7 +73810,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -73879,7 +73872,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -73945,7 +73938,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -74002,7 +73995,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -74071,7 +74064,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -74132,7 +74125,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -74198,7 +74191,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -74361,7 +74354,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -74435,7 +74428,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -74514,7 +74507,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -74580,7 +74573,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -74646,7 +74639,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -74712,7 +74705,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -74769,7 +74762,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -74831,7 +74824,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -74964,7 +74957,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -75047,7 +75040,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -75133,7 +75126,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -75215,7 +75208,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -75301,7 +75294,7 @@
     }
    ],
    "news_state": "hosts_news",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -75384,7 +75377,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -75449,7 +75442,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -75759,7 +75752,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -75913,7 +75906,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -75997,7 +75990,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -76135,7 +76128,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -76209,7 +76202,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -76270,7 +76263,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -76348,7 +76341,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -76426,7 +76419,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -76491,7 +76484,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -76626,7 +76619,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -76801,7 +76794,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -77046,7 +77039,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -77135,7 +77128,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -77402,7 +77395,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -77491,7 +77484,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -77731,7 +77724,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -78064,7 +78057,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -78398,7 +78391,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -78567,7 +78560,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -78960,7 +78953,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -79112,7 +79104,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -79372,7 +79364,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -79463,7 +79455,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -79542,7 +79534,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -79619,7 +79611,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -79773,7 +79765,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -79862,7 +79854,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -80022,7 +80014,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -80103,7 +80095,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -80345,8 +80337,8 @@
      "why": "County clerks buying official records software"
     }
    ],
-   "news_state": "unread",
-   "news_checked_on": "2026-12-29",
+   "news_state": "none_found",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -80416,7 +80408,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -80485,7 +80477,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -80557,7 +80549,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -80723,7 +80715,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -80800,7 +80792,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -80889,7 +80881,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -80964,7 +80956,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -81037,7 +81029,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -81098,7 +81090,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -81163,7 +81155,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -81383,7 +81375,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -81456,7 +81448,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -81602,8 +81594,8 @@
      "why": "State workforce agencies buying a workforce system"
     }
    ],
-   "news_state": "unread",
-   "news_checked_on": "2026-12-29",
+   "news_state": "items",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -81749,7 +81741,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -81816,7 +81808,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -82135,7 +82127,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -82577,7 +82569,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-12-01",
    "conferences": [],
@@ -82637,7 +82629,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -82710,7 +82702,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -82783,7 +82775,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -82858,7 +82850,7 @@
      "why": "Small local governments buying municipal ERP with payroll and HR"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-30",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -82909,7 +82901,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://harrislocalgov.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -82928,7 +82920,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -82989,7 +82981,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -83057,7 +83049,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -83216,7 +83208,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -83556,7 +83548,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -83798,7 +83790,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -83871,7 +83863,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -84213,7 +84205,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "careers page moved 2026-12-31: the page on file (https://www.easyvotesolutions.com/about/career-opportunities) answers 404, and their own site links https://easyvotesolutions.com/about/careers/ (find_site_boards)",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -84236,7 +84228,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -84286,7 +84278,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "careers page moved 2026-12-31: the page on file (https://enhancedvoting.com/careers) answers 404, and their own site links https://www.enhancedvoting.com/about-us/careers/ (find_site_boards)",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -84382,7 +84374,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -84525,7 +84517,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -84590,7 +84582,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -84646,7 +84638,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -84717,7 +84709,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -84862,7 +84854,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -85000,7 +84992,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -85076,7 +85068,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -85285,7 +85277,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -85341,7 +85333,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -85557,7 +85549,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -85933,7 +85925,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -86011,7 +86003,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -86160,7 +86152,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -86326,7 +86318,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -86540,7 +86532,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -86611,7 +86603,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -86643,7 +86635,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -86682,7 +86673,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -86719,7 +86710,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 2,
    "phase_unlisted": 2
   },
   {
@@ -86775,7 +86765,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -86857,7 +86847,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -86931,7 +86921,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -87014,7 +87004,7 @@
      "why": "Both sell on-vehicle AI road hazard/condition detection feeding city and state maintenance dashboards"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-30",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
@@ -87088,7 +87078,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -87161,7 +87151,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -87312,7 +87302,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -87527,7 +87517,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -87595,7 +87585,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -87660,7 +87650,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -87734,7 +87724,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -87804,7 +87794,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -87878,7 +87868,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -87954,7 +87944,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -88084,7 +88074,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -88302,7 +88292,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -88509,7 +88499,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -88663,7 +88653,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -88752,7 +88742,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -88937,7 +88927,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -89024,7 +89014,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -89115,7 +89105,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -89296,7 +89286,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -89457,7 +89447,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -89551,7 +89541,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -89703,7 +89693,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -89888,7 +89878,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -89965,7 +89955,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -90120,7 +90110,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -90203,7 +90193,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -90272,7 +90262,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -90339,7 +90329,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -90466,7 +90456,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -90536,7 +90526,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -90670,7 +90660,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -90801,7 +90791,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -90953,7 +90943,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -90985,7 +90975,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -91024,7 +91013,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -91085,7 +91074,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -91161,7 +91150,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -91238,7 +91227,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -91368,7 +91357,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -91605,7 +91594,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -91674,7 +91663,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -91764,7 +91753,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -91887,7 +91876,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -91962,7 +91951,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -92106,7 +92095,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -92314,7 +92303,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -92400,8 +92389,8 @@
      "why": "Both sell volunteer management platforms to municipalities and public agencies for recruiting and tracking volunteers."
     }
    ],
-   "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_state": "none_found",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -92473,7 +92462,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -92613,7 +92602,7 @@
     }
    ],
    "news_state": "hosts_news",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -92759,7 +92748,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -92820,7 +92809,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -92902,7 +92891,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -93113,7 +93102,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -93274,7 +93263,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -93349,7 +93338,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -93432,7 +93421,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -93505,7 +93494,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -93582,7 +93571,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -93649,7 +93638,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -93720,7 +93709,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -93847,7 +93836,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://www.ejward.com/assets/careers.png' answers 404; the address on file was an image (careers.png); their website on file now opens wardfuel.com, a question for the owner",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -93858,7 +93847,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -93915,7 +93904,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -94084,7 +94073,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -94142,7 +94131,7 @@
    ],
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -94224,7 +94213,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -94423,7 +94412,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -94571,7 +94560,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -94648,7 +94637,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -94795,7 +94784,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -94863,7 +94852,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -94942,7 +94931,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -95012,7 +95001,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -95146,7 +95135,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -95212,7 +95201,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -95279,7 +95268,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -95356,7 +95345,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -95430,7 +95419,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -95496,7 +95485,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -95644,7 +95633,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -95717,7 +95706,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -95856,7 +95845,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -95926,7 +95915,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -96235,7 +96224,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -96368,7 +96357,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -96429,7 +96418,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -96518,7 +96507,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -96673,7 +96662,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -96742,7 +96731,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -96899,7 +96888,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -96964,7 +96953,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -97028,7 +97017,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -97111,7 +97100,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -97244,7 +97233,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -97317,7 +97306,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -97395,7 +97384,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -97473,7 +97462,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -97557,7 +97546,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -97626,7 +97615,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -97720,7 +97709,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -97808,7 +97797,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -98083,7 +98072,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -98145,7 +98134,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -98210,7 +98199,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -98279,7 +98268,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -98425,7 +98414,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -98500,7 +98489,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-12-01",
    "conferences": [
@@ -98568,7 +98557,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -98633,7 +98622,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -98721,7 +98710,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -98901,7 +98890,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -99075,7 +99064,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -99148,7 +99137,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -99384,7 +99373,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -99548,7 +99537,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -99690,7 +99679,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -99849,7 +99838,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -99938,7 +99927,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -100024,7 +100013,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -100190,7 +100179,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -100376,7 +100365,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -100467,7 +100456,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -100713,7 +100702,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -100804,7 +100793,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -100888,7 +100877,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -101051,7 +101040,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -101115,7 +101104,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -101193,7 +101182,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -101282,7 +101271,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -101361,7 +101350,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -101451,7 +101440,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -101542,7 +101531,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -101797,7 +101786,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -101888,7 +101877,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -101979,7 +101968,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -102060,7 +102049,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -102131,7 +102120,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -102197,7 +102186,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -102258,8 +102247,8 @@
      "why": "District security buying cloud video surveillance for campuses"
     }
    ],
-   "news_state": "unread",
-   "news_checked_on": "2026-12-30",
+   "news_state": "items",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -102332,7 +102321,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -102382,7 +102371,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://actuate.ai/careers' answers 410; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -102405,7 +102394,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -102478,7 +102467,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -102565,7 +102554,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -102643,7 +102632,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -102993,7 +102982,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -103067,7 +103056,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -103207,7 +103196,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -103272,7 +103261,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -103623,7 +103612,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -103763,7 +103752,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -103841,7 +103830,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -103977,7 +103966,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -104047,7 +104036,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -104113,7 +104102,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -104175,7 +104164,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -104247,7 +104236,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -104385,7 +104374,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -104570,7 +104559,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -104728,7 +104717,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -104882,7 +104871,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -104963,7 +104952,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -105036,7 +105025,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -105371,7 +105360,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -105452,7 +105441,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -105523,7 +105512,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -105587,7 +105576,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -105748,7 +105737,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -105839,7 +105828,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -106033,7 +106022,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -106114,7 +106103,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -106288,7 +106277,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -106369,7 +106358,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -106539,7 +106528,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -106818,7 +106807,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -106977,7 +106966,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -107119,7 +107108,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -107194,7 +107183,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -107450,7 +107439,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -107517,7 +107506,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -107583,7 +107572,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-12-01",
    "conferences": [
@@ -107664,7 +107653,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -107802,7 +107791,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -107938,7 +107927,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -108065,7 +108054,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -108134,7 +108123,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -108201,7 +108190,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -108555,7 +108544,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -108621,7 +108610,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -109092,7 +109081,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -109173,7 +109162,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -109339,7 +109328,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-12-04",
    "conferences": [
@@ -109601,7 +109590,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -109674,7 +109663,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -109743,7 +109732,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -109807,7 +109796,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -109870,7 +109859,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -110016,7 +110005,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -110091,7 +110080,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -110164,7 +110153,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -110305,7 +110294,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-12-01",
    "conferences": [
@@ -110602,7 +110591,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -110757,7 +110746,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -110971,7 +110960,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -111045,7 +111034,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -111521,7 +111510,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -112033,7 +112022,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -112119,7 +112108,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -112343,7 +112332,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -112419,7 +112408,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -112498,7 +112487,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -112708,7 +112697,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -112784,7 +112773,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -112859,7 +112848,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -112950,7 +112939,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -113009,7 +112998,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -113070,7 +113059,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -113143,7 +113132,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -113214,7 +113203,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -113281,7 +113270,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -113346,7 +113335,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -113415,7 +113404,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -113484,7 +113473,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -113636,7 +113625,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -113701,7 +113690,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -113847,7 +113836,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -113912,7 +113901,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -113982,7 +113971,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -114129,7 +114118,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -114285,7 +114274,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -114353,8 +114342,8 @@
      "why": "Airport buying FIDS and passenger information displays"
     }
    ],
-   "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_state": "items",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -114435,7 +114424,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -114797,7 +114786,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -114860,7 +114849,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -115074,7 +115063,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -115152,7 +115141,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -115394,7 +115383,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -115475,7 +115464,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -115565,7 +115554,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -115661,7 +115650,7 @@
      "why": "Public power utilities buying CIS and billing"
     }
    ],
-   "news_state": "items",
+   "news_state": "unread",
    "news_checked_on": "2026-12-30",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -115730,7 +115719,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -115805,7 +115794,7 @@
      "why": "Utilities buying grid and transmission equipment"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-30",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -115874,7 +115863,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -115949,7 +115938,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -116017,7 +116006,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -116075,7 +116064,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -116149,7 +116138,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -116218,7 +116207,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -116297,7 +116286,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -116373,7 +116362,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -116441,7 +116430,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -116505,7 +116494,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -116574,7 +116563,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -116638,7 +116627,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -116704,7 +116693,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -116768,7 +116757,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -116898,7 +116887,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -117404,7 +117393,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -117488,8 +117477,8 @@
      "why": "Cemeteries buying management and mapping software"
     }
    ],
-   "news_state": "unread",
-   "news_checked_on": "2026-12-29",
+   "news_state": "none_found",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -117825,7 +117814,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -117906,7 +117895,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -117987,7 +117976,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -118076,7 +118065,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -118242,7 +118231,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -118709,7 +118698,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -118807,7 +118796,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -119251,7 +119240,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -119283,7 +119272,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -119326,7 +119314,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -119471,7 +119459,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -119567,7 +119555,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -119668,7 +119656,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -119738,7 +119726,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -119834,7 +119822,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -119905,8 +119893,8 @@
      "why": "Municipalities buying short-term rental compliance monitoring and enforcement"
     }
    ],
-   "news_state": "unread",
-   "news_checked_on": "2026-12-29",
+   "news_state": "none_found",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -119977,7 +119965,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -120071,7 +120059,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -120152,7 +120140,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -120223,7 +120211,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -120324,7 +120312,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -120499,7 +120487,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -120598,7 +120586,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -120662,7 +120650,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -120728,7 +120716,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -120823,7 +120811,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -120909,7 +120897,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -120983,7 +120971,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -121034,7 +121022,7 @@
     "sled"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://tripshot.com/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -121061,7 +121049,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -121123,7 +121111,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -121193,7 +121181,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -121270,7 +121258,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -121434,7 +121422,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -121660,7 +121648,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -121739,7 +121727,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -121822,7 +121810,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -122068,7 +122056,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -122447,7 +122435,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -122601,7 +122589,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -122678,7 +122666,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -122760,7 +122748,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -122832,7 +122820,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -122906,7 +122894,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -123052,7 +123040,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -123134,7 +123122,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -123202,18 +123190,20 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
     "SWANA WASTECON 2025"
    ],
    "conference": "SWANA WASTECON 2025",
-   "open_roles": 0,
-   "open_postings": 0,
+   "open_roles": 1,
+   "open_postings": 1,
    "quota_roles": 0,
    "quota_postings": 0,
-   "families": {},
+   "families": {
+    "gtm": 1
+   },
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
@@ -123236,9 +123226,7 @@
    "page_read": {
     "kind": "listings",
     "on": "2026-12-31"
-   },
-   "unread_waiting": 1,
-   "phase_unlisted": 1
+   }
   },
   {
    "id": "emerge-knowledge",
@@ -123272,7 +123260,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -123334,7 +123322,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -123542,7 +123530,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -123617,7 +123605,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -123774,7 +123762,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -123862,7 +123850,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -124006,7 +123994,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -124074,7 +124062,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
@@ -124495,7 +124483,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-12-01",
    "conferences": [],
@@ -124592,7 +124580,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -124643,7 +124630,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -124724,7 +124711,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -124801,7 +124788,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -124880,7 +124867,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -124950,7 +124937,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-12-04",
    "conferences": [],
@@ -125006,7 +124993,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -125077,7 +125064,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -125152,8 +125139,8 @@
      "why": "Agency buying satellite earth-observation imagery and analytics"
     }
    ],
-   "news_state": "unread",
-   "news_checked_on": "2026-12-30",
+   "news_state": "items",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -125217,7 +125204,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -125293,7 +125280,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -125361,7 +125348,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -125478,7 +125465,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -125534,7 +125521,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -125664,7 +125651,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -125931,7 +125918,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -126061,7 +126048,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -126117,7 +126104,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -126250,7 +126237,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -126284,7 +126271,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -126686,7 +126672,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -126742,7 +126728,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -126809,7 +126795,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -126870,7 +126856,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -126937,7 +126923,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -127063,7 +127049,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -127138,7 +127124,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -127328,7 +127314,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -127452,7 +127438,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -127520,7 +127506,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -127583,7 +127569,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -127650,7 +127636,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -127737,7 +127723,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -127818,7 +127804,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -127910,7 +127896,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -127975,7 +127961,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -128050,7 +128036,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -128213,7 +128199,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -128367,7 +128353,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -128417,7 +128403,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://pratus.disastertech.com/careers-hiring' now forwards to careers-hiring-2024, which answers 404; their own site links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -128428,7 +128414,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -128493,7 +128479,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -128554,7 +128540,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -128620,7 +128606,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -128764,7 +128750,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -128839,7 +128825,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -128916,7 +128902,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -129001,7 +128987,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -129073,8 +129059,8 @@
      "why": "Infrastructure programs buying deployment and project management software"
     }
    ],
-   "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_state": "items",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -129187,7 +129173,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": null,
    "conferences": [],
@@ -129252,7 +129238,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": null,
    "conferences": [],
@@ -129318,7 +129304,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -129388,7 +129374,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -129449,7 +129435,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -129512,7 +129498,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -129645,7 +129631,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -129787,7 +129773,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -129870,7 +129856,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -129950,7 +129936,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -130090,7 +130076,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -130283,7 +130269,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -130337,7 +130323,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://sifinetworks.com/corporate/available-career-opportunities-sifi-networks' answers 404; their website on file now opens arclinkfiber.com, a question for the owner",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -130399,7 +130385,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": null,
    "conferences": [
@@ -130472,7 +130458,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
@@ -130547,7 +130533,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -130636,7 +130622,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -130968,7 +130954,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -131033,7 +131019,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -131140,7 +131126,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -131207,7 +131193,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -131293,7 +131279,7 @@
      "why": "School nutrition department buying cafeteria point-of-sale"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-30",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -131357,7 +131343,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -131428,7 +131414,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -131621,7 +131607,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -131772,7 +131758,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -131830,7 +131816,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -131911,7 +131897,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -132112,7 +132098,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -132250,7 +132236,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -132383,7 +132369,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -132443,7 +132429,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": null,
    "conferences": [
@@ -132501,7 +132487,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -132592,7 +132578,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -132659,7 +132645,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -132726,7 +132712,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -132844,7 +132830,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -132966,7 +132952,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -133041,7 +133027,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -133116,7 +133102,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -133346,7 +133332,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -133425,7 +133411,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -133579,7 +133565,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -133654,7 +133640,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -133713,7 +133699,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -133880,7 +133866,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -134028,7 +134014,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -134187,7 +134173,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -134257,7 +134243,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -134396,7 +134382,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -134461,7 +134447,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -134592,7 +134578,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -134738,7 +134724,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -134947,7 +134933,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -135040,7 +135026,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -135108,7 +135094,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
    "conferences": [
@@ -135171,7 +135157,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -135249,7 +135235,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -135316,7 +135302,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -135410,7 +135396,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -135481,7 +135467,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -135555,7 +135541,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -135622,7 +135608,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -135756,7 +135742,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -135818,7 +135804,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -136066,7 +136052,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -136135,7 +136121,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -136269,7 +136255,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -136419,7 +136405,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -136490,7 +136476,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -136583,7 +136569,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -136621,7 +136607,6 @@
     "on": "2026-12-31"
    },
    "read_since": "2026-12-29",
-   "unread_waiting": 2,
    "phase_unlisted": 2
   },
   {
@@ -136660,7 +136645,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -136731,7 +136716,7 @@
     }
    ],
    "news_state": "none_found",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -136866,7 +136851,7 @@
    "also_known_as": null,
    "competitors": null,
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -137008,7 +136993,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -137088,7 +137073,7 @@
     }
    ],
    "news_state": "items",
-   "news_checked_on": "2026-12-30",
+   "news_checked_on": "2026-12-31",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
    "conferences": [
@@ -139112,7 +139097,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -144745,7 +144729,6 @@
    "source": "conference sweep: GFOA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -147971,7 +147954,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://www.mtwsolutions.com/about/careers' answers 404; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -150252,7 +150235,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -150815,7 +150797,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -157610,18 +157591,16 @@
     "EDUCAUSE 2026"
    ],
    "conference": "EDUCAUSE 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 1,
+   "offtopic_dropped": 2,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -157635,9 +157614,8 @@
    "source": "conference sweep: EDUCAUSE 2026",
    "researched": true,
    "claimed": null,
-   "read_since": "2026-09-18",
-   "unread_waiting": 1,
-   "phase_unlisted": 1
+   "unread_waiting": 2,
+   "phase_unlisted": 2
   },
   {
    "id": "infoready",
@@ -157709,7 +157687,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -157855,7 +157832,6 @@
    "researched": true,
    "claimed": null,
    "unreadable_since": "2026-12-29",
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -160569,7 +160545,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": "switched 2026-12-15 on the owner's word: the board on file (greenhouse/cribl) no longer answers, and the company's own cribl.io careers page links this one",
+   "ats_note": "switched 2026-12-31 on the owner's word: the board on file (ashby/93226790-dcd0-4630-98ca-1c079e437a36) answers 404, and cribl.io/careers asks api.ashbyhq.com for the board 'cribl' (seen in a browser); 64 postings, and the board calls itself Cribl with the website cribl.io",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -166898,6 +166874,9 @@
     "on": "2026-12-31"
    },
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -167762,6 +167741,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 4,
+   "unlisted": {
+    "b2b": 4
+   },
    "phase_unlisted": 4
   },
   {
@@ -170569,7 +170551,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "unwired 2026-12-31: the board on file 'https://www.paradigmsoftware.com/Company/Careers' answers 404; their own site, read plain and in a browser, links no careers page or job board",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -174446,7 +174428,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -180349,18 +180330,16 @@
     "DISTRIBUTECH 2027"
    ],
    "conference": "DISTRIBUTECH 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "building: hiring mostly engineers and product",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 8,
+   "offtopic_dropped": 9,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -180378,8 +180357,11 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 7,
-   "phase_unlisted": 7
+   "unread_waiting": 8,
+   "unlisted": {
+    "abroad": 6
+   },
+   "phase_unlisted": 8
   },
   {
    "id": "dragos",
@@ -186411,6 +186393,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 9,
+   "unlisted": {
+    "abroad": 8
+   },
    "phase_unlisted": 9
   },
   {
@@ -188677,6 +188662,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 7,
+   "unlisted": {
+    "abroad": 6
+   },
    "phase_unlisted": 7
   },
   {
@@ -191270,7 +191258,6 @@
     "kind": "listings",
     "on": "2026-12-31"
    },
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -242728,39 +242715,6 @@
    "jd_chars": 5935
   },
   {
-   "id": "ivu-traffic-technologies::Sales Manager/Key Account Manager (m/v/x)::80aa3a96",
-   "opening_id": "ivu-traffic-technologies::Sales Manager/Key Account Manager (m/v/x)",
-   "company": "IVU Traffic Technologies",
-   "company_id": "ivu-traffic-technologies",
-   "title": "Sales Manager/Key Account Manager (m/v/x)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "url": "https://www.ivu.com/en/jobs/open-positions/sales-managerkey-account-manager-mvx",
-   "sector": "Transit & Parking",
-   "category": "Fleet & Operations",
-   "also": null,
-   "first_seen": "2026-12-26",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0,
-   "jd_chars": 2773
-  },
-  {
    "id": "lyt::Senior Account Executive, Western Region::c6175ddd",
    "opening_id": "lyt::Senior Account Executive, Western Region",
    "company": "LYT",
@@ -243131,41 +243085,6 @@
    "opening_postings": 1,
    "opening_locations": 0,
    "jd_chars": 2164
-  },
-  {
-   "id": "rosco-vision::Manager, Regional Sales - South Central::2d068a86",
-   "opening_id": "rosco-vision::Manager, Regional Sales - South Central",
-   "company": "Rosco Vision",
-   "company_id": "rosco-vision",
-   "title": "Manager, Regional Sales - South Central",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Jamaica",
-    "state": "NY"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Jamaica, New York \u2022 Full Time",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://roscovision.com/careers/654784330",
-   "sector": "Transit & Parking",
-   "category": "Fleet & Operations",
-   "also": null,
-   "first_seen": "2026-12-31",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1
   },
   {
    "id": "gatekeeper-systems::Senior QA Test Engineer::3b2501e2",
@@ -250841,137 +250760,6 @@
    "opening_postings": 2,
    "opening_locations": 1,
    "jd_chars": 4036
-  },
-  {
-   "id": "sitetracker::Account Manager::472a3b92",
-   "opening_id": "sitetracker::Account Manager",
-   "company": "Sitetracker",
-   "company_id": "sitetracker",
-   "title": "Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Austin",
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Austin, TX",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.lever.co/sitetracker/7c520ca7-4969-40cd-8a0a-dfb4cadb25b5/apply",
-   "sector": "Utilities & Energy",
-   "category": "Broadband & Connectivity",
-   "also": null,
-   "first_seen": "2026-12-31",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "sitetracker::Industry Account Executive, Retail and Real Estate::cd50a34a",
-   "opening_id": "sitetracker::Industry Account Executive, Retail and Real Estate",
-   "company": "Sitetracker",
-   "company_id": "sitetracker",
-   "title": "Industry Account Executive, Retail and Real Estate",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.lever.co/sitetracker/9290080b-f4d7-42d9-bcc1-ab1b622154f1/apply",
-   "sector": "Utilities & Energy",
-   "category": "Broadband & Connectivity",
-   "also": null,
-   "first_seen": "2026-12-31",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "sitetracker::Industry Account Executive, Utilities::301e9cde",
-   "opening_id": "sitetracker::Industry Account Executive, Utilities",
-   "company": "Sitetracker",
-   "company_id": "sitetracker",
-   "title": "Industry Account Executive, Utilities",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.lever.co/sitetracker/a719c275-a06f-4f33-8522-28671ad7d553/apply",
-   "sector": "Utilities & Energy",
-   "category": "Broadband & Connectivity",
-   "also": null,
-   "first_seen": "2026-12-31",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "sitetracker::Strategic Account Executive (French Speaker)::1a2d19e6",
-   "opening_id": "sitetracker::Strategic Account Executive (French Speaker)",
-   "company": "Sitetracker",
-   "company_id": "sitetracker",
-   "title": "Strategic Account Executive (French Speaker)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "London",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.lever.co/sitetracker/8564dc28-561d-483c-ac72-185cef614fd1/apply",
-   "sector": "Utilities & Energy",
-   "category": "Broadband & Connectivity",
-   "also": null,
-   "first_seen": "2026-12-31",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1
   },
   {
    "id": "palantir-technologies::Senior Government Contracts Strategist::d545a778",
@@ -291756,40 +291544,6 @@
    "jd_chars": 4455
   },
   {
-   "id": "evisions::Account Executive::104d7a02",
-   "opening_id": "evisions::Account Executive",
-   "company": "Evisions",
-   "company_id": "evisions",
-   "title": "Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Houston",
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Houston, Texas, United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://evisions.bamboohr.com/careers/79",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-10-13",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "envision-technology-partners-inc::Application Support Analyst II (Virtual/Remote)::dc1e621b",
    "opening_id": "envision-technology-partners-inc::Application Support Analyst II (Virtual/Remote)",
    "company": "Envision Technology Partners, Inc.",
@@ -299163,39 +298917,6 @@
    "jd_chars": 5845
   },
   {
-   "id": "copa-data::Sales Manager \u2013 Energy \u2013 Spain (f/m/d)::dbda6332",
-   "opening_id": "copa-data::Sales Manager \u2013 Energy \u2013 Spain (f/m/d)",
-   "company": "COPA-DATA",
-   "company_id": "copa-data",
-   "title": "Sales Manager \u2013 Energy \u2013 Spain (f/m/d)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Barcelona",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "url": "https://jobs.copadata.com/Sales-Manager-Energy-Spain-fmd-eng-j58.html",
-   "sector": "Utilities & Energy",
-   "category": "Grid & Energy",
-   "also": null,
-   "first_seen": "2026-12-24",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1,
-   "jd_chars": 3016
-  },
-  {
    "id": "dragos::Director of Accounting, Dragos Public Sector::84a234e6",
    "opening_id": "dragos::Director of Accounting, Dragos Public Sector",
    "company": "Dragos",
@@ -305593,6 +305314,40 @@
    "jd_chars": 5955
   },
   {
+   "id": "recycle-coach::Executive Assistant & Events Coordinator::b772a038",
+   "company": "Recycle Coach",
+   "company_id": "recycle-coach",
+   "title": "Executive Assistant & Events Coordinator",
+   "family": "gtm",
+   "quota_carrying": false,
+   "seniority": "junior",
+   "states": [],
+   "region": null,
+   "work_mode": "remote",
+   "location": "Remote | New Jersey or Illinois preferred",
+   "is_us": true,
+   "url": "https://www.recyclecoach.com/solutions/careers",
+   "sector": "Public Works",
+   "category": "Waste & Recycling",
+   "first_seen": "2026-09-04",
+   "captured_from": "https://www.recyclecoach.com/solutions/careers",
+   "source": "manual",
+   "jd_seen": false,
+   "comp": null,
+   "opening_id": "recycle-coach::Executive Assistant & Events Coordinator",
+   "found_on": "2026-09-03",
+   "also": null,
+   "waited_since": "2026-09-03",
+   "territory": {
+    "states": [],
+    "region": null,
+    "stated": false
+   },
+   "office": null,
+   "opening_postings": 1,
+   "opening_locations": 1
+  },
+  {
    "id": "tybera-development-group::Software Engineer::170281e5",
    "company": "Tybera Development Group",
    "company_id": "tybera-development-group",
@@ -305769,10 +305524,14 @@
  ],
  "coverage": {
   "structured": 689,
-  "page only": 643,
+  "page only": 624,
   "absent": 600,
   "page read": 223,
   "blocked": 180,
-  "unchecked": 123
+  "unchecked": 142
+ },
+ "redrawn": {
+  "at": "2026-12-31T22:24:24Z",
+  "inputs": "ab4e579b78c957c99c8c09c4c91901651b0890b25adcd01563556cb1bd85ae8f"
  }
 }

@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Too Hot to Ride: Heat Plans for Your Bus Fleet",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/too-hot-to-ride-heat-plans-for-your-bus-fleet"
+  },
+  {
    "date": "2026-12-30",
    "date_source": "near-h1",
    "first_seen": "2026-12-30",
@@ -109,16 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/best-field-trip-transportation-software-for-schools"
-  },
-  {
-   "date": "2026-12-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-16",
-   "headline": "School Routing Software Bottlenecks in 2026",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/school-routing-software-bottlenecks-in-2026"
   }
  ],
  "profile": {

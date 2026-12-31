@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_source": "index-text",
+   "first_seen": "2026-12-31",
+   "headline": "What Is GMDSS Training and Why It's Required for Mariners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/gmdss-training-required-mariners"
+  },
+  {
    "date": "2026-12-30",
    "date_source": "index-text",
    "first_seen": "2026-12-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bcgeng.com/blog/risk-assessment-emergency-management"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "index-text",
-   "first_seen": "2026-11-25",
-   "headline": "What Does True Interoperability Across Emergency Response Systems Look Like?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/true-interoperability-emergency-response-systems"
   }
  ],
  "profile": {

@@ -32523,5 +32523,1541 @@
   ],
   "read_on": "2026-12-30",
   "by": "owner"
+ },
+ "campdoc": {
+  "does": "Sells SaaS for camp and youth-program management (registration, payments, digital health records/eMAR, rosters, attendance, reporting) to summer camps, day/overnight camps, YMCAs, scouting councils, arts and outdoor programs, and college/university recreation departments.",
+  "buyers_why": "Customers span private/nonprofit camps (YMCA, Girl Scouts, Scouting America, faith-based, JCC camps) alongside public institutions like public university recreation departments (e.g., UCLA Recreation) and school/auxiliary programs; pages do not indicate government or education buyers dominate overall, but public higher-ed is a named real segment.",
+  "generic_title_rule": "A generic title like 'Account Executive' at CampDoc most likely covers the full camp/youth-program market (nonprofit, private, and public/college programs) rather than a government-specific seat, since the pages organize by program type, not by public vs. private buyer.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [
+   "college & university programs",
+   "higher-ed program",
+   "school & auxiliary program",
+   "parks & rec camp"
+  ],
+  "non_gov_markers": [
+   "YMCA camp",
+   "Girl Scouts program",
+   "Scouting America program",
+   "JCC camp",
+   "faith-based program",
+   "arts & culture program"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.campdoc.com/",
+    "quote": "Child Care Programs College & University Programs Arts & Culture Programs Outdoor & Adventure Programs Museum, Zoo & Aquarium Programs Scouting America Councils Special Needs Camps Medical & Health Camps"
+   },
+   {
+    "url": "https://www.campdoc.com/case-studies/ucla-recreation-youth-and-families/",
+    "quote": "UCLA Recreation Youth & Family runs year-round youth programs for minors, with seasonal camps in winter, spring, and summer."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "copa-data": {
+  "does": "COPA-DATA sells zenon, an industrial SCADA/automation software platform, to manufacturing, pharmaceutical, food & beverage, automotive, OEM/machine builder companies, and to energy and infrastructure operators (power generation, transmission, distribution, substations, renewables, hydropower, energy storage, and public transportation/smart city systems) worldwide.",
+  "buyers_why": "The pages describe zenon as a horizontal industrial automation platform sold broadly across private-sector verticals (pharma, food & beverage, automotive, OEM machine building) as well as to energy/infrastructure operators such as utilities, substations, and public transportation, which can include public-sector or municipal utilities and transit agencies, but the pages do not state that government or public agencies are the primary or dominant customer base.",
+  "generic_title_rule": "A generic title like 'Account Executive' at COPA-DATA most likely refers to a cross-industry industrial software sales role covering manufacturing, pharma, or energy/infrastructure clients, not a dedicated state/local government or education seat, unless paired with explicit energy, utility, or public-sector/public-transport language.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [
+   "public transportation",
+   "substation automation",
+   "smart city infrastructure",
+   "utility",
+   "distribution management systems"
+  ],
+  "non_gov_markers": [
+   "manufacturing",
+   "pharmaceutical",
+   "automotive",
+   "OEM",
+   "machine builders",
+   "food & beverage"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.copadata.com/en/industries/energy-infrastructure/",
+    "quote": "zenon also offers solutions for other  smart city infrastructure . Automate substations on railroads and ensure prompt response to incidents with alarming features."
+   },
+   {
+    "url": "https://www.copadata.com/en/industries/",
+    "quote": "Manufacturers in the life sciences, pharmaceutical, food & beverage, and automotive sectors depend on zenon\u2019s versatility to improve production processes and remain competitive."
+   },
+   {
+    "url": "https://www.copadata.com/en/industries/energy-infrastructure/",
+    "quote": "zenon Energy Edition is a comprehensive software platform developed for the automation and control of power generation, transmission and distribution systems."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "deighton-associates": {
+  "does": "Sells dTIMS, a pavement and infrastructure asset management software suite (planning, operations, inspections, bridge/pavement analysis) to transportation agencies and public works departments, including state DOTs, provincial/national agencies, and city/district councils worldwide.",
+  "buyers_why": "Case studies and client references are almost entirely state DOTs (Arkansas, Maine, Connecticut, Indiana, Colorado, Utah), national/provincial transport agencies (Transport Infrastructure Ireland, Austria, New Zealand), and city/district councils (Cape Town, Brampton, Tasman District, Central Otago). The homepage explicitly says it empowers 'governments and organizations worldwide' and is 'trusted by transportation agencies worldwide'.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Deighton would almost certainly denote a seat selling dTIMS asset management software to government transportation and public works agencies (state DOTs, provincial/national agencies, city/county/district councils), as these dominate all client and case study references.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "agencies",
+   "transportation agencies",
+   "public works agencies"
+  ],
+  "gov_markers": [
+   "DOT",
+   "Department of Transportation",
+   "District Council",
+   "City of",
+   "Ministry of Highways",
+   "public works",
+   "agencies",
+   "municipal",
+   "state"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.deighton.com/",
+    "quote": "Deighton empowers governments and organizations worldwide to make smarter, data-driven decisions for infrastructure, assets, and operations"
+   },
+   {
+    "url": "https://www.deighton.com/case-studies",
+    "quote": "Adding Bridge Management to a Successful PMS - Arkansas DOT"
+   },
+   {
+    "url": "https://www.deighton.com/solutions",
+    "quote": "Interested in what dTIMS can do for you and your agency? Request a demo today and speak directly with one of our asset management experts."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "everway": {
+  "does": "Everway sells accessibility and assistive software, special education curriculum, literacy/math tools, and IEP management/compliance systems (Embrace, SpedTrack, Polaris, Unique Learning System, Read&Write, Equatio) to K-12 school districts and higher education, plus separate workplace accessibility tools for business employers.",
+  "buyers_why": "The IEP and special education curriculum lines are explicitly built for K-12 districts and higher education ('Trusted by 1,000+ districts across the US', 'state-specific compliance requirements'), which is government/education buying. But Everway also has a distinct workplace solutions line selling the same assistive tech (Read&Write) to private-sector employers ('275K employees able to succeed with Read&Write', 'We help organizations create workplaces that support many ways of thinking'), making this a mixed go-to-market rather than government-first.",
+  "generic_title_rule": "A generic title like 'Account Executive' is ambiguous at Everway without further context; it could sit on the education/district-facing team (selling IEP, curriculum, and literacy/math tools to K-12 districts and colleges) or on the workplace team selling to private employers. Look for 'education', 'K-12', 'district' versus 'workplace'/'enterprise' qualifiers to tell them apart.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Education solutions (K-12 districts, colleges and universities)"
+  ],
+  "gov_markers": [
+   "district",
+   "K-12",
+   "special education",
+   "IEP",
+   "state-specific compliance",
+   "higher education"
+  ],
+  "non_gov_markers": [
+   "workplace",
+   "employees",
+   "organizations",
+   "office suite of tools"
+  ],
+  "federal_markers": [
+   "IDEA",
+   "Medicaid billing"
+  ],
+  "sources": [
+   {
+    "url": "https://www.everway.com/solutions/iep-solutions/",
+    "quote": "Trusted by 1,000+ districts across the US, with a 99% customer retention rate."
+   },
+   {
+    "url": "https://www.everway.com/",
+    "quote": "275K employees able to succeed with Read&Write"
+   },
+   {
+    "url": "https://www.everway.com/education/",
+    "quote": "From K-12 classrooms to universities, our education software solutions empower individuals to thrive by addressing diverse learning needs, enhancing accessibility and driving informed decision-making."
+   },
+   {
+    "url": "https://www.everway.com/",
+    "quote": "In workplaces, they help teams communicate clearly and create environments where more people can do their best work."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "evisions": {
+  "does": "Sells Argos reporting/dashboards, FormFusion document automation, and IntelleCheck payment software built on top of Banner, Colleague, and other higher-ed ERPs, sold to public and private colleges, universities, and statewide systems for registrar, admissions, financial aid, finance, HR, and advancement offices.",
+  "buyers_why": "Pages explicitly describe serving 'more than 1,000 institutions, public and private, two-year and four-year, single campus and statewide system' including community colleges and statewide systems (clearly public/government-adjacent education), but also private institutions and references to international customers (University of Sharjah), so buyers span both public (SLED-education) and private higher ed rather than being overwhelmingly government.",
+  "generic_title_rule": "A generic title like Account Executive at Evisions almost certainly sells into higher education institutions (public and private colleges/universities/statewide systems) rather than state/local government agencies outside education or federal agencies; it is not marked by itself as public-sector vs private-institution focused.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [
+   "statewide system",
+   "public institution",
+   "community college",
+   "state enrollment reporting",
+   "IPEDS"
+  ],
+  "non_gov_markers": [
+   "private institution",
+   "liberal arts college",
+   "regional university"
+  ],
+  "federal_markers": [
+   "IPEDS",
+   "federal changes",
+   "aid audits"
+  ],
+  "sources": [
+   {
+    "url": "https://www.evisions.com/",
+    "quote": "More than 1,000 institutions, public and private, two-year and four-year, single campus and statewide system"
+   },
+   {
+    "url": "https://www.evisions.com/solutions/reporting-for-banner",
+    "quote": "IPEDS, state enrollment reporting, and financial aid audits arrive on their own schedule in formats that have to be exact, with funding attached to getting them right."
+   },
+   {
+    "url": "https://www.evisions.com/solutions/reporting-for-colleague",
+    "quote": "Trusted across community colleges, liberal arts colleges, and regional universities"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "gl-solutions": {
+  "does": "GL Suite licensing, permitting and enforcement software sold to state regulatory and licensing boards (e.g., occupational licensing, accountancy, pharmacy, fire marshal) for managing applications, renewals, notifications, and enforcement.",
+  "buyers_why": "All named clients are state regulatory agencies and boards (Nevada Fire Marshal, Alabama Home Builders Licensure Board, Nevada State Board of Accountancy, North Carolina CPA Board, Minnesota Gambling Control Board, Illinois Dept. of Public Health, Arkansas Board of Pharmacy). Product messaging is entirely about modernizing government regulatory/licensing agencies, with GovRAMP security certification aimed at government buyers.",
+  "generic_title_rule": "A generic title like 'Account Executive' at GL Solutions almost certainly denotes a seat selling GL Suite to state regulatory, licensing, and enforcement agencies, since the entire client base shown is state boards and agencies.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Regulatory Agencies",
+   "GL Suite regulatory platform"
+  ],
+  "gov_markers": [
+   "state board",
+   "licensing board",
+   "regulatory agency",
+   "department of",
+   "state agency"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://glsolutions.com/",
+    "quote": "GL Solutions digitizes operations for regulatory agencies, boosting efficiency since 1998."
+   },
+   {
+    "url": "https://glsolutions.com/learning-center/case-studies/",
+    "quote": "Nevada Fire Marshal Alabama Home Builders Licensure Board\u200b Nevada State Board of Accountancy North Carolina CPA Board Minnesota Gambling Control Board Illinois Dept. of Public Health Arkansas Board of Pharmacy"
+   },
+   {
+    "url": "https://glsolutions.com/about-us/",
+    "quote": "delivering secure, reliable solutions that meet the needs of GL Solutions\u2019 government clients"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "haas-alert": {
+  "does": "Sells Safety Cloud, a connected-vehicle (V2X) digital alerting platform that broadcasts real-time roadside hazard and emergency-vehicle alerts to drivers, to fire departments, police, DOT, utility, waste, school bus and other public fleets, as well as automakers and navigation app partners.",
+  "buyers_why": "Case studies and testimonials center on fire departments, state police, sheriff's offices, DOT and public works fleets; its origin story cites DHS funding and federal infrastructure legislation. However, it also sells through private automakers (Stellantis, Mazda) and navigation apps (Waze), and some fleet customers like tow trucks and utilities may be private businesses, so it is not purely government.",
+  "generic_title_rule": "A generic title like Account Executive most likely targets fire, police, DOT, public works, transit, or school district fleet buyers, since these are HAAS Alert's primary named customers, though it could also cover OEM/automaker or navigation-app partnerships.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Department of Transportation",
+   "Maintenance + Utility"
+  ],
+  "gov_markers": [
+   "Department of Transportation",
+   "fire department",
+   "state police",
+   "sheriff's office",
+   "school buses",
+   "public works",
+   "waste management trucks",
+   "snowplows"
+  ],
+  "non_gov_markers": [
+   "automaker",
+   "Stellantis",
+   "navigation apps",
+   "OEM Pre-Install",
+   "tow trucks"
+  ],
+  "federal_markers": [
+   "Department of Homeland Security",
+   "Infrastructure Investment and Jobs Act",
+   "US DOT national deployment plan",
+   "Protecting First Responders Act"
+  ],
+  "sources": [
+   {
+    "url": "https://haasalert.com/",
+    "quote": "Trusted to protect first responders, roadway workers, and drivers every day"
+   },
+   {
+    "url": "https://haasalert.com/about",
+    "quote": "HAAS Alert connects thousands of emergency fleets and 3 million passenger vehicles by directly delivering safety alerts to drivers through the world's leading navigation apps and compatible vehicle infotainment systems"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "helios-ed": {
+  "does": "Sells K-12 HR and workforce management software (hiring, onboarding, absence/substitute management, timesheets, credentialing, e-forms, compliance reporting) to public school districts and charter schools",
+  "buyers_why": "All testimonials and case studies on the pages are from public school district and charter school HR/business offices (e.g. LAUSD, Azusa Unified, San Luis Coastal Unified, San Marino Unified, Claremont Unified, Granada Hills Charter High School), and the product is built around K-12-specific compliance like CalPADS, CBEDS, ESSA, EEO and board/county reporting - no commercial customers are mentioned.",
+  "generic_title_rule": "A generic title like Account Executive at Helios Ed almost certainly means selling to K-12 school districts, charter school networks and county offices of education - there is no mention of any non-education customer base.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "K-12 HR and workforce management",
+   "Designed Just for K-12"
+  ],
+  "gov_markers": [
+   "school district",
+   "charter school",
+   "K-12",
+   "county compliance",
+   "school board",
+   "CalPADS",
+   "superintendent"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "NCLB",
+   "ESSA",
+   "I-9",
+   "W-4"
+  ],
+  "sources": [
+   {
+    "url": "https://heliosed.com/",
+    "quote": "Human Resources Director, Pacoima Charter Schools"
+   },
+   {
+    "url": "https://heliosed.com/",
+    "quote": "Assistant Superintendent of Business Services, Azusa Unified School District"
+   },
+   {
+    "url": "https://heliosed.com/product/",
+    "quote": "Helios covers it all, from Hire to Retire"
+   },
+   {
+    "url": "https://heliosed.com/about/",
+    "quote": "Helios has been created by a team of professionals from school districts for the entire K-12 HR community."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "infax-inc": {
+  "does": "Sells digital information display systems, resource/gate management, and analytics software for airports, mass transit, courts, jails, and public venues, serving airport authorities, court systems, sheriff's departments, and transit agencies.",
+  "buyers_why": "Projects listed are overwhelmingly government facilities: international airports, county sheriff's departments, federal and county court systems, city/county justice centers, and Amtrak. Testimonials come from court administrators, county clerks, and airport authority directors, all public-sector entities.",
+  "generic_title_rule": "A generic title like Account Executive at Infax almost certainly targets government buyers (airport authorities, courts, jails, transit agencies, public venues) since the company's listed projects and clients are nearly all state/local government or public-facility operators.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Airports",
+   "Courts",
+   "Jails",
+   "Mass Transit",
+   "Public Venues"
+  ],
+  "gov_markers": [
+   "airport authority",
+   "county court",
+   "sheriff's department",
+   "justice center",
+   "county clerk",
+   "court administrator",
+   "transit"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "United States District Court",
+   "Amtrak"
+  ],
+  "sources": [
+   {
+    "url": "https://www.infax.com/",
+    "quote": "Infax is dedicated to helping our clients effectively communicate with the people they serve."
+   },
+   {
+    "url": "https://www.infax.com/",
+    "quote": "Hartsfield-Jackson International Airport"
+   },
+   {
+    "url": "https://www.infax.com/",
+    "quote": "Clayton County Sheriff's Department"
+   },
+   {
+    "url": "https://www.infax.com/",
+    "quote": "United States District Court of New York"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "infoready": {
+  "does": "Sells a no-code SaaS platform for managing internal funding competitions, limited submissions, award/nomination programs, and review/approval workflows, marketed to research offices, provosts, and other administrative units at colleges and universities.",
+  "buyers_why": "All examples, case studies, and quotes reference public and private universities (e.g. UC Berkeley, Texas Tech University Health Sciences Center) and research/provost offices. Public universities fall under SLED education buyers, though the pages do not distinguish public vs private institutions or mention other state/local government agencies.",
+  "generic_title_rule": "A generic title like 'Account Executive' here almost certainly targets higher-education institutions (public and private universities, research offices) rather than state or local government agencies outside education or federal agencies.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Higher education / research office solutions"
+  ],
+  "gov_markers": [
+   "university",
+   "higher education",
+   "research office",
+   "provost",
+   "campus"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "NIH, NSF, Corporate and Foundation limited submissions"
+  ],
+  "sources": [
+   {
+    "url": "https://inforeadycorp.com/",
+    "quote": "InfoReady is the platform higher education teams use to make decisions for internal funding, awards, and recognition programs from start to finish."
+   },
+   {
+    "url": "https://inforeadycorp.com/solutions?hsLang=en",
+    "quote": "Running a Multi-Campus Event at Texas Tech University Health Sciences Center"
+   },
+   {
+    "url": "https://inforeadycorp.com/solutions/research-office?hsLang=en",
+    "quote": "The Research Office plays a central role in advancing discovery by managing competitive funding programs, award nominations, and strategic research initiatives."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "ivu-traffic-technologies": {
+  "does": "Sells IVU.suite, an integrated software platform for public transport and railway operators covering planning, scheduling, dispatch, fleet management, ticketing, passenger information and accounting, sold worldwide to bus and rail operators.",
+  "buyers_why": "Customers named include public transit operators and transport authorities (many of which are publicly owned, like LAMATA and DB SEV) but also private and mixed operators like Transdev, Trenitalia, SBB Cargo and Grupo Express del Peru, indicating the buyer base spans public transit agencies and private/commercial rail and bus companies rather than being overwhelmingly US state/local government.",
+  "generic_title_rule": "A generic title like Account Executive would most likely refer to a sales role targeting transport operators (public agencies or private/commercial bus and rail companies) for IVU.suite software, not specifically a US state/local government seat.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [
+   "transit authority",
+   "public transport operator",
+   "transport authority"
+  ],
+  "non_gov_markers": [
+   "railway company",
+   "bus operator",
+   "private operator"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.ivu.com/en/solutions",
+    "quote": "IVU.rail at Trenitalia IVU.suite at VMS AVG: all-round solution for digital workflows IVU.suite at the Transdev Group IVU.rail at SBB Cargo IVU.suite at Grupo Express del Per\u00f9"
+   },
+   {
+    "url": "https://www.ivu.com/en/solutions/service-planning",
+    "quote": "IVU.suite at LAMATA Lagos Metropolitan Area Transport Authority"
+   },
+   {
+    "url": "https://www.ivu.com/en",
+    "quote": "DB SEV relies on IVU software for high-performance replacement services"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "justice-av-solutions": {
+  "does": "Makes courtroom AV hardware (microphones, cameras, digital mixers) and web-based software (JAVS Suite 9) for digital court recording, evidence presentation, and hybrid hearing support, sold to courts and government meeting rooms.",
+  "buyers_why": "Pages describe installations in over 10,000 courtrooms across the US and 17 countries, explicitly in federal, state, and local courts across all 50 states, plus government meeting rooms; all testimonials are from judges and content is court/justice-system focused with no mention of private commercial customers.",
+  "generic_title_rule": "A generic title like 'Account Executive' at JAVS almost certainly targets courts, judicial branches, and other government agencies (state, local, or federal), since the company's entire customer base described on its pages is courts and government meeting rooms.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "courtroom AV solutions for courts and government agencies",
+   "digital evidence and court recording solutions"
+  ],
+  "gov_markers": [
+   "courts",
+   "courtroom",
+   "county",
+   "state court",
+   "judicial",
+   "government agencies",
+   "government meeting rooms",
+   "public safety",
+   "justice system"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "federal courts"
+  ],
+  "sources": [
+   {
+    "url": "https://www.javs.com/about-us/",
+    "quote": "With installations in federal, state, and local courts across all 50 states, JAVS technology supports hybrid proceedings, accurate record-keeping, and seamless integration."
+   },
+   {
+    "url": "https://www.javs.com/about-us/",
+    "quote": "Today, our products are integrated into over 10,000 courtrooms throughout the United States and seventeen countries."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "kaseware": {
+  "does": "Sells a configurable investigative case management and intelligence software platform (case management, evidence tracking, link analysis, geospatial tools) to government law enforcement and public safety agencies, as well as corporate security teams and enterprises for internal investigations and fraud/compliance work.",
+  "buyers_why": "Pages explicitly list 'Government' and 'Corporate Security' as the two industry verticals, with named government use cases (state/local law enforcement, K-12 safety, Offices of Inspector General) alongside corporate clients like The Met, Avangrid, and a Fortune 100 customer base; FAQ states it serves 'corporate security teams, law enforcement, government agencies, and enterprise organizations.'",
+  "generic_title_rule": "A generic title like 'Account Executive' is ambiguous at Kaseware unless paired with a vertical qualifier (e.g., Government, Public Safety, Corporate Security, Energy & Utilities); the company sells into both public-sector and private-sector segments as distinct named verticals.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Government",
+   "Office of Inspector Generals"
+  ],
+  "gov_markers": [
+   "state and local law enforcement",
+   "government agencies",
+   "K-12 safety/learning environment",
+   "Office of Inspector General",
+   "public safety"
+  ],
+  "non_gov_markers": [
+   "corporate security",
+   "Fortune 100 companies",
+   "Energy & Utilities",
+   "enterprise organizations",
+   "insider threats"
+  ],
+  "federal_markers": [
+   "FBI",
+   "CIA",
+   "NCIS",
+   "federal law enforcement or national security",
+   "FedRAMP (in progress)"
+  ],
+  "sources": [
+   {
+    "url": "https://www.kaseware.com/industries",
+    "quote": "Government Corporate Security"
+   },
+   {
+    "url": "https://www.kaseware.com/solutions",
+    "quote": "Kaseware is built for corporate security teams, law enforcement, government agencies, and enterprise organizations with complex investigative or compliance needs."
+   },
+   {
+    "url": "https://www.kaseware.com/industries",
+    "quote": "Modernize data consolidation and communications between state and local law enforcement to enhance interagency collaboration."
+   },
+   {
+    "url": "https://www.kaseware.com/",
+    "quote": "OF OUR LEADERSHIP SERVED IN FEDERAL LAW ENFORCEMENT OR NATIONAL SECURITY"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "kynd": {
+  "does": "KYND sells cyber risk monitoring, scanning and reporting software, primarily to insurance-industry customers (brokers, underwriters, insurers) as well as public entity risk pools, financial services firms, and general organizations, to help assess and manage cyber vulnerabilities and third-party risk.",
+  "buyers_why": "The pages describe KYND as 'born from insurance for insurance' serving underwriters, brokers and insureds, with explicit solution pages for Brokers, Underwriters, Financial Services and Organizations alongside a dedicated 'KYND to Public Entities' page describing monitoring risk 'across your entire pool' for public entity clients. Public entities are one named segment among several commercial ones, not the overwhelming buyer base shown.",
+  "generic_title_rule": "A generic title like 'Account Executive' at KYND most likely targets insurance-industry buyers (brokers/underwriters) or general commercial organizations unless explicitly paired with 'Public Entity' or 'Public Sector' in the title or territory, since public entities are only one of five listed customer segments.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "KYND to Public Entities"
+  ],
+  "gov_markers": [
+   "Public Entities",
+   "pool",
+   "members"
+  ],
+  "non_gov_markers": [
+   "Brokers",
+   "Underwriters",
+   "Financial Services",
+   "Organizations",
+   "insurers",
+   "insureds"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.kynd.io/",
+    "quote": "Get a clear view of your clients' cyber vulnerabilities that's easy to understand and deliver real results."
+   },
+   {
+    "url": "https://www.kynd.io/",
+    "quote": "Monitor risk across your entire pool with ease"
+   },
+   {
+    "url": "https://www.kynd.io/about-us/",
+    "quote": "we\u2019ve built our products from the ground up to serve underwriters, brokers, and insureds from day one"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "learnwise-ai": {
+  "does": "Sells an AI platform for student tutoring, feedback/grading, support ticket deflection, and operational automation to higher education institutions, integrating with LMS, CRM, and campus IT systems.",
+  "buyers_why": "All case studies and named customers (University of Westminster, TU Delft, NPTC Group of Colleges, American College of Financial Services, University of Gloucestershire, UMass Global) are colleges and universities. Public universities are part of SLED, but the pages do not distinguish public from private institutions, and many named customers appear to be private or international, so it is not clearly a government-first buyer base.",
+  "generic_title_rule": "A generic title like Account Executive at LearnWise most likely targets higher-education institutions broadly (public and private, US and international) rather than a specific state/local government buyer; the pages give no evidence of separate public-sector vs private-sector sales roles.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "private institution",
+   "international students",
+   "higher education leadership"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.learnwise.ai/",
+    "quote": "Using AI to Support Course Content at University of Westminster"
+   },
+   {
+    "url": "https://www.learnwise.ai/",
+    "quote": "TU Delft Learning for Life Scales Learner Support with LearnWise AI"
+   },
+   {
+    "url": "https://www.learnwise.ai/solutions/higher-education-leadership",
+    "quote": "Empower your institution with actionable insights. Streamline operations and elevate student and faculty outcomes."
+   },
+   {
+    "url": "https://www.learnwise.ai/solutions/it-and-innovation-teams",
+    "quote": "Enhance campus IT infrastructure with scalable, cost-effective AI designed for higher education."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "lyssn": {
+  "does": "AI platform for session transcription, fidelity scoring, quality improvement, and evidence-based practice training, sold to behavioral health, crisis line, and health & human services organizations including state and local government agencies and child welfare/human services departments.",
+  "buyers_why": "Pages explicitly describe serving 'State & Local Governments and HHS Agencies,' discuss state and local government HHS agencies facing training/reporting challenges, child welfare systems, FFPSA compliance, and crisis call centers. However, some language also suggests broader behavioral health/clinical market including private providers, so not exclusively government.",
+  "generic_title_rule": "A generic title like Account Executive most likely targets state/local HHS agencies, crisis lines, or child welfare departments, as these are the primary named buyer segments, though some private behavioral health organizations may also be in scope.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "How We Service State & Local Governments and HHS Agencies",
+   "How We Service HHS Agencies"
+  ],
+  "gov_markers": [
+   "state and local government",
+   "HHS agencies",
+   "child welfare",
+   "crisis intervention",
+   "case workers",
+   "call center",
+   "FFPSA",
+   "state and local levels"
+  ],
+  "non_gov_markers": [
+   "behavioral healthcare organizations",
+   "coaching",
+   "wellness"
+  ],
+  "federal_markers": [
+   "federal programs",
+   "federal funding"
+  ],
+  "sources": [
+   {
+    "url": "https://www.lyssn.io/",
+    "quote": "How We Service State & Local Governments and HHS Agencies"
+   },
+   {
+    "url": "https://www.lyssn.io/who-we-serve/",
+    "quote": "Model fidelity to evidence-based practices, maintain compliance and eligibility for federal programs, train staff, and ease the burdens of case workers."
+   },
+   {
+    "url": "https://www.lyssn.io/who-we-serve/health-human-services/",
+    "quote": "Health and human services (HHS) agencies at the state and local levels face challenges when it comes to training and proving fidelity to evidence-based practices."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "mentorapm": {
+  "does": "Sells cloud-based asset and work management (EAM/CMMS/APM) software to water and wastewater utilities, helping them track assets, assess condition and risk, and plan capital investment; also markets to industrial sectors like oil & gas, pulp & paper, and food & beverage.",
+  "buyers_why": "The site's primary, most developed focus is water and wastewater utilities, with testimonials from a city Water Resources Director, a water agency Director of Operations, and a utility CTO. However, a separate industries page shows the same software also sold into private industrial sectors (oil & gas, pulp & paper, food & beverage), making customers a real mix of public utilities and private industry rather than overwhelmingly government.",
+  "generic_title_rule": "A generic title like Account Executive could be selling into either public water/wastewater utilities (often city- or county-run) or private industrial accounts (oil & gas, food & beverage, pulp & paper); the pages do not separate roles by buyer type, so no default assumption of government focus should be made without more context.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Water & Wastewater Utilities"
+  ],
+  "gov_markers": [
+   "utility",
+   "water utility",
+   "wastewater",
+   "public works",
+   "city",
+   "water agency"
+  ],
+  "non_gov_markers": [
+   "Oil & Gas",
+   "Pulp & Paper",
+   "Food & Beverage",
+   "industrial operations"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://mentorapm.com/",
+    "quote": "Water Resources Director, City of Santa Monica (California)"
+   },
+   {
+    "url": "https://mentorapm.com/industries/water-wastewater-utilities-asset-management",
+    "quote": "Water & wastewater utilities work hard to protect some of our most precious resources."
+   },
+   {
+    "url": "https://mentorapm.com/industries/industries",
+    "quote": "Oil & Gas\nPulp & Paper\nFood & Beverage"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "munetrix": {
+  "does": "Sells K-12 school and district performance analytics software covering academic data, budgeting/fiscal transparency, and risk/intervention tracking, used by superintendents, finance staff, data coaches and school boards.",
+  "buyers_why": "All customer references are public school districts, superintendents, business managers, data coaches and township supervisors; testimonials come exclusively from public school districts and a local township, with no mention of private-sector clients.",
+  "generic_title_rule": "A generic title like Account Executive at Munetrix almost certainly sells to K-12 districts and local government entities, since all stated customers are public schools, districts, and municipal offices.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "K-12 performance analytics",
+   "District Management tools for schools and local governments"
+  ],
+  "gov_markers": [
+   "district",
+   "superintendent",
+   "school board",
+   "K-12",
+   "township",
+   "RESD",
+   "public schools"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://munetrix.com/",
+    "quote": "Munetrix provides an application where we can host all of our mandatory data."
+   },
+   {
+    "url": "https://munetrix.com/about",
+    "quote": "Changing the Way Schools and Local Governments Use Data"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "niche-technology": {
+  "does": "Sells NicheRMS365, a records management system (RMS) software platform for large and multi-agency police forces, covering investigations, custody, evidence, intelligence, and court workflows.",
+  "buyers_why": "All named customers are municipal, county, state/provincial, and national police agencies across the US, UK, Canada, and Australia (e.g., New York State Police, Bexar County Sheriff's Office, Calgary Police Service, Queensland Police Service). No commercial or consumer customers are mentioned anywhere on the pages.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Niche Technology almost certainly refers to a seat selling NicheRMS365 to police and public safety agencies at the state, local, regional, or national government level \u2014 there is no evidence of any non-government customer base.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "NicheRMS365 for law enforcement and public safety agencies"
+  ],
+  "gov_markers": [
+   "police service",
+   "sheriff's office",
+   "state police",
+   "state patrol",
+   "regional municipality",
+   "police department",
+   "public safety",
+   "police federation",
+   "county"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://nicherms.com/",
+    "quote": "Information is critical to first responders. NicheRMS365 equips your front line with field-proven software that large police agencies count on to deliver public safety."
+   },
+   {
+    "url": "https://nicherms.com/customers/",
+    "quote": "We're trusted by the world's largest law enforcement agencies"
+   },
+   {
+    "url": "https://nicherms.com/customers/queensland-police-service/",
+    "quote": "Australia's Fastest Growing State Replaces 234 Systems With NicheRMS How Australia's fastest growing state replaced 234 legacy systems with a single NicheRMS platform."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "opencivic": {
+  "does": "Sells a subscription SaaS platform (Vantage for public parcel/zoning Q&A, Planalyze for staff workflow) to city and county planning departments, giving cited zoning answers, parcel maps, permit history, fee estimates and site-plan review integrated with government GIS and permit systems.",
+  "buyers_why": "The pages repeatedly describe the product as built for county and city planning departments, with per-jurisdiction deployment, integrations to municipal permit systems (Tyler EnerGov, Accela, CityView, CivicPlus, OpenGov), and an About page stating 'Public sector first' and partnering with county and city planning departments. No commercial/enterprise customer segment is mentioned.",
+  "generic_title_rule": "A generic title like 'Account Executive' at OpenCivic would be a government-facing sales role selling to city/county planning departments (local government and school-adjacent land-use agencies), not to private businesses, since the entire product and go-to-market is built around public-sector jurisdictions.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Bring OpenCivic to your jurisdiction",
+   "founding partner pilot"
+  ],
+  "gov_markers": [
+   "jurisdiction",
+   "county and city planning departments",
+   "department",
+   "ordinance",
+   "procurement",
+   "public records",
+   "staff",
+   "planning departments"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.opencivic.io/",
+    "quote": "Planning & zoning for local government A quieter counter."
+   },
+   {
+    "url": "https://www.opencivic.io/about",
+    "quote": "We partner with county and city planning departments to put grounded, cited answers in the hands of staff and the public"
+   },
+   {
+    "url": "https://www.opencivic.io/products",
+    "quote": "Licensed per jurisdiction and enforced on the server: an unlicensed module is switched off, not hidden behind a button."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "paradox-engineering": {
+  "does": "Designs IoT smart lighting, smart parking, smart waste and environmental sensor networks sold to cities, municipalities and utilities worldwide for streetlight control and smart-city infrastructure management.",
+  "buyers_why": "The pages repeatedly describe solutions built for cities, municipalities and utilities (smart streetlighting, smart parking, smart waste), with case studies naming city governments, a public university, and highway/transit authorities as customers. A few references to utilities and infrastructure operators (private/public mix) exist, but the core narrative is city and municipal government buyers, with no mention of selling to ordinary businesses or consumers.",
+  "generic_title_rule": "A generic title like Account Executive at this Switzerland-based company almost certainly sells smart city IoT and lighting solutions to municipal, city and utility buyers globally, not to US SLED specifically, since the company is Swiss/Japanese-owned with no evident US public-sector sales organization.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Smart City Solutions",
+   "Smart Lighting"
+  ],
+  "gov_markers": [
+   "city",
+   "municipal",
+   "municipality",
+   "utilities",
+   "university"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.pdxeng.ch/",
+    "quote": "Utilities, street lighting management companies and municipal governments are coping with increased energy demand and prices."
+   },
+   {
+    "url": "https://www.pdxeng.ch/",
+    "quote": "Recognized as one of the top 20 research universities worldwide, the University of California San Diego serves over 43 thousand students."
+   },
+   {
+    "url": "https://www.pdxeng.ch/about-us/",
+    "quote": "Introduced first standard-based Smart City Solution and Smart Lighting application"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "peachjar": {
+  "does": "Peachjar operates a digital flyer distribution and parent-communication platform that K-12 school districts use to share approved community flyers with families; it also sells to community organizations (sports leagues, camps, nonprofits) that want to reach local families through schools.",
+  "buyers_why": "The core customer and partner is the school district (public K-12), with over 18,000 schools nationwide using the platform; districts approve and distribute flyers. The other paying side (community organizations) is a secondary revenue stream layered on top of the district relationship, not a separate independent business market.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Peachjar almost certainly refers to selling or managing relationships with K-12 school districts (public education, state/local government entities), since districts are the platform's core partner base; titles tied to 'Organization Sales' would target community organizations instead.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "District Partnerships",
+   "District Success",
+   "School & District Success"
+  ],
+  "gov_markers": [
+   "district",
+   "school",
+   "K-12",
+   "districts nationwide",
+   "schools"
+  ],
+  "non_gov_markers": [
+   "Organization Sales",
+   "community organizations",
+   "youth sports leagues",
+   "camps",
+   "dance studios",
+   "tutoring programs",
+   "nonprofits"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://ms.peachjar.com/about-us",
+    "quote": "Peachjar is a digital flyer distribution and children's resource platform that connects school districts, community organizations, and families."
+   },
+   {
+    "url": "https://ms.peachjar.com/about-us",
+    "quote": "Today, Peachjar partners with more than 45,000 organizations, including over 18,000 schools nationwide, and is trusted by 1 in 4 parents."
+   },
+   {
+    "url": "https://peachjar.com/",
+    "quote": "By partnering with school districts nationwide, we connect families to trusted resources outside of class to help their children be better students and thrive."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "quester-tangent": {
+  "does": "Makes onboard train control/monitoring (Trainwise TCMS/PIS) and wayside fleet management (Fleetwise EFMS) technology sold to train manufacturers and to transit authorities and operators running subway, LRV, and commuter rail fleets",
+  "buyers_why": "Pages explicitly describe two customer groups: train manufacturers (private businesses building trains) and transit authorities/operators (public sector agencies, 'North America's largest transit authorities and operators'). Both are presented as core, parallel customer types throughout, with no indication one dominates revenue.",
+  "generic_title_rule": "A generic title like 'Account Executive' is not tied to a buyer segment by the pages; it could sell to either train manufacturers (commercial) or transit authorities/operators (government/public transit agencies) since both are named as co-equal customer bases.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "For Transit Authorities & Operators"
+  ],
+  "gov_markers": [
+   "transit authority",
+   "transit operator",
+   "transit authorities and operators"
+  ],
+  "non_gov_markers": [
+   "train manufacturers",
+   "rolling stock manufacturers"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.questertangent.com/",
+    "quote": "helping leading train manufacturers and North America\u2019s largest transit authorities and operators to:"
+   },
+   {
+    "url": "https://www.questertangent.com/about/",
+    "quote": "Transit authorities and operators use Fleetwise EFMS to connect in real-time from the wayside to the onboard Trainwise TCMS and PIS of every train in the fleet."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "recycle-coach": {
+  "does": "Sells a mobile/web app platform and educational content for resident recycling and waste collection communication, licensed to municipalities, haulers, and corporate/workplace clients across North America for resident-facing engagement.",
+  "buyers_why": "The pages repeatedly describe partnering with 1,700+ municipalities and local governments, with testimonials from municipal/county authorities, and solutions segmented for 'Local Governments, Haulers, Corporate' with municipalities as the clear primary client type; corporate/workplace is a secondary offering.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Recycle Coach most likely targets municipal and local government clients (cities, counties, municipalities) as the primary buyer, since that is the dominant customer base described on its site; it could also include haulers or corporate workplace accounts as secondary.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Local Governments"
+  ],
+  "gov_markers": [
+   "municipality",
+   "municipalities",
+   "local government",
+   "county",
+   "city",
+   "resident",
+   "community"
+  ],
+  "non_gov_markers": [
+   "Corporate",
+   "workplace",
+   "business",
+   "Recycle Coach at Work"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.recyclecoach.com:443/solutions/home",
+    "quote": "Custom waste & recycling solutions for cities, haulers, and organizations"
+   },
+   {
+    "url": "https://www.recyclecoach.com:443/solutions/about",
+    "quote": "Partner to 1,700+ municipalities"
+   },
+   {
+    "url": "https://www.recyclecoach.com:443/",
+    "quote": "we\u2019re proud to partner with thousands of municipalities across North America, and millions of residents looking to help make our planet a little bit greener"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "rollkall": {
+  "does": "A platform for police agencies to manage off-duty/secondary employment details: scheduling, officer assignment, GPS/time tracking, compliance, invoicing and payments between agencies, officers, and the private/public clients (vendors) who request officer coverage.",
+  "buyers_why": "Pages are built entirely around police departments, sheriff's offices, campus PDs, and county agencies as the core customer, with testimonials from Cincinnati PD, Prince George's County PD, St. Charles County PD, Harris County Sheriff, Waco ISD Police, and University of South Florida PD. Clients/vendors (event organizers, businesses requesting officer coverage) are a secondary audience but the buyer and user of the platform is the law enforcement agency itself.",
+  "generic_title_rule": "A generic title like 'Account Executive' at RollKall almost certainly targets police departments, sheriff's offices, campus/university police, and other public safety agencies as the buyer, since the entire platform and customer base is built around law enforcement agencies, not private businesses.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Agencies",
+   "Law Enforcement",
+   "Public Safety"
+  ],
+  "gov_markers": [
+   "agency",
+   "police department",
+   "sheriff's office",
+   "campus police",
+   "command staff",
+   "public safety",
+   "county",
+   "ISD police"
+  ],
+  "non_gov_markers": [
+   "Vendors & Clients",
+   "client portal"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.rollkall.com/",
+    "quote": "RollKall has enabled numerous agencies, coordinators and officers to simplify the off-duty management process."
+   },
+   {
+    "url": "https://www.rollkall.com/solutions/overview",
+    "quote": "The Cincinnati Police Department has utilized RollKall for managing our outside employment details for nearly three years."
+   },
+   {
+    "url": "https://www.rollkall.com/solutions/overview",
+    "quote": "RollKall gave the Prince George\u2018s County Police Department unparalleled visibility into when and where our officers were working secondary employment."
+   },
+   {
+    "url": "https://www.rollkall.com/solutions/command-staff",
+    "quote": "Lt. Feagans, Bureau of Administrative Services, St. Charles County Police Department"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "rosco-vision": {
+  "does": "Makes vision and safety hardware (e-mirrors, backup cameras, dash cams, surround-view systems, fleet recording/telematics) for commercial vehicle fleets, sold direct and through dealers to transit, school bus, refuse/waste, and other commercial fleet operators.",
+  "buyers_why": "Pages emphasize 'commercial-grade products' and 'supporting all commercial market' with industries listed generically, plus a refuse/waste product line; news items mention NYC pupil transportation and a NYC Mayor visit, suggesting transit/school bus and municipal customers are a real segment, but the site frames its buyers broadly as commercial fleets rather than explicitly government-first.",
+  "generic_title_rule": "A generic title like 'Account Executive' likely covers sales into commercial fleet verticals broadly (trucking, refuse, transit) without specifying a government-only focus; buyer type would need to be inferred from territory or vertical assignment, not the title itself.",
+  "buyers": "mixed",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [
+   "transit",
+   "school bus",
+   "pupil transportation",
+   "municipal"
+  ],
+  "non_gov_markers": [
+   "commercial fleet",
+   "commercial-grade",
+   "dealer",
+   "trucking",
+   "refuse and waste"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://roscovision.com/",
+    "quote": "Our cameras and telematics make us the partner of choice for more than 1,000 commercial-grade fleets."
+   },
+   {
+    "url": "https://shop.roscovision.com/products/ai-powered-dv6-dash-camera-kit",
+    "quote": "Supporting all commercial market"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "schoolai": {
+  "does": "Provides an AI classroom assistant (Spaces, Dot, Mission Control, PowerUps) that lets K-12 teachers personalize instruction, monitor student progress, and save time on planning and grading; sold to school districts and higher ed institutions.",
+  "buyers_why": "All product content is framed around K-12 teachers, students, principals, and superintendents inside public school districts (e.g. Jordan School District, Utah), plus higher ed; no mention of private-sector or consumer customers, consistent with SLED/education-only buyers.",
+  "generic_title_rule": "A generic title like Account Executive at SchoolAI almost certainly targets K-12 district or higher-ed buyers (teachers, principals, superintendents, IT/curriculum leaders), since the company's entire customer base shown on its pages is schools and districts, not private businesses.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Leaders",
+   "Higher Ed"
+  ],
+  "gov_markers": [
+   "district",
+   "K-12",
+   "superintendent",
+   "principal",
+   "school district",
+   "higher ed"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://schoolai.com/",
+    "quote": "Partnering with SchoolAI has allowed us to introduce a tool in the classroom that provides teachers with valuable insights into their students' progress in every class."
+   },
+   {
+    "url": "https://schoolai.com/solutions/personalize-learning",
+    "quote": "SchoolAI gives educators what they've never had before: a way to see how every student approaches learning and personalize instruction that actually fits, across every classroom in your district."
+   },
+   {
+    "url": "https://schoolai.com/solutions/teacher-impact",
+    "quote": "SchoolAI handles the repetitive work that eats into teachers' days so they can focus on the conversations, interventions, and connections that move students forward."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "sharestream": {
+  "does": "Sells a campus video platform (upload, transcoding, editing, storage, streaming, analytics) with deep LMS integrations (Canvas, Blackboard, Brightspace, Moodle, Sakai) for lecture capture and media management, marketed to universities and colleges and used at K-12-adjacent/professional development settings.",
+  "buyers_why": "The pages describe ShareStream as built for and deployed at educational institutions, with the flagship case study being the California State University system (a public university system). Some mention of 'enterprises' and professional development exists, but the core product and customer stories are overwhelmingly higher-ed/public university focused.",
+  "generic_title_rule": "A generic title like 'Account Executive' at ShareStream almost certainly targets higher-education and public university accounts (the CSU example), since the company's entire platform and case studies center on academic institutions rather than commercial enterprises.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "ShareStream Education"
+  ],
+  "gov_markers": [
+   "university",
+   "campus",
+   "higher education",
+   "CSU",
+   "academic institutions",
+   "college"
+  ],
+  "non_gov_markers": [
+   "enterprises",
+   "corporations",
+   "professional development"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.sharestream.com/",
+    "quote": "It is designed specifically to address the unique challenges educational institutions face in establishing an institution-wide video system that services a wide variety of user groups and departments across campuses."
+   },
+   {
+    "url": "https://www.sharestream.com/about-us/news-and-press/csu-selects-sharestream-video-learning-solution/",
+    "quote": "the California State University (CSU) system, the largest public university system in the U.S. with 23 campuses statewide , has selected the ShareStream Online Video Platform"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "sitetracker": {
+  "does": "Sitetracker sells a SaaS platform for deployment, project, and asset lifecycle management of infrastructure programs (sites, assets, crews, field work, finances) to telecom operators and contractors, utilities, energy companies, data center operators, and construction/engineering firms building large-scale infrastructure.",
+  "buyers_why": "The pages describe customers as telecom operators, MNOs, fiber broadband providers, tower companies, utilities, energy/EV/solar companies, data center operators, and construction/engineering firms. No state/local government, education, or public-sector buyer is mentioned anywhere in the on-site content, though the company description notes government contract vehicles (Carahsoft, SEWP V, NASPO) not reflected on these pages.",
+  "generic_title_rule": "A generic title like 'Account Executive' most plausibly maps to a commercial/industry-vertical seat (e.g., telecom, utilities, energy, data centers, construction) rather than a dedicated government seat, since the pages emphasize private infrastructure operators and contractors as buyers.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "telecom",
+   "wireless networks",
+   "fiber networks",
+   "utilities",
+   "energy transition",
+   "data centers",
+   "construction & engineering",
+   "real estate",
+   "tower companies"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.sitetracker.com/",
+    "quote": "The world's most innovative companies use Sitetracker to plan, build, operate, and maintain their critical infrastructure."
+   },
+   {
+    "url": "https://www.sitetracker.com/industries/telecommunications/",
+    "quote": "Sitetracker empowers the wireless network ecosystem to conquer the challenges of 5G deployment by streamlining network upgrades and densification projects"
+   },
+   {
+    "url": "https://www.sitetracker.com/industries/fiber-networks/",
+    "quote": "Sitetracker equips fiber operators with advanced tools for program planning, real-time project tracking, and resource management"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "softrax": {
+  "does": "Sells revenue recognition, billing, and revenue lifecycle management software (RMS and BluIQ) to businesses across industries like MSPs, SaaS, telecom, healthcare, and manufacturing; also offers a BluIQ Chargeback product for IT cost recovery and shared services billing in state and local government/public sector",
+  "buyers_why": "The vast majority of the site discusses revenue recognition, billing, and ASC 606 compliance for commercial industries (MSPs, SaaS, telecom, healthcare, manufacturing, media). Only one product line, BluIQ Chargeback, targets state and local government shared services and IT cost recovery, making public sector a secondary, specialized offering rather than the core business.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Softrax most likely refers to a commercial sales role selling RMS or BluIQ Billing to private industry clients (SaaS, MSP, telecom, etc.), unless explicitly paired with 'Chargeback,' 'Public Sector,' or 'State and Local' which would indicate the government-focused product line.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "BluIQ Chargeback for Public Sector / State and Local Shared Services"
+  ],
+  "gov_markers": [
+   "public sector",
+   "state and local",
+   "shared services",
+   "chargeback",
+   "cost recovery",
+   "OMB Circular 87"
+  ],
+  "non_gov_markers": [
+   "MSP",
+   "SaaS",
+   "telecom",
+   "healthcare",
+   "manufacturing",
+   "media and entertainment",
+   "professional services"
+  ],
+  "federal_markers": [
+   "M-26-10",
+   "federal IT reporting compliance"
+  ],
+  "sources": [
+   {
+    "url": "https://www.softrax.com/",
+    "quote": "Streamline IT Cost Recovery For Public Sector Shared Services"
+   },
+   {
+    "url": "https://www.softrax.com/",
+    "quote": "Our BluIQ Chargeback for the public sector automates and simplifies chargeback and cost recovery processes for centralized IT services, using metered, usage-based billing models that conform to OMB Circular 87 and GAAP compliance standards."
+   },
+   {
+    "url": "https://www.softrax.com/solutions/",
+    "quote": "Explore how Softrax Chargeback enables state and local shared services to control spending, reduce costs, and drive digital transformation."
+   },
+   {
+    "url": "https://www.softrax.com/solutions/cloud-managed-services-providers-msps/",
+    "quote": "Softrax Revenue Lifecycle Management (RLM) is built for the complex requirements of Managed Services Providers (MSPs) and Cloud Services Providers (CSPs) that want to capture every revenue opportunity."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "springshare": {
+  "does": "Sells cloud-based SaaS products (LibGuides, LibCal, LibAnswers, LibStaffer, and related tools) for content management, scheduling, reference, marketing and analytics to public, academic, school and other libraries and educational institutions worldwide.",
+  "buyers_why": "Customer testimonials and references are overwhelmingly public and academic libraries and universities (Queens University of Charlotte, Western Washington University, Georgia State University, State College of Florida), and the company describes itself as serving libraries and educational institutions broadly, which in the US are predominantly public/government-funded (public libraries, public universities, school libraries). No business/commercial customer segment is mentioned.",
+  "generic_title_rule": "A generic title like Account Executive at Springshare almost certainly sells to libraries and educational institutions (public libraries, school districts, academic/public universities), which are predominantly state, local and education government entities, not private businesses.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Libraries and educational institutions"
+  ],
+  "gov_markers": [
+   "public library",
+   "academic library",
+   "school library",
+   "university",
+   "library",
+   "education"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.springshare.com/",
+    "quote": "We help libraries thrive in a digital-first world."
+   },
+   {
+    "url": "https://www.springshare.com/company",
+    "quote": "We help libraries and educational institutions elevate their online presence to better serve and engage their users online."
+   },
+   {
+    "url": "https://www.springshare.com/",
+    "quote": "In the past, we had virtual reference services scattered through different systems."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "sprypoint": {
+  "does": "Cloud customer information system (CIS), billing, payments, customer portal and field service software for water, wastewater, electric and gas utilities, sold to municipal and public utilities and utility districts across the Americas.",
+  "buyers_why": "All named clients are cities, towns, municipal and public utilities (City of Waco, City of Hamilton, City of Fairmont, City of Greeley, Aurora Water, Dakota Electric Association, OWASA) and the product integrates with city ERPs and general ledgers. No private-sector or commercial customers are mentioned anywhere on the pages.",
+  "generic_title_rule": "A generic title like Account Executive at SpryPoint almost certainly sells SpryCIS/utility billing software to municipal water, sewer, electric or gas utilities and city governments, since the pages show no non-government customer base at all.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Utility billing that works alongside your city's ERP",
+   "Replacing a retiring CIS"
+  ],
+  "gov_markers": [
+   "city",
+   "utility",
+   "municipal",
+   "CIS",
+   "ERP for city",
+   "public utility",
+   "water, wastewater, electric, gas"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.sprypoint.com/",
+    "quote": "More than 100 water, wastewater, electric, gas and multi-service utilities across the Americas run meter to cash on SpryPoint."
+   },
+   {
+    "url": "https://www.sprypoint.com/solutions/cis-replacement/",
+    "quote": "City of Waco, Texas accounts moved off a green-screen legacy system."
+   },
+   {
+    "url": "https://www.sprypoint.com/solutions/erp-and-utility-billing/",
+    "quote": "Your ERP runs finance. Your CIS runs the utility."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "tempest": {
+  "does": "Provides websites, CRM software, and digital marketing solutions exclusively to Destination Marketing Organizations (DMOs) and Convention & Visitors Bureaus (CVBs), which are typically government or quasi-government tourism agencies for cities, counties, and states.",
+  "buyers_why": "All named clients (Little Rock CVB, Visit Detroit, Wisconsin Dells CVB, Discover Lancaster) are official destination marketing organizations/convention and visitors bureaus, which are typically municipal or quasi-governmental tourism bodies funded by local lodging taxes. The pages describe serving this single vertical exclusively, with no mention of private business clients outside this space.",
+  "generic_title_rule": "A generic title like Account Executive at Tempest would sell CRM, website, or digital marketing solutions to Destination Marketing Organizations/CVBs, which are government or quasi-government tourism entities tied to cities, counties, or states, not to private businesses.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Destination Marketing Organizations (DMOs)",
+   "Convention & Visitors Bureaus (CVBs)"
+  ],
+  "gov_markers": [
+   "Destination Marketing Organization",
+   "CVB",
+   "Convention & Visitors Bureau",
+   "destination organizations",
+   "tourism"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.tempest.im/",
+    "quote": "Tempest is the only provider offering integrated CRM, website, and marketing solutions built exclusively for Destination Marketing Organizations."
+   },
+   {
+    "url": "https://www.tempest.im/case-study/discover-lancaster-website/",
+    "quote": "Discover Lancaster partnered with Tempest to evolve its digital presence"
+   },
+   {
+    "url": "https://www.tempest.im/",
+    "quote": "The Little Rock Convention & Visitors Bureau is tasked with positioning and promoting Arkansas\u2019 inviting capital city as a premier choice for leisure travelers, meetings, events, and sporting events."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "the-library-corporation": {
+  "does": "Sells integrated library system software, cataloging, patron discovery, RFID/self-check hardware, and cloud hosting services to public, school, and academic libraries and library systems.",
+  "buyers_why": "Pages describe customers as public libraries, school districts, and academic libraries, naming Los Angeles Public Library, Dallas Independent School District, and the Hawaii State Department of Education; products explicitly target the 'non-profit public sector' and over 4,000 libraries worldwide, with no commercial customer segment mentioned.",
+  "generic_title_rule": "A generic title like Account Executive at TLC almost certainly sells library management software and services to public libraries, school districts, and public academic institutions rather than private businesses.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Library Solution for public, school, and academic libraries"
+  ],
+  "gov_markers": [
+   "public library",
+   "school district",
+   "academic library",
+   "state department of education",
+   "library system"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://tlcdelivers.com/",
+    "quote": "Libraries that rely on TLC for enhanced staff and patron services include Los Angeles Public Library in California, Dallas Independent School District in Texas, and the Hawaii State Department of Education."
+   },
+   {
+    "url": "https://tlcdelivers.com/who-we-are/",
+    "quote": "high-performance enterprise technologies to the non-profit public sector"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "top-hat": {
+  "does": "Sells an active-learning courseware platform (in-class polling/quizzes, attendance, interactive digital textbooks, AI study assistant, student analytics) to instructors and colleges/universities in North America.",
+  "buyers_why": "The pages describe Top Hat as a higher-education courseware platform used by 'North American institutions,' educators and students at 'colleges and universities.' This includes public universities (a SLED segment), but the pages make no distinction between public and private institutions, and do not mention state/local government, K-12, or other non-education SLED buyers at all.",
+  "generic_title_rule": "A generic title like 'Account Executive' almost certainly sells to higher-education institutions broadly (both public and private colleges/universities), not specifically to state/local government agencies; no SLED-specific segmentation is evident.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "higher education",
+   "colleges and universities",
+   "institutions",
+   "educators",
+   "students"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://tophat.com/company/top-hat-story/",
+    "quote": "North American institutions use Top Hat"
+   },
+   {
+    "url": "https://tophat.com/company/top-hat-story/",
+    "quote": "constantly finding new ways to drive engagement for millions of students across an ever-expanding range of subjects at the leading colleges and universities in North America"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "transtrack-solutions-group": {
+  "does": "Sells transit data warehousing, performance dashboards, BI analytics, and automated National Transit Database (NTD) reporting software (TransTrack Manager, ViewPoint BI) to public transit agencies, plus related consulting on transit financial planning and process improvement.",
+  "buyers_why": "The pages are built entirely around public transit agencies as customers: 'Smarter Software for Public Transit Agencies,' NTD reporting tied to federal funding compliance, and explicit focus on transit agency operations, KPIs, and APC certification. No mention of private-sector or consumer customers.",
+  "generic_title_rule": "A generic title like 'Account Executive' here would mean selling TransTrack's transit data/reporting software to public transit agencies (cities, counties, states, transit authorities) - effectively a state-and-local government sales role, not a commercial one.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Transit agencies",
+   "Public Transit Agencies"
+  ],
+  "gov_markers": [
+   "transit agency",
+   "transit agencies",
+   "National Transit Database",
+   "NTD reporting",
+   "public transit",
+   "paratransit"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "National Transit Database (NTD)",
+   "federal funding"
+  ],
+  "sources": [
+   {
+    "url": "https://www.transtracksystems.net/",
+    "quote": "Smarter Software for Public Transit Agencies"
+   },
+   {
+    "url": "https://www.transtracksystems.net/",
+    "quote": "TransTrack helps agencies improve efficiency, strengthen accountability, and ensure accurate reporting for federal funding."
+   },
+   {
+    "url": "https://www.transtracksystems.net/who-we-are",
+    "quote": "The sole purpose of establishing TransTrack Systems was to help transit agencies maximize their business Intelligence and streamline processes associated with collecting, reporting, and analyzing real-time operations and performance data."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "verato": {
+  "does": "Verato sells cloud master data management and identity resolution software (Verato MDM Cloud) that matches patient, provider, member, and constituent records across systems, mainly to health systems, payers, health information exchanges, health tech, life sciences, labs, ACOs, DSOs, pharmacy, and vision networks, with one listed industry page for state and local government agencies (Medicaid, housing, SNAP).",
+  "buyers_why": "The pages list eleven industry pages, ten of which are healthcare/commercial (health systems, payers, HIEs, health tech, labs, life sciences, ACOs, DSOs, pharmacy, vision networks) with detailed case studies from a New York and Texas health system. Only one industry page is 'State and local government', described briefly as resolving constituent identity across Medicaid, housing, and SNAP agencies, with no case studies or metrics given for that segment.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Verato almost certainly refers to a healthcare-sector sales role (health systems, payers, life sciences, etc.) unless explicitly paired with 'state and local government' or 'public sector' in the title or ad copy.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "State and local government"
+  ],
+  "gov_markers": [
+   "state and local government",
+   "constituent",
+   "Medicaid",
+   "housing",
+   "SNAP",
+   "agencies",
+   "public sector"
+  ],
+  "non_gov_markers": [
+   "health systems",
+   "payers",
+   "health information exchanges",
+   "health tech",
+   "life sciences",
+   "labs and diagnostics",
+   "Accountable Care Organizations",
+   "Dental Service Organizations",
+   "pharmacy",
+   "vision networks"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://verato.com/industries/",
+    "quote": "The same constituent enrolled in Medicaid, housing, and SNAP exists as separate records across agencies that were never built to share them."
+   },
+   {
+    "url": "https://verato.com/industries/",
+    "quote": "Built for healthcare. Proven at scale. Trusted by 100+ healthcare organizations and rated 4.9/5.0 \u2605 on Gartner\u00ae Peer Insights\u2122."
+   },
+   {
+    "url": "https://verato.com/industries/health-systems/",
+    "quote": "A health system in New York cut its duplicate patient queue 87% after deploying Verato alongside its existing EMPI."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "volgistics": {
+  "does": "Cloud-based volunteer management software for scheduling, tracking, and recruiting volunteers, sold by subscription to a wide range of organizations that use volunteers",
+  "buyers_why": "The page lists example users spanning hospitals, animal shelters, aquariums/zoos/museums, cultural organizations, libraries, hospice, food banks, and parks and recreation/education. Parks and recreation, libraries, and education suggest public agency use, but health care facilities, animal shelters, museums, and food banks are often private nonprofits, so the customer base is a mix rather than overwhelmingly government.",
+  "generic_title_rule": "A generic title like Account Executive at Volgistics is not tied to any buyer segment in these pages; the site does not organize sales roles by government versus commercial accounts.",
+  "buyers": "mixed",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [
+   "Parks and Recreation",
+   "Education",
+   "Libraries"
+  ],
+  "non_gov_markers": [
+   "Health Care Facilities",
+   "Animal Shelters",
+   "Aquarium, Zoo, and Museum",
+   "Hospice",
+   "Food Banks",
+   "Community Outreach",
+   "Cultural"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.volgistics.com/",
+    "quote": "Health Care Facilities Animal Shelters Aquarium, Zoo, and Museum Community Outreach Cultural Parks and Recreation Education Libraries Hospice Food Banks"
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
+ },
+ "zactax": {
+  "does": "Sells sales and property tax revenue analytics, fractional CFO support, strategic city management consulting, and planning/development fiscal services to local governments, primarily cities, with a Texas focus.",
+  "buyers_why": "The site repeatedly addresses city governments directly, referencing 'the toughest problems cities face,' 'local governments,' city management, city finance departments, and city councils. No business or consumer customers are mentioned anywhere.",
+  "generic_title_rule": "A generic title like Account Executive at ZacTax would mean selling revenue analytics and consulting services to city and local government finance/management offices, not to private businesses.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Revenue Analytics and Strategic Consulting for Local Governments"
+  ],
+  "gov_markers": [
+   "cities",
+   "local governments",
+   "city management",
+   "city finance department",
+   "council",
+   "city hall"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://zactax.com/",
+    "quote": "we take on the toughest problems cities face Revenue Analytics and Strategic Consulting for Local Governments"
+   },
+   {
+    "url": "https://zactax.com/about-us/our-why",
+    "quote": "We\u2019re former city managers, finance directors, and planners."
+   }
+  ],
+  "read_on": "2026-12-31",
+  "by": "agent:role-review-ci-2026-12-31"
  }
 }

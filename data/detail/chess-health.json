@@ -6,6 +6,7 @@
    "date_source": "time",
    "first_seen": "2026-12-21",
    "headline": "Digital Tools Help Put Rural Health Transformation Funding to Work",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chess.health/press-releases/digital-tools-help-put-rural-health-transformation-funding-to-work/"
@@ -15,6 +16,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "CHESS Health\u2019s Rewards Engine Named a Winner in Inaugural Behavioral Health Business Product of the Year Awards",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chess.health/press-releases/rewards-engine-wins-product-of-the-year/"
@@ -35,6 +37,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-31",
    "headline": "CHESS Health Partners with Ria Health to Bring 24/7 Peer-Backed Digital Recovery Support to Virtual Care",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chess.health/press-releases/chess-health-partners-with-ria-health-for-round-the-clock-support-for-aud-patients/"
@@ -65,6 +68,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-06",
    "headline": "CHESS Health Convenes National Discussion on Rural Recovery Access, in Partnership with NACCHO",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chess.health/press-releases/chess-health-convenes-national-discussion-on-rural-recovery-access/"
@@ -102,6 +106,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "West Virginia and Choctaw Nation to Showcase Recovery Models Built with CHESS Health Technology at NACCHO360",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chess.health/press-releases/chess-health-digital-recovery-support-tools-showcased-at-naccho360/"

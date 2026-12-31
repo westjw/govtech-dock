@@ -25437,6 +25437,22 @@
    "read_by": "page-reader"
   },
   {
+   "id": "copa-data::Sales Manager \u2013 Energy \u2013 Spain (f/m/d)::dbda6332",
+   "opening_id": "copa-data::Sales Manager \u2013 Energy \u2013 Spain (f/m/d)",
+   "company": "COPA-DATA",
+   "company_id": "copa-data",
+   "title": "Sales Manager \u2013 Energy \u2013 Spain (f/m/d)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Barcelona",
+   "url": "https://jobs.copadata.com/Sales-Manager-Energy-Spain-fmd-eng-j58.html",
+   "first_seen": "2026-12-24",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "copa-data::Senior Software Developer C++ (m/w/d)::e874d438",
    "opening_id": "copa-data::Senior Software Developer C++ (m/w/d)",
    "company": "COPA-DATA",
@@ -32992,22 +33008,6 @@
    "url": "https://dataminr.wd12.myworkdayjobs.com/en-US/Dataminr/job/Australia---Remote/VP--APAC-Defence_JR2078",
    "first_seen": "2026-08-23",
    "source": "ats"
-  },
-  {
-   "id": "deighton-associates::Implementation Analyst::0dd21414",
-   "opening_id": "deighton-associates::Implementation Analyst",
-   "company": "Deighton Associates",
-   "company_id": "deighton-associates",
-   "title": "Implementation Analyst",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Whitby, ON",
-   "url": "https://recruiting.ultipro.ca/DEI5000DEIA/JobBoard/1572be98-5dd3-4aaa-9ffb-c8c8e0af1928/OpportunityDetail?opportunityId=06618500-e68f-441a-a835-ee889ed9a88a",
-   "first_seen": "2026-12-24",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "deleteme::Customer Support Specialist::b76964a5",
@@ -44938,6 +44938,21 @@
    "location": "Glostrup, Capital, Denmark",
    "url": "https://job-boards.greenhouse.io/everway/jobs/4727050006",
    "first_seen": "2026-12-05",
+   "source": "ats"
+  },
+  {
+   "id": "evisions::Account Executive::104d7a02",
+   "opening_id": "evisions::Account Executive",
+   "company": "Evisions",
+   "company_id": "evisions",
+   "title": "Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Houston, Texas, United States",
+   "url": "https://evisions.bamboohr.com/careers/79",
+   "first_seen": "2026-10-13",
    "source": "ats"
   },
   {
@@ -57164,22 +57179,6 @@
    "source": "ats"
   },
   {
-   "id": "gl-solutions::Quality Assurance Specialist::bf8ae208",
-   "opening_id": "gl-solutions::Quality Assurance Specialist",
-   "company": "GL Solutions",
-   "company_id": "gl-solutions",
-   "title": "Quality Assurance Specialist",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://glsolutions.com/jobs/quality-assurance-specialist/",
-   "first_seen": "2026-08-23",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "glacier::Director of Computer Vision::85106763",
    "opening_id": "glacier::Director of Computer Vision",
    "company": "Glacier",
@@ -57952,38 +57951,6 @@
    "url": "https://jobs.lever.co/gridware/a6e40015-556a-4379-958e-5855dee85a55",
    "first_seen": "2026-11-06",
    "source": "ats"
-  },
-  {
-   "id": "haas-alert::Product Manager::9e4ee5e7",
-   "opening_id": "haas-alert::Product Manager",
-   "company": "HAAS Alert",
-   "company_id": "haas-alert",
-   "title": "Product Manager",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://haasalert.com/roles/product-manager",
-   "first_seen": "2026-12-25",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "haas-alert::Technical Delivery & Solutions Lead::6442ae60",
-   "opening_id": "haas-alert::Technical Delivery & Solutions Lead",
-   "company": "HAAS Alert",
-   "company_id": "haas-alert",
-   "title": "Technical Delivery & Solutions Lead",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://haasalert.com/roles/technical-delivery-solutions-lead",
-   "first_seen": "2026-12-25",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "hackerone::Business Operations Director::78e5b02f",
@@ -59529,22 +59496,6 @@
    "url": "https://jobs.heja.io/jobs/8811112-marketing-growth-operator",
    "first_seen": "2026-12-15",
    "source": "ats"
-  },
-  {
-   "id": "helios-ed::Support Engineer::91ad41a7",
-   "opening_id": "helios-ed::Support Engineer",
-   "company": "Helios Ed",
-   "company_id": "helios-ed",
-   "title": "Support Engineer",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://heliosed.com/careers",
-   "first_seen": "2026-12-26",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "hello-heart::Associate Director, Client Success::fe41ffa2",
@@ -70173,22 +70124,6 @@
    "source": "ats"
   },
   {
-   "id": "infax-inc::Software and Implementation Engineer::d17b67bd",
-   "opening_id": "infax-inc::Software and Implementation Engineer",
-   "company": "Infax, Inc.",
-   "company_id": "infax-inc",
-   "title": "Software and Implementation Engineer",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Alpharetta, GA",
-   "url": "https://www.linkedin.com/jobs/view/4048253739/?eBP=NON_CHARGEABLE_CHANNEL&refId=vkUIay2jXvFUh3Y4tg6o9Q%3D%3D&trackingId=oCCNqbZxoebs3LQSUsDAvQ%3D%3D&trk=flagship3_search_srp_jobs",
-   "first_seen": "2026-12-12",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "infobase::Manager, Growth & Partnerships - Vault Law::e6c4bd85",
    "opening_id": "infobase::Manager, Growth & Partnerships - Vault Law",
    "company": "Infobase",
@@ -70232,22 +70167,6 @@
    "url": "https://jobs.lever.co/infobase/f546e0c4-8b2b-49de-977a-73fb5de55a2d",
    "first_seen": "2026-11-20",
    "source": "ats"
-  },
-  {
-   "id": "infoready::Full Stack Software Engineer::6b455d2c",
-   "opening_id": "infoready::Full Stack Software Engineer",
-   "company": "InfoReady",
-   "company_id": "infoready",
-   "title": "Full Stack Software Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://inforeadycorp.com/hubfs/Full%20Stack%20Software%20Engineer-1.pdf?hsLang=en",
-   "first_seen": "2026-12-12",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "initlive::Account Executive::ce18b186",
@@ -74151,6 +74070,22 @@
    "read_by": "page-reader"
   },
   {
+   "id": "ivu-traffic-technologies::Sales Manager/Key Account Manager (m/v/x)::80aa3a96",
+   "opening_id": "ivu-traffic-technologies::Sales Manager/Key Account Manager (m/v/x)",
+   "company": "IVU Traffic Technologies",
+   "company_id": "ivu-traffic-technologies",
+   "title": "Sales Manager/Key Account Manager (m/v/x)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "",
+   "url": "https://www.ivu.com/en/jobs/open-positions/sales-managerkey-account-manager-mvx",
+   "first_seen": "2026-12-26",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "iworq-systems::Client Development Representative-iWorQ::d33146e6",
    "opening_id": "iworq-systems::Client Development Representative-iWorQ",
    "company": "iWorQ Systems",
@@ -74569,22 +74504,6 @@
    "url": "https://jobs.lever.co/jupiterintel/a5004b2b-3724-417d-bdca-eaba0d760e93",
    "first_seen": "2026-11-19",
    "source": "ats"
-  },
-  {
-   "id": "justice-av-solutions::Senior Hardware Engineer::78db3bf0",
-   "opening_id": "justice-av-solutions::Senior Hardware Engineer",
-   "company": "Justice AV Solutions (JAVS)",
-   "company_id": "justice-av-solutions",
-   "title": "Senior Hardware Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.indeed.com/viewjob?jk=46a7e333621287c4&from=shareddesktop_copy",
-   "first_seen": "2026-12-12",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "juvare::Product Owner::0004d116",
@@ -79108,22 +79027,6 @@
    "url": "https://lumu.io/career/support-lead/",
    "first_seen": "2026-11-14",
    "source": "ats"
-  },
-  {
-   "id": "lyssn::Qualitative Coder or Annotator::037b3c6d",
-   "opening_id": "lyssn::Qualitative Coder or Annotator",
-   "company": "Lyssn",
-   "company_id": "lyssn",
-   "title": "Qualitative Coder or Annotator",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.lyssn.io/about-us/careers/qualitative-coder-or-annotator/",
-   "first_seen": "2026-12-12",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "lytx::Client Onboarding Manager II::0cba8679",
@@ -95106,22 +95009,6 @@
    "source": "ats"
   },
   {
-   "id": "munetrix::Data Engineer::4d8598a5",
-   "opening_id": "munetrix::Data Engineer",
-   "company": "Munetrix",
-   "company_id": "munetrix",
-   "title": "Data Engineer",
-   "family": "data",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://solutions.munetrix.com/data-engineer",
-   "first_seen": "2026-12-29",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "myriota::Embedded Software Manager | Adelaide | Full-time::ad10de29",
    "opening_id": "myriota::Embedded Software Manager | Adelaide | Full-time",
    "company": "Myriota",
@@ -98108,21 +97995,6 @@
    "location": "Remote",
    "url": "https://nexgenam.zohorecruit.com/jobs/Careers/785571000002444040",
    "first_seen": "2026-12-09",
-   "source": "ats"
-  },
-  {
-   "id": "niche-technology::Software Developer (mobile and web focused)::541a1202",
-   "opening_id": "niche-technology::Software Developer (mobile and web focused)",
-   "company": "Niche Technology",
-   "company_id": "niche-technology",
-   "title": "Software Developer (mobile and web focused)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://nichetechnology.bamboohr.com/careers/39",
-   "first_seen": "2026-12-30",
    "source": "ats"
   },
   {
@@ -104321,22 +104193,6 @@
    "source": "ats"
   },
   {
-   "id": "opencivic::Founding Engineer::9d4d469c",
-   "opening_id": "opencivic::Founding Engineer",
-   "company": "OpenCivic",
-   "company_id": "opencivic",
-   "title": "Founding Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Remote (US)",
-   "url": "https://www.opencivic.io/careers",
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "optibus::Director of Engineering Germany Senior Full-time::216833cb",
    "opening_id": "optibus::Director of Engineering Germany Senior Full-time",
    "company": "Optibus",
@@ -109460,22 +109316,6 @@
    "read_by": "page-reader"
   },
   {
-   "id": "paradox-engineering::Cyber Security Engineer (PE_CSE_2026.09)::32014415",
-   "opening_id": "paradox-engineering::Cyber Security Engineer (PE_CSE_2026.09)",
-   "company": "Paradox Engineering",
-   "company_id": "paradox-engineering",
-   "title": "Cyber Security Engineer (PE_CSE_2026.09)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.pdxeng.ch/cyber-security-engineer/",
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "parkhub::Lead Software Engineer::89eb708a",
    "opening_id": "parkhub::Lead Software Engineer",
    "company": "JustPark",
@@ -109746,22 +109586,6 @@
    "url": "https://job-boards.greenhouse.io/paynearmeinc/jobs/4403977009",
    "first_seen": "2026-12-01",
    "source": "ats"
-  },
-  {
-   "id": "peachjar::District Success Manager::4d20d884",
-   "opening_id": "peachjar::District Success Manager",
-   "company": "Peachjar",
-   "company_id": "peachjar",
-   "title": "District Success Manager",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://payroll.justworks.com/jobs/6be2320d-b890-47df-a95f-789beade890b-job",
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "pear-suite::Customer Success Manager::0005eccc",
@@ -120776,22 +120600,6 @@
    "source": "ats"
   },
   {
-   "id": "recycle-coach::Executive Assistant & Events Coordinator::a2a627bd",
-   "opening_id": "recycle-coach::Executive Assistant & Events Coordinator",
-   "company": "Recycle Coach",
-   "company_id": "recycle-coach",
-   "title": "Executive Assistant & Events Coordinator",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "Remote | New Jersey or Illinois based candidates strongly preferred",
-   "url": "https://www.recyclecoach.com/job-posting/executive-assistant-events-coordinator",
-   "first_seen": "2026-09-03",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "recycle-track-systems::Strategic Partnership Manager (Key Account Manager)::14018eb7",
    "opening_id": "recycle-track-systems::Strategic Partnership Manager (Key Account Manager)",
    "company": "Recycle Track Systems (RTS)",
@@ -122742,21 +122550,6 @@
    "source": "ats"
   },
   {
-   "id": "rollkall::Customer Service Specialist::622b1304",
-   "opening_id": "rollkall::Customer Service Specialist",
-   "company": "RollKall",
-   "company_id": "rollkall",
-   "title": "Customer Service Specialist",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://ats.rippling.com/rollkall-technologies-llc/jobs",
-   "first_seen": "2026-12-17",
-   "source": "ats"
-  },
-  {
    "id": "rosco-vision::Electrical Engineer::7dab005a",
    "opening_id": "rosco-vision::Electrical Engineer",
    "company": "Rosco Vision",
@@ -122816,6 +122609,22 @@
    "is_us": true,
    "location": "Jamaica, New York \u2022 Full Time",
    "url": "https://roscovision.com/careers/587674131",
+   "first_seen": "2026-12-31",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "rosco-vision::Manager, Regional Sales - South Central::2d068a86",
+   "opening_id": "rosco-vision::Manager, Regional Sales - South Central",
+   "company": "Rosco Vision",
+   "company_id": "rosco-vision",
+   "title": "Manager, Regional Sales - South Central",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Jamaica, New York \u2022 Full Time",
+   "url": "https://roscovision.com/careers/654784330",
    "first_seen": "2026-12-31",
    "source": "ats",
    "read_by": "page-reader"
@@ -126289,21 +126098,6 @@
    "source": "ats"
   },
   {
-   "id": "schoolai::Principal Product Designer::7e9d37a3",
-   "opening_id": "schoolai::Principal Product Designer",
-   "company": "SchoolAI",
-   "company_id": "schoolai",
-   "title": "Principal Product Designer",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://ats.rippling.com/schoolai/jobs",
-   "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
    "id": "screencomply::Enterprise Account Executive::07d73c79",
    "opening_id": "screencomply::Enterprise Account Executive",
    "company": "ScreenComply",
@@ -127407,70 +127201,6 @@
    "url": "https://sharecare.wd1.myworkdayjobs.com/en-US/Sharecare_Careers/job/Remote/Director--Provider-Sales---Remote_R-102164",
    "first_seen": "2026-11-24",
    "source": "ats"
-  },
-  {
-   "id": "sharestream::Senior Software Engineer (Front-End Focused)::9200edb9",
-   "opening_id": "sharestream::Senior Software Engineer (Front-End Focused)",
-   "company": "ShareStream",
-   "company_id": "sharestream",
-   "title": "Senior Software Engineer (Front-End Focused)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.sharestream.com/senior-software-engineer-front-end-focused/",
-   "first_seen": "2026-12-29",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "sharestream::Senior Software Engineer (Full Stack)::0ce58b40",
-   "opening_id": "sharestream::Senior Software Engineer (Full Stack)",
-   "company": "ShareStream",
-   "company_id": "sharestream",
-   "title": "Senior Software Engineer (Full Stack)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "Remote",
-   "url": "https://www.sharestream.com/senior-software-engineer-full-stack/",
-   "first_seen": "2026-12-29",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "sharestream::Senior Software Engineer (Sustaining)::c82e3a9a",
-   "opening_id": "sharestream::Senior Software Engineer (Sustaining)",
-   "company": "ShareStream",
-   "company_id": "sharestream",
-   "title": "Senior Software Engineer (Sustaining)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.sharestream.com/senior-software-engineer-sustaining/",
-   "first_seen": "2026-12-29",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "sharestream::Site Reliability Engineer::d04ad7cc",
-   "opening_id": "sharestream::Site Reliability Engineer",
-   "company": "ShareStream",
-   "company_id": "sharestream",
-   "title": "Site Reliability Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.sharestream.com/about-us/careers/site-reliability-engineer/",
-   "first_seen": "2026-12-29",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "shark-robotics::TECHNICIEN SAV (F/H)::11bf531a",
@@ -129744,6 +129474,22 @@
    "read_by": "page-reader"
   },
   {
+   "id": "sitetracker::Account Manager::472a3b92",
+   "opening_id": "sitetracker::Account Manager",
+   "company": "Sitetracker",
+   "company_id": "sitetracker",
+   "title": "Account Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Austin, TX",
+   "url": "https://jobs.lever.co/sitetracker/7c520ca7-4969-40cd-8a0a-dfb4cadb25b5/apply",
+   "first_seen": "2026-12-31",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "sitetracker::Enablement & GTM Program Manager::756c076f",
    "opening_id": "sitetracker::Enablement & GTM Program Manager",
    "company": "Sitetracker",
@@ -129771,6 +129517,38 @@
    "is_us": false,
    "location": "Bangalore",
    "url": "https://jobs.lever.co/sitetracker/48f75a59-4540-46e4-be57-8a2bee94dfc2/apply",
+   "first_seen": "2026-12-31",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "sitetracker::Industry Account Executive, Retail and Real Estate::cd50a34a",
+   "opening_id": "sitetracker::Industry Account Executive, Retail and Real Estate",
+   "company": "Sitetracker",
+   "company_id": "sitetracker",
+   "title": "Industry Account Executive, Retail and Real Estate",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "United States",
+   "url": "https://jobs.lever.co/sitetracker/9290080b-f4d7-42d9-bcc1-ab1b622154f1/apply",
+   "first_seen": "2026-12-31",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "sitetracker::Industry Account Executive, Utilities::301e9cde",
+   "opening_id": "sitetracker::Industry Account Executive, Utilities",
+   "company": "Sitetracker",
+   "company_id": "sitetracker",
+   "title": "Industry Account Executive, Utilities",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "United States",
+   "url": "https://jobs.lever.co/sitetracker/a719c275-a06f-4f33-8522-28671ad7d553/apply",
    "first_seen": "2026-12-31",
    "source": "ats",
    "read_by": "page-reader"
@@ -129867,6 +129645,22 @@
    "is_us": true,
    "location": "Austin, TX",
    "url": "https://jobs.lever.co/sitetracker/c394b179-8344-4d49-8338-6b5f4d51a3ae/apply",
+   "first_seen": "2026-12-31",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "sitetracker::Strategic Account Executive (French Speaker)::1a2d19e6",
+   "opening_id": "sitetracker::Strategic Account Executive (French Speaker)",
+   "company": "Sitetracker",
+   "company_id": "sitetracker",
+   "title": "Strategic Account Executive (French Speaker)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "London",
+   "url": "https://jobs.lever.co/sitetracker/8564dc28-561d-483c-ac72-185cef614fd1/apply",
    "first_seen": "2026-12-31",
    "source": "ats",
    "read_by": "page-reader"
@@ -137228,67 +137022,6 @@
    "source": "ats"
   },
   {
-   "id": "springshare::Senior Full Stack Software Engineer::3e5700d1",
-   "opening_id": "springshare::Senior Full Stack Software Engineer",
-   "company": "Springshare",
-   "company_id": "springshare",
-   "title": "Senior Full Stack Software Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.springshare.com/company/careers",
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "sprypoint::Demand Generation Specialist::f964ae29",
-   "opening_id": "sprypoint::Demand Generation Specialist",
-   "company": "SpryPoint",
-   "company_id": "sprypoint",
-   "title": "Demand Generation Specialist",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "USA",
-   "url": "https://jobs.lever.co/sprypointservices/cfafc000-5a1e-4d38-b2e4-9e70dd832b30",
-   "first_seen": "2026-12-24",
-   "source": "ats"
-  },
-  {
-   "id": "sprypoint::Sales Development Representative::81ec7180",
-   "opening_id": "sprypoint::Sales Development Representative",
-   "company": "SpryPoint",
-   "company_id": "sprypoint",
-   "title": "Sales Development Representative",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "Atlanta, GA",
-   "url": "https://jobs.lever.co/sprypointservices/b29a90f2-437a-4c53-a40e-d42abd552daf",
-   "first_seen": "2026-12-24",
-   "source": "ats"
-  },
-  {
-   "id": "sprypoint::Software Development Engineer in Test (SDET)::899ac24b",
-   "opening_id": "sprypoint::Software Development Engineer in Test (SDET)",
-   "company": "SpryPoint",
-   "company_id": "sprypoint",
-   "title": "Software Development Engineer in Test (SDET)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Remote - Canada",
-   "url": "https://jobs.lever.co/sprypointservices/f92661bd-c6ce-4ec5-8f10-3716fcda7914",
-   "first_seen": "2026-11-20",
-   "source": "ats"
-  },
-  {
    "id": "ss8-networks::Manager, Cloud Engineering & Operations::7a2524fe",
    "opening_id": "ss8-networks::Manager, Cloud Engineering & Operations",
    "company": "SS8 Networks",
@@ -142386,22 +142119,6 @@
    "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=02cc7f99-d206-41fe-85a1-00118d3c789b&ccId=19000101_000001&jobId=9201314532052_3&lang=en_US",
    "first_seen": "2026-11-29",
    "source": "ats"
-  },
-  {
-   "id": "tempest::Client Success Specialist, Sports Tourism Index::0995497a",
-   "opening_id": "tempest::Client Success Specialist, Sports Tourism Index",
-   "company": "Tempest",
-   "company_id": "tempest",
-   "title": "Client Success Specialist, Sports Tourism Index",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.tempest.im/careers/client-success-specialist-sports-tourism-index/",
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "terrago-technologies::Senior Software Developer::2d1a7c61",
@@ -147566,38 +147283,6 @@
    "source": "ats"
   },
   {
-   "id": "the-library-corporation::Marketing Specialist::775afabd",
-   "opening_id": "the-library-corporation::Marketing Specialist",
-   "company": "The Library Corporation",
-   "company_id": "the-library-corporation",
-   "title": "Marketing Specialist",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Remote",
-   "url": "https://tlcdelivers.com/job/marketing-specialist/",
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "the-library-corporation::Support Technician::c06f2fb1",
-   "opening_id": "the-library-corporation::Support Technician",
-   "company": "The Library Corporation",
-   "company_id": "the-library-corporation",
-   "title": "Support Technician",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Remote",
-   "url": "https://tlcdelivers.com/job/support-technician/",
-   "first_seen": "2026-12-29",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "the-weather-company::Affiliate Marketing Manager::3eeaa8a5",
    "opening_id": "the-weather-company::Affiliate Marketing Manager",
    "company": "The Weather Company",
@@ -149506,36 +149191,6 @@
    "location": "",
    "url": "https://transparentlanguage.applytojob.com/apply/RXtU3zytJW/Freelance-Foreign-Language-Content-Contributor",
    "first_seen": "2026-09-02",
-   "source": "ats"
-  },
-  {
-   "id": "transtrack-solutions-group::General Accountant, TransTrack::3863e267",
-   "opening_id": "transtrack-solutions-group::General Accountant, TransTrack",
-   "company": "TransTrack Solutions Group",
-   "company_id": "transtrack-solutions-group",
-   "title": "General Accountant, TransTrack",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Remote, Canada",
-   "url": "https://modaxo.wd3.myworkdayjobs.com/en-US/TransTrack/job/Remote-Canada/General-Accountant--TransTrack_R60939",
-   "first_seen": "2026-12-15",
-   "source": "ats"
-  },
-  {
-   "id": "transtrack-solutions-group::Senior Manager, Professional Services - TransTrack::38eb45ca",
-   "opening_id": "transtrack-solutions-group::Senior Manager, Professional Services - TransTrack",
-   "company": "TransTrack Solutions Group",
-   "company_id": "transtrack-solutions-group",
-   "title": "Senior Manager, Professional Services - TransTrack",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "2 Locations",
-   "url": "https://modaxo.wd3.myworkdayjobs.com/en-US/TransTrack/job/Remote-United-States/Senior-Manager--Professional-Services---TransTrack_R60758",
-   "first_seen": "2026-12-11",
    "source": "ats"
   },
   {
@@ -168779,22 +168434,6 @@
    "source": "ats"
   },
   {
-   "id": "zactax::Senior Software Engineer::ece21f7f",
-   "opening_id": "zactax::Senior Software Engineer",
-   "company": "ZacTax",
-   "company_id": "zactax",
-   "title": "Senior Software Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://zactax.com/careers/senior-software-engineer",
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "zagaran-software::Founding Business Development Representative (BDR)::c0fe9038",
    "opening_id": "zagaran-software::Founding Business Development Representative (BDR)",
    "company": "Zagaran Software",
@@ -173587,6 +173226,14 @@
    "first_seen": "2026-08-19"
   },
   {
+   "id": "deighton-associates::Implementation Analyst::0dd21414",
+   "opening_id": "deighton-associates::Implementation Analyst",
+   "company_id": "deighton-associates",
+   "title": "Implementation Analyst",
+   "url": "https://recruiting.ultipro.ca/DEI5000DEIA/JobBoard/1572be98-5dd3-4aaa-9ffb-c8c8e0af1928/OpportunityDetail?opportunityId=06618500-e68f-441a-a835-ee889ed9a88a",
+   "first_seen": "2026-12-24"
+  },
+  {
    "id": "frontline-education::Director, Solutions Architecture::98449884",
    "opening_id": "frontline-education::Director, Solutions Architecture",
    "company_id": "frontline-education",
@@ -173656,6 +173303,246 @@
    "company_id": "gatekeeper-systems",
    "title": "Technical Project Manager",
    "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2026/04/Technical-Project-Manager.pdf",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "gl-solutions::Quality Assurance Specialist::bf8ae208",
+   "opening_id": "gl-solutions::Quality Assurance Specialist",
+   "company_id": "gl-solutions",
+   "title": "Quality Assurance Specialist",
+   "url": "https://glsolutions.com/jobs/quality-assurance-specialist/",
+   "first_seen": "2026-08-23"
+  },
+  {
+   "id": "haas-alert::Product Manager::9e4ee5e7",
+   "opening_id": "haas-alert::Product Manager",
+   "company_id": "haas-alert",
+   "title": "Product Manager",
+   "url": "https://haasalert.com/roles/product-manager",
+   "first_seen": "2026-12-25"
+  },
+  {
+   "id": "haas-alert::Technical Delivery & Solutions Lead::6442ae60",
+   "opening_id": "haas-alert::Technical Delivery & Solutions Lead",
+   "company_id": "haas-alert",
+   "title": "Technical Delivery & Solutions Lead",
+   "url": "https://haasalert.com/roles/technical-delivery-solutions-lead",
+   "first_seen": "2026-12-25"
+  },
+  {
+   "id": "helios-ed::Support Engineer::91ad41a7",
+   "opening_id": "helios-ed::Support Engineer",
+   "company_id": "helios-ed",
+   "title": "Support Engineer",
+   "url": "https://heliosed.com/careers",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "id": "infax-inc::Software and Implementation Engineer::d17b67bd",
+   "opening_id": "infax-inc::Software and Implementation Engineer",
+   "company_id": "infax-inc",
+   "title": "Software and Implementation Engineer",
+   "url": "https://www.linkedin.com/jobs/view/4048253739/?eBP=NON_CHARGEABLE_CHANNEL&refId=vkUIay2jXvFUh3Y4tg6o9Q%3D%3D&trackingId=oCCNqbZxoebs3LQSUsDAvQ%3D%3D&trk=flagship3_search_srp_jobs",
+   "first_seen": "2026-12-12"
+  },
+  {
+   "id": "infoready::Full Stack Software Engineer::6b455d2c",
+   "opening_id": "infoready::Full Stack Software Engineer",
+   "company_id": "infoready",
+   "title": "Full Stack Software Engineer",
+   "url": "https://inforeadycorp.com/hubfs/Full%20Stack%20Software%20Engineer-1.pdf?hsLang=en",
+   "first_seen": "2026-12-12"
+  },
+  {
+   "id": "justice-av-solutions::Senior Hardware Engineer::78db3bf0",
+   "opening_id": "justice-av-solutions::Senior Hardware Engineer",
+   "company_id": "justice-av-solutions",
+   "title": "Senior Hardware Engineer",
+   "url": "https://www.indeed.com/viewjob?jk=46a7e333621287c4&from=shareddesktop_copy",
+   "first_seen": "2026-12-12"
+  },
+  {
+   "id": "lyssn::Qualitative Coder or Annotator::037b3c6d",
+   "opening_id": "lyssn::Qualitative Coder or Annotator",
+   "company_id": "lyssn",
+   "title": "Qualitative Coder or Annotator",
+   "url": "https://www.lyssn.io/about-us/careers/qualitative-coder-or-annotator/",
+   "first_seen": "2026-12-12"
+  },
+  {
+   "id": "munetrix::Data Engineer::4d8598a5",
+   "opening_id": "munetrix::Data Engineer",
+   "company_id": "munetrix",
+   "title": "Data Engineer",
+   "url": "https://solutions.munetrix.com/data-engineer",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "id": "niche-technology::Software Developer (mobile and web focused)::541a1202",
+   "opening_id": "niche-technology::Software Developer (mobile and web focused)",
+   "company_id": "niche-technology",
+   "title": "Software Developer (mobile and web focused)",
+   "url": "https://nichetechnology.bamboohr.com/careers/39",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "id": "opencivic::Founding Engineer::9d4d469c",
+   "opening_id": "opencivic::Founding Engineer",
+   "company_id": "opencivic",
+   "title": "Founding Engineer",
+   "url": "https://www.opencivic.io/careers",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "paradox-engineering::Cyber Security Engineer (PE_CSE_2026.09)::32014415",
+   "opening_id": "paradox-engineering::Cyber Security Engineer (PE_CSE_2026.09)",
+   "company_id": "paradox-engineering",
+   "title": "Cyber Security Engineer (PE_CSE_2026.09)",
+   "url": "https://www.pdxeng.ch/cyber-security-engineer/",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "peachjar::District Success Manager::4d20d884",
+   "opening_id": "peachjar::District Success Manager",
+   "company_id": "peachjar",
+   "title": "District Success Manager",
+   "url": "https://payroll.justworks.com/jobs/6be2320d-b890-47df-a95f-789beade890b-job",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "recycle-coach::Executive Assistant & Events Coordinator::a2a627bd",
+   "opening_id": "recycle-coach::Executive Assistant & Events Coordinator",
+   "company_id": "recycle-coach",
+   "title": "Executive Assistant & Events Coordinator",
+   "url": "https://www.recyclecoach.com/job-posting/executive-assistant-events-coordinator",
+   "first_seen": "2026-09-03"
+  },
+  {
+   "id": "rollkall::Customer Service Specialist::622b1304",
+   "opening_id": "rollkall::Customer Service Specialist",
+   "company_id": "rollkall",
+   "title": "Customer Service Specialist",
+   "url": "https://ats.rippling.com/rollkall-technologies-llc/jobs",
+   "first_seen": "2026-12-17"
+  },
+  {
+   "id": "schoolai::Principal Product Designer::7e9d37a3",
+   "opening_id": "schoolai::Principal Product Designer",
+   "company_id": "schoolai",
+   "title": "Principal Product Designer",
+   "url": "https://ats.rippling.com/schoolai/jobs",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "sharestream::Senior Software Engineer (Front-End Focused)::9200edb9",
+   "opening_id": "sharestream::Senior Software Engineer (Front-End Focused)",
+   "company_id": "sharestream",
+   "title": "Senior Software Engineer (Front-End Focused)",
+   "url": "https://www.sharestream.com/senior-software-engineer-front-end-focused/",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "id": "sharestream::Senior Software Engineer (Full Stack)::0ce58b40",
+   "opening_id": "sharestream::Senior Software Engineer (Full Stack)",
+   "company_id": "sharestream",
+   "title": "Senior Software Engineer (Full Stack)",
+   "url": "https://www.sharestream.com/senior-software-engineer-full-stack/",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "id": "sharestream::Senior Software Engineer (Sustaining)::c82e3a9a",
+   "opening_id": "sharestream::Senior Software Engineer (Sustaining)",
+   "company_id": "sharestream",
+   "title": "Senior Software Engineer (Sustaining)",
+   "url": "https://www.sharestream.com/senior-software-engineer-sustaining/",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "id": "sharestream::Site Reliability Engineer::d04ad7cc",
+   "opening_id": "sharestream::Site Reliability Engineer",
+   "company_id": "sharestream",
+   "title": "Site Reliability Engineer",
+   "url": "https://www.sharestream.com/about-us/careers/site-reliability-engineer/",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "id": "springshare::Senior Full Stack Software Engineer::3e5700d1",
+   "opening_id": "springshare::Senior Full Stack Software Engineer",
+   "company_id": "springshare",
+   "title": "Senior Full Stack Software Engineer",
+   "url": "https://www.springshare.com/company/careers",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "sprypoint::Demand Generation Specialist::f964ae29",
+   "opening_id": "sprypoint::Demand Generation Specialist",
+   "company_id": "sprypoint",
+   "title": "Demand Generation Specialist",
+   "url": "https://jobs.lever.co/sprypointservices/cfafc000-5a1e-4d38-b2e4-9e70dd832b30",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "sprypoint::Sales Development Representative::81ec7180",
+   "opening_id": "sprypoint::Sales Development Representative",
+   "company_id": "sprypoint",
+   "title": "Sales Development Representative",
+   "url": "https://jobs.lever.co/sprypointservices/b29a90f2-437a-4c53-a40e-d42abd552daf",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "sprypoint::Software Development Engineer in Test (SDET)::899ac24b",
+   "opening_id": "sprypoint::Software Development Engineer in Test (SDET)",
+   "company_id": "sprypoint",
+   "title": "Software Development Engineer in Test (SDET)",
+   "url": "https://jobs.lever.co/sprypointservices/f92661bd-c6ce-4ec5-8f10-3716fcda7914",
+   "first_seen": "2026-11-20"
+  },
+  {
+   "id": "tempest::Client Success Specialist, Sports Tourism Index::0995497a",
+   "opening_id": "tempest::Client Success Specialist, Sports Tourism Index",
+   "company_id": "tempest",
+   "title": "Client Success Specialist, Sports Tourism Index",
+   "url": "https://www.tempest.im/careers/client-success-specialist-sports-tourism-index/",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "the-library-corporation::Marketing Specialist::775afabd",
+   "opening_id": "the-library-corporation::Marketing Specialist",
+   "company_id": "the-library-corporation",
+   "title": "Marketing Specialist",
+   "url": "https://tlcdelivers.com/job/marketing-specialist/",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "the-library-corporation::Support Technician::c06f2fb1",
+   "opening_id": "the-library-corporation::Support Technician",
+   "company_id": "the-library-corporation",
+   "title": "Support Technician",
+   "url": "https://tlcdelivers.com/job/support-technician/",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "id": "transtrack-solutions-group::General Accountant, TransTrack::3863e267",
+   "opening_id": "transtrack-solutions-group::General Accountant, TransTrack",
+   "company_id": "transtrack-solutions-group",
+   "title": "General Accountant, TransTrack",
+   "url": "https://modaxo.wd3.myworkdayjobs.com/en-US/TransTrack/job/Remote-Canada/General-Accountant--TransTrack_R60939",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "transtrack-solutions-group::Senior Manager, Professional Services - TransTrack::38eb45ca",
+   "opening_id": "transtrack-solutions-group::Senior Manager, Professional Services - TransTrack",
+   "company_id": "transtrack-solutions-group",
+   "title": "Senior Manager, Professional Services - TransTrack",
+   "url": "https://modaxo.wd3.myworkdayjobs.com/en-US/TransTrack/job/Remote-United-States/Senior-Manager--Professional-Services---TransTrack_R60758",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "zactax::Senior Software Engineer::ece21f7f",
+   "opening_id": "zactax::Senior Software Engineer",
+   "company_id": "zactax",
+   "title": "Senior Software Engineer",
+   "url": "https://zactax.com/careers/senior-software-engineer",
    "first_seen": "2026-12-16"
   }
  ]

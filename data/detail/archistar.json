@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "Governments Using Archistar Technology in 2026 Recognized for Innovation and Leadership",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/2026-planning-innovation-awards/"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "9 AI Technologies Transforming Commercial Real Estate Right Now",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.archistar.ai/blog/nine-ai-technologies-that-are-transforming-commercial-real-estate-right-now/"
@@ -15,6 +26,7 @@
    "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "How Austin Taught AI Its Land Development Code and Cut Zoning Review Time in Half",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.archistar.ai/blog/austin-ai-zoning-review/"
@@ -25,6 +37,7 @@
    "date_source": "time",
    "first_seen": "2026-12-03",
    "headline": "Make Your Zoning Code Machine-Readable for Best Results with Automated Review",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.archistar.ai/blog/machine-readable-zoning-code/"
@@ -35,6 +48,7 @@
    "date_source": "time",
    "first_seen": "2026-11-21",
    "headline": "The Australian Financial Review Ranks Archistar on its 2026 AFR Fast 100 List",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.archistar.ai/blog/archistar-australian-financial-review-fast-100-2026/"
@@ -44,6 +58,7 @@
    "date_source": "time",
    "first_seen": "2026-11-21",
    "headline": "Burlington\u2019s AI Building Permit Review: Better Submissions, Faster Turnaround",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.archistar.ai/blog/burlington-ai-building-permit-review/"
@@ -53,6 +68,7 @@
    "date_source": "time",
    "first_seen": "2026-11-21",
    "headline": "Burlington, Wanneroo, and Burnaby Demonstrate Award-Winning Planning Innovation and Service",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.archistar.ai/blog/award-winning-planning-innovation/"
@@ -62,6 +78,7 @@
    "date_source": "time",
    "first_seen": "2026-12-02",
    "headline": "What is the Archistar Digital AI Permitting Transformation (ADAPT) Framework?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.archistar.ai/blog/digital-ai-permitting/"
@@ -92,6 +109,7 @@
    "date_source": "time",
    "first_seen": "2026-12-02",
    "headline": "Already Zoned: Australia\u2019s \u201cMiddle-Ring\u201d Suburbs Can Take 3.6 Million More Housing Units",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.archistar.ai/blog/missing-middle-housing-australia/"
@@ -104,17 +122,6 @@
    "kind": "contract",
    "kind_rule": "City of Markham, Ontario, Launches",
    "url": "https://www.archistar.ai/blog/markham-building-permits/"
-  },
-  {
-   "date": "2026-09-01",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The City of Cambridge, Ontario, Adopts AI PreCheck to Accelerate Housing",
-   "headline_source": "article",
-   "kind": "contract",
-   "kind_rule": "Adopts",
-   "url": "https://www.archistar.ai/blog/city-of-cambridge-ontario/"
   }
  ],
  "profile": {

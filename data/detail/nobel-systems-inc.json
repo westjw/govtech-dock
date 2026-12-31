@@ -91,6 +91,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "GeoViewer Online Just Got a Major Upgrade: Smarter, AI-Powered, and Built for Actions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nobel-systems.com/post/geoviewer-online-2026"
@@ -100,6 +101,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Future of GIS in Smart Cities (2026 and Beyond): A Strategic Imperative for Asset-Driven Urban Infrastructure Leaders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nobel-systems.com/post/the-future-of-gis"
@@ -118,6 +120,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-11",
    "headline": "GeoViewer 3.0 Expands: Smarter Workforce Management, Regulatory Compliance, and Enhanced Usability",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nobel-systems.com/post/geoviewer-new-features"

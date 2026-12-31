@@ -5,12 +5,20 @@
    "why": "a challenge"
   },
   "givepulse.com": {
-   "at": "2026-12-29T16:33:33+00:00",
+   "at": "2026-12-31T22:08:36+00:00",
+   "why": "robots.txt answered a challenge"
+  },
+  "lumu.io": {
+   "at": "2026-12-31T22:07:49+00:00",
    "why": "robots.txt answered a challenge"
   },
   "thalesgroup.com": {
-   "at": "2026-12-29T16:31:46+00:00",
+   "at": "2026-12-31T22:06:32+00:00",
    "why": "a challenge"
+  },
+  "wayground.com": {
+   "at": "2026-12-31T22:19:27+00:00",
+   "why": "robots.txt answered a challenge"
   }
  }
 }
