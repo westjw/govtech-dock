@@ -48,6 +48,7 @@ survivor. A hiring note that is a raw read error is said in the same plain words
 """
 from __future__ import annotations
 
+import collections
 import datetime as dt
 import json
 import pathlib
@@ -101,7 +102,11 @@ LEDGERS = ("refresh", "links", "news", "conference-scrub", "role-review")
 # a hiring note that is a raw read error (a host, an address, an HTTP status), never printed
 RAW_NOTE = re.compile(r"https?://|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|io|net|org|co|us|ai|gov|app|"
                       r"cloud|hr)\b|HTTP \d{3}|network error|non-JSON|no jobs parsed|"
-                      r"refused earlier this run|robots\.txt on|redirects from", re.I)
+                      r"refused earlier this run|robots\.txt on|robots\.txt asks crawlers not|redirects from", re.I)
+# a record merged away whose postings were never its survivor's (third review, 2026-12-31):
+# 'concourse' read Concourse AI's board, another company, until it was ruled out (journal
+# 2026-09-08#264); its merge into Concourse Tech (2026-10-20#167) moved the name, not a past
+NOT_FOLDED = {"concourse": "its postings were Concourse AI's, another company"}
 
 # the profile's own words, as a person reads them; anything else on file is said as it is
 WHO = {"government-first": "Government first", "mixed": "Mixed",
@@ -306,8 +311,12 @@ def board_service(comp: dict, org: dict | None, names: dict) -> str:
         # NEVER "Own" (second review, 2026-12-31): a careers page is often a page on another
         # firm's service (genasys.applicantpro.com, ycombinator.com) or a parent's site
         name = SERVICE_PAGE
+        import build_site
         site = _domain(comp.get("website"))
-        page = _domain(org.get("board_url")) if isinstance(org, dict) else ""
+        # only off a link the company page would show (build_site._safe_url: http(s) and a
+        # host), never "on javascript" off a stranger's careers link (third review)
+        page = (_domain(build_site._safe_url(org.get("board_url"))) if isinstance(org, dict)
+                and isinstance(org.get("board_url"), str) and build_site.board_state(org) != "none" else "")
         if page and page != site:
             name += f" on {page}"
     owner = str((org.get("board_owner") if isinstance(org, dict) else None) or "").strip()
@@ -365,7 +374,11 @@ def read_trouble(text, ledger: dict) -> str:
     full = raw
     for frag in _HOST.findall(raw):
         frag = frag.lower().rstrip(".-")
-        hits = [h for h in ledger if h == frag] or [h for h in ledger if h.startswith(frag)]
+        # the ledger keys a host as ats.refusal_key does ("www.daxko.com" is daxko.com)
+        bare = frag[4:] if frag.startswith("www.") else frag
+        exact = {frag, bare, host_key("https://" + frag)}
+        hits = ([h for h in ledger if h in exact]
+                or sorted({h for h in ledger if h.startswith(frag) or h.startswith(bare)}))
         if len(hits) == 1:
             e = ledger[hits[0]]
             full += " " + str((e.get("why") if isinstance(e, dict) else e) or "")
@@ -380,7 +393,10 @@ def read_trouble(text, ledger: dict) -> str:
         return "it turns our reader away with a bot challenge"
     if "robots.txt" in t and ("asks crawlers not" in t or "disallow" in t):
         return "its robots.txt asks crawlers not to read it"
-    if "robots.txt answered 4" in t or ("robots.txt" in t and ("403" in status or " answered" in t)):
+    if "robots.txt" in t and ("until it answers" in t or any(c.startswith("5") for c in status)):
+        return ("its robots.txt answered with a server error, and the reader reads nothing a robots.txt "
+                "has not cleared")
+    if "robots.txt" in t and ("refused" in t or "held at its gate" in t or any(c.startswith("4") for c in status)):
         return "its robots.txt turns our reader away, and the reader reads nothing a robots.txt has not cleared"
     if "robots.txt" in t:
         return "its robots.txt did not clear our reader, and the reader reads nothing a robots.txt has not cleared"
@@ -459,7 +475,10 @@ def shared_read(comp: dict, org: dict | None, orgs: dict, names: dict, reads: di
     """(holder's name, its can_read) where this company is filed under another company's
     board (`shares_board_with`: build_board reads the board once, under the holder, and
     lists its roles there), or None. Nobody reads a board for the follower itself, so its
-    own record says "read every night" over a count of 0 that nobody took."""
+    own record says "read every night" over a count of 0 that nobody took. It says the two
+    share one board, filed under the holder: never "read and listed" where the holder's
+    board reads nothing, and never "X's board" where the holder was picked arbitrarily
+    (board_owner_unverified: Vermont Systems and RecDesk are both Xplor's) (third review)."""
     hid = org.get("shares_board_with") if isinstance(org, dict) else None
     holder = orgs.get(hid) if isinstance(hid, str) else None
     if not isinstance(holder, dict):
@@ -467,23 +486,37 @@ def shared_read(comp: dict, org: dict | None, orgs: dict, names: dict, reads: di
     hname = str(holder.get("name") or hid)
     state, found = can_read(holder, holder, reads.get("generated"), reads.get("ledger") or {},
                             reads.get("every") or {})
-    return hname, state, f"its board is {hname}'s, read and listed under {hname}: {found}"
+    return hname, state, f"it shares one board with {hname}, filed under {hname}: {found}"
 
 
 def merged_ids(companies: list) -> dict:
     """{an id no longer on file: the company it was merged into}, where exactly one company
-    names it among its own other names (`also_known_as`, `brands`: a merge writes the
-    removed record's name there, e.g. "GCR" on Tadera, "Emergency Reporting" on ESO). A
-    name two companies claim folds nowhere: a wrong fold would hand one firm another's
-    record."""
+    names it: a brand's `was_id` / `was_also` (the fold's own record of the id it removed:
+    PerfectMind on Xplor Recreation, Simpleview on Granicus), or one of its own other names
+    (`also_known_as`, a brand's name: a merge writes the removed record's name there, "GCR"
+    on Tadera), whole or before a bracket ("Matterhorn (Court Innovations)" on Catalis).
+    A name two companies claim folds nowhere, a live id never: a wrong fold would hand one
+    firm another's record; so does an id in NOT_FOLDED."""
+    def slug(n):
+        return re.sub(r"[^a-z0-9]+", "-", str(n or "").casefold()).strip("-")
     live = {c.get("id") for c in companies}
     seen: dict = {}
     for c in companies:
-        names = list(c.get("also_known_as") or []) + [
-            b.get("name") if isinstance(b, dict) else b for b in (c.get("brands") or [])]
-        for n in names:
-            k = re.sub(r"[^a-z0-9]+", "-", str(n or "").casefold()).strip("-")
-            if k and k not in live:
+        if not isinstance(c, dict):
+            continue
+        aka, brands = c.get("also_known_as"), c.get("brands")
+        aka = aka if isinstance(aka, list) else []
+        brands = brands if isinstance(brands, list) else []
+        keys = set()
+        for n in aka + [b.get("name") if isinstance(b, dict) else b for b in brands]:
+            if isinstance(n, str):
+                keys |= {slug(n), slug(n.split("(", 1)[0])}
+        for b in brands:
+            if isinstance(b, dict):
+                was = [b.get("was_id")] + (b.get("was_also") if isinstance(b.get("was_also"), list) else [])
+                keys |= {w for w in was if isinstance(w, str)}
+        for k in keys:
+            if k and k not in live and k not in NOT_FOLDED:
                 seen.setdefault(k, set()).add(c.get("id"))
     return {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
 
@@ -492,8 +525,12 @@ def postings_history(folder: pathlib.Path, merged: dict | None = None) -> tuple:
     """({company id: (first night, last night, most postings in one night)}, the first
     night on record or None), off the board's nightly snapshots (data/history, one
     `ids` list a night, each id "<company id>::<title>::<hash>"). None where there is no
-    record at all: then nobody can say a company never had a posting. An id merged away
-    (merged_ids) counts under its survivor, a posting both listed on one night once; a
+    record at all: then nobody can say a company never had a posting. A company's own ids
+    each count, as the board counted them (an early night's id has no hash, so one title
+    listed 17 times is 17 ids: Recycle Track Systems' 20). An id merged away (merged_ids)
+    counts under its survivor, and a posting both records listed on one night once: by
+    its title, the most either record listed it, since the two copies' links, so their
+    hashes, differ (Emergency Reporting's 16 were ESO's 16, never 32: third review). A
     night whose date is no real date is skipped, never a crash that leaves the nightly's
     sheet stale."""
     merged = merged or {}
@@ -517,9 +554,15 @@ def postings_history(folder: pathlib.Path, merged: dict | None = None) -> tuple:
         for i in ids:
             if isinstance(i, str) and "::" in i:
                 co, rest = i.split("::", 1)
-                night.setdefault(merged.get(co, co), set()).add(rest)
-        for co, keys in night.items():
-            n = len(keys)
+                # one title however its dashes and spaces were typed ("EMS/Fire – (East)")
+                title = " ".join(re.sub(r"[\W_]+", " ", unicodedata.normalize(
+                    "NFKD", rest.split("::", 1)[0])).casefold().split())
+                night.setdefault(merged.get(co, co), {}).setdefault(co, collections.Counter())[title] += 1
+        for co, sources in night.items():
+            union = collections.Counter()
+            for listed in sources.values():
+                union |= listed
+            n = sum(union.values())
             first, last, most = by.get(co, (day, day, 0))
             by[co] = (min(first, day), max(last, day), max(most, n))
     return by, start

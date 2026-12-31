@@ -2728,5 +2728,29 @@
     "filed_by": "agent:three-companies-2026-12-30",
     "filed_on": "2026-12-30",
     "status": "open"
+  },
+  {
+    "id": "co-shared-board-followers-page-says-read-and-empty-2026-12-31",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "one",
+    "subject": "A company filed under another company's board says 'read every night, 0 open roles, empty' on its own page",
+    "subject_ids": [
+      "cartegraph",
+      "tso-mobile",
+      "mdf-commerce",
+      "vermont-systems",
+      "govpilot"
+    ],
+    "says": "Found 2026-12-31 by the running-list review. Nine companies carry shares_board_with in data/board.json; build_board reads that board once, under the holder, and lists its roles there. index.html and build_site.company_page_html never read shares_board_with, so the five that are not html pages (Cartegraph under OpenGov, TSO Mobile under Zonar Systems, mdf commerce under SOVRA, Vermont Systems under RecDesk, GovPilot under SDL) print 0 open roles, 'read nightly' and 'Their board is one we read every night and it is empty right now'. Cartegraph's board holds OpenGov's roles, and Vermont Systems' and GovPilot's turn the crawler away with a bot challenge. The workbook now says 'it shares one board with X, filed under X' with the holder's read.",
+    "next": "A session gives a follower's company page the holder's read, no count of its own and a link to the holder's page, in index.html and build_site.company_page_html alike, with a selftest check, the way export_xlsx.shared_read words it.",
+    "evidence": [
+      "scripts/export_xlsx.py",
+      "scripts/build_site.py",
+      "data/board.json"
+    ],
+    "filed_by": "agent:running-list-2026-12-31",
+    "filed_on": "2026-12-31",
+    "status": "open"
   }
 ]

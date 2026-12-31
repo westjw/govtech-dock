@@ -16022,7 +16022,12 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
     waiting and not listed (build_site.waiting_split); a careers page whose host a refusals
     ledger names says it turned a crawler away; a record merged away counts under its one
     survivor, never two, a posting both listed once; a history file with no real date is
-    skipped; a raw hiring note is said in plain words; dates are dates. A missing profiles
+    skipped; a raw hiring note is said in plain words; dates are dates. And (third review,
+    2026-12-31): a fold reads a brand's was_id and a name before its bracket, never a live id
+    or NOT_FOLDED; a posting both records listed is one by its title, a company's own repeated
+    ids each count; a sharer says it shares the board, never that an unread one is read; a
+    robots.txt server error is no refusal; a careers page names a domain only off a link the
+    page shows; every ledger counts, the latest refusal dated, refresh's why first. A missing profiles
     file, board or history costs those columns, never the workbook, and a ledger entry or
     giants field of the wrong shape costs nothing. And the nightly rebuilds it on a night the
     site gate's alarm sounds, never on one whose data commit did not land."""
@@ -16034,12 +16039,18 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
                 location="Austin, TX", description="Patrol software - exhibited at Ghost 2099",
                 source="Ghost 2099", also=[{"sector": "Fixture Schools", "category": "Buses"}],
                 also_known_as=["Twin Co"]),
-           dict(base, id="own", name="Own Page Co", website="https://own.example/"),
-           dict(base, id="away", name="Away Co", website="https://away.example/"),
-           dict(base, id="follow", name="Follow Co"),
-           dict(base, id="stored", name="Stored Co"),
-           dict(base, id="handcount", name="Handcount Co"),
-           dict(base, id="survivor", name="Survivor Co", also_known_as=["Old Co"]),
+           dict(base, id="own", name="Own Page Co", website="https://own.example/",
+                hiring={"status": "Unknown", "note": "refused earlier this run: jobs.own.exa"}),
+           dict(base, id="away", name="Away Co", website="https://away.example/",
+                also_known_as=["Gone Away (Away Co)"], hiring={"status": "Unknown", "note": "HTTP 429: x.fixture.exam"}),
+           dict(base, id="follow", name="Follow Co", hiring={"status": "Unknown", "note": "non-JSON response"}),
+           dict(base, id="follow2", name="Second Follow"),
+           dict(base, id="stored", name="Stored Co", hiring={"status": "Unknown", "note": "refused earlier this run: jobs.newsonly.exa"}),
+           dict(base, id="handcount", name="Handcount Co", hiring={"status": "Unknown", "note": "robots.txt asks crawlers not to read www"},
+                brands=[{"name": "Hand Brand", "status": "folded", "was_id": "hand-old"}]),
+           dict(base, id="survivor", name="Survivor Co", also_known_as=["Old Co", "Carry"],
+                hiring={"status": "Unknown", "note": "robots.txt on jobs.fixture.exa"}),
+           dict(base, id="concourse-tech", name="Concourse Tech", also_known_as=["Concourse"]),
            dict(base, id="zz-apex", name="Ápex Co", location='=HYPERLINK("https://x.example","y")'),
            dict(base, id="acme", name="acme", website="https://acme.example/", also_known_as=["Twin Co"]),
            dict(base, id="mid", name="Mid Co", sells_to_gov="unclear", website="https://mid.example/",
@@ -16075,18 +16086,30 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
         {"id": "stored", "ats": "lever", "enumerable": True, "open_roles": 1, "roles_from_storage": True,
          "read_failed": "HTTP 429: x.fixture.example answered a cha"},
         {"id": "handcount", "ats": "workday", "enumerable": True, "open_roles": 3,
-         "unreadable": "HTTP 403: hand.fixture.example refused our c"}]}
+         "unreadable": "HTTP 403: hand.fixture.example refused our c"},
+        {"id": "follow2", "ats": "workday", "enumerable": True, "open_roles": 0, "shares_board_with": "acme"},
+        {"id": "concourse-tech", "ats": "ashby", "enumerable": True, "open_roles": 2, "unread_waiting": 3,
+         "unlisted": {"marker": 3}}]}
     nights = {"2026-12-01": ["zeta::A::1", "zeta::B::2", "zeta::C::3", "acme::A::1", "acme::B::2",
-                             "gone::A::1", "old-co::A::1"],
+                             "gone::A::1", "old-co::A::1", "hand-old::S::1", "concourse::A::1"],
+              # an early night's id has no hash: one title listed twice is two postings
               "2026-12-02": [f"zeta::{k}::{k}" for k in "ABCDE"] + ["carry::A::1", "twin-co::A::1",
-                                                                     "survivor::X::9", "old-co::X::9",
-                                                                     "survivor::Y::8"],
+                                                                     "survivor::X::9", "old-co::X::7",
+                                                                     "survivor::Y::8", "handcount::Sales",
+                                                                     "handcount::Sales", "gone-away::T::1"],
               "2026-02-30": ["zeta::Z::9"]}
     files = {"scope_profiles.json": profiles, "board.json": board,
              "link_health.json": {"links": {"acme": [{"url": "https://acme.example/", "kind": "spam"}]}},
              "refusals/refresh.json": {"hosts": {host: {"at": "2026-12-28T05:40:00+00:00",
                                                         "why": "robots.txt answered a challenge"},
+                                                 "jobs.own.example": {"at": "2026-12-28T05:40:00+00:00",
+                                                                      "why": "robots.txt answered 403"},
                                                  "odd.fixture.example": "a challenge"}},
+             # a host in two ledgers: the latest refusal is the one dated; refresh's why is the
+             # one its own reason is read by; a host only a later reader met still counts
+             "refusals/news.json": {"hosts": {
+                 "jobs.own.example": {"at": "2026-12-30T09:00:00+00:00", "why": "a challenge"},
+                 "jobs.newsonly.example": {"at": "2026-12-29T09:00:00+00:00", "why": "a challenge"}}},
              "refusals/links.json": {"hosts": {"away.fixturehire.example": {
                  "at": "2026-12-30T11:51:50+00:00", "why": "a challenge"}}},
              "history/notes.json": {"ids": ["zeta::N::1"]},
@@ -16138,8 +16161,9 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
             "Hiring AEs? (12/30/26)", "Location", "Description")
     if tuple(head) != want:
         errors += fail(f"the running list's columns are {head}, not {want}")
-    if [r[0] for r in rows] != ["acme", "Ápex Co", "Away Co", "Carry Co", "Follow Co", "Gone Co", "Handcount Co",
-                                "Mid Co", "New Co", "Own Page Co", "Stored Co", "Survivor Co", "Zeta Works"]:
+    if [r[0] for r in rows] != ["acme", "Ápex Co", "Away Co", "Carry Co", "Concourse Tech", "Follow Co",
+                                "Gone Co", "Handcount Co", "Mid Co", "New Co", "Own Page Co", "Second Follow",
+                                "Stored Co", "Survivor Co", "Zeta Works"]:
         errors += fail(f"the running list is not every company A to Z by name, case and accents aside: "
                        f"{[r[0] for r in rows]}")
     if got["formulas"]:
@@ -16198,28 +16222,50 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
                     "Roles not listed, and why": "5 (4 they also sell to businesses; 1 placed outside the US)",
                     "Location": '=HYPERLINK("https://x.example","y")'},
         "Own Page Co": {"Job board service": "Careers page", "Can we read it?": "Yes",
-                        "What the reader found": "its careers page is read by the page reader, last on 2026-12-29",
-                        "Open roles on the board": 1, "Job board link": "https://jobs.own.example/careers"},
+                        "What the reader found": "its careers page is read by the page reader, last on "
+                                                 "2026-12-29; it turns our reader away with a bot challenge "
+                                                 "(noted 2026-12-30)",
+                        "Open roles on the board": 1, "Job board link": "https://jobs.own.example/careers",
+                        "Hiring AEs? (12/30/26)": "Unknown - its robots.txt turns our reader away, and the "
+                                                  "reader reads nothing a robots.txt has not cleared"},
         "Away Co": {"Job board service": "Careers page on fixturehire.example", "Can we read it?": "No",
                     "What the reader found": "a custom careers page the nightly reader cannot list (it answered, "
                                              "but no postings could be read off it last night); it turns our "
                                              "reader away with a bot challenge (noted 2026-12-30); last looked "
                                              "at on 2026-12-20",
-                    "Open roles on the board": None},
+                    "Open roles on the board": None, "Ever had postings on the board": "Yes",
+                    "First night with postings": "2026-12-02", "Most postings in one night": 1,
+                    "Hiring AEs? (12/30/26)": "Unknown - it asked our reader to slow down (HTTP 429)"},
         "Follow Co": {"Job board service": "Greenhouse, shared with Zeta Works", "Can we read it?": "Yes",
-                      "What the reader found": "its board is Zeta Works's, read and listed under Zeta Works: read "
-                                               "every night; its postings are read on Big Parent's board",
+                      "What the reader found": "it shares one board with Zeta Works, filed under Zeta Works: "
+                                               "read every night; its postings are read on Big Parent's board",
+                      "Hiring AEs? (12/30/26)": "Unknown - it answered, but no postings could be read off it",
                       "Open roles on the board": None, "Roles waiting to be read": None,
                       "Roles not listed, and why": None, "Ever had postings on the board": "Yes, under Zeta Works",
                       "First night with postings": None, "Job board link": "https://boards.fixture.example/zeta"},
         "Stored Co": {"Can we read it?": "Partly",
                       "What the reader found": "last night's read failed (it asked our reader to slow down (HTTP "
                                                "429)); the board shows the roles stored from its last good read",
-                      "Open roles on the board": 1},
+                      "Open roles on the board": 1,
+                      "Hiring AEs? (12/30/26)": "Unknown - it turns our reader away with a bot challenge"},
         "Handcount Co": {"Can we read it?": "No", "What the reader found": "it turns our reader away (HTTP 403)",
-                         "Open roles on the board": 3},
+                         "Open roles on the board": 3, "Ever had postings on the board": "Yes",
+                         "First night with postings": "2026-12-01", "Last night with postings": "2026-12-02",
+                         "Most postings in one night": 2,
+                         "Hiring AEs? (12/30/26)": "Unknown - its robots.txt asks crawlers not to read it"},
         "Survivor Co": {"Ever had postings on the board": "Yes", "First night with postings": "2026-12-01",
-                        "Last night with postings": "2026-12-02", "Most postings in one night": 2}}
+                        "Last night with postings": "2026-12-02", "Most postings in one night": 2,
+                        "Hiring AEs? (12/30/26)": "Unknown - its robots.txt did not clear our reader, and the "
+                                                  "reader reads nothing a robots.txt has not cleared"},
+        "Concourse Tech": {"Job board service": "Ashby", "Can we read it?": "Yes", "Open roles on the board": 2,
+                           "Roles waiting to be read": None,
+                           "Roles not listed, and why": "3 (the title names work outside state and local "
+                                                        "government)",
+                           "Ever had postings on the board": "No", "First night with postings": None},
+        "Second Follow": {"Job board service": "Workday, shared with acme", "Can we read it?": "No",
+                          "What the reader found": "it shares one board with acme, filed under acme: "
+                                                   + str((by.get("acme") or {}).get("What the reader found")),
+                          "Open roles on the board": None, "Ever had postings on the board": "Yes, under acme"}}
     for name, want_row in expect.items():
         have = by.get(name) or {}
         off = {h: (have.get(h), v) for h, v in want_row.items() if have.get(h) != v}
@@ -16234,12 +16280,14 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
                 "Ápex Co": ("Business first", 0), "Own Page Co": ("No profile yet", 1),
                 "Away Co": ("No profile yet", None), "Follow Co": ("No profile yet", None),
                 "Stored Co": ("No profile yet", 1), "Handcount Co": ("No profile yet", 3),
-                "Survivor Co": ("No profile yet", None)}:
+                "Survivor Co": ("No profile yet", None), "Concourse Tech": ("No profile yet", 2),
+                "Second Follow": ("No profile yet", None)}:
         errors += fail(f"a sector tab does not say who buys and the open roles (blank where nobody "
                        f"could count them) after 'Also filed under': {tab[0]} {tab[1:]}")
     # WHY A BOARD DOES NOT READ, in plain words and never the endpoint, host or raw error:
     # the workbook is public and build_site.sanitize keeps those off the public board
     ledger = {"jobs.fixture-two.example": {"why": "robots.txt answered 403"},
+              "fixture-www.example": {"why": "robots.txt answered 429"},
               "jobs.fixture-twin.example": {"why": "a challenge"},
               "jobs.fixture-three.example": {"why": "robots.txt answered a challenge"},
               "jobs.odd.example": "a challenge"}
@@ -16256,8 +16304,16 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
         "non-JSON response of 403 bytes": "it answered, but no postings could be read off it",
         "HTTP 429 after a 404 page": "it asked our reader to slow down (HTTP 429)",
         "a 429 again after its wait": "it asked our reader to slow down (HTTP 429)",
+        # a cut note proves no refusal; the ledger, keyed as ats.refusal_key keys it, can
         "robots.txt on www.fixture.example answered HTT":
+            "its robots.txt did not clear our reader, and the reader reads nothing a robots.txt has not cleared",
+        "robots.txt on www.fixture-www.example answered HTT":
             "its robots.txt turns our reader away, and the reader reads nothing a robots.txt has not cleared",
+        "robots.txt on acme.fixture.example answered HTTP 503; kept out until it answers":
+            "its robots.txt answered with a server error, and the reader reads nothing a robots.txt has not cleared",
+        "robots.txt on x.fixture.example answered HTTP 401: the site refused":
+            "its robots.txt turns our reader away, and the reader reads nothing a robots.txt has not cleared",
+        "HTTP 502 for https://api.fixture.example/x": "its server answered with an error",
         "robots.txt on jobs.fixture.exa":
             "its robots.txt did not clear our reader, and the reader reads nothing a robots.txt has not cleared",
         "HTTP 410 for https://fixture.example/careers": "the board address on file answers 'gone' (HTTP 410)",
@@ -16289,6 +16345,22 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
     for a, b, aka, same in firms:
         if xl.same_firm(a, b, aka) is not same:
             errors += fail(f"same_firm({a!r}, {b!r}, {aka!r}) is {not same}, not {same}")
+    # a careers page names a domain only off a link the company page would show
+    pages = {"ftp://files.evil.example/x": "Careers page", "javascript:alert(1)": "Careers page",
+             "not a url at all": "Careers page", "https://jobs.a.example/careers": "Careers page",
+             "https://b.example.co.uk/jobs": "Careers page on example.co.uk"}
+    for url, said in pages.items():
+        got_s = xl.board_service({"website": "https://a.example/"}, {"ats": "html", "board_url": url}, {})
+        if got_s != said:
+            errors += fail(f"board_service on a careers page at {url!r} says {got_s!r}, not {said!r}")
+    # a raw read error in a hiring note, in any shape the board cuts it to, is never printed
+    raw_out = re.compile(r"refused earlier this run|robots\.txt on |(?<!its )robots\.txt asks|non-JSON|"
+                         r"no jobs parsed|network error|HTTP \d{3}(?: for|:)|redirects from|https?://|"
+                         r"\b[a-z0-9-]+\.[a-z0-9-]+\.[a-z]", re.I)
+    for r in rows:
+        said = str(dict(zip(want, r)).get("Hiring AEs? (12/30/26)") or "")
+        if raw_out.search(said):
+            errors += fail(f"the running list prints a raw hiring note for {r[0]!r}: {said!r}")
     def _doc(path: pathlib.Path):
         try:
             return json.loads(path.read_text())
@@ -16297,6 +16369,7 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
     real = _doc(DATA / "board.json")
     real_ledger = (_doc(DATA / "refusals" / "refresh.json") or {}).get("hosts") or {}
     real_ledger = real_ledger if isinstance(real_ledger, dict) else {}
+    raw_seen = []
     host = re.compile(r"://|\b[a-z0-9-]+\.(?:com|io|net|org|aero|co|ai|example)\b", re.I)
     for o in (real.get("organizations") or []) if isinstance(real, dict) else []:
         for k in ("unreadable", "read_failed"):
@@ -16310,9 +16383,10 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
         h = c.get("hiring") if isinstance(c, dict) else None
         if isinstance(h, dict) and h.get("status") == "Unknown" and h.get("note"):
             said = xl.row_values(dict(c, category=c.get("category"), name=c.get("name")), None, real_ledger)[5]
-            if host.search(said):
-                errors += fail(f"the public workbook would print a raw hiring note for {c.get('id')}: {said!r}")
-                break
+            if host.search(said) or raw_out.search(said):
+                raw_seen.append((c.get("id"), said))
+    if raw_seen:
+        errors += fail(f"the public workbook would print {len(raw_seen)} raw hiring notes: {raw_seen[:3]}")
     plain = {r[0]: dict(zip(want, r)) for r in bare["all"][1:]}
     if {n: r["Who buys"] for n, r in plain.items() if n != "Ápex Co"} != dict.fromkeys(
             set(plain) - {"Ápex Co"}, "No profile yet") \
