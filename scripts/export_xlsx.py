@@ -43,7 +43,7 @@ night, 0". Roles a read board holds back are split as the site splits them (buil
 waiting_split): the ones a nightly read reaches wait to be read; the rest are not listed,
 with no promise of a read. A careers page whose host is in a refusals ledger says it turned
 our crawler away. A record merged into another (its name now one of the survivor's
-also_known_as, e.g. GCR into Tadera on 2026-12-23) has its postings counted under the
+also_known_as, e.g. Emergency Reporting into ESO on 2026-12-23) has its postings counted under the
 survivor. A hiring note that is a raw read error is said in the same plain words.
 """
 from __future__ import annotations
@@ -103,10 +103,17 @@ LEDGERS = ("refresh", "links", "news", "conference-scrub", "role-review")
 RAW_NOTE = re.compile(r"https?://|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|io|net|org|co|us|ai|gov|app|"
                       r"cloud|hr)\b|HTTP \d{3}|network error|non-JSON|no jobs parsed|"
                       r"refused earlier this run|robots\.txt on|robots\.txt asks crawlers not|redirects from", re.I)
-# a record merged away whose postings were never its survivor's (third review, 2026-12-31):
-# 'concourse' read Concourse AI's board, another company, until it was ruled out (journal
-# 2026-09-08#264); its merge into Concourse Tech (2026-10-20#167) moved the name, not a past
-NOT_FOLDED = {"concourse": "its postings were Concourse AI's, another company"}
+# a record merged away whose postings were never its survivor's, by hand from the journal
+# (third and fourth reviews, 2026-12-31): {removed id: (whose they were, or None, and why)}.
+# The merge moved the name; the past postings stay with the board they were read off.
+HAND_FOLDS = {
+    # read Concourse AI's board, another company not on file, until it was ruled out
+    # (2026-09-08#264); merged into Concourse Tech by name only (2026-10-20#167)
+    "concourse": (None, "its postings were Concourse AI's, another company"),
+    # read Civix's own Paylocity board (2026-09-08#167; 2026-12-23#10: "the Paylocity board on
+    # file is Civix's own"); the same four postings moved to civix on 2026-10-25
+    "gcr": ("civix", "its postings were read off Civix's own board"),
+}
 
 # the profile's own words, as a person reads them; anything else on file is said as it is
 WHO = {"government-first": "Government first", "mixed": "Mixed",
@@ -383,6 +390,14 @@ def read_trouble(text, ledger: dict) -> str:
             e = ledger[hits[0]]
             full += " " + str((e.get("why") if isinstance(e, dict) else e) or "")
             break
+    tail = re.search(r"(?:refused earlier this run:|robots\.txt on)\s+([a-z0-9][a-z0-9-]{3,})\s*$", raw, re.I)
+    if full == raw and tail:
+        # cut before its dot ("refused earlier this run: governmentwind"): its start, one hit
+        frag = tail.group(1).lower()
+        hits = sorted({h for h in ledger if h.startswith(frag) or h.startswith("www." + frag)})
+        if len(hits) == 1:
+            e = ledger[hits[0]]
+            full += " " + str((e.get("why") if isinstance(e, dict) else e) or "")
     t = full.lower()
     # a status is a status only as one ("HTTP 404", "answered 403"): Gainwell's reason
     # names a posting count ("list states 404 postings"), never an answer
@@ -493,10 +508,11 @@ def merged_ids(companies: list) -> dict:
     """{an id no longer on file: the company it was merged into}, where exactly one company
     names it: a brand's `was_id` / `was_also` (the fold's own record of the id it removed:
     PerfectMind on Xplor Recreation, Simpleview on Granicus), or one of its own other names
-    (`also_known_as`, a brand's name: a merge writes the removed record's name there, "GCR"
-    on Tadera), whole or before a bracket ("Matterhorn (Court Innovations)" on Catalis).
+    (`also_known_as`, a brand's name: a merge writes the removed record's name there,
+    "Emergency Reporting" on ESO), whole or before a bracket ("Matterhorn (Court Innovations)" on Catalis).
     A name two companies claim folds nowhere, a live id never: a wrong fold would hand one
-    firm another's record; so does an id in NOT_FOLDED."""
+    firm another's record. HAND_FOLDS overrules the names: where a removed record's postings
+    were another firm's, they go to that firm if it is on file, else nowhere."""
     def slug(n):
         return re.sub(r"[^a-z0-9]+", "-", str(n or "").casefold()).strip("-")
     live = {c.get("id") for c in companies}
@@ -516,18 +532,21 @@ def merged_ids(companies: list) -> dict:
                 was = [b.get("was_id")] + (b.get("was_also") if isinstance(b.get("was_also"), list) else [])
                 keys |= {w for w in was if isinstance(w, str)}
         for k in keys:
-            if k and k not in live and k not in NOT_FOLDED:
+            if k and k not in live and k not in HAND_FOLDS:
                 seen.setdefault(k, set()).add(c.get("id"))
-    return {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
+    folds = {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
+    folds.update({k: to for k, (to, _why) in HAND_FOLDS.items() if to in live and k not in live})
+    return folds
 
 
 def postings_history(folder: pathlib.Path, merged: dict | None = None) -> tuple:
     """({company id: (first night, last night, most postings in one night)}, the first
     night on record or None), off the board's nightly snapshots (data/history, one
     `ids` list a night, each id "<company id>::<title>::<hash>"). None where there is no
-    record at all: then nobody can say a company never had a posting. A company's own ids
-    each count, as the board counted them (an early night's id has no hash, so one title
-    listed 17 times is 17 ids: Recycle Track Systems' 20). An id merged away (merged_ids)
+    record at all: then nobody can say a company never had a posting. A company's own early
+    ids each count, as the board counted them (an early night's id has no hash, so one title
+    listed 17 times is 17 ids: Recycle Track Systems' 20); a hashed id twice on one night is
+    one posting (EverDriven's 2026-09-03: 15, never 23). An id merged away (merged_ids)
     counts under its survivor, and a posting both records listed on one night once: by
     its title, the most either record listed it, since the two copies' links, so their
     hashes, differ (Emergency Reporting's 16 were ESO's 16, never 32: third review). A
@@ -551,9 +570,17 @@ def postings_history(folder: pathlib.Path, merged: dict | None = None) -> tuple:
             continue
         start = day if start is None or day < start else start
         night: dict = {}
+        seen: set = set()
         for i in ids:
             if isinstance(i, str) and "::" in i:
                 co, rest = i.split("::", 1)
+                # a hashed id (since 2026-08-23: url + location) twice on one night is one
+                # posting on two rows (b6457ddd: EverDriven's 8, captured and fetched); an
+                # early id has no hash, so its repeats are postings the id cannot tell apart
+                if "::" in rest:
+                    if i in seen:
+                        continue
+                    seen.add(i)
                 # one title however its dashes and spaces were typed ("EMS/Fire – (East)")
                 title = " ".join(re.sub(r"[\W_]+", " ", unicodedata.normalize(
                     "NFKD", rest.split("::", 1)[0])).casefold().split())

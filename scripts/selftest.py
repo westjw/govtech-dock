@@ -15999,6 +15999,15 @@ def check_the_spreadsheet_says_where_else_a_company_is_filed() -> int:
     return errors
 
 
+def _doc_list(path: pathlib.Path) -> list:
+    """A JSON list off disk, [] where it will not read or is no list."""
+    try:
+        doc = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return []
+    return [c for c in doc if isinstance(c, dict)] if isinstance(doc, list) else []
+
+
 def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
     """The owner, 2026-12-30: "we need a large running list of companies and their catagories
     saved somewhere", then "Same sheet should say what service they use, if it can be read,
@@ -16023,11 +16032,14 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
     ledger names says it turned a crawler away; a record merged away counts under its one
     survivor, never two, a posting both listed once; a history file with no real date is
     skipped; a raw hiring note is said in plain words; dates are dates. And (third review,
-    2026-12-31): a fold reads a brand's was_id and a name before its bracket, never a live id
-    or NOT_FOLDED; a posting both records listed is one by its title, a company's own repeated
-    ids each count; a sharer says it shares the board, never that an unread one is read; a
-    robots.txt server error is no refusal; a careers page names a domain only off a link the
-    page shows; every ledger counts, the latest refusal dated, refresh's why first. A missing profiles
+    2026-12-31): a fold reads a brand's was_id and a name before its bracket, never a live id,
+    and HAND_FOLDS overrules it; a posting both records listed is one by its title however its
+    dashes were typed, one only the removed record listed still counts; a hashed id twice on a
+    night is one posting, an early id's repeats each one; a sharer says it shares the board,
+    never that an unread one is read; a robots.txt server error is no refusal; a careers page
+    names a domain only off a link the page shows; every ledger counts, the latest refusal
+    dated, refresh's why first; a note cut before its host's dot is looked up by its start,
+    one hit only. A missing profiles
     file, board or history costs those columns, never the workbook, and a ledger entry or
     giants field of the wrong shape costs nothing. And the nightly rebuilds it on a night the
     site gate's alarm sounds, never on one whose data commit did not land."""
@@ -16093,8 +16105,12 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
     nights = {"2026-12-01": ["zeta::A::1", "zeta::B::2", "zeta::C::3", "acme::A::1", "acme::B::2",
                              "gone::A::1", "old-co::A::1", "hand-old::S::1", "concourse::A::1"],
               # an early night's id has no hash: one title listed twice is two postings
-              "2026-12-02": [f"zeta::{k}::{k}" for k in "ABCDE"] + ["carry::A::1", "twin-co::A::1",
-                                                                     "survivor::X::9", "old-co::X::7",
+              # a hashed id twice is one posting on two rows; a name two companies claim
+              # (Twin Co) folds into neither; the removed record's copy of X is typed with an
+              # en dash, and Z only it listed
+              "2026-12-02": [f"zeta::{k}::{k}" for k in "ABCDE"] + ["zeta::A::A", "carry::A::1",
+                                                                     "twin-co::Q::1", "survivor::X::9",
+                                                                     "old-co::x \u2013::7", "old-co::Z::5",
                                                                      "survivor::Y::8", "handcount::Sales",
                                                                      "handcount::Sales", "gone-away::T::1"],
               "2026-02-30": ["zeta::Z::9"]}
@@ -16254,7 +16270,7 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
                          "Most postings in one night": 2,
                          "Hiring AEs? (12/30/26)": "Unknown - its robots.txt asks crawlers not to read it"},
         "Survivor Co": {"Ever had postings on the board": "Yes", "First night with postings": "2026-12-01",
-                        "Last night with postings": "2026-12-02", "Most postings in one night": 2,
+                        "Last night with postings": "2026-12-02", "Most postings in one night": 3,
                         "Hiring AEs? (12/30/26)": "Unknown - its robots.txt did not clear our reader, and the "
                                                   "reader reads nothing a robots.txt has not cleared"},
         "Concourse Tech": {"Job board service": "Ashby", "Can we read it?": "Yes", "Open roles on the board": 2,
@@ -16287,6 +16303,10 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
     # WHY A BOARD DOES NOT READ, in plain words and never the endpoint, host or raw error:
     # the workbook is public and build_site.sanitize keeps those off the public board
     ledger = {"jobs.fixture-two.example": {"why": "robots.txt answered 403"},
+              "jobsdotlessfixture.example": {"why": "a challenge"},
+              "ambigfixture-one.example": {"why": "a challenge"},
+              "ambigfixture-two.example": {"why": "robots.txt answered 403"},
+              "dotlessodd.example": "a challenge",
               "fixture-www.example": {"why": "robots.txt answered 429"},
               "jobs.fixture-twin.example": {"why": "a challenge"},
               "jobs.fixture-three.example": {"why": "robots.txt answered a challenge"},
@@ -16314,6 +16334,10 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
         "robots.txt on x.fixture.example answered HTTP 401: the site refused":
             "its robots.txt turns our reader away, and the reader reads nothing a robots.txt has not cleared",
         "HTTP 502 for https://api.fixture.example/x": "its server answered with an error",
+        # cut before its dot: looked up by its start, one hit only
+        "refused earlier this run: jobsdotless": "it turns our reader away with a bot challenge",
+        "refused earlier this run: ambigfixture": "it turned our reader away earlier in the same run",
+        "refused earlier this run: dotlessodd": "it turns our reader away with a bot challenge",
         "robots.txt on jobs.fixture.exa":
             "its robots.txt did not clear our reader, and the reader reads nothing a robots.txt has not cleared",
         "HTTP 410 for https://fixture.example/careers": "the board address on file answers 'gone' (HTTP 410)",
@@ -16345,6 +16369,19 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
     for a, b, aka, same in firms:
         if xl.same_firm(a, b, aka) is not same:
             errors += fail(f"same_firm({a!r}, {b!r}, {aka!r}) is {not same}, not {same}")
+    # HAND_FOLDS: a removed record's postings go to the firm whose board they were read off,
+    # or nowhere, whatever names the survivor carries; and each firm it names is on file
+    folds = {"to civix": ([{"id": "tadera", "also_known_as": ["GCR"]}, {"id": "civix"}], {"gcr": "civix"}),
+             "nowhere": ([{"id": "tadera", "also_known_as": ["GCR"]}], {}),
+             "concourse": ([{"id": "concourse-tech", "also_known_as": ["Concourse"]}], {})}
+    for why, (fcos, fwant) in folds.items():
+        if xl.merged_ids(fcos) != fwant:
+            errors += fail(f"merged_ids ({why}) is {xl.merged_ids(fcos)}, not {fwant}")
+    live_ids = {c.get("id") for c in (_doc_list(DATA / "companies.json"))}
+    for k, (to, _why) in xl.HAND_FOLDS.items():
+        if to and to not in live_ids:
+            errors += fail(f"HAND_FOLDS sends {k!r}'s postings to {to!r}, which is no longer on file: "
+                           f"say where they go now")
     # a careers page names a domain only off a link the company page would show
     pages = {"ftp://files.evil.example/x": "Careers page", "javascript:alert(1)": "Careers page",
              "not a url at all": "Careers page", "https://jobs.a.example/careers": "Careers page",
