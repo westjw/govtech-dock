@@ -534,9 +534,10 @@ jobs:
 
       - name: Say if the alert digests need a look (a stand-in, an unsettled claim, a KV blip)
         # SAID, NEVER FAILED (review, 2026-12-14). This step ended in exit 1,
-        # and role-review.yml runs only after a daily-refresh that SUCCEEDED,
+        # and role-review.yml then ran only after a daily-refresh that SUCCEEDED,
         # so every night the nightly stood in also skipped the role review and
-        # its quick rebuild. What the owner needs is to hear it: a warning on
+        # its quick rebuild (it runs after a failed one too since 2026-12-31; a
+        # red run still mails the owner a failure that is not one). What the owner needs is to hear it: a warning on
         # the run, a line in its summary, and ONE open issue, assigned (GitHub
         # mails the owner about an issue only when assigned), with a comment
         # for each later night until it is closed. Nothing here can fail.
@@ -627,9 +628,10 @@ jobs:
         # now, but its step is continue-on-error, so the run ended green and
         # nothing read the outcome: the exit code existed and reached nobody.
         # SAID, NEVER FAILED, by this file's own rule of 2026-12-14 (the alert
-        # digests' step above): role-review.yml runs only after a daily-refresh
-        # that SUCCEEDED, so failing the run over an ad would also skip the
-        # night's role review and its rebuild. The owner hears it as a warning
+        # digests' step above): role-review.yml then ran only after a daily-refresh
+        # that SUCCEEDED, so failing the run over an ad would also have skipped the
+        # night's role review and its rebuild (since 2026-12-31 it runs anyway; a red
+        # run still skips the AE email and the digests). The owner hears it as a warning
         # on the run, a line in its summary and ONE open issue, assigned
         # (GitHub mails the owner about an issue only when assigned), with a
         # comment for each later night until he closes it. Nothing here can
@@ -698,8 +700,20 @@ jobs:
         # the next workflow would ask those sites again. It is set aside before
         # the reset, put back over main's (no other workflow writes it) and goes
         # in this commit - alone, when the reader read and spent nothing.
-        if: ${{ always() && steps.build.outcome != 'skipped' && steps.data.outcome != 'success' }}
+        #
+        # WHETHER OR NOT THE BUILD RAN (blind review, 2026-12-31). It ran only
+        # when the build had: a night that failed before it (the claims, the
+        # crawl in refresh.py, an HQ step) folded its refusals into the ledger
+        # and lost them with the runner. Since 2026-12-31 role-review.yml runs
+        # right after a failed refresh, and would ask those hosts again within
+        # the 20 hours (ats.REFUSED_FOR). A night with no checkout has nothing
+        # to keep.
+        if: ${{ always() && steps.data.outcome != 'success' }}
         run: |
+          if [ ! -d .git ]; then
+            echo "No checkout: nothing the night read, spent or was refused can be on this runner."
+            exit 0
+          fi
           git config user.name "govtech-dock-bot"
           git config user.email "actions@users.noreply.github.com"
           git rebase --abort 2>/dev/null || true

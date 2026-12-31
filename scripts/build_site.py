@@ -456,8 +456,8 @@ class StaleData(Exception):
 # to sell to state and local government first or its title places it there. board.json
 # fell from about 15,000 postings to about 3,000 on purpose, and the best-of-the-week
 # baseline below would have refused every night for a week (and a red refresh skips the
-# AE email, the digests and the role review; the spreadsheet is rebuilt anyway since
-# 2026-12-30, from the board the gate refused). `--force` is all-or-
+# AE email and the digests; the spreadsheet is rebuilt anyway since 2026-12-30, from the
+# board the gate refused, and the role review runs after it since 2026-12-31). `--force` is all-or-
 # nothing and leaves the gate blind on the very nights a fetcher could also break.
 #
 # So a PERSON writes data/gate_rebaseline.json when the board's scope changes on purpose,

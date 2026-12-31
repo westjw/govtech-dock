@@ -33,10 +33,11 @@ WHAT IT CHECKS, and each one is a way this has actually gone wrong or could:
     Cloudflare build that failed left an old site live with a good board
     sitting unpublished - and GitHub emails nobody about a failed check from
     an app (launch audit, 2026-10-06). See deploy_faults().
-  - the daily role review still reaches main. It runs only after a refresh
-    that succeeded, and a refresh that went red after its data commit left
-    the day's roles on main with no review and nobody told. See
-    role_review_faults().
+  - the daily role review still reaches main. It ran only after a refresh
+    that succeeded until 2026-12-31 (now after one that failed too, never a
+    cancelled one, which a timeout is), and a refresh that went red after its
+    data commit left the day's roles on main with no review and nobody told.
+    See role_review_faults().
   - the weekly conference scrub still reaches main, once it runs on its own.
     Written and asleep until its workflow has an automatic trigger: a button
     nobody presses is not a scrub that stopped. See scrub_faults().
@@ -228,8 +229,9 @@ def deploy_status(env=None, fetch=None, now=None) -> list[tuple[str, str, bool]]
                  f"{type(e).__name__}: {e}", False)]
 
 
-# THE DAILY ROLE REVIEW (.github/workflows/role-review.yml) runs only after a nightly
-# refresh that SUCCEEDED. Three days with no review on main is the machinery, not a
+# THE DAILY ROLE REVIEW (.github/workflows/role-review.yml) runs after a nightly
+# refresh that succeeded or failed (since 2026-12-31; never after a cancelled one, and a
+# refresh past its timeout ends cancelled). Three days with no review on main is the machinery, not a
 # blip: one or two red refreshes in a row are the next night's review's to catch up
 # (it reads the oldest openings first).
 ROLE_REVIEW_DAYS = 3
@@ -246,8 +248,8 @@ ROLE_REVIEW_PAGES = 10
 def role_review_faults(env=None, fetch=None, now=None, root=None) -> list[tuple[str, str, bool]]:
     """No role review has reached main in ROLE_REVIEW_DAYS days (pre-push review, 2026-12-08).
 
-    role-review.yml follows only a refresh that concluded success, on purpose. But 6 of
-    the 30 refreshes before 2026-12-08 went red, every one in a step AFTER its data
+    role-review.yml followed only a refresh that concluded success until 2026-12-31 (now
+    one that failed too; never a cancelled one). 6 of the 30 refreshes before 2026-12-08 went red, every one in a step AFTER its data
     commit: that day's roles were on main, no review ran, and nothing said so, which is
     the silence the review was moved to GitHub to end (owner, 2026-12-08: "fix please.
     move the review to github"). So this asks GitHub whether a commit of the review's
@@ -293,12 +295,13 @@ def role_review_faults(env=None, fetch=None, now=None, root=None) -> list[tuple[
         if len(touched) < 100 and (not dates or min(dates) > since):
             return []
         return [(f"no role review has reached main in {ROLE_REVIEW_DAYS} days",
-                 "role-review.yml reads each night's new roles after a nightly refresh that SUCCEEDED. "
-                 "No commit of its own (\"Role review <date>: N read ...\") is on main since "
-                 f"{since:%Y-%m-%d %H:%M} UTC: the refreshes went red (a red refresh starts no "
-                 "review, though its roles reached main), the review itself failed every night (its "
-                 "runs in Actions say why: no key, the API refusing), or it was switched off. Roles "
-                 "are going unread; run it by hand from Actions (role-review, Run workflow)", True)]
+                 "role-review.yml reads each night's new roles after a nightly refresh that succeeded "
+                 "or failed. No commit of its own (\"Role review <date>: N read ...\") is on main since "
+                 f"{since:%Y-%m-%d %H:%M} UTC: the refreshes were cancelled or ran out of time (a "
+                 "refresh past its timeout ends cancelled and starts no review, though its roles may "
+                 "have reached main), the review itself failed every night (its runs in Actions say "
+                 "why: no key, the API refusing, main's self-test failing), or it was switched off. "
+                 "Roles are going unread; run it by hand from Actions (role-review, Run workflow)", True)]
     except Exception as e:                       # noqa: BLE001 - see docstring
         return [("could not ask GitHub whether the role review ran", f"{type(e).__name__}: {e}", False)]
 

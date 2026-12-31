@@ -34,7 +34,8 @@ Three rules that keep this from becoming a spam cannon:
      saying it plainly is the honest limit. Who hears it, and whether the run
      fails, is kv_trouble's rule: the nightly NEVER fails over it (a warning,
      and one assigned issue from refresh.yml's alarm step), since a red
-     daily-refresh also skips the night's role review; the morning on its
+     daily-refresh skips the AE email and the digests (and skipped the role
+     review until 2026-12-31); the morning on its
      turn and a person's --send fail; a dry run, which sent nothing, never
      does. The same for a subscription that could not be read, and for the
      list of subscriptions itself (KV.keys, asked three times).
@@ -541,9 +542,10 @@ def kv_trouble(sender: "str | None", send: bool, kinds: list, said: str) -> int:
     plain words.
 
     THE NIGHTLY NEVER FAILS OVER THEM (review, 2026-12-14). It exited 1, and
-    role-review.yml runs only after a daily-refresh that SUCCEEDED, so one
+    role-review.yml then ran only after a daily-refresh that SUCCEEDED, so one
     Cloudflare blip on one subscription cost the night's role review and its
-    quick rebuild, as an unsettled claim did before it. So, by who asked:
+    quick rebuild, as an unsettled claim did before it (it runs after a failed
+    one too since 2026-12-31; a red nightly still mails a failure that is none). So, by who asked:
       - the nightly, sending or standing in: a ::warning:: on the run, and the
         step outputs digest_trouble (the kinds, comma-joined) and digest_said
         (`said`), which refresh.yml's alarm step puts in the run's summary and
@@ -671,8 +673,9 @@ def main() -> int:
             + (", standing in for the morning" if role == "stand-in" else ""))
         # A CLAIM NOBODY COULD SETTLE (claim_day has tried three times) is the
         # sender's own rule, and the nightly's NEVER FAILS ITS RUN (review,
-        # 2026-12-14): role-review.yml runs only after a daily-refresh that
-        # succeeded, so a red nightly costs the night's role review as well.
+        # 2026-12-14): role-review.yml then ran only after a daily-refresh that
+        # succeeded, so a red nightly cost the night's role review as well (not
+        # since 2026-12-31; a red nightly still mails a failure that is none).
         if claimed is None and a.sender == "nightly" and role == "send":
             # BEFORE THE MORNING IS LIVE the nightly sends, as it did every
             # weekday before the claim existed (owner's rule for the move): no

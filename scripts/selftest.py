@@ -36780,6 +36780,127 @@ def check_the_ci_role_review_profiles_a_company_whose_only_waiting_roles_are_not
     return errors
 
 
+def check_a_company_whose_profile_failed_rests_a_week() -> int:
+    """A company whose profile failed goes after every other for MISS_REST_DAYS days.
+
+    Owner, 2026-12-31: "catagorize these please", of the 1,208 held roles at companies
+    nobody had profiled. The profile queue is the companies with the most waiting first,
+    and the same ones failed it every night (Thales, Palantir, RecDesk: "its own site would
+    not read"; HackerOne, Cribl: "neither read could say who buys"; 6 or 7 tries each from
+    12-20 to 12-29), so the 60-odd companies behind them were never tried. A failed company
+    rests (data/profile_misses.json, {company_id: {on, tries, why}}); a profile that lands
+    takes it out; a model read that did not come back is no miss; a dry run writes none."""
+    import datetime as dt
+    import review_roles as rr
+    errors = 0
+    today = dt.date.today()
+
+    def ago(n):
+        return (today - dt.timedelta(days=n)).isoformat()
+    iso = today.isoformat()
+    misses = {"x": {"on": ago(3), "tries": 2, "why": "its own site would not read"},
+              "old": {"on": ago(rr.MISS_REST_DAYS), "tries": 5, "why": "neither read could say who buys"},
+              "edge": {"on": ago(rr.MISS_REST_DAYS - 1), "tries": 1, "why": "w"},
+              "later": {"on": (today + dt.timedelta(days=2)).isoformat(), "tries": 1, "why": "w"},
+              "junk": {"on": "not a day", "tries": 1, "why": "w"}}
+    queue = [(c, []) for c in ("x", "y", "old", "edge", "later", "junk", "z")]
+    got = [c for c, _ in rr.rest_last(queue, misses, iso)]
+    if got != ["y", "old", "later", "junk", "z", "x", "edge"]:
+        errors += fail(f"rest_last gave {got}: the companies whose profile failed under {rr.MISS_REST_DAYS} days "
+                       f"ago last (x 3 days, edge {rr.MISS_REST_DAYS - 1}), each part in its order; one "
+                       f"{rr.MISS_REST_DAYS} days ago is due again, a day ahead or not a day rests nothing")
+    kept = rr.kept_misses(misses, [("y", "Y", "its own site would not read"), ("z", "Z", "a read did not come back"),
+                                   ("x", "X", "w" * 500)], {"old": {"buyers": "mixed"}}, iso)
+    if kept.get("y") != {"on": iso, "tries": 1, "why": "its own site would not read"} \
+            or kept.get("x") != {"on": iso, "tries": 3, "why": "w" * 200} or "z" in kept or "old" in kept \
+            or kept.get("edge") != misses["edge"] or list(kept) != sorted(kept):
+        errors += fail(f"kept_misses gave {kept}: a failure stamped today with one try more (its why cut to 200), "
+                       f"a model read that did not come back no miss, a company with a profile out, the rest "
+                       f"as they were, in id order")
+
+    # A WHOLE NIGHT: BCO waits most and its two reads disagree (a paid failure, the night's one
+    # slot); CCO is never tried. The next night BCO rests and CCO lands in that slot.
+    def note(cid, title):
+        return {"id": f"{cid}::{title}::x", "opening_id": f"{cid}::{title}", "company_id": cid,
+                "company": cid.split("-")[-1].upper(), "title": title, "quota_carrying": False,
+                "family": "engineering", "is_us": True, "location": "Columbus, OH",
+                "url": f"https://jobs.example.invalid/{cid}/{len(title)}", "first_seen": "2026-12-01"}
+    notes = [note(_RR_BCO, "Software Engineer"), note(_RR_BCO, "Support Engineer"), note(_RR_CCO, "Data Engineer")]
+    sites = {c: [{"url": f"https://{c}.example.invalid/", "text": f"{c} builds permitting software.\n"
+                  "Cities and counties across the US run their building departments on it."}]
+             for c in (_RR_BCO, _RR_CCO)}
+
+    def good(cid):
+        return dict(_RR_PROFILE, buyers="government-first", sources=[
+            {"url": f"https://{cid}.example.invalid/",
+             "quote": "Cities and counties across the US run their building departments on it."}])
+    said = []
+
+    def answer(system, user, kind):
+        if kind != "role-profile":
+            return {"verdicts": []}
+        cid = _RR_BCO if _RR_BCO in user else _RR_CCO
+        said.append(cid)
+        if cid == _RR_BCO:       # the two reads disagree on who buys
+            return dict(good(cid), buyers="mixed" if said.count(cid) % 2 else "government-first")
+        return good(cid)
+    files = _rr_files(profiles={})
+    files["board.json"] = {"generated": "2026-12-08", "postings": []}
+    files["held_roles.json"] = {"roles": notes}
+    with _rr_world(files, answer, sites=sites) as w:
+        rr.run(budget=rr.Budget(max_usd=5, max_profiles=1), dry_run=False, by="agent:role-review-ci-selftest")
+        night1 = json.loads((w.tmp / rr.PROFILE_MISSES).read_text()) if (w.tmp / rr.PROFILE_MISSES).exists() else {}
+        profs1 = json.loads((w.tmp / "scope_profiles.json").read_text())
+        tried1 = list(said)
+        said.clear()
+        rr.run(budget=rr.Budget(max_usd=5, max_profiles=1), dry_run=False, by="agent:role-review-ci-selftest")
+        night2 = json.loads((w.tmp / rr.PROFILE_MISSES).read_text())
+        profs2 = json.loads((w.tmp / "scope_profiles.json").read_text())
+        tried2 = list(said)
+    if set(tried1) != {_RR_BCO} or set((night1 or {})) != {_RR_BCO} or (night1.get(_RR_BCO) or {}).get("on") != iso \
+            or _RR_BCO in profs1 or _RR_CCO in profs1:
+        errors += fail(f"night 1 asked about {tried1}, kept the misses {night1} and the profiles {sorted(profs1)}: "
+                       f"wanted BCO alone tried (most waiting), its disagreeing reads a miss stamped today")
+    if set(tried2) != {_RR_CCO} or (profs2.get(_RR_CCO) or {}).get("buyers") != "government-first" \
+            or set(night2) != {_RR_BCO} or night2[_RR_BCO].get("tries") != 1:
+        errors += fail(f"night 2 asked about {tried2}, kept the misses {night2} and the profiles {sorted(profs2)}: "
+                       f"wanted BCO resting and CCO landed in the one slot, BCO's miss as it was")
+    # a dry run writes no miss; a profile that lands takes its company out
+    files["scope_profiles.json"] = {}
+    with _rr_world(files, answer, sites=sites) as w:
+        rr.run(budget=rr.Budget(max_usd=5, max_profiles=1), dry_run=True, by="agent:role-review-ci-selftest")
+        dry = (w.tmp / rr.PROFILE_MISSES).exists()
+    if dry:
+        errors += fail("a dry run wrote data/profile_misses.json: a dry run writes nothing but the spend log")
+    files["profile_misses.json"] = {_RR_CCO: {"on": ago(30), "tries": 4, "why": "its own site would not read"}}
+    files["held_roles.json"] = {"roles": [notes[2]]}
+    with _rr_world(files, answer, sites=sites) as w:
+        rr.run(budget=rr.Budget(max_usd=5, max_profiles=1), dry_run=False, by="agent:role-review-ci-selftest")
+        left = json.loads((w.tmp / rr.PROFILE_MISSES).read_text())
+        landed = json.loads((w.tmp / "scope_profiles.json").read_text())
+    if _RR_CCO in left or _RR_CCO not in landed:
+        errors += fail(f"CCO's profile landed ({_RR_CCO in landed}) and its old miss stayed ({left}): a profile on "
+                       f"file takes its company out of data/profile_misses.json")
+    # A FILE A PERSON EDITED BADLY never stops the night (blind review, 2026-12-31): an entry that
+    # is not an object, or a try count that is not a whole number, is read as no miss
+    files["profile_misses.json"] = {_RR_BCO: "2026-12-30", "acme": ["x"], _RR_CCO: {"on": ago(1), "tries": "two"}}
+    files["scope_profiles.json"] = {}
+    try:
+        with _rr_world(files, answer, sites=sites) as w:
+            got = rr.read_misses()
+            rr.run(budget=rr.Budget(max_usd=5, max_profiles=1), dry_run=False, by="agent:role-review-ci-selftest")
+            mended = json.loads((w.tmp / rr.PROFILE_MISSES).read_text())
+    except Exception as e:                       # noqa: BLE001 - the failure is the finding
+        errors += fail(f"a misses file with entries of the wrong shape stopped the night: {type(e).__name__}: {e}")
+    else:
+        if set(got) != {_RR_CCO} or got[_RR_CCO].get("tries") != 0 or not all(
+                isinstance(v, dict) and isinstance(v.get("tries"), int) for v in mended.values()):
+            errors += fail(f"a misses file with entries of the wrong shape read as {got} and was written back as "
+                           f"{mended}: only object entries are misses, a try count that is not a whole number "
+                           f"reads as 0, and what the run writes has that shape")
+    return errors
+
+
 def check_the_ci_role_review_lands_a_profile_only_on_two_agreeing_reads_it_can_find() -> int:
     """A company profile lands only when two independent reads agree on who buys and
     every quote in both is found by code on the page it names.
@@ -37186,15 +37307,42 @@ def check_the_ci_role_review_reads_a_mixed_companys_other_roles_and_lets_the_sle
             ("b", ["b::x", "b::y"]), ("a", ["a::x"]), ("d", ["d::x"]), ("c", ["c::x"])]:
         errors += fail(f"staff_order gave {rr.staff_order(items)}: the roles never read first, the company "
                        f"whose role waited longest first, ties to the one with most waiting, a second look last")
+    # THE ROLES WHOSE AD CAN BE READ FIRST (2026-12-31): given the companies, a never-read role
+    # on a Workday board (read by title alone) comes after every other never-read role, the
+    # order among them kept, and still before the second looks; a role whose own link is
+    # Workday's counts too. Nothing is dropped.
+    wd_cos = {"b": {"id": "b", "ats": {"type": "workday", "ref": "b/b/B"}}, "a": {"id": "a", "ats": {"type": "greenhouse"}},
+              "d": {"id": "d"}, "c": {"id": "c", "ats": {"type": "workday", "ref": "c/c/C"}}}
+    wd_items = items + [{"company_id": "e", "opening_id": "e::x", "first_seen": "2026-07-01", "earlier_read": None,
+                         "url": "https://e.wd1.myworkdayjobs.com/en-US/E/job/x"}]
+    got_wd = [(c, [i["opening_id"] for i in its]) for c, its in rr.staff_order(wd_items, wd_cos)]
+    if got_wd != [("a", ["a::x"]), ("d", ["d::x"]), ("e", ["e::x"]), ("b", ["b::x", "b::y"]), ("c", ["c::x"])]:
+        errors += fail(f"staff_order with the companies gave {got_wd}: the never-read roles whose ad can be read "
+                       f"first (a, d), then the title-only Workday ones in their own order (e by its link, then b), "
+                       f"then the second looks (c)")
+    if sorted(i["opening_id"] for _, its in rr.staff_order(wd_items, wd_cos) for i in its) != \
+            sorted(i["opening_id"] for i in wd_items):
+        errors += fail("staff_order with the companies dropped or doubled a role: it only reorders")
 
     asked_systems = []
 
     def answer(system, user, kind):
         asked_systems.append((kind, system))
         return _rr_staff_answer(system, user, kind)
+    ordered_with = []
+    real_order = rr.staff_order
+
+    def spy_order(items, cos=None):
+        ordered_with.append(cos)
+        return real_order(items, cos)
     with _rr_world(files, answer, ads={**_RR_ADS, **_RR_STAFF_ADS}) as w:
         out, msg = w.tmp / "summary.md", w.tmp / "commit.txt"
-        rc = rr.main(["--max-usd", "5", "--max-profiles", "0", "--summary", str(out), "--commit-message", str(msg)])
+        rr.staff_order = spy_order
+        try:
+            rc = rr.main(["--max-usd", "5", "--max-profiles", "0", "--summary", str(out),
+                          "--commit-message", str(msg)])
+        finally:
+            rr.staff_order = real_order
         said, commit = out.read_text(), msg.read_text()
         reviews = json.loads((w.tmp / "scope_reviews.json").read_text())
         scope = json.loads((w.tmp / "scope_decisions.json").read_text())
@@ -37218,6 +37366,9 @@ def check_the_ci_role_review_reads_a_mixed_companys_other_roles_and_lets_the_sle
         errors += fail(f"the review (exit {rc}) read {sorted(staff_asked)} as roles that are not sellers' and "
                        f"asked about {sorted(all_asked & {_RR_LONDON, _RR_GOV_ENG, _RR_GOV_BOP, _RR_BIZ_ENG})}: "
                        f"ACME's three US roles, never its London one, GOV's or BIZ's")
+    if not ordered_with or not all(isinstance(c, dict) and _RR_ACME in c for c in ordered_with):
+        errors += fail(f"the night ordered the roles that are not sellers' with {ordered_with!r} for the companies: "
+                       f"staff_order is handed them, so a title-only Workday role waits behind one with an ad")
     if any(s_ != (rr.STAFF_READER_SYSTEM if k == rr.KIND_STAFF else rr.STAFF_SKEPTIC_SYSTEM)
            for k, s_ in asked_systems if k in rr.STAFF_KINDS) or rr.KIND_STAFF_SKEPTIC not in kinds:
         errors += fail("the roles that are not sellers' were not read by their own reader and skeptic")
@@ -39371,21 +39522,33 @@ def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> in
     inputs = (on.get("workflow_dispatch") or {}).get("inputs") or {}
     # a profiles box too (2026-12-08): every family now waits until its company is profiled,
     # and a hand run with the owner's credit may profile more than the nightly ten; and the
-    # buyer reads' share (2026-12-15), the backfill's box once the regroup turns them on
-    if set(inputs) != {"max_usd", "dry_run", "max_profiles", "buyer_usd"} \
+    # buyer reads' share (2026-12-15), the backfill's box once the regroup turns them on;
+    # and the non-sellers' share (2026-12-31, with the owner's "raise that review cap"), so
+    # a press can set it. EVERY BOX'S DEFAULT IS THE CODE'S, so a press left as it is spends
+    # what a night would (a default that drifted from review_roles would bill another sum)
+    import review_roles as rr
+    want_defaults = {"max_usd": f"{rr.MAX_USD:.2f}", "max_profiles": str(rr.MAX_PROFILES),
+                     "staff_usd": f"{rr.STAFF_USD:.2f}", "buyer_usd": "0.25"}
+    if set(inputs) != {"max_usd", "dry_run", "max_profiles", "staff_usd", "buyer_usd"} \
             or (inputs.get("dry_run") or {}).get("type") != "boolean" \
-            or (inputs.get("buyer_usd") or {}).get("default") != "0.25":
-        errors += fail(f"role-review.yml's dispatch takes {sorted(inputs)}: a dollar box, a dry run, "
-                       f"a profiles box and the buyer reads' box (default 0.25)")
+            or {k: (inputs.get(k) or {}).get("default") for k in want_defaults} != want_defaults:
+        errors += fail(f"role-review.yml's dispatch takes {sorted(inputs)} with defaults "
+                       f"{ {k: (inputs.get(k) or {}).get('default') for k in want_defaults} }: a dollar box, a dry "
+                       f"run, a profiles box, the non-sellers' box and the buyer reads' box, each defaulting to "
+                       f"the code's {want_defaults}")
     jobs = wf.get("jobs") or {}
     job = jobs.get("review") or {}
     cond = re.sub(r"\s+", " ", str(job.get("if") or ""))
     if list(jobs) != ["review"] or cond.replace(" ", "") != (
-            "github.event_name=='workflow_dispatch'||(github.event.workflow_run.conclusion=='success'&&"
+            "github.event_name=='workflow_dispatch'||(contains(fromJSON('[\"success\",\"failure\"]'),"
+            "github.event.workflow_run.conclusion)&&"
             "github.event.workflow_run.head_branch=='main'&&"
             "github.event.workflow_run.head_repository.full_name==github.repository)"):
-        errors += fail(f"role-review.yml's job runs when {cond!r}: only after a refresh that succeeded, on "
-                       f"this repository, or by hand")
+        # after a refresh that failed too (2026-12-31): the nightly commits its data before its
+        # gate, and on the 9 of 21 nights it failed in December the review never ran; a
+        # cancelled or skipped refresh still starts nothing (a timeout ends "cancelled")
+        errors += fail(f"role-review.yml's job runs when {cond!r}: after a refresh that succeeded or failed, "
+                       f"on this repository's main, or by hand")
     conc = wf.get("concurrency") or {}
     if conc.get("group") != "govtech-dock-data" or conc.get("cancel-in-progress") != "false" \
             or wf.get("permissions") != {"contents": "write"}:
@@ -39406,6 +39569,10 @@ def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> in
         if (st.get("env") or {}).get("ROLE_REVIEW_PER_DAY") != day:
             errors += fail(f"role-review.yml's {st.get('name')!r} does not set ROLE_REVIEW_PER_DAY to {day}: a "
                            f"refresh's run is held to the day's cap, a run by hand to its own box")
+        if (st.get("env") or {}).get("ROLE_REVIEW_STAFF_USD") != "${{ inputs.staff_usd }}":
+            errors += fail(f"role-review.yml's {st.get('name')!r} does not hand the non-sellers' box to "
+                           f"ROLE_REVIEW_STAFF_USD: the share the review spends and the one it says it may "
+                           f"spend would differ from the box pressed")
         if (st.get("env") or {}).get("ROLE_REVIEW_BUYER_USD") != "${{ inputs.buyer_usd }}":
             errors += fail(f"role-review.yml's {st.get('name')!r} does not hand the buyer reads' box to "
                            f"ROLE_REVIEW_BUYER_USD: the share the review spends and the one it says it may "
@@ -39453,8 +39620,8 @@ def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> in
     must = ["data/scope_decisions.json", "data/scope_reviews.json", "data/scope_profiles.json",
             "data/held_roles.json", "data/board.json", "data/llm_log.jsonl", "data/admin_journal.jsonl",
             "data/journal_archive/2026-12.jsonl", "data/detail/acme.json", "data/buyer_reads.json",
-            "data/refusals/role-review.json"]
-    never = ["data/companies.json", "data/agent_proposals.json", "data/admin_journal.archive.jsonl",
+            "data/refusals/role-review.json", "data/profile_misses.json"]
+    never = ["data/companies.json", "data/profile_misses.json.tmp", "data/agent_proposals.json", "data/admin_journal.archive.jsonl",
              "data/refusals/conference-scrub.json", "data/refusals/role-review.json.tmp",
              "data/detail/sub/x.json", "scripts/review_roles.py", ".github/workflows/role-review.yml",
              "data/scope_reviews.json.bak", "xdata/board.json", "data/site_pages/acme.json",
@@ -126461,14 +126628,17 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
                     "lines when the data commit did not happen (or the data commit has no id "
                     "for it to ask)")
     cond = re.sub(r"\s+", " ", str(keep.get("if") or ""))
-    want = ("always()", "steps.build.outcome != 'skipped'",
-            f"steps.{data['id']}.outcome != 'success'")
+    want = ("always()", f"steps.{data['id']}.outcome != 'success'")
+    # WHETHER OR NOT THE BUILD RAN (blind review, 2026-12-31): a night that failed before the
+    # build folded its refusals into the ledger too, and role-review.yml now runs right after
+    # a failed refresh, so a keep step that waits for the build loses them and the review asks
+    # those hosts again
     if steps.index(keep) <= steps.index(data) or any(w not in cond for w in want) \
-            or keep.get("continue-on-error"):
+            or "steps.build" in cond or keep.get("continue-on-error"):
         errors += fail(f"refresh.yml's '{keep.get('name')}' step runs if {cond!r}, at step "
                        f"{steps.index(keep)} (the data commit is {steps.index(data)}): it comes "
-                       f"after the data commit and runs whenever the build ran and that commit "
-                       f"did not succeed ({' && '.join(want)})")
+                       f"after the data commit and runs whenever that commit did not succeed, "
+                       f"the build or not ({' && '.join(want)})")
     script = str(keep.get("run") or "")
     bash = shutil.which("bash")
     if not bash or not script:
@@ -126582,6 +126752,18 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
                                f"{want_reads if isinstance(want_reads, str) else sorted(want_reads)}), "
                                f"and nothing else the run wrote; a night that read nothing changes "
                                f"nothing")
+        # A NIGHT WITH NO CHECKOUT (the step runs whatever failed, the checkout too): nothing to
+        # keep, and the step says so and exits 0 rather than failing on git
+        bare = tmp / "no-checkout"
+        bare.mkdir()
+        r = subprocess.run([bash, "--noprofile", "--norc", "-eo", "pipefail", "-c", script], cwd=bare,
+                           env=dict(os.environ, RUNNER_TEMP=str(bare), GITHUB_SHA="0" * 40,
+                                    GIT_CEILING_DIRECTORIES=str(tmp)),
+                           capture_output=True, text=True, timeout=60)
+        if r.returncode != 0 or "No checkout" not in r.stdout:
+            errors += fail(f"refresh.yml's keep step on a runner with no checkout exited {r.returncode} "
+                           f"({(r.stdout + r.stderr).strip()[-200:]!r}): it runs whatever failed, so it says "
+                           f"there is nothing to keep and exits 0")
         # --carry puts onto main only the files on its list (merge_decisions.CARRY)
         import merge_decisions as MD
         keep_root, MD.ROOT = MD.ROOT, tmp / "carry"
@@ -156204,6 +156386,7 @@ def main() -> int:
     errors += check_the_ci_role_review_with_no_key_changes_nothing()
     errors += check_the_ci_role_review_lands_a_profile_only_on_two_agreeing_reads_it_can_find()
     errors += check_the_ci_role_review_profiles_a_company_whose_only_waiting_roles_are_not_sellers()
+    errors += check_a_company_whose_profile_failed_rests_a_week()
     errors += check_the_ci_role_review_never_reads_a_list_of_jobs_as_one_roles_page()
     errors += check_the_ci_role_review_never_reads_a_page_read_roles_careers_page()
     errors += check_the_ci_role_review_does_not_buy_a_workday_second_look()

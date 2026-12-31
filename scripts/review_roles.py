@@ -74,7 +74,8 @@ listed giant (scope_review.staff_set, roles.STAFF_READ_BUYERS), with the same re
 same skeptic, the same grounding and the same doors, under rules of their own
 (scope_review.STAFF_RULES: whom THIS JOB'S WORK serves, never the company as a whole):
   - ITS OWN SHARE, AFTER THE SELLERS: at most STAFF_USD (--staff-usd,
-    ROLE_REVIEW_STAFF_USD; $0.35) of what the sellers left of the run's cap, checked
+    ROLE_REVIEW_STAFF_USD; $1.00 since the owner's 2026-12-31 "raise that review cap", $0.35
+    before) of what the sellers left of the run's cap, checked
     before every call like every cap here, so it never takes a dollar the sellers'
     read of the same run could use and never lifts the run past its cap. On a
     refresh's run the share is a day's too: what it spent today comes off it;
@@ -181,7 +182,11 @@ KIND_PROFILE = "role-profile"
 KIND_STAFF = "role-review-staff"                  # a role that is not a seller's (2026-12-11)
 KIND_STAFF_SKEPTIC = "role-review-staff-skeptic"
 
-MAX_USD = 2.00                 # dollars a run, unless a flag or ROLE_REVIEW_MAX_USD says otherwise
+MAX_USD = 3.00                 # dollars a run, unless a flag or ROLE_REVIEW_MAX_USD says otherwise. RAISED
+                               # from $2.00 on the owner's word, 2026-12-31: "we also are going to need to
+                               # raise that review cap" ("we need as much pulling as possible"). The $2.00
+                               # never bound (12-11 to 12-29: about $1.10 a run); it is raised so the larger
+                               # non-sellers' share below has room after the sellers and the profiles
 MAX_CALLS = 250                # calls a run (ROLE_REVIEW_MAX_CALLS): a loop guard; the dollars bind first
                                # (measured with the model stubbed, 2026-12-08: at 120 the calls ran out at
                                # an estimated $1.55 of $2, since most companies in the backlog have one
@@ -200,7 +205,11 @@ BUYER_KINDS = (KIND_BUYER,)
 # may take, out of what the sellers left of the run's cap (ROLE_REVIEW_STAFF_USD,
 # --staff-usd). A ceiling checked against each call's worst case, like every cap here, so
 # a night spends somewhat under it.
-STAFF_USD = 0.35
+# RAISED to $1.00 on the owner's word, 2026-12-31 ("we also are going to need to raise that
+# review cap"): every run from 12-15 to 12-29 that reached these roles stopped at the $0.35,
+# at about 80 reads, with about 3,000 of them never read. Measured then: about $0.0033 a read,
+# and 2.5% of the reads whose ad was read let the role in.
+STAFF_USD = 1.00
 STAFF_SHARE_NAME = "the non-sellers' share"
 # THE BUYER READS (owner, 2026-12-15: "yes, build the model read"; the proposal he said yes
 # to: "It gets its own nightly cap of $0.25. ... It starts after the sheet lands"). After
@@ -1213,8 +1222,75 @@ def staff_queue(notes: list, cos: dict, profiles: dict, skip: set) -> list:
     return out
 
 
-def profile_phase(queue: list, cos: dict, profiles: dict, budget: Budget, report: dict) -> dict:
-    """Profile the companies in the queue that have none, oldest first. {cid: profile}."""
+# A PROFILE THAT FAILED RESTS (2026-12-31, the owner: "catagorize these please", of the
+# companies nobody had profiled). The queue is the companies with the most waiting first,
+# and the same ones failed it every night: from 12-20 to 12-29 Thales, Palantir, RecDesk,
+# InVita, CalAmp and PayNearMe ("its own site would not read") and HackerOne and Cribl
+# ("neither read could say who buys") were tried 6 or 7 times each, the ten slots went to
+# them, and the 60-odd companies behind them were never tried. So a company whose profile
+# failed (any reason profile_phase names, but a model read that did not come back) is put
+# after every other company for MISS_REST_DAYS days, then tried again in its turn (a site
+# can come back). data/profile_misses.json holds {company_id: {on, tries, why}}; a profile
+# that lands takes its company out. Nothing is fetched or bought to keep it.
+PROFILE_MISSES = "profile_misses.json"
+MISS_REST_DAYS = 7
+NOT_A_MISS = ("a read did not come back",)
+
+
+def read_misses() -> dict:
+    """{company_id: {on, tries, why}}: the companies whose profile failed (data/profile_misses.json).
+
+    ONLY WHAT HAS THAT SHAPE (blind review, 2026-12-31): an entry that is not an object, or a
+    `tries` that is not a whole number (a hand edit, a hand-settled rebase), would stop every
+    night in the profile phase until someone mended the file; such an entry is read as no
+    miss, and the next write drops it."""
+    got = sr.read_json(PROFILE_MISSES, {})
+    out = {}
+    for cid, v in (got.items() if isinstance(got, dict) else ()):
+        if not isinstance(cid, str) or not isinstance(v, dict):
+            continue
+        tries = v.get("tries")
+        out[cid] = {"on": v.get("on") if isinstance(v.get("on"), str) else None,
+                    "tries": tries if isinstance(tries, int) and not isinstance(tries, bool) and tries >= 0 else 0,
+                    "why": str(v.get("why") or "")[:200]}
+    return out
+
+
+def resting(cid: str, misses: dict, today: str) -> bool:
+    """Did this company's profile fail fewer than MISS_REST_DAYS days before `today`?"""
+    ago = _days_since((misses.get(cid) or {}).get("on"), today)
+    return ago is not None and 0 <= ago < MISS_REST_DAYS
+
+
+def rest_last(queue: list, misses: dict, today: str) -> list:
+    """The profile queue with the resting companies moved after the rest, each part in its
+    own order."""
+    return ([q for q in queue if not resting(q[0], misses, today)]
+            + [q for q in queue if resting(q[0], misses, today)])
+
+
+def kept_misses(misses: dict, skipped: list, landed, today: str) -> dict:
+    """The misses after a run: each company `skipped` names (profile_phase's
+    report["profiles_skipped"]: (id, name, why)) stamped `today`, one try more; each company
+    with a profile (`landed`: the profiles on file after the run) taken out. A model read
+    that did not come back is no miss."""
+    out = {k: dict(v) for k, v in (misses or {}).items() if isinstance(v, dict)}
+    for cid, _name, why in skipped or []:
+        if why in NOT_A_MISS:
+            continue
+        before = out.get(cid) or {}
+        out[cid] = {"on": today, "tries": int(before.get("tries") or 0) + 1, "why": str(why)[:200]}
+    for cid in landed or ():
+        out.pop(cid, None)
+    return dict(sorted(out.items()))
+
+
+def profile_phase(queue: list, cos: dict, profiles: dict, budget: Budget, report: dict,
+                  misses: dict | None = None, today: str | None = None) -> dict:
+    """Profile the companies in the queue that have none, oldest first, the ones whose
+    profile failed lately last (rest_last, `misses`). {cid: profile}."""
+    if misses:
+        queue = rest_last(queue, misses, today or dt.date.today().isoformat())
     known = set(cos)
     landed: dict = {}
     cap_usd = budget.max_usd * PROFILE_SHARE
@@ -1323,7 +1399,7 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
     if staff:
         sent_ads = {k: (v or "")[:AD_CAP] for k, v in ads.items()}
         # A SECOND LOOK IS BOUGHT ONLY FOR NEW WORDS: an ad already read is never read again
-        # unless it changed (the owner's ~$0.35 a night is for roles nobody has read)
+        # unless it changed (the owner's nightly share is for roles nobody has read)
         fresh = [it for it in items if not it.get("earlier_read")
                  or ad_changed(it["earlier_read"], sent_ads.get(it["opening_id"]))
                  or sr.retry_due(it["earlier_read"])]
@@ -1455,16 +1531,29 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
     return out
 
 
-def staff_order(items: list) -> list:
+def staff_order(items: list, cos: dict | None = None) -> list:
     """[(company_id, [items])] for the roles that are not sellers': THE ROLE THAT HAS WAITED
     LONGEST FIRST. Roles nobody has read come before second looks; then the company whose
     role has waited longest, ties to the company with the most waiting, then by id; within
     a company its oldest roles first. A capped night walks the backlog from its oldest end
-    (on 2026-12-11 that is Verkada's 207, waiting since 2026-08-18)."""
+    (on 2026-12-11 that is Verkada's 207, waiting since 2026-08-18).
+
+    THE ROLES WHOSE AD CAN BE READ BEFORE THE TITLE-ONLY ONES (2026-12-31, with the owner's
+    "raise that review cap"): given the companies (`cos`), a never-read role on a WORKDAY
+    board (_on_workday: this job never reads Workday, so its read sees the title alone) comes
+    after every other never-read role, in the same order among themselves. Measured 12-15 to
+    12-29: 450 of the 878 non-seller reads were such title-only Workday reads, and 1 of them
+    let its role in; with the ad read, 2.5% did. Nothing is skipped: a title can still settle
+    a role, and they are read once the others are. Without `cos`, the order is as before."""
     def age(it):
         return (str(it.get("first_seen") or "9999-99-99"), it["opening_id"])
+
+    def title_only(it):
+        return cos is not None and _on_workday(cos.get(it["company_id"]), it)
+    fresh = [it for it in items if not it.get("earlier_read")]
     out = []
-    for group in ([it for it in items if not it.get("earlier_read")],
+    for group in ([it for it in fresh if not title_only(it)],
+                  [it for it in fresh if title_only(it)],
                   [it for it in items if it.get("earlier_read")]):
         by: dict = collections.defaultdict(list)
         for it in group:
@@ -1544,7 +1633,7 @@ def staff_phase(items: list, cos: dict, profiles: dict, held: set, budget: Budge
     listing = listings(board_ops, [cos[c] for c in {it["company_id"] for it in items} if c in cos])
     out = []
     try:
-        for cid, its in staff_order(items):
+        for cid, its in staff_order(items, cos):
             if sub.stopped:
                 break
             out += read_company(cid, its, cos.get(cid) or {"id": cid, "name": cid}, profiles.get(cid),
@@ -2225,7 +2314,9 @@ def run(*, budget: Budget, dry_run: bool, by: str, require_key: bool = False) ->
                      f"compan(y/ies) with no seller to read: profiled after the brief's, most waiting first")
 
     # 1. THE COMPANY BEFORE ITS ROLES
-    landed = profile_phase(order(first) + staff, cos, profiles, budget, report)
+    today = dt.date.today().isoformat()
+    misses = read_misses()
+    landed = profile_phase(order(first) + staff, cos, profiles, budget, report, misses, today)
     if landed:
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -2240,6 +2331,12 @@ def run(*, budget: Budget, dry_run: bool, by: str, require_key: bool = False) ->
                               for cid, p in sorted(landed.items())]
         profiles = {**profiles, **landed}
         held = roles.held_companies(profiles)
+    # WHAT FAILED RESTS, WHAT LANDED IS OUT (rest_last): not on a dry run, which writes
+    # nothing of its own; every company with a profile on file now is out (the door's
+    # landings above, and one a person stored since)
+    after = kept_misses(misses, report["profiles_skipped"], profiles, today)
+    if not dry_run and after != misses:
+        (sr.DATA / PROFILE_MISSES).write_text(json.dumps(after, indent=1, sort_keys=True) + "\n")
 
     # 2. THE ROLES, with the profiles now on file
     items = sr.brief(board, companies, scope, reviews, fetch=False, profiles=profiles,

@@ -3,13 +3,14 @@ name: role-review
 # THE DAILY ROLE REVIEW, MOVED OFF THE OWNER'S MAC (owner, 2026-12-08: "fix please.
 # move the review to github"). It ran as a local scheduled task with Claude Code
 # agents and stopped every day at a permission prompt nobody answered: no role was
-# read from 2026-12-04. Here it runs after every successful nightly refresh, with
+# read from 2026-12-04. Here it runs after every nightly refresh that finished, with
 # the model through the repository's own door (scripts/llm.py), and lands what it
 # reads through scope_review.py's journalled doors. scripts/review_roles.py says
 # how it reads; CLAUDE.md, "The daily review", says why.
 #
 # IT SPENDS THE OWNER'S API BALANCE: at most ROLE_REVIEW_MAX_USD a run (default
-# $2.00, checked before every call), and on the runs a refresh starts that is a
+# $3.00 since the owner's 2026-12-31 "we also are going to need to raise that review
+# cap", $2.00 before; checked before every call), and on the runs a refresh starts that is a
 # DAY'S cap (ROLE_REVIEW_PER_DAY: what the review spent today comes off it, so a
 # second refresh or a re-run cannot buy a second day). A request that comes back
 # with nothing stops the run. The key reaches ONE step, the review itself, and a
@@ -17,6 +18,18 @@ name: role-review
 # nothing. WHATEVER FAILS AFTER A CALL, the spend lines are kept (the last step);
 # a night that landed nothing, billed nothing and kept nothing commits nothing (the
 # commit step).
+#
+# AFTER A NIGHTLY THAT FAILED TOO (2026-12-31, with the cap raise): the nightly
+# commits its data BEFORE its sanity gate and its last self-test, and it failed 9 of
+# the 21 nights from 12-11 to 12-31, each one a night the review never ran. A refresh
+# that failed still starts this run; what it reads is what main holds, and its own
+# self-test below runs before a dollar is spent, so a main that fails it spends
+# nothing. The refresh keeps its refusals ledger on main whenever its data commit did
+# not land (its last step), so this run never asks a host that refused the crawl. A
+# cancelled or skipped refresh starts nothing, and A REFRESH THAT RAN OUT OF TIME IS A
+# CANCELLED ONE (GitHub ends a job past timeout-minutes as "cancelled", never
+# "timed_out": morning-digests run 52398584876, 2026-12-28): the watchdog's three-day
+# check is what catches nights lost that way.
 #
 # THE LOGS AND THE SUMMARY ARE PUBLIC. They carry titles, company names, verdicts,
 # reasons and counts (on the board anyway), never an ad, a page or a key.
@@ -40,9 +53,9 @@ on:
   workflow_dispatch:
     inputs:
       max_usd:
-        description: "dollars this run may spend (default 2.00)"
+        description: "dollars this run may spend (default 3.00)"
         required: false
-        default: "2.00"
+        default: "3.00"
       dry_run:
         description: "read and judge, write nothing but the spend log"
         type: boolean
@@ -51,6 +64,10 @@ on:
         description: "companies this run may profile (default 10; profiles take at most half the dollars)"
         required: false
         default: "10"
+      staff_usd:
+        description: "dollars the roles that are not sellers' may take, of what the sellers leave of max_usd (default 1.00)"
+        required: false
+        default: "1.00"
       buyer_usd:
         description: "dollars the buyer reads may take, of max_usd (default 0.25; the one-time backfill after the regroup; nothing while review_roles.BUYER_PHASE is off)"
         required: false
@@ -68,11 +85,12 @@ concurrency:
 
 jobs:
   review:
-    # After a refresh that SUCCEEDED, on this repository's main (a run from
-    # anywhere else never reaches the key), or by hand.
+    # After a refresh that succeeded or FAILED (see the header; a timeout ends
+    # "cancelled" and starts nothing), on this repository's main (a run from anywhere
+    # else never reaches the key), or by hand.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
+      (contains(fromJSON('["success", "failure"]'), github.event.workflow_run.conclusion) &&
        github.event.workflow_run.head_branch == 'main' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
@@ -103,6 +121,7 @@ jobs:
           ROLE_REVIEW_DRY_RUN: ${{ inputs.dry_run }}
           ROLE_REVIEW_MAX_PROFILES: ${{ inputs.max_profiles }}
           ROLE_REVIEW_BUYER_USD: ${{ inputs.buyer_usd }}
+          ROLE_REVIEW_STAFF_USD: ${{ inputs.staff_usd }}
           ROLE_REVIEW_PER_DAY: ${{ github.event_name == 'workflow_run' }}
         run: |
           python scripts/llm.py --check
@@ -122,6 +141,7 @@ jobs:
           ROLE_REVIEW_DRY_RUN: ${{ inputs.dry_run }}
           ROLE_REVIEW_MAX_PROFILES: ${{ inputs.max_profiles }}
           ROLE_REVIEW_BUYER_USD: ${{ inputs.buyer_usd }}
+          ROLE_REVIEW_STAFF_USD: ${{ inputs.staff_usd }}
           ROLE_REVIEW_PER_DAY: ${{ github.event_name == 'workflow_run' }}
         run: |
           python scripts/review_roles.py --require-key \
@@ -181,7 +201,7 @@ jobs:
             # journal prunes into whichever archive files main uses)
             git add -A -- data
           fi
-          ALLOWED='^data/(refusals/role-review\.json|scope_decisions\.json|scope_reviews\.json|scope_profiles\.json|held_roles\.json|board\.json|buyer_reads\.json|llm_log\.jsonl|admin_journal\.jsonl|journal_archive/[^/]+|detail/[^/]+)$'
+          ALLOWED='^data/(refusals/role-review\.json|scope_decisions\.json|scope_reviews\.json|scope_profiles\.json|profile_misses\.json|held_roles\.json|board\.json|buyer_reads\.json|llm_log\.jsonl|admin_journal\.jsonl|journal_archive/[^/]+|detail/[^/]+)$'
           EXTRA=$(git diff --cached --name-only | grep -Ev "$ALLOWED" || true)
           if [ -n "$EXTRA" ]; then
             echo "refusing to commit what the review does not write:"

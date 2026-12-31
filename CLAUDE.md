@@ -2813,8 +2813,13 @@ rulings on those counts:
   stopped every day at a permission prompt nobody answered: no role was read
   from 2026-12-04 (nor from 10-28 to 11-18 before that). That task is RETIRED;
   `.github/workflows/role-review.yml` runs `scripts/review_roles.py` after every
-  nightly refresh that SUCCEEDED (`workflow_run` on `daily-refresh`, this
-  repository's main only) and by hand (a dollar box and a dry run that writes
+  nightly refresh that FINISHED (`workflow_run` on `daily-refresh`, this
+  repository's main only; a refresh that FAILED too since 2026-12-31: the nightly
+  commits its data before its gate, it failed 9 of 21 nights from 12-11, its last
+  step keeps its refusals ledger on main whenever its data commit did not land, and
+  the review's own self-test runs before it spends. A refresh past its timeout ends
+  "cancelled", never "timed_out", and starts no review: the watchdog catches those)
+  and by hand (a dollar box and a dry run that writes
   nothing but the spend log). The method is the task's, in code:
   the brief in-process (`scope_review.brief`, held roles and second looks
   included), oldest opening first so a capped run walks the backlog; company
@@ -2864,7 +2869,8 @@ rulings on those counts:
   verdict on it. Verdicts land through `scope_review.apply`
   (look, then `--write --by agent:role-review-ci-<date>`); nothing in the
   reviewer writes a decision file. CAPS, checked before every call against that
-  call's worst case: `ROLE_REVIEW_MAX_USD` (default $2.00), `ROLE_REVIEW_MAX_CALLS`
+  call's worst case: `ROLE_REVIEW_MAX_USD` (default $3.00; $2.00 until the owner's
+  2026-12-31 "we also are going to need to raise that review cap"), `ROLE_REVIEW_MAX_CALLS`
   (250), `ROLE_REVIEW_MAX_PAGES` (25), `ROLE_REVIEW_MAX_PROFILES` (10),
   `ROLE_REVIEW_MAX_MINUTES` (60: it stops asking and lands what it read, inside
   the step's 80-minute timeout), or the flags of the same names. On the runs a
@@ -2908,9 +2914,10 @@ rulings on those counts:
   WATCHDOG (`watchdog.role_review_faults`) opens its issue when no commit of the
   review's own ("Role review <date>: N read ...", never a dry run's or the
   keep-bill step's) has reached main in 3 days, once role-review.yml has been on
-  main that long: the review follows only a refresh that SUCCEEDED (its trigger
-  stays so), and 6 of the 30 refreshes before 2026-12-08 went red after their
-  data commit, leaving that day's roles on main with no review and nobody told;
+  main that long: the review followed only a refresh that SUCCEEDED until
+  2026-12-31 (now one that failed too, never a cancelled one, which a timeout is),
+  and 6 of the 30 refreshes before 2026-12-08 went red after their data commit,
+  leaving that day's roles on main with no review and nobody told;
   a failed question to GitHub is a soft "could not ask GitHub" note. The job summary is PUBLIC: roles read, each taken off as
   "Company: title - reason", today's UNCLEAR as "Company: title - link",
   profiles landed, spend, and the first line of `scope_review.py unclear`; never
@@ -3141,8 +3148,8 @@ rulings on those counts:
   command (`python3 scripts/build_site.py`: a refusal fails the build and leaves the old site
   up) and as refresh.yml's "Sound the alarm" step (`--check-only`, after the data commit; a
   red step there also skips the AE email and the digests, but not the spreadsheet since
-  2026-12-30, which runs on `steps.data.outcome == 'success'`; and the role
-  review follows only a refresh that succeeded). Its baseline is the best of the 7 newest
+  2026-12-30, which runs on `steps.data.outcome == 'success'`, nor the role review
+  since 2026-12-31, which follows a refresh that failed too). Its baseline is the best of the 7 newest
   snapshots before tonight's (`previous_snapshot`), so it keeps refusing until a week of
   smaller snapshots has replaced them, and `build_site.py --force` would leave it blind on
   the very nights a fetcher could also break. SO A RESCOPE IS WRITTEN DOWN
@@ -3217,8 +3224,16 @@ rulings on those counts:
   own companies, `review_roles.staff_queue` queues the unprofiled ones whose waiting roles
   are not sellers' (US or unplaced, not a giant, not ruled out, with a website), the most
   waiting openings first, under the SAME caps (`--max-profiles` 10 a run, `PROFILE_SHARE`
-  of the run's dollars, the $2.00 night): no dollar more is spent, so the tail takes weeks
-  at 10 a night, and raising `ROLE_REVIEW_MAX_PROFILES` is his call. The same day 123
+  of the run's dollars, the night's cap): no dollar more is spent, so the tail takes weeks
+  at 10 a night, and raising `ROLE_REVIEW_MAX_PROFILES` is his call. A PROFILE THAT FAILED
+  RESTS (2026-12-31, his "catagorize these please"): the same companies failed the top of
+  that queue every night (Thales, Palantir, RecDesk, InVita, CalAmp, PayNearMe: "its own
+  site would not read"; HackerOne, Cribl: "neither read could say who buys"; 6 or 7 tries
+  each from 12-20 to 12-29) and the 60-odd behind them were never tried. A company whose
+  profile failed (any reason but a model read that did not come back) goes after every
+  other for `MISS_REST_DAYS` (7) days, kept in `data/profile_misses.json`
+  ({company_id: {on, tries, why}}, in role-review.yml's ALLOWED list); a profile on file
+  takes the company out (`review_roles.rest_last`, `kept_misses`). The same day 123
   companies were profiled by hand-run readers (two blind readers agreeing, quotes found by
   code on their pages; commit "profiles: who buys, for 123 companies..."). The review of
   2026-12-08 changed five of them by hand, each with a dated `note`: Emphasys to mixed (it
@@ -3332,17 +3347,23 @@ rulings on those counts:
     quote that at least two, and at least half, of the company's OTHER ads read that night
     carry word for word is the company describing itself (its "About us" paragraph) and
     grounds nothing unless the role's own title carries it. Sellers do not get it (yet).
-  - SPEND: `STAFF_USD` $0.35 (`--staff-usd`, `ROLE_REVIEW_STAFF_USD`), out of what the
+  - SPEND: `STAFF_USD` $1.00 (`--staff-usd`, `ROLE_REVIEW_STAFF_USD`, and the workflow's
+    `staff_usd` box on a press; $0.35 until the owner's 2026-12-31 "raise that review cap":
+    every run from 12-15 to 12-29 that reached these roles stopped at the $0.35), out of what the
     sellers LEFT of the run's cap, on a sub-budget with the run's clock, calls and pages:
     it never takes a dollar the same run's sellers could use and never lifts a run past its
     dollar box. On a refresh's run it is a day's: what those kinds spent today comes off it,
     and they count toward the day's cap (`REVIEW_KINDS`), so on a day with two refreshes a
-    second run's sellers may have up to $0.35 less. A ceiling against each call's worst
-    case, so a night spends under it; at the 12-08 rate (about $0.007 an opening, reader
-    and skeptic) that is some 40 to 50 openings a night, so the backlog alone is months.
+    second run's sellers may have up to the share less. A ceiling against each call's worst
+    case, so a night spends under it. At the $0.35 and the 12-08 rate (about $0.007 an
+    opening, reader and skeptic) that was some 40 to 50 openings a night, and the backlog
+    was months; at $1.00 and the 12-15 to 12-29 rate ($0.0033 a read) it is about 300 a
+    night, so the ~3,000 never read take two to three weeks of nights that run.
   - ORDER: `staff_order`, roles never read first, then second looks; the company whose role
     has waited longest first (Verkada's, since 2026-08-18), ties to the most waiting; within
-    a company the oldest first.
+    a company the oldest first. Since 2026-12-31 a never-read role on a WORKDAY board (read
+    by title alone: this job never reads Workday) comes after every other never-read role:
+    450 of the 878 non-seller reads from 12-15 to 12-29 were those, and 1 let its role in.
   - READ ONCE: every read keeps `ad_sha` (`review_roles.ad_digest`, of the ad as sent,
     normalised) in `scope_reviews.json`; a second look (`second_look`: UNCLEAR a fortnight
     old) reaches the model only when the feed now gives an ad whose digest differs
@@ -5700,9 +5721,9 @@ starts, the 12-10 digest at 22:21 UTC). What holds now:
   `::warning::`, the run's summary, and one assigned issue ("The alert
   digests need a look", a comment for each later night while it is open),
   the same for a claim the nightly could not settle. It ended in `exit 1`
-  until review 2026-12-14, and role-review.yml runs only after a
-  daily-refresh that SUCCEEDED, so every stand-in night skipped the role
-  review. Without it a Wednesday flip cost a weekly
+  until review 2026-12-14, and role-review.yml ran only after a
+  daily-refresh that SUCCEEDED (until 2026-12-31: now after one that failed
+  too), so every stand-in night skipped the role review. Without it a Wednesday flip cost a weekly
   subscriber a week. It began at noon until review 2026-12-14: a nightly
   reaching its send step at 10 or 11 on the day the switch moved after a dry
   morning did a dry run too, and nobody was sent that weekday. A switch
