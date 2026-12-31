@@ -32,6 +32,19 @@ board does not read is said in plain words only, never the endpoint or the raw e
 public copy of the board never carries those (build_site.sanitize), and this workbook is
 committed to the public repo. A count the board could not take is left blank, never 0
 (board_state: ONLY a board we read makes a zero a fact).
+
+SAID AS THE COMPANY PAGE SAYS IT (second review, 2026-12-31). No board on file links no
+board: board_url there is the homepage, and the page never calls it a hiring board. A
+careers page is "Careers page", never "Own": 22 sit on another firm's service (ApplicantPro,
+Teamtailor, LinkedIn) and some on a parent's site, so one on another domain names that
+domain. A company filed under another's board (`shares_board_with`) is read, and its roles
+listed, under the holder: the sheet says so and takes the holder's read, never "read every
+night, 0". Roles a read board holds back are split as the site splits them (build_site.
+waiting_split): the ones a nightly read reaches wait to be read; the rest are not listed,
+with no promise of a read. A careers page whose host is in a refusals ledger says it turned
+our crawler away. A record merged into another (its name now one of the survivor's
+also_known_as, e.g. GCR into Tadera on 2026-12-23) has its postings counted under the
+survivor. A hiring note that is a raw read error is said in the same plain words.
 """
 from __future__ import annotations
 
@@ -63,12 +76,13 @@ ALL_HEAD, ALL_BAND = "34495E", "F2F4F4"
 ALL_HEADERS = ["Company", "Sector", "Category", "Also filed under", "Who buys",
                "Government line", "Sells to government?", "Job board service",
                "Can we read it?", "What the reader found", "Open roles on the board",
-               "Roles not listed yet", "Ever had postings on the board", "First night with postings",
+               "Roles waiting to be read", "Roles not listed, and why",
+               "Ever had postings on the board", "First night with postings",
                "Last night with postings", "Most postings in one night", "Job board link",
                "Website", None, "Location", "Description"]          # None: the hiring column
 ALL_HIRING = ALL_HEADERS.index(None)
-ALL_WIDTHS = [34, 22, 30, 40, 16, 30, 14, 24, 18, 70, 12, 12, 14, 14, 14, 12, 44, 34, 34, 26, 78]
-ALL_CENTER = {"Sells to government?", "Can we read it?", "Open roles on the board", "Roles not listed yet",
+ALL_WIDTHS = [34, 22, 30, 40, 16, 30, 14, 24, 18, 70, 12, 12, 40, 14, 14, 14, 12, 44, 34, 34, 26, 78]
+ALL_CENTER = {"Sells to government?", "Can we read it?", "Open roles on the board", "Roles waiting to be read",
               "Ever had postings on the board", "First night with postings",
               "Last night with postings", "Most postings in one night"}
 ALL_DATES = {"First night with postings", "Last night with postings"}
@@ -76,8 +90,18 @@ ALL_DATES = {"First night with postings", "Last night with postings"}
 # whether the nightly can read a company's board, in a few filterable words
 READ_YES, READ_PART, READ_NO = "Yes", "Partly", "No"
 READ_NONE, READ_OFF, READ_NEW = "No board on file", "Off the board", "Not on the board yet"
-SERVICE_NONE, SERVICE_OWN = "None on file", "Own careers page"
+SERVICE_NONE, SERVICE_PAGE = "None on file", "Careers page"
 EVER_YES, EVER_NO, EVER_UNKNOWN = "Yes", "No", "Unknown"
+# why a read board leaves a role it holds unlisted (build_site.NOT_LISTED), in a few words
+NOT_LISTED_WHY = {"b2b": "they also sell to businesses",
+                  "marker": "the title names work outside state and local government",
+                  "abroad": "placed outside the US", "unknown": "who buys from them is not known"}
+# the refusal ledgers every crawler on the board's address keeps (data/refusals/)
+LEDGERS = ("refresh", "links", "news", "conference-scrub", "role-review")
+# a hiring note that is a raw read error (a host, an address, an HTTP status), never printed
+RAW_NOTE = re.compile(r"https?://|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|io|net|org|co|us|ai|gov|app|"
+                      r"cloud|hr)\b|HTTP \d{3}|network error|non-JSON|no jobs parsed|"
+                      r"refused earlier this run|robots\.txt on|redirects from", re.I)
 
 # the profile's own words, as a person reads them; anything else on file is said as it is
 WHO = {"government-first": "Government first", "mixed": "Mixed",
@@ -100,7 +124,7 @@ LISTS = "Lists"
 LAST_ROW = 1048576            # Excel's last row
 
 
-def row_values(comp: dict, trace: tuple | None = None) -> list:
+def row_values(comp: dict, trace: tuple | None = None, ledger: dict | None = None) -> list:
     """One spreadsheet row. Optional fields render blank rather than crashing
     the run: this exporter once killed a 41-minute refresh over a missing
     year_founded, taking the day's uncommitted data with it. Only the fields
@@ -109,9 +133,16 @@ def row_values(comp: dict, trace: tuple | None = None) -> list:
     `trace` is (floors, out_of_scope) from conference_trace: the description's
     "exhibited at" list is cut to the tags that show, as the board ships it.
     A tag no floor on file lists is held (owner, 2026-12-23) and the workbook
-    refresh.yml commits to the public repo must not name it either."""
+    refresh.yml commits to the public repo must not name it either.
+
+    A note that is a raw read error ("HTTP 404 for https://api.ashbyhq.com/pos", "refused
+    earlier this run: ats.rippling.c") is said in read_trouble's plain words: the board
+    never ships it, and this file is public (second review, 2026-12-31)."""
     h = comp["hiring"]
-    hire_text = h["status"] + (f" - {h['note']}" if h.get("note") else "")
+    note = h.get("note")
+    if note and h.get("status") == "Unknown" and RAW_NOTE.search(str(note)):
+        note = read_trouble(note, ledger or {})
+    hire_text = h["status"] + (f" - {note}" if note else "")
     # EVERY OTHER GROUP IT IS FILED UNDER (placements.filings): the company
     # sits on its main group's tab only, so this column is the one place the
     # workbook says it is on other shelves too
@@ -161,6 +192,40 @@ def hidden_links() -> set:
         return set()
 
 
+def refusals() -> tuple:
+    """(the refresh ledger's hosts, every ledger's hosts with the latest refusal of each):
+    data/refusals/<name>.json {"hosts": {host: {"at", "why"}}}. The first names why a board
+    the nightly reads would not answer; the second, why a careers page it cannot list
+    turned a crawler away (the link check and the newsroom reader ask the same hosts)."""
+    def hosts(name):
+        h = _read(f"refusals/{name}.json", {}).get("hosts")
+        return {k: v for k, v in h.items() if isinstance(v, dict)} if isinstance(h, dict) else {}
+    refresh, every = hosts("refresh"), {}
+    for name in LEDGERS:
+        for host, e in hosts(name).items():
+            if str(e.get("at") or "") >= str((every.get(host) or {}).get("at") or ""):
+                every[host] = e
+    return refresh, every
+
+
+def host_key(url) -> str:
+    """The one name a host is refused under (ats.refusal_key), "" for none."""
+    try:
+        import ats
+        return ats.refusal_key(url)
+    except Exception:                              # noqa: BLE001 - no key, no lookup
+        return ""
+
+
+def turned_away(org: dict, every: dict) -> str:
+    """"; <why> (noted <date>)" where the board's own host is in a refusals ledger."""
+    e = every.get(host_key(org.get("board_url"))) if every else None
+    if not isinstance(e, dict) or not e.get("why"):
+        return ""
+    on = str(e.get("at") or "")[:10]
+    return f"; {read_trouble(e['why'], {})}" + (f" (noted {on})" if on else "")
+
+
 def orgs_by_id(board: dict) -> dict:
     """{company id: its organization record on the board}."""
     return {o.get("id"): o for o in board.get("organizations") or [] if isinstance(o, dict)}
@@ -178,16 +243,28 @@ def open_roles(org: dict | None):
     return n if n or build_site.board_state(org) == "read" else None
 
 
-def not_listed(org: dict | None):
-    """The roles a read board holds back until something places them in SLED (its
-    `unread_waiting`: build_board.mark_waiting), or None. Beside an open count of 0 it is
-    the difference between "nothing open" and "10 waiting": the site never prints the
-    first over the second (index.html's company card, waitingCorner)."""
+def waiting(org: dict | None) -> tuple:
+    """(roles waiting to be read, "N: why" of the roles not listed) for a read board, as
+    build_site.waiting_split and index.html's waitingCorner split its `unread_waiting`: a
+    role a nightly read reaches waits to be read; one none reaches is not listed, with no
+    promise of a read (the review of 2026-12-08). (None, "") off a read board, and where
+    nothing is held: beside an open count of 0 the split is the difference between
+    "nothing open", "10 waiting" and "10 not listed"."""
     import build_site
     if not isinstance(org, dict) or build_site.board_state(org) != "read":
-        return None
-    n = org.get("unread_waiting")
-    return n if isinstance(n, int) and n > 0 else None
+        return None, ""
+    if not isinstance(org.get("unread_waiting"), int) or org["unread_waiting"] <= 0:
+        return None, ""
+    try:
+        wait, rest = build_site.waiting_split(org)
+    except (TypeError, ValueError):
+        return None, ""
+    gone = sum(k for _, k in rest)
+    if len(rest) == 1:
+        why = NOT_LISTED_WHY.get(rest[0][0], rest[0][0])
+    else:
+        why = "; ".join(f"{k} {NOT_LISTED_WHY.get(w, w)}" for w, k in rest)
+    return (wait or None), (f"{gone} ({why})" if gone else "")
 
 
 def sort_key(comp: dict) -> tuple:
@@ -224,28 +301,55 @@ def board_service(comp: dict, org: dict | None, names: dict) -> str:
         if isinstance(pa, dict) and pa.get("label"):
             name += f"; posts on {pa['label']}"
         return name
-    name = SERVICE_OWN if t == "html" else names.get(t, t)
+    name = names.get(t, t)
+    if t == "html":
+        # NEVER "Own" (second review, 2026-12-31): a careers page is often a page on another
+        # firm's service (genasys.applicantpro.com, ycombinator.com) or a parent's site
+        name = SERVICE_PAGE
+        site = _domain(comp.get("website"))
+        page = _domain(org.get("board_url")) if isinstance(org, dict) else ""
+        if page and page != site:
+            name += f" on {page}"
     owner = str((org.get("board_owner") if isinstance(org, dict) else None) or "").strip()
-    return name + (f", under {owner}" if owner and not same_firm(comp.get("name"), owner) else "")
+    if owner and not same_firm(comp.get("name"), owner, comp.get("also_known_as")):
+        name += f", under {owner}"
+    return name
 
 
-def same_firm(name, owner) -> bool:
+def _domain(url) -> str:
+    """A link's domain as a person reads it: its last two labels, three under a two-letter
+    country's "co"/"com"/"org"/"gov"/"ac" ("example.co.uk"), "" for none."""
+    k = host_key(url) if url else ""
+    parts = [p for p in k.split(".") if p]
+    if len(parts) >= 3 and len(parts[-1]) == 2 and parts[-2] in ("co", "com", "org", "gov", "ac", "net"):
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:]) if len(parts) >= 2 else k
+
+
+def same_firm(name, owner, aka=None) -> bool:
     """Whether a board's owner is only the company's own name over again. The board
     names its owner as the board itself does, so "Gainwell Technologies LLC" owns
     Gainwell's, "Eightfold" Eightfold AI's and "Veralto" that of "Hach (Veralto)",
     beside real parents (Brightly's board is Siemens', Accruent's Fortive's). The same
     firm when one name starts with the other ("VR Systems, Inc", "4M") or either's first
-    word of three letters or more is inside the other, as letters and digits. An acronym
-    stays shown ("Edulog" under "Education Logistics"): a wrong "under" there is the
-    same firm's long name, never a stranger's."""
+    word of three letters or more is inside the other, as letters and digits; also when
+    the owner is one of the company's own other names (`also_known_as`: "Edulog" is
+    "Education Logistics") or the company's name is the owner's initials ("GET" is "Global
+    Enterprise Technologies"). One left shown ("FMX" under "Facilities Management Express")
+    is the same firm's long name, never a stranger's."""
     def words(x):
         return re.findall(r"[a-z0-9]+", str(x or "").casefold())
     a, b = words(name), words(owner)
     if not a or not b:
         return True
     ja, jb = "".join(a), "".join(b)
-    return (ja.startswith(jb) or jb.startswith(ja)
-            or (len(b[0]) >= 3 and b[0] in ja) or (len(a[0]) >= 3 and a[0] in jb))
+    if (ja.startswith(jb) or jb.startswith(ja)
+            or (len(b[0]) >= 3 and b[0] in ja) or (len(a[0]) >= 3 and a[0] in jb)):
+        return True
+    if any("".join(words(n)) == jb for n in (aka if isinstance(aka, list) else [])):
+        return True
+    initials = "".join(w[0] for w in b)
+    return len(initials) >= 3 and (a[0] == initials or ja == initials)
 
 
 _HOST = re.compile(r"[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+", re.I)
@@ -263,34 +367,54 @@ def read_trouble(text, ledger: dict) -> str:
         frag = frag.lower().rstrip(".-")
         hits = [h for h in ledger if h == frag] or [h for h in ledger if h.startswith(frag)]
         if len(hits) == 1:
-            full += " " + str((ledger[hits[0]] or {}).get("why") or "")
+            e = ledger[hits[0]]
+            full += " " + str((e.get("why") if isinstance(e, dict) else e) or "")
             break
     t = full.lower()
+    # a status is a status only as one ("HTTP 404", "answered 403"): Gainwell's reason
+    # names a posting count ("list states 404 postings"), never an answer
+    status = set(re.findall(r"(?:http|answered|status|a)\s*:?\s*(\d{3})\b", t))
     if "robots.txt" in t and ("network error" in t or "did not" in t or " did n" in t):
         return "its robots.txt did not answer, and the reader reads nothing a robots.txt has not cleared"
     if "challenge" in t:
         return "it turns our reader away with a bot challenge"
     if "robots.txt" in t and ("asks crawlers not" in t or "disallow" in t):
         return "its robots.txt asks crawlers not to read it"
-    if "robots.txt answered 4" in t or ("robots.txt" in t and "403" in t):
+    if "robots.txt answered 4" in t or ("robots.txt" in t and ("403" in status or " answered" in t)):
         return "its robots.txt turns our reader away, and the reader reads nothing a robots.txt has not cleared"
-    if "429" in t:
-        return "it asked our reader to slow down (HTTP 429)"
-    if "404" in t:
-        return "the board address on file answers 'not found' (HTTP 404)"
-    if "403" in t or "refused" in t:
-        return "it turns our reader away (HTTP 403)"
+    if "robots.txt" in t:
+        return "its robots.txt did not clear our reader, and the reader reads nothing a robots.txt has not cleared"
     if "list states" in t:
         return "its list names more postings than it let us read"
+    if "429" in status:
+        return "it asked our reader to slow down (HTTP 429)"
+    if "404" in status:
+        return "the board address on file answers 'not found' (HTTP 404)"
+    if "410" in status:
+        return "the board address on file answers 'gone' (HTTP 410)"
+    if "redirects" in t:
+        return "the board address on file sends our reader round in redirects"
+    if "401" in status:
+        return "it asks our reader to sign in (HTTP 401)"
+    if "403" in status:
+        return "it turns our reader away (HTTP 403)"
+    if any(c.startswith("5") for c in status):
+        return "its server answered with an error"
+    if "refused" in t:
+        return "it turned our reader away earlier in the same run"
     if "non-json" in t or "no jobs parsed" in t or "no enumerable" in t:
         return "it answered, but no postings could be read off it"
     return "the read failed"
 
 
-def can_read(comp: dict, org: dict | None, generated, ledger: dict) -> tuple:
+def can_read(comp: dict, org: dict | None, generated, ledger: dict,
+             every: dict | None = None) -> tuple:
     """(can the nightly read this company's board, what it found), in the words the
-    company page uses: build_site.board_state, no_board_note, unread_since, last_looked."""
+    company page uses: build_site.board_state, no_board_note, unread_since, last_looked.
+    `every` is every ledger's hosts (refusals()): a careers page the nightly cannot list,
+    or one the page reader reads, whose own host turned a crawler away says so."""
     import build_site
+    every = every or {}
     if not isinstance(org, dict):
         oos = comp.get("out_of_scope")
         if oos:
@@ -313,11 +437,13 @@ def can_read(comp: dict, org: dict | None, generated, ledger: dict) -> tuple:
         return READ_NO, read_trouble(fail, ledger) + " last night" + since
     if state == "read":
         pr = org.get("page_read")
-        giants = sorted(k for k, n in (org.get("on_giants_board") or {}).items() if n)
+        g = org.get("on_giants_board")
+        giants = sorted(str(k) for k, n in (g.items() if isinstance(g, dict) else ()) if n)
         under = f"; its postings are read on {', '.join(giants)}'s board" if giants else ""
         if isinstance(pr, dict) and pr.get("kind"):
             return READ_YES, ("its careers page is read by the page reader"
-                              + (f", last on {pr['on']}" if pr.get("on") else "") + under)
+                              + (f", last on {pr['on']}" if pr.get("on") else "")
+                              + turned_away(org, every) + under)
         return READ_YES, "read every night" + under
     if org.get("unreadable"):
         return READ_NO, read_trouble(org["unreadable"], ledger) + since
@@ -325,14 +451,52 @@ def can_read(comp: dict, org: dict | None, generated, ledger: dict) -> tuple:
     note = "a custom careers page the nightly reader cannot list"
     if fail:
         note += f" ({read_trouble(fail, ledger)} last night)"
+    note += turned_away(org, every)
     return READ_NO, note + (f"; last looked at on {last}" if last else "") + since
 
 
-def postings_history(folder: pathlib.Path) -> tuple:
+def shared_read(comp: dict, org: dict | None, orgs: dict, names: dict, reads: dict):
+    """(holder's name, its can_read) where this company is filed under another company's
+    board (`shares_board_with`: build_board reads the board once, under the holder, and
+    lists its roles there), or None. Nobody reads a board for the follower itself, so its
+    own record says "read every night" over a count of 0 that nobody took."""
+    hid = org.get("shares_board_with") if isinstance(org, dict) else None
+    holder = orgs.get(hid) if isinstance(hid, str) else None
+    if not isinstance(holder, dict):
+        return None
+    hname = str(holder.get("name") or hid)
+    state, found = can_read(holder, holder, reads.get("generated"), reads.get("ledger") or {},
+                            reads.get("every") or {})
+    return hname, state, f"its board is {hname}'s, read and listed under {hname}: {found}"
+
+
+def merged_ids(companies: list) -> dict:
+    """{an id no longer on file: the company it was merged into}, where exactly one company
+    names it among its own other names (`also_known_as`, `brands`: a merge writes the
+    removed record's name there, e.g. "GCR" on Tadera, "Emergency Reporting" on ESO). A
+    name two companies claim folds nowhere: a wrong fold would hand one firm another's
+    record."""
+    live = {c.get("id") for c in companies}
+    seen: dict = {}
+    for c in companies:
+        names = list(c.get("also_known_as") or []) + [
+            b.get("name") if isinstance(b, dict) else b for b in (c.get("brands") or [])]
+        for n in names:
+            k = re.sub(r"[^a-z0-9]+", "-", str(n or "").casefold()).strip("-")
+            if k and k not in live:
+                seen.setdefault(k, set()).add(c.get("id"))
+    return {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
+
+
+def postings_history(folder: pathlib.Path, merged: dict | None = None) -> tuple:
     """({company id: (first night, last night, most postings in one night)}, the first
     night on record or None), off the board's nightly snapshots (data/history, one
     `ids` list a night, each id "<company id>::<title>::<hash>"). None where there is no
-    record at all: then nobody can say a company never had a posting."""
+    record at all: then nobody can say a company never had a posting. An id merged away
+    (merged_ids) counts under its survivor, a posting both listed on one night once; a
+    night whose date is no real date is skipped, never a crash that leaves the nightly's
+    sheet stale."""
+    merged = merged or {}
     by: dict = {}
     start = None
     for f in sorted(folder.glob("*.json")) if folder.is_dir() else []:
@@ -344,13 +508,18 @@ def postings_history(folder: pathlib.Path) -> tuple:
         day = str((snap.get("date") if isinstance(snap, dict) else None) or f.stem)[:10]
         if not isinstance(ids, list) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
             continue
+        try:
+            dt.date.fromisoformat(day)
+        except ValueError:
+            continue
         start = day if start is None or day < start else start
         night: dict = {}
         for i in ids:
             if isinstance(i, str) and "::" in i:
-                co = i.split("::", 1)[0]
-                night[co] = night.get(co, 0) + 1
-        for co, n in night.items():
+                co, rest = i.split("::", 1)
+                night.setdefault(merged.get(co, co), set()).add(rest)
+        for co, keys in night.items():
+            n = len(keys)
             first, last, most = by.get(co, (day, day, 0))
             by[co] = (min(first, day), max(last, day), max(most, n))
     return by, start
@@ -374,13 +543,31 @@ def all_values(comp: dict, profiles: dict, orgs: dict, trace: tuple | None = Non
     its job board and the board's record of it beside them. `reads` carries what the
     board columns need ({"names", "ledger", "generated", "history", "start"}); without
     it they say nobody knows rather than guess."""
+    import build_site
     reads = reads or {}
-    name, location, _year, category, desc, hire_text, also = row_values(comp, trace)[:7]
+    name, location, _year, category, desc, hire_text, also = row_values(
+        comp, trace, reads.get("ledger"))[:7]
     org = orgs.get(comp.get("id"))
     sells = comp.get("sells_to_gov")
-    state, found = can_read(comp, org, reads.get("generated"), reads.get("ledger") or {})
-    link = (org or {}).get("board_url") if isinstance(org, dict) else None
+    names = reads.get("names") or {}
+    service = board_service(comp, org, names)
+    state, found = can_read(comp, org, reads.get("generated"), reads.get("ledger") or {},
+                            reads.get("every") or {})
+    # no board on file links no board: board_url there is the homepage (build_site, the
+    # company page: "Open their hiring board" only where state != "none")
+    link = org.get("board_url") if isinstance(org, dict) and build_site.board_state(org) != "none" else None
     ever = ever_values(comp, reads.get("history") or {}, reads.get("start"))
+    count, (wait, gone) = open_roles(org), waiting(org)
+    shared = shared_read(comp, org, orgs, names, reads)
+    if shared:
+        hname, state, found = shared
+        service += f", shared with {hname}"
+        count, wait, gone = None, None, ""
+        if ever[0] == EVER_NO:
+            held = ever_values(orgs[org["shares_board_with"]], reads.get("history") or {},
+                               reads.get("start"))
+            if held[0] == EVER_YES:
+                ever = [f"Yes, under {hname}", None, None, None]
     site = comp.get("website") or ""
     if site in (reads.get("hidden") or ()) or state == READ_OFF:
         site = ""
@@ -388,9 +575,10 @@ def all_values(comp: dict, profiles: dict, orgs: dict, trace: tuple | None = Non
            "Also filed under": also, "Who buys": who_buys(comp, profiles),
            "Government line": gov_line(comp, profiles),
            "Sells to government?": SELLS.get(sells, str(sells or "")),
-           "Job board service": board_service(comp, org, reads.get("names") or {}),
+           "Job board service": service,
            "Can we read it?": state, "What the reader found": found,
-           "Open roles on the board": open_roles(org), "Roles not listed yet": not_listed(org),
+           "Open roles on the board": count, "Roles waiting to be read": wait,
+           "Roles not listed, and why": gone,
            "Ever had postings on the board": ever[0], "First night with postings": ever[1],
            "Last night with postings": ever[2], "Most postings in one night": ever[3],
            "Job board link": str(link) if link and str(link).startswith("http") else "",
@@ -414,9 +602,12 @@ def main() -> None:
     profiles = _read("scope_profiles.json", {})
     board = _read("board.json", {})
     orgs = orgs_by_id(board)
-    history, start = postings_history(DATA / "history")
-    ledger = _read("refusals/refresh.json", {}).get("hosts")
-    reads = {"names": _ats_names(), "ledger": ledger if isinstance(ledger, dict) else {},
+    history, start = postings_history(DATA / "history", merged_ids(companies))
+    refresh, every = refusals()
+    # a read's reason names its host: the refresh's own ledger first, then any other
+    # crawler's (a host the link check was refused by is skipped by the nightly too)
+    ledger = {**every, **refresh}
+    reads = {"names": _ats_names(), "ledger": ledger, "every": every,
              "generated": board.get("generated"), "history": history, "start": start,
              "hidden": hidden_links()}
     schema = json.load(open(DATA / "schema.json"))
@@ -469,9 +660,11 @@ def main() -> None:
         "company's profile (No profile yet where it has none). Can we read it? is last night's "
         "read of its job board, also on a night the site gate kept that board off the site. "
         "The postings columns are the board's nightly record"
-        + (f", which starts {start}" if start else " (none on file)") + ". A blank count "
-        "is one nobody could take. Filter any column; edit data/companies.json, never this "
-        "file.", "govtech-dock")
+        + (f", which starts {start}" if start else " (none on file)") + ", a record merged "
+        "into another counted under the one kept. A blank count is one nobody could take; a "
+        "company filed under another's board has its roles counted there. Roles waiting are "
+        "read once something places them in SLED; roles not listed are not. Filter any "
+        "column; edit data/companies.json, never this file.", "govtech-dock")
 
     for k, sec in enumerate(schema["sectors"], start=1):
         col = get_column_letter(k)        # this tab's column on LISTS
@@ -485,7 +678,9 @@ def main() -> None:
         rows.sort(key=lambda c: sec["categories"].index(c["category"]))  # stable: keeps file order within category
         r = 2
         for comp in rows:
-            values = row_values(comp, trace) + [who_buys(comp, profiles), open_roles(orgs.get(comp.get("id")))]
+            org = orgs.get(comp.get("id"))
+            values = row_values(comp, trace, ledger) + [
+                who_buys(comp, profiles), None if shared_read(comp, org, orgs, {}, reads) else open_roles(org)]
             h = comp["hiring"]
             for c, v in enumerate(values, start=1):
                 cell = ws.cell(row=r, column=c, value=v)

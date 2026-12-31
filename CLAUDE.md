@@ -28,7 +28,14 @@ Cowork spreadsheet, and the board is now the product being launched. Three parts
    night and most postings it ever had on the board off data/history. Who buys says "No
    profile yet" where no profile is on file (278 of those have a buyer answer no profile has
    taken up); an open count is blank where nobody could count it, never 0; a hidden or
-   off-board company's website is left off; "=" text is a string;
+   off-board company's website is left off; "=" text is a string. Said as the company page
+   says it (second review, 2026-12-31): no board on file links no board (board_url there is
+   the homepage); a careers page is "Careers page", "on <domain>" when it sits elsewhere,
+   never "Own"; a company under another's board (`shares_board_with`) takes the holder's
+   read and no count; held roles split into waiting and not listed (waiting_split); a
+   careers page whose host a refusals ledger names says so; a record merged away (its name
+   in one survivor's also_known_as) counts under the survivor; a raw hiring note is said
+   in plain words;
    `check_the_workbook_is_a_running_list_of_every_company_and_who_buys`),
    `scripts/selftest.py` (offline QA).
 3. **Site** — `index.html`, a single-file static app reading `data/` at
