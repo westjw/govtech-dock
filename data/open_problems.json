@@ -2831,15 +2831,14 @@
     "id": "co-dead-boards-left-for-owner-2026-12-31",
     "area": "companies",
     "topic": "boards",
-    "subject": "Owner questions left by the dead-board fix of 2026-12-31: nine companies whose new board or identity only he can rule on",
-    "says": "Left by the 2026-12-31 dead-board fix (his ask: \"fix the 34 dead board addresses\"), held by the two-check rule or a refusal. Wordly: its site loads Ashby 'Wordly.ai Careers' (2 postings), which calls itself \"Wordly.ai\"; the name test holds it. Fluxx, Limble: moved to Rippling, which turns the crawler away (Limble's site is now limble.com). Swing Education: its page still embeds greenhouse/swingeducation, which answers 404 from 12-31. Consat: careers on careers.consat.se, off the website on file. E.J. Ward, SiFi Networks: dead addresses cleared; their websites now open wardfuel.com and arclinkfiber.com. SportsEngine: cleared; PlayMetrics, its parent, has its own Paylocity board.",
-    "next": "The owner rules, one line each: Wordly, wire ashby 'Wordly.ai Careers' or not; Fluxx and Limble, keep waiting for Rippling to read the verified bot; Swing Education, wait a week or clear; Consat, accept careers.consat.se as their own; E.J. Ward and SiFi, which company each website now belongs to; SportsEngine, whether its roles on PlayMetrics' board count (the parent-board rule says not by default).",
+    "subject": "Owner questions left by the dead-board fix of 2026-12-31: seven companies whose new board or identity only he can rule on",
+    "says": "Left by the 2026-12-31 dead-board fix (his ask: \"fix the 34 dead board addresses\"), held by the two-check rule or a refusal. Fluxx, Limble: moved to Rippling, which turns the crawler away (Limble's site is now limble.com). Swing Education: its page still embeds greenhouse/swingeducation, which answers 404 from 12-31. Consat: careers on careers.consat.se, off the website on file. E.J. Ward, SiFi Networks: dead addresses cleared; their websites now open wardfuel.com and arclinkfiber.com. SportsEngine: cleared; PlayMetrics, its parent, has its own Paylocity board. (Wordly: attached to Ashby 'Wordly.ai Careers' on his word, 12-31.)",
+    "next": "The owner rules, one line each: Fluxx and Limble, keep waiting for Rippling to read the verified bot; Swing Education, wait a week or clear; Consat, accept careers.consat.se as their own; E.J. Ward and SiFi, which company each website now belongs to; SportsEngine, whether its roles on PlayMetrics' board count (the parent-board rule says not by default).",
     "filed_by": "agent:session-2026-12-31",
     "filed_on": "2026-12-31",
     "status": "open",
     "work_in": "boards",
     "subject_ids": [
-      "wordly",
       "fluxx",
       "limble",
       "swing-education",
@@ -2854,6 +2853,6 @@
       "scripts/verify_boards.py"
     ],
     "kind": "pile",
-    "count": 8
+    "count": 7
   }
 ]

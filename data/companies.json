@@ -28504,7 +28504,7 @@
     "description": "AI real-time translation and captioning for public meetings and events",
     "ats": {
       "type": "ashby",
-      "ref": "wordly"
+      "ref": "Wordly.ai Careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -28601,7 +28601,8 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "ats_note": "switched 2026-12-31 on the owner's word: the board on file (ashby/wordly) answers 404; their own site loads the Ashby board 'Wordly.ai Careers', which reads 2 postings, calls itself \"Wordly.ai\" and gives its website as wordly.ai, the one on file; the name test held it and the owner said \"yes attach wordly\""
   },
   {
     "id": "with",
