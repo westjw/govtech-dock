@@ -21,6 +21,9 @@ png/            raster, transparent backgrounds
 favicon/        favicon-16/32/64/180/512.png
                 180 = apple-touch-icon, 512 = PWA manifest
 
+art/            the owner's own pictures, shown as he made them
+  holiday-hall.webp         2000 x 1125, the front page's holiday scene (2026-12-31)
+
 Colors: Ice #E8F1F7 ground · Penguin #1F2536 · Beanie #C1341F ·
 Badge #0B57C4 · Beak #F5A623 · Belly #FAF7F0 · Fog #7C97AA · Frost #C9DCE8
 

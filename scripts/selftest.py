@@ -4710,7 +4710,7 @@ def check_the_site_is_signed_in_only_until_launch(out: dict | None = None) -> in
     if not boards_open and "We could not check your sign-in." not in (out.get("certs_down") or {}).get("body", ""):
         errors += fail("with the keys down the page tells a signed-in person to sign in, "
                        "rather than saying we could not check")
-    for k in ("public_mascot", "public_lockup", "public_favicon", "public_og",
+    for k in ("public_mascot", "public_lockup", "public_favicon", "public_og", "public_art",
               "public_robots", "public_sitemap", "public_sectors"):
         c = out.get(k) or {}
         if c.get("status") != 200 or not c.get("reached"):
@@ -4728,6 +4728,11 @@ def check_the_site_is_signed_in_only_until_launch(out: dict | None = None) -> in
         "trick_public_dot": "a dot-dot path out of the public art folder",
         "trick_public_sub": "a dot-dot path through a folder under the art",
         "trick_public_qs": "a page named like a public file",
+        "trick_art_type": "a file of another kind under the owner's art folder",
+        "trick_art_suffix": "a page named like a picture in the owner's art folder",
+        "trick_art_nested": "a folder under the owner's art folder",
+        "trick_art_dot": "a name with a dot in it in the owner's art folder",
+        "trick_art_pct": "a %-escaped name in the owner's art folder",
         "trick_public_post": "a POST to a public file",
         "trick_front_post": "a POST to the front door",
         "trick_front_path": "// (not the front door)",

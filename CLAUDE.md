@@ -1792,7 +1792,11 @@ subscribe", and anyone may sign in, free (email and one-time code).
   "jazz the page up"; then "lay off the conference theme", "i like b"). The
   design is the arrivals board: "Now hiring" rolls the newest roles, and
   "Conferences this week" crawls under the hero. NO expo-hall, booth, badge,
-  lanyard or registration-desk theme anywhere on it (his word). The page runs
+  lanyard or registration-desk theme anywhere on it (his word), with ONE
+  exception he made himself: the holiday scene under the hero is his own
+  picture (assets/mascot/art/holiday-hall.webp, sent 2026-12-31 "for the home
+  page or landing screen"), shown as he made it; the words stay off the
+  theme, and any other art in that folder is his to send. The page runs
   no script, so `build_site.fill_landing()` stamps both lanes into it when the
   site is built, from that night's board: up to `TICKER_JOBS` roles placed in
   the US, one per company, newest `first_seen` first (pay-stating first within

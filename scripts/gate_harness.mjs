@@ -90,6 +90,8 @@ out.public_mascot    = await ask("/assets/mascot/svg/mascot-slide.svg");
 out.public_lockup    = await ask("/assets/mascot/png/lockup-horizontal@2x.png");
 out.public_favicon   = await ask("/assets/mascot/favicon/favicon-32.png");
 out.public_og        = await ask("/assets/og/home.png");
+// the owner's own art, the front page's holiday scene (2026-12-31)
+out.public_art       = await ask("/assets/mascot/art/holiday-hall.webp");
 out.public_robots    = await ask("/robots.txt");
 out.public_sitemap   = await ask("/sitemap.xml");
 landingUp = false;
@@ -145,6 +147,16 @@ out.trick_public_dot = await ask("/assets/mascot/svg/../../../data/board.json");
 out.trick_public_sub = await ask("/assets/mascot/svg/x/../../../../data/board.json");
 out.trick_public_qs  = await ask("/assets/mascot/svg/mascot-slide.svg.html");
 out.trick_public_post = await ask("/assets/mascot/svg/mascot-slide.svg", { method: "POST" });
+// the art folder lets one kind of file through, by a plain name, and nothing
+// under it: each of these misses the rule by one thing (its kind, its end, a
+// folder, a dot or a %-escape in the name - %2D is a hyphen, which the
+// middleware does not count as a disguised path, so only the name's closed
+// character set refuses it)
+out.trick_art_type   = await ask("/assets/mascot/art/holiday-hall.png");
+out.trick_art_suffix = await ask("/assets/mascot/art/holiday-hall.webp.html");
+out.trick_art_nested = await ask("/assets/mascot/art/x/holiday-hall.webp");
+out.trick_art_dot    = await ask("/assets/mascot/art/holiday.hall.webp");
+out.trick_art_pct    = await ask("/assets/mascot/art/holiday%2Dhall.webp");
 out.trick_front_post = await ask("/", { method: "POST" });
 out.trick_front_path = await ask("//");
 out.front_mailchimp  = await ask("/?mc_cid=abc&mc_eid=def");

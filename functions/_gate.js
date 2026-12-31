@@ -144,12 +144,14 @@ export const G_MARK = '<svg aria-hidden="true" width="20" height="20" viewBox="0
  * Pages answers it at /landing (it redirects /landing.html there). */
 export const LANDING = "/landing";
 
-/* What the landing page loads, and nothing else: the mascot kit and the
- * front page's share card. Matched on the RAW path with a closed character
- * set, so no encoded slash, dot segment or other spelling can reach a
- * board file through it. Company logos are the board's and stay gated. */
+/* What the landing page loads, and nothing else: the mascot kit, its art (the
+ * owner's own pictures, in assets/mascot/art/, 2026-12-31) and the front
+ * page's share card. Matched on the RAW path with a closed character set, so
+ * no encoded slash, dot segment or other spelling can reach a board file
+ * through it. Company logos are the board's and stay gated. */
 export const PUBLIC = [
   /^\/assets\/mascot\/(svg|png|favicon)\/[A-Za-z0-9@_-]+\.(svg|png)$/,
+  /^\/assets\/mascot\/art\/[A-Za-z0-9@_-]+\.webp$/,
   /^\/assets\/og\/home\.png$/,
   /^\/robots\.txt$/,
   /^\/sitemap\.xml$/,
