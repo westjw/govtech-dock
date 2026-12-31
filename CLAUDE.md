@@ -24,8 +24,11 @@ Cowork spreadsheet, and the board is now the product being launched. Three parts
    which opens on "All companies": the owner's running list of every company, its groups and
    who buys, 2026-12-30, and "what service they use, if it can be read, and if it's ever
    pulled jobs": the job board service, can we read it and why not (build_site's own rules,
-   in plain words, never an endpoint), and the first/last night and most postings it ever
-   had on the board off data/history;
+   in plain words, never an endpoint), the roles a read board holds back, and the first/last
+   night and most postings it ever had on the board off data/history. Who buys says "No
+   profile yet" where no profile is on file (278 of those have a buyer answer no profile has
+   taken up); an open count is blank where nobody could count it, never 0; a hidden or
+   off-board company's website is left off; "=" text is a string;
    `check_the_workbook_is_a_running_list_of_every_company_and_who_buys`),
    `scripts/selftest.py` (offline QA).
 3. **Site** — `index.html`, a single-file static app reading `data/` at

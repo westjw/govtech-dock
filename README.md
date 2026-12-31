@@ -25,7 +25,7 @@ git pull --ff-only              # first: main's ledger of refusals (data/refusal
 python scripts/selftest.py      # offline sanity check (data + classifier)
 python -m http.server 8000      # then open http://localhost:8000  <- the site
 python scripts/refresh.py       # re-check every company's job board (~2 min)
-python scripts/export_xlsx.py   # regenerate the classic 6-tab spreadsheet
+python scripts/export_xlsx.py   # regenerate exports/GovTech_Company_Tracker.xlsx (All companies + a tab per sector)
 ```
 
 A run by hand honours every refusal the crawler has on record (2026-12-25,

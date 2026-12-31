@@ -11,9 +11,15 @@ companies and their catagories saved somewhere"). The workbook opens on ALL_TAB:
 company on file in one filterable table, A to Z, with its group (sector and category, and
 every other group it is filed under), who buys from it, its website and its open roles on
 the board. Every tab also says who buys. WHO BUYS is the company's profile
-(data/scope_profiles.json: government first, mixed, business first), and "Not read yet"
-where no profile is on file: never guessed from the group. The nightly rebuilds it after
-the data commit, also on a night the site gate refuses the deploy (refresh.yml).
+(data/scope_profiles.json: government first, mixed, business first), and "No profile yet"
+where none is on file: never guessed from the group, and never "not read", because 278 of
+those companies have a buyer answer on file that no profile has taken up yet (review,
+2026-12-31). The nightly rebuilds it after the data commit, also on a night the site gate
+refuses the deploy (refresh.yml): the sheet is then that night's board, the one the gate
+kept off the site, and its unread boards say so row by row. A website the link check found
+serving spam or a for-sale page is left off, as the board leaves it off (build_board.
+org_record), and a company the owner took off the board shows none. Text that starts with
+"=" is written as text: openpyxl would store it as a live formula, and this file is public.
 
 WHERE EACH COMPANY POSTS AND WHAT THE BOARD HAS EVER READ THERE (the owner, 2026-12-30:
 "Same sheet should say what service they use, if it can be read, and if it's ever pulled
@@ -33,6 +39,7 @@ import datetime as dt
 import json
 import pathlib
 import re
+import unicodedata
 
 import openpyxl
 from openpyxl.comments import Comment
@@ -56,12 +63,12 @@ ALL_HEAD, ALL_BAND = "34495E", "F2F4F4"
 ALL_HEADERS = ["Company", "Sector", "Category", "Also filed under", "Who buys",
                "Government line", "Sells to government?", "Job board service",
                "Can we read it?", "What the reader found", "Open roles on the board",
-               "Ever had postings on the board", "First night with postings",
+               "Roles not listed yet", "Ever had postings on the board", "First night with postings",
                "Last night with postings", "Most postings in one night", "Job board link",
                "Website", None, "Location", "Description"]          # None: the hiring column
 ALL_HIRING = ALL_HEADERS.index(None)
-ALL_WIDTHS = [34, 22, 30, 40, 16, 30, 14, 24, 18, 70, 12, 14, 14, 14, 12, 44, 34, 34, 26, 78]
-ALL_CENTER = {"Sells to government?", "Can we read it?", "Open roles on the board",
+ALL_WIDTHS = [34, 22, 30, 40, 16, 30, 14, 24, 18, 70, 12, 12, 14, 14, 14, 12, 44, 34, 34, 26, 78]
+ALL_CENTER = {"Sells to government?", "Can we read it?", "Open roles on the board", "Roles not listed yet",
               "Ever had postings on the board", "First night with postings",
               "Last night with postings", "Most postings in one night"}
 ALL_DATES = {"First night with postings", "Last night with postings"}
@@ -75,7 +82,7 @@ EVER_YES, EVER_NO, EVER_UNKNOWN = "Yes", "No", "Unknown"
 # the profile's own words, as a person reads them; anything else on file is said as it is
 WHO = {"government-first": "Government first", "mixed": "Mixed",
        "business-first": "Business first", "unknown": "Unknown"}
-NOT_READ = "Not read yet"
+NOT_READ = "No profile yet"
 SELLS = {"yes": "Yes", "no": "No", "unclear": "Unclear"}
 STATUS_COLOR = {"Yes": "1E8449", "Sales (non-AE)": "B9770E",
                 "None found": "7F8C8D", "Unknown": "7F8C8D"}
@@ -128,7 +135,7 @@ def _read(name: str, empty):
 
 
 def who_buys(comp: dict, profiles: dict) -> str:
-    """Who buys from a company, by its profile: "Not read yet" where there is none."""
+    """Who buys from a company, by its profile: "No profile yet" where there is none."""
     p = profiles.get(comp.get("id"))
     b = p.get("buyers") if isinstance(p, dict) else None
     return WHO.get(b, str(b)) if b else NOT_READ
@@ -139,6 +146,19 @@ def gov_line(comp: dict, profiles: dict) -> str:
     p = profiles.get(comp.get("id"))
     words = p.get("gov_line") if isinstance(p, dict) else None
     return "; ".join(str(w) for w in words if str(w).strip()) if isinstance(words, list) else ""
+
+
+def hidden_links() -> set:
+    """The links the board does not carry (build_board.hidden_links: spam or a for-sale
+    page), read off this workbook's own data folder."""
+    health = _read("link_health.json", {})
+    if not health:
+        return set()
+    try:
+        import link_check
+        return set(link_check.hidden(health))
+    except Exception:                              # noqa: BLE001 - no list, no link left off
+        return set()
 
 
 def orgs_by_id(board: dict) -> dict:
@@ -156,6 +176,33 @@ def open_roles(org: dict | None):
     n = org.get("open_roles")
     n = n if isinstance(n, int) else 0
     return n if n or build_site.board_state(org) == "read" else None
+
+
+def not_listed(org: dict | None):
+    """The roles a read board holds back until something places them in SLED (its
+    `unread_waiting`: build_board.mark_waiting), or None. Beside an open count of 0 it is
+    the difference between "nothing open" and "10 waiting": the site never prints the
+    first over the second (index.html's company card, waitingCorner)."""
+    import build_site
+    if not isinstance(org, dict) or build_site.board_state(org) != "read":
+        return None
+    n = org.get("unread_waiting")
+    return n if isinstance(n, int) and n > 0 else None
+
+
+def sort_key(comp: dict) -> tuple:
+    """A to Z as a person reads it: accents set aside ("Pérennia" among the "Pe" names,
+    where casefold alone put it after every plain P name), case aside, id to break ties."""
+    name = unicodedata.normalize("NFKD", str(comp.get("name") or ""))
+    plain = "".join(ch for ch in name if not unicodedata.combining(ch))
+    return (plain.casefold(), str(comp.get("id")))
+
+
+def as_text(cell) -> None:
+    """Keep a value that starts with "=" a string: openpyxl stores one as a live formula,
+    and names, lines and addresses here come from outside."""
+    if isinstance(cell.value, str) and cell.value.startswith("="):
+        cell.data_type = "s"
 
 
 def _ats_names() -> dict:
@@ -266,10 +313,12 @@ def can_read(comp: dict, org: dict | None, generated, ledger: dict) -> tuple:
         return READ_NO, read_trouble(fail, ledger) + " last night" + since
     if state == "read":
         pr = org.get("page_read")
+        giants = sorted(k for k, n in (org.get("on_giants_board") or {}).items() if n)
+        under = f"; its postings are read on {', '.join(giants)}'s board" if giants else ""
         if isinstance(pr, dict) and pr.get("kind"):
             return READ_YES, ("its careers page is read by the page reader"
-                              + (f", last on {pr['on']}" if pr.get("on") else ""))
-        return READ_YES, "read every night"
+                              + (f", last on {pr['on']}" if pr.get("on") else "") + under)
+        return READ_YES, "read every night" + under
     if org.get("unreadable"):
         return READ_NO, read_trouble(org["unreadable"], ledger) + since
     last = build_site.last_looked(org)
@@ -332,17 +381,20 @@ def all_values(comp: dict, profiles: dict, orgs: dict, trace: tuple | None = Non
     state, found = can_read(comp, org, reads.get("generated"), reads.get("ledger") or {})
     link = (org or {}).get("board_url") if isinstance(org, dict) else None
     ever = ever_values(comp, reads.get("history") or {}, reads.get("start"))
+    site = comp.get("website") or ""
+    if site in (reads.get("hidden") or ()) or state == READ_OFF:
+        site = ""
     row = {"Company": name, "Sector": comp.get("sector", ""), "Category": category,
            "Also filed under": also, "Who buys": who_buys(comp, profiles),
            "Government line": gov_line(comp, profiles),
            "Sells to government?": SELLS.get(sells, str(sells or "")),
            "Job board service": board_service(comp, org, reads.get("names") or {}),
            "Can we read it?": state, "What the reader found": found,
-           "Open roles on the board": open_roles(org),
+           "Open roles on the board": open_roles(org), "Roles not listed yet": not_listed(org),
            "Ever had postings on the board": ever[0], "First night with postings": ever[1],
            "Last night with postings": ever[2], "Most postings in one night": ever[3],
            "Job board link": str(link) if link and str(link).startswith("http") else "",
-           "Website": comp.get("website") or "", None: hire_text, "Location": location,
+           "Website": site, None: hire_text, "Location": location,
            "Description": desc}
     return [row[h] for h in ALL_HEADERS]
 
@@ -365,7 +417,8 @@ def main() -> None:
     history, start = postings_history(DATA / "history")
     ledger = _read("refusals/refresh.json", {}).get("hosts")
     reads = {"names": _ats_names(), "ledger": ledger if isinstance(ledger, dict) else {},
-             "generated": board.get("generated"), "history": history, "start": start}
+             "generated": board.get("generated"), "history": history, "start": start,
+             "hidden": hidden_links()}
     schema = json.load(open(DATA / "schema.json"))
     meta = json.load(open(DATA / "meta.json"))
     stamp = dt.date.fromisoformat(meta["last_run"]).strftime("%-m/%-d/%y") \
@@ -388,11 +441,12 @@ def main() -> None:
     ws.sheet_properties.tabColor = ALL_HEAD
     _header(ws, all_headers, ALL_HEAD)
     r = 2
-    for comp in sorted(companies, key=lambda c: (str(c.get("name") or "").casefold(), str(c.get("id")))):
+    for comp in sorted(companies, key=sort_key):
         status = comp["hiring"]["status"]
         for c, v in enumerate(all_values(comp, profiles, orgs, trace, reads), start=1):
             h = ALL_HEADERS[c - 1]
             cell = ws.cell(row=r, column=c, value=v)
+            as_text(cell)
             cell.border = BORDER
             if h in ALL_CENTER:
                 cell.alignment = Alignment(horizontal="center")
@@ -412,8 +466,9 @@ def main() -> None:
     ws.freeze_panes = "B2"
     ws.cell(row=1, column=1).comment = Comment(
         "Every company on file, rebuilt each night from the govtech-dock repo. Who buys is the "
-        "company's profile (Not read yet where it has none). Can we read it? is last night's "
-        "read of its job board. The postings columns are the board's nightly record"
+        "company's profile (No profile yet where it has none). Can we read it? is last night's "
+        "read of its job board, also on a night the site gate kept that board off the site. "
+        "The postings columns are the board's nightly record"
         + (f", which starts {start}" if start else " (none on file)") + ". A blank count "
         "is one nobody could take. Filter any column; edit data/companies.json, never this "
         "file.", "govtech-dock")
@@ -434,6 +489,7 @@ def main() -> None:
             h = comp["hiring"]
             for c, v in enumerate(values, start=1):
                 cell = ws.cell(row=r, column=c, value=v)
+                as_text(cell)
                 cell.border = BORDER
                 if c == 3:
                     cell.number_format = "0"
