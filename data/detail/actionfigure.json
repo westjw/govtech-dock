@@ -38,9 +38,10 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
-   "headline": "Meet Diego Canales, our Global Data Lead",
-   "kind": "press",
-   "kind_rule": null,
+   "headline": "Actionfigure Launches GTFS Ops Practice, Welcomes Diego Canales as Global Data Lead",
+   "headline_source": "article",
+   "kind": "leadership",
+   "kind_rule": "Welcomes",
    "url": "https://actionfigure.ai/blog/actionfigure-launches-gtfs-ops-practice-welcomes-diego-canales-as-global-data-lead/"
   },
   {
@@ -48,7 +49,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
-   "headline": "GTFS schedules, created and maintained for you",
+   "headline": "Actionfigure GTFS Ops Makes Schedule Creation and Maintenance Easy for Transit and Shuttle Operators",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://actionfigure.ai/blog/actionfigure-gtfs-ops-makes-gtfs-schedule-creation-and-maintenance-easy-for-transit-and-shuttle-operators/"
@@ -58,9 +60,10 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
-   "headline": "New tools to create and monitor GTFS data",
-   "kind": "press",
-   "kind_rule": null,
+   "headline": "Actionfigure Launches GTFS Ops: GTFS Creation and Monitoring Services",
+   "headline_source": "article",
+   "kind": "product",
+   "kind_rule": "Launches",
    "url": "https://actionfigure.ai/blog/actionfigures-gtfs-ops-new-data-gtfs-creation-and-monitoring-capabilities/"
   },
   {
@@ -69,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "NYC Congestion Pricing: How does it change employee commuting in Manhattan?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://actionfigure.ai/blog/nyc-congestion-pricing-employee-commuting/"
@@ -79,6 +83,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Actionfigure\u2019s new Foresight helps brokers speed up office relocations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://actionfigure.ai/blog/how-actionfigures-new-foresight-helps-brokers-speed-up-office-relocations/"

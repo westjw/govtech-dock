@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "Mission outcomes, not technology deployment, must define federal modernization success",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://maximus.com/news/derrick-pledger-mission-outcomes-federal-modernization"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Maximus appoints Kevin Robbins to Board of Directors",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "appoints",
    "url": "https://maximus.com/news/maximus-appoints-kevin-robbins-to-board-of-directors"
@@ -26,6 +28,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Helping states strengthen clinical assessments through CMS-certified expertise",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://maximus.com/news/us-services-cms-qio-like-entity-certification"
@@ -36,6 +39,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Maximus partners with California to advance member-centered support for Medi-Cal members",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://maximus.com/news/california-health-care-options-partnership"
@@ -45,7 +49,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
-   "headline": "Maximus to acquire Agile Defense, advancing...",
+   "headline": "Maximus to acquire Agile Defense, advancing defense and national security growth strategy",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "to acquire",
    "url": "https://maximus.com/news/maximus-to-acquire-agile-defense"
@@ -55,7 +60,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
-   "headline": "Addressing SNAP performance while preparing...",
+   "headline": "Addressing SNAP performance while preparing for modernization",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://maximus.com/news/david-crowson-pat-aguilar-snap-policy-practice"
@@ -66,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Maximus Foundation awards more than $2 Million to nonprofits nationwide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://maximus.com/news/2026-foundation-grantees"

@@ -29,18 +29,22 @@
   },
   {
    "date": "2026-11-29",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-29",
    "headline": "Agentic Workflows for Intelligence and Investigations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cognyte.com/blog/agentic-workflows/"
   },
   {
    "date": "2026-11-11",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "Romance Scams: Following the Network Behind the Profile",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cognyte.com/blog/romance-scams/"
@@ -50,6 +54,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-22",
    "headline": "Cognyte Named as a Sample Vendor in the 2026 Gartner\u00ae Navigate Executive Threat Protection Solutions Against Evolving AI Threats",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cognyte.com/blog/gartner-executive-threat-protection/"
@@ -102,9 +107,11 @@
   },
   {
    "date": "2026-09-16",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "The OSINT Framework: A 4-Pillar Maturity Model for Law Enforcement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cognyte.com/blog/osint-framework-four-pillar-model/"

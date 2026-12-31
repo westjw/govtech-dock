@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Physical AI use cases: 8 examples across fleets and jobsites.",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomotive.com/blog/physical-ai-for-fleets-2/"
+  },
+  {
    "date": "2026-12-29",
    "date_printed": true,
    "date_source": "near-h1",
@@ -120,17 +130,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/blog-fuel-fraud-detection/"
-  },
-  {
-   "date": "2026-12-10",
-   "date_printed": true,
-   "date_source": "time",
-   "first_seen": "2026-12-10",
-   "headline": "How Prashant Jaiswal built Motive Ask AI to turn fleet data into instant answers.",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomotive.com/blog/team-member-spotlight-prashant-jaiswal/"
   }
  ],
  "profile": {

@@ -1,6 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "New-Hire Data Entered Once: Connecting Onboarding to Payroll",
+   "headline_source": "article",
+   "kind": "leadership",
+   "kind_rule": "Hire",
+   "url": "https://netchex.com/blog/connecting-onboarding-to-payroll/"
+  },
+  {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "When the Schedule and the Time Clock Don\u2019t Talk: Catching No-Shows and Late Punches",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/scheduled-vs-actual-hours-no-shows/"
+  },
+  {
    "date": "2026-12-29",
    "date_source": "near-h1",
    "first_seen": "2026-12-29",
@@ -99,25 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/payroll-processing-time-why-it-takes-hours/"
-  },
-  {
-   "date": "2026-12-23",
-   "date_source": "index-text",
-   "first_seen": "2026-12-23",
-   "headline": "Technician Flat Rate Hours vs Clock Hours: Reconciling the Shop System With Payroll",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/technician-flat-rate-hours-vs-clock-hours/"
-  },
-  {
-   "date": "2026-12-23",
-   "date_source": "index-text",
-   "first_seen": "2026-12-23",
-   "headline": "Weekend Payroll Support for Hotels and Restaurants: Why It Matters",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/weekend-payroll-support-hotels-restaurants/"
   }
  ],
  "profile": {

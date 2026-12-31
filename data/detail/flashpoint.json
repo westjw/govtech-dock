@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "Hacktivism and State-Sponsored Cyber Threats: What 2026 Revealed About 2027",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/hacktivism-and-state-sponsored-cyber-threats-what-2026-revealed-about-2027/"
+  },
+  {
    "date": "2026-12-23",
    "date_printed": true,
    "date_source": "json-ld",
@@ -109,15 +120,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/the-2026-ai-threat-landscape-from-ai-assisted-cybercrime-to-autonomous-attacks/"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-05",
-   "headline": "2027 Threat Forecast: When AI Accelerates the Attack Chain",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/2027-threat-forecast-when-ai-accelerates-the-attack-chain/"
   }
  ],
  "profile": {

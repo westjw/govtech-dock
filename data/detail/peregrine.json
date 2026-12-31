@@ -1,19 +1,34 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "The Upstarts Podcast: The former gymnast building a $6.8B AI brain for cities",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peregrine.io/resources/the-upstarts-podcast-the-former-gymnast-building-a-68b-ai-brain-for-cities"
+  },
+  {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Peregrine wins a 2026 EMS World Innovation Award",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.peregrine.io/resources/ems-world-innovation-award-2026"
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Peregrine Technologies to support the Court Services and Offender Supervision Agency in its work to reduce recidivism and advance public safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.peregrine.io/resources/peregrine-technologies-to-support-the-court-services-and-offender-supervision-agency-in-its-work-to-reduce-recidivism-and-advance-public-safety"
@@ -29,18 +44,22 @@
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Loudoun County Sheriff\u2019s Office: How one station reduced its case backlog by 65%",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.peregrine.io/resources/loudoun-county-sheriffs-office-how-one-station-reduced-its-case-backlog-by-65"
   },
   {
    "date": "2026-11-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
-   "headline": "Company & Product Say less. Act more. Peregrine CEO Nick Noone onstage at Slush",
+   "headline": "Say less. Act more. Peregrine CEO Nick Noone onstage at Slush",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.peregrine.io/resources/say-less-act-more-peregrine-ceo-nick-noone-on-stage-at-slush"
@@ -65,27 +84,33 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
-   "headline": "Live from Slush: Peregrine CEO, Nick Noone, on etn Nov 2026",
+   "headline": "Live from Slush: Peregrine CEO, Nick Noone, on etn",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.peregrine.io/resources/live-from-slush-peregrine-ceo-on-etn"
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
-   "headline": "An Unstructured conversation with Zac Brown Nov 2026",
+   "headline": "An Unstructured conversation with Zac Brown",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.peregrine.io/resources/an-unstructured-conversation-with-zac-brown"
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
-   "headline": "MS NOW MS NOW: AZ law enforcement prep for election day security",
+   "headline": "MS NOW: AZ law enforcement prep for election day security",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.peregrine.io/resources/ms-now-az-law-enforcement-prep-for-election-day-security-"
@@ -98,15 +123,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.peregrine.io/resources/fire-department-tech-stack"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "First responder wellness data: how to catch burnout",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.peregrine.io/resources/fire-rescue-wellness-data-burnout-webinar-recap"
   }
  ],
  "profile": {

@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "First Steps for a Short-Term Rental Ordinance: What Data You Need",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://deckard.com/resources/short-term-rental-ordinance-first-steps"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
    "headline": "How Can Mountain Towns Protect Short-Term Rental Lodging Tax?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deckard.com/resources/how-can-mountain-towns-protect-short-term-rental-lodging-tax"
@@ -34,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-30",
    "headline": "Short-Term Rental Safety for Communities Without an Ordinance",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deckard.com/resources/short-term-rental-safety-without-an-ordinance"
@@ -43,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-13",
    "headline": "How to Evaluate an STR Compliance Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deckard.com/resources/how-to-evaluate-an-str-compliance-platform-a-buyers-checklist-for-local-governments"
@@ -106,16 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://deckard.com/resources/lessons-from-our-july-webinar-with-the-city-of-norman-ok"
-  },
-  {
-   "date": "2026-07-31",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Florida Short-Term Rental Compliance",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://deckard.com/resources/florida-short-term-rental-compliance"
   }
  ],
  "profile": {

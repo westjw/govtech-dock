@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-30",
    "headline": "NCPD Connecting Those in Need with Community Resources",
@@ -9,6 +10,50 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/sc/charleston/north-charleston-pd/311885/post/ncpd-connecting-those-need-community-resources"
+  },
+  {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "Donate Used Cell Phones To Aid Local Victims",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/co/mesa/sheriff/134177/post/donate-used-cell-phones-aid-local-victims"
+  },
+  {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "WAYNESBORO POLICE DEPARTMENT SUMMARY AND JUVENILE ARRESTS",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/franklin/waynesboro-pd/60062/post/waynesboro-police-department-summary-and-juvenile-arrests-119"
+  },
+  {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "Pike County Toys for Kids 2026!",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/pike/sheriff/278393/post/pike-county-toys-kids-2026"
+  },
+  {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "Trash & Recycling Collection For The Holiday",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/berks/spring-twp-pd/20469/post/trash-recycling-collection-holiday"
   },
   {
    "date": "2026-12-29",
@@ -86,50 +131,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/pa/bucks/bensalem-pd/15488/post/senator-farry-recognizes-two-bensalem-police-milestones"
-  },
-  {
-   "date": "2026-12-29",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-29",
-   "headline": "A message from Chief David Splain",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/delaware/nether-providence-pd/16127/post/message-chief-david-splain"
-  },
-  {
-   "date": "2026-12-29",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-29",
-   "headline": "Prayer Mission Road remains closed until Thursday 12/31/2026",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/york/lower-windsor-twp-pd/42207/post/prayer-mission-road-remains-closed-until-thursday-12312026"
-  },
-  {
-   "date": "2026-12-28",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-28",
-   "headline": "Found Dog - Main St., Rothsville in Warwick Twp.",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/lancaster/northern-lancaster-county-regional-pd/8795/post/found-dog-main-st-rothsville-warwick-twp"
-  },
-  {
-   "date": "2026-12-28",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-29",
-   "headline": "A look back at 2026!",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/delaware/nether-providence-pd/16127/post/look-back-2026"
   }
  ],
  "profile": {

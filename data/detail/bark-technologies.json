@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-30",
+   "headline": "Phone-Free Bedrooms: Easy Swaps for Music, Alarms, and More",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bark.us/blog/phone-free-bedroom-swaps/"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "index-text",
    "first_seen": "2026-12-24",
@@ -109,16 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bark.us/blog/new-releases-holiday-season-2026/"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "index-text",
-   "first_seen": "2026-11-07",
-   "headline": "Are My Kid\u2019s School Apps Actually Safe?",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bark.us/blog/are-my-kids-school-apps-safe/"
   }
  ],
  "profile": {

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "feed",
+   "first_seen": "2026-12-31",
+   "headline": "How has your bank improved since the last security breach and has this been tested?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aurionpro.com/blogs/how-has-your-bank-improved-since-the-last-security-breach-and-has-this-been-tested/"
+  },
+  {
+   "date": "2026-12-30",
+   "date_source": "feed",
+   "first_seen": "2026-12-31",
+   "headline": "Future of Airport Operations: Aurion AI Infinity OS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aurionpro.com/blogs/future-of-airport-operations-aurion-ai-infinity-os/"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "feed",
    "first_seen": "2026-12-19",
@@ -89,24 +107,6 @@
    "kind": "contract",
    "kind_rule": "selects",
    "url": "https://www.aurionpro.com/news/matkahuolto-selects-aurionpro-to-advance-seamless-sustainable-public-transport-payments-across-finland/"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Aurionpro Strengthens Data Centre Growth Momentum with \u20b9150 Crore Follow-on Order from Global Hyperscaler",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aurionpro.com/news/aurionpro-strengthens-data-centre-growth-momentum-with-inr-150-crore-follow-on-order-from-global-hyperscaler/"
-  },
-  {
-   "date": "2026-07-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Fenixys \u2013 an Aurionpro company signs agreement with Ajman Bank to advance Islamic treasury systems validation",
-   "kind": "contract",
-   "kind_rule": "signs agreement",
-   "url": "https://www.aurionpro.com/news/aurionpro-partners-with-ajman-bank-to-advance-islamic-treasury-systems-validation/"
   }
  ],
  "profile": {

@@ -2,45 +2,55 @@
  "news": [
   {
    "date": "2026-06-29",
+   "date_printed": true,
    "date_source": "reader",
    "first_seen": "2026-12-18",
    "headline": "Last 30 / Next 30 - June 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://baseline.io/blog/last30next30_june2026?hsLang=en"
   },
   {
    "date": "2026-04-13",
+   "date_printed": true,
    "date_source": "reader",
    "first_seen": "2026-12-18",
    "headline": "It hits different when it\u2019s public money.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://baseline.io/blog/theres-a-different-weight-when-its-not-your-money?hsLang=en"
   },
   {
    "date": "2026-04-13",
+   "date_printed": true,
    "date_source": "reader",
    "first_seen": "2026-12-18",
    "headline": "Dark Code, The Next Public Sector Liability",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://baseline.io/blog/dark-code-the-next-public-sector-liability?hsLang=en"
   },
   {
    "date": "2026-04-12",
+   "date_printed": true,
    "date_source": "reader",
    "first_seen": "2026-12-18",
    "headline": "Why I\u2019m Building an Advisory Board, Now.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://baseline.io/blog/why-im-building-an-advisory-board-now?hsLang=en"
   },
   {
    "date": "2026-04-12",
+   "date_printed": true,
    "date_source": "reader",
    "first_seen": "2026-12-18",
    "headline": "AI won\u2019t kill software as we know it. But This Might.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://baseline.io/blog/ai-wont-kill-software-as-we-know-it.-but-this-might?hsLang=en"
@@ -50,63 +60,75 @@
    "date_source": "reader",
    "first_seen": "2026-12-18",
    "headline": "Fier d'annoncer notre nouveau partenaire ConsultNeige Inc.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://baseline.io/blog/fier-dannoncer-notre-nouveau-partenaire-consultneige-inc?hsLang=en"
+   "url": "https://baseline.io/blog/fier-dannoncer-notre-nouveau-partenaire-consultneige-inc"
   },
   {
    "date": "2025-11-28",
    "date_source": "reader",
    "first_seen": "2026-12-18",
    "headline": "The city of Newton leading the way in Massachusetts",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://baseline.io/blog/city_of_newton_leading_the_way?hsLang=en"
+   "url": "https://baseline.io/blog/city_of_newton_leading_the_way"
   },
   {
    "date": "2025-11-28",
+   "date_printed": true,
    "date_source": "reader",
    "first_seen": "2026-12-18",
    "headline": "Cambridge, MA. digitizes winter operations with Citycare",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://baseline.io/blog/cambride_live_in_one_week?hsLang=en"
+   "url": "https://baseline.io/blog/cambride_live_in_one_week"
   },
   {
    "date": "2025-11-28",
+   "date_printed": true,
    "date_source": "reader",
    "first_seen": "2026-12-18",
    "headline": "Brookline, MA. strengthens Winter Operations With Citycare",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://baseline.io/blog/how-brookline-ma-strengthened-its-winter-operations-with-citycare?hsLang=en"
+   "url": "https://baseline.io/blog/how-brookline-ma-strengthened-its-winter-operations-with-citycare"
   },
   {
    "date": "2025-11-24",
+   "date_printed": true,
    "date_source": "reader",
    "first_seen": "2026-12-18",
    "headline": "From New Hire to Pro: How Citycare Helps Public Works Employees Learn on the Job",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://baseline.io/blog/from-new-hire-to-pro-how-citycare-helps-public-works-employees-learn-on-the-job?hsLang=en"
+   "url": "https://baseline.io/blog/from-new-hire-to-pro-how-citycare-helps-public-works-employees-learn-on-the-job"
   },
   {
-   "date": "2025-02-24",
-   "date_source": "reader",
-   "first_seen": "2026-12-18",
-   "headline": "Citycare: Coaching your team to become change champions",
+   "date": "2025-11-10",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "How To Improve MMS Compliance While Reducing Operating Costs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://baseline.io/blog/citycare-trial-change-champions?hsLang=en"
+   "url": "https://baseline.io/blog/how-to-improve-mms-compliance-while-reducing-operating-costs"
   },
   {
-   "date": "2025-02-20",
-   "date_source": "reader",
-   "first_seen": "2026-12-18",
-   "headline": "The Township of King: Training personnel with Citycare",
+   "date": "2025-04-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "Meet & talk with Airside Virtual ATC",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://baseline.io/blog/the-township-of-king-training-their-staff-with-citycare?hsLang=en"
+   "url": "https://baseline.io/blog/airside-virtual-atc"
   }
  ],
  "profile": {

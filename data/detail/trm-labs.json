@@ -1,10 +1,31 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "December 2026 Product Releases",
+   "headline_source": "article",
+   "kind": "product",
+   "kind_rule": "Releases",
+   "url": "https://www.trmlabs.com/resources/blog/december-2026-product-and-blockchain-intelligence-releases"
+  },
+  {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "How Banks Can Build Payment Resiliency Into Stablecoin Infrastructure",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/onchain-payment-resiliency"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "card-date",
    "first_seen": "2026-12-23",
    "headline": "US, UK, and EU Crypto Sanctions Designations Rose 70% in 2026 as Enforcement Moved to Networks",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trmlabs.com/resources/blog/us-uk-and-eu-crypto-sanctions-designations-rose-70-in-2026-as-enforcement-moved-to-networks"
@@ -92,24 +113,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trmlabs.com/resources/webinars"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "time",
-   "first_seen": "2026-12-08",
-   "headline": "UK Beacon Sprint 2026: Results, Impact, and What\u2019s Next",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/uk-beacon-sprint-2026-results-impact"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "card-date",
-   "first_seen": "2026-12-05",
-   "headline": "Russia\u2019s Global Sanctions Evasion Expands Into Uzbekistan via Asterium Exchange",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/russias-global-sanctions-evasion-expands-into-uzbekistan-via-asterium-exchange"
   }
  ],
  "profile": {

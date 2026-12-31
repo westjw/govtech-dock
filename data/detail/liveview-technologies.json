@@ -1,6 +1,36 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "Why LVT? - Snohomish",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/resources/why-lvt-snohomish"
+  },
+  {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Breaking Ground Without Breaking Ground: Securing Large-Scale Operations at the Speed of Business",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/securing-large-scale-operations-at-the-speed-of-business"
+  },
+  {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "What to Stop, Start, and Rethink in 2027",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/what-to-stop-start-and-rethink-in-2027"
+  },
+  {
    "date": "2026-12-29",
    "date_source": "json-ld",
    "first_seen": "2026-12-29",
@@ -91,36 +121,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/blog/multi-site-enterprise-security-monitoring"
-  },
-  {
-   "date": "2026-12-10",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-10",
-   "headline": "Prevention vs. Prosecution: Loss Prevention Survey Data on Security",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/resources/prevention-vs-prosecution"
-  },
-  {
-   "date": "2026-12-10",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-10",
-   "headline": "The Hierarchy of Site Needs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/resources/the-hierarchy-of-site-needs"
-  },
-  {
-   "date": "2026-12-10",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-10",
-   "headline": "Physical Protection Without the Digital Vulnerabilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/resources/physical-protection-without-the-digital-vulnerabilities"
   }
  ],
  "profile": {

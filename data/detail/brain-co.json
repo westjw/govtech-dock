@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "Brand Design in the AI Era",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://brain.co/blog/brand-in-the-ai-era"
+  },
+  {
    "date": "2026-12-21",
    "date_printed": true,
    "date_source": "index-text",
@@ -111,17 +122,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://brain.co/news/design"
-  },
-  {
-   "date": "2026-10-01",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Knighthead Life Selects Brain Co. to Power Annuity Operations",
-   "headline_source": "article",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://brain.co/blog/knighthead-life-selects-brain-co-to-power-annuity-operations"
   }
  ],
  "profile": {

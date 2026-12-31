@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-30",
+   "headline": "Why Student Belonging Matters More Than Ever",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/why-student-belonging-matters-more-than-ever"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "The Gamified Passes That Have Been a Game Changer for Downtown Delray Beach: How Their Team Generated More Than 17,000 Sign-Ups in Two Years",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/the-gamified-passes-that-have-been-a-game-changer-for-downtown-delray-beach-how-their-team-generated-more-than-17-000-sign-ups-in-two-years"
@@ -14,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-24",
    "headline": "From Recruitment to Repeat Visitation: Maximizing Sports Tourism With Digital Passes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/from-recruitment-to-repeat-visitation-maximizing-sports-tourism-with-digital-passes"
@@ -23,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "How to Strengthen College Town Business Partnerships",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/how-to-strengthen-college-town-business-partnerships"
@@ -32,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "Valentine's Day Passes: Turning a Holiday Into an Opportunity for Year-Round Exploration",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/valentines-day-passes-turning-a-holiday-into-an-opportunity-for-year-round-exploration"
@@ -41,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-07",
    "headline": "From Visitor Passes to Event Ticketing for Their Tourism Summit: How eXplore Lawrence Maximizes Their Bandwango License",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/from-visitor-passes-to-event-ticketing-for-their-tourism-summit-how-explore-lawrence-maximizes-their-bandwango-license"
@@ -50,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Restaurant Week and Month Strategies That Help Deliver Maximum ROI and Year-Round Visitation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/restaurant-week-and-month-strategies-that-help-deliver-maximum-roi-and-year-round-visitation"
@@ -59,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "How Colleges Can Reduce Brain Drain",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/how-colleges-can-reduce-brain-drain"
@@ -68,6 +85,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-24",
    "headline": "How TravelAbility\u2019s 2026 Destination of the Year Uses Bandwango to Make North Alabama More Accessible",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/how-travelabilitys-2026-destination-of-the-year-uses-bandwango-to-make-north-alabama-more-accessible"
@@ -77,6 +95,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-30",
    "headline": "From One Weekend to a Year-Round Program: How to Turn a Short-Term Pass Into a Lasting Campaign",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/from-one-weekend-to-a-year-round-program-how-to-turn-a-short-term-pass-into-a-lasting-campaign"
@@ -86,6 +105,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-21",
    "headline": "Relationship Building with Donors Beyond Giving Day",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/relationship-building-with-donors-beyond-giving-day"
@@ -95,18 +115,10 @@
    "date_source": "index-text",
    "first_seen": "2026-11-19",
    "headline": "Bandwango Fun Facts: Trolls, Trashsquatch, and a Whole Lot of Cheese",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/bandwango-fun-facts-trolls-trashsquatch-and-a-whole-lot-of-cheese"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "Visit Canton\u2019s Portfolio of Digital Passes Has Driven Over 36,000 Free Pass Sign-Ups and Generated Over $71,000 for Local Museums",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/visit-cantons-portfolio-of-digital-passes-has-driven-over-36-000-free-pass-sign-ups-and-generated-over-71-000-for-local-museums"
   }
  ],
  "profile": {

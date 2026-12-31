@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Lanark Highlands Joins Univerus Rec",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.univerussportandrecreation.com/post/lanark-highlands-joins-univerus-rec"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
    "headline": "Central Frontenac Joins Univerus Rec",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.univerussportandrecreation.com/post/central-frontenac-joins-univerus-rec"
@@ -26,6 +28,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-26",
    "headline": "University of Victoria Joins Univerus iWork",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.univerussportandrecreation.com/post/university-of-victoria-joins-univerus-iwork"

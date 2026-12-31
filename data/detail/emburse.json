@@ -5,6 +5,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Emburse: Employee-expensed AI spending rises 250%, raising new questions for 2027 corporate budgets",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emburse.com/company/news/emburse-employee-expensed-ai-spending-rises-250-raising-new-questions-for-2027-corporate-budgets"
@@ -25,6 +26,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Would Your Expense Data Survive Autopilot?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emburse.com/blog/would-your-expense-data-survive-autopilot"
@@ -35,6 +37,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Emburse AI Index: 2026 Year-End Review and 2027 Outlook",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emburse.com/blog/ai-index-2026-year-end-review-2027-outlook"
@@ -45,6 +48,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "NDC at 14: What We\u2019ve Learned\u2014and What It Will Take to Make Airline Retailing Work",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emburse.com/blog/what-it-will-take-to-make-airline-retailing-work"
@@ -55,6 +59,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Expense Management Has Outgrown the Back Office",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emburse.com/blog/expense-management-has-outgrown-the-back-office"
@@ -64,6 +69,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-17",
    "headline": "AI Spending Nearly Doubled. Finance Needs to Follow the Money",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emburse.com/blog/ai-spending-nearly-doubled-finance-needs-to-follow-the-money"
@@ -73,15 +79,18 @@
    "date_source": "card-date",
    "first_seen": "2026-11-11",
    "headline": "Scaling AI You Can Trust: Lessons from Emburse Assurance",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emburse.com/blog/scaling-ai-you-can-trust"
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-11-11",
    "headline": "The Last Mile of Finance Technology: What Should Your Vendor Deliver, and What Should You Build?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emburse.com/blog/what-should-your-vendor-deliver"
@@ -91,6 +100,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-05",
    "headline": "The Modern CFO's Playbook: Building AI-Powered Finance for Tomorrow",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emburse.com/blog/cfo-playbook-building-ai-powered-finance"
@@ -100,6 +110,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-24",
    "headline": "How CFOs Can Use AI to Make Finance Faster and Smarter",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emburse.com/blog/how-cfos-can-use-ai-to-make-finance-faster-and-smarter"

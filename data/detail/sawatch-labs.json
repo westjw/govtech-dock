@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "feed",
+   "first_seen": "2026-12-30",
+   "headline": "Fleet Fuel Cost Management Insights from the WEX Index\u00ae",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sawatchlabs.com/industry-insights/fleet-fuel-cost-management"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "feed",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://sawatchlabs.com/industry-insights/iclei-electric-vehicle-adoption"
-  },
-  {
-   "date": "2026-04-15",
-   "date_source": "feed",
-   "first_seen": "2026-12-19",
-   "headline": "How EV Fleet Cost Savings Scale with Fuel Price Volatility",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://sawatchlabs.com/industry-insights/ev-fleet-cost-savings-fuel-price-volatility"
   }
  ],
  "profile": {

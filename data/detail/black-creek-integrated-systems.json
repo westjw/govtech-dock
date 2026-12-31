@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-21",
    "headline": "Choosing the Right Video Management System for a Corrections Facility: Recording is Only the Beginning",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blackcreekisc.com/news/choosing-the-right-video-management-system-for-a-corrections-facility-recording-is-only-the-beginning"
@@ -15,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Choosing the Right Security Cameras for a Corrections Facility: It Starts with the Lens",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blackcreekisc.com/news/choosing-the-right-security-cameras-for-a-corrections-facility-it-starts-with-the-lens"
@@ -25,6 +28,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "2026 | Case Study: Winnebago County Sheriff's Office",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blackcreekisc.com/news/2026-case-study-winnebago-county-sheriffs-office"
@@ -79,6 +83,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "2026 | DOJ FY 2026 Grant Funding Opportunity",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blackcreekisc.com/news/2026-doj-fy-2026-grant-funding-opportunity"
@@ -89,6 +94,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Technology Roadmap For Correctional Facilities: Where to Start, What to Prioritize",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blackcreekisc.com/news/2026-technology-roadmap-for-correctional-facilities-where-to-start-what-to-prioritize"

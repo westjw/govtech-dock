@@ -1,114 +1,136 @@
 {
  "news": [
   {
-   "date": "2026-11-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "AB 1622: Electrified security fences \u2014 California Local Government Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.legislaide.com/blog/ab-1622-electrified-security-fences"
-  },
-  {
-   "date": "2026-11-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "AB 2383: Electricity: data centers \u2014 California Local Government Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.legislaide.com/blog/ab-2383-electricity-data-centers"
-  },
-  {
-   "date": "2026-11-07",
+   "date": "2026-12-30",
    "date_printed": true,
    "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "SB 457: Housing element compliance: committed assistance: in-kind services: realistic capacity formula \u2014 California Local Government Guide",
+   "first_seen": "2026-12-31",
+   "headline": "AB 2: Social media platforms can be liable for injuring children \u2014 California Local Government Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.legislaide.com/blog/sb-457-housing-element-compliance-committed-assistance-in-kind-services-realistic-capacity-formula"
+   "url": "https://www.legislaide.com/blog/ab-2-social-media-platforms-can-be-liable-for-injuring-children"
   },
   {
-   "date": "2026-11-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "SB 799: Joint powers authorities: South Bay Regional Housing Trust \u2014 California Local Government Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.legislaide.com/blog/sb-799-joint-powers-authorities-south-bay-regional-housing-trust"
-  },
-  {
-   "date": "2026-11-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "AB 1621: Planning and Zoning Law: postentitlement phase permits: Housing Accountability Act \u2014 California Local Government Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.legislaide.com/blog/ab-1621-planning-and-zoning-law-postentitlement-phase-permits-housing-accountability-act"
-  },
-  {
-   "date": "2026-11-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "AB 1751: Missing Middle Townhome Ownership Act \u2014 California Local Government Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.legislaide.com/blog/ab-1751-missing-middle-townhome-ownership-act"
-  },
-  {
-   "date": "2026-11-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "AB 2433: Housing development: density bonus \u2014 California Local Government Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.legislaide.com/blog/ab-2433-housing-development-density-bonus"
-  },
-  {
-   "date": "2026-11-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "SB 122: Taxation \u2014 California Local Government Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.legislaide.com/blog/sb-122-taxation"
-  },
-  {
-   "date": "2026-11-07",
+   "date": "2026-12-30",
    "date_printed": true,
    "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "SB 222: Residential heat pump water heater or heat pump HVAC systems \u2014 California Local Government Guide",
+   "first_seen": "2026-12-31",
+   "headline": "AB 31: Tribal Police Program becomes permanent \u2014 California Local Government Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.legislaide.com/blog/sb-222-residential-heat-pump-water-heater-or-heat-pump-hvac-systems"
+   "url": "https://www.legislaide.com/blog/ab-31-tribal-police-program-becomes-permanent"
   },
   {
-   "date": "2026-11-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "SB 577: Public entities \u2014 California Local Government Guide",
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "AB 34: Renewable energy rule for hydro-heavy public utilities \u2014 California Local Government Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.legislaide.com/blog/sb-577-public-entities"
+   "url": "https://www.legislaide.com/blog/ab-34-renewable-energy-rule-for-hydro-heavy-public-utilities"
   },
   {
-   "date": "2026-11-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "SB 1116: Planning and zoning: housing development projects: subdivisions \u2014 California Local Government Guide",
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "AB 46: Stricter test for mental health diversion \u2014 California Local Government Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.legislaide.com/blog/sb-1116-planning-and-zoning-housing-development-projects-subdivisions"
+   "url": "https://www.legislaide.com/blog/ab-46-stricter-test-for-mental-health-diversion"
   },
   {
-   "date": "2026-11-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "SB 1164: Elections \u2014 California Local Government Guide",
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "AB 69: FAIR Plan can share data so insurers offer regular policies \u2014 California Local Government Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.legislaide.com/blog/sb-1164-elections"
+   "url": "https://www.legislaide.com/blog/ab-69-fair-plan-can-share-data-so-insurers-offer-regular-policies"
+  },
+  {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "AB 96: No diploma needed for peer support certification \u2014 California Local Government Guide",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/ab-96-no-diploma-needed-for-peer-support-certification"
+  },
+  {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "AB 107: Changes to the 2023, 2024 and 2025 state budgets \u2014 California Local Government Guide",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/ab-107-changes-to-the-2023-2024-and-2025-state-budgets"
+  },
+  {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "AB 108: Small changes to the 2025 state budget \u2014 California Local Government Guide",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/ab-108-small-changes-to-the-2025-state-budget"
+  },
+  {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "AB 109: 2026 Budget Act money for local governments \u2014 California Local Government Guide",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/ab-109-2026-budget-act-money-for-local-governments"
+  },
+  {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "AB 112: Changes to four earlier state budgets \u2014 California Local Government Guide",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/ab-112-changes-to-four-earlier-state-budgets"
+  },
+  {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "AB 117: State loan for Bay Area transit operators \u2014 California Local Government Guide",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/ab-117-state-loan-for-bay-area-transit-operators"
+  },
+  {
+   "date": "2026-12-30",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "AB 126: Education trailer bill affects city after-school programs and school contractors \u2014 California Local Government Guide",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/ab-126-education-trailer-bill-affects-city-after-school-programs-and-school-contractors"
   }
  ],
  "profile": {

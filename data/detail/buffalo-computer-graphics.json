@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-30",
+   "headline": "What Is Ship Simulator Training and How It Builds Real-World Skill",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/ship-simulator-training-maritime-skills"
+  },
+  {
    "date": "2026-12-29",
    "date_source": "index-text",
    "first_seen": "2026-12-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bcgeng.com/blog/true-interoperability-emergency-response-systems"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "index-text",
-   "first_seen": "2026-11-24",
-   "headline": "Choosing an Emergency Management Vendor With True GIS and API Expertise",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/emergency-management-vendor-gis-expertise"
   }
  ],
  "profile": {
