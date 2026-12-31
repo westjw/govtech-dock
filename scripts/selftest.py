@@ -114222,7 +114222,16 @@ def check_the_front_page_counts_what_its_links_open() -> int:
     elif want and not (qt.startswith(f"{_spelled(want)} role")
                        and " at govtech companies." in qt) or re.search(r"\bsales\b", qt):
         errors += fail(f"a quiet run's headline says {qt[:70]!r}; the board holds {want}")
-    if "in the United States" in quiet or "not placed outside the US" not in re.sub(r"\s+", " ", quiet):
+    # a posting's own location is the company's words, not the page's claim:
+    # Career TEAM lists "Remote in the United States" (2026-12-31)
+    theirs = {html.escape(p["location"]) for p in board["postings"]
+              if "in the United States" in (p.get("location") or "")}
+
+    def ours(page: str) -> str:
+        for loc in sorted(theirs, key=len, reverse=True):
+            page = page.replace(loc, "")
+        return page
+    if "in the United States" in ours(quiet) or "not placed outside the US" not in re.sub(r"\s+", " ", quiet):
         errors += fail("a quiet run's front page misstates where its roles are")
     since = len({p["opening_id"] for p in q
                  if (p.get("first_seen") or "") > front.get("lastVisit", "~")})
@@ -114230,7 +114239,7 @@ def check_the_front_page_counts_what_its_links_open() -> int:
     if since and (not m2 or num(m2.group(1)) != since):
         errors += fail(f"the since-your-last-visit line says {m2 and m2.group(1)}; its "
                        f"link opens {since}")
-    if "in the United States" in home:
+    if "in the United States" in ours(home):
         errors += fail("the front page says its roles are in the United States, and "
                        "the count includes roles we could not place")
 
