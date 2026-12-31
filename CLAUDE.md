@@ -95,8 +95,12 @@ of the home page canvas).** It replaced the rotating banner and its
   US-dollar ranges stated on every posting of a role, one company each, and
   says how many postings state pay. Logos are `aria-hidden` beside the name.
 - **The departments** are counted in openings with `inSector()`, the
-  predicate the board filters by. The footnote names the widest requisition
-  and carries the one link to How a listing gets here.
+  predicate the board filters by. The footnote names the widest requisition.
+  **How listings get here is the owner's page alone** (owner, 2026-12-31:
+  "that shoudlnt be public"): nothing links to it, and `?tab=how` opens it
+  only once whoAmI names an owner or admin (`IS_OWNER`); anyone else gets the
+  jobs board. Hidden, not secret: its counts come from board.json.
+  `check_how_listings_get_here_is_the_owners_alone`.
 - **Round 5 of the canvas (owner, 2026-10-27: dark is the default, then "love
   the new home page, push please").** The cards are BADGES: a Badge band
   ("HELLO, WE'RE HIRING", aria-hidden, the lanyard slot punched through to

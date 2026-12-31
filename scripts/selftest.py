@@ -40942,6 +40942,29 @@ def check_the_registration_desk_carries_its_days() -> int:
     return errors
 
 
+def check_how_listings_get_here_is_the_owners_alone() -> int:
+    """How listings get here is the owner's page (owner, 2026-12-31: "how
+    listings get here, that shoudlnt be public"). No link to it on the page,
+    render() draws it only for IS_OWNER, and only whoAmI's owner or admin
+    branch sets IS_OWNER. Held by source: the view itself stays registered.
+    """
+    errors = 0
+    src = (ROOT / "index.html").read_text()
+    for link in ('href="?tab=how"', 'id="j-how"', 'goTab("how")'):
+        if link in src:
+            errors += fail(f"index.html links to How listings get here ({link}); "
+                           f"it is the owner's page alone")
+    m = re.search(r"\nfunction render\(\)\{(.*?)\n\}", src, re.S)
+    if not m or not re.search(r'HOW_ASKED=tab==="how"&&!IS_OWNER;\s*if\(HOW_ASKED\)tab="jobs";', m.group(1)):
+        errors += fail("render() no longer keeps ?tab=how from a reader who is not an owner")
+    sets = re.findall(r"IS_OWNER\s*=\s*true", src)
+    who = re.search(r"\nasync function whoAmI\(\)\{(.*?)\n\}", src, re.S)
+    branch = who and re.search(r'if\(roles\.includes\("owner"\)\|\|roles\.includes\("admin"\)\)\{(.*?)\n  \}', who.group(1), re.S)
+    if len(sets) != 1 or not branch or "IS_OWNER=true" not in branch.group(1):
+        errors += fail("IS_OWNER is set somewhere other than whoAmI's owner or admin branch")
+    return errors
+
+
 def check_the_front_page_counts_by_opening() -> int:
     """The home page's sector buttons, banner and debut claim say what is true.
 
@@ -41021,8 +41044,11 @@ def check_the_front_page_counts_by_opening() -> int:
     if widest > 1 and f"advertised in {widest:,} postings" not in re.sub(r"\s+", " ", note):
         errors += fail(f"the front page does not name the widest requisition "
                        f"({widest} postings): {note[:160]!r}")
-    if 'href="?tab=how"' not in note:
-        errors += fail("the front page lost its one link to How a listing gets here")
+    # How listings get here is the owner's page alone (owner, 2026-12-31:
+    # "that shoudlnt be public"), so nothing a reader is shown links to it
+    if "tab=how" in home or "How a listing gets here" in home:
+        errors += fail("the front page links to How listings get here, "
+                       "which is the owner's page alone (2026-12-31)")
     named = re.search(r"First seller req we have ever recorded at (.+?)</p>", home, re.S)
     debut = {o["name"] for o in board["organizations"] if o.get("seller_debut")}
     if named:
@@ -155890,6 +155916,7 @@ def main() -> int:
     errors += check_every_view_is_announced_and_named()
     errors += check_a_us_city_named_for_a_foreign_one_stays_in_the_us()
     errors += check_the_front_page_counts_by_opening()
+    errors += check_how_listings_get_here_is_the_owners_alone()
     errors += check_the_registration_desk_carries_its_days()
     errors += check_a_capture_answers_to_the_scope_rulings()
     errors += check_show_all_opens_the_department_page()
