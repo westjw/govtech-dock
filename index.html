@@ -2212,6 +2212,8 @@ function safeUrl(u){
   catch{return ""}
 }
 let D=null, tab="home", PENDING_URL=null, ROLE=null;
+/* whoAmI sets it for an owner or admin: the one reader ?tab=how opens for */
+let IS_OWNER=false, HOW_ASKED=false;
 /* NO CODE IN MARKUP (2026-10-09). A control the app draws names its action
    in data-click, data-input or data-change, and one listener per event type
    looks the name up in ACTS. The page used to write
@@ -2290,14 +2292,14 @@ const TABS=[["home","Home"],["jobs","Jobs"],["companies","Companies"],["conferen
    out, it was the seventh item and the longest label in a row that has to fit
    on a phone.
 
-   The VIEW is deliberately still registered, and ?tab=how still opens it. It
-   is where this board says what it CANNOT see - 947 companies with no board
-   we could find, 822 whose board we could not read this run, and why those
-   show no roles rather than none existing. That is the asymmetric error rule
-   made visible to a stranger, and deleting it would remove the one page that
-   admits the board is incomplete. It stays one link away, from the sentence
-   on the jobs page that raises the question, rather than one tab away from
-   everybody. */
+   SINCE 2026-12-31 IT IS THE OWNER'S PAGE ALONE (owner: "how listings get
+   here, that shoudlnt be public"). No page links to it - the front page's
+   footnote and the jobs page's pay note both did - and ?tab=how opens it
+   only once whoAmI has said the reader is an owner or admin (IS_OWNER);
+   anyone else gets the jobs board, as an unknown tab does. It is hidden, not
+   secret: its counts are read from board.json, which every signed-in reader
+   loads. The sentences that raise its question (companies with no readable
+   board show no roles rather than none existing) stay where they are. */
 /* THE ROLE FILTER'S PLAIN WORDS, in its order: scripts/roles.py ROLE_LABEL,
    which selftest::check_role_labels holds this to (2026-12-08, when the board
    opened on every SLED role). The ids are the board's and never change. */
@@ -4220,7 +4222,7 @@ function jobs(){
     refresh carries pay where a posting states it. `}${
     D.organizations.filter(o=>o.no_board_on_file||o.unreadable).length.toLocaleString()}
     companies produced no readable board this run, so they show no roles rather than none
-    existing. <a href="#" id="j-how">How listings get here &rarr;</a></p>`;
+    existing.</p>`;
 
   /* j-pay has payPill() and j-since/j-sort go through refilter(), because all
      three have to reset the page window: silently leaving somebody on page 12
@@ -4233,8 +4235,6 @@ function jobs(){
         if(el.tagName==="SELECT")PUSH_NEXT=true;
         refilter();
       });});
-  const hw=$("#j-how");
-  if(hw)hw.onclick=e=>{e.preventDefault();goTab("how");window.scrollTo(0,0)};
   jWireWhere();
   applyUrl(PENDING_URL); PENDING_URL=null;
   drawJobs();
@@ -9268,9 +9268,8 @@ function home(){
     ${secs.length>6?`<div class="fp-secmore"><b>${numWords(secs.length-6)} more</b>
       <div>${secs.slice(6).map(secChip).join("")}</div></div>`:""}
   </section>`:""}
-  <p class="fp-note">${widest>1?`We count openings, not postings: one requisition
-    advertised in ${widest.toLocaleString()} postings is one job. `:""}<a href="?tab=how"
-    data-tab>How a listing gets here &rarr;</a></p>
+  ${widest>1?`<p class="fp-note">We count openings, not postings: one requisition
+    advertised in ${widest.toLocaleString()} postings is one job.</p>`:""}
 
   <section class="fp-desk" aria-labelledby="fp-desk-h">
     <div class="fp-desk-t">
@@ -11007,6 +11006,9 @@ function render(){
   // is not the panel's Back, so it pops nothing
   closeJhPanel(true);
   if(typeof VIEWS[tab]!=="function")tab="jobs";
+  // How listings get here is the owner's (2026-12-31); see TABS
+  HOW_ASKED=tab==="how"&&!IS_OWNER;
+  if(HOW_ASKED)tab="jobs";
   stalenessBanner();
   /* A view that throws reports a VIEW failure. It used to reach the boot
      catch and be reported as "could not load data/board.json" - blaming the
@@ -11170,7 +11172,12 @@ async function whoAmI(){
   row.classList.add("status");
   doors.textContent="";
   const door=(href,label)=>{const a=document.createElement("a");a.className="row";a.href=href;a.textContent=label+" \u2192";doors.appendChild(a);return a;};
-  if(roles.includes("owner")||roles.includes("admin")) door("/admin/","Admin");
+  if(roles.includes("owner")||roles.includes("admin")){
+    door("/admin/","Admin");
+    IS_OWNER=true;
+    // a ?tab=how that drew the jobs board before this answer came draws now
+    if(D&&HOW_ASKED&&tab==="jobs"){ tab="how"; render(); }
+  }
   /* JOB HUNTER IS LIVE at hunter.<this host> (2026-10-14), so the door goes
      there, and an owner or beta user gets a Flag on every role. */
   if((roles.includes("owner")||roles.includes("hunter"))
