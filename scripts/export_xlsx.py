@@ -51,9 +51,11 @@ from __future__ import annotations
 import collections
 import datetime as dt
 import json
+import os
 import pathlib
 import re
 import unicodedata
+import zipfile
 
 import openpyxl
 from openpyxl.comments import Comment
@@ -93,6 +95,9 @@ READ_YES, READ_PART, READ_NO = "Yes", "Partly", "No"
 READ_NONE, READ_OFF, READ_NEW = "No board on file", "Off the board", "Not on the board yet"
 SERVICE_NONE, SERVICE_PAGE = "None on file", "Careers page"
 EVER_YES, EVER_NO, EVER_UNKNOWN = "Yes", "No", "Unknown"
+# its board's roles were read, and none was listed (fifth review, 2026-12-31: the owner asked
+# "if it's ever pulled jobs"; NISC's 27 read last night are held, never listed)
+EVER_HELD = "Pulled jobs, none listed"
 # why a read board leaves a role it holds unlisted (build_site.NOT_LISTED), in a few words
 NOT_LISTED_WHY = {"b2b": "they also sell to businesses",
                   "marker": "the title names work outside state and local government",
@@ -304,7 +309,8 @@ def _ats_names() -> dict:
 
 def board_service(comp: dict, org: dict | None, names: dict) -> str:
     """The job board service a company posts on, as a person names it: "Greenhouse",
-    "Workday (Fortive's board)", "Own careers page", "None on file; posts on LinkedIn"."""
+    "Workable, under Facilities Management Express", "Careers page on applicantpro.com",
+    "None on file; posts on LinkedIn"."""
     t = org.get("ats") if isinstance(org, dict) else (comp.get("ats") or {}).get("type")
     t = str(t or "unknown")
     if t == "unknown":
@@ -439,11 +445,15 @@ def read_trouble(text, ledger: dict) -> str:
 
 
 def can_read(comp: dict, org: dict | None, generated, ledger: dict,
-             every: dict | None = None) -> tuple:
+             every: dict | None = None, listed=None) -> tuple:
     """(can the nightly read this company's board, what it found), in the words the
     company page uses: build_site.board_state, no_board_note, unread_since, last_looked.
     `every` is every ledger's hosts (refusals()): a careers page the nightly cannot list,
-    or one the page reader reads, whose own host turned a crawler away says so."""
+    or one the page reader reads, whose own host turned a crawler away says so. A board
+    that did not read where the company page is wrong says what is true (fifth review,
+    2026-12-31): a careers page whose address answered "not found" or whose robots.txt
+    refused is no page "the reader cannot list", and one the board listed postings for
+    (`listed`, the last such night) did list, until then."""
     import build_site
     every = every or {}
     if not isinstance(org, dict):
@@ -479,11 +489,31 @@ def can_read(comp: dict, org: dict | None, generated, ledger: dict,
     if org.get("unreadable"):
         return READ_NO, read_trouble(org["unreadable"], ledger) + since
     last = build_site.last_looked(org)
-    note = "a custom careers page the nightly reader cannot list"
-    if fail:
-        note += f" ({read_trouble(fail, ledger)} last night)"
-    note += turned_away(org, every)
-    return READ_NO, note + (f"; last looked at on {last}" if last else "") + since
+    # build_board drops a careers page's own read error (a page that read nothing is "not
+    # enumerable", never "failed"), so the company's hiring note from the same night is
+    # the one record of a dead address or a refusal (CODY Systems' 404, Ensight's robots.txt)
+    h = comp.get("hiring") if isinstance(comp.get("hiring"), dict) else {}
+    err = str(h.get("note") or "")
+    tonight = bool(generated) and str(h.get("checked") or "")[:10] == str(generated)[:10]
+    away = turned_away(org, every)
+    if not fail and tonight and h.get("status") == "Unknown" and RAW_NOTE.search(err):
+        why = read_trouble(err, ledger)
+        note = why + " last night"
+        if away.startswith(f"; {why}"):        # the same refusal, said once
+            away = ""
+    elif listed:
+        note = (read_trouble(fail, ledger) if fail else
+                "no postings could be read off its careers page") + " last night"
+    else:
+        note = "a custom careers page the nightly reader cannot list"
+        if fail:
+            note += f" ({read_trouble(fail, ledger)} last night)"
+    if listed:
+        note += f"; the board last listed postings for it on {listed}"
+    note += away
+    if last and not (listed and str(last) <= str(listed)):
+        note += f"; last looked at on {last}"
+    return READ_NO, note + since
 
 
 def shared_read(comp: dict, org: dict | None, orgs: dict, names: dict, reads: dict):
@@ -512,7 +542,8 @@ def merged_ids(companies: list) -> dict:
     "Emergency Reporting" on ESO), whole or before a bracket ("Matterhorn (Court Innovations)" on Catalis).
     A name two companies claim folds nowhere, a live id never: a wrong fold would hand one
     firm another's record. HAND_FOLDS overrules the names: where a removed record's postings
-    were another firm's, they go to that firm if it is on file, else nowhere."""
+    were another firm's, they go to that firm, or where that firm was merged, else nowhere
+    (fifth review: a firm merged away from the web admin never stops the nightly)."""
     def slug(n):
         return re.sub(r"[^a-z0-9]+", "-", str(n or "").casefold()).strip("-")
     live = {c.get("id") for c in companies}
@@ -535,7 +566,10 @@ def merged_ids(companies: list) -> dict:
             if k and k not in live and k not in HAND_FOLDS:
                 seen.setdefault(k, set()).add(c.get("id"))
     folds = {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
-    folds.update({k: to for k, (to, _why) in HAND_FOLDS.items() if to in live and k not in live})
+    for k, (to, _why) in HAND_FOLDS.items():
+        to = to if to in live else folds.get(to)
+        if to in live and k not in live:
+            folds[k] = to
     return folds
 
 
@@ -606,6 +640,38 @@ def ever_values(comp: dict, history: dict, start) -> list:
     return [EVER_YES, dt.date.fromisoformat(first), dt.date.fromisoformat(last), most]
 
 
+def pulled(org: dict | None) -> int:
+    """The roles the board read off this company's board and holds unlisted: waiting to be
+    read, off topic or federal (build_board's unread_waiting, offtopic_dropped,
+    federal_dropped). History records only listed postings, so these are the only record
+    that a board with no listed night pulled jobs."""
+    if not isinstance(org, dict):
+        return 0
+    return sum(n for n in (org.get(k) for k in ("unread_waiting", "offtopic_dropped", "federal_dropped"))
+               if isinstance(n, int) and not isinstance(n, bool) and n > 0)
+
+
+def _bare_url(url) -> str:
+    """A link as one site: no scheme, no www., no trailing slash, any case."""
+    u = str(url or "").strip().casefold()
+    u = re.sub(r"^[a-z][a-z0-9+.-]*://", "", u)
+    return (u[4:] if u.startswith("www.") else u).rstrip("/")
+
+
+def same_book(new: pathlib.Path, old: pathlib.Path) -> bool:
+    """Whether two workbooks hold the same sheets. openpyxl stamps each save's time in
+    docProps/core.xml, so a list rebuilt on unchanged data differs byte for byte: the
+    nightly then committed 766 KB of nothing (fifth review, 2026-12-31)."""
+    try:
+        with zipfile.ZipFile(new) as x, zipfile.ZipFile(old) as y:
+            names = sorted(set(x.namelist()) - {"docProps/core.xml"})
+            if names != sorted(set(y.namelist()) - {"docProps/core.xml"}):
+                return False
+            return all(x.read(n) == y.read(n) for n in names)
+    except (OSError, zipfile.BadZipFile, KeyError):
+        return False
+
+
 def all_values(comp: dict, profiles: dict, orgs: dict, trace: tuple | None = None,
                reads: dict | None = None) -> list:
     """One row of ALL_TAB, in ALL_HEADERS order (the hiring text where the header is
@@ -621,12 +687,16 @@ def all_values(comp: dict, profiles: dict, orgs: dict, trace: tuple | None = Non
     sells = comp.get("sells_to_gov")
     names = reads.get("names") or {}
     service = board_service(comp, org, names)
-    state, found = can_read(comp, org, reads.get("generated"), reads.get("ledger") or {},
-                            reads.get("every") or {})
-    # no board on file links no board: board_url there is the homepage (build_site, the
-    # company page: "Open their hiring board" only where state != "none")
-    link = org.get("board_url") if isinstance(org, dict) and build_site.board_state(org) != "none" else None
     ever = ever_values(comp, reads.get("history") or {}, reads.get("start"))
+    state, found = can_read(comp, org, reads.get("generated"), reads.get("ledger") or {},
+                            reads.get("every") or {}, ever[2].isoformat() if ever[2] else None)
+    # no board on file links no board: board_url there is the homepage (build_site, the
+    # company page: "Open their hiring board" only where state != "none"); nor does a
+    # board whose board_url is the homepage again (build_board.board_url falls back to the
+    # website for a Workday, ADP, Jibe or Comeet board: Adtran's is www.adtran.com)
+    link = org.get("board_url") if isinstance(org, dict) and build_site.board_state(org) != "none" else None
+    if link and _bare_url(link) == _bare_url(comp.get("website")):
+        link = None
     count, (wait, gone) = open_roles(org), waiting(org)
     shared = shared_read(comp, org, orgs, names, reads)
     if shared:
@@ -638,6 +708,8 @@ def all_values(comp: dict, profiles: dict, orgs: dict, trace: tuple | None = Non
                                reads.get("start"))
             if held[0] == EVER_YES:
                 ever = [f"Yes, under {hname}", None, None, None]
+    elif ever[0] == EVER_NO and pulled(org):
+        ever = [EVER_HELD, None, None, None]
     site = comp.get("website") or ""
     if site in (reads.get("hidden") or ()) or state == READ_OFF:
         site = ""
@@ -731,7 +803,8 @@ def main() -> None:
         "read of its job board, also on a night the site gate kept that board off the site. "
         "The postings columns are the board's nightly record"
         + (f", which starts {start}" if start else " (none on file)") + ", a record merged "
-        "into another counted under the one kept. A blank count is one nobody could take; a "
+        "into another counted under the one kept; \"Pulled jobs, none listed\" where the board read "
+        "roles off its board and listed none. A blank count is one nobody could take; a "
         "company filed under another's board has its roles counted there. Roles waiting are "
         "read once something places them in SLED; roles not listed are not. Filter any "
         "column; edit data/companies.json, never this file.", "govtech-dock")
@@ -798,8 +871,20 @@ def main() -> None:
         for r, v in enumerate([sec["name"]] + sec["categories"], start=1):
             lists.cell(row=r, column=k, value=v)
 
+    # SAVED BESIDE, THEN SWAPPED IN (fifth review, 2026-12-31): a save that dies part way
+    # (a full disk) leaves the tracked file whole, and the nightly's commit step never runs
+    # after a failed export; a list that came out the same keeps the old file untouched
     path = OUT / "GovTech_Company_Tracker.xlsx"
-    wb.save(path)
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        wb.save(tmp)
+        if path.exists() and same_book(tmp, path):
+            tmp.unlink()
+        else:
+            os.replace(tmp, path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
     said = {}
     for comp in companies:
         k = who_buys(comp, profiles)

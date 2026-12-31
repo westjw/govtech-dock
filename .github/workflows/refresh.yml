@@ -376,11 +376,13 @@ jobs:
         # the alarm above sounds: the data is committed by then, and the workbook only
         # mirrors it. On 12-28 and 12-30 the gate refused and the list stayed a day old.
         # Never when the data commit did not land (a failed crawl, a failed push).
+        id: xlsx
         if: ${{ !cancelled() && steps.data.outcome == 'success' }}
         run: python scripts/export_xlsx.py
 
       - name: Commit the spreadsheet
-        if: ${{ !cancelled() && steps.data.outcome == 'success' }}
+        # never after a failed export: `git add -A` would commit whatever it left
+        if: ${{ !cancelled() && steps.data.outcome == 'success' && steps.xlsx.outcome == 'success' }}
         run: |
           git add -A
           if git diff --cached --quiet; then

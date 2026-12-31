@@ -2752,5 +2752,59 @@
     "filed_by": "agent:running-list-2026-12-31",
     "filed_on": "2026-12-31",
     "status": "open"
+  },
+  {
+    "id": "co-careers-page-read-words-wrong-on-company-page-2026-12-31",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "pile",
+    "count": 401,
+    "subject": "A careers page's company page says it is checked by hand when the nightly reads it, and 'built in a way we cannot read' when its address is dead",
+    "subject_ids": [
+      "nisc",
+      "oati",
+      "skydio",
+      "vulcan-technologies",
+      "cody-systems",
+      "ensight-technologies",
+      "cityreporter"
+    ],
+    "says": "Found 2026-12-31 by the running-list review. 282 careers pages the nightly reads (62 by the title reader, 220 by the page reader: OATI, Skydio, NISC) print 'Roles are checked by hand.' and 'a page we scan, not a board we can enumerate' (build_site.py 2397/2536, index.html 8186/8379). 119 careers pages that did not read on 2026-12-30 because the address answered 'not found', the host turned crawlers away or its robots.txt refused (CODY Systems, CityReporter, Ensight Technologies) print 'Their board is live but built in a way we cannot read automatically' (build_site.py 2176, index.html 8255): build_board drops a careers page's own read error (kind html: enumerable False, err None). The workbook now says what is true for both.",
+    "next": "A session keeps a careers page's read error on its board record and words the company page as export_xlsx.can_read does (read nightly from the careers page; the address answers not found; robots.txt refuses), in index.html and build_site alike, with a selftest check.",
+    "evidence": [
+      "scripts/build_site.py",
+      "scripts/build_board.py",
+      "scripts/export_xlsx.py",
+      "data/board.json"
+    ],
+    "filed_by": "agent:running-list-2026-12-31",
+    "filed_on": "2026-12-31",
+    "status": "open"
+  },
+  {
+    "id": "co-hiring-board-link-is-the-homepage-2026-12-31",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "pile",
+    "count": 92,
+    "subject": "'Their hiring board' links the company's homepage for 92 Workday, ADP, Jibe and Comeet boards",
+    "subject_ids": [
+      "adtran",
+      "motorola-solutions",
+      "quarterhill",
+      "eagleview",
+      "zencity",
+      "bentley-systems"
+    ],
+    "says": "Found 2026-12-31 by the running-list review. build_board.board_url falls back to the company's website for a Workday ref (a list), an ADP ref, a Jibe host given without a scheme and a Comeet UID|TOKEN pair, so board.json's board_url is the homepage for 92 boards on the board (Workday 61, ADP 18, Jibe 7, Comeet 6: Adtran links www.adtran.com). The company page labels that homepage 'Their hiring board'. The workbook now leaves the link blank where it is the homepage again.",
+    "next": "A session builds the public board page from the ref where one exists (Workday https://<tenant>.<wd>.myworkdayjobs.com/<site>, the Jibe host), never printing Comeet's token, or leaves the board link off where it is only the homepage, in build_board, build_site and index.html, with a selftest check.",
+    "evidence": [
+      "scripts/build_board.py",
+      "scripts/build_site.py",
+      "data/board.json"
+    ],
+    "filed_by": "agent:running-list-2026-12-31",
+    "filed_on": "2026-12-31",
+    "status": "open"
   }
 ]

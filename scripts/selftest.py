@@ -15999,15 +15999,6 @@ def check_the_spreadsheet_says_where_else_a_company_is_filed() -> int:
     return errors
 
 
-def _doc_list(path: pathlib.Path) -> list:
-    """A JSON list off disk, [] where it will not read or is no list."""
-    try:
-        doc = json.loads(path.read_text())
-    except (OSError, ValueError):
-        return []
-    return [c for c in doc if isinstance(c, dict)] if isinstance(doc, list) else []
-
-
 def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
     """The owner, 2026-12-30: "we need a large running list of companies and their catagories
     saved somewhere", then "Same sheet should say what service they use, if it can be read,
@@ -16039,7 +16030,11 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
     never that an unread one is read; a robots.txt server error is no refusal; a careers page
     names a domain only off a link the page shows; every ledger counts, the latest refusal
     dated, refresh's why first; a note cut before its host's dot is looked up by its start,
-    one hit only. A missing profiles
+    one hit only. Where the company page is wrong the row is true (fifth review): a careers
+    page's own error off that night's hiring note (said once), the night the board last listed
+    it, "Pulled jobs, none listed", no homepage as a board link; a HAND_FOLDS firm merged away
+    is followed; the list is filterable; a rebuild on unchanged data keeps the file, and a save
+    that dies keeps it whole. A missing profiles
     file, board or history costs those columns, never the workbook, and a ledger entry or
     giants field of the wrong shape costs nothing. And the nightly rebuilds it on a night the
     site gate's alarm sounds, never on one whose data commit did not land."""
@@ -16054,7 +16049,19 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
            dict(base, id="own", name="Own Page Co", website="https://own.example/",
                 hiring={"status": "Unknown", "note": "refused earlier this run: jobs.own.exa"}),
            dict(base, id="away", name="Away Co", website="https://away.example/",
-                also_known_as=["Gone Away (Away Co)"], hiring={"status": "Unknown", "note": "HTTP 429: x.fixture.exam"}),
+                also_known_as=["Gone Away (Away Co)"],
+                hiring={"status": "Unknown", "note": "HTTP 429: x.fixture.exam", "checked": "2026-12-30"}),
+           # careers pages whose own read error the board drops: tonight's, a stale one, and
+           # one whose refusal a ledger also names (fifth review)
+           dict(base, id="deadpage", name="Dead Page Co", website="https://deadpage.example/",
+                hiring={"status": "Unknown", "note": "HTTP 404 for https://deadpage.example/careers",
+                        "checked": "2026-12-30"}),
+           dict(base, id="oldnote", name="Old Note Co",
+                hiring={"status": "Unknown", "note": "HTTP 404 for https://oldnote.fixture.example/careers",
+                        "checked": "2026-12-20"}),
+           dict(base, id="refusedpage", name="Refused Page Co",
+                hiring={"status": "Unknown", "note": "refused earlier this run: jobs.refusedpage.exa",
+                        "checked": "2026-12-30"}),
            dict(base, id="follow", name="Follow Co", hiring={"status": "Unknown", "note": "non-JSON response"}),
            dict(base, id="follow2", name="Second Follow"),
            dict(base, id="stored", name="Stored Co", hiring={"status": "Unknown", "note": "refused earlier this run: jobs.newsonly.exa"}),
@@ -16079,12 +16086,14 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
         {"id": "zeta", "name": "Zeta Works", "ats": "greenhouse", "enumerable": True, "open_roles": 4,
          "board_url": "https://boards.fixture.example/zeta", "board_owner": "Fixture Parent Holdings",
          "on_giants_board": {"Big Parent": 5}},
+        # board_url the homepage again (build_board's Workday fallback): no board link
         {"id": "acme", "ats": "workday", "enumerable": True, "open_roles": 0, "board_owner": "Acme, Inc.",
+         "board_url": "https://www.ACME.example",
          "unreadable": f"refused earlier this run: {host[:-4]} (ro", "unreadable_since": "2026-12-28",
          "unread_waiting": 5},
         {"id": "mid", "ats": "unknown", "enumerable": True, "open_roles": 0, "no_board_on_file": True,
          "probe": "blocked", "board_checked_on": "2026-12-20", "posts_at": {"label": "LinkedIn"},
-         "board_url": "https://mid.example/"},
+         "board_url": "https://mid.example/about"},
         {"id": "carry", "ats": "successfactors", "enumerable": True, "open_roles": 3,
          "carried_from": "2026-12-29", "unread_waiting": 2},
         {"id": "zz-apex", "ats": "lever", "enumerable": True, "open_roles": 0, "unread_waiting": 7,
@@ -16101,7 +16110,16 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
          "unreadable": "HTTP 403: hand.fixture.example refused our c"},
         {"id": "follow2", "ats": "workday", "enumerable": True, "open_roles": 0, "shares_board_with": "acme"},
         {"id": "concourse-tech", "ats": "ashby", "enumerable": True, "open_roles": 2, "unread_waiting": 3,
-         "unlisted": {"marker": 3}}]}
+         "unlisted": {"marker": 3}},
+        {"id": "deadpage", "ats": "html", "enumerable": False, "open_roles": 0, "federal_dropped": 1,
+         "board_url": "https://deadpage.example/careers"},
+        {"id": "oldnote", "ats": "html", "enumerable": False, "open_roles": 0, "offtopic_dropped": 2,
+         "board_url": "https://oldnote.fixture.example/careers", "board_checked_on": "2026-12-21"},
+        {"id": "refusedpage", "ats": "html", "enumerable": False, "open_roles": 0, "unread_waiting": True,
+         "board_url": "https://jobs.refusedpage.example/careers"},
+        # listed until 12-02 and looked at before then: said by the night it last listed
+        {"id": "survivor", "ats": "html", "enumerable": False, "open_roles": 0,
+         "board_url": "https://survivor.fixture.example/careers", "board_checked_on": "2026-11-01"}]}
     nights = {"2026-12-01": ["zeta::A::1", "zeta::B::2", "zeta::C::3", "acme::A::1", "acme::B::2",
                              "gone::A::1", "old-co::A::1", "hand-old::S::1", "concourse::A::1"],
               # an early night's id has no hash: one title listed twice is two postings
@@ -16120,7 +16138,9 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
                                                         "why": "robots.txt answered a challenge"},
                                                  "jobs.own.example": {"at": "2026-12-28T05:40:00+00:00",
                                                                       "why": "robots.txt answered 403"},
-                                                 "odd.fixture.example": "a challenge"}},
+                                                 "odd.fixture.example": "a challenge",
+                                                 "jobs.refusedpage.example": {"at": "2026-12-29T05:40:00+00:00",
+                                                                              "why": "a challenge"}}},
              # a host in two ledgers: the latest refusal is the one dated; refresh's why is the
              # one its own reason is read by; a host only a later reader met still counts
              "refusals/news.json": {"hosts": {
@@ -16147,9 +16167,10 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
             note = full[xl.ALL_TAB]["A1"].comment
             fmt = {full[xl.ALL_TAB].cell(row=1, column=c).value: full[xl.ALL_TAB].cell(row=2, column=c).number_format
                    for c in range(1, full[xl.ALL_TAB].max_column + 1)}
+            panes = (full[xl.ALL_TAB].auto_filter.ref, full[xl.ALL_TAB].freeze_panes)
             full.close()
             wb = openpyxl.load_workbook(tmp / "out" / "GovTech_Company_Tracker.xlsx", read_only=True)
-            got = {"names": wb.sheetnames, "active": wb.active.title,
+            got = {"names": wb.sheetnames, "active": wb.active.title, "panes": panes,
                    "comment": note.text if note else "", "formats": fmt,
                    "all": list(wb[xl.ALL_TAB].iter_rows(values_only=True)),
                    "formulas": [c.coordinate for ws in wb for row in ws.iter_rows() for c in row
@@ -16177,11 +16198,17 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
             "Hiring AEs? (12/30/26)", "Location", "Description")
     if tuple(head) != want:
         errors += fail(f"the running list's columns are {head}, not {want}")
-    if [r[0] for r in rows] != ["acme", "Ápex Co", "Away Co", "Carry Co", "Concourse Tech", "Follow Co",
-                                "Gone Co", "Handcount Co", "Mid Co", "New Co", "Own Page Co", "Second Follow",
-                                "Stored Co", "Survivor Co", "Zeta Works"]:
+    if [r[0] for r in rows] != ["acme", "Ápex Co", "Away Co", "Carry Co", "Concourse Tech", "Dead Page Co",
+                                "Follow Co", "Gone Co", "Handcount Co", "Mid Co", "New Co", "Old Note Co",
+                                "Own Page Co", "Refused Page Co", "Second Follow", "Stored Co", "Survivor Co",
+                                "Zeta Works"]:
         errors += fail(f"the running list is not every company A to Z by name, case and accents aside: "
                        f"{[r[0] for r in rows]}")
+    # the A1 note says "Filter any column": every column, every row, the names held in view
+    from openpyxl.utils import get_column_letter
+    if got["panes"] != (f"A1:{get_column_letter(len(want))}{len(rows) + 1}", "B2"):
+        errors += fail(f"the running list is not one filterable table with its names held in view: "
+                       f"filter and freeze {got['panes']}")
     if got["formulas"]:
         errors += fail(f"text starting '=' was written as a live formula in the public workbook: {got['formulas']}")
     # a date is a date (filters and date maths read it), never its text
@@ -16215,6 +16242,19 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
                  "First night with postings": "2026-12-01", "Last night with postings": "2026-12-01",
                  "Most postings in one night": 2, "Job board link": None, "Website": None,
                  "Also filed under": None},
+        "Dead Page Co": {"Job board service": "Careers page", "Can we read it?": "No",
+                         "What the reader found": "the board address on file answers 'not found' (HTTP 404) "
+                                                  "last night",
+                         "Ever had postings on the board": "Pulled jobs, none listed",
+                         "Job board link": "https://deadpage.example/careers",
+                         "Hiring AEs? (12/30/26)": "Unknown - the board address on file answers 'not found' (HTTP 404)"},
+        "Old Note Co": {"Can we read it?": "No",
+                        "What the reader found": "a custom careers page the nightly reader cannot list; last "
+                                                 "looked at on 2026-12-21",
+                        "Ever had postings on the board": "Pulled jobs, none listed"},
+        "Refused Page Co": {"Can we read it?": "No",
+                            "What the reader found": "it turns our reader away with a bot challenge last night",
+                            "Ever had postings on the board": "No"},
         "Mid Co": {"Who buys": "No profile yet", "Sells to government?": "Unclear",
                    "Job board service": "None on file; posts on LinkedIn", "Can we read it?": "No board on file",
                    "What the reader found": "their site turned our reader away on 2026-12-20",
@@ -16234,6 +16274,7 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
                      "Open roles on the board": 3, "Roles waiting to be read": 2,
                      "Roles not listed, and why": None, "Last night with postings": "2026-12-02"},
         "Ápex Co": {"Who buys": "Business first", "Job board service": "Lever", "Can we read it?": "Yes",
+                    "Ever had postings on the board": "Pulled jobs, none listed",
                     "Open roles on the board": 0, "Roles waiting to be read": 2,
                     "Roles not listed, and why": "5 (4 they also sell to businesses; 1 placed outside the US)",
                     "Location": '=HYPERLINK("https://x.example","y")'},
@@ -16245,8 +16286,8 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
                         "Hiring AEs? (12/30/26)": "Unknown - its robots.txt turns our reader away, and the "
                                                   "reader reads nothing a robots.txt has not cleared"},
         "Away Co": {"Job board service": "Careers page on fixturehire.example", "Can we read it?": "No",
-                    "What the reader found": "a custom careers page the nightly reader cannot list (it answered, "
-                                             "but no postings could be read off it last night); it turns our "
+                    "What the reader found": "it answered, but no postings could be read off it last night; "
+                                             "the board last listed postings for it on 2026-12-02; it turns our "
                                              "reader away with a bot challenge (noted 2026-12-30); last looked "
                                              "at on 2026-12-20",
                     "Open roles on the board": None, "Ever had postings on the board": "Yes",
@@ -16269,7 +16310,10 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
                          "First night with postings": "2026-12-01", "Last night with postings": "2026-12-02",
                          "Most postings in one night": 2,
                          "Hiring AEs? (12/30/26)": "Unknown - its robots.txt asks crawlers not to read it"},
-        "Survivor Co": {"Ever had postings on the board": "Yes", "First night with postings": "2026-12-01",
+        "Survivor Co": {"Can we read it?": "No",
+                        "What the reader found": "no postings could be read off its careers page last night; "
+                                                 "the board last listed postings for it on 2026-12-02",
+                        "Ever had postings on the board": "Yes", "First night with postings": "2026-12-01",
                         "Last night with postings": "2026-12-02", "Most postings in one night": 3,
                         "Hiring AEs? (12/30/26)": "Unknown - its robots.txt did not clear our reader, and the "
                                                   "reader reads nothing a robots.txt has not cleared"},
@@ -16277,7 +16321,8 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
                            "Roles waiting to be read": None,
                            "Roles not listed, and why": "3 (the title names work outside state and local "
                                                         "government)",
-                           "Ever had postings on the board": "No", "First night with postings": None},
+                           "Ever had postings on the board": "Pulled jobs, none listed",
+                           "First night with postings": None},
         "Second Follow": {"Job board service": "Workday, shared with acme", "Can we read it?": "No",
                           "What the reader found": "it shares one board with acme, filed under acme: "
                                                    + str((by.get("acme") or {}).get("What the reader found")),
@@ -16297,7 +16342,8 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
                 "Away Co": ("No profile yet", None), "Follow Co": ("No profile yet", None),
                 "Stored Co": ("No profile yet", 1), "Handcount Co": ("No profile yet", 3),
                 "Survivor Co": ("No profile yet", None), "Concourse Tech": ("No profile yet", 2),
-                "Second Follow": ("No profile yet", None)}:
+                "Second Follow": ("No profile yet", None), "Dead Page Co": ("No profile yet", None),
+                "Old Note Co": ("No profile yet", None), "Refused Page Co": ("No profile yet", None)}:
         errors += fail(f"a sector tab does not say who buys and the open roles (blank where nobody "
                        f"could count them) after 'Also filed under': {tab[0]} {tab[1:]}")
     # WHY A BOARD DOES NOT READ, in plain words and never the endpoint, host or raw error:
@@ -16365,23 +16411,26 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
              ("Edulog", "Education Logistics", ["Education Logistics"], True),
              ("Brightly", "Siemens", None, False), ("Edulog", "Education Logistics", None, False),
              ("FMX", "Facilities Management Express", None, False),
-             ("AB Co", "Ab Initio Holdings", None, False), ("Vantage Co", "Vista Partners", ["Other"], False)]
+             ("AB Co", "Ab Initio Holdings", None, False), ("Vantage Co", "Vista Partners", ["Other"], False),
+             # decided by one clause alone (fifth review): one name starts with the other, the
+             # company's first word inside the owner's name
+             ("VR Systems", "VR Systems, Inc", None, True), ("BS&A Software", "BS&A Software LLC", None, True),
+             ("Veralto", "Hach (Veralto)", None, True)]
     for a, b, aka, same in firms:
         if xl.same_firm(a, b, aka) is not same:
             errors += fail(f"same_firm({a!r}, {b!r}, {aka!r}) is {not same}, not {same}")
     # HAND_FOLDS: a removed record's postings go to the firm whose board they were read off,
-    # or nowhere, whatever names the survivor carries; and each firm it names is on file
+    # or where that firm was merged, or nowhere, whatever names the survivor carries; never a
+    # check on the real file that a merge ruled on the web stops the nightly over (fifth review)
     folds = {"to civix": ([{"id": "tadera", "also_known_as": ["GCR"]}, {"id": "civix"}], {"gcr": "civix"}),
+             "civix merged": ([{"id": "tadera", "also_known_as": ["GCR"]},
+                               {"id": "x-co", "brands": [{"name": "Civix", "status": "folded", "was_id": "civix"}]}],
+                              {"civix": "x-co", "gcr": "x-co"}),
              "nowhere": ([{"id": "tadera", "also_known_as": ["GCR"]}], {}),
              "concourse": ([{"id": "concourse-tech", "also_known_as": ["Concourse"]}], {})}
     for why, (fcos, fwant) in folds.items():
         if xl.merged_ids(fcos) != fwant:
             errors += fail(f"merged_ids ({why}) is {xl.merged_ids(fcos)}, not {fwant}")
-    live_ids = {c.get("id") for c in (_doc_list(DATA / "companies.json"))}
-    for k, (to, _why) in xl.HAND_FOLDS.items():
-        if to and to not in live_ids:
-            errors += fail(f"HAND_FOLDS sends {k!r}'s postings to {to!r}, which is no longer on file: "
-                           f"say where they go now")
     # a careers page names a domain only off a link the company page would show
     pages = {"ftp://files.evil.example/x": "Careers page", "javascript:alert(1)": "Careers page",
              "not a url at all": "Careers page", "https://jobs.a.example/careers": "Careers page",
@@ -16434,17 +16483,63 @@ def check_the_workbook_is_a_running_list_of_every_company_and_who_buys() -> int:
                 dict.fromkeys(plain, "Not on the board yet"), **{"Gone Co": "Off the board"}):
         errors += fail(f"a profiles file that will not read, no board and no history do not leave who "
                        f"buys 'No profile yet', the roles blank and the postings record 'Unknown': {plain}")
+    # a rebuild on unchanged data keeps the file as it was (openpyxl stamps each save's time,
+    # and the nightly committed 766 KB of nothing); a save that dies part way (a full disk)
+    # leaves the old file whole and nothing beside it (fifth review)
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    real_save = openpyxl.Workbook.save
+    try:
+        (tmp / "data").mkdir()
+        for name, doc in dict({"companies.json": cos, "schema.json": _placement_schema(),
+                               "meta.json": {"last_run": "2026-12-30"}}, **files).items():
+            (tmp / "data" / name).parent.mkdir(parents=True, exist_ok=True)
+            (tmp / "data" / name).write_text(json.dumps(doc))
+        xl.OUT, xl.ROOT, xl.DATA = tmp / "out", tmp, tmp / "data"
+        book = tmp / "out" / "GovTech_Company_Tracker.xlsx"
+        with contextlib.redirect_stdout(io.StringIO()):
+            xl.main()
+            before = book.read_bytes()
+            time.sleep(1.1)                          # the save time is stamped to the second
+            xl.main()
+        kept = book.read_bytes() == before
+
+        def dies(self, filename):
+            pathlib.Path(filename).write_bytes(b"PK\x03\x04 half a workbook")
+            raise OSError(28, "No space left on device")
+        openpyxl.Workbook.save = dies
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                xl.main()
+            died = False
+        except OSError:
+            died = True
+        finally:
+            openpyxl.Workbook.save = real_save
+        whole, beside = book.read_bytes() == before, sorted(p.name for p in book.parent.iterdir())
+        if not kept or not died or not whole or beside != [book.name]:
+            errors += fail(f"the workbook is not kept on a rebuild of unchanged data, or a save that dies "
+                           f"does not leave it whole: kept {kept}, raised {died}, whole {whole}, "
+                           f"files {beside}")
+    except Exception as exc:                       # noqa: BLE001 - a crash is the failure
+        errors += fail(f"rebuilding the running list twice crashed: {type(exc).__name__}: {exc}")
+    finally:
+        openpyxl.Workbook.save = real_save
+        xl.OUT, xl.ROOT, xl.DATA = keep
+        shutil.rmtree(tmp, ignore_errors=True)
     # the nightly: the spreadsheet steps run after the data commit, also when the alarm sounded
     # comment lines dropped: a commented-out `if:` is no condition (review, 2026-12-31)
     flow = "\n".join(l for l in (ROOT / ".github" / "workflows" / "refresh.yml").read_text().splitlines()
                      if not l.strip().startswith("#")) + "\n"
     cond = "if: ${{ !cancelled() && steps.data.outcome == 'success' }}"
-    for step in ("Regenerate spreadsheet", "Commit the spreadsheet"):
+    # and never commits after a failed export: `git add -A` would push what it left (fifth review)
+    after = "if: ${{ !cancelled() && steps.data.outcome == 'success' && steps.xlsx.outcome == 'success' }}"
+    for step, need in (("Regenerate spreadsheet", (cond, "id: xlsx")), ("Commit the spreadsheet", (after,))):
         i = flow.find(f"      - name: {step}\n")
         j = flow.find("\n      - name:", i + 1)
-        if i < 0 or cond not in flow[i:j]:
+        if i < 0 or any(n not in flow[i:j] for n in need):
             errors += fail(f"refresh.yml's {step!r} step does not run on a night the gate's alarm "
-                           f"sounded ({cond}): the running list goes a day stale every refused night")
+                           f"sounded, or commits after a failed export ({need}): the running list goes "
+                           f"a day stale every refused night, or a half-written file goes public")
     if not (0 <= flow.find("id: data") < flow.find("- name: Sound the alarm if the board collapsed")
             < flow.find("- name: Regenerate spreadsheet")):
         errors += fail("refresh.yml no longer commits the data, then sounds the alarm, then rebuilds "

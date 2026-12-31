@@ -38,7 +38,11 @@ Cowork spreadsheet, and the board is now the product being launched. Three parts
    never a live id; HAND_FOLDS overrules: 'concourse' nowhere, 'gcr' to Civix, whose board
    it read) counts under the survivor, a posting both listed once by its title; a hashed id
    twice on a night is one posting, an early (hashless) id's repeats each one; a raw hiring
-   note is said in plain words (third and fourth reviews, 2026-12-31);
+   note is said in plain words (third and fourth reviews, 2026-12-31); where the company
+   page is wrong the sheet says what is true (fifth review): a careers page's own read error
+   off that night's hiring note, the night the board last listed it, "Pulled jobs, none
+   listed" where read roles are all held, no link that is only the homepage again; the file
+   is swapped in whole and kept as it was when only openpyxl's save time differs;
    `check_the_workbook_is_a_running_list_of_every_company_and_who_buys`),
    `scripts/selftest.py` (offline QA).
 3. **Site** — `index.html`, a single-file static app reading `data/` at
