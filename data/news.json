@@ -5565,9 +5565,10 @@
     "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-11-18",
-    "headline": "Meet Diego Canales, our Global Data Lead",
-    "kind": "press",
-    "kind_rule": null,
+    "headline": "Actionfigure Launches GTFS Ops Practice, Welcomes Diego Canales as Global Data Lead",
+    "headline_source": "article",
+    "kind": "leadership",
+    "kind_rule": "Welcomes",
     "url": "https://actionfigure.ai/blog/actionfigure-launches-gtfs-ops-practice-welcomes-diego-canales-as-global-data-lead/"
    },
    {
@@ -5575,7 +5576,8 @@
     "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-11-18",
-    "headline": "GTFS schedules, created and maintained for you",
+    "headline": "Actionfigure GTFS Ops Makes Schedule Creation and Maintenance Easy for Transit and Shuttle Operators",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://actionfigure.ai/blog/actionfigure-gtfs-ops-makes-gtfs-schedule-creation-and-maintenance-easy-for-transit-and-shuttle-operators/"
@@ -5585,9 +5587,10 @@
     "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-11-18",
-    "headline": "New tools to create and monitor GTFS data",
-    "kind": "press",
-    "kind_rule": null,
+    "headline": "Actionfigure Launches GTFS Ops: GTFS Creation and Monitoring Services",
+    "headline_source": "article",
+    "kind": "product",
+    "kind_rule": "Launches",
     "url": "https://actionfigure.ai/blog/actionfigures-gtfs-ops-new-data-gtfs-creation-and-monitoring-capabilities/"
    },
    {
@@ -5596,6 +5599,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "NYC Congestion Pricing: How does it change employee commuting in Manhattan?",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://actionfigure.ai/blog/nyc-congestion-pricing-employee-commuting/"
@@ -5606,6 +5610,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "How Actionfigure\u2019s new Foresight helps brokers speed up office relocations",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://actionfigure.ai/blog/how-actionfigures-new-foresight-helps-brokers-speed-up-office-relocations/"
@@ -19185,10 +19190,21 @@
   "checked_on": "2026-12-30",
   "items": [
    {
+    "date": "2026-12-23",
+    "date_source": "index-text",
+    "first_seen": "2026-12-30",
+    "headline": "Why Student Belonging Matters More Than Ever",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.bandwango.com/resources/why-student-belonging-matters-more-than-ever"
+   },
+   {
     "date": "2026-12-18",
     "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "The Gamified Passes That Have Been a Game Changer for Downtown Delray Beach: How Their Team Generated More Than 17,000 Sign-Ups in Two Years",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bandwango.com/resources/the-gamified-passes-that-have-been-a-game-changer-for-downtown-delray-beach-how-their-team-generated-more-than-17-000-sign-ups-in-two-years"
@@ -19198,6 +19214,7 @@
     "date_source": "index-text",
     "first_seen": "2026-12-24",
     "headline": "From Recruitment to Repeat Visitation: Maximizing Sports Tourism With Digital Passes",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bandwango.com/resources/from-recruitment-to-repeat-visitation-maximizing-sports-tourism-with-digital-passes"
@@ -19207,6 +19224,7 @@
     "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "How to Strengthen College Town Business Partnerships",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bandwango.com/resources/how-to-strengthen-college-town-business-partnerships"
@@ -19216,6 +19234,7 @@
     "date_source": "index-text",
     "first_seen": "2026-12-11",
     "headline": "Valentine's Day Passes: Turning a Holiday Into an Opportunity for Year-Round Exploration",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bandwango.com/resources/valentines-day-passes-turning-a-holiday-into-an-opportunity-for-year-round-exploration"
@@ -19225,6 +19244,7 @@
     "date_source": "index-text",
     "first_seen": "2026-12-07",
     "headline": "From Visitor Passes to Event Ticketing for Their Tourism Summit: How eXplore Lawrence Maximizes Their Bandwango License",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bandwango.com/resources/from-visitor-passes-to-event-ticketing-for-their-tourism-summit-how-explore-lawrence-maximizes-their-bandwango-license"
@@ -19234,6 +19254,7 @@
     "date_source": "index-text",
     "first_seen": "2026-12-09",
     "headline": "Restaurant Week and Month Strategies That Help Deliver Maximum ROI and Year-Round Visitation",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bandwango.com/resources/restaurant-week-and-month-strategies-that-help-deliver-maximum-roi-and-year-round-visitation"
@@ -19243,6 +19264,7 @@
     "date_source": "index-text",
     "first_seen": "2026-12-01",
     "headline": "How Colleges Can Reduce Brain Drain",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bandwango.com/resources/how-colleges-can-reduce-brain-drain"
@@ -19252,6 +19274,7 @@
     "date_source": "index-text",
     "first_seen": "2026-11-24",
     "headline": "How TravelAbility\u2019s 2026 Destination of the Year Uses Bandwango to Make North Alabama More Accessible",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bandwango.com/resources/how-travelabilitys-2026-destination-of-the-year-uses-bandwango-to-make-north-alabama-more-accessible"
@@ -19261,6 +19284,7 @@
     "date_source": "index-text",
     "first_seen": "2026-11-30",
     "headline": "From One Weekend to a Year-Round Program: How to Turn a Short-Term Pass Into a Lasting Campaign",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bandwango.com/resources/from-one-weekend-to-a-year-round-program-how-to-turn-a-short-term-pass-into-a-lasting-campaign"
@@ -19270,6 +19294,7 @@
     "date_source": "index-text",
     "first_seen": "2026-11-21",
     "headline": "Relationship Building with Donors Beyond Giving Day",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bandwango.com/resources/relationship-building-with-donors-beyond-giving-day"
@@ -19279,6 +19304,7 @@
     "date_source": "index-text",
     "first_seen": "2026-11-19",
     "headline": "Bandwango Fun Facts: Trolls, Trashsquatch, and a Whole Lot of Cheese",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bandwango.com/resources/bandwango-fun-facts-trolls-trashsquatch-and-a-whole-lot-of-cheese"
@@ -19374,6 +19400,16 @@
     "url": "https://www.bandwango.com/resources/driving-visitor-spend-locally-inside-visit-central-floridas-sunshine-savings-pass"
    },
    {
+    "date": "2026-09-24",
+    "date_source": "near-h1",
+    "first_seen": "2026-12-30",
+    "headline": "'Tis the Season For Planning: Ideas for a Fun, Successful Holiday Pass",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.bandwango.com/resources/tis-the-season-for-planning-ideas-for-a-fun-successful-holiday-pass-2"
+   },
+   {
     "date": "2026-09-22",
     "date_source": "index-text",
     "first_seen": "2026-10-05",
@@ -19390,24 +19426,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bandwango.com/resources/how-to-spend-your-leftover-marketing-budget-before-year-end"
-   },
-   {
-    "date": "2026-09-14",
-    "date_source": "index-text",
-    "first_seen": "2026-10-05",
-    "headline": "5 Ways to Re-Engage Your Audience After the Holidays",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.bandwango.com/resources/5-ways-to-re-engage-your-audience-after-the-holidays"
-   },
-   {
-    "date": "2026-09-09",
-    "date_source": "index-text",
-    "first_seen": "2026-09-10",
-    "headline": "Visit Keweenaw is Using Digital Passes to Promote Sustainability and Support Lodging Partners",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.bandwango.com/resources/visit-keweenaw-is-using-digital-passes-to-promote-sustainability-and-support-lodging-partners"
    }
   ],
   "read_on": "2026-12-30",
@@ -19511,6 +19529,16 @@
  "bark-technologies": {
   "checked_on": "2026-12-30",
   "items": [
+   {
+    "date": "2026-12-30",
+    "date_source": "near-h1",
+    "first_seen": "2026-12-30",
+    "headline": "Phone-Free Bedrooms: Easy Swaps for Music, Alarms, and More",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.bark.us/blog/phone-free-bedroom-swaps/"
+   },
    {
     "date": "2026-12-23",
     "date_source": "index-text",
@@ -19739,15 +19767,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bark.us/blog/how-to-know-my-child-is-being-groomed/"
-   },
-   {
-    "date": "2026-09-17",
-    "date_source": "index-text",
-    "first_seen": "2026-12-28",
-    "headline": "Kids\u2019 Online Safety Is a Global Problem: What Parents in the US and UK Are Seeing",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.bark.us/blog/kids-online-safety-global/"
    }
   ],
   "read_on": "2026-12-30",
@@ -22207,6 +22226,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-21",
     "headline": "Member Spotlight: Meet Meghan Baumer of the Volunteer Center of the Lehigh Valley",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.betterimpact.com/blog/member-spotlight-meghan-baumer-volunteer-center-lehigh-valley"
@@ -22217,6 +22237,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Volunteer Belonging: The Missing Piece in Volunteer Retention",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.betterimpact.com/blog/volunteer-belonging-the-missing-piece-in-volunteer-retention"
@@ -22227,6 +22248,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Member Spotlight: 30 Years of Volunteer Engagement at Point Defiance Zoo & Aquarium",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.betterimpact.com/blog/member-spotlight-point-defiance-zoo-aquarium"
@@ -22237,6 +22259,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Member Spotlight: Role Models, Robots and Lots of Pipe Cleaners at Scientific Adventures for Girls",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.betterimpact.com/blog/member-spotlight-scientific-adventures-for-girls"
@@ -22247,6 +22270,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Every Hour Counts: H.R.1 Medicaid Volunteer Hours Webinar",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.betterimpact.com/blog/hr1-medicaid-volunteer-hours-webinar"
@@ -22257,6 +22281,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Member Spotlight: From Service Dogs to Seniors\u2019 Care, Paula Bildfell\u2019s Volunteer Journey",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.betterimpact.com/blog/member-spotlight-paula-bildfell-volunteer-journey"
@@ -22267,6 +22292,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "From Volunteer Shift to Verified Hours: How H.R.1 Volunteer Verification Can Work",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.betterimpact.com/blog/hr1-medicaid-volunteer-hours-verification"
@@ -22277,6 +22303,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Member Spotlight: How Josie Connell Tripled Her Volunteer Program With Structure",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.betterimpact.com/blog/member-spotlight-josie-connell"
@@ -22287,6 +22314,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Member Spotlight: How Birmingham Christmas Shelter Makes Christmas Happen With 450 Volunteers",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.betterimpact.com/blog/member-spotlight-birmingham-christmas-shelter"
@@ -22297,6 +22325,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Volunteer Management Made Simple with Better Impact: Webinar Recording",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.betterimpact.com/blog/webinar-recording-volunteer-management-made-simple"
@@ -22313,7 +22342,7 @@
    }
   ],
   "read_on": "2026-12-30",
-  "state": "none_found"
+  "state": "items"
  },
  "beumer-group": {
   "checked_on": "2026-12-30",
@@ -27061,6 +27090,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-21",
     "headline": "Lanark Highlands Joins Univerus Rec",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.univerussportandrecreation.com/post/lanark-highlands-joins-univerus-rec"
@@ -27071,6 +27101,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-14",
     "headline": "Central Frontenac Joins Univerus Rec",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.univerussportandrecreation.com/post/central-frontenac-joins-univerus-rec"
@@ -27081,6 +27112,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-26",
     "headline": "University of Victoria Joins Univerus iWork",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.univerussportandrecreation.com/post/university-of-victoria-joins-univerus-iwork"
@@ -29674,6 +29706,15 @@
   "checked_on": "2026-12-30",
   "items": [
    {
+    "date": "2026-12-30",
+    "date_source": "index-text",
+    "first_seen": "2026-12-30",
+    "headline": "What Is Ship Simulator Training and How It Builds Real-World Skill",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.bcgeng.com/blog/ship-simulator-training-maritime-skills"
+   },
+   {
     "date": "2026-12-29",
     "date_source": "index-text",
     "first_seen": "2026-12-30",
@@ -29888,15 +29929,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bcgeng.com/blog/emergency-management-plan-template-sections"
-   },
-   {
-    "date": "2026-10-22",
-    "date_source": "index-text",
-    "first_seen": "2026-10-24",
-    "headline": "How to Write a Continuity of Operations Plan",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.bcgeng.com/blog/write-continuity-operations-plan-guide"
    }
   ],
   "read_on": "2026-12-30",
@@ -29932,6 +29964,16 @@
  "busboss": {
   "checked_on": "2026-12-30",
   "items": [
+   {
+    "date": "2026-12-30",
+    "date_source": "near-h1",
+    "first_seen": "2026-12-30",
+    "headline": "Everything You Need to Know About Unified Bus Software",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.busboss.com/blog/everything-you-need-to-know-about-unified-bus-software"
+   },
    {
     "date": "2026-12-29",
     "date_source": "near-h1",
@@ -30161,15 +30203,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.busboss.com/blog/why-school-bus-tracking-apps-lose-parent-adoption"
-   },
-   {
-    "date": "2026-11-26",
-    "date_source": "json-ld",
-    "first_seen": "2026-11-27",
-    "headline": "Best School Routing Software for IT-Heavy Districts",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.busboss.com/blog/best-school-routing-software-for-it-heavy-districts"
    }
   ],
   "read_on": "2026-12-30",
@@ -40585,6 +40618,16 @@
   "checked_on": "2026-12-30",
   "items": [
    {
+    "date": "2026-12-30",
+    "date_source": "near-h1",
+    "first_seen": "2026-12-30",
+    "headline": "CLEAR Wrapped: A Look Back at How You Traveled in 2026",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://clearme.com/blog/clear-wrapped-2026"
+   },
+   {
     "date": "2026-12-29",
     "date_source": "near-h1",
     "first_seen": "2026-12-30",
@@ -40813,15 +40856,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://clearme.com/blog/flying-with-family"
-   },
-   {
-    "date": "2026-12-04",
-    "date_source": "card-date",
-    "first_seen": "2026-12-04",
-    "headline": "CLEAR Destination Guide: What Are Christmas Markets?",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://clearme.com/blog/what-are-christmas-markets"
    }
   ],
   "read_on": "2026-12-30",
@@ -54245,7 +54279,7 @@
    }
   ],
   "read_on": "2026-12-30",
-  "state": "items"
+  "state": "none_found"
  },
  "dailypay": {
   "checked_on": "2026-12-30",
@@ -62785,7 +62819,7 @@
    }
   ],
   "read_on": "2026-12-30",
-  "state": "items"
+  "state": "unread"
  },
  "eagleview": {
   "checked_on": "2026-12-30",
@@ -76396,6 +76430,16 @@
     "url": "https://explorance.com/blog/explorance-metrics-that-matter-10-0-prove-your-training-is-closing-the-skills-gap"
    },
    {
+    "date": "2026-09-25",
+    "date_source": "near-h1",
+    "first_seen": "2026-12-30",
+    "headline": "Beyond Training: A New Framework for Connecting Skills to Business Impact",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://explorance.com/blog/beyond-training-a-new-framework-for-connecting-skills-to-business-impact"
+   },
+   {
     "date": "2026-09-15",
     "date_printed": true,
     "date_source": "json-ld",
@@ -76463,16 +76507,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://explorance.com/news/spring-arbor-university-creates-a-more-connected-and-scalable-approach-to-feedback-with-explorance-blue"
-   },
-   {
-    "date": "2026-07-21",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Explorance BlueX 2.2: Building More Agile, Secure, and Data-Driven Feedback Experiences",
-    "headline_source": "article",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://explorance.com/blog/bluex-22-building-more-agile-secure-and-data-driven-feedback-experiences"
    }
   ],
   "read_on": "2026-12-30",
@@ -79414,6 +79448,7 @@
     "date_source": "dateline",
     "first_seen": "2026-11-30",
     "headline": "First Due Named to Deloitte\u2019s 2026 Technology Fast 500\u2122 for the Second Consecutive Year",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.firstdue.com/news/first-due-named-to-deloittes-2026-technology-fast-500-tm-for-the-second-consecutive-year"
@@ -79422,14 +79457,15 @@
     "date": "2026-01-12",
     "date_source": "dateline",
     "first_seen": "2026-09-09",
-    "headline": "First Due Announces Axene Integration for EMS Training",
+    "headline": "First Due Announces Axene Continuing Education Integration to Strengthen EMS Training Compliance",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.firstdue.com/news/first-due-announces-axene-continuing-education-integration-to-strengthen-ems-training-compliance"
    }
   ],
   "read_on": "2026-12-30",
-  "state": "none_found"
+  "state": "items"
  },
  "first-student": {
   "checked_on": "2026-12-30",
@@ -130962,7 +130998,7 @@
    }
   ],
   "read_on": "2026-12-30",
-  "state": "items"
+  "state": "unread"
  },
  "maximus": {
   "checked_on": "2026-12-30",
@@ -130973,6 +131009,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-23",
     "headline": "Mission outcomes, not technology deployment, must define federal modernization success",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://maximus.com/news/derrick-pledger-mission-outcomes-federal-modernization"
@@ -130983,6 +131020,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Maximus appoints Kevin Robbins to Board of Directors",
+    "headline_source": "article",
     "kind": "leadership",
     "kind_rule": "appoints",
     "url": "https://maximus.com/news/maximus-appoints-kevin-robbins-to-board-of-directors"
@@ -130993,6 +131031,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-02",
     "headline": "Helping states strengthen clinical assessments through CMS-certified expertise",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://maximus.com/news/us-services-cms-qio-like-entity-certification"
@@ -131003,6 +131042,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-11",
     "headline": "Maximus partners with California to advance member-centered support for Medi-Cal members",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://maximus.com/news/california-health-care-options-partnership"
@@ -131012,7 +131052,8 @@
     "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-10-20",
-    "headline": "Maximus to acquire Agile Defense, advancing...",
+    "headline": "Maximus to acquire Agile Defense, advancing defense and national security growth strategy",
+    "headline_source": "article",
     "kind": "funding",
     "kind_rule": "to acquire",
     "url": "https://maximus.com/news/maximus-to-acquire-agile-defense"
@@ -131022,7 +131063,8 @@
     "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-10-05",
-    "headline": "Addressing SNAP performance while preparing...",
+    "headline": "Addressing SNAP performance while preparing for modernization",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://maximus.com/news/david-crowson-pat-aguilar-snap-policy-practice"
@@ -131033,6 +131075,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-05",
     "headline": "Maximus Foundation awards more than $2 Million to nonprofits nationwide",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://maximus.com/news/2026-foundation-grantees"
@@ -131090,7 +131133,8 @@
     "date": "2026-07-28",
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
-    "headline": "Modernizing government call centers for better...",
+    "headline": "Modernizing government call centers for better citizen experiences",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://maximus.com/insights/modernizing-call-centers-for-better-citizen-experience"
@@ -131099,7 +131143,8 @@
     "date": "2026-07-09",
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
-    "headline": "Proactive accuracy in eligibility...",
+    "headline": "Proactive accuracy in eligibility determination is shaping SNAP\u2019s future",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://maximus.com/insights/snap-eligibility-accuracy"
@@ -131118,6 +131163,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-15",
     "headline": "How PASRR improves care planning and reduces risk",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://maximus.com/insights/passr-improves-care-planning-reduces-risk"
@@ -131154,7 +131200,8 @@
     "date": "2026-05-12",
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
-    "headline": "ease the burden on Veteran caregivers",
+    "headline": "Empowering America\u2019s caregivers: How Maximus and the Elizabeth Dole Foundation transform Veteran support through whole health",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://maximus.com/insights/supporting-veterans-through-whole-health"
@@ -131194,6 +131241,16 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://maximus.com/insights/ai-powered-idp-for-state-workflows"
+   },
+   {
+    "date": "2026-01-28",
+    "date_source": "near-h1",
+    "first_seen": "2026-12-30",
+    "headline": "Maximus error prevention solution featured in Government Technology",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://maximus.com/news/govtech-spotlights-snap-solution"
    }
   ],
   "read_on": "2026-12-30",
@@ -177624,6 +177681,15 @@
   "checked_on": "2026-12-30",
   "items": [
    {
+    "date": "2026-12-30",
+    "date_source": "feed",
+    "first_seen": "2026-12-30",
+    "headline": "Fleet Fuel Cost Management Insights from the WEX Index\u00ae",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://sawatchlabs.com/industry-insights/fleet-fuel-cost-management"
+   },
+   {
     "date": "2026-12-15",
     "date_source": "feed",
     "first_seen": "2026-12-19",
@@ -179804,8 +179870,8 @@
     "url": "https://www.sedata.com/news/identity/"
    }
   ],
-  "read_on": "2026-12-29",
-  "state": "unread"
+  "read_on": "2026-12-30",
+  "state": "items"
  },
  "seesaw": {
   "checked_on": "2026-12-30",
@@ -206243,6 +206309,7 @@
   "items": [
    {
     "date": "2026-12-22",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-12-23",
     "headline": "Univerus 2026 in Review: Built to Empower",
