@@ -4027,15 +4027,69 @@ def fill_landing(page: str, board: dict) -> str:
     return page
 
 
+# THE HOLIDAY SCENE (owner, 2026-12-31: his own picture "for the home page or
+# landing screen", then "drop the sign, take it down Jan 6"). landing.html holds
+# it between one <!--scene--> and one <!--/scene--> marker. Its last day is
+# functions/_gate.js SCENE_UNTIL, read off the source the Function runs (as
+# GATED and GOOGLE are), so the two cuts cannot disagree:
+#  - THE GATE takes it off the front door from 00:00 New York time that day,
+#    whatever build is live (gate.sceneCut, on every request);
+#  - THIS BUILD leaves it out of every front page built from a board read on
+#    that day or after, by the board's day as the conferences lane, so one
+#    board always builds one page. The first such deploy is the 6 January
+#    nightly's, if the sanity gate passes it; until one deploys, the file still
+#    holds the scene and the gate is what keeps it off the front door.
+# Its styles stay in the page and style nothing; the picture stays in
+# assets/mascot/art/ and the gate still serves it.
+SCENE_ART = "/assets/mascot/art/holiday-hall.webp"
+
+
+def scene_until() -> dt.date:
+    """The holiday scene's last day: functions/_gate.js SCENE_UNTIL."""
+    src = (ROOT / "functions" / "_gate.js").read_text()
+    m = re.search(r'^export const SCENE_UNTIL = "(\d{4}-\d{2}-\d{2})";', src, re.M)
+    if not m:
+        raise SystemExit("functions/_gate.js declares no SCENE_UNTIL; refusing to guess when the "
+                         "holiday scene comes down")
+    return dt.date.fromisoformat(m.group(1))
+
+
+def scene_version(html: str, day: dt.date) -> str:
+    """landing.html with the holiday scene kept (a board read before
+    scene_until()) or taken out with the blank lines after it, the markers
+    dropped either way. A page whose scene has lost a marker, or that shows
+    the scene or its picture outside them, stops the build: a picture no
+    marker holds is one no date can take down."""
+    opens, shuts = html.count("<!--scene-->"), html.count("<!--/scene-->")
+    loose = lambda t: '<figure class="scene"' in t or SCENE_ART in t  # noqa: E731
+    if (opens, shuts) == (0, 0):
+        if loose(html):
+            raise SystemExit("landing.html shows its holiday scene outside the <!--scene--> markers; "
+                             "refusing to ship a picture nothing will take down")
+        return html
+    if (opens, shuts) != (1, 1) or html.index("<!--scene-->") > html.index("<!--/scene-->"):
+        raise SystemExit("landing.html's holiday scene has lost a marker (one <!--scene--> before "
+                         "one <!--/scene-->); refusing to guess what to take down")
+    inside = html[html.index("<!--scene-->"):html.index("<!--/scene-->")]
+    if loose(html.replace(inside, "", 1)):
+        raise SystemExit("landing.html shows a holiday scene outside its <!--scene--> markers; "
+                         "refusing to ship a picture nothing will take down")
+    if day >= scene_until():
+        return re.sub(r"<!--scene-->.*?<!--/scene-->\n*", "", html, flags=re.S)
+    return re.sub(r"<!--/?scene-->", "", html)
+
+
 def ship_file(name: str, out: pathlib.Path, board: dict | None = None) -> None:
     """One of SHIP into the output, landing.html with its sign-in and its
-    launch version chosen and its two tickers filled from `board`
-    (data/board.json when not given)."""
+    launch version chosen, its holiday scene kept or taken down by the
+    board's day, and its two tickers filled from `board` (data/board.json
+    when not given)."""
     if name == "landing.html":
         if board is None:
             board = json.loads((ROOT / "data" / "board.json").read_text())
         page = boards_version(sign_in_version((ROOT / name).read_text(), google_sign_in()),
                               not boards_signed_in())
+        page = scene_version(page, _board_day(board))
         (out / name).write_text(fill_landing(page, board))
     else:
         shutil.copy2(ROOT / name, out / name)

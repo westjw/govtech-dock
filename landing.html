@@ -12,8 +12,12 @@
      uses the same board-and-signage language: yellow wayfinding signs, numbered board signs,
      amber status lamps. No expo hall, booths, badges or registration desk (owner 2026-12-08).
      THE ONE EXCEPTION IS HIS OWN ART: the holiday scene under the hero is the picture the owner
-     sent for the front page on 2026-12-31, shown as he made it; the page's words stay off the
-     expo theme.
+     sent for the front page on 2026-12-31, shown as he made it, with no sign on it ("drop the
+     sign"); the page's words stay off the expo theme. It sits between scene markers. "Take
+     it down Jan 6": functions/_gate.js SCENE_UNTIL (2027-01-06) takes it off the front door
+     from 00:00 New York time that day, whatever build is live, and the build leaves it out of
+     every front page built from a board read that day or after (build_site.scene_version).
+     Its styles stay; they style nothing once it is gone.
      NO SCRIPT anywhere: every motion is CSS, and all of it stops under
      prefers-reduced-motion. No counts are sold on the page; the pay a posting states is not a count.
      THE TWO LANES ARE FILLED AT BUILD TIME: scripts/build_site.py fill_landing() stamps the items
@@ -317,7 +321,6 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
    ceiling, never the penguin; the fade is a thin band of floor under the splash, never him */
 .scene img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:2000/1125;max-height:900px;object-fit:cover;object-position:50% 95%}
 .scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(16px,3.5vw,56px);pointer-events:none;background:linear-gradient(180deg,rgba(232,241,247,0),#E8F1F7)}
-.scene-cap{position:absolute;top:28px;left:0;right:0}
 
 /* ===== sections ===== */
 .sec-ice{background:#E8F1F7;color:#1F2536}
@@ -452,7 +455,6 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
   .hero-board{padding-top:64px}
   .board-peng{top:-42px;width:180px;right:4px}
   .scene img{aspect-ratio:4/3;object-position:54% 62%}
-  .scene-cap{top:16px}
   .board{--rh:96px;--rows:4;--t:1.9s;padding:12px 10px 0;border-radius:14px}   /* 96/1.9 = about 50px a second */
   .board-head{padding:2px 4px 12px}
   .flaps{font-size:23px}
@@ -608,10 +610,9 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 <div class="hazard" aria-hidden="true"></div>
 </section>
 
-<figure class="scene">
+<!--scene--><figure class="scene">
 <img src="/assets/mascot/art/holiday-hall.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="The SLED JOBS penguin, in a red beanie with its briefcase, belly-slides through a snowy hall past Santas, elves and polar bears">
-<figcaption class="scene-cap"><div class="wrap"><p class="sign"><span class="sign-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 4l3 2 3-2M9 20l3-2 3 2"/></svg></span><span class="sign-t">Happy holidays from the penguin</span></p></div></figcaption>
-</figure>
+</figure><!--/scene-->
 
 <section id="alerts" class="sec-ice" aria-labelledby="alerts-title">
 <div class="wrap sec sec-flush alerts-g">

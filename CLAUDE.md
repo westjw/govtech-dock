@@ -1795,7 +1795,13 @@ subscribe", and anyone may sign in, free (email and one-time code).
   lanyard or registration-desk theme anywhere on it (his word), with ONE
   exception he made himself: the holiday scene under the hero is his own
   picture (assets/mascot/art/holiday-hall.webp, sent 2026-12-31 "for the home
-  page or landing screen"), shown as he made it; the words stay off the
+  page or landing screen"), shown as he made it with no sign ("drop the
+  sign"), and taken down on 2027-01-06 ("take it down Jan 6"): the gate
+  (`functions/_gate.js` `SCENE_UNTIL`, `sceneCut()`) takes it off the front
+  door from 00:00 New York time that day whatever build is live, and the
+  build (`build_site.scene_version()`, the `<!--scene-->` markers) leaves it
+  out of every front page built from a board read that day or after. Guard:
+  `check_the_holiday_scene_comes_down_on_its_day`. The words stay off the
   theme, and any other art in that folder is his to send. The page runs
   no script, so `build_site.fill_landing()` stamps both lanes into it when the
   site is built, from that night's board: up to `TICKER_JOBS` roles placed in

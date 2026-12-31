@@ -2249,6 +2249,162 @@ def check_the_front_page_tickers_fill_from_the_board() -> int:
     return errors
 
 
+def check_the_holiday_scene_comes_down_on_its_day() -> int:
+    """The owner's holiday scene (2026-12-31: his own picture "for the home
+    page or landing screen", then "drop the sign, take it down Jan 6") carries
+    no sign, and leaves the front page on 6 January 2027.
+
+    Two cuts, one date (functions/_gate.js SCENE_UNTIL, which build_site reads):
+    THE GATE serves the front door without it from 00:00 New York time that
+    day whatever build is live (gate.sceneCut, in landingPage), because the
+    build's own cut needs a deploy of a board read that day and the sanity
+    gate can refuse one; THE BUILD (build_site.scene_version) leaves it out of
+    every front page built from a board read that day or after, by the board's
+    day as the conferences lane. Held here: the date is his; the source carries
+    exactly the picture, once, inside one marker pair, and no sign anywhere;
+    boards read up to the day before ship it and the day itself and after do
+    not (both date spellings the board has carried), the rest of the page
+    unchanged and no marker reaching a visitor; the gate's cut, a millisecond
+    before and at midnight New York time, gives the build's two pages exactly,
+    and the real middleware serves the front door each way; and a page whose
+    markers are lost, or that shows the scene or its picture outside them,
+    stops the build. A source with the scene taken out after its day builds as
+    written, and this check then says so rather than fail the nightly.
+    """
+    import tempfile
+    import build_site as bs
+    errors = 0
+    art = "/assets/mascot/art/holiday-hall.webp"
+    if bs.SCENE_ART != art:
+        errors += fail(f"build_site looks for the holiday picture at {bs.SCENE_ART}; it is at {art}")
+    if bs.scene_until() != dt.date(2027, 1, 6):
+        errors += fail(f"the holiday scene comes down on {bs.scene_until()}; the owner said "
+                       f"\"take it down Jan 6\" (2027-01-06)")
+    src = (ROOT / "landing.html").read_text()
+    for word in ("happy holidays", "scene-cap"):
+        if word in src.lower():
+            errors += fail(f"landing.html still carries {word!r}; the owner said \"drop the sign\"")
+    blocks = re.findall(r"<!--scene-->(.*?)<!--/scene-->", src, re.S)
+    if not blocks and art not in src and 'class="scene"' not in src.split("</head>", 1)[-1]:
+        print("  note: landing.html carries no holiday scene any more; only the cuts were driven")
+        if bs.scene_version(src, dt.date(2026, 12, 31)) != src:
+            errors += fail("a landing.html with no holiday scene no longer builds as written")
+        return errors
+    if len(blocks) != 1:
+        return errors + fail(f"landing.html holds {len(blocks)} marked holiday scenes; it shows one")
+    block = blocks[0]
+    if not re.fullmatch(r'<figure class="scene">\n<img [^<>]*src="/assets/mascot/art/holiday-hall\.webp"'
+                        r'[^<>]*>\n</figure>', block):
+        errors += fail("the marked holiday scene is not exactly the owner's picture in its figure "
+                       "(a caption, a sign or anything else has been added)")
+    rest = src.replace(f"<!--scene-->{block}<!--/scene-->", "", 1)
+    if "holiday-hall" in rest or 'class="scene"' in rest.split("</head>", 1)[-1]:
+        errors += fail("landing.html shows the owner's picture outside the scene markers, "
+                       "where no date takes it down")
+
+    def built(generated):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-scene-"))
+        try:
+            bs.ship_file("landing.html", tmp, {"generated": generated, "postings": [], "conferences": []})
+            return (tmp / "landing.html").read_text()
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    # the nightly writes a bare date (build_board); a stamp is cut to its date
+    pages = {g: built(g) for g in ("2026-12-31", "2027-01-05T13:18:00Z", "2027-01-06",
+                                   "2027-01-06T00:30:00-05:00", "2027-01-07", "2027-03-01")}
+    for g, page in pages.items():
+        shows = dt.date.fromisoformat(g[:10]) < dt.date(2027, 1, 6)
+        if re.search(r"<!--/?scene-->", page):
+            errors += fail(f"a scene marker reached the visitor on the front page of a board read {g}")
+        n = page.count(art)
+        if shows and (n != 1 or page.count(block) != 1):
+            errors += fail(f"a board read {g} builds a front page without the holiday scene "
+                           f"(the picture {n} times); it shows until 6 January")
+        if not shows and (n or '<figure class="scene"' in page):
+            errors += fail(f"a board read {g} still builds the holiday scene into the front page; "
+                           f"the owner said \"take it down Jan 6\"")
+    keep, gone = pages["2027-01-05T13:18:00Z"], pages["2027-01-06"]
+    if keep.replace(block + "\n\n", "", 1) != gone or "</section>\n\n<section id=\"alerts\"" not in gone:
+        errors += fail("taking the holiday scene down changes more of the front page than the "
+                       "scene and its blank line")
+
+    # THE GATE'S CUT, and the front door the real middleware serves, either
+    # side of 00:00 New York time (05:00 UTC in January)
+    if shutil.which("node"):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-scene-gate-"))
+        try:
+            (tmp / "pages.json").write_text(json.dumps({"keep": keep, "gone": gone}))
+            (tmp / "drive.mjs").write_text(
+                "import { readFileSync } from 'node:fs';\n"
+                f"const g = await import({(ROOT / 'functions' / '_gate.js').as_uri()!r});\n"
+                f"const {{ onRequest }} = await import({(ROOT / 'functions' / '_middleware.js').as_uri()!r});\n"
+                "const { keep, gone } = JSON.parse(readFileSync(process.argv[2], 'utf8'));\n"
+                "const cut = Date.UTC(2027, 0, 6, 5);\n"
+                "const ENV = { ASSETS: { fetch: async (u) => new URL(String(u)).pathname === '/landing'\n"
+                "  ? new Response(keep, { status: 200, headers: { 'content-type': 'text/html' } })\n"
+                "  : new Response('not found', { status: 404 }) } };\n"
+                "const real = Date.now;\n"
+                "async function door(t) {\n"
+                "  Date.now = () => t;\n"
+                "  try {\n"
+                "    const res = await onRequest({ request: new Request('https://sledjobs.com/'), env: ENV,\n"
+                "      next: async () => new Response('next', { status: 200, headers: { 'content-type': 'text/plain' } }) });\n"
+                "    return [res.status, await res.text()];\n"
+                "  } finally { Date.now = real; }\n"
+                "}\n"
+                "const before = await door(cut - 1), after = await door(cut);\n"
+                "console.log(JSON.stringify({ until: g.SCENE_UNTIL, gated: g.GATED,\n"
+                "  cut_before: g.sceneCut(keep, cut - 1) === keep, cut_at: g.sceneCut(keep, cut) === gone,\n"
+                "  cut_later: g.sceneCut(keep, Date.UTC(2027, 2, 1)) === gone, cut_none: g.sceneCut(gone, cut) === gone,\n"
+                "  door_before: [before[0], before[1].includes(" + json.dumps(art) + ")],\n"
+                "  door_after: [after[0], after[1].includes(" + json.dumps(art) + "), after[1].includes('id=\"alerts\"')] }));\n")
+            r = subprocess.run(["node", str(tmp / "drive.mjs"), str(tmp / "pages.json")],
+                               capture_output=True, text=True, timeout=60, cwd=str(ROOT))
+            try:
+                got = json.loads(r.stdout.strip().splitlines()[-1])
+            except (ValueError, IndexError):
+                got = None
+            if not got:
+                errors += fail(f"the gate's holiday cut could not be driven: {r.stderr.strip()[:300]}")
+            else:
+                if got["until"] != "2027-01-06":
+                    errors += fail(f"functions/_gate.js SCENE_UNTIL is {got['until']!r}; the owner said Jan 6")
+                if not (got["cut_before"] and got["cut_at"] and got["cut_later"] and got["cut_none"]):
+                    errors += fail(f"the gate's holiday cut does not give the build's two pages at "
+                                   f"midnight New York time on 6 January ({got})")
+                if got["gated"] and (got["door_before"] != [200, True] or got["door_after"] != [200, False, True]):
+                    errors += fail(f"the front door the gate serves does not drop the holiday scene at "
+                                   f"midnight New York time on 6 January (before {got['door_before']}, "
+                                   f"after {got['door_after']})")
+                if not got["gated"]:
+                    print("  note: the site is launched (GATED false): the front door is not the gate's, "
+                          "so only the build's cut takes the holiday scene down")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    else:
+        print("  SKIP: node is not installed here, so the gate's holiday cut was not driven")
+
+    for why, broken in (
+            ("no closing marker", src.replace("<!--/scene-->", "", 1)),
+            ("no opening marker", src.replace("<!--scene-->", "", 1)),
+            ("no markers at all", src.replace("<!--scene-->", "", 1).replace("<!--/scene-->", "", 1)),
+            ("a second scene outside the markers", src.replace("<!--/scene-->", "<!--/scene-->" + block, 1)),
+            ("the picture outside the markers in another wrapper",
+             src.replace("<!--/scene-->", f'<!--/scene--><div class="hall"><img src="{art}" alt=""></div>', 1)),
+            ("its markers the wrong way round", src.replace("<!--scene-->", "<!--@@-->", 1)
+                .replace("<!--/scene-->", "<!--scene-->", 1).replace("<!--@@-->", "<!--/scene-->", 1))):
+        for day in (dt.date(2026, 12, 31), dt.date(2027, 1, 6)):
+            try:
+                bs.scene_version(broken, day)
+            except SystemExit:
+                continue
+            errors += fail(f"a landing.html with {why} builds on {day} anyway; the build must stop")
+    if bs.scene_version(rest, dt.date(2026, 12, 31)) != rest or bs.scene_version(rest, dt.date(2027, 1, 6)) != rest:
+        errors += fail("a landing.html with its holiday scene taken out of the source no longer builds as written")
+    return errors
+
+
 def check_continue_with_google_waits_for_its_own_door() -> int:
     """"Continue with Google" on the landing page and the sign-in page.
 
@@ -2366,8 +2522,9 @@ def check_continue_with_google_waits_for_its_own_door() -> int:
         shutil.rmtree(tmp, ignore_errors=True)
     board = json.loads((ROOT / "data" / "board.json").read_text())
     if ("<!--google-" in shipped or "<!--/google-" in shipped
-            or shipped != bs.fill_landing(bs.boards_version(bs.sign_in_version(page, bs.google_sign_in()),
-                                                            not bs.boards_signed_in()), board)):
+            or shipped != bs.fill_landing(bs.scene_version(
+                bs.boards_version(bs.sign_in_version(page, bs.google_sign_in()), not bs.boards_signed_in()),
+                bs._board_day(board)), board)):
         errors += fail("the build ships landing.html with both versions in it: /landing shows "
                        "every changed line twice to a signed-in person")
     # the card on the site's own address carries the address box itself
@@ -4946,7 +5103,8 @@ def check_the_build_follows_the_launch_switch() -> int:
             label = "open" if public else "shut"
             bs.ship_file("landing.html", tmp, board)
             page = (tmp / "landing.html").read_text()
-            want = bs.fill_landing(bs.boards_version(bs.sign_in_version(src, bs.google_sign_in()), public), board)
+            want = bs.fill_landing(bs.scene_version(bs.boards_version(
+                bs.sign_in_version(src, bs.google_sign_in()), public), bs._board_day(board)), board)
             if page != want:
                 errors += fail(f"the shipped front page is not the {label} version of landing.html")
             if re.search(r"<!--/?boards-(open|shut)-->", page):
@@ -155755,6 +155913,7 @@ def main() -> int:
     errors += check_the_supplier_export_follows_every_intake()
     errors += check_the_front_page_is_whole_and_public()
     errors += check_the_front_page_tickers_fill_from_the_board()
+    errors += check_the_holiday_scene_comes_down_on_its_day()
     errors += check_continue_with_google_waits_for_its_own_door()
     errors += check_our_own_sign_in_proves_the_address_and_opens_only_the_boards()
     errors += check_the_bot_check_guards_the_sign_in_email_once_both_values_are_set()

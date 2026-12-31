@@ -144,6 +144,23 @@ export const G_MARK = '<svg aria-hidden="true" width="20" height="20" viewBox="0
  * Pages answers it at /landing (it redirects /landing.html there). */
 export const LANDING = "/landing";
 
+/* THE HOLIDAY SCENE'S LAST DAY (owner, 2026-12-31: his own picture "for the
+ * home page or landing screen", then "drop the sign, take it down Jan 6").
+ * From 00:00 New York time on this date (January is EST, UTC-5) the front
+ * door is served without the scene, whatever build is live: the picture's
+ * own build rule (build_site.scene_version, which reads this line) needs a
+ * deploy of a board read that day, and the sanity gate can refuse that
+ * deploy. Both cut the same <figure class="scene"> and the blank lines after
+ * it, so the page is the same either way. /landing, which only a signed-in
+ * person is sent to as the plain file, follows the build. */
+export const SCENE_UNTIL = "2027-01-06";
+
+export function sceneCut(html, now = Date.now()) {
+  const [y, m, d] = SCENE_UNTIL.split("-").map(Number);
+  if (now < Date.UTC(y, m - 1, d, 5)) return String(html);
+  return String(html).replace(/<figure class="scene">[\s\S]*?<\/figure>\n*/g, "");
+}
+
 /* What the landing page loads, and nothing else: the mascot kit, its art (the
  * owner's own pictures, in assets/mascot/art/, 2026-12-31) and the front
  * page's share card. Matched on the RAW path with a closed character set, so
@@ -214,7 +231,7 @@ async function landingPage(request, env) {
     res = env && env.ASSETS ? await env.ASSETS.fetch(new URL(LANDING, request.url).toString()) : null;
   } catch { res = null; }
   if (!res || res.status !== 200) return null;
-  const body = request.method === "HEAD" ? null : signinBlocks(await res.text());
+  const body = request.method === "HEAD" ? null : sceneCut(signinBlocks(await res.text()));
   return new Response(body, { status: 200, headers: {
     "content-type": "text/html; charset=utf-8",
     "cache-control": "no-store", "vary": "Cookie" } });
