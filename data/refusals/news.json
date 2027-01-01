@@ -1,7 +1,7 @@
 {
  "hosts": {
   "action1.com": {
-   "at": "2026-12-30T20:13:33+00:00",
+   "at": "2027-01-01T00:24:57+00:00",
    "why": "a challenge"
   },
   "acuitybrands.com": {
@@ -17,11 +17,11 @@
    "why": "HTTP 403"
   },
   "amdigital.co.uk": {
-   "at": "2026-12-30T20:13:10+00:00",
+   "at": "2027-01-01T00:24:31+00:00",
    "why": "robots.txt answered 403"
   },
   "armis.com": {
-   "at": "2026-12-30T20:13:39+00:00",
+   "at": "2027-01-01T00:25:09+00:00",
    "why": "robots.txt answered a challenge"
   },
   "atom-ai.com": {
@@ -29,7 +29,7 @@
    "why": "robots.txt answered 403"
   },
   "autoagent.com": {
-   "at": "2026-12-30T20:10:27+00:00",
+   "at": "2027-01-01T00:21:31+00:00",
    "why": "a challenge"
   },
   "badgermeter.com": {
@@ -53,7 +53,7 @@
    "why": "HTTP 403"
   },
   "canva.com": {
-   "at": "2026-12-30T20:13:43+00:00",
+   "at": "2027-01-01T00:25:16+00:00",
    "why": "a challenge"
   },
   "carfax.com": {
@@ -77,7 +77,7 @@
    "why": "robots.txt answered a challenge"
   },
   "corp.kaltura.com": {
-   "at": "2026-12-30T20:14:38+00:00",
+   "at": "2027-01-01T00:26:18+00:00",
    "why": "robots.txt answered 403"
   },
   "currentlighting.com": {
@@ -89,7 +89,7 @@
    "why": "a challenge"
   },
   "egm.net": {
-   "at": "2026-12-30T20:18:22+00:00",
+   "at": "2027-01-01T00:30:35+00:00",
    "why": "a challenge"
   },
   "energycap.com": {
@@ -109,7 +109,7 @@
    "why": "a challenge"
   },
   "fleetworthy.com": {
-   "at": "2026-12-30T20:18:18+00:00",
+   "at": "2027-01-01T00:30:27+00:00",
    "why": "robots.txt answered 403"
   },
   "fonrochesolarlighting.com": {
@@ -129,11 +129,15 @@
    "why": "a challenge"
   },
   "greenspacehealth.com": {
-   "at": "2026-12-30T20:12:12+00:00",
+   "at": "2027-01-01T00:23:23+00:00",
    "why": "robots.txt answered 403"
   },
   "guardianalliancetechnologies.com": {
    "at": "2026-12-31T20:36:15+00:00",
+   "why": "a challenge"
+  },
+  "help.imaginelearning.com": {
+   "at": "2027-01-01T00:31:57+00:00",
    "why": "a challenge"
   },
   "help.trackvia.com": {
@@ -145,11 +149,11 @@
    "why": "a challenge"
   },
   "hotbsoftware.com": {
-   "at": "2026-12-30T20:17:06+00:00",
+   "at": "2027-01-01T00:29:21+00:00",
    "why": "robots.txt answered 403"
   },
   "investors.fiserv.com": {
-   "at": "2026-12-30T20:14:17+00:00",
+   "at": "2027-01-01T00:25:53+00:00",
    "why": "robots.txt answered 403"
   },
   "investors.planet.com": {
@@ -189,7 +193,7 @@
    "why": "robots.txt answered a challenge"
   },
   "magicschool.ai": {
-   "at": "2026-12-30T20:12:03+00:00",
+   "at": "2027-01-01T00:23:15+00:00",
    "why": "a challenge"
   },
   "mitel.com": {
@@ -197,7 +201,7 @@
    "why": "a challenge"
   },
   "ms2soft.com": {
-   "at": "2026-12-30T20:18:17+00:00",
+   "at": "2027-01-01T00:30:26+00:00",
    "why": "robots.txt answered 403"
   },
   "muellerwaterproducts.com": {
@@ -213,11 +217,11 @@
    "why": "a challenge"
   },
   "niche.com": {
-   "at": "2026-12-30T20:10:27+00:00",
+   "at": "2027-01-01T00:21:30+00:00",
    "why": "a challenge"
   },
   "oneplan.io": {
-   "at": "2026-12-30T20:16:51+00:00",
+   "at": "2027-01-01T00:29:03+00:00",
    "why": "a challenge"
   },
   "outsight.ai": {
@@ -233,11 +237,11 @@
    "why": "a challenge"
   },
   "prepass.com": {
-   "at": "2026-12-30T20:19:32+00:00",
+   "at": "2027-01-01T00:32:02+00:00",
    "why": "HTTP 403"
   },
   "razormetrics.com": {
-   "at": "2026-12-30T20:16:38+00:00",
+   "at": "2027-01-01T00:28:45+00:00",
    "why": "a challenge"
   },
   "reel-scout.com": {
@@ -257,15 +261,15 @@
    "why": "a challenge"
   },
   "sirsidynix.com": {
-   "at": "2026-12-30T20:10:52+00:00",
+   "at": "2027-01-01T00:22:04+00:00",
    "why": "robots.txt answered a challenge"
   },
   "snowflake.com": {
-   "at": "2026-12-30T20:15:43+00:00",
+   "at": "2027-01-01T00:27:43+00:00",
    "why": "a challenge"
   },
   "sonicwall.com": {
-   "at": "2026-12-30T20:18:50+00:00",
+   "at": "2027-01-01T00:31:14+00:00",
    "why": "a challenge"
   },
   "stackbench.com": {
@@ -273,8 +277,12 @@
    "why": "a challenge"
   },
   "static.classdojo.com": {
-   "at": "2026-12-30T20:09:53+00:00",
+   "at": "2027-01-01T00:20:57+00:00",
    "why": "robots.txt answered 403"
+  },
+  "support.crashplan.com": {
+   "at": "2027-01-01T00:25:46+00:00",
+   "why": "a challenge"
   },
   "support.iamresponding.com": {
    "at": "2026-12-31T20:39:13+00:00",
@@ -293,7 +301,7 @@
    "why": "a challenge"
   },
   "syniverse.com": {
-   "at": "2026-12-30T20:16:43+00:00",
+   "at": "2027-01-01T00:28:49+00:00",
    "why": "robots.txt answered 403"
   },
   "teamsideline.com": {
@@ -301,7 +309,7 @@
    "why": "robots.txt answered a challenge"
   },
   "thenewstack.io": {
-   "at": "2026-12-30T20:15:20+00:00",
+   "at": "2027-01-01T00:27:11+00:00",
    "why": "a challenge"
   },
   "transoftsolutions.com": {
@@ -313,7 +321,7 @@
    "why": "a challenge"
   },
   "turnitin.com": {
-   "at": "2026-12-30T20:19:10+00:00",
+   "at": "2027-01-01T00:31:38+00:00",
    "why": "robots.txt answered 403"
   },
   "ubicquia.com": {
@@ -353,11 +361,11 @@
    "why": "robots.txt answered a challenge"
   },
   "woodsandpoole.com": {
-   "at": "2026-12-30T20:18:30+00:00",
+   "at": "2027-01-01T00:30:45+00:00",
    "why": "a challenge"
   },
   "workiva.com": {
-   "at": "2026-12-30T20:16:00+00:00",
+   "at": "2027-01-01T00:28:01+00:00",
    "why": "robots.txt answered 403"
   },
   "xylem.com": {
@@ -365,7 +373,7 @@
    "why": "robots.txt answered a challenge"
   },
   "yellowdig.co": {
-   "at": "2026-12-30T20:19:13+00:00",
+   "at": "2027-01-01T00:31:40+00:00",
    "why": "a challenge"
   }
  }
