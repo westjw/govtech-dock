@@ -10689,6 +10689,22 @@ fires.
   track them" card. The role page's chip says it too, but an unreadable
   company has no role pages (0 of 3,026 postings on the 12-23 board).
   `check_watchdog_sees_a_vendor_gone_dark`.
+  A VENDOR ALREADY FILED IS SAID AS ITS ROW, AND AS A NOTE (2027-01-01: the
+  owner pasted the six vendor lines, and Workday and SmartRecruiters said
+  FAULT though both were register rows since 12-25, each waiting on something
+  named). `check()` passes data/open_problems.json; an OPEN row whose
+  subject_ids hold `VENDOR_FILED_SHARE` (80%) of the dark companies files the
+  vendor (`_filed_row`, the row holding most wins): the line says "filed as
+  <row id>", the row's subject and what it waits on (its `next`, cut at a word
+  by `VENDOR_NEXT_CAP`), and is a note at any age. A resolved row, or one
+  holding too few of them, files nothing. When a vendor's row is resolved, a
+  vendor still dark is a fault again, as it should be. "most say" counts
+  reasons by shape (`_reason_shape`: the first `REASON_WORDS` words, a host
+  one word, robots.txt not a host), since every Workday tenant refuses under
+  its own host and board.json cuts reasons at 60 characters; it reads
+  "N of M say: <one example>". A row's subject_ids are its filing: take a
+  company out when it is re-wired (IDEMIA left the iCIMS row on 2027-01-01).
+  `check_the_watchdog_says_a_filed_vendor_as_its_register_row`.
 - **An empty answer is asked again before it is a zero (2026-12-24).** A board
   that listed postings last night and answers an empty 200 was published as
   "no openings" the same night with no note (Branching Minds' Workable board,

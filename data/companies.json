@@ -156969,8 +156969,8 @@
     "category": "Security & Screening",
     "description": "Biometric identity, TSA PreCheck enrollment and airport boarding systems",
     "ats": {
-      "type": "icims",
-      "ref": "uscareers-idemia"
+      "type": "successfactors",
+      "ref": "https://careers.idemia.com"
     },
     "hiring": {
       "status": "Unknown",
@@ -157072,7 +157072,8 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-3-2026-12-03",
       "ruled_on": "2026-12-03"
-    }
+    },
+    "ats_note": "its iCIMS portal (uscareers-idemia.icims.com) stopped resolving for everyone on 2026-12-18; idemia.com links this SuccessFactors site, whose 104 postings name IDEMIA (5 asked); set on the owner's word"
   },
   {
     "id": "thales",

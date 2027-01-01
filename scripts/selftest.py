@@ -74416,7 +74416,7 @@ def check_watchdog_sees_a_vendor_gone_dark() -> int:
     try:
         watchdog.deploy_faults = watchdog.workday_snapshot_faults = lambda *a, **k: []
         watchdog.role_review_faults = watchdog.scrub_faults = lambda *a, **k: []
-        watchdog.vendor_outage_faults = lambda board: [("12 of 12 icims boards have not read since x", "y", True)]
+        watchdog.vendor_outage_faults = lambda board, problems=None: [("12 of 12 icims boards have not read since x", "y", True)]
         got = watchdog.check()
     finally:
         (watchdog.vendor_outage_faults, watchdog.deploy_faults, watchdog.workday_snapshot_faults,
@@ -74424,6 +74424,132 @@ def check_watchdog_sees_a_vendor_gone_dark() -> int:
     if not any("icims boards" in f["what"] and f["hard"] for f in got):
         errors += fail(f"watchdog.check() did not carry the vendor outage's fault: {got}")
     return errors
+def check_the_watchdog_says_a_filed_vendor_as_its_register_row() -> int:
+    """A vendor already in the open-problems register is said as that row, and as a note.
+
+    The owner, 2027-01-01, pasted the watchdog's six vendor lines: Workday (52 of 61) and
+    SmartRecruiters (6 of 6) said FAULT, though both were rows in the register since 12-25,
+    each waiting on something named (Cloudflare's review, his word, a vendor's robots.txt).
+    A fault he can do nothing about is noise, and a watchdog that is always red is one
+    nobody reads. So an OPEN row whose subject_ids hold VENDOR_FILED_SHARE of the dark
+    companies files the vendor: the line names the row and what it waits on (its `next`),
+    and is a note whatever its age. A resolved row, or one that holds too few of them,
+    files nothing, and the vendor is a fault for its first week as before.
+
+    "most say" counts reasons by shape: every Workday tenant refuses under its own host,
+    so word for word 52 boards gave dozens of one-or-two reasons and the line named one
+    company's host as if it spoke for all; board.json cuts each reason at 60 characters,
+    so the shape is the reason's first words with a host counted as one word.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    day = dt.date.today()
+
+    def d(back: int) -> str:
+        return (day - dt.timedelta(days=back)).isoformat()
+    today = d(0)
+
+    def org(i, kind, since, why="twice: network error: robots.txt on zz.invalid", **more):
+        o = {"id": f"zz-{kind}-{i}", "name": f"{kind} {i}", "ats": kind, "no_board_on_file": False,
+             "shares_board_with": None, "unreadable": why, "unreadable_since": since}
+        o.update(more)
+        return o
+
+    def row(pid, ids, status="open", nxt="Wait for Cloudflare to verify the crawler."):
+        return {"id": pid, "status": status, "subject": f"subject of {pid}", "subject_ids": list(ids),
+                "next": nxt}
+
+    def faults(orgs, problems):
+        return watchdog.vendor_outage_faults({"generated": today, "organizations": orgs}, problems)
+    young = [org(i, "workday", d(3)) for i in range(5)]
+    ids = [o["id"] for o in young]
+    plain = faults(young, None)
+    if len(plain) != 1 or not plain[0][2]:
+        errors += fail(f"a young outage with no register passed is no longer one fault: {plain}")
+    # 1. an open row holding every dark company files it: a note naming the row and its next
+    got = faults(young, [row("co-zz-workday", ids)])
+    if len(got) != 1 or got[0][2] or "filed as co-zz-workday" not in got[0][0] \
+            or "boards have not read since" not in got[0][0] \
+            or "Wait for Cloudflare to verify the crawler." not in got[0][1] \
+            or "subject of co-zz-workday" not in got[0][1]:
+        errors += fail(f"an outage an open register row files is not one NOTE naming the row, its "
+                       f"subject and what it waits on (and still saying 'boards have not read since', "
+                       f"the words watchdog.yml's close step looks for): {got}")
+    # the register as the file holds it (a list) and as a dict both work
+    got2 = faults(young, {"problems": [row("co-zz-workday", ids)]})
+    if len(got2) != 1 or got2[0][2]:
+        errors += fail(f"a register passed as {{'problems': [...]}} does not file the vendor: {got2}")
+    # 2. a resolved row files nothing: the vendor is a fault again
+    got = faults(young, [row("co-zz-workday", ids, status="resolved")])
+    if len(got) != 1 or not got[0][2] or "filed as" in got[0][0]:
+        errors += fail(f"a RESOLVED register row still files a dark vendor as a note: {got}")
+    # 3. a row holding too few of the dark companies files nothing
+    few = max(0, int(len(ids) * watchdog.VENDOR_FILED_SHARE) - 1)
+    got = faults(young, [row("co-zz-some", ids[:few])])
+    if len(got) != 1 or not got[0][2] or "filed as" in got[0][0]:
+        errors += fail(f"a row holding {few} of {len(ids)} dark companies files the vendor: {got}")
+    # 4. of two rows that file it, the one holding more of them is named
+    got = faults(young, [row("co-zz-part", ids[:4]), row("co-zz-whole", ids + ["zz-other"])])
+    if len(got) != 1 or "filed as co-zz-whole" not in got[0][0]:
+        errors += fail(f"of two rows filing a vendor, the one holding more of its dark companies is "
+                       f"not the one named: {got}")
+    # 5. a row filed for one vendor does not file another
+    other = [org(i, "gusto", d(3)) for i in range(5)]
+    got = faults(young + other, [row("co-zz-workday", ids)])
+    hard = {w.split(" boards")[0].split()[-1]: h for w, _, h in got}
+    if hard != {"workday": False, "gusto": True}:
+        errors += fail(f"a row filing Workday changed how Gusto is said (want workday note, gusto "
+                       f"fault): {got}")
+    # 6. a garbled register is no register, never a crash
+    for bad in ([None, 3, "x", {"id": "co-x"}], {"problems": None}, "oops", 7,
+                [row("co-zz-workday", [None, 5])]):
+        try:
+            got = faults(young, bad)
+        except Exception as e:                          # noqa: BLE001 - the check reports any crash
+            errors += fail(f"a garbled register {bad!r} crashes the vendor check: {e!r}")
+            continue
+        if len(got) != 1 or not got[0][2]:
+            errors += fail(f"a garbled register {bad!r} filed the vendor: {got}")
+    # 7. what it waits on is cut at a word, not mid-word, and says it was cut
+    long_next = "word " * 200
+    got = faults(young, [row("co-zz-workday", ids, nxt=long_next)])
+    tail = got[0][1] if got else ""
+    if " ..." not in tail or tail.count("word") > watchdog.VENDOR_NEXT_CAP // 5 + 1:
+        errors += fail(f"a long `next` is not cut at {watchdog.VENDOR_NEXT_CAP} characters with ' ...': "
+                       f"{tail[-200:]!r}")
+    # 8. reasons counted by shape: one host per tenant is one reason, one example shown
+    tenants = [org(i, "workday", d(3), why=f"refused earlier this run: t{i}x.wd{i % 3 + 1}."
+                   f"myworkdayjobs.com (robo"[: 60 - i]) for i in range(5)]
+    got = faults(tenants, None)
+    if len(got) != 1 or "5 of 5 say: refused earlier this run: t0x.wd1.myworkdayjobs.com" not in got[0][1]:
+        errors += fail(f"five boards refused the same way under five hosts (cut at different places) "
+                       f"are not counted as one reason, '5 of 5 say: <first example>': {got}")
+    split = [org(0, "workday", d(3), why="HTTP 429 from aa.example.com"),
+             org(1, "workday", d(3), why="HTTP 429 from bb.example.com"),
+             org(2, "workday", d(3), why="HTTP 429 from cc.example.com"),
+             org(3, "workday", d(3), why="robots.txt asks crawlers not to read api.example.com"),
+             org(4, "workday", d(3), why="robots.txt asks crawlers not to read api.example.com")]
+    got = faults(split, None)
+    if len(got) != 1 or "3 of 5 say: HTTP 429 from aa.example.com" not in got[0][1]:
+        errors += fail(f"the commonest reason by shape is not the one said, with its count: {got}")
+    if watchdog._reason_shape("robots.txt asks crawlers not to read x.example.com") \
+            != "robots.txt asks crawlers not":
+        errors += fail("robots.txt is read as a host in a reason's shape: "
+                       f"{watchdog._reason_shape('robots.txt asks crawlers not to read x.example.com')!r}")
+    # 9. the nightly passes the register
+    src = (ROOT / "scripts" / "watchdog.py").read_text()
+    body = src[src.find("\ndef check() -> list[dict]:"):]
+    body = body[:body.find("\ndef ", 1)]
+    if 'vendor_outage_faults(board, load(DATA / "open_problems.json"))' not in body:
+        errors += fail("watchdog.check() no longer passes data/open_problems.json to "
+                       "vendor_outage_faults, so every filed vendor is a fault again")
+    if not (0.5 <= watchdog.VENDOR_FILED_SHARE <= 1.0) or watchdog.VENDOR_NEXT_CAP < 80:
+        errors += fail(f"the filed-vendor line moved (VENDOR_FILED_SHARE {watchdog.VENDOR_FILED_SHARE}, "
+                       f"VENDOR_NEXT_CAP {watchdog.VENDOR_NEXT_CAP})")
+    return errors
+
+
 def check_watchdog_sees_a_red_selftest_on_main() -> int:
     """The watchdog says when the newest self-test run that finished on main is red.
 
@@ -155882,6 +156008,7 @@ def main() -> int:
     errors += check_watchdog_sees_a_failed_deploy()
     errors += check_watchdog_sees_a_role_review_that_did_not_run()
     errors += check_watchdog_sees_a_vendor_gone_dark()
+    errors += check_the_watchdog_says_a_filed_vendor_as_its_register_row()
     errors += check_watchdog_sees_a_red_selftest_on_main()
     errors += check_watchdog_sees_a_board_behind_mains_data()
     errors += check_watchdog_sees_a_weekly_sweep_that_never_ran()

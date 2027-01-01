@@ -593,10 +593,54 @@ VENDOR_HARD_NIGHTS = 7
 # and is a fault for its first week, as above.
 
 
-def vendor_outage_faults(board: dict | None) -> list[tuple[str, str, bool]]:
+# A VENDOR ALREADY FILED IS SAID AS ITS ROW, AND AS A NOTE (the owner, 2027-01-01, pasting
+# the watchdog's six vendor lines: Workday and SmartRecruiters were "FAULT", though both
+# were rows in the open-problems register since 12-25, each waiting on something named -
+# Cloudflare's review, the owner's word, a vendor's robots.txt). An OPEN register row whose
+# subject_ids hold at least VENDOR_FILED_SHARE of the dark companies is the vendor's row:
+# the line names it and what it waits on (its `next`, cut at VENDOR_NEXT_CAP), and is a
+# note whatever its age. A vendor with no such row, or one whose row was resolved, is
+# said as before: a fault for its first week.
+VENDOR_FILED_SHARE = 0.80
+VENDOR_NEXT_CAP = 220
+# "most say" COUNTS REASONS BY THEIR SHAPE, not their words: each Workday tenant refuses
+# under its own host ("refused earlier this run: aveva.wd3.myworkdayjobs.com (HTTP 4..."),
+# so counted word for word 52 boards gave 30-odd reasons of one or two each, and the line
+# named one company's host as if it had refused for all (2027-01-01). The board keeps each
+# reason cut at 60 characters, so two boards refused the same way end at different places
+# in their host. A reason's shape is its first REASON_WORDS words, a host-shaped word (a dot
+# between letters, robots.txt aside) counted as one word; one example is shown, with how
+# many of the dark boards share its shape.
+_HOSTLIKE = re.compile(r"(?<![\w.-])(?!robots\.txt\b)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+\.?")
+REASON_WORDS = 4
+
+
+def _reason_shape(w: str) -> str:
+    return " ".join(_HOSTLIKE.sub("<host>", w).split()[:REASON_WORDS])
+
+
+def _filed_row(dark_ids: set, problems) -> dict | None:
+    """The open register row that files this dark vendor (VENDOR_FILED_SHARE of its dark
+    companies among the row's subject_ids), or None. The row that covers the most wins."""
+    rows = problems if isinstance(problems, list) else (problems or {}).get("problems") \
+        if isinstance(problems, dict) else []
+    best, best_n = None, 0
+    for r in rows or []:
+        if not isinstance(r, dict) or r.get("status") != "open":
+            continue
+        ids = {i for i in r.get("subject_ids") or [] if isinstance(i, str)}
+        n = len(ids & dark_ids)
+        if dark_ids and n >= len(dark_ids) * VENDOR_FILED_SHARE and n > best_n:
+            best, best_n = r, n
+    return best
+
+
+def vendor_outage_faults(board: dict | None, problems=None) -> list[tuple[str, str, bool]]:
     """Every board type whose boards have mostly failed to read two crawls running:
     the type, how many of how many, and the first night 80% of them were dark ("since
-    at least" that night, and a note, where the crawl could only put a floor on it)."""
+    at least" that night, and a note, where the crawl could only put a floor on it).
+    `problems` is the open-problems register (data/open_problems.json): a vendor an open
+    row already files is said as that row, and as a note (_filed_row)."""
     board = board or {}
     gen = str(board.get("generated") or "")[:10]
     try:
@@ -632,18 +676,34 @@ def vendor_outage_faults(board: dict | None) -> list[tuple[str, str, bool]]:
             nights = (night - dt.date.fromisoformat(first)).days + 1
         except ValueError:
             continue
-        why = {}
+        why, example = {}, {}
         for _, o in dark:
             w = str(o.get("unreadable") or o.get("read_failed"))
-            why[w] = why.get(w, 0) + 1
-        said = max(why, key=why.get)
+            k = _reason_shape(w)
+            why[k] = why.get(k, 0) + 1
+            example.setdefault(k, w)
+        top = max(why, key=why.get)
+        said = f"{why[top]} of {len(dark)} say: {example[top]}"
         names = ", ".join(str(o.get("name") or o.get("id")) for _, o in dark[:4])
         hard = nights <= VENDOR_HARD_NIGHTS and not floor
+        row = _filed_row({str(o.get("id")) for _, o in dark}, problems)
+        if row is not None:
+            waits = " ".join(str(row.get("next") or "").split())
+            if len(waits) > VENDOR_NEXT_CAP:
+                waits = waits[:VENDOR_NEXT_CAP].rsplit(" ", 1)[0] + " ..."
+            out.append((
+                f"{len(dark)} of {len(orgs)} {kind} boards have not read since "
+                f"{'at least ' if floor else ''}{first}: filed as {row.get('id')}",
+                f"{names}{', ...' if len(dark) > 4 else ''}; {said}. Their roles are off the board "
+                f"until it reads. Already in the open-problems register ({row.get('id')}: "
+                f"{str(row.get('subject') or '').strip()[:160]}); it waits on: {waits or 'see the row'}. "
+                f"Said as a note, not a fault: it is known, and the row says what moves it", False))
+            continue
         if floor:
             out.append((
                 f"{len(dark)} of {len(orgs)} {kind} boards have not read since at least {first}",
                 f"they were already failing on the first board that kept the night, so when it "
-                f"began is not on the board ({names}{', ...' if len(dark) > 4 else ''}; most say: "
+                f"began is not on the board ({names}{', ...' if len(dark) > 4 else ''}; "
                 f"{said}). Their roles are off the board until it reads. Said as a note, not a "
                 f"fault: how long it has run cannot be counted from here. See the open-problems "
                 f"register for the vendor, and file it there if it has no row", False))
@@ -651,7 +711,7 @@ def vendor_outage_faults(board: dict | None) -> list[tuple[str, str, bool]]:
         out.append((
             f"{len(dark)} of {len(orgs)} {kind} boards have not read since {first}",
             f"{nights} nights through {gen} ({names}{', ...' if len(dark) > 4 else ''}; "
-            f"most say: {said}). A whole vendor failing is not {len(dark)} companies with no "
+            f"{said}). A whole vendor failing is not {len(dark)} companies with no "
             f"jobs: their roles are off the board until it reads. Open one of those boards in a "
             f"browser to see whether the vendor moved or is refusing the crawler (never work "
             f"around a refusal), and file what you find in the open-problems register"
@@ -843,7 +903,7 @@ def check() -> list[dict]:
             f"but the newest snapshot is {snaps[-1]} - the run recorded "
             f"itself and did not leave the data behind", hard=False)
 
-    for what, why, hard in vendor_outage_faults(board):
+    for what, why, hard in vendor_outage_faults(board, load(DATA / "open_problems.json")):
         bad(what, why, hard)
     for what, why, hard in workday_snapshot_faults():
         bad(what, why, hard)
