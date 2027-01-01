@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "AI in HR: How Five Leaders Move Fast and Keep Humans in the Loop",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eightfold.ai/blog/moving-fast-getting-it-right-ai-in-hr/"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
@@ -99,16 +109,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eightfold.ai/blog/ai-interviewer-workflows-healthcare-recruiting/"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Eightfold AI welcomes Joe Korngiebel as CEO to lead its next chapter of growth",
-   "headline_source": "article",
-   "kind": "leadership",
-   "kind_rule": "as CEO",
-   "url": "https://eightfold.ai/company/press/press-releases/eightfold-ai-welcomes-joe-korngiebel-as-ceo-to-lead-its-next-chapter-of-growth/"
   }
  ],
  "profile": {

@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "The DuPont Schedule: How It Works for Police and Corrections",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intime.com/resources/dupont-schedule/"
+  },
+  {
    "date": "2026-11-29",
    "date_source": "json-ld",
    "first_seen": "2026-11-29",
@@ -106,16 +116,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://intime.com/resources/blog/top-six-types-of-law-enforcement-technology/"
-  },
-  {
-   "date": "2026-02-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "Intelligent Workforce Management for Public Safety: From Complexity to Control",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://intime.com/resources/intelligent-workforce-management-for-public-safety-from-complexity-to-control/"
   }
  ],
  "profile": {

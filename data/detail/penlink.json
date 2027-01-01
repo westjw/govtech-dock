@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Organized Retail Crime Intelligence: The Context Behind the Incident",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.penlink.com/blog/organized-retail-crime-intelligence/"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Social Media Investigations: Why Public and Private Data Work Better Together",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.penlink.com/blog/social-media-investigations/"
@@ -24,7 +26,8 @@
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
-   "headline": "From Adoption to Accountability: The Law Enforcement AI Survey",
+   "headline": "From Adoption to Accountability",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.penlink.com/blog/from-adoption-to-accountability-the-law-enforcement-ai-survey/"
@@ -35,6 +38,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "TikTok Investigations: What Investigators Should Know About the Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.penlink.com/blog/tiktok-investigations/"
@@ -45,6 +49,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Social Media Intercepts: When Suspects Move Platforms",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.penlink.com/blog/social-media-intercepts/"
@@ -55,6 +60,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "OSINT for GSOC Teams: Seeing Threats Before They Arrive",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.penlink.com/blog/osint-gsoc-teams/"
@@ -65,6 +71,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Small Boats, Big Networks: Tracking Organised Immigration Crime Across the Channel",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.penlink.com/blog/organised-immigration-crime-small-boats/"
@@ -75,6 +82,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Organized Retail Crime Signs: Isolated or Networked?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.penlink.com/blog/organized-retail-crime-signs/"
@@ -85,6 +93,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Pen Register vs. Live Intercept: Why the Terminology Matters",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.penlink.com/blog/pen-register-vs-live-intercept/"

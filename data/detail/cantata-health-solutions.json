@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What Happens When SUD Providers Rethink the Rules of Engagement?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cantatahealth.com/resource/blog/what-happens-when-sud-providers-rethink-the-rules-of-engagement/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Beyond Technology: 5 Risks to Address Before Your Behavioral Health EHR Goes Live",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cantatahealth.com/resource/blog/behavioral-health-ehr-migration-risks-to-address/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "Tricks, Treats, and Spooky Stories from Your Behavioral Health EHR",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cantatahealth.com/resource/blog/tricks-treats-spooky-stories-behavioral-health-ehr/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
    "headline": "Why Behavioral Health Data Creates a Different Kind of Cybersecurity Risk",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cantatahealth.com/resource/blog/why-behavioral-health-data-creates-a-different-kind-of-cybersecurity-risk/"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "8 Planning Decisions That Can Make or Break Your Behavioral Health EHR Optimization",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cantatahealth.com/resource/blog/8-planning-decisions-that-can-make-or-break-your-behavioral-health-ehr-optimization/"
@@ -60,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Building an AI-Ready Organizational Culture in Behavioral Health",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cantatahealth.com/resource/blog/building-an-ai-ready-organizational-culture-in-behavioral-health/"
@@ -69,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "CCBHC Certification Readiness: A Practical Guide for Behavioral Health Leaders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cantatahealth.com/resource/blog/ccbhc-certification-readiness-a-practical-guide-for-behavioral-health-leaders/"
@@ -78,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Cantata Health Solutions Announces New Capabilities for Child and Youth Services Organizations",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Announces New",
    "url": "https://cantatahealth.com/resource/news/cantata-health-solutions-announces-new-capabilities-for-child-and-youth-services-organizations/"
@@ -87,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Telehealth in Behavioral Health: What Your EHR Should Make Possible",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cantatahealth.com/resource/blog/telehealth-in-behavioral-health-what-your-ehr-should-make-possible/"
@@ -96,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Foster Care, Unfiltered: Real Talk from Providers Making a Difference",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cantatahealth.com/resource/blog/foster-care-unfiltered-real-talk-from-providers-making-a-difference/"

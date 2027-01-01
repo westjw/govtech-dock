@@ -2,36 +2,44 @@
  "news": [
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-11-11",
    "headline": "Beep Launches Freebee Microtransit Service In Pasco County",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://ridebeep.com/press-releases/beep-launches-freebee-microtransit-service-in-pasco-county"
   },
   {
    "date": "2026-09-24",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-09-28",
    "headline": "MOIA America Welcomes Its First Riders In Autonomous ID. Buzz Vehicles With Beep",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Welcomes",
    "url": "https://ridebeep.com/press-releases/moia-america-welcomes-its-first-riders-in-autonomous-id-buzz-vehicles-with-beep"
   },
   {
    "date": "2026-09-15",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-09-28",
    "headline": "Beep And Freebee Combine To Create The Essential Transit Partner For Modern Mobility",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridebeep.com/press-releases/beep-and-freebee-combine-to-create-the-essential-transit-partner-for-modern-mobility"
   },
   {
    "date": "2026-09-09",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-09-10",
    "headline": "Beep Closes Series B To Accelerate Commercial Deployment Of Autonomous Mobility Networks",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Closes Series B",
    "url": "https://ridebeep.com/press-releases/beep-closes-series-b-to-accelerate-commercial-deployment-of-autonomous-mobility-networks"
@@ -47,9 +55,11 @@
   },
   {
    "date": "2026-06-19",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Autonomous Vehicles Are Poised to Unlock Microtransit\u2019s Significant Benefits",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridebeep.com/blog/autonomous-vehicles-are-poised-to-unlock-microtransits-significant-benefits"
@@ -78,27 +88,33 @@
   },
   {
    "date": "2026-04-07",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Transit Agencies Should Prepare Now for the Inevitability of Autonomous Transit Fleets",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridebeep.com/blog/transit-agencies-should-prepare-now-for-the-inevitability-of-autonomous-transit-fleets"
   },
   {
    "date": "2025-12-02",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "From Pilots to Prime Time: Beep Secures Industry\u2019s Innovation Leadership Award",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridebeep.com/blog/from-pilots-to-prime-time-beep-secures-industrys-innovation-leadership-award"
   },
   {
    "date": "2025-12-01",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Beep\u2019s Big Move: Driving the Future of Mobility in Georgia",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridebeep.com/blog/beeps-big-move-driving-the-future-of-mobility-in-georgia"

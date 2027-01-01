@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Mass DCF\u2019s Advice for Human Services Agencies Implementing AI",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.augintel.us/blog/mass-dcfs-advice-for-human-services-agencies-implementing-ai"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "near-h1",
    "first_seen": "2026-12-16",
@@ -106,15 +116,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.augintel.us/posts/rising-social-risk-in-patients-with-serious-mental-illness-and-other-complex-conditions-dr-kristine-mccoy"
-  },
-  {
-   "date": "2024-07-25",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Recognizing SDOH through Natural Language Processing by Dr. Kristine McCoy",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.augintel.us/posts/recognizing-sdoh-hrsn-through-natural-language-processing-by-dr-kristine-mccoy"
   }
  ],
  "profile": {

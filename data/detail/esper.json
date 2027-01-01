@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2027-01-01",
+   "date_source": "index-text",
+   "first_seen": "2027-01-01",
+   "headline": "Your Policy Process Is a Public Health Issue",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.esper.com/resources/blog/your-policy-process-is-a-public-health-issue"
+  },
+  {
    "date": "2022-01-06",
    "date_source": "index-text",
    "first_seen": "2026-09-05",

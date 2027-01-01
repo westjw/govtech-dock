@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "What do cities buy? 6 things cities asked for in 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/what-do-cities-buy"
+  },
+  {
    "date": "2026-12-24",
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
@@ -109,16 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/how-san-mateo-county-moved-its-finances-to-the-cloud"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "Co-op contract pages, rebuilt around how agencies buy",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/co-op-contract-pages"
   }
  ],
  "profile": {

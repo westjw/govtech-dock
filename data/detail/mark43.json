@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Cybersecurity Awareness: Know the Threat Before It Knocks",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mark43.com/resources/blog/know-the-threat-before-it-knocks/"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Field Spotlight: From Analytics to Collaborative Action in Anne Arundel County",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mark43.com/resources/blog/field-spotlight-from-analytics-to-collaborative-action-in-anne-arundel-county/"
@@ -26,6 +28,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Better Public Safety Outcomes Start with Closing the Research Gap",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mark43.com/resources/blog/better-public-safety-outcomes-start-with-closing-the-research-gap/"
@@ -36,6 +39,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Field Spotlight: Building a Data Curious Police Department",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mark43.com/resources/blog/field-spotlight-building-a-data-curious-police-department/"
@@ -46,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Field Spotlight: From Patterns to Decisions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://mark43.com/resources/blog/field-spotlight-from-patterns-to-decisions/"

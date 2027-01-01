@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Automated Traffic Enforcement 2027: How Agencies Can Prepare",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://elovate.com/blog/automated-traffic-enforcement-2027-how-agencies-prepare/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "ALDOT and ALEA Have Partnered with Elovate to Launch Alabama\u2019s First Automated Work Zone Speed Enforcement",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launch",
    "url": "https://elovate.com/blog/aldot-alea-partnered-with-elovate-launch-alabamas-automated-work-zone-speed-enforcement/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "IACP 2026 Recap: What Chiefs Asked About Automated Enforcement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://elovate.com/blog/iacp-2026-recap/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "How Agencies and Vendors Measure Automated Traffic Enforcement Safety Outcomes Together",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://elovate.com/blog/how-agencies-vendors-measure-ate-safety-outcomes/"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "From Reactive Enforcement to Predictive Safety Investment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://elovate.com/blog/reactive-enforcement-to-predictive-safety-investment/"
@@ -90,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What Does It Really Take to Run an ATE Program? The Back-Office Reality",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://elovate.com/blog/what-it-really-take-run-ate-program-back-office-reality/"

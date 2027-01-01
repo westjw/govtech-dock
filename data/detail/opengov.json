@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Small Towns to Major Cities: State and Local Government Chooses OpenGov ERP",
+   "headline_source": "article",
+   "kind": "contract",
+   "kind_rule": "Chooses",
+   "url": "https://opengov.com/resources/blog/opengov-erp-all-50-states/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -100,15 +110,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://opengov.com/resources/blog/self-service-reporting-tax-revenue/"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "Why Your City\u2019s 311 Request Management System Is Costing You More Than You Think",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://opengov.com/resources/blog/311-request-management-system-costs/"
   }
  ],
  "profile": {

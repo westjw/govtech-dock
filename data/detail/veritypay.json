@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "VerityPay Announces Partnership with Nuvei, Bringing Payments and Disbursements by Text to Utilities and Government",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veritypay.com/post/veritypay-announces-partnership-with-nuvei-bringing-payments-and-disbursements-by-text-to-utilities"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "VerityPay Partners with InsurTech Express to Bring Text Based Payments and Communications to the Insurance Industry",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veritypay.com/post/veritypay-partners-with-insurtech-express"
@@ -26,6 +28,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "VerityPay Makes Consumer Disbursements Free for Businesses and Puts the Choice in Consumers' Hands",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veritypay.com/post/veritypay-makes-disbursements-free"

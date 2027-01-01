@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Incident management takes a giant leap with next-gen ServiceNow integration",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everbridge.com/blog/xmatters-servicenow/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "What is DevOps observability and why is it critical for modern organizations?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everbridge.com/blog/devops-observability-and-monitoring/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "AIOps for DevOps: Enhancing collaboration and efficiency",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everbridge.com/blog/aiops-for-devops/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "75% fewer risk alerts to review. 60% less time to coordinate incident response.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everbridge.com/blog/75-fewer-risk-alerts-to-review-60-less-time-to-coordinate-incident-response/"
@@ -67,7 +71,8 @@
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
-   "headline": "Myth vs. reality: 10 Myths about AI in critical event management",
+   "headline": "10 risks shaping resilience in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everbridge.com/blog/10-risks-shaping-resilience-in-2027/"

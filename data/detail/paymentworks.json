@@ -6,6 +6,7 @@
    "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "Meet the Winners of the 2026 Vendor Management Appreciation Awards",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.paymentworks.com/news/2026-vendor-management-appreciation-awards/"
@@ -16,6 +17,7 @@
    "date_source": "time",
    "first_seen": "2026-12-02",
    "headline": "Supply Chain Complexity Outpacing Vendor Data Management Maturity",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.paymentworks.com/news/supply-chain-complexity-outpacing-vendor-data-management-maturity/"
@@ -36,6 +38,7 @@
    "date_source": "time",
    "first_seen": "2026-12-02",
    "headline": "AI Agents Are Testing the Limits of Payment Accountability",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.paymentworks.com/news/ai-agents-are-testing-the-limits-of-payment-accountability/"

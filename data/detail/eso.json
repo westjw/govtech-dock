@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Introduction to ESO Health Data Exchange",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eso.com/resources/introduction-to-eso-health-data-exchange/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "2022 ESO Fire Service Index:",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eso.com/resources/2022-fire-index-iafc-webinar/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "2021 ESO Fire Service Index",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eso.com/resources/2021-fire-index-2/"
@@ -32,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "ESO Names New Operations and Revenue Leaders, Deepening Its EMS and Healthcare Expertise",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Names",
    "url": "https://www.eso.com/news/press-releases/eso-names-new-operations-and-revenue-leaders-deepening-its-ems-and-healthcare-expertise/"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "2027 ITDX Data Dictionary",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eso.com/resources/2027-itdx-data-dictionary/"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "VHC Health: Improving Patient Care, EMS Collaboration, and Operational Efficiency",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eso.com/resources/vhc-health-improving-patient-care-ems-collaboration-operational-efficiency/"
@@ -59,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "ESO Launches Pre-Bill Assist to Streamline and Scale EMS Billing",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.eso.com/news/press-releases/eso-launches-pre-bill-assist-to-streamline-and-scale-ems-billing/"
@@ -68,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-05",
    "headline": "ESO Appoints Three Associate Chief Medical Officers Across EMS, Education and Trauma",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Appoints",
    "url": "https://www.eso.com/news/press-releases/eso-appoints-three-associate-chief-medical-officers-across-ems-education-and-trauma/"
@@ -77,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Prehospital Care Is Part of the Acute Care Episode",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eso.com/resources/prehospital-care-is-part-of-the-acute-care-episode/"
@@ -86,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "From Ambulance as Mode of Arrival to Accurate Status",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eso.com/resources/from-ambulance-as-mode-of-arrival-to-accurate-status/"
@@ -95,6 +105,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-14",
    "headline": "ESO Data Collaborative Powers 12 Abstracts at EMS World Expo and ACEP26 Scientific Assembly",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eso.com/news/press-releases/eso-data-collaborative-powers-12-abstracts-at-ems-world-expo-and-acep26-scientific-assembly/"
@@ -104,6 +115,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-07",
    "headline": "University Hospitals Expands ESO Service Arrangement to Deliver Prehospital Intelligence Across Northern Ohio",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eso.com/news/press-releases/university-hospitals-expands-eso-service-arrangement-to-deliver-prehospital-intelligence-across-northern-ohio/"

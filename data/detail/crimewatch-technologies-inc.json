@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2027-01-01",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "Happy New Year from the Columbia Borough Police!",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/lancaster/columbia-boro-pd/10552/post/happy-new-year-columbia-borough-police"
+  },
+  {
    "date": "2026-12-30",
    "date_printed": true,
    "date_source": "json-ld",
@@ -120,17 +131,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/pa/lancaster/lititz-boro-pd/11450/post/lbpd-daily-event-log-122326-122826"
-  },
-  {
-   "date": "2026-12-29",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-29",
-   "headline": "SENATOR FARRY RECOGNIZES TWO BENSALEM POLICE MILESTONES",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/bucks/bensalem-pd/15488/post/senator-farry-recognizes-two-bensalem-police-milestones"
   }
  ],
  "profile": {

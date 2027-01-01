@@ -1,5 +1,9 @@
 {
  "hosts": {
+  "094-yms-629.mktoresp.com": {
+   "at": "2027-01-01T15:13:36+00:00",
+   "why": "robots.txt answered 403"
+  },
   "153-qdm-861.mktoresp.com": {
    "at": "2026-12-31T14:38:13+00:00",
    "why": "robots.txt answered 403"
@@ -14,6 +18,10 @@
   },
   "422-qgq-523.mktoresp.com": {
    "at": "2026-12-31T15:02:02+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "503-fap-074.mktoresp.com": {
+   "at": "2027-01-01T15:12:46+00:00",
    "why": "robots.txt answered 403"
   },
   "713-xsc-918.mktoresp.com": {
@@ -36,28 +44,36 @@
    "at": "2026-12-29T15:20:57+00:00",
    "why": "robots.txt answered 403"
   },
+  "a.storyblok.com": {
+   "at": "2027-01-01T15:11:44+00:00",
+   "why": "robots.txt answered 403"
+  },
   "aa-scr.s3.amazonaws.com": {
    "at": "2026-12-30T14:17:28+00:00",
    "why": "robots.txt answered 403"
   },
+  "acceleratelearning.com": {
+   "at": "2027-01-01T15:09:19+00:00",
+   "why": "a challenge"
+  },
   "adbsafegate.com": {
-   "at": "2026-12-31T14:05:19+00:00",
+   "at": "2027-01-01T14:37:12+00:00",
    "why": "a challenge"
   },
   "adtran.wd3.myworkdayjobs.com": {
-   "at": "2026-12-31T14:08:55+00:00",
-   "why": "a challenge"
+   "at": "2027-01-01T14:40:53+00:00",
+   "why": "robots.txt answered a challenge"
   },
   "airnavradar.com": {
-   "at": "2026-12-31T13:51:20+00:00",
+   "at": "2027-01-01T14:23:31+00:00",
    "why": "a challenge"
   },
   "amadeus.com": {
-   "at": "2026-12-31T13:51:23+00:00",
+   "at": "2027-01-01T14:23:34+00:00",
    "why": "a challenge"
   },
   "americanfidelity.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T13:55:14+00:00",
+   "at": "2027-01-01T14:27:25+00:00",
    "why": "robots.txt answered a challenge"
   },
   "analytics.groundtruth-data.com": {
@@ -69,15 +85,19 @@
    "why": "HTTP 403"
   },
   "api.taggrs.io": {
-   "at": "2026-12-31T14:58:09+00:00",
+   "at": "2027-01-01T15:06:37+00:00",
    "why": "a challenge"
   },
+  "apollo.discoveryeducation.com": {
+   "at": "2027-01-01T15:15:16+00:00",
+   "why": "robots.txt answered 403"
+  },
   "app.ardalio.com": {
-   "at": "2026-12-31T14:48:47+00:00",
+   "at": "2027-01-01T15:21:21+00:00",
    "why": "a challenge"
   },
   "app.selusio.com": {
-   "at": "2026-12-31T14:48:47+00:00",
+   "at": "2027-01-01T15:21:21+00:00",
    "why": "a challenge"
   },
   "asset-files.feathery.io": {
@@ -88,12 +108,16 @@
    "at": "2026-12-31T14:50:45+00:00",
    "why": "robots.txt answered 403"
   },
+  "assets.qualified.com": {
+   "at": "2027-01-01T15:12:43+00:00",
+   "why": "robots.txt answered 403"
+  },
   "assets.squarespace.com": {
    "at": "2026-12-29T15:09:40+00:00",
    "why": "robots.txt answered 403"
   },
   "assets.ubembed.com": {
-   "at": "2026-12-31T14:33:15+00:00",
+   "at": "2027-01-01T15:05:01+00:00",
    "why": "robots.txt answered 403"
   },
   "assetworks.com": {
@@ -101,31 +125,31 @@
    "why": "a challenge"
   },
   "atlassian.com": {
-   "at": "2026-12-31T15:00:41+00:00",
+   "at": "2027-01-01T15:30:27+00:00",
    "why": "HTTP 401"
   },
   "ats.rippling.com": {
-   "at": "2026-12-31T13:34:51+00:00",
+   "at": "2027-01-01T14:07:17+00:00",
    "why": "a challenge"
   },
   "aveva.wd3.myworkdayjobs.com": {
-   "at": "2026-12-31T14:19:50+00:00",
-   "why": "a challenge"
+   "at": "2027-01-01T14:51:44+00:00",
+   "why": "robots.txt answered a challenge"
   },
   "b2bjsstore.s3.us-west-2.amazonaws.com": {
-   "at": "2026-12-31T14:41:41+00:00",
+   "at": "2027-01-01T15:09:11+00:00",
    "why": "robots.txt answered 403"
   },
   "badgermeter.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T13:35:33+00:00",
+   "at": "2027-01-01T14:07:59+00:00",
    "why": "robots.txt answered a challenge"
   },
   "baicommunications.wd3.myworkdayjobs.com": {
-   "at": "2026-12-31T14:09:13+00:00",
+   "at": "2027-01-01T14:41:09+00:00",
    "why": "robots.txt answered a challenge"
   },
   "bb.wd3.myworkdayjobs.com": {
-   "at": "2026-12-31T14:19:12+00:00",
+   "at": "2027-01-01T14:50:57+00:00",
    "why": "robots.txt answered a challenge"
   },
   "bcdn.dm.dynatrace.com": {
@@ -133,35 +157,51 @@
    "why": "robots.txt answered 403"
   },
   "bentleysystems.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T13:48:30+00:00",
-   "why": "robots.txt answered a challenge"
+   "at": "2027-01-01T14:20:41+00:00",
+   "why": "a challenge"
   },
   "blackbaud.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T14:29:16+00:00",
+   "at": "2027-01-01T14:46:48+00:00",
    "why": "robots.txt answered a challenge"
   },
   "blackmountainsoftware.com": {
    "at": "2026-12-31T14:41:41+00:00",
    "why": "a challenge"
   },
+  "blyncsy.com": {
+   "at": "2027-01-01T15:09:44+00:00",
+   "why": "a challenge"
+  },
   "bonterra.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T14:00:45+00:00",
+   "at": "2027-01-01T14:32:53+00:00",
    "why": "robots.txt answered a challenge"
+  },
+  "bookface-images.s3.amazonaws.com": {
+   "at": "2027-01-01T15:06:46+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "bookface-images.s3.us-west-2.amazonaws.com": {
+   "at": "2027-01-01T15:06:46+00:00",
+   "why": "robots.txt answered 403"
   },
   "bostondynamics.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T13:43:14+00:00",
+   "at": "2027-01-01T14:15:38+00:00",
    "why": "robots.txt answered a challenge"
   },
+  "browser-intake-datadoghq.com": {
+   "at": "2027-01-01T15:13:44+00:00",
+   "why": "robots.txt answered 403"
+  },
   "browser.sentry-cdn.com": {
-   "at": "2026-12-31T14:36:52+00:00",
+   "at": "2027-01-01T15:05:57+00:00",
    "why": "robots.txt answered 403"
   },
   "bullard.com": {
-   "at": "2026-12-31T14:03:34+00:00",
+   "at": "2027-01-01T14:35:27+00:00",
    "why": "a challenge"
   },
   "bzr.openai.com": {
-   "at": "2026-12-31T14:47:21+00:00",
+   "at": "2027-01-01T15:19:46+00:00",
    "why": "HTTP 401"
   },
   "c.navu.co": {
@@ -169,27 +209,31 @@
    "why": "robots.txt answered 403"
   },
   "c0.wp.com": {
-   "at": "2026-12-31T14:33:54+00:00",
+   "at": "2027-01-01T15:05:42+00:00",
    "why": "robots.txt answered 403"
   },
   "careers.frontlineeducation.com": {
-   "at": "2026-12-31T13:37:47+00:00",
+   "at": "2027-01-01T14:10:19+00:00",
    "why": "robots.txt answered a challenge"
   },
   "careers.jacobs.com": {
-   "at": "2026-12-31T13:48:00+00:00",
+   "at": "2027-01-01T14:20:12+00:00",
    "why": "robots.txt answered a challenge"
   },
   "careers.nutanix.com": {
-   "at": "2026-12-31T13:49:40+00:00",
+   "at": "2027-01-01T14:21:54+00:00",
    "why": "a challenge"
   },
   "careers.octave.com": {
-   "at": "2026-12-31T13:48:00+00:00",
+   "at": "2027-01-01T14:20:12+00:00",
    "why": "HTTP 403"
   },
   "careers.rapid7.com": {
    "at": "2026-12-29T15:30:19+00:00",
+   "why": "a challenge"
+  },
+  "casebook.net": {
+   "at": "2027-01-01T15:12:27+00:00",
    "why": "a challenge"
   },
   "catalisgov.com": {
@@ -197,11 +241,11 @@
    "why": "a challenge"
   },
   "cdn-0.d41.co": {
-   "at": "2026-12-31T15:03:32+00:00",
+   "at": "2027-01-01T15:28:40+00:00",
    "why": "robots.txt answered 403"
   },
   "cdn-cookieyes.com": {
-   "at": "2026-12-31T14:33:08+00:00",
+   "at": "2027-01-01T15:04:54+00:00",
    "why": "robots.txt answered 403"
   },
   "cdn-images.mailchimp.com": {
@@ -209,7 +253,7 @@
    "why": "robots.txt answered 403"
   },
   "cdn.amplitude.com": {
-   "at": "2026-12-31T14:52:04+00:00",
+   "at": "2027-01-01T15:26:14+00:00",
    "why": "robots.txt answered 403"
   },
   "cdn.ashbyprd.com": {
@@ -217,7 +261,7 @@
    "why": "robots.txt answered 403"
   },
   "cdn.bizible.com": {
-   "at": "2026-12-31T14:52:04+00:00",
+   "at": "2027-01-01T15:26:14+00:00",
    "why": "robots.txt answered 403"
   },
   "cdn.bizibly.com": {
@@ -229,15 +273,19 @@
    "why": "robots.txt answered 403"
   },
   "cdn.cookiehub.eu": {
-   "at": "2026-12-31T15:02:22+00:00",
+   "at": "2027-01-01T15:33:10+00:00",
    "why": "robots.txt answered 403"
   },
   "cdn.embedly.com": {
    "at": "2026-12-30T14:21:37+00:00",
    "why": "robots.txt answered 403"
   },
+  "cdn.nagich.co.il": {
+   "at": "2027-01-01T15:34:55+00:00",
+   "why": "a challenge"
+  },
   "cdn.optimizely.com": {
-   "at": "2026-12-31T14:52:03+00:00",
+   "at": "2027-01-01T15:26:13+00:00",
    "why": "robots.txt answered 403"
   },
   "cdn.pagesense.io": {
@@ -245,7 +293,11 @@
    "why": "robots.txt answered 403"
   },
   "cdn.prod.website-files.com": {
-   "at": "2026-12-31T14:32:52+00:00",
+   "at": "2027-01-01T15:04:37+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "cdn.rudderlabs.com": {
+   "at": "2027-01-01T15:12:38+00:00",
    "why": "robots.txt answered 403"
   },
   "cdn.snitcher.com": {
@@ -257,7 +309,7 @@
    "why": "robots.txt answered 403"
   },
   "cdn.userway.org": {
-   "at": "2026-12-31T14:34:46+00:00",
+   "at": "2027-01-01T15:11:23+00:00",
    "why": "robots.txt answered 403"
   },
   "cdn.vector.co": {
@@ -265,19 +317,19 @@
    "why": "robots.txt answered 403"
   },
   "cdn.weglot.com": {
-   "at": "2026-12-31T14:54:59+00:00",
+   "at": "2027-01-01T15:12:43+00:00",
    "why": "robots.txt answered 403"
   },
   "cdn2.awards.com": {
-   "at": "2026-12-31T15:00:46+00:00",
+   "at": "2027-01-01T15:31:50+00:00",
    "why": "robots.txt answered 403"
   },
   "challenges.cloudflare.com": {
-   "at": "2026-12-30T14:21:11+00:00",
+   "at": "2027-01-01T15:08:00+00:00",
    "why": "a challenge"
   },
   "civicplus.com": {
-   "at": "2026-12-31T13:54:54+00:00",
+   "at": "2027-01-01T14:27:03+00:00",
    "why": "HTTP 403"
   },
   "cl.qualaroo.com": {
@@ -285,11 +337,11 @@
    "why": "robots.txt answered 403"
   },
   "clever.com": {
-   "at": "2026-12-31T14:31:26+00:00",
+   "at": "2027-01-01T15:03:13+00:00",
    "why": "a challenge"
   },
   "cloudera.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T14:14:58+00:00",
+   "at": "2027-01-01T14:47:03+00:00",
    "why": "robots.txt answered a challenge"
   },
   "code-components.website-files.com": {
@@ -297,39 +349,43 @@
    "why": "robots.txt answered 403"
   },
   "comeet-euw-app.s3.amazonaws.com": {
-   "at": "2026-12-31T14:33:01+00:00",
+   "at": "2027-01-01T15:04:46+00:00",
    "why": "robots.txt answered 403"
   },
   "costquest.com": {
-   "at": "2026-12-31T14:08:52+00:00",
+   "at": "2027-01-01T14:40:50+00:00",
    "why": "HTTP 403"
   },
   "creatio.com": {
-   "at": "2026-12-31T14:48:27+00:00",
+   "at": "2027-01-01T15:20:59+00:00",
    "why": "a challenge"
   },
   "crowdstrike.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T14:15:13+00:00",
-   "why": "robots.txt answered a challenge"
+   "at": "2027-01-01T14:47:19+00:00",
+   "why": "a challenge"
   },
   "crsc.lighting.philips.com": {
    "at": "2026-12-31T14:59:51+00:00",
    "why": "robots.txt answered 403"
   },
   "cubic.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T13:37:48+00:00",
+   "at": "2027-01-01T14:10:20+00:00",
    "why": "robots.txt answered a challenge"
   },
+  "cyberfox.com": {
+   "at": "2027-01-01T15:13:10+00:00",
+   "why": "a challenge"
+  },
   "cybersoft.net": {
-   "at": "2026-12-31T14:31:53+00:00",
+   "at": "2027-01-01T15:03:40+00:00",
    "why": "a challenge"
   },
   "d161ew7sqkx7j0.cloudfront.net": {
-   "at": "2026-12-31T14:33:21+00:00",
+   "at": "2027-01-01T15:05:08+00:00",
    "why": "robots.txt answered 403"
   },
   "d1b3llzbo1rqxo.cloudfront.net": {
-   "at": "2026-12-31T14:36:52+00:00",
+   "at": "2027-01-01T15:30:00+00:00",
    "why": "robots.txt answered 403"
   },
   "d1fvos7zvcf2gi.cloudfront.net": {
@@ -348,8 +404,16 @@
    "at": "2026-12-29T15:20:55+00:00",
    "why": "robots.txt answered 403"
   },
+  "d2mvefebd70kbz.cloudfront.net": {
+   "at": "2027-01-01T15:12:30+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "d2n5ied94mazop.cloudfront.net": {
+   "at": "2027-01-01T15:16:31+00:00",
+   "why": "robots.txt answered 403"
+  },
   "d2q79iu7y748jz.cloudfront.net": {
-   "at": "2026-12-31T14:47:21+00:00",
+   "at": "2027-01-01T15:19:45+00:00",
    "why": "robots.txt answered 403"
   },
   "d32hwlnfiv2gyn.cloudfront.net": {
@@ -361,11 +425,11 @@
    "why": "robots.txt answered 403"
   },
   "d3a7ykdi65m4cy.cloudfront.net": {
-   "at": "2026-12-31T14:48:25+00:00",
+   "at": "2027-01-01T15:20:57+00:00",
    "why": "robots.txt answered 403"
   },
   "d3e54v103j8qbb.cloudfront.net": {
-   "at": "2026-12-31T14:32:52+00:00",
+   "at": "2027-01-01T15:04:38+00:00",
    "why": "robots.txt answered 403"
   },
   "d5tgnjwm645cf.cloudfront.net": {
@@ -373,31 +437,31 @@
    "why": "robots.txt answered 403"
   },
   "datadoghq-browser-agent.com": {
-   "at": "2026-12-30T14:21:38+00:00",
+   "at": "2027-01-01T15:13:32+00:00",
    "why": "robots.txt answered 403"
   },
   "daxko.com": {
-   "at": "2026-12-31T14:26:02+00:00",
+   "at": "2027-01-01T14:57:30+00:00",
    "why": "robots.txt answered 429"
   },
   "dcvxs6ggqztsa.cloudfront.net": {
-   "at": "2026-12-31T14:47:10+00:00",
+   "at": "2027-01-01T15:11:34+00:00",
    "why": "robots.txt answered 403"
   },
   "ddwl4m2hdecbv.cloudfront.net": {
-   "at": "2026-12-31T14:36:11+00:00",
+   "at": "2027-01-01T15:08:22+00:00",
    "why": "robots.txt answered 403"
   },
   "diffuser-cdn.app-us1.com": {
-   "at": "2026-12-31T14:48:59+00:00",
+   "at": "2027-01-01T15:21:34+00:00",
    "why": "robots.txt answered 403"
   },
   "digitechcomputer.com": {
-   "at": "2026-12-31T13:58:04+00:00",
+   "at": "2027-01-01T14:30:16+00:00",
    "why": "robots.txt answered a challenge"
   },
   "diligent.wd115.myworkdayjobs.com": {
-   "at": "2026-12-31T14:17:47+00:00",
+   "at": "2027-01-01T14:49:38+00:00",
    "why": "a challenge"
   },
   "directory.cookieyes.com": {
@@ -405,11 +469,11 @@
    "why": "robots.txt answered a challenge"
   },
   "dtn.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T13:56:45+00:00",
+   "at": "2027-01-01T14:28:53+00:00",
    "why": "robots.txt answered a challenge"
   },
   "dytzfsedsvijt.cloudfront.net": {
-   "at": "2026-12-31T15:00:17+00:00",
+   "at": "2027-01-01T15:25:45+00:00",
    "why": "robots.txt answered 403"
   },
   "easymetering.com": {
@@ -425,27 +489,27 @@
    "why": "robots.txt answered 403"
   },
   "eset.wd3.myworkdayjobs.com": {
-   "at": "2026-12-31T14:15:56+00:00",
+   "at": "2027-01-01T14:47:43+00:00",
    "why": "robots.txt answered a challenge"
   },
   "events.framer.com": {
-   "at": "2026-12-31T14:32:11+00:00",
+   "at": "2027-01-01T15:03:58+00:00",
    "why": "robots.txt answered 403"
   },
   "evluma.com": {
-   "at": "2026-12-31T13:54:04+00:00",
+   "at": "2027-01-01T14:26:11+00:00",
    "why": "a challenge"
   },
   "evolvtechnology.com": {
-   "at": "2026-12-31T13:37:38+00:00",
+   "at": "2027-01-01T14:10:10+00:00",
    "why": "robots.txt answered 403"
   },
   "experian.com": {
-   "at": "2026-12-31T14:21:16+00:00",
+   "at": "2027-01-01T14:53:09+00:00",
    "why": "a challenge"
   },
   "files-prod01.planetbids.com": {
-   "at": "2026-12-31T13:39:18+00:00",
+   "at": "2027-01-01T14:11:47+00:00",
    "why": "robots.txt answered a challenge"
   },
   "files.clinchtalent.com": {
@@ -453,7 +517,7 @@
    "why": "robots.txt answered 403"
   },
   "flir.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T14:02:36+00:00",
+   "at": "2027-01-01T14:34:29+00:00",
    "why": "robots.txt answered a challenge"
   },
   "fonts.teamtailor-cdn.com": {
@@ -465,15 +529,15 @@
    "why": "HTTP 403"
   },
   "forms.hsforms.com": {
-   "at": "2026-12-31T14:33:46+00:00",
+   "at": "2027-01-01T15:05:34+00:00",
    "why": "HTTP 403"
   },
   "fortherecord.com": {
-   "at": "2026-12-31T14:08:03+00:00",
+   "at": "2027-01-01T14:40:04+00:00",
    "why": "robots.txt answered 403"
   },
   "framerusercontent.com": {
-   "at": "2026-12-31T14:32:11+00:00",
+   "at": "2027-01-01T15:03:58+00:00",
    "why": "robots.txt answered 403"
   },
   "galleries.upcontent.com": {
@@ -481,19 +545,19 @@
    "why": "robots.txt answered 403"
   },
   "genesys.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T14:17:52+00:00",
+   "at": "2027-01-01T14:49:43+00:00",
    "why": "robots.txt answered a challenge"
   },
   "geocivix.com": {
-   "at": "2026-12-31T14:48:52+00:00",
+   "at": "2027-01-01T15:21:26+00:00",
    "why": "a challenge"
   },
   "geolocation.onetrust.com": {
-   "at": "2026-12-31T14:31:26+00:00",
+   "at": "2027-01-01T15:03:12+00:00",
    "why": "robots.txt answered 403"
   },
   "governmentwindow.com": {
-   "at": "2026-12-31T13:40:24+00:00",
+   "at": "2027-01-01T14:12:56+00:00",
    "why": "a challenge"
   },
   "graphql.contentstack.com": {
@@ -501,11 +565,11 @@
    "why": "robots.txt answered 403"
   },
   "greencourt.com": {
-   "at": "2026-12-31T14:12:22+00:00",
+   "at": "2027-01-01T14:44:23+00:00",
    "why": "robots.txt answered 403"
   },
   "harriscomputer.wd3.myworkdayjobs.com": {
-   "at": "2026-12-31T14:11:14+00:00",
+   "at": "2027-01-01T14:43:13+00:00",
    "why": "robots.txt answered a challenge"
   },
   "hubspot-forms-static-embed-ap1.s3.amazonaws.com": {
@@ -521,7 +585,7 @@
    "why": "robots.txt answered 403"
   },
   "hubspot-forms-static-embed.s3.amazonaws.com": {
-   "at": "2026-12-31T14:37:48+00:00",
+   "at": "2027-01-01T15:09:17+00:00",
    "why": "robots.txt answered 403"
   },
   "hubspot-no-cache-na2-prod.s3.amazonaws.com": {
@@ -533,15 +597,15 @@
    "why": "robots.txt answered 403"
   },
   "in-situ.com": {
-   "at": "2026-12-31T14:04:40+00:00",
+   "at": "2027-01-01T14:36:35+00:00",
    "why": "robots.txt answered a challenge"
   },
   "inform.911inform.com": {
-   "at": "2026-12-31T13:48:01+00:00",
+   "at": "2027-01-01T14:20:13+00:00",
    "why": "robots.txt answered 403"
   },
   "intersystems.com": {
-   "at": "2026-12-31T14:55:49+00:00",
+   "at": "2027-01-01T15:31:03+00:00",
    "why": "HTTP 403"
   },
   "ipapi.co": {
@@ -549,43 +613,43 @@
    "why": "a challenge"
   },
   "irp.cdn-website.com": {
-   "at": "2026-12-29T15:01:07+00:00",
+   "at": "2027-01-01T15:11:02+00:00",
    "why": "robots.txt answered 403"
   },
   "itron.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T13:38:04+00:00",
-   "why": "a challenge"
+   "at": "2027-01-01T14:10:35+00:00",
+   "why": "robots.txt answered a challenge"
   },
   "j.6sc.co": {
-   "at": "2026-12-31T15:00:08+00:00",
+   "at": "2027-01-01T15:09:18+00:00",
    "why": "robots.txt answered 403"
   },
   "jobs.adp.com": {
-   "at": "2026-12-31T13:48:08+00:00",
+   "at": "2027-01-01T14:20:20+00:00",
    "why": "a challenge"
   },
   "jobs.gusto.com": {
-   "at": "2026-12-31T13:34:22+00:00",
+   "at": "2027-01-01T14:06:33+00:00",
    "why": "robots.txt answered a challenge"
   },
   "jobs.sap.com": {
-   "at": "2026-12-31T13:50:18+00:00",
+   "at": "2027-01-01T14:22:28+00:00",
    "why": "a challenge"
   },
   "js.adsrvr.org": {
-   "at": "2026-12-31T14:41:12+00:00",
+   "at": "2027-01-01T15:13:36+00:00",
    "why": "robots.txt answered 403"
   },
   "js.storylane.io": {
-   "at": "2026-12-30T14:25:12+00:00",
+   "at": "2027-01-01T15:11:35+00:00",
    "why": "robots.txt answered 403"
   },
   "kit.fontawesome.com": {
-   "at": "2026-12-31T14:32:27+00:00",
+   "at": "2027-01-01T15:04:12+00:00",
    "why": "robots.txt answered 403"
   },
   "kyriba.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T14:16:22+00:00",
+   "at": "2027-01-01T14:48:09+00:00",
    "why": "robots.txt answered a challenge"
   },
   "l.getsitecontrol.com": {
@@ -601,55 +665,55 @@
    "why": "robots.txt answered 403"
   },
   "lifeatcanva.com": {
-   "at": "2026-12-31T14:14:56+00:00",
+   "at": "2027-01-01T14:46:50+00:00",
    "why": "a challenge"
   },
   "longbuildingtechcareers.ttcportals.com": {
-   "at": "2026-12-31T13:44:39+00:00",
+   "at": "2027-01-01T14:17:00+00:00",
    "why": "robots.txt answered a challenge"
   },
   "lytx.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T13:53:22+00:00",
-   "why": "a challenge"
+   "at": "2027-01-01T14:25:28+00:00",
+   "why": "robots.txt answered a challenge"
   },
   "metrasens.com": {
-   "at": "2026-12-31T14:03:03+00:00",
+   "at": "2027-01-01T14:34:56+00:00",
    "why": "a challenge"
   },
   "mitel.wd3.myworkdayjobs.com": {
-   "at": "2026-12-31T13:49:34+00:00",
+   "at": "2027-01-01T14:21:48+00:00",
    "why": "robots.txt answered a challenge"
   },
   "mkp-prod.nyc3.cdn.digitaloceanspaces.com": {
-   "at": "2026-12-31T14:36:53+00:00",
+   "at": "2027-01-01T15:30:02+00:00",
    "why": "robots.txt answered 403"
   },
   "modaxo.wd3.myworkdayjobs.com": {
-   "at": "2026-12-31T13:46:36+00:00",
+   "at": "2027-01-01T14:18:46+00:00",
    "why": "robots.txt answered a challenge"
   },
   "modivcare.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T14:01:19+00:00",
+   "at": "2027-01-01T14:33:24+00:00",
    "why": "robots.txt answered a challenge"
   },
   "moodle.com": {
-   "at": "2026-12-31T14:10:18+00:00",
+   "at": "2027-01-01T14:42:17+00:00",
    "why": "robots.txt answered a challenge"
   },
   "motorolasolutions.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T13:34:14+00:00",
+   "at": "2027-01-01T14:06:25+00:00",
    "why": "robots.txt answered a challenge"
   },
   "mrisoftware.wd501.myworkdayjobs.com": {
-   "at": "2026-12-30T14:07:13+00:00",
-   "why": "a challenge"
+   "at": "2027-01-01T14:51:28+00:00",
+   "why": "robots.txt answered a challenge"
   },
   "ms-cdn.multiscreensite.com": {
    "at": "2026-12-29T15:01:07+00:00",
    "why": "robots.txt answered 403"
   },
   "muellerwaterproducts.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T13:35:48+00:00",
+   "at": "2027-01-01T14:08:14+00:00",
    "why": "robots.txt answered a challenge"
   },
   "mybentek.com": {
@@ -657,39 +721,43 @@
    "why": "a challenge"
   },
   "navigate360.com": {
-   "at": "2026-12-31T15:00:47+00:00",
+   "at": "2027-01-01T15:31:50+00:00",
    "why": "a challenge"
   },
   "nctinc.com": {
-   "at": "2026-12-31T15:00:52+00:00",
+   "at": "2027-01-01T15:31:55+00:00",
    "why": "a challenge"
   },
   "nelnet.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T14:11:31+00:00",
+   "at": "2027-01-01T14:43:31+00:00",
    "why": "robots.txt answered a challenge"
   },
   "neptunetg.com": {
-   "at": "2026-12-31T14:04:37+00:00",
+   "at": "2027-01-01T14:36:32+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "new-s3.shelterluv.com": {
+   "at": "2027-01-01T15:35:21+00:00",
    "why": "robots.txt answered 403"
   },
   "no-cache.hubspot.com": {
-   "at": "2026-12-31T14:36:38+00:00",
+   "at": "2027-01-01T15:16:25+00:00",
    "why": "robots.txt answered 403"
   },
   "oclc.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T14:10:13+00:00",
+   "at": "2027-01-01T14:42:13+00:00",
    "why": "robots.txt answered a challenge"
   },
   "oracle.com": {
-   "at": "2026-12-31T14:05:39+00:00",
+   "at": "2027-01-01T14:37:37+00:00",
    "why": "robots.txt answered 403"
   },
   "outdoorlink.com": {
-   "at": "2026-12-31T14:57:25+00:00",
+   "at": "2027-01-01T15:32:01+00:00",
    "why": "a challenge"
   },
   "paloaltonetworks.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T13:49:51+00:00",
+   "at": "2027-01-01T14:22:06+00:00",
    "why": "robots.txt answered a challenge"
   },
   "pelcostructural.com": {
@@ -697,27 +765,31 @@
    "why": "a challenge"
   },
   "permitium.com": {
-   "at": "2026-12-31T14:57:29+00:00",
+   "at": "2027-01-01T15:32:06+00:00",
    "why": "a challenge"
   },
   "piletfeed-cdn.sharefile.io": {
    "at": "2026-12-29T15:10:08+00:00",
    "why": "robots.txt answered 403"
   },
+  "pinpoint-production.s3.eu-west-2.amazonaws.com": {
+   "at": "2027-01-01T15:16:33+00:00",
+   "why": "robots.txt answered 403"
+  },
   "platform.twitter.com": {
-   "at": "2026-12-31T14:51:31+00:00",
+   "at": "2027-01-01T15:06:23+00:00",
    "why": "robots.txt answered 403"
   },
   "player.vimeo.com": {
-   "at": "2026-12-31T15:01:35+00:00",
-   "why": "HTTP 403"
+   "at": "2027-01-01T15:08:00+00:00",
+   "why": "HTTP 401"
   },
   "playsight.com": {
-   "at": "2026-12-31T14:57:34+00:00",
+   "at": "2027-01-01T15:32:11+00:00",
    "why": "a challenge"
   },
   "pluralsight.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T14:16:39+00:00",
+   "at": "2027-01-01T14:48:30+00:00",
    "why": "robots.txt answered a challenge"
   },
   "polyfill.io": {
@@ -725,19 +797,19 @@
    "why": "robots.txt answered a challenge"
   },
   "pro.fontawesome.com": {
-   "at": "2026-12-31T14:43:14+00:00",
+   "at": "2027-01-01T15:32:11+00:00",
    "why": "robots.txt answered 403"
   },
   "proofpoint.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T13:50:07+00:00",
-   "why": "a challenge"
+   "at": "2027-01-01T14:22:21+00:00",
+   "why": "robots.txt answered a challenge"
   },
   "proudcity.com": {
-   "at": "2026-12-31T13:54:52+00:00",
+   "at": "2027-01-01T14:27:02+00:00",
    "why": "a challenge"
   },
   "psychhub.com": {
-   "at": "2026-12-31T14:56:47+00:00",
+   "at": "2027-01-01T15:32:20+00:00",
    "why": "HTTP 403"
   },
   "pxl-websites.terminalfour.net": {
@@ -745,12 +817,12 @@
    "why": "robots.txt answered 403"
   },
   "q-free.com": {
-   "at": "2026-12-31T13:56:17+00:00",
+   "at": "2027-01-01T14:28:25+00:00",
    "why": "robots.txt answered 403"
   },
   "qualifacts.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T14:01:00+00:00",
-   "why": "robots.txt answered a challenge"
+   "at": "2027-01-01T14:33:08+00:00",
+   "why": "a challenge"
   },
   "r.wdfl.co": {
    "at": "2026-12-31T15:03:54+00:00",
@@ -769,7 +841,7 @@
    "why": "robots.txt answered 403"
   },
   "repay.wd115.myworkdayjobs.com": {
-   "at": "2026-12-30T13:55:09+00:00",
+   "at": "2027-01-01T14:48:46+00:00",
    "why": "a challenge"
   },
   "s.ksrndkehqnwntyxlhgto.com": {
@@ -781,7 +853,7 @@
    "why": "robots.txt answered 403"
   },
   "s3-us-west-2.amazonaws.com": {
-   "at": "2026-12-31T14:35:18+00:00",
+   "at": "2027-01-01T15:16:50+00:00",
    "why": "robots.txt answered 403"
   },
   "s3.amazonaws.com": {
@@ -797,35 +869,35 @@
    "why": "robots.txt answered 403"
   },
   "safety-vision-public.s3.us-east-2.amazonaws.com": {
-   "at": "2026-12-31T14:58:43+00:00",
+   "at": "2027-01-01T15:07:19+00:00",
    "why": "robots.txt answered 403"
   },
   "sage.com": {
-   "at": "2026-12-31T14:16:58+00:00",
+   "at": "2027-01-01T14:48:47+00:00",
    "why": "a challenge"
   },
   "sailpoint.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T14:16:58+00:00",
+   "at": "2027-01-01T14:48:48+00:00",
    "why": "robots.txt answered a challenge"
   },
   "salesforce.com": {
-   "at": "2026-12-31T14:58:56+00:00",
+   "at": "2027-01-01T15:07:45+00:00",
    "why": "HTTP 403"
   },
   "sandc.com": {
-   "at": "2026-12-31T14:58:28+00:00",
+   "at": "2027-01-01T15:07:04+00:00",
    "why": "a challenge"
   },
   "sc.lfeeder.com": {
-   "at": "2026-12-31T14:32:25+00:00",
+   "at": "2027-01-01T15:04:11+00:00",
    "why": "robots.txt answered 403"
   },
   "schoolday.com": {
-   "at": "2026-12-31T14:59:25+00:00",
+   "at": "2027-01-01T15:08:22+00:00",
    "why": "a challenge"
   },
   "schreder.com": {
-   "at": "2026-12-31T13:54:19+00:00",
+   "at": "2027-01-01T14:26:26+00:00",
    "why": "robots.txt answered 403"
   },
   "scout-cdn.salesloft.com": {
@@ -833,27 +905,27 @@
    "why": "robots.txt answered 403"
   },
   "scramsystems.dejobs.org": {
-   "at": "2026-12-31T13:44:41+00:00",
+   "at": "2027-01-01T14:17:02+00:00",
    "why": "robots.txt answered a challenge"
   },
   "script.crazyegg.com": {
-   "at": "2026-12-31T14:48:58+00:00",
+   "at": "2027-01-01T15:12:21+00:00",
    "why": "robots.txt answered a challenge"
   },
   "script.hotjar.com": {
-   "at": "2026-12-31T14:35:39+00:00",
+   "at": "2027-01-01T15:07:55+00:00",
    "why": "robots.txt answered 403"
   },
   "scripts.teamtailor-cdn.com": {
-   "at": "2026-12-31T14:32:06+00:00",
+   "at": "2027-01-01T15:03:53+00:00",
    "why": "robots.txt answered 403"
   },
   "sharecare.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T14:18:19+00:00",
+   "at": "2027-01-01T14:50:06+00:00",
    "why": "robots.txt answered a challenge"
   },
   "sizeup.com": {
-   "at": "2026-12-31T15:00:56+00:00",
+   "at": "2027-01-01T15:32:30+00:00",
    "why": "a challenge"
   },
   "sleeknotecustomerscripts.sleeknote.com": {
@@ -877,23 +949,27 @@
    "why": "robots.txt answered 403"
   },
   "static.ads-twitter.com": {
-   "at": "2026-12-31T14:37:34+00:00",
+   "at": "2027-01-01T15:12:45+00:00",
    "why": "robots.txt answered 403"
   },
   "static.cdn-website.com": {
-   "at": "2026-12-29T15:01:08+00:00",
+   "at": "2027-01-01T15:11:02+00:00",
    "why": "robots.txt answered 403"
   },
   "static.claydar.com": {
-   "at": "2026-12-31T14:52:26+00:00",
+   "at": "2027-01-01T15:26:39+00:00",
    "why": "robots.txt answered 403"
   },
+  "static.getclicky.com": {
+   "at": "2027-01-01T15:13:10+00:00",
+   "why": "HTTP 403"
+  },
   "static.hsappstatic.net": {
-   "at": "2026-12-31T14:35:38+00:00",
+   "at": "2027-01-01T15:07:40+00:00",
    "why": "robots.txt answered 403"
   },
   "static.oktopost.com": {
-   "at": "2026-12-31T14:41:13+00:00",
+   "at": "2027-01-01T15:09:31+00:00",
    "why": "robots.txt answered 403"
   },
   "static.site24x7rum.com": {
@@ -901,15 +977,15 @@
    "why": "robots.txt answered 403"
   },
   "static.smartrecruiters.com": {
-   "at": "2026-12-31T14:49:41+00:00",
+   "at": "2027-01-01T15:22:15+00:00",
    "why": "robots.txt answered 403"
   },
   "static.userback.io": {
-   "at": "2026-12-31T14:38:02+00:00",
+   "at": "2027-01-01T15:19:17+00:00",
    "why": "robots.txt answered 403"
   },
   "static.wixstatic.com": {
-   "at": "2026-12-31T14:36:51+00:00",
+   "at": "2027-01-01T15:05:56+00:00",
    "why": "robots.txt answered 403"
   },
   "static.zdassets.com": {
@@ -917,67 +993,71 @@
    "why": "robots.txt answered 403"
   },
   "streamlinehealthcare.wd501.myworkdayjobs.com": {
-   "at": "2026-12-31T14:01:15+00:00",
-   "why": "a challenge"
+   "at": "2027-01-01T14:33:09+00:00",
+   "why": "robots.txt answered a challenge"
   },
   "submittable.com": {
-   "at": "2026-12-31T14:01:42+00:00",
+   "at": "2027-01-01T14:33:45+00:00",
    "why": "a challenge"
   },
   "swimtopia.com": {
-   "at": "2026-12-31T13:53:43+00:00",
+   "at": "2027-01-01T14:25:50+00:00",
    "why": "a challenge"
   },
   "syniverse.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T14:18:34+00:00",
+   "at": "2027-01-01T14:50:21+00:00",
    "why": "robots.txt answered a challenge"
   },
   "t.contentsquare.net": {
-   "at": "2026-12-31T14:55:25+00:00",
+   "at": "2027-01-01T15:32:54+00:00",
    "why": "robots.txt answered 403"
   },
   "tag.demandbase.com": {
-   "at": "2026-12-31T14:33:08+00:00",
+   "at": "2027-01-01T15:04:54+00:00",
    "why": "robots.txt answered 403"
   },
   "tft.com": {
-   "at": "2026-12-31T14:55:24+00:00",
+   "at": "2027-01-01T15:32:53+00:00",
    "why": "a challenge"
   },
   "thales.wd3.myworkdayjobs.com": {
-   "at": "2026-12-31T14:02:52+00:00",
-   "why": "robots.txt answered a challenge"
+   "at": "2027-01-01T14:34:45+00:00",
+   "why": "a challenge"
   },
   "thomsonreuters.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T13:50:37+00:00",
+   "at": "2027-01-01T14:22:48+00:00",
    "why": "robots.txt answered a challenge"
   },
   "to.getnitropack.com": {
-   "at": "2026-12-31T14:40:51+00:00",
+   "at": "2027-01-01T15:16:50+00:00",
    "why": "HTTP 403"
   },
   "tools.luckyorange.com": {
-   "at": "2026-12-30T14:12:55+00:00",
+   "at": "2027-01-01T15:12:38+00:00",
    "why": "robots.txt answered 403"
   },
   "tootris.com": {
-   "at": "2026-12-31T13:40:37+00:00",
+   "at": "2027-01-01T14:13:10+00:00",
    "why": "robots.txt answered a challenge"
   },
+  "track.getgobot.com": {
+   "at": "2027-01-01T15:12:29+00:00",
+   "why": "robots.txt answered 403"
+  },
   "tracker.metricool.com": {
-   "at": "2026-12-31T14:40:32+00:00",
+   "at": "2027-01-01T15:32:54+00:00",
    "why": "robots.txt answered 403"
   },
   "tricentis.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T14:17:17+00:00",
+   "at": "2027-01-01T14:49:07+00:00",
    "why": "robots.txt answered a challenge"
   },
   "trilliant.com": {
-   "at": "2026-12-31T13:54:31+00:00",
+   "at": "2027-01-01T14:26:39+00:00",
    "why": "robots.txt answered 403"
   },
   "trimble.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T13:50:52+00:00",
+   "at": "2027-01-01T14:23:03+00:00",
    "why": "robots.txt answered a challenge"
   },
   "uploads-ssl.webflow.com": {
@@ -989,31 +1069,31 @@
    "why": "robots.txt answered 403"
   },
   "valmont.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T13:54:07+00:00",
+   "at": "2027-01-01T14:26:13+00:00",
    "why": "robots.txt answered a challenge"
   },
   "vanderlande.wd3.myworkdayjobs.com": {
-   "at": "2026-12-31T14:05:22+00:00",
-   "why": "robots.txt answered a challenge"
+   "at": "2027-01-01T14:37:17+00:00",
+   "why": "a challenge"
   },
   "vantiq.com": {
-   "at": "2026-12-31T14:54:27+00:00",
+   "at": "2027-01-01T15:28:31+00:00",
    "why": "a challenge"
   },
   "veritone.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T13:42:46+00:00",
+   "at": "2027-01-01T14:15:10+00:00",
    "why": "robots.txt answered a challenge"
   },
   "visitor.technologyadvice.com": {
-   "at": "2026-12-31T14:52:04+00:00",
+   "at": "2027-01-01T15:26:15+00:00",
    "why": "robots.txt answered 403"
   },
   "visualcounter.com": {
-   "at": "2026-12-31T15:02:23+00:00",
+   "at": "2027-01-01T15:33:11+00:00",
    "why": "HTTP 403"
   },
   "volarisgroup.wd3.myworkdayjobs.com": {
-   "at": "2026-12-31T13:49:18+00:00",
+   "at": "2027-01-01T14:21:32+00:00",
    "why": "robots.txt answered a challenge"
   },
   "webeo-web-content.s3-eu-west-1.amazonaws.com": {
@@ -1021,11 +1101,11 @@
    "why": "robots.txt answered 403"
   },
   "welcometothejungle.com": {
-   "at": "2026-12-31T14:06:40+00:00",
+   "at": "2027-01-01T14:38:40+00:00",
    "why": "robots.txt answered 403"
   },
   "wellsky.wd1.myworkdayjobs.com": {
-   "at": "2026-12-31T14:00:30+00:00",
+   "at": "2027-01-01T14:32:38+00:00",
    "why": "robots.txt answered a challenge"
   },
   "widgets.revue.us": {
@@ -1033,19 +1113,23 @@
    "why": "robots.txt answered 403"
   },
   "workday.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T13:51:07+00:00",
-   "why": "robots.txt answered a challenge"
+   "at": "2027-01-01T14:23:19+00:00",
+   "why": "a challenge"
   },
   "workiva.wd503.myworkdayjobs.com": {
-   "at": "2026-12-30T13:55:31+00:00",
+   "at": "2027-01-01T14:54:27+00:00",
    "why": "robots.txt answered a challenge"
   },
   "wt.inflection.io": {
-   "at": "2026-12-31T14:52:04+00:00",
+   "at": "2027-01-01T15:26:15+00:00",
    "why": "robots.txt answered 403"
   },
   "www-goeis-net.filesusr.com": {
-   "at": "2026-12-31T14:48:47+00:00",
+   "at": "2027-01-01T15:21:21+00:00",
+   "why": "robots.txt answered 403"
+  },
+  "www-media.discoveryeducation.com": {
+   "at": "2027-01-01T15:15:17+00:00",
    "why": "robots.txt answered 403"
   },
   "www-onwardrides-com.filesusr.com": {
@@ -1057,16 +1141,20 @@
    "why": "robots.txt answered 403"
   },
   "www-zeptive-com.filesusr.com": {
-   "at": "2026-12-31T14:36:54+00:00",
+   "at": "2027-01-01T15:30:02+00:00",
    "why": "robots.txt answered 403"
   },
+  "xakiatech.com": {
+   "at": "2027-01-01T15:29:18+00:00",
+   "why": "HTTP 403"
+  },
   "xylem.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T13:35:18+00:00",
+   "at": "2027-01-01T14:07:44+00:00",
    "why": "robots.txt answered a challenge"
   },
   "zoll.wd5.myworkdayjobs.com": {
-   "at": "2026-12-31T13:34:36+00:00",
-   "why": "a challenge"
+   "at": "2027-01-01T14:06:42+00:00",
+   "why": "robots.txt answered a challenge"
   }
  }
 }

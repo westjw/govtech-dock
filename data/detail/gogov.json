@@ -2,27 +2,33 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "45 December Citizen Notification Ideas for 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gogovapps.com/blog/december-citizen-notifications-2026"
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Thanksgiving 2026: 10 notifications your residents will be thankful for",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gogovapps.com/blog/thanksgiving-citizen-notifications-2026"
   },
   {
    "date": "2026-10-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Citizen notifications showcase: Halloween 2026 events and safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gogovapps.com/blog/citizen-notifications-halloween-2026"
@@ -32,6 +38,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "Connect with Residents in More Languages",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gogovapps.com/blog/gogov-now-offers-mobile-app-translation"
@@ -41,6 +48,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "GOGov New Integration with OKTA SSO",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Integration with",
    "url": "https://www.gogovapps.com/blog/gogov-new-integration-with-okta-sso"
@@ -91,27 +99,33 @@
   },
   {
    "date": "2026-07-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "GOGov Customer Spotlight: Wildwood, Florida",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gogovapps.com/blog/gogov-customer-spotlight-wildwood-florida"
   },
   {
    "date": "2026-07-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Engaging Your Community This May 2026: Citizen Notification Ideas for Local Governments",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gogovapps.com/blog/engaging-your-community-this-may-2026-citizen-notification-ideas-for-local-governments"
   },
   {
    "date": "2026-07-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "IPAWS Relay is here: official FEMA alerts on the channels your community uses",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gogovapps.com/blog/ipaws-relay-is-here-official-fema-alerts-on-the-channels-your-community-uses"

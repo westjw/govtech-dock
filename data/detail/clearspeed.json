@@ -14,12 +14,14 @@
    "date_source": "card-date",
    "first_seen": "2026-12-01",
    "headline": "Ageas UK Introduces Clearspeed Technology Across Motor and Household Claims",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
    "url": "https://www.clearspeed.com/news/ageasUK"
   },
   {
    "date": "2026-11-26",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-11-30",
    "headline": "Clearspeed Executives Reveal 2027 Fintech Predictions",
@@ -41,6 +43,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "CEO Alex Martin featured on NYSE Live on Veteran's Day",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearspeed.com/news/nyselive"
@@ -68,6 +71,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-22",
    "headline": "Clearspeed Named to CB Insights Insurtech 50",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearspeed.com/news/cbinsights"
@@ -77,12 +81,14 @@
    "date_source": "card-date",
    "first_seen": "2026-10-27",
    "headline": "CB Insights Insurtech 50",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearspeed.com/news/cbinsightsarticle"
   },
   {
    "date": "2026-09-18",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-10-22",
    "headline": "Insurance Fraud Costs $45 Billion per Year, and Honest Policyholders Often Pick Up the Tab",

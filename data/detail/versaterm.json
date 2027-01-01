@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-10-20",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-20",
    "headline": "Versaterm Advances Intelligence, Automation and Connected Public Safety at IACP 2026",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-10-07",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-07",
    "headline": "Versaterm Advances Drone Response with Native FAA LAANC Airspace Authorization Integration",

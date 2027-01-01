@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "An Introduction to VR in Training: A Game-Changer for Corporate and Law Enforcement Sectors",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.v-armed.com/2024/06/vr-training-revolution/"
@@ -24,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Agency Completes Upgrade to Fully Wireless V-Armed System",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.v-armed.com/2024/03/agency-completes-upgrade-to-fully-wireless/"

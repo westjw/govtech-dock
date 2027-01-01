@@ -1,11 +1,22 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "See the CXP in action.",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pathify.com/resources/video-library/"
+  },
+  {
    "date": "2026-11-18",
    "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-21",
    "headline": "Enterprise AI\u2019s Next Test: Moving From Answers to Action",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pathify.com/blog/enterprise-ais-next-test-moving-from-answers-to-action/"
@@ -15,6 +26,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "Higher Ed Owns Plenty of Technology. The Question Is Whether It\u2019s Delivering Value.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pathify.com/blog/higher-ed-owns-plenty-of-technology-the-question-is-whether-its-delivering-value/"
@@ -24,6 +36,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "When Your Cabinet Asks About AI, What Do You Hand Them?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pathify.com/blog/when-your-cabinet-asks-about-ai-what-do-you-hand-them/"
@@ -33,6 +46,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "Budgeting Through Uncertainty Without Losing Sight of the Mission",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pathify.com/blog/budgeting-through-uncertainty-without-losing-sight-of-the-mission/"
@@ -51,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "What\u2019s the Quiet Driver of ROI? The Campus Experience",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pathify.com/blog/whats-the-quiet-driver-of-roi-the-campus-experience/"
@@ -69,6 +84,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "The Governance Blueprint: 4 Ways to Scale Your CXP Without the Chaos",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pathify.com/blog/the-governance-blueprint-4-ways-to-scale-your-cxp-without-the-chaos/"
@@ -97,18 +113,10 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "In the Business of Transformation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pathify.com/blog/in-the-business-of-transformation/"
-  },
-  {
-   "date": "2026-04-03",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Rebuilding the Digital Core",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pathify.com/blog/rebuilding-the-digital-core/"
   }
  ],
  "profile": {

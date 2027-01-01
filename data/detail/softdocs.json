@@ -59,6 +59,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "California AB 2534 Compliance: What K-12 HR Teams Need to Know",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://softdocs.com/blog/california-ab-2534-compliance-for-k-12-hr-teams"
@@ -68,6 +69,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Softdocs Fall 2024 Platform Release: New Feature Round-Up",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://softdocs.com/blog/softdocs-fall-2024-platform-release-new-feature-round-up"
@@ -86,6 +88,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "How eForms and eSignatures Reduce Law Enforcement Inefficiencies and Streamline Operations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://softdocs.com/blog/how-eforms-and-esignatures-reduce-law-enforcement-inefficiencies-and-streamline-operations"

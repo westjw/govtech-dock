@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Can AI Extract Data From Contracts? How to Turn Signed Agreements Into Searchable Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.docusign.com/blog/ai-contract-data-extraction"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Can AI Identify Contract Risk Across Your Whole Portfolio? What Legal Teams Need to Know",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.docusign.com/blog/AI-identify-contract-risk-legal-portfolio-exposure"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "How to Use AI to Manage Supplier Contracts in Procurement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.docusign.com/blog/AI-supplier-contract-management-procurement"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Moving eSignature to Azure Meant Sharding its Database First",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.docusign.com/blog/how-we-migrated-esign-to-microsoft-azure-part-1"

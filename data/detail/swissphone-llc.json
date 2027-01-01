@@ -1,0 +1,84 @@
+{
+ "news": [
+  {
+   "date": "2024-06-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "s.QUAD C55 \u2013 The new standard for safeguarding lone working",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swissphone.com/updates/news/hoechste-sicherheit-fuer-alleinarbeit-s-quad-c55/"
+  },
+  {
+   "date": "2021-11-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "IoT for Critical Infrastructures",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swissphone.com/updates/news/iot-for-critical-infrastructures/"
+  },
+  {
+   "date": "2020-11-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "The s.QUAD pager with the s.ONE app: The Future of Alerting",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swissphone.com/updates/news/future-alerting/"
+  },
+  {
+   "date": "2020-05-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "5 Times Faster Dispatching Thanks to 2-Way Terminals and s.ONE",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swissphone.com/updates/news/5-times-faster-dispatching-thanks-to-2-way-terminals-and-sone/"
+  },
+  {
+   "date": "2018-11-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "Swissphone launches RES.Q Terminal for Alerting via Latest LTE IoT Mobile Technology",
+   "headline_source": "article",
+   "kind": "product",
+   "kind_rule": "launches",
+   "url": "https://www.swissphone.com/updates/news/pmrexpo-premiere-swissphone-launches-resq-terminal-for-alerting-via-latest-lte-iot-mobile-technology/"
+  },
+  {
+   "date": "2018-07-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "How Pagers Launch Lifeboats Along Sweden\u2019s Coasts",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swissphone.com/updates/news/pagers-launch-lifeboats/"
+  },
+  {
+   "date": "2018-03-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "Fast, Safe and Future-Proof \u2013 New Onsite Alerting Solutions",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swissphone.com/updates/news/fast-safe-and-future-proof-new-onsite-alerting-solutions/"
+  },
+  {
+   "date": "2018-01-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "Meltdown and Spectre look like a worst-case scenario in the security area",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.swissphone.com/updates/news/security-gaps-meltdown-spectre/"
+  }
+ ]
+}

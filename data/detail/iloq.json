@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Beyond the lock: The business value of NFC-powered access",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iloq.com/en/insights/beyond-the-lock-the-business-value-of-nfc-powered-access/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "NFC: The \u2018invisible\u2019 technology making a visible difference to access",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iloq.com/en/insights/nfc-the-invisible-technology-making-a-visible-difference-to-access/"
@@ -22,7 +24,8 @@
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
-   "headline": "Digital keys and key fobs can now fetch updated accesses via iLOQ Online readers in the iLOQ 5 Series+ platform",
+   "headline": "Digital keys and key fobs can now fetch updated accesses via i LOQ Online readers in the i LOQ 5 Series+ platform",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "updated",
    "url": "https://www.iloq.com/en/news/digital-keys-and-key-fobs-can-now-fetch-updated-accesses-via-iloq-online-readers-in-the-iloq-5-series-platform/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Why smart access is becoming essential for utilities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iloq.com/en/insights/why-smart-access-is-becoming-essential-for-utilities/"
@@ -49,7 +53,8 @@
    "date": "2026-11-11",
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
-   "headline": "iLOQ and Lobeco announce strategic distribution partnership for the Netherlands, Belgium and Luxembourg",
+   "headline": "i LOQ and Lobeco announce strategic distribution partnership for the Netherlands, Belgium and Luxembourg",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iloq.com/en/news/iloq-and-lobeco-announce-strategic-distribution-partnership-for-the-netherlands-belgium-and-luxembourg/"
@@ -59,6 +64,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Cloud\u2011managed access as the security backbone of modern infrastructure",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iloq.com/en/insights/cloud-managed-access-as-the-security-backbone-of-modern-infrastructure/"
@@ -67,7 +73,8 @@
    "date": "2026-10-27",
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
-   "headline": "iLOQ App makes key-fob management and shared access even easier",
+   "headline": "i LOQ App makes key-fob management and shared access even easier",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iloq.com/en/news/iloq-app-makes-key-fob-management-and-shared-access-even-easier/"
@@ -77,6 +84,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "The hidden cost of batteries: Why zero-maintenance access is a smarter long-term investment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iloq.com/en/insights/the-hidden-cost-of-batteries-why-zero-maintenance-access-is-a-smarter-long-term-investment/"
@@ -105,7 +113,8 @@
    "date": "2026-09-29",
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
-   "headline": "iLOQ introduces temporary access codes in iLOQ Web",
+   "headline": "i LOQ introduces temporary access codes in i LOQ Web",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "introduces",
    "url": "https://www.iloq.com/en/news/iloq-introduces-temporary-access-codes-in-iloq-web/"

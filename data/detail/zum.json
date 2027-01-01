@@ -1,6 +1,36 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Ready to learn: The 4 metrics every transportation director should track",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridezum.com/blog/4-metrics-every-transportation-director-should-track"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Introducing Zoe for Families: 24/7 Support and Peace of Mind for Every School Commute",
+   "headline_source": "article",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.ridezum.com/blog/introducing-zoe-for-families"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "This Zum driver enjoys connecting with the kids on her bus\u2014and giving them a reason to smile",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridezum.com/blog/this-zum-driver-enjoys-connecting-with-the-kids-on-her-bus--and-giving-them-a-reason-to-smile"
+  },
+  {
    "date": "2026-08-26",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -15,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Rockford Public Schools Transportation Update",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.ridezum.com/blog/rockford-public-schools-transportation-update/"
@@ -60,15 +91,17 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Zum Raises $100 Million From TPG to Accelerate Zum\u2019s Connected Mobility Experience (CMX) and for Continued Growth and Expansion",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Raises $100 Million",
-   "url": "https://www.ridezum.com/blog/zum-raises-100-million-from-tpg-to-accelerate-zums-connected-mobility-experience-cmx-and-for-continued-growth-and-expansion/"
+   "url": "https://www.ridezum.com/blog/zum-raises-100-million-from-tpg-to-accelerate-zums-connected-mobility-experience-cmx-and-for-continued-growth-and-expansion"
   },
   {
    "date": "2026-03-27",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "LEAD Public Schools Selects Zum to Deliver Reliable, Modern Student Mobility",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.ridezum.com/blog/lead-public-schools-selects-zum-to-deliver-reliable-modern-student-mobility/"
@@ -81,33 +114,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ridezum.com/blog/driving-america-forward-with-nitin-satish/"
-  },
-  {
-   "date": "2025-06-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Fast Company Honors Zum in 2025 World Changing Ideas Awards",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ridezum.com/blog/fast-company-honors-zum-in-2025-world-changing-ideas-awards/"
-  },
-  {
-   "date": "2025-06-02",
-   "date_source": "index-text",
-   "first_seen": "2026-09-09",
-   "headline": "New Release: Map Management Enhances Route Safety and Accuracy",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ridezum.com/blog/zum-introduces-map-management-features-to-enhance-route-safety-and-accuracy/"
-  },
-  {
-   "date": "2025-06-02",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "New Release: Stops Management Allows Transportation Coordinators to Save Time While Improving Service",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ridezum.com/blog/zum-introduces-tool-for-improved-bus-stop-management/"
   }
  ],
  "profile": {

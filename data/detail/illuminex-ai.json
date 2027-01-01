@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-10",
    "headline": "44 Weeds: The Hidden Value of Non-Hazard Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.illuminex.ai/post/44-weeds-the-hidden-value-of-non-hazard-data"
@@ -38,6 +39,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "When Opportunity Clashes with Philosophy: Choosing Human-Centric AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.illuminex.ai/post/when-opportunity-clashes-with-philosophy-choosing-human-centric-ai"

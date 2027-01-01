@@ -5,6 +5,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "GovPath 2026 Year in Review",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpath.tech/news/yearinreview-2026"
@@ -14,6 +15,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "On-Demand Webinar: Inside Denver's Permitting Modernization: What They've Learned, What's Next, and Where AI Fits",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpath.tech/news/denver-webinar"
@@ -23,6 +25,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "On-Demand Webinar: Upgrade Your Citizen Experience on Accela with GWiz & DigEplan",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpath.tech/news/digeplan-webinar"
@@ -32,6 +35,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "2026 Lead The Way Award Winners - Colorado and Florida",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpath.tech/news/lead-the-way-2026b"
@@ -41,6 +45,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "On-Demand Roundtable: Top Permitting & Licensing Challenges IT & Business Leaders Are Solving",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpath.tech/news/roundtable-webinar"
@@ -50,6 +55,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "Modernizing Permit Intake for the Accela Citizen Portal with GovPath\u2019s GWiz and Avolve\u2019s DigEplan",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpath.tech/news/modernizing"
@@ -59,6 +65,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "On-Demand Webinar: How Jess Brought San Mateo County IT, Staff, and Vendors Together With One Flexible Support Model",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpath.tech/news/sidekick-webinar"
@@ -68,6 +75,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "2026 Lead The Way Award Winners - California",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpath.tech/news/lead-the-way-2026a"
@@ -77,6 +85,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "GovPath\u2019s TrueBill Solutions Acquired by Govineer Solutions",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Acquired by",
    "url": "https://www.govpath.tech/news/truebill-acquired"
@@ -86,6 +95,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "On-Demand Webinar: The Avondale Effect: How Business Process Review Drives Real Change",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpath.tech/news/bpr-webinar"
@@ -95,6 +105,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "GovPath Announces Appointment of David Hernandez as CFO",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as CFO",
    "url": "https://www.govpath.tech/news/new-cfo"

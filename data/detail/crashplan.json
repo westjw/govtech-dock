@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "5 Questions to Ask Before Choosing a Microsoft 365 Backup Solution",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crashplan.com/blog/5-microsoft-365-backup-questions-to-ask-vendors/"
@@ -16,15 +17,26 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "When Cloud Apps Go Down, How Do Employees Access Email and Files?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crashplan.com/blog/access-data-during-microsoft-365-outage/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "CrashPlan's Patented Backup to OneDrive, with Zero Storage Cost",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crashplan.com/category/resources/product-information-resources/"
   },
   {
    "date": "2026-11-16",
    "date_source": "index-text",
    "first_seen": "2026-11-16",
    "headline": "CrashPlan\u2019s Path to FedRAMP 20x Certification",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crashplan.com/resources/fedramp/"
@@ -35,6 +47,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Microsoft 365 Backup Costs: How Enterprises Can Control Storage Growth and 5-Year TCO",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crashplan.com/blog/microsoft-365-backup-costs/"
@@ -44,6 +57,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-05",
    "headline": "The Guide to Microsoft 365 Backup",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crashplan.com/resources/the-enterprise-guide-to-microsoft-365-backup-solutions/"
@@ -54,6 +68,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Google Vault vs. Google Workspace Backup: Why Enterprises Need Both",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crashplan.com/blog/google-vault-vs-google-workspace-backup/"
@@ -64,6 +79,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Microsoft 365 Data Protection has an Endpoint Problem",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crashplan.com/blog/microsoft-365-data-protection-endpoints/"
@@ -74,6 +90,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Data Recovery Statistics 2026: Recovery Windows and Retention Requirements",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crashplan.com/blog/data-recovery-statistics-2026/"
@@ -83,6 +100,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "CrashPlan for Entra ID",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crashplan.com/resources/crashplan-for-entra-id-datasheet/"
@@ -93,6 +111,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "CrashPlan Expands SMB Data Protection Portfolio with Server and Google Workspace Backup",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crashplan.com/news/news-smb-server-google-workspace-backup/"
@@ -103,19 +122,10 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "10 Best Enterprise Backup Solutions for User Data in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crashplan.com/blog/best-enterprise-backup-solutions/"
-  },
-  {
-   "date": "2026-09-22",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Google Workspace Backup for Small Business: What CrashPlan Offers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crashplan.com/blog/google-workspace-backup-small-business/"
   }
  ],
  "profile": {

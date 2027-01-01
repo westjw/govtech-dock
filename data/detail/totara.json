@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "How clear is your workforce capability picture?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://totara.com/resources/public-sector-skills-gaps-ebook/"
@@ -17,6 +18,16 @@
    "kind": "leadership",
    "kind_rule": "as CEO",
    "url": "https://totara.com/articles/totara-appoints-warwick-fletcher-as-ceo-to-lead-next-phase-of-global-growth/"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "Totara Skills - Build a skills-driven workforce",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://totara.com/resources/totara-skills-brochure/"
   },
   {
    "date": "2026-09-10",
@@ -49,7 +60,8 @@
    "date": "2026-06-10",
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
-   "headline": "Product Info BuildAI brochure Learn more",
+   "headline": "BuildAI brochure - AI course creation in your LMS",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://totara.com/resources/buildai-brochure/"
@@ -59,6 +71,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
    "headline": "The L&D guide to AI: conversations from the field",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://totara.com/resources/the-ld-guide-to-ai-conversations-from-the-field/"
@@ -77,6 +90,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
    "headline": "Customer success stories: Middle East and beyond",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://totara.com/resources/customer-success-stories-middle-east-and-beyond/"
@@ -94,19 +108,11 @@
    "date": "2026-01-27",
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
-   "headline": "What\u2019s new in Totara 20",
+   "headline": "What's new in Totara V20 (PDF)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://totara.com/resources/whats-new-in-totara-v20/"
-  },
-  {
-   "date": "2026-01-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-14",
-   "headline": "The LMS decision: when to stay, when to switch",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://totara.com/resources/the-lms-decision-when-to-stay-when-to-switch/"
   }
  ],
  "profile": {

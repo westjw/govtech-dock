@@ -10055,5 +10055,24 @@
   "via": "apple-touch-icon",
   "url": "https://www.tomtom.com/apple-icon.png",
   "sha256": "d58b1bfb9e94a824a985d046a412f007ec65d11bfeb66ec427441e2113a61c79"
+ },
+ "asana": {
+  "ok": true,
+  "note": "https://assets.asana.biz/m/5f083bc48e06e1e2/original/asana-logo-1200x1200.png",
+  "site": "https://asana.com/",
+  "on": "2027-01-01",
+  "via": "markup-logo",
+  "url": "https://assets.asana.biz/m/5f083bc48e06e1e2/original/asana-logo-1200x1200.png",
+  "sha256": "9bde2eee355bd4096505577d6e68fcf933036522589b6eb52fa64edbf14c118b",
+  "review": true
+ },
+ "ramp": {
+  "ok": true,
+  "note": "https://ramp.com/apple-touch-icon.png",
+  "site": "https://ramp.com/",
+  "on": "2027-01-01",
+  "via": "apple-touch-icon",
+  "url": "https://ramp.com/apple-touch-icon.png",
+  "sha256": "61f4fbf3c7965cdae9a271f05308db61b507eb0cd9316e39f95356c0fc2309a5"
  }
 }

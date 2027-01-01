@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "From Research to Roll Call: What 49 Studies Say About Bringing Students Back to School",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.parentsquare.com/blog/research-backed-strategies-chronic-absenteeism/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "How school districts can keep up with AI-generated public records requests",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.parentsquare.com/blog/ai-generated-public-records-requests/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Sell Exactly as Many Tickets, Spots, and Shirts as You Have With ParentSquare Pay",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.parentsquare.com/blog/parentsquare-pay-available-quantities/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Introducing Content Moderation: Building Trust Through Safer School Communication",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.parentsquare.com/blog/content-moderation-for-schools/"
@@ -77,6 +81,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "What 1,000+ parents say about school communication",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.parentsquare.com/blog/what-parents-say-about-school-communication/"
@@ -85,7 +90,8 @@
    "date": "2026-10-19",
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
-   "headline": "New research: what 1,000+ parents want from school communication. New research: what parents want from schools. Get the report",
+   "headline": "The 2026 K-12 Parent Communication and Engagement Survey",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.parentsquare.com/resources/2026-parent-communication-survey/"

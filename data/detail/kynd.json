@@ -5,6 +5,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-17",
    "headline": "KYND launches privacy risk report as insurers face rising claims",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launches",
    "url": "https://www.kynd.io/news/kynd_privacy_summary_report/"
@@ -14,6 +15,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-27",
    "headline": "Contour Underwriting selects KYND for new cyber insurance offering",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "selects",
    "url": "https://www.kynd.io/news/contour-underwriting-selects-kynd-for-new-cyber-insurance-offering/"
@@ -63,6 +65,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-21",
    "headline": "The AI you can't see: Key takeaways from our Cyber Drop webinar",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kynd.io/news/cyber_drop_live_1_key_takeaways-2/"

@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "And the Award Goes To\u2026 Celebrating the 2026 Gratavid Award Ceremony Winners!",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gravyty.com/blog/gratavid-awards-2026-winners/"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Who Supports the People Who Support Your Students?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gravyty.com/blog/hr-virtual-assistant-higher-ed/"
@@ -34,6 +36,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Small Teams, Big Gratitude: Fundraising and Stewardship Takeaways From Engagement Labs 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gravyty.com/blog/donor-stewardship-ideas-small-teams/"
@@ -43,6 +46,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Connection Comes First: Alumni and Community Engagement Takeaways From Engagement Labs 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gravyty.com/blog/alumni-engagement-lessons/"
@@ -52,6 +56,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Always On, Always Human: Student Support Takeaways From Engagement Labs 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gravyty.com/blog/student-support-chatbots-higher-ed/"
@@ -61,6 +66,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "The Gala Is Over. Now the Real Fundraising Starts.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gravyty.com/blog/the-gala-is-over-now-the-real-fundraising-starts/"
@@ -79,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "AI That Makes Higher Ed More Human",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://gravyty.com/blog/ai-higher-education-more-human/"

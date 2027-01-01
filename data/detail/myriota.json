@@ -5,6 +5,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-21",
    "headline": "HyperPulse SDK release unlocks hybrid cellular and 5G NTN connectivity",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://myriota.com/news/hyperpulse-sdk-hybrid-connectivity-release/"
@@ -14,6 +15,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "LiXiA pilots scalable satellite-connected rainfall monitoring across the remote Pilbara",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://myriota.com/news/lixia-satellite-rainfall-monitoring-pilbara/"
@@ -23,6 +25,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-23",
    "headline": "Myriota secures first AU$60 million of Series C investment in just 100 days",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "secures first AU$60 million of Series C",
    "url": "https://myriota.com/news/myriota-series-c-announcement/"
@@ -32,6 +35,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-23",
    "headline": "Cartrack expands into satellite asset tracking with Myriota\u2019s AssetHawk",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://myriota.com/news/cartrack-myriota-assethawk-satellite-asset-tracking/"
@@ -41,6 +45,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-23",
    "headline": "Product update: AssetHawk now supports up to five BLE sensor connections.",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "update",
    "url": "https://myriota.com/news/assethawk-5-ble-sensor-update/"
@@ -50,6 +55,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-23",
    "headline": "How EDGE remotely monitors oil spill containment ponds with Myriota FlexSense and radar sensors",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://myriota.com/news/oil-spill-containment-pond-monitoring-flexsense/"
@@ -59,6 +65,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-23",
    "headline": "Myriota\u2019s AssetHawk\u2122 Wins Prestigious Good Design Award",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://myriota.com/news/assethawk-wins-good-design-award/"
@@ -68,6 +75,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-23",
    "headline": "The total cost of ownership in asset tracking: Why hardware durability matters.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://myriota.com/news/asset-tracking-why-hardware-durability-matters/"
@@ -77,6 +85,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-23",
    "headline": "Myriota Appoints Richard Leon as Chief Financial Officer",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as Chief",
    "url": "https://myriota.com/news/myriota-richard-leon-chief-financial-officer/"

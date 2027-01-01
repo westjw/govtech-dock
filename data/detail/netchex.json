@@ -1,6 +1,86 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Logistics Paycheck Calculator: How to Calculate Day Rates, Per-Mile Pay and Overtime",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/logistics-paycheck-calculator/"
+  },
+  {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Construction Paycheck Calculator: How to Calculate Job Rates, Prevailing Wage and Overtime",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/construction-paycheck-calculator/"
+  },
+  {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Manufacturing Paycheck Calculator: How to Calculate Shift Differentials, Piece Rates and Overtime",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/manufacturing-paycheck-calculator/"
+  },
+  {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Gym Paycheck Calculator: How to Calculate Per-Class Pay, Commission and Hourly Wages",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/gym-paycheck-calculator/"
+  },
+  {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Healthcare Paycheck Calculator: How to Calculate Shift Differentials and Overtime",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/healthcare-paycheck-calculator/"
+  },
+  {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Hotel Paycheck Calculator: How to Calculate Shift Pay, Tips and Overtime",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/hotel-paycheck-calculator/"
+  },
+  {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Restaurant Paycheck Calculator: How to Calculate Tipped Wages, Tip Credit and Overtime",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/restaurant-paycheck-calculator/"
+  },
+  {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Car Dealership Paycheck Calculator: How to Calculate Commission, Draw and Flat-Rate Pay",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/car-dealership-paycheck-calculator/"
+  },
+  {
    "date": "2026-12-30",
    "date_source": "near-h1",
    "first_seen": "2026-12-31",
@@ -39,86 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/home-care-payroll-visit-evv-hours/"
-  },
-  {
-   "date": "2026-12-28",
-   "date_source": "near-h1",
-   "first_seen": "2026-12-28",
-   "headline": "Microsoft Dynamics SL Support Ends in 2028: Where Should Payroll Go?",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/dynamics-sl-end-of-support-payroll/"
-  },
-  {
-   "date": "2026-12-28",
-   "date_source": "near-h1",
-   "first_seen": "2026-12-28",
-   "headline": "Clean Up POS Punches Before Payroll: Missed Clock-Outs and Long Shifts",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/clean-pos-punches-before-payroll/"
-  },
-  {
-   "date": "2026-12-28",
-   "date_source": "near-h1",
-   "first_seen": "2026-12-29",
-   "headline": "Handling Cash Tips in Payroll: Reporting, Taxes and Daily Payouts",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/cash-tips-in-payroll/"
-  },
-  {
-   "date": "2026-12-26",
-   "date_source": "near-h1",
-   "first_seen": "2026-12-28",
-   "headline": "Dealership Payroll DMS Switch: Keep Technician Pay and Commissions Out of Spreadsheets",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/dealership-payroll-dms-switch/"
-  },
-  {
-   "date": "2026-12-23",
-   "date_source": "index-text",
-   "first_seen": "2026-12-23",
-   "headline": "Dynamics GP End of Life: What It Means for Your Payroll",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/dynamics-gp-end-of-life-payroll/"
-  },
-  {
-   "date": "2026-12-23",
-   "date_source": "index-text",
-   "first_seen": "2026-12-23",
-   "headline": "Great Plains Payroll Alternatives: Where To Go After GP",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/great-plains-payroll-alternatives/"
-  },
-  {
-   "date": "2026-12-23",
-   "date_source": "index-text",
-   "first_seen": "2026-12-23",
-   "headline": "Dynamics GP Payroll Migration Checklist: 6 Steps",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/dynamics-gp-payroll-migration-checklist/"
-  },
-  {
-   "date": "2026-12-23",
-   "date_source": "index-text",
-   "first_seen": "2026-12-23",
-   "headline": "Payroll Processing Time: Why It Still Takes Hours Every Week",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/payroll-processing-time-why-it-takes-hours/"
   }
  ],
  "profile": {

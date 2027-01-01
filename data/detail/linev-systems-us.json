@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "LINEV Systems US Closes 2026 with Gratitude and Looks Ahead to the New Year",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://linevsystems.us/news/linev-systems-us-closes-2026-with-gratitude-and-looks-ahead-to-the-new-year/"
+  },
+  {
    "date": "2026-12-25",
    "date_printed": true,
    "date_source": "json-ld",
@@ -120,17 +131,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://linevsystems.us/news/advanced-x-ray-screening-for-contraband-control-in-correctional-facilities/"
-  },
-  {
-   "date": "2026-07-15",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Explore LINEV Systems US Correctional X-Ray Solutions at ACA 2026",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://linevsystems.us/news/explore-linev-systems-us-correctional-x-ray-solutions-at-aca-2026/"
   }
  ],
  "profile": {

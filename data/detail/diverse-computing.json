@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-16",
    "headline": "Don\u2019t Let Cyber Threats Haunt Your Agency!",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diversecomputing.com/post/dont-let-cyber-threats-haunt-your-agency"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-07",
    "headline": "Behind The Headset: The 2026 Calling All Heroes Digital Collection",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diversecomputing.com/post/stories-behind-the-headset-the-2026-calling-all-heroes-digital-collection"
@@ -77,6 +79,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Senior Dispatcher, Timothy Floyd shares his story",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diversecomputing.com/post/senior-dispatcher-timothy-floyd-shares-his-story"
@@ -104,6 +107,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "\"Why I Chose to Become a 911 Dispatcher\" by 911 Dispatcher Dillon Brock, Anderson Co SO, SC",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diversecomputing.com/post/why-i-chose-to-become-a-911-dispatcher-by-911-dispatcher-dillon-brock-anderson-co-so-sc"
@@ -113,6 +117,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "DCI's Response to COVID-19 Regarding Our Employees, Customers, & Community",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diversecomputing.com/post/dci-s-response-to-covid-19-regarding-our-employees-customers-community"

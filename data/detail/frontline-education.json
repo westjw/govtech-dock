@@ -2,54 +2,66 @@
  "news": [
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "When an Internal Hire Creates Another Vacancy: How K-12 HR Teams Can Prepare Sooner",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frontlineeducation.com/blog/teacher-hiring-process-internal-hire-vacancies/"
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Payroll Runs on a Schedule. Funding Changes Don\u2019t.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frontlineeducation.com/blog/payroll-runs-on-a-schedule-funding-changes-dont/"
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-16",
    "headline": "Frontline Education Brings Its K-12 System of Intelligent Action to Life with Four New AI Tools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frontlineeducation.com/news/frontline-education-brings-its-k-12-system-of-intelligent-action-to-life-with-four-new-ai-tools/"
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-16",
    "headline": "School SLPs Spend Over 5 Hours a Week on Paperwork. Here\u2019s Where AI Can Help.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frontlineeducation.com/blog/school-slps-spend-over-5-hours-a-week-on-paperwork-heres-where-ai-can-help/"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-14",
    "headline": "The Real Cost of Slow IEP Translation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frontlineeducation.com/blog/iep-translation-delays-cost-compliance/"
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-04",
    "headline": "How Rockwall ISD Raised Its Substitute Fill Rate Without Adding Budget",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frontlineeducation.com/blog/how-rockwall-isd-raised-its-substitute-fill-rate-without-adding-budget/"
@@ -65,27 +77,33 @@
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-12",
    "headline": "Early Warning Indicators Can Flag At-Risk Students Quickly. Why Does Support Take Weeks?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frontlineeducation.com/blog/early-warning-indicators-at-risk-students/"
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "5 Substitute Staffing Tips from Gwinnett County Public Schools for Stronger Fill Rates",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frontlineeducation.com/blog/5-substitute-staffing-tips-for-stronger-fill-rates/"
   },
   {
    "date": "2026-10-26",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-26",
    "headline": "Frontline Education Notice of Data Breach",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frontlineeducation.com/news/frontline-education-notice-of-data-breach/"

@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-21",
    "headline": "Iteris Vantage Apex\u00ae Approved In Idaho",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iteris.com/news/iteris-vantage-apex-approved-in-idaho"
@@ -44,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Iteris Launches VantageNode to Expand High\u2011Quality AI Detection to Small and Underserved Intersections",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.iteris.com/news/iteris-launches-vantagenode-to-expand-highquality-ai-detection-to-small-and-underserved-intersections"
@@ -53,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Iteris Awarded $31 Million Contract Extending Critical Support for Tampa-Area Regional Transportation Management Center",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Awarded $31 Million Contract",
    "url": "https://www.iteris.com/news/iteris-awarded-31-million-contract-extending-critical-support-for-tampa-area-regional-transportation-management-center"
@@ -62,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Iteris Significantly Expands Alabama DOT\u2019s Traffic Signal Performance Capabilities with Statewide ClearGuide Signal Trends Expansion",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iteris.com/news/iteris-significantly-expands-alabama-dots-traffic-signal-performance-capabilities-with-statewide-clearguide-signal-trends-expansion"
@@ -71,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Iteris to Deploy LA Metro\u2019s Countywide Cloud-Based Transit Signal Priority Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iteris.com/news/iteris-to-deploy-la-metros-countywide-cloud-based-transit-signal-priority-program"
@@ -80,6 +85,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Iteris Launches Advanced Priority and Preemption Within Connected Vehicle Ecosystem",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.iteris.com/news/iteris-launches-advanced-priority-and-preemption-within-connected-vehicle-ecosystem"
@@ -89,6 +95,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Iteris Launches VantageLink to Bring Real-Time Intelligence to Traffic Cabinets",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.iteris.com/news/iteris-launches-vantagelink-to-bring-real-time-intelligence-to-traffic-cabinets"
@@ -98,6 +105,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Iteris Acquires ThruGreen Technology to Expand Capabilities of the Iteris ClearMobility Platform",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Acquires",
    "url": "https://www.iteris.com/news/iteris-acquires-thrugreen-technology-to-expand-capabilities-of-the-iteris-clearmobility-platform"

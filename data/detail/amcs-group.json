@@ -39,9 +39,11 @@
   },
   {
    "date": "2026-04-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "AMCS Platform 2026.1 launches with new agentic AI framework and operational enhancements",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launches",
    "url": "https://www.amcsgroup.com/resources/press-releases/amcs-platform-20261-launches-with-new-agentic-ai-framework-and-operational-enhancements/"

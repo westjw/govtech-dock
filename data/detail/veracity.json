@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Can your district answer these parent questions about AI?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veracityvs.com/blog/answering_parent_questions_about_ai/"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "The State of EdTech: School Districts Are Entering an Era of Accountability",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veracityvs.com/blog/the-state-of-edtech-school-districts-are-entering-an-era-of-accountability/"
@@ -48,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "New School Year, Same Spreadsheets? It May Be Time for a Better System.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veracityvs.com/blog/new-school-year-same-spreadsheets-it-may-be-time-for-a-better-system/"
@@ -58,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Back to School with AI: What K\u201312 Tech Leaders Should Do Now",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veracityvs.com/blog/back-to-school-with-ai-what-k-12-tech-leaders-should-do-now/"
@@ -68,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What Teachers Need to Know Before Using a New AI Tool",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veracityvs.com/blog/what-teachers-need-to-know-before-using-a-new-ai-tool/"
@@ -78,6 +83,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Reduce Back-to-School Technology Requests and Support Tickets",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veracityvs.com/blog/how-to-reduce-back-to-school-technology-requests-and-support-tickets/"
@@ -88,6 +94,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Is Your EdTech Ecosystem Ready for the New School Year?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veracityvs.com/blog/is-your-edtech-ecosystem-ready-for-the-new-school-year/"
@@ -98,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Summer EdTech Cleanup Checklist for K\u201312 Districts",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veracityvs.com/blog/the-summer-edtech-cleanup-checklist-for-k-12-districts/"
@@ -107,6 +115,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Four Stages of the EdTech Governance Lifecyle",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veracityvs.com/blog/the-four-stages-of-the-edtech-governance-lifecyle/"

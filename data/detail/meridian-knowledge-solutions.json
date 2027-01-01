@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Why FedRAMP 20x Class C Matters for Federal LMS Security",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://meridianks.com/blog/why-fedramp-20x-class-c-matters-for-federal-lms-security/"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "LMS Strategy Isn\u2019t an IT Decision Alone",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://meridianks.com/blog/lms-strategy-isnt-an-it-decision-alone/"
@@ -26,6 +28,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Why Training Teams Regret \u201cGood Enough\u201d LMS Decisions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://meridianks.com/blog/why-training-teams-regret-good-enough-lms-decisions/"
@@ -36,6 +39,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "LMS Buying for Regulated Industries Is Different",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://meridianks.com/blog/lms-buying-for-regulated-industries-is-different/"
@@ -46,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "How to Spot LMS Vendor Red Flags Early",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://meridianks.com/blog/how-to-spot-lms-vendor-red-flags-early/"
@@ -56,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Feature Checklists vs. Operational Reality in LMS Selection",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://meridianks.com/blog/feature-checklists-vs-operational-reality-in-lms-selection/"
@@ -66,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "The Cost of Choosing the Wrong LMS for Regulated Organizations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://meridianks.com/blog/the-cost-of-choosing-the-wrong-lms-for-regulated-organizations/"
@@ -76,6 +83,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "What Best LMS Lists Get Wrong for Regulated Buyers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://meridianks.com/blog/what-best-lms-lists-get-wrong-for-regulated-buyers/"

@@ -4,7 +4,8 @@
    "date": "2026-12-22",
    "date_source": "card-date",
    "first_seen": "2026-12-23",
-   "headline": "Rick Oppedisano on the Building PA Podcast: Permitting as an Economic Driver",
+   "headline": "Permitting as an Economic Driver",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deltabravo.ai/news/rick-oppedisano-building-pa-podcast"
@@ -14,6 +15,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Delta Bravo AI Founder Rick Oppedisano Named a 2026 Executive Excellence Honoree",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deltabravo.ai/news/rick-oppedisano-scbiz-executive-excellence"
@@ -23,6 +25,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "North American Clean Energy: PermitPro Brings Same-Day Permitting to Alternative Energy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deltabravo.ai/news/permitpro-alternative-energy"
@@ -31,7 +34,8 @@
    "date": "2026-10-27",
    "date_source": "card-date",
    "first_seen": "2026-12-19",
-   "headline": "H2O Global News: Aquaspec Cuts Costs and Compliance Burden for Water Utilities",
+   "headline": "H2O Global News: How Aquaspec Is Cutting Costs and Compliance Burden for Water Utilities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deltabravo.ai/news/aquaspec-h2o-global-news"
@@ -40,7 +44,8 @@
    "date": "2026-10-27",
    "date_source": "card-date",
    "first_seen": "2026-12-19",
-   "headline": "PermitPro Wins People's Choice at ECOS Fall Summit",
+   "headline": "PermitPro Wins People\u2019s Choice at ECOS Fall Summit",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deltabravo.ai/news/permitpro-ecos-peoples-choice"
@@ -50,6 +55,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Delta Bravo Selected for White House Permitting Innovators",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deltabravo.ai/news/permitpro-white-house-ceq"
@@ -58,7 +64,8 @@
    "date": "2026-06-02",
    "date_source": "card-date",
    "first_seen": "2026-12-19",
-   "headline": "The Future of Water Starts in Fort Mill: Students Use NSF-backed AI to Support Municipal Infrastructure",
+   "headline": "The Future of Water Starts in Fort Mill",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deltabravo.ai/news/futurefm-internship-program"
@@ -68,6 +75,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Aquaspec Selected for the 2026 Imagine H2O Accelerator",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deltabravo.ai/news/aquaspec-imagine-h2o-2026"
@@ -77,6 +85,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Delta Bravo Awarded AI Contract with SC DES",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Awarded AI Contract",
    "url": "https://deltabravo.ai/news/sc-des-contract"
@@ -86,6 +95,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Delta Bravo AI Receives $5M Phase II Funding for Aquaspec",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://deltabravo.ai/news/aquaspec-nsf-award"

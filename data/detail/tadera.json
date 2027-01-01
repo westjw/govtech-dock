@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "How Airport Revenue Subledgers Support FAA Financial Audits",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tadera.com/blog/how-airport-revenue-subledgers-support-faa-financial-audits"
+  },
+  {
    "date": "2026-12-21",
    "date_printed": true,
    "date_source": "index-text",
@@ -39,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Standardizing Airport Capital Project Delivery Across Multiple Departments and Teams",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tadera.com/blog/standardizing-airport-capital-project-delivery-across-multiple-departments-and-teams"
@@ -49,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Managing Airport Budgets: Connecting Capital Planning, Funding, and Real-Time Financial Visibility",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tadera.com/blog/how-to-manage-airport-budgets-connect-capital-planning-and-real-time-financial-visibility"
@@ -59,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "How Airports Can Simplify FAA AIP Grant Management and Compliance Reporting",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tadera.com/blog/how-airports-can-simplify-faa-aip-grant-management-and-compliance-reporting"
@@ -112,17 +126,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tadera.com/blog/centralizing-airport-revenue-management-laguardia"
-  },
-  {
-   "date": "2026-08-26",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "A Closer Look at the Refreshed ASC Experience",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tadera.com/blog/a-closer-look-at-the-refreshed-asc-experience"
   }
  ],
  "profile": {

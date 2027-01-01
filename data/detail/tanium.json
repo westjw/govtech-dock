@@ -65,9 +65,11 @@
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-21",
    "headline": "AI in 2026: What changed in model capability",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tanium.com/blog/ai-in-2026-what-changed-in-model-capability"
@@ -77,6 +79,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-21",
    "headline": "How Tanium helps you stay prepared for Microsoft security updates",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tanium.com/blog/how-tanium-helps-you-stay-prepared-for-microsoft-security-updates"
@@ -101,9 +104,11 @@
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Node.js CVE-2026-143945: How a JSON.parse Flaw Can Lead to Remote Code Execution, and How Tanium Helps",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tanium.com/blog/nodejs-cve-2026-143945-json-parse-flaw"

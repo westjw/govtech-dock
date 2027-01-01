@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "ICEYE in 2026: Moving fast, scaling further",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iceye.com/blog/iceye-in-2026-moving-fast-scaling-further?hsLang=en"
@@ -14,6 +15,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Fighting wildfires from space: How SAR and thermal imaging are improving wildfire response",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iceye.com/blog/ororatech-fighting-wildfires-from-space-how-sar-and-thermal-imaging-are-improving-wildfire-response?hsLang=en"
@@ -23,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Beyond the Echo - Low-latency SAR applied in practice",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iceye.com/blog/beyond-the-echo-low-latency-sar-applied-in-practice?hsLang=en"
@@ -42,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "The claims are coming: 5 decisions observed flood data lets you make sooner",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iceye.com/blog/5-claims-decisions-with-observed-flood-data"
@@ -51,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "How Finland trains dispersed air operations under space-based ISR",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iceye.com/blog/how-finland-trains-dispersed-air-operations-under-space-based-isr"
@@ -60,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Three new ICEYE satellites, including one for MDA CHORUS\u2122, successfully launched",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launched",
    "url": "https://www.iceye.com/newsroom/press-releases/three-new-iceye-satellites-including-one-for-mda-chorus-successfully-launched?hsLang=en"
@@ -69,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "How Team Rubicon uses satellite data for faster emergency response at the speed of need",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iceye.com/blog/how-team-rubicon-uses-satellite-data-for-faster-emergency-response-at-the-speed-of-need"
@@ -78,6 +85,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "How can Object Detection & Identification improve defense operations?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iceye.com/blog/how-can-object-detection-identification-improve-defense-operations"
@@ -87,6 +95,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "How FEMA is leveraging SAR satellite-derived analytics for disaster response",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iceye.com/blog/how-fema-is-leveraging-sar-satellite-derived-analytics-for-disaster-response"
@@ -96,6 +105,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "ICEYE unveils Gen5, the sharpest commercially built SAR satellite",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "unveils",
    "url": "https://www.iceye.com/newsroom/press-releases/iceye-unveils-gen5-the-sharpest-commercially-built-sar-satellite?hsLang=en"
@@ -105,6 +115,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Civil Security Hub Poland adds ICEYE flood and wildfire monitoring to support Polish emergency services",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iceye.com/newsroom/press-releases/civil-security-hub-poland-adds-iceye-flood-and-wildfire-monitoring?hsLang=en"

@@ -1,13 +1,74 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Pulsara Around the World - 2026 Recap and January 2027",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pulsara.com/blog/pulsara-around-the-world-2026-recap-and-january-2027"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "From a Research Study to Hurricane Preparedness: Pulsara in the News",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pulsara.com/blog/from-a-research-study-to-hurricane-preparedness-pulsara-in-the-news"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Pulsara Around the World - December 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pulsara.com/blog/pulsara-around-the-world-december-2026"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "From Full-Scale MCI Drills to Podcast Airwaves: Pulsara in the News",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pulsara.com/blog/from-full-scale-mci-drills-to-podcast-airwaves-pulsara-in-the-news"
+  },
+  {
    "date": "2026-11-10",
    "date_source": "dateline",
    "first_seen": "2026-11-19",
    "headline": "New Pulsara and WaterOnScene Integration Streamlines ePCR Documentation and Improves EMS to Hospital Care Coordination",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pulsara.com/blog/new-pulsara-and-wateronscene-integration-streamlines-epcr-documentation-and-improves-ems-to-hospital-care-coordination"
+  },
+  {
+   "date": "2026-10-30",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Pulsara Around the World - November 2026",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pulsara.com/blog/pulsara-around-the-world-november-2026"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "[Podcast] Communication Is a Clinical Intervention: Pre-Hospital Care Podcast Interviews Pulsara\u2019s Ashley Voss",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pulsara.com/blog/podcast-communication-is-a-clinical-intervention-pre-hospital-care-podcast-interviews-pulsaras-ashley-voss"
   }
  ],
  "profile": {

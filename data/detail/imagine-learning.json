@@ -15,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What Happens After Students Press Play?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.imaginelearning.com/blog/what-happens-after-students-press-play/"
@@ -106,6 +107,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Rethinking Screen Time in the Classroom",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.imaginelearning.com/blog/rethinking-screen-time-in-the-classroom/"

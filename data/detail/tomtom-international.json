@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "The latest on Orbis Maps: Zooming in on the largest map database in the world",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tomtom.com/newsroom/blog/orbis-maps-the-largest-map-database-in-the-world"
@@ -14,6 +15,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Making maps at scale with AI and machine learning",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tomtom.com/newsroom/blog/making-maps-at-scale-with-ai"
@@ -23,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "TomTom joins EU AI Champions Initiative to accelerate AI development in Europe",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tomtom.com/newsroom/blog/tomtom-joins-eu-ai-initiative"
@@ -32,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Mapping road risks: How AI and data are revolutionizing traffic safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tomtom.com/newsroom/blog/how-ai-and-data-are-revolutionizing-traffic-safety"

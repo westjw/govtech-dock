@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "The United States Won\u2019t Renew the USMCA: What It Means for US-Mexico-Canada Trade & Regional Economies",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.remi.com/news/the-united-states-wont-renew-the-usmca-what-it-means-for-us-mexico-canada-trade-regional-economies"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Powering Data Centers: The Economic Effects of Rising Electricity Demand",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.remi.com/news/powering-data-centers-the-economic-effects-of-rising-electricity-demand"
@@ -26,6 +28,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Why Housing Affordability Matters for Economic Development",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.remi.com/news/why-housing-affordability-matters-for-economic-development"
@@ -35,6 +38,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Tariff Analysis is Crucial for States Economic and Fiscal Health",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.remi.com/news/tariff-analysis-is-crucial-for-states-economic-and-fiscal-health"
@@ -45,6 +49,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Wildfires in Los Angeles Underscore a Critical Need for Resilience Investment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.remi.com/news/wildfires-in-los-angeles-underscore-a-critical-need-for-resilience-investment"
@@ -55,6 +60,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "2024 Economics Nobel Prize Winners",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.remi.com/news/2024-economics-nobel-prize-winners"
@@ -65,6 +71,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Stellantis Expansion in Belvidere, Illinois",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.remi.com/news/stellantis-expansion-in-belvidere-illinois"
@@ -75,6 +82,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Economic Impacts of Broadband Expansion in Indiana",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.remi.com/news/economic-impacts-of-broadband-expansion-in-indiana"
@@ -85,6 +93,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Rising Gas Prices: Current Effects and Future Implications",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.remi.com/news/rising-gas-prices-current-effects-and-future-implications"
@@ -95,6 +104,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Our Rapidly Transforming Energy Industry: How Economic Modeling Evaluates Environmental and Energy-related Policy Variables",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.remi.com/news/transforming-energy-industry"
@@ -105,6 +115,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "How REMI Contributes to the Future of Economic Analysis",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.remi.com/news/how-remi-contributes-to-the-future-of-economic-analysis"
@@ -114,6 +125,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Anticipating the Impacts of the $1.2 Trillion Bipartisan Infrastructure Bill",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.remi.com/news/anticipating-the-impacts-of-the-1-2-trillion-bipartisan-infrastructure-bill"

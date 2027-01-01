@@ -70,6 +70,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Cyber Assessment Framework (CAF) 4.0 Compliance",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dragos.com/insights/cyber-assessment-framework"
@@ -79,6 +80,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "NIS2 Compliance with Dragos",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dragos.com/insights/nis2-compliance"
@@ -88,6 +90,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Align with IEC 62443",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dragos.com/insights/iec-62443"

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-31",
    "headline": "Why LVT? - Snohomish",
@@ -9,6 +10,16 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/resources/why-lvt-snohomish"
+  },
+  {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Beyond the Camera: What AI Can Do for Business Security",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/what-ai-can-do-for-business-security"
   },
   {
    "date": "2026-12-30",
@@ -110,17 +121,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/blog/what-peak-season-strain-means-for-protecting-goods-in-motion"
-  },
-  {
-   "date": "2026-12-11",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-16",
-   "headline": "Multi-Site Enterprise Security Monitoring",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/multi-site-enterprise-security-monitoring"
   }
  ],
  "profile": {

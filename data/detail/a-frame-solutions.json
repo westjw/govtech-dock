@@ -1,6 +1,27 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "DHS Selects A-Frame One for Its Acquisition Workforce",
+   "headline_source": "article",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.aframesolutions.com/news/dhs-cso-award"
+  },
+  {
+   "date": "2026-12-31",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "Facilities Management Software: One Work Order, From Report to Repair",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/blog/facilities-management-software"
+  },
+  {
    "date": "2026-12-24",
    "date_printed": true,
    "date_source": "json-ld",
@@ -101,28 +122,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aframesolutions.com/news/arcsuite-item-relationships"
-  },
-  {
-   "date": "2026-09-30",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-25",
-   "headline": "Why the Pentagon keeps failing its audit, and what your contract file has to do with it",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aframesolutions.com/blog/pentagon-audit-contract-file"
-  },
-  {
-   "date": "2026-09-29",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-25",
-   "headline": "America.gov: what the executive order requires agencies to do, and what it means for contracts",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aframesolutions.com/blog/america-gov-executive-order-agencies"
   }
  ],
  "profile": {

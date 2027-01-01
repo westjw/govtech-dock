@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "How We Approach Security at Clearview AI: Inside the Core Principles Shaping Our Security Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearview.ai/post/how-we-approach-security-at-clearview-ai-inside-the-core-principles-shaping-our-security-program"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Working Together to Protect Children in the Age of AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearview.ai/post/working-together-to-protect-children-in-the-age-of-ai"
@@ -25,6 +27,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Using Facial Recognition to Combat Human Trafficking \u2013 One Face At a Time",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearview.ai/post/using-facial-recognition-to-combat-human-trafficking-one-face-at-a-time"
@@ -35,6 +38,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Honoring Our Customers on National Law Enforcement Appreciation Day",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearview.ai/post/honoring-our-customers-on-national-law-enforcement-appreciation-day"
@@ -45,6 +49,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "from IACP 2024: Innovation, Wellness & Technology in Law Enforcement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearview.ai/post/insights-from-iacp-2024-innovation-wellness-and-technology-in-law-enforcement"
@@ -54,6 +59,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Behind the Badge: Law Enforcement Insider's Journey & the Role in Shaping Facial Recognition Policy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearview.ai/post/behind-the-badge-law-enforcement-insider-s-journey-the-role-in-shaping-facial-recognition-policy"
@@ -64,6 +70,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Clearview AI Expands Its Advisory Board With Law Enforcement, Military, & Intelligence Experts",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearview.ai/post/clearview-ai-expands-its-advisory-board-with-law-enforcment-military-intelligence-experts"

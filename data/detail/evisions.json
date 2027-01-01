@@ -5,7 +5,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
-   "headline": "Read the issue HEat Index, Issue 132 \u2013 CTA Passes Senate",
+   "headline": "HEat Index, Issue 132 \u2013 CTA Passes Senate",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/heat-index-issue-132-cta-passes-senate/"
@@ -15,7 +16,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
-   "headline": "Read the issue HEat Index, Issue 131 \u2013 Record Completion",
+   "headline": "HEat Index, Issue 131 \u2013 Record Completion",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/heat-index-issue-131-record-completion/"
@@ -35,7 +37,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
-   "headline": "Read AI Readiness Starts Before the Prompt",
+   "headline": "AI Readiness Starts Before the Prompt",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/ai-readiness-starts-before-the-prompt/"
@@ -45,7 +48,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
-   "headline": "Read Student Success Is the Priority. Capacity Is the Challenge. Shared Data Context Can Help",
+   "headline": "Student Success Is the Priority. Capacity Is the Challenge. Shared Data Context Can Help",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/student-success-capacity-shared-data-context/"
@@ -55,7 +59,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
-   "headline": "Read Data Culture Is Not Built by Dashboards Alone",
+   "headline": "Data Culture Is Not Built by Dashboards Alone",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/data-culture-is-not-built-by-dashboards-alone/"
@@ -65,7 +70,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
-   "headline": "Read the issue HEat Index, Issue 130 \u2013 Student Success Data Challenges",
+   "headline": "HEat Index, Issue 130 \u2013 Student Success Data Challenges",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/heat-index-issue-130-student-success-data-challenges/"
@@ -75,7 +81,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
-   "headline": "Read the issue HEat Index, Issue 129 \u2013 AI at Work on Campus",
+   "headline": "HEat Index, Issue 129 \u2013 AI at Work on Campus",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/heat-index-issue-129-ai-at-work-on-campus/"
@@ -85,7 +92,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
-   "headline": "Read Cross-System Questions Require a Cross-System Data Foundation",
+   "headline": "Cross-System Questions Require a Cross-System Data Foundation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/cross-system-questions-require-a-cross-system-data-foundation/"
@@ -95,7 +103,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
-   "headline": "Read the issue HEat Index, Issue 128 \u2013 The Student Success Project",
+   "headline": "HEat Index, Issue 128 \u2013 The Student Success Project",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/heat-index-issue-128-the-student-success-project/"
@@ -105,7 +114,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
-   "headline": "Read the issue HEat Index, Issue 127 \u2013 Employers Still Believe in Degrees",
+   "headline": "HEat Index, Issue 127 \u2013 Employers Still Believe in Degrees",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/heat-index-issue-127-employers-still-believe-in-degrees/"
@@ -115,7 +125,8 @@
    "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
-   "headline": "Read Stop Rebuilding History Every Reporting Season",
+   "headline": "Stop Rebuilding History Every Reporting Season",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/stop-rebuilding-history-every-reporting-season/"

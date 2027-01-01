@@ -1,6 +1,96 @@
 {
  "news": [
   {
+   "date": "2026-06-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "FCC Approval Secured: Ubiik freeRAN\u2122 Base Station Supports Band 8 LTE Devices at 926.5 MHz",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ubiik.com/blog/fcc-approval-secured-ubiik-freeran-base-station-supports-band-8-lte-devices-at-926-5-mhz/"
+  },
+  {
+   "date": "2026-06-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Driving Efficiency and Innovation: AMI Solutions in India\u2019s Smart Meter Market",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ubiik.com/blog/driving-efficiency-and-innovation-ami-solutions-in-indias-smart-meter-market/"
+  },
+  {
+   "date": "2026-06-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "NB-IoT: Advantages and Features of Narrowband IoT",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ubiik.com/blog/nb-iot-advantages-and-features-of-narrowband-iot/"
+  },
+  {
+   "date": "2026-06-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "CTO\u2019s Insight: Private LTE network",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ubiik.com/blog/ctos-insightprivate-lte-network/"
+  },
+  {
+   "date": "2026-06-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "How Can Utilities Leverage the License-Free ISM Band(902-928 MHz)?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ubiik.com/blog/how-can-utilities-leverage-the-license-free-ism-band902-928-mhz/"
+  },
+  {
+   "date": "2026-06-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Balancing Network Demand with Ubiik\u2019s Dual-Band Solution",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ubiik.com/blog/balancing-network-demand-with-ubiiks-dual-band-solution/"
+  },
+  {
+   "date": "2026-06-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Forecasting of solar power generation using real-time meteorological information",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ubiik.com/blog/forecasting-of-solar-power-generation-using-real-time-meteorological-information/"
+  },
+  {
+   "date": "2026-06-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "LTE-M: All You Need to Know About IoT Connectivity",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ubiik.com/blog/lte-m-all-you-need-to-know-about-iot-connectivity/"
+  },
+  {
+   "date": "2026-06-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Tech Talk Recap: Building the Future of Canadian Utility Networks",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ubiik.com/blog/tech-talk-recap-building-the-future-of-canadian-utility-networks/"
+  },
+  {
    "date": "2026-04-24",
    "date_source": "near-h1",
    "first_seen": "2026-12-25",
@@ -28,15 +118,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ubiik.com/news/landysandgyr"
-  },
-  {
-   "date": "2025-10-21",
-   "date_source": "dateline",
-   "first_seen": "2026-12-19",
-   "headline": "Ubiik announces Anterix Active badge designations for its private network offering",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ubiik.com/news/anterix-active-lte-basestation"
   }
  ],
  "profile": {

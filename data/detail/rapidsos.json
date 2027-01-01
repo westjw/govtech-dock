@@ -2,18 +2,22 @@
  "news": [
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "What the NSA\u2019s quantum advisory means for 911 centers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://rapidsos.com/blog/what-the-nsas-quantum-advisory-means-for-911-centers/"
   },
   {
    "date": "2026-10-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "How to evaluate AI vendors for 911: five tests before you buy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://rapidsos.com/blog/how-to-evaluate-ai-vendors-for-911-five-tests-before-you-buy/"
@@ -52,15 +56,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Surviving the Summer 911 Surge",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://rapidsos.com/blog/surviving-the-summer-911-surge/"
   },
   {
    "date": "2026-07-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Lessons from the World Cup\u2019s Safety Playbook for Large-Scale Events",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://rapidsos.com/blog/lessons-from-the-world-cups-safety-playbook-for-large-scale-events/"
@@ -87,9 +94,11 @@
   },
   {
    "date": "2025-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Google and RapidSOS Enable Emergency Live Video on Android for 911",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://rapidsos.com/blog/google-and-rapidsos-enable-emergency-live-video-on-android-for-911/"
@@ -99,6 +108,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-09",
    "headline": "Access Apple Emergency SOS Live Video with RapidSOS UNITE",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://rapidsos.com/blog/rapidsos-will-be-integrated-with-apple-emergency-sos-live-video/"
@@ -108,6 +118,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-09",
    "headline": "Google and RapidSOS Bring the Ability to Text 911 with RCS to U.S. Emergency Communication Centers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://rapidsos.com/blog/google-rapidsos-text-911-with-rcs/"

@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-07",
    "headline": "Earning government\u2019s trust starts with listening, PayIt CEO says",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://payitgov.com/news/earning-governments-trust-starts-with-listening-payit-ceo-says/"
@@ -14,6 +15,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-28",
    "headline": "PayIt and Harris County Tax Office Launch Priority Pass to Verify Documentation Digitally and Accelerate Office Visits",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launch",
    "url": "https://payitgov.com/news/payit-and-harris-county-tax-office-launch-priority-pass-to-verify-documentation-digitally-and-accelerate-office-visits/"
@@ -23,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "New Research Shows How Agencies Can Hit 90% Digital Adoption",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://payitgov.com/news/new-research-shows-how-agencies-can-hit-90-digital-adoption/"
@@ -41,6 +44,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "2026 AWS Champions: PayIt",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://payitgov.com/news/2026-aws-champions-payit/"

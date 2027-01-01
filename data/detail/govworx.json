@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "How to Evaluate 9-1-1 Leadership Potential",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govworx.ai/resources/blog/how-to-evaluate-9-1-1-leadership-potential0"
@@ -95,6 +96,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Closing the Gap: Why Wellness Can't Be an Afterthought in 9-1-1",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govworx.ai/resources/blog/closing-the-gap-why-wellness-cant-be-an-afterthought-in-9-1-1"
@@ -104,6 +106,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "True AI-Driven QA/QI in 9-1-1 Is Not About Reading a Transcript",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govworx.ai/resources/blog/true-ai-driven-qa-qi-911"

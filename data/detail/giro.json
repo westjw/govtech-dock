@@ -5,6 +5,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-11",
    "headline": "GIRO Takes Action to Support Moisson Montr\u00e9al",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.giro.ca/en-ca/news-insights/news/giro-takes-action-to-support-moisson-montreal/"
@@ -13,7 +14,8 @@
    "date": "2026-09-28",
    "date_source": "card-date",
    "first_seen": "2026-09-28",
-   "headline": "FINANCIAL RESILIENCE IS EVERYONE'S JOB",
+   "headline": "FINANCIAL RESILIENCE IS EVERYONE'S JOB by Arjan van Andel, Director, Strategy and Innovation, GIRO",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.giro.ca/en-ca/news-insights/articles/financial-resilience-is-everyones-job/"
@@ -32,6 +34,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-05",
    "headline": "Driver shortages won\u2019t be solved by hiring alone. Scheduling is part of the answer",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.giro.ca/en-us/news-insights/news/driver-shortages-won-t-be-solved-by-hiring-alone-scheduling-is-part-of-the-answer/"
@@ -41,6 +44,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-05",
    "headline": "GIRO welcomes Polytechnique Montr\u00e9al Students",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "welcomes",
    "url": "https://www.giro.ca/en-us/news-insights/news/giro-welcomes-polytechnique-montreal-students/"
@@ -70,6 +74,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Metro Magazine Honors My Work - A Collaboration by GIRO, Translink & CMBC",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.giro.ca/en-ca/news-insights/news/metro-magazine-honors-my-work/"
@@ -79,6 +84,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "GIRO and vhh.mobility: Driving Forward the Energy Transition in Germany with HASTUS",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.giro.ca/en-ca/news-insights/news/giro-and-vhhmobility-driving-forward-the-energy-transition-in-germany-with-hastus/"
@@ -88,6 +94,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Our partnership with Keolis is expanding!",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.giro.ca/en-ca/news-insights/news/our-partnership-with-keolis-is-expanding/"
@@ -106,6 +113,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Human expertise transcends technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.giro.ca/en-ca/news-insights/news/human-expertise-transcends-technology/"

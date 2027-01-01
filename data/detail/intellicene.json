@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "What We Heard from Security Teams in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intellicene.com/blog/what-we-heard-from-security-teams-in-2026/"
@@ -14,6 +15,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "What Does a More Connected Security Operation Look Like?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intellicene.com/blog/what-does-a-more-connected-security-operation-look-like/"
@@ -23,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "World Aviation Festival Takeaways: Sharing Airport Data With the Right Boundaries",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intellicene.com/blog/world-aviation-festival-takeaways-sharing-airport-data-with-the-right-boundaries/"
@@ -32,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-29",
    "headline": "Better Coordination, From Dispatch to the Field",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intellicene.com/blog/better-coordination-from-dispatch-to-the-field/"
@@ -41,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "What Does Your Outfit Have to Do With Video Search?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intellicene.com/blog/what-does-your-outfit-have-to-do-with-video-search/"
@@ -50,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "When Your Security Needs Can\u2019t Wait for the Next Budget Cycle",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intellicene.com/blog/when-security-needs-cant-wait-for-the-next-budget-cycle/"
@@ -59,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Use Case: Major U.S. Airport Reduces TSA Incidents",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intellicene.com/resources/use-case-major-us-airport-reduces-tsa-incidents/"
@@ -68,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "What Airport Operations Can Teach Us About Managing Complexity at Scale",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intellicene.com/blog/what-airport-operations-can-teach-us-about-managing-complexity-at-scale/"
@@ -77,6 +85,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "What\u2019s in Store for Retail Security? Looking Back on NRF Protect and RILA AP 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intellicene.com/blog/whats-in-store-for-retail-security-looking-back-on-nrf-protect-and-rila-ap-2026/"
@@ -86,6 +95,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Security Response Starts with Three Questions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intellicene.com/blog/security-response-starts-with-three-questions/"
@@ -95,6 +105,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "The 5 Biggest Opportunities to Strengthen Airport Security Infrastructure",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intellicene.com/blog/the-5-biggest-opportunities-to-strengthen-airport-security-infrastructure/"
@@ -104,6 +115,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Headed to ISC West? Here\u2019s What to Expect from Intellicene",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intellicene.com/blog/headed-to-isc-west-heres-what-to-expect-from-intellicene/"

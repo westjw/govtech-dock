@@ -1,6 +1,36 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "What Makes a Web Platform a True Agency Partner?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pantheon.io/blog/what-makes-web-platform-true-agency-partner"
+  },
+  {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "Making AI Coding Pay Off: The 2027 Challenge for Engineering Leaders",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pantheon.io/blog/making-ai-coding-pay-2027"
+  },
+  {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-31",
+   "headline": "The Three Surfaces AI Is Attacking on Your Website",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pantheon.io/blog/three-surfaces-AI-attacking-on-your-website"
+  },
+  {
    "date": "2026-12-29",
    "date_source": "near-h1",
    "first_seen": "2026-12-30",
@@ -90,35 +120,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/how-ship-websites-faster-without-chasing-new-coding-models"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "The Optimizely Incident Is a CMO Problem",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pantheon.io/blog/optimizely-incident-cmo-problem"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Headless Beyond the Hype: How americaneagle.com and Planeteria Make Decoupling Work",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pantheon.io/blog/headless-beyond-hype-how-americaneaglecom-and-planeteria-make-decoupling-work"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "No One Asks a Thermostat to Show Its Work. AI Agents Should.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pantheon.io/blog/no-one-asks-thermostat-show-its-work-ai-agents-should"
   }
  ],
  "profile": {

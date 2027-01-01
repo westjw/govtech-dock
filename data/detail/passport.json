@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Our 2026 Case Study Roundup: 10 Cities Doing Parking Compliance Right",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.passportinc.com/blog/our-2026-case-study-roundup-10-cities-doing-parking-compliance-right/"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "The People Behind the Partnership",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.passportinc.com/blog/the-people-behind-the-partnership/"
@@ -26,6 +28,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Smarter Compliance at the Curb: What Tampa and St. Pete Are Learning About LPR, AI, and Digital Enforcement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.passportinc.com/blog/smarter-compliance-at-the-curb-what-tampa-and-st-pete-are-learning-about-lpr-ai-and-digital-enforcement/"
@@ -36,6 +39,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Passport Named Legacy Modernization Platform of the Year in 2026 GovTech Breakthrough Awards",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.passportinc.com/blog/passport-named-legacy-modernization-platform-of-the-year-in-2026-govtech-breakthrough-awards/"
@@ -46,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Built from the Sidewalk Up: Why the Best Parking Enforcement Tools Start with Understanding the People Who Use Them",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.passportinc.com/blog/built-from-the-sidewalk-up-why-the-best-parking-enforcement-tools-start-with-understanding-the-people-who-use-them/"
@@ -56,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "Artesia, CA partners with Passport to bring its entire curb onto one platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.passportinc.com/blog/artesia-ca-partners-with-passport-to-bring-its-entire-curb-onto-one-platform/"
@@ -66,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
    "headline": "How Front-Line Enforcement Is Changing: What We Heard at Our Pacific Northwest Regional Webinar",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.passportinc.com/blog/how-front-line-enforcement-is-changing-what-we-heard-at-our-pacific-northwest-regional-webinar/"
@@ -76,6 +83,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Arrive completes acquisition of Passport, delivering the City OS needed for autonomous mobility",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "completes acquisition",
    "url": "https://www.passportinc.com/blog/arrive-completes-acquisition-of-passport-delivering-the-city-os-needed-for-autonomous-mobility/"
@@ -86,6 +94,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "From Data to Decisions: 4 Takeaways from Our Midwest Regional Webinar",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.passportinc.com/blog/from-data-to-decisions-4-takeaways-from-our-midwest-regional-webinar/"
@@ -96,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Passport Helps Host Cities Keep Parking and Curb Operations Moving During FIFA World Cup 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.passportinc.com/blog/passport-helps-host-cities-keep-parking-and-curb-operations-moving-during-fifa-world-cup-2026/"
@@ -106,6 +116,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Buying vs. Building: The Right Path Forward for Parking Technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.passportinc.com/blog/buying-vs-building-the-right-path-forward-for-parking-technology/"
@@ -116,6 +127,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Providence picks Passport to replace its legacy enforcement and permitting systems",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "picks",
    "url": "https://www.passportinc.com/blog/providence-picks-passport-to-replace-its-legacy-enforcement-and-permitting-systems/"

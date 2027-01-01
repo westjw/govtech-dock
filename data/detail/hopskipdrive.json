@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "HopSkipDrive Expands Into El Paso and Minneapolis Markets",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hopskipdrive.com/blog/hopskipdrive-expands-into-el-paso-and-minneapolis-markets/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "How HopSkipDrive\u2019s Safety Advisory Council Shapes the Future of Safe Student Transportation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hopskipdrive.com/blog/how-hopskipdrives-safety-advisory-council-shapes-the-future-of-safe-student-transportation/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "HopSkipDrive Debuts CareEngine\u2122, the Technology Platform Built to Keep Every Student Ride Coordinated",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hopskipdrive.com/blog/hopskipdrive-debuts-careengine/"
@@ -42,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Structured Rider Notes: Capturing Student Needs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hopskipdrive.com/blog/structured-rider-notes-student-transportation/"
@@ -51,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Bus Driver Shortages Are a Reality, Not a Phase",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hopskipdrive.com/blog/school-bus-driver-shortage-2026/"
@@ -60,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "2026 State of School Transportation Report: Key Findings on Attendance and Enrollment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hopskipdrive.com/blog/2026-state-of-school-transportation-report-key-findings-attendance-enrollment/"
@@ -69,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Driving Connection: HopSkipDrive Introduces their Spanish-Language App for Caregivers",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
    "url": "https://www.hopskipdrive.com/blog/hopskipdrive-introduces-spanish-language-caregiver-app/"
@@ -87,6 +94,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Consistent Transportation for Students with IEPs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hopskipdrive.com/blog/consistent-transportation-for-students-with-ieps/"
@@ -105,6 +113,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Welcoming Kyndra Webb to Our Safety Advisory Council",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hopskipdrive.com/blog/welcoming-kyndra-webb-to-our-safety-advisory-council/"

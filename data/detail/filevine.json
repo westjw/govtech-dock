@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-23",
    "headline": "U.S. Commodity Futures Trading Commission Selects Filevine\u2019s AI, LOIS, to Modernize Its Legal Operations and Become the Hub of Case Management",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.filevine.com/news/us-commodity-futures-trading-commission-selects-filevine-ai-to-modernize-its-legal-operations-and-become-the-hub-of-case-management/"
@@ -14,6 +15,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-20",
    "headline": "Catching a small model's mistakes from the inside",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.filevine.com/blog/catching-a-small-models-mistakes-from-the-inside/"
@@ -23,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-20",
    "headline": "The Legal Holiday Gift Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.filevine.com/blog/the-legal-holiday-gift-guide/"
@@ -32,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-20",
    "headline": "What a document is: classification as the missing half of legal retrieval",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.filevine.com/blog/what-a-document-is-classification-as-the-missing-half-of-legal-retrieval/"
@@ -41,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-20",
    "headline": "How we built multi-agent orchestration for contract reviews",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.filevine.com/blog/how-we-built-multi-agent-orchestration-for-contract-reviews/"
@@ -50,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-20",
    "headline": "How Law Firms Can Use AI Without Risking Client Confidentiality",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.filevine.com/blog/how-law-firms-can-use-ai-without-risking-client-confidentiality/"
@@ -59,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-20",
    "headline": "Advanced Legal Retrieval: Improving Vector & Keyword Search",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.filevine.com/blog/advanced-legal-retrieval-improving-vector-keyword-search/"
@@ -78,6 +85,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-24",
    "headline": "Filevine Unveils Citator and Anti-Hallucination Capabilities for LOIS Legal Research",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Unveils",
    "url": "https://www.filevine.com/news/filevine-introduces-anti-hallucination-for-lois-legal-research/"
@@ -87,6 +95,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-24",
    "headline": "Other AI reads. LOIS runs. 90-day free trial launches.",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launches",
    "url": "https://www.filevine.com/news/other-ai-reads-lois-runs-90-day-free-trial-launches/"
@@ -96,6 +105,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Filevine Partners with Codes Health to Bring AI-Native Medical Record Retrieval to Legal Teams",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.filevine.com/news/filevine-partners-with-codes-health-to-bring-ai-native-medical-record-retrieval-to-legal-teams/"
@@ -105,6 +115,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-24",
    "headline": "Filevine Disrupts Legal Research Duopoly with AI Built to Verify Exact Legal Passages, Not Just Cases",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.filevine.com/news/filevine-disrupts-legal-research-duopoly-with-ai-built-to-verify-exact-legal-passages-not-just-cases/"

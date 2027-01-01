@@ -99,6 +99,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Choose Mental Health Assessments for Your Clinic",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hiboop.com/insights/choosing-assessments/"
@@ -107,7 +108,8 @@
    "date": "2026-01-22",
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
-   "headline": "Value-Based Care in Behavioural Health",
+   "headline": "Value-Based Care Requirements for Addiction Treatment Programs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hiboop.com/insights/value-based-care/"

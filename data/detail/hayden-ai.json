@@ -5,6 +5,7 @@
    "date_source": "og:published",
    "first_seen": "2026-10-13",
    "headline": "Hayden AI wins 2026 Merit Award for Smart City Technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hayden.ai/press/hayden-ai-wins-2026-merit-award-for-smart-city-technology"
@@ -14,6 +15,7 @@
    "date_source": "og:published",
    "first_seen": "2026-10-13",
    "headline": "AC Transit reports decreasing bus lane and bus stop violations due to automated enforcement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hayden.ai/blog/ac-transit-reports-decreasing-bus-lane-and-bus-stop-violations-due-to-automated-enforcement"
@@ -23,6 +25,7 @@
    "date_source": "og:published",
    "first_seen": "2026-10-06",
    "headline": "Santa Monica experiences major decline in bus lane and bus stop parking violations after one year of automated enforcement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hayden.ai/blog/santa-monica-experiences-major-decline-in-bus-lane-and-bus-stop-parking-violations-after-one-year-of-automated-enforcement-"
@@ -43,6 +46,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "Hayden AI's automated bike lane enforcement platform in the news",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hayden.ai/blog/hayden-ais-automated-bike-lane-enforcement-platform-in-the-news"
@@ -52,6 +56,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "Hayden AI in Axios: 3-6% faster buses in Philadelphia",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hayden.ai/blog/hayden-ai-in-axios-3-6-faster-buses-in-philadelphia"
@@ -61,6 +66,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "Hayden AI in Belgium: Safer streets, stop by stop",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hayden.ai/blog/hayden-ai-in-belgium-safer-streets-stop-by-stop"
@@ -80,6 +86,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "How Hayden AI is helping Barcelona build a smarter bus network",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hayden.ai/blog/how-hayden-ai-is-helping-barcelona-build-a-smarter-bus-network-"
@@ -106,9 +113,11 @@
   },
   {
    "date": "2026-05-01",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "Automated Bike Lane Enforcement Begins in Santa Monica",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hayden.ai/press/automated-bike-lane-enforcement-begins-in-santa-monica"

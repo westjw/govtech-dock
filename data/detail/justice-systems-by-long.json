@@ -13,27 +13,33 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Think Outside the Mechanical Room: The Modular Advantage",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.long.com/resources/think-outside-the-mechanical-room-the-modular-advantage/"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "High-Efficiency Energy Recovery Ventilation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.long.com/resources/high-efficiency-energy-recovery-ventilation/"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Turning Wastewater Into a Heat Source",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.long.com/resources/turning-wastewater-into-a-heat-source/"
@@ -104,9 +110,11 @@
   },
   {
    "date": "2026-07-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Leveraging Clinical Communications Technology to Prevent Missed Nursing Care",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.long.com/resources/leveraging-clinical-communications-technology-to-prevent-missed-nursing-care/"

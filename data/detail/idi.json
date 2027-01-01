@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "7 priorities shaping Medicaid program integrity",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ididata.com/blog/7-priorities-shaping-medicaid-program-integrity/"
@@ -14,6 +15,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "Beyond the vendor name: Understanding the relationships behind federal suppliers",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "name",
    "url": "https://www.ididata.com/blog/beyond-the-vendor-name-understanding-the-relationships-behind-federal-suppliers/"
@@ -52,7 +54,8 @@
    "date": "2025-09-10",
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
-   "headline": "Gain actionable insights with the most advanced identity intelligence platform on the market",
+   "headline": "Your business needs smarter KYC: Our top 3 reasons why",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ididata.com/blog/enhancing-success-with-kyc-top-3-ways-to-improve-business-outcomes/"

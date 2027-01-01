@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-31",
+   "headline": "December 2026 Security Incident",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brandtinfo.com/news/2026-security-incident/"
+  },
+  {
    "date": "2026-12-21",
    "date_printed": true,
    "date_source": "json-ld",
@@ -113,17 +124,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/resources/washington-department-of-fish-and-wildlife-modernizes-license-fulfillment/"
-  },
-  {
-   "date": "2026-07-17",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Brandt Welcomes Customers to the 2026 Brandt Summit in Oklahoma City",
-   "headline_source": "article",
-   "kind": "leadership",
-   "kind_rule": "Welcomes",
-   "url": "https://www.brandtinfo.com/news/brandt-welcomes-customers-to-the-2026-brandt-summit-in-oklahoma-city/"
   }
  ],
  "profile": {

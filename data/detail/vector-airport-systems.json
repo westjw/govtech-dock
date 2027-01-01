@@ -25,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "High-Tech Billing System Helps Love Field Collect New Landing Fees",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vector-us.com/post/high-tech-billing-system-helps-love-field-collect-new-landing-fees"
@@ -34,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "SBD International Airport Reports Success with Vector\u2019s PlanePass",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vector-us.com/post/sbd-international-airport-reports-success-with-vector-s-planepass"

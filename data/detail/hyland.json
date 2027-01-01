@@ -5,6 +5,7 @@
    "date_source": "dateline",
    "first_seen": "2026-12-19",
    "headline": "Introducing Hyland OpenArch, the Open Source, AI-Ready Content Hub Across All Unstructured Data Sources",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.hyland.com/en/company/newsroom/introducing-hyland-openarch"
@@ -13,7 +14,8 @@
    "date": "2026-05-29",
    "date_source": "time",
    "first_seen": "2026-11-10",
-   "headline": "What is AI-ready data? A guide for enterprise AI",
+   "headline": "What is AI-ready data, and why does your enterprise need it?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hyland.com/en/resources/articles/ai-readiness"
@@ -23,6 +25,7 @@
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Hyland named a Leader in 2026 Gartner\u00ae Magic Quadrant\u2122 for Document Management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hyland.com/en/company/newsroom/hyland-named-leader-2026-gartner-magic-quadrant-document-management"

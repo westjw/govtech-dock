@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Beatles Groundbreaking Catalogue Available Now to Stream on Hoopla Digital For the First Time",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://newsroom.hoopladigital.com/press-releases/the-beatles-groundbreaking-catalogue-available-now-to-stream-on-hoopla-digital-for-the-first-time/"
@@ -14,6 +15,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Hoopla Digital Reveals How Pop Culture Shaped Library Borrowing in 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://newsroom.hoopladigital.com/press-releases/hoopla-digital-reveals-how-pop-culture-shaped-library-borrowing-in-2026/"
@@ -23,6 +25,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Hoopla Digital Named to Fast Company\u2019s Annual Brands That Matter List",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://newsroom.hoopladigital.com/press-releases/hoopla-digital-named-to-fast-companys-annual-brands-that-matter-list/"
@@ -32,6 +35,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Hoopla Digital Honored as Winner of 2026 Anthem Awards",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://newsroom.hoopladigital.com/press-releases/hoopla-digital-honored-as-winner-of-2026-anthem-awards/"
