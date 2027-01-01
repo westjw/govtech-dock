@@ -55,6 +55,7 @@ import collections
 import datetime as dt
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -158,6 +159,29 @@ implements, installs, trains, serves or answers to), never about the company as 
 - UNCLEAR: anything else. A corporate or internal role (finance, HR, legal, recruiting,
   IT, facilities, the company's own marketing) whose words name no buyer, and any role
   whose ad says only what the company does, is UNCLEAR: it keeps waiting.
+
+THE WORDS TO LOOK FOR. The owner, 2026-12-31: "there are plenty of key words and hints,
+it will say sled, governments, public sector, municipalities, state and local". Read the
+whole ad for them and their kin (cities, counties, states, K-12 and school districts,
+public colleges and universities, police, fire, EMS and 911, public utilities, transit,
+courts, libraries, tribal governments, and the state-and-local line or product the
+company's profile names), including any lines from later in the ad that code adds below
+it (LATER IN THE SAME AD: hints that carry such a word, never verdicts). Where one of them
+ties THIS JOB'S work to such buyers or users, in the US, quote it. It names no buyer when
+it is:
+- a law or an equal-opportunity line ("protected by federal, state or local laws", "in
+  accordance with applicable federal, state and local regulations");
+- a tax, a benefit or a perk ("state and local taxes", "commuter and transit benefits",
+  "public service loan forgiveness");
+- a wish or a degree line ("public sector experience a plus", "a degree from an
+  accredited college or university");
+- a place or the office's own address ("Twin Cities", "Kansas City", "County Road 5");
+- another country's government or public sector ("NSW State Government", "UK public
+  sector", "Government of Canada"): FEDERAL, never SLED;
+- the federal government or defense. At a company that ALSO sells to federal agencies
+  or defense (its profile names federal markers), check which government the role's own
+  words mean: where its ad names federal agencies, defense, the intelligence community
+  or a security clearance, "government" and "public sector" there are FEDERAL, not SLED.
 
 THE COMPANY'S OWN WORDS ARE NOT THE ROLE'S. An ad's "About us" paragraph, its mission
 statement or its list of the company's customers ("we serve public safety agencies and
@@ -464,7 +488,10 @@ def brief(board: dict, companies: list, scope: dict, reviews: dict, fetch: bool 
             "openings": items}
 
 
-def check_profile(cid: str, p, known: set) -> tuple[dict | None, str | None]:
+OWNER_SAID_CAP = 400
+
+
+def check_profile(cid: str, p, known: set, owner: bool = False) -> tuple[dict | None, str | None]:
     """(the profile as it is kept, None) or (None, the reason it is refused).
 
     A profile is what a reader needs to know about a company before judging its
@@ -472,6 +499,13 @@ def check_profile(cid: str, p, known: set) -> tuple[dict | None, str | None]:
     words that mark a commercial or a federal seat there, how a generic title
     reads. Who buys needs a page and the words it said (a claim the reader will
     lean on for hundreds of roles), unless the honest answer is "unknown".
+
+    OR THE OWNER'S OWN WORD (2026-12-31, "yeah thales and palantir are for sure
+    mixed"): two companies whose own sites will not read to the crawler, which he
+    knows. With `owner` (a profile stored `by` the owner, store_profiles), an
+    `owner_said` of {on: the day, words: his words as he wrote them} stands in for
+    a page; it is kept on the profile, so a reader sees whose word it is. Never
+    from a model's answer: without `owner`, a profile carrying one is refused.
     """
     import privacy
     if cid not in known:
@@ -506,11 +540,26 @@ def check_profile(cid: str, p, known: set) -> tuple[dict | None, str | None]:
         if (isinstance(s_, dict) and str(s_.get("url") or "").startswith(("http://", "https://"))
                 and str(s_.get("quote") or "").strip()):
             src.append({"url": s_["url"].strip()[:300], "quote": s_["quote"].strip()[:400]})
-    if p["buyers"] != "unknown" and not src:
+    said = p.get("owner_said")
+    if said is not None:
+        if not owner:
+            return None, "owner_said is the owner's own word: only a profile he rules carries one"
+        if (not isinstance(said, dict) or not isinstance(said.get("words"), str) or not said["words"].strip()
+                or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(said.get("on") or ""))):
+            return None, "owner_said needs the day he said it (on: YYYY-MM-DD) and his words"
+        out["owner_said"] = {"on": said["on"], "words": said["words"].strip()[:OWNER_SAID_CAP]}
+    if p["buyers"] != "unknown" and not src and "owner_said" not in out:
         return None, "who buys needs a source: a page address and the words it said"
     out["sources"] = src[:8]
     # the repository is public and refuses an address anywhere in a tracked file
     return privacy.redact_deep(out), None
+
+
+def is_owner(by) -> bool:
+    """Is a write the owner's ruling? `by` "owner", or the house label for his answer written
+    down by a session ("owner (his answer in chat; written by agent:session-2026-12-31)"),
+    which says who wrote the words around his (blind review, 2026-12-31). Never an agent's."""
+    return isinstance(by, str) and (by == "owner" or by.startswith("owner ("))
 
 
 def store_profiles(profiles, write: bool, by: str) -> int:
@@ -524,7 +573,7 @@ def store_profiles(profiles, write: bool, by: str) -> int:
         today = dt.date.today().isoformat()
         kept, refused = {}, []
         for cid, p in sorted(profiles.items(), key=lambda kv: str(kv[0])):
-            prof, why = check_profile(cid, p, known)
+            prof, why = check_profile(cid, p, known, owner=is_owner(by))
             if why:
                 refused.append((cid, why))
             else:
@@ -537,7 +586,9 @@ def store_profiles(profiles, write: bool, by: str) -> int:
         if not write:
             print("(look only: --write records them)")
             return 1 if refused else 0
-        why = (f"company profiles, {today}: {len(kept)} read (what the company does, who buys, how it "
+        why = (f"company profiles, {today}: {len(kept)} ruled by the owner (who buys, in his own words)"
+               if is_owner(by) else
+               f"company profiles, {today}: {len(kept)} read (what the company does, who buys, how it "
                f"labels its seats), per the owner's 2026-11-30 word")
         refusal = admin.save_decisions(PROFILES, {**have, **kept}, "scope-profile", why=why, by=by,
                                        force=True)

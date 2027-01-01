@@ -2965,6 +2965,19 @@ rulings on those counts:
   and each opening's `company_id`, and the rules tell the reader to read the
   company first and that a company with no profile stays unread: say so, and a
   generic title there is UNCLEAR.
+  THE OWNER'S OWN WORD (2026-12-31: "yeah thales and palantir are for sure mixed", two
+  companies whose sites will not read to the crawler) stands in for a page only on a
+  profile the owner rules (`scope_review.is_owner(by)`: `by` "owner", or the house label
+  for his answer a session wrote down, "owner (his answer in chat; written by
+  agent:session-…)", which says who wrote the words around his; `check_profile(...,
+  owner=True)`): `owner_said` {on: the day, words: his words as written, cut to
+  `OWNER_SAID_CAP`}, kept on the profile so a reader sees whose word it is. ONLY
+  `buyers` is his; what the company does, the markers and the rest are the session's,
+  and the label says so (blind review, 2026-12-31: a bare "owner" claimed all of it). A
+  model's answer or an agent's write carrying one is refused (store_profiles asks by its
+  own `by`), and the file-wide check reads each profile on file by its own `by`. Thales
+  (Workday: its roles are read by title alone, so most keep waiting) and Palantir (Lever:
+  each ad reads in full) are the first two.
   `check_the_scope_review_reads_the_company_before_its_roles`.
 - **Hold until read (owner, 2026-11-30).** Asked, after that day's review took 274 roles
   off, whether an unclear or unread role at a company that sells to business as well as
@@ -3347,6 +3360,65 @@ rulings on those counts:
     quote that at least two, and at least half, of the company's OTHER ads read that night
     carry word for word is the company describing itself (its "About us" paragraph) and
     grounds nothing unless the role's own title carries it. Sellers do not get it (yet).
+    The other ads are looked in WHOLE (up to `BUYER_AD_CAP`), not cut at `AD_CAP`, since
+    2026-12-31, so a law or "About us" line at the foot of every ad is the company's too.
+  - A SLED SPECIALIST (owner, 2026-12-31: "on the mixed companies, you need to have a
+    specialty agent that can read the roles and knows what the sled jobs are. there are
+    plenty of key words and hints, it will say sled, governments, public sector,
+    municipalities, state and local"). The SLED reader map of that day (1,411 reads at mixed
+    companies since 12-15, 1,342 UNCLEAR) found the reads mostly had nothing to go on: 639
+    of the 1,007 non-seller reads were sent no ad (Workday by title 450, html careers pages
+    155, Idemia's iCIMS 31), and the 368 with one let 9 in (2.4%). So: (1) STAFF_RULES names
+    his words and their kin, and what names no buyer for the job: a law or equal-opportunity
+    line ("protected by federal, state or local laws"), a tax, a benefit or a perk, a wish or
+    a degree line, a place, another country's government (FEDERAL), and, at a company that
+    also sells to federal agencies or defense, "government" or "public sector" in an ad that
+    names federal agencies, defense, the intelligence community or a clearance (FEDERAL). His
+    words count as he gave them; the federal check asks which government the ad means, never
+    discounts them (a first draft made a bare "government" there UNCLEAR: 158 companies, the
+    blind review held that narrowing his words is his call). Prompt guidance, never a code
+    verdict (the 10-27 rule: a role is judged by reading it). (2) `PUBLIC_BUYERS` grants what
+    those rules name and it refused: "city and county customers" (STAFF_RULES' own example),
+    "school and district", school and district superintendents ("superintendent of schools"),
+    state DOTs, stormwater utilities, emergency call handling; never a bare "district" or
+    "district leaders" (a sales district), "superintendent" (a construction one), "utilities",
+    "CAD", "computer-aided dispatch" (a towing fleet's), "emergency call centers" (an alarm
+    firm's), "county customers" or "DOT". "STATE AND LOCAL" NOW NAMES A BUYER ONLY BEFORE ONE
+    ("state and local government", "state, local and education customers") or at the end of
+    a name ("Account Executive, State & Local"): bare in a sentence it is a law or a tax
+    about as often ("protected by federal, state or local laws" is at the foot of about 1
+    ad in 9), an allow-list of what may follow, never a list of what may not; 1 of the 717
+    SLED and MIXED quotes on file no longer grounds (a government-first company's, where
+    grounding is not asked). `names_buyers` refuses a SLED or MIXED quote that names a place
+    `NOT_OUR_GOV` lists (the title guard's list, whole words: "NSW State Government", "UK
+    public sector") unless the quote names the US too or the word is a US seat's own town
+    ("Mexico, MO"). A GUARD FOR THE PLACES IT LISTS ONLY: an unlisted country still grounds
+    as before (it narrows the allow-list, never widens it); none of the 717 quotes is
+    refused by it. Both allow-lists are shared with the sellers' reads. (3) `later_lines`: an
+    ad is sent cut at `AD_CAP`, and about 1 ad in 20 that names a public buyer does so only
+    past it (94 of 2,031 on file), so up to `LATER_LINES` (4) of its later lines that carry a
+    `PUBLIC_BUYERS` word (federal ones set aside), at most `LINE_CAP` (300) characters each
+    and, for a longer line, the window around that word (`_carrying`: a cut at the first 300
+    lost the word it was picked for in 125 of 2,291 lines), are sent to a non-seller's read
+    as "LATER IN THE SAME AD", hints marked as code's, never verdicts. A quote is found in ONE
+    part of what was sent (`opening_parts`: title, places, the ad's cut, each later line, the
+    page), never across the seam between two, where words the ad never says would read as
+    one run. The row's `ad_sha` is of what was sent (`sent_ad`: the cut, plus its later lines
+    when there are any, so an ad with none digests as before), so a new line past the cut is
+    a changed ad. (4) PUT OFF,
+    NEVER STAMPED: a role with no feed ad whose posting page the night's ration cannot pay
+    for is not read title-only (an UNCLEAR no feed would ever offer again: 150 sat so on
+    12-31); it is left unread and unwritten for a night with pages left (`pages_out` in the
+    summary). (5) `held_host`: a posting page on a host held for the owner's ruling
+    (`read_descriptions.WAITING_HOSTS`, TriNet Hire: its AI-input content signal is unset,
+    open problem co-jd-trinet-hire-content-signal) is never fetched here, nor a hop a
+    redirect makes to one (`posting_text`'s `may`); a non-seller there waits, a seller is read
+    without it. NOT YET: a page slot whose fetch comes back empty (a timeout, a robots
+    refusal) still reads the role by its title (blind review, pre-existing; only a transient
+    failure should be put off, and posting_text does not yet say which). What it cannot fix: Workday stays title-only until
+    Cloudflare authorizes the crawler (Thales's roles); by the map's ceiling, perfect wording
+    and grounding reach about 3.5% of ad reads, some 50 to 70 of the ~2,069 buyable roles
+    that can carry an ad, not hundreds. `check_the_sled_reader_at_mixed_companies_knows_the_owners_words_and_the_traps`.
   - SPEND: `STAFF_USD` $1.00 (`--staff-usd`, `ROLE_REVIEW_STAFF_USD`, and the workflow's
     `staff_usd` box on a press; $0.35 until the owner's 2026-12-31 "raise that review cap":
     every run from 12-15 to 12-29 that reached these roles stopped at the $0.35), out of what the

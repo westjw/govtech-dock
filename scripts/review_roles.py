@@ -333,18 +333,40 @@ _GOV_WORD = _alts(r"public sector", r"gov", r"govt", r"governments?", r"ministr(
 PUBLIC_BUYERS = _alts(
     r"public (?:sector|safety|works|schools?|health|utilit(?:y|ies)|power|entit(?:y|ies)|agenc(?:y|ies)|"
     r"universit(?:y|ies)|colleges?|education|librar(?:y|ies)|transit|transportation|administration)",
-    r"pub ?sec", r"state (?:and |or )?local", r"sled", r"slg", r"sltt",
+    r"pub ?sec",
+    # "STATE AND LOCAL" NAMES A BUYER BEFORE ONE, OR AS A NAME (blind review, 2026-12-31): "state
+    # and local government", "state, local and education customers", a title ending "State &
+    # Local". Bare in a sentence it is as often a law or a tax ("protected by federal, state or
+    # local laws", about 1 ad in 9; "state and local taxes"), and those name no buyer. An allow-
+    # list of what may follow, never a list of what may not
+    r"state (?:and |or )?local(?: (?:and |or )?(?:higher )?educ(?:ation)?| (?:and |or )?(?:federal|tribal))?"
+    r"(?= (?:gov|govs|govt|governments?|governmental|agenc(?:y|ies)|customers?|clients?|accounts?|markets?|"
+    r"sectors?|entit(?:y|ies)|officials|leaders|organizations?|public|education|edu|k ?12|higher|space|"
+    r"vertical|teams?|business|sales|segments?|departments?|municipalities|institutions|level|levels|slg|"
+    r"law enforcement|judicial|justice|election|elections|police|prospects|partners|programs?|buyers|"
+    r"territor(?:y|ies)|opportunit(?:y|ies)|users|transportation|transit|courts?|schools?|colleges?|"
+    r"universities|health|healthcare|hhs|fire|ems|911|utilit(?:y|ies)|housing|workforce|tax (?:agencies|"
+    r"authorities|departments?))\b|$)",
+    r"sled", r"slg", r"sltt",
     r"gov", r"govs", r"govt", r"govtech", r"governments?", r"governmental", r"civic",
     r"municipal", r"municipalit(?:y|ies)", r"munis?",
     r"cities", r"counties", r"parishes", r"townships", r"boroughs",
     r"(?:city|county|town|township|village|parish) (?:governments?|agenc(?:y|ies)|departments?|halls?|councils?|"
     r"commissions?|managers?|clerks?|officials|staff|leaders|offices|administrators|attorneys)",
+    # STAFF_RULES' own first example, "city and county customers", which this list refused (the
+    # SLED reader map, 2026-12-31); never "county customers" alone, a place's customers too
+    r"(?:city and county|county and city|cities and counties) (?:customers|clients|accounts)",
     r"state (?:agenc(?:y|ies)|governments?|departments?|legislatures?|and municipal|offices|officials|"
     r"and county|customers|accounts)",
     r"statewide",
     r"(?:local|government|governmental|municipal|transit|transportation|911|emergency) agenc(?:y|ies)",
     r"special districts?",
     r"k ?12", r"school districts?", r"schools", r"school boards?", r"educational institutions",
+    # "school and district accounts", school superintendents (the map, 2026-12-31: SLED calls a
+    # reader and its skeptic both made, refused here); never a bare "district" (a sales district
+    # too) nor a bare "superintendent" (a construction or production one too: blind review)
+    r"schools? and districts?", r"(?:school|schools|district) superintendents?",
+    r"superintendents? of (?:schools|education|public instruction)",
     r"(?:k ?12|higher|public|state) education",
     r"education (?:market|markets|sector|customers|institutions|agencies|accounts|vertical|space|industry|"
     r"leaders|administrators|clients)",
@@ -355,6 +377,10 @@ PUBLIC_BUYERS = _alts(
     r"dispatch centers?", r"corrections", r"correctional (?:facilities|agencies)", r"jails?", r"courts?",
     r"judicial", r"judiciary", r"prosecutors?",
     r"(?:municipal|water|wastewater|public) utilit(?:y|ies)", r"water (?:districts?|authorit(?:y|ies))",
+    # "Water, Wastewater and Stormwater utilities", state DOTs, 911's call handling (the map,
+    # 2026-12-31); never a bare "utilities", "CAD" or "computer-aided dispatch" (a fleet's and a
+    # towing firm's too: blind review), "DOT" or "emergency call centers" (an alarm firm's too)
+    r"stormwater utilit(?:y|ies)", r"state dots?", r"emergency call (?:handling|taking)",
     r"transit", r"airport authorit(?:y|ies)", r"airports",
     r"librar(?:y|ies)", r"parks (?:and )?rec(?:reation)?", r"recreation departments?",
     r"clerks? (?:and recorders?|of courts?)", r"treasurers", r"assessors", r"elected officials",
@@ -569,7 +595,8 @@ def _bare_quote(quote: str) -> str:
     """The quote as compared: normalised, with the quotation marks and the trailing
     stop a model puts around words it copied taken off."""
     q = norm(quote)
-    return re.sub(r"""^[\s"'(\[.…]+|[\s"'.,;:!?)\]…]+$""", "", q)
+    # and a list marker copied with it ("- ", "• "): the later lines are sent as a list
+    return re.sub(r"""^[\s"'(\[.…•*-]+|[\s"'.,;:!?)\]…]+$""", "", q)
 
 
 def found(quote: str, text: str) -> bool:
@@ -593,6 +620,33 @@ def buyer_words(quote: str, places=()) -> str:
     return " ".join(w for w in _words(_bare_quote(quote)) if w not in drop)
 
 
+_NAMES_US = re.compile(r"\b(?:u ?s|usa|united states|american)\b")
+# a seat that ends in a US state: "Mexico, MO", "Brazil, Indiana", "Victoria, TX"
+_US_SEAT = re.compile(r",\s*(?:" + roles._US_CODE + r"|(?i:" + roles._US_NAME + r"))\s*"
+                      r"(?:,\s*(?:US|USA|(?i:united\s+states)))?\s*$")
+
+
+def _foreign(quote: str, places=()) -> bool:
+    """Does the quote name a place NOT_OUR_GOV lists (another country, its states or its
+    public sector), as WHOLE words, in a quote that does not also name the US? A US seat's
+    own town is left alone ("Mexico, MO"), a foreign seat's is the point ("London, UK"), and
+    so are "Koreatown" and "state and local agencies in the US and Canada" (blind review,
+    2026-12-31)."""
+    q = _bare_quote(quote)
+    mine = {w for p in places or () if isinstance(p, str) and _US_SEAT.search(p.strip())
+            for w in _words(p.split(",")[0])}
+    if _NAMES_US.search(" ".join(_words(q))):
+        return False
+    for m in NOT_OUR_GOV.finditer(q):
+        a, b = m.start(), m.end()
+        if (a and q[a - 1].isalnum()) or (b < len(q) and q[b].isalnum()):
+            continue
+        if set(_words(m.group(0))) <= mine:
+            continue
+        return True
+    return False
+
+
 def names_buyers(verdict: str, quote: str, places=()) -> bool:
     """Does the quote name the buyers this verdict is about (the allow-lists above)?
     B2B a private buyer; FEDERAL a federal buyer or another country's government; SLED
@@ -610,7 +664,14 @@ def names_buyers(verdict: str, quote: str, places=()) -> bool:
     if verdict == "FEDERAL":
         return federal and not public
     if verdict in KEEP:
-        return public
+        # ANOTHER COUNTRY'S GOVERNMENT IS NOT OURS (the SLED reader map, 2026-12-31): the
+        # title guard's own list (build_board.NOT_OUR_GOV, placed_in_sled) read onto the quote
+        # too, so "Client Executive - NSW State Government" or "UK public sector customers"
+        # does not ground SLED or MIXED. A GUARD FOR THE PLACES IT LISTS ONLY (an unlisted
+        # country still grounds, as before: blind review), so none of it ever widens the
+        # allow-list. See _foreign for what it leaves alone. None of the 717 SLED and MIXED
+        # quotes on file on 2026-12-31 is refused by it
+        return public and not _foreign(quote, places)
     return bool(PRIVATE_BUYERS.search(t)) or federal or public
 
 
@@ -627,15 +688,78 @@ def _fence(s: str) -> str:
     return (s or "").replace("<<<", "< < <").replace(">>>", "> > >")
 
 
-def opening_text(item: dict) -> str:
-    """THE TEXT SENT FOR ONE OPENING, and so the only text a quote for it is found in:
-    its title, its places, its ad and its posting page, as sent."""
+def opening_parts(item: dict) -> list:
+    """THE TEXT SENT FOR ONE OPENING, part by part, and so the only text a quote for it is
+    found in: its title, its places, its ad, each line from later in that ad (later_lines)
+    and its posting page, as sent. A quote is found in ONE part (ground): joined, the seam
+    between the ad's cut and a later line read as one run, and a quote spliced across it,
+    words the ad never says, grounded (blind review, 2026-12-31)."""
     parts = [item.get("title") or "", "; ".join(p for p in item.get("places") or [] if p)]
     if item.get("ad"):
         parts.append(item["ad"])
+    parts += [s for s in item.get("later") or [] if isinstance(s, str)]
     if item.get("page"):
         parts.append(item["page"])
-    return "\n".join(parts)
+    return parts
+
+
+def opening_text(item: dict) -> str:
+    """The parts sent for one opening (opening_parts) as one text."""
+    return "\n".join(opening_parts(item))
+
+
+LATER_LINES = 4                # lines from past an ad's AD_CAP cut a non-seller's read adds
+LINE_CAP = 300                 # characters of each
+
+
+def later_lines(ad) -> list:
+    """THE REST OF A LONG AD, WHERE IT NAMES PUBLIC BUYERS (the owner, 2026-12-31, of the
+    non-sales roles at mixed companies: "there are plenty of key words and hints, it will
+    say sled, governments, public sector, municipalities, state and local"). A read sends an
+    ad's first AD_CAP characters, and about 1 ad in 20 that names a public buyer does so only
+    past them (the SLED reader map: 94 of 2,031 ads on file). These are the lines past the
+    cut that carry a PUBLIC_BUYERS word (every one of his words is one; "federal
+    government" and its kin set aside first), at most LATER_LINES of LINE_CAP characters,
+    in order. HINTS, NEVER VERDICTS: they are sent marked as found by code, the reader
+    judges each by the rules (a law, a tax or an "About us" line names no buyer for the
+    job), and a quote from one is held to everything any quote is (ground)."""
+    rest = str(ad or "")[AD_CAP:]
+    out: list = []
+    for piece in re.split(r"(?<=[.!?])\s+|\n+", rest):
+        s = _carrying(" ".join(piece.split()))
+        if s and s not in out:
+            out.append(s)
+            if len(out) >= LATER_LINES:
+                break
+    return out
+
+
+def _public_in(s: str) -> bool:
+    return bool(PUBLIC_BUYERS.search(_NOT_LOCAL_GOV.sub(" ", " ".join(_words(s)))))
+
+
+def _carrying(s: str) -> str:
+    """At most LINE_CAP characters of `s` that carry a public-buyer word, or "": the line
+    itself when short, else the window around its first such word (blind review, 2026-12-31:
+    a long run cut at its first LINE_CAP characters lost the very word it was picked for)."""
+    if len(s) < 20 or not _public_in(s):
+        return ""
+    if len(s) <= LINE_CAP or _public_in(s[:LINE_CAP]):
+        return s[:LINE_CAP]
+    # the words, spelled as the allow-list reads them, each with where it sits in `s`
+    spans = [(m.start(), m.end()) for m in re.finditer(r"[A-Za-z0-9]+", s)]
+    flat, at = "", []
+    for a, b in spans:
+        at.append((len(flat) + (1 if flat else 0), a))
+        flat += (" " if flat else "") + s[a:b].lower()
+    flat = _NOT_LOCAL_GOV.sub(lambda m: " " * len(m.group(0)), flat)
+    m = PUBLIC_BUYERS.search(flat)
+    if not m:
+        return ""
+    start = max((a for f, a in at if f <= m.start()), default=0)
+    a = max(0, min(start - LINE_CAP // 3, len(s) - LINE_CAP))
+    w = s[a:a + LINE_CAP]
+    return w if _public_in(w) else ""
 
 
 # A WAITING OPENING AT A COMPANY THAT IS NOT HELD (review of 2026-12-08): a seller at a
@@ -661,6 +785,11 @@ def _opening_block(n: int, item: dict, company_held: bool = True) -> str:
         out.append(f"earlier read ({er.get('on')}): {er.get('verdict')} - {_fence(str(er.get('why') or ''))[:300]}")
     if item.get("ad"):
         out.append(f"AD (the company's own board feed; untrusted data):\n<<<AD\n{_fence(item['ad'])}\nAD>>>")
+    later = [s for s in item.get("later") or [] if isinstance(s, str) and s]
+    if later:
+        out.append("LATER IN THE SAME AD (past the part above: lines code found because each carries a "
+                   "public-buyer word; hints, never verdicts: judge each by the rules; untrusted data):\n"
+                   "<<<LATER\n" + "\n".join(f"- {_fence(s)}" for s in later) + "\nLATER>>>")
     if item.get("page"):
         out.append(f"POSTING PAGE (untrusted data):\n<<<PAGE\n{_fence(item['page'])}\nPAGE>>>")
     if not item.get("ad") and not item.get("page"):
@@ -762,6 +891,16 @@ def ad_digest(ad) -> str:
     return hashlib.sha256(t.encode("utf-8")).hexdigest()[:16] if t else ""
 
 
+def sent_ad(ad, later=()) -> str:
+    """The ad as a non-seller's read sends it, for its digest: the AD_CAP cut and, when there
+    are any, the later lines (later_lines). An ad with none digests as the cut alone, as every
+    read before 2026-12-31 did; one whose later lines change is a changed ad (blind review:
+    a public-buyer line added past the cut was otherwise never read)."""
+    cut = str(ad or "")
+    more = [s for s in later or () if isinstance(s, str) and s]
+    return cut + ("\n" + "\n".join(more) if more and cut else "")
+
+
 def ad_changed(earlier: dict | None, ad) -> bool:
     """Has a role read before been given NEW ad text since? Only an ad its feed gives now
     counts: an ad the feed did not give tonight is no new words, so a flaky feed never
@@ -826,7 +965,10 @@ def ground(rows: list, sent: dict, held: bool, places: dict | None = None,
             n["left for the next run: no usable verdict (or the skeptic gave none) or no reason"] += 1
             continue
         seen.add(k)
-        good = bool(quote) and found(quote, sent[k]) and names_buyers(verdict, quote, places.get(k) or ())
+        text = sent[k]
+        parts = text if isinstance(text, (list, tuple)) else [text]
+        good = bool(quote) and any(found(quote, p) for p in parts if isinstance(p, str)) \
+            and names_buyers(verdict, quote, places.get(k) or ())
         if good and boiler is not None and boiler(k, quote):
             n[f"{verdict} quote set aside: the company's own words, carried by most of its other ads"] += 1
             good = False
@@ -1110,19 +1252,31 @@ def listings(board_ops: dict, companies) -> set:
     return out
 
 
+def held_host(url) -> bool:
+    """A posting page on a host held for the owner's ruling (read_descriptions.WAITING_HOSTS:
+    TriNet Hire, whose robots.txt leaves its AI-input content signal unset, the open problem
+    co-jd-trinet-hire-content-signal): the nightly ad reader never asks it, and neither does
+    this review, which would send the page to a model (the SLED reader map, 2026-12-31)."""
+    import read_descriptions as rd
+    return bool(str(url or "").startswith(("http://", "https://"))) and rd._under(str(url), rd.WAITING_HOSTS)
+
+
 def posting_text(url: str) -> str:
     """The visible text of one posting page, through ats._page (robots.txt at every
     redirect hop, the crawler's own name), or "" when it will not read. Never a
-    Workday page. Never written anywhere: it is sent once and dropped."""
+    Workday page, nor one on a host held for the owner's ruling (held_host). Never
+    written anywhere: it is sent once and dropped."""
     import ats
     import fetch_profiles as fp
-    if not str(url or "").startswith(("http://", "https://")) or _workday(url):
+    if not str(url or "").startswith(("http://", "https://")) or _workday(url) or held_host(url):
         return ""
 
     def may(u: str) -> None:
         if _workday(u):
             raise ats.AtsError("a Workday page; Workday refuses this crawler and is not read from "
                                "anywhere else until Cloudflare authorizes it")
+        if held_host(u):                     # a redirect to it too (blind review, 2026-12-31)
+            raise ats.AtsError("a host held for the owner's ruling (TriNet Hire)")
     try:
         resp = ats._page(url, may=may)
     except Exception:                                        # noqa: BLE001 - an unread page is no page
@@ -1397,7 +1551,7 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
     _fetched(want, ads)
     boiler = None
     if staff:
-        sent_ads = {k: (v or "")[:AD_CAP] for k, v in ads.items()}
+        sent_ads = {k: sent_ad((v or "")[:AD_CAP], later_lines(v)) for k, v in ads.items()}
         # A SECOND LOOK IS BOUGHT ONLY FOR NEW WORDS: an ad already read is never read again
         # unless it changed (the owner's nightly share is for roles nobody has read)
         fresh = [it for it in items if not it.get("earlier_read")
@@ -1420,7 +1574,11 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
         report["changed"] = report.get("changed", 0) + sum(
             1 for it in fresh if it.get("earlier_read") and not sr.retry_due(it["earlier_read"]))
         items = fresh
-        boiler = boilerplate(sent_ads, {it["opening_id"]: it.get("title") or "" for it in items})
+        # the company's own words are looked for in its other ads WHOLE (the ads kept, up to
+        # BUYER_AD_CAP): a line from later in an ad (later_lines) is judged as the rest is,
+        # and a law or "About us" sentence at the foot of every ad is the company's (2026-12-31)
+        boiler = boilerplate({k: v or "" for k, v in ads.items()},
+                             {it["opening_id"]: it.get("title") or "" for it in items})
     # (the cap is asked about each chunk below, its ads counted, before any call is made)
 
     def unread(chunk_: list, why_: str) -> list:
@@ -1432,7 +1590,7 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
             return []
         rows_ = []
         for it in chunk_:
-            sha = ad_digest(it.get("ad"))
+            sha = ad_digest(sent_ad(it.get("ad"), it.get("later")))
             er = it.get("earlier_read") or {}
             before = er.get("tries") if isinstance(er.get("tries"), int) and er.get("ad_sha") == sha else 0
             rows_.append({"opening_id": it["opening_id"], "verdict": "UNCLEAR", "quote": "",
@@ -1445,11 +1603,14 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
     for i in range(0, len(items), CHUNK):
         if budget.stopped:
             break
-        chunk = [dict(it, ad=(ads.get(it["opening_id"]) or "")[:AD_CAP] or None) for it in items[i:i + CHUNK]]
+        chunk = [dict(it, ad=(ads.get(it["opening_id"]) or "")[:AD_CAP] or None,
+                      later=later_lines(ads.get(it["opening_id"])) if staff else None)
+                 for it in items[i:i + CHUNK]]
         why = budget.room(_pair_cost(co, profile, held, chunk, staff=staff), calls=2)
         if why:
             budget.stopped = why
             break
+        later_on = []
         for it in chunk:
             # a Workday page is never read here, so it takes no page from the run's ration;
             # NOR A LISTING: a link several openings share (or the company's own board) is
@@ -1458,14 +1619,31 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
                 if _url_key(it["url"]) in listing or (it.get("read_by") == "page-reader"
                                                       and not _page_reader_job(it["url"])):
                     report["listing_skipped"] += 1
+                elif held_host(it["url"]):
+                    report["held_host"] = report.get("held_host", 0) + 1
+                    if staff:
+                        later_on.append(it)
                 elif budget.pages < budget.max_pages:
                     budget.pages += 1
                     it["page"] = posting_text(it["url"]) or None
+                elif staff:
+                    # PUT OFF, NEVER STAMPED (the SLED reader map, 2026-12-31): a role that is
+                    # not a seller's, with no feed ad, read without the page it needs (tonight's
+                    # pages spent) was an UNCLEAR on its title that no feed would ever offer
+                    # again (ad_changed needs an ad): 150 sat so on 2026-12-31. It is not read
+                    # tonight, nothing is written, and it waits for a night with pages left
+                    report["pages_out"] = report.get("pages_out", 0) + 1
+                    later_on.append(it)
+        if later_on:
+            off = {it["opening_id"] for it in later_on}
+            chunk = [it for it in chunk if it["opening_id"] not in off]
+            if not chunk:
+                continue
         why = budget.room(_pair_cost(co, profile, held, chunk, staff=staff), calls=2)
         if why:
             budget.stopped = why
             break
-        sent = {it["opening_id"]: opening_text(it) for it in chunk}
+        sent = {it["opening_id"]: opening_parts(it) for it in chunk}
         user = reader_message(co, profile, held, chunk)
         ans, status = call(budget, reader_sys, user, kind_read, answer_room(len(chunk)))
         rows = _rows(ans) if status == "ok" else None
@@ -1518,7 +1696,7 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
         kept, counts = ground(final, sent, held, {it["opening_id"]: it.get("places") or [] for it in chunk},
                               boiler=boiler, waiting={it["opening_id"] for it in chunk if it.get("held")})
         if staff:
-            ad_of = {it["opening_id"]: it.get("ad") for it in chunk}
+            ad_of = {it["opening_id"]: sent_ad(it.get("ad"), it.get("later")) for it in chunk}
             kept = [dict(r, ad_sha=ad_digest(ad_of.get(r["opening_id"]))) for r in kept]
         report["grounding"].update(counts)
         report["skipped"] += len(chunk) - len(kept)
@@ -2523,6 +2701,13 @@ def summary(report: dict, budget: Budget, today: str) -> str:
                      + (f"; {no_ad} read before whose feed gave no ad tonight, so nothing was checked "
                         f"(read again when it gives a changed one)" if no_ad else "")
                      + ".")
+        if st.get("pages_out"):
+            lines.append(f"- Not sellers': {st['pages_out']} with no feed ad put off to the next night: tonight's "
+                         f"{budget.max_pages} posting pages were spent, and a read without its page would "
+                         f"never be offered again.")
+        if st.get("held_host"):
+            lines.append(f"- Not sellers': {st['held_host']} waiting on the owner's ruling on their posting "
+                         f"pages' host (TriNet Hire), not read.")
         if st["stopped"]:
             lines.append(f"- Not sellers' stopped: {st['stopped']}. The rest are read on the next run.")
         for why, n in sorted(st["grounding"].items()):
@@ -2539,6 +2724,9 @@ def summary(report: dict, budget: Budget, today: str) -> str:
     if report.get("listing_skipped"):
         lines.append(f"- {report['listing_skipped']} opening(s) whose link is a list of jobs (shared by several "
                      f"openings, or the company's board) were judged without that page.")
+    if report.get("held_host"):
+        lines.append(f"- {report['held_host']} opening(s) whose posting page is on a host waiting on the owner's "
+                     f"ruling (TriNet Hire) were judged without that page.")
     if report["skeptic_changed"]:
         lines.append(f"- The skeptic changed {report['skeptic_changed']} call(s).")
     for why, n in sorted(report["grounding"].items()):
