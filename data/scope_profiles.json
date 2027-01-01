@@ -34136,5 +34136,80 @@
   "sources": [],
   "read_on": "2026-12-31",
   "by": "owner (his answer in chat; written by agent:session-2026-12-31)"
+ },
+ "easyvote-solutions": {
+  "does": "Cloud-based election management software (campaign finance filing/reporting, poll worker management, equipment/asset tracking, inventory management) sold to city, county, and state election offices across the US.",
+  "buyers_why": "Pages repeatedly describe the product as built specifically for city, county, and state election offices, serving over 350 jurisdictions, with no mention of private-sector or consumer customers.",
+  "generic_title_rule": "A generic title like Account Executive at EasyVote would be a government-facing role selling election management software to city, county, and state election offices, since that is the company's entire customer base.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Election Solutions",
+   "Easy CampaignFinance",
+   "Easy PollWorker",
+   "Easy AssetTracker",
+   "Easy Inventory"
+  ],
+  "gov_markers": [
+   "election office",
+   "city, county, and state",
+   "jurisdictions",
+   "election officials",
+   "candidate filings",
+   "campaign finance"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://easyvotesolutions.com/",
+    "quote": "Trusted by more than 350 jurisdictions serving communities of all sizes, EasyVote helps election teams simplify operations, improve communication, and manage complex election processes with confidence."
+   },
+   {
+    "url": "https://easyvotesolutions.com/solutions/",
+    "quote": "EasyVote is the leading and most trusted cloud-based Election Management System designed specifically to streamline the process of running successful elections within city, county, and state election offices."
+   },
+   {
+    "url": "https://easyvotesolutions.com/solutions/campaign-finance-management/",
+    "quote": "City, county, and state election officials can easily communicate with candidates individually or in bulk through the system\u2019s built-in messaging tools."
+   }
+  ],
+  "read_on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01"
+ },
+ "leagueapps": {
+  "does": "Sells a youth sports management software platform (registration, payments, scheduling, communications, website design) to private youth sports clubs, camps, tournaments, leagues, and facilities.",
+  "buyers_why": "All customer examples (Team 91 Lacrosse, Ripken Baseball, Gateway Field Hockey, Total Package Hockey, Atlanta United Training Programs, National Basketball Academy, Easley Baseball) are private youth sports clubs, academies, and businesses, not government or school entities. No mention of city/county parks and recreation departments, school districts, or public agencies as buyers.",
+  "generic_title_rule": "A generic title like Account Executive at LeagueApps would almost certainly target private youth sports organizations (clubs, leagues, camps, facilities) rather than government or education entities, since the pages show no evidence of a public-sector sales motion.",
+  "buyers": "business-first",
+  "confidence": "high",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "clubs",
+   "camps",
+   "tournaments",
+   "leagues",
+   "facilities",
+   "youth sports organization",
+   "business"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://leagueapps.com/",
+    "quote": "Powering Leading Clubs, Camps, Tournaments, Leagues, and Facilities"
+   },
+   {
+    "url": "https://leagueapps.com/case-studies/",
+    "quote": "How LeagueApps helped the NJ Colonials achieve operational efficiencies, streamline their financial management and reporting, and stay competitive in a crowded market."
+   },
+   {
+    "url": "https://leagueapps.com/about/",
+    "quote": "Youth and local sports organizations powered"
+   }
+  ],
+  "read_on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01"
  }
 }

@@ -6,6 +6,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "NALP Features Rain Bird's Steve Barendt in \u201cMake Every Drop Count\u201d Article",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.rainbird.com/news/nalp-features-rain-birds-steve-barendt-make-every-drop-count-article"
@@ -24,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Rain Bird in Golf Course Architecture Magazine",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.rainbird.com/news/rain-bird-golf-course-architecture-magazine"
@@ -34,6 +36,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Sprinkler Nerd Podcast at the Rain Bird Irrigation Pro Summit",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.rainbird.com/news/sprinkler-nerd-podcast-rain-bird-irrigation-pro-summit"
@@ -43,6 +46,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "What 90+ Years of Irrigation Design Still Gets Right: Expert Column by Matt Prucinsky Published by Green Industry Pros",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.rainbird.com/news/what-90-years-irrigation-design-still-gets-right-expert-column-matt-prucinsky-published-green"
@@ -53,6 +57,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Reaching Farther Than Ever: Rain Bird Golf Unveils a New Rotor That Inspires Larger, More Ambitious Course Designs",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Unveils",
    "url": "https://www.rainbird.com/corporate/press-releases/reaching-farther-ever-rain-bird-golf-unveils-new-rotor-inspires-larger"
@@ -62,6 +67,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "The Landscaper\u2019s Guide Podcast Hosts Rain Bird Expert",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.rainbird.com/news/landscapers-guide-podcast-hosts-rain-bird-expert"
@@ -81,6 +87,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Golf Course Industry Highlights Rain Bird in Colonial Country Club Renovation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.rainbird.com/news/golf-course-industry-highlights-rain-bird-colonial-country-club-renovation"
@@ -90,6 +97,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Irrigation & Lighting Features Rain Bird Expert Insights on Maintaining Proper Pressure",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.rainbird.com/news/irrigation-lighting-features-rain-bird-expert-insights-maintaining-proper-pressure"
@@ -99,6 +107,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Rain Bird Recognized by Bob Vila in Best of the Test 2025",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.rainbird.com/news/rain-bird-recognized-bob-vila-best-test-2025"
@@ -108,6 +117,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Rain Bird\u2019s IC System and CirrusPRO Featured in Turf Talk Magazine",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.rainbird.com/news/rain-birds-ic-system-and-cirruspro-featured-turf-talk-magazine"

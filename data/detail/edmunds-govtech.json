@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Edmunds GovTech Launches Ethos Insights, Bringing AI-Powered Answers Local Governments Can Trust",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Edmunds GovTech Introduces Scout, a Secure AI-Powered Year-End Help Assistant for MCSJ Customers",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Edmunds GovTech Launches Client Advisory Board to Put Local Government Voices at the Center of What Comes Next",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-10-22",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-22",
    "headline": "Edmunds GovTech Names John Kristel Chief Executive Officer as Bob Edmunds Sr. Transitions to Executive Chairman",

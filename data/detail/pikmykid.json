@@ -50,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Grant Language Supporting Connected Emergency Response in Schools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pikmykid.com/blog/grant-language-supporting-connected-emergency-response-in-schools"
@@ -60,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "After-Action Reviews That Improve Next-Day Readiness in Schools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pikmykid.com/blog/after-action-reviews-that-improve-next-day-readiness-in-schools"
@@ -70,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Translating Daily School Operations Data into Crisis Intelligence",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pikmykid.com/blog/translating-daily-school-operations-data-into-crisis-intelligence"
@@ -80,6 +83,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Running Integrated Emergency Drills with Local Responders in Schools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pikmykid.com/blog/running-integrated-emergency-drills-with-local-responders-in-schools"
@@ -90,6 +94,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Legal and Privacy Guardrails for Operational Data Sharing In Schools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pikmykid.com/blog/legal-and-privacy-guardrails-for-operational-data-sharing-in-schools"
@@ -100,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Dispatcher View: The First Three Minutes of a School Emergency Explained",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pikmykid.com/blog/dispatcher-view-the-first-three-minutes-of-a-school-emergency-explained"
@@ -110,6 +116,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What Emergency Communication Centers Actually Need from Schools to Improve Response Times",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pikmykid.com/blog/what-emergency-communication-centers-actually-need-from-schools-to-improve-response-times"
@@ -120,6 +127,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Schools Integrate with 911: The Future of Connected Emergency Response",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pikmykid.com/blog/how-schools-integrate-with-911-the-future-of-connected-emergency-response"

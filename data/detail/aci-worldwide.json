@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "ACI Plug-ins for PSPs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/resources/psp-ecommerce-plugins"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Agentic Commerce Needs a Human in the Loop: Theodora Lau on AI, Payments, and Trust",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/blog/theodora-lau-ai-agentic-commerce"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "5 Signs agentic commerce is your next growth channel",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/resources/5-signs-agentic-commerce-is-your-next-growth-channel"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "What contactless can teach us about trust in agentic payments",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/blog/agentic-payments-consumer-trust"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Beyond paying the bill: Why convenience alone isn\u2019t enough",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/blog/bill-payment-experience-beyond-convenience"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Where fraud meets the auto loan: Why the payments flow is your best defense",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/blog/auto-loan-fraud-payments-flow"
@@ -59,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "8 Tactics to improve omnichannel commerce in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/resources/omnichannel-retail-strategy-connected-payments"
@@ -67,7 +74,8 @@
    "date": "2026-11-10",
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
-   "headline": "7 payment actions to recover lost fashion sales",
+   "headline": "7 Payment actions for fashion retailers to recover lost sales",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/resources/fashion-payments-tip-sheet"
@@ -77,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Future of consumer payments: 4 lessons on cards, pay by bank, and AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/blog/pay-by-bank-and-cards-lessons-for-banks"
@@ -86,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-07",
    "headline": "Automate the routine. Humanize the moments that matter.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/blog/automate-the-routine-humanize-the-moments-that-matter"
@@ -95,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-07",
    "headline": "When money is tight, control wins: Why debit is reshaping bill pay",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/blog/why-debit-is-reshaping-bill-pay"
@@ -104,6 +115,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Connected payments: The key to seamless cross-channel experiences",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/blog/connected-payments-omnichannel-revenue-opportunity"

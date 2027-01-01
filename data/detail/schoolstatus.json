@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "School District Newsletters: Best Practices for Family Engagement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.schoolstatus.com/blog/school-district-newsletter-best-practices"
@@ -15,6 +16,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Family Engagement Lessons from Two Districts Cutting Chronic Absenteeism",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.schoolstatus.com/blog/family-engagement-trust-chronic-absenteeism"
@@ -24,6 +26,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Crisis Communication for Schools",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.schoolstatus.com/blog/school-crisis-communication-plan-families"
@@ -33,6 +36,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-18",
    "headline": "New Family Engagement Data Reveals The Most Effective Ways to Reach K-12 Families in the Age of Information Overload",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.schoolstatus.com/blog/press-release-family-engagement-report-2026"
@@ -42,6 +46,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "What One Virginia District Learned When Attendance Data Became Visible",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.schoolstatus.com/blog/attendance-data-visibility-gloucester"
@@ -51,6 +56,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-04",
    "headline": "How to Build a Districtwide Communication Consistency Policy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.schoolstatus.com/blog/districtwide-communication-consistency-policy"
@@ -60,6 +66,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-05",
    "headline": "An Absence Alert Isn\u2019t an Attendance Strategy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.schoolstatus.com/blog/attendance-notifications-vs-interventions"
@@ -69,6 +76,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-22",
    "headline": "Reaching Non-English-Speaking Families Means More Than Translating a Letter",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.schoolstatus.com/blog/reaching-non-english-speaking-families"

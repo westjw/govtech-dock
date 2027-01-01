@@ -2,45 +2,55 @@
  "news": [
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "5 Flexible School Revenue Streams That Families Love to Support",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/5-flexible-school-revenue-streams-that-can-save-your-budget/"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Holiday Favorites from School Nutrition Teams",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/holiday-favorites-from-school-nutrition-teams/"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Breaking Down the USDA Proposed School Meal Rule",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/breaking-down-the-usda-proposed-school-meal-rule/"
   },
   {
    "date": "2026-12-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "6 Cybersecurity Questions to Ask Every K-12 Software Vendor",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/6-cybersecurity-questions-to-ask-every-k12-software-vendor/"
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "How to Avoid Missed School Payments Over the Holiday Break",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/how-to-avoid-missed-school-payments-over-the-holiday-break/"
@@ -50,15 +60,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "How School Nutrition Programs Can Grow \u00c0 La Carte Sales Beyond Snacks and Drinks",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/how-school-nutrition-programs-can-grow-a-la-carte-sales-beyond-snacks-and-drinks/"
   },
   {
    "date": "2026-11-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "The Work Nobody Brags About, and Why We Decided to Make a Big Deal",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/introducing-the-linq-imagine-awards/"
@@ -68,24 +81,29 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "What Are the Big 9 Food Allergens Schools Need to Know? (And the Most Delicious Alternatives)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/what-are-the-big-9-food-allergens-schools-need-to-know-and-the-most-delicious-alternatives/"
   },
   {
    "date": "2026-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "More of Every Dollar for Kids: Why Districts Are Moving to a Digital School Payments System",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/more-of-every-dollar-for-kids-why-districts-are-moving-to-a-digital-school-payments-system/"
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "How to Make the Case for a School Meal Price Increase",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/how-to-make-the-case-for-a-school-meal-price-increase/"
@@ -95,6 +113,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-31",
    "headline": "\u201cLiving in My Future\u201d: Miguel Villarreal on Farmers, Free Lunch and Four Decades in School Food",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/living-in-my-future-miguel-villarreal-on-farmers-free-lunch-and-four-decades-in-school-food/"

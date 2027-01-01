@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Millerbernd Internships \u2013 Real Work Where You Make a Real Difference",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.millerbernd.com/who-we-are/news/internships"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Don't Wait for a Title. Start Leading at Millerbernd Today.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.millerbernd.com/who-we-are/news/leadership-academy"
@@ -73,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Dollars, Sense, And The Trades Advantage",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.millerbernd.com/who-we-are/news/dollars-sense-trades"
@@ -82,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "At Millerbernd, Safety Is More Than a Protocol; It Defines Us in Everything We Do",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.millerbernd.com/who-we-are/news/safety-first"
@@ -91,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Power of Putting People First: Inside Millerbernd's Leadership Philosophy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.millerbernd.com/who-we-are/news/putting-people-first"
@@ -100,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "More Than Equal \u2014 Millerbernd Manufacturing Is Empowering Women to Thrive",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.millerbernd.com/who-we-are/news/manufacturing-women"
@@ -109,6 +115,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Three Generations Strong, Family Continues to Play an Important Role at Millerbernd",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.millerbernd.com/who-we-are/news/lasting-lessons"

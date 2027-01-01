@@ -4823,11 +4823,11 @@
   "by": "agent:sled-review-2026-10-27"
  },
  "evisions::Account Executive": {
-  "verdict": "SLED",
-  "why": "Software built for higher education administration.",
+  "verdict": "UNCLEAR",
+  "why": "The ad describes selling to higher education institutions generally without distinguishing public vs private, and the company profile marks Evisions as mixed public/private buyers, so no quote settles this as SLED or MIXED.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01"
  },
  "incode-technologies::Account Executive": {
   "verdict": "B2B",
@@ -26906,6 +26906,1324 @@
   "quote": null,
   "on": "2026-12-31",
   "by": "agent:role-review-ci-2026-12-31",
+  "ad_sha": ""
+ },
+ "ramp::Manager, Account Manager | Growth": {
+  "verdict": "UNCLEAR",
+  "why": "Generic growth/account management role over SMB and emerging customers with no mention of government or public sector buyers, so per the profile's generic-title rule this reads as core business customers, but it waits since held-until-read requires a SLED/MIXED quote.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01"
+ },
+ "cribl-inc::Regional Sales Manager, NYC Metro (Enterprise)": {
+  "verdict": "UNCLEAR",
+  "why": "No company profile exists yet to contextualize this generic Enterprise RSM title, and the ad itself describes Fortune 100 enterprise customers with no mention of public sector or government buyers.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01"
+ },
+ "easyvote-solutions::Account Manager": {
+  "verdict": "SLED",
+  "why": "EasyVote is not held until read and its entire customer base is city, county, and state election offices per its profile, so a generic Account Manager title defaults to that government-facing business; however no quote exists in this opening's own text.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01"
+ },
+ "esri::Account Manager - Commercial": {
+  "verdict": "B2B",
+  "why": "The role is explicitly on Esri's Commercial team, which the profile lists as a non-government industry segment selling to businesses.",
+  "quote": "As an Account Manager on Esri\u2019s Commercial team, you\u2019ll build relationships with new and existing customers",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01"
+ },
+ "esri::Sales Manager - Infrastructure": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The Infrastructure team here is defined by utilities, AEC, and natural resources, matching the profile's non-gov Infrastructure account team (electric, gas, telecom, rail), not the public Water Utility team.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01"
+ },
+ "esri::Sr. Account Manager - AEC (Key Accounts)": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: AEC is explicitly listed in the profile's non_gov_markers as a commercial industry line, and the ad repeatedly ties the role to the AEC industry with no public-sector language.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01"
+ },
+ "esri::Sr. Account Manager - Commercial": {
+  "verdict": "B2B",
+  "why": "This role is explicitly on Esri's Commercial industry team, a non-government segment per the profile, with the ad referencing only commercial business and industry.",
+  "quote": "As a Senior Account Manager on Esri\u2019s Commercial team, you\u2019ll build strategic relationships with large, complex customers",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01"
+ },
+ "esri::Sr. Sales Manager - Infrastructure": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: This senior Infrastructure sales manager role is tied to utilities, AEC, and natural resources, matching the profile's non-gov Infrastructure account team definition rather than the public Water Utility team.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01"
+ },
+ "social-news-desk::Account Executive, CivAll": {
+  "verdict": "SLED",
+  "why": "The ad explicitly names CivAll's buyers as cities, counties, state agencies and special districts, squarely matching the SLED definition, and this is the role's own text, not just the company profile.",
+  "quote": "We're hiring Account Executives to sell CivAll to cities, counties, state agencies and special districts across the country.",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01"
+ },
+ "zonar-systems::Account Executive (2 open roles)": {
+  "verdict": "UNCLEAR",
+  "why": "Company is held until read; this LATAM-based role's ad gives no buyer segment words tying it to SLED or government, only generic B2B sales language.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01"
+ },
+ "palantir-technologies::Backend Software Engineer - Application Development": {
+  "verdict": "UNCLEAR",
+  "why": "Generic backend engineering role with no named buyer or customer segment in the ad text.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "29a27a3e3fe50dfd"
+ },
+ "palantir-technologies::Backend Software Engineer - Defense": {
+  "verdict": "FEDERAL",
+  "why": "The role is explicitly tied to Palantir's defense vertical building for militaries and the modern warfighter.",
+  "quote": "Palantir's defense product vertical builds mission-critical products for the modern warfighter.",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "1c73d90f01889bf4"
+ },
+ "palantir-technologies::Backend Software Engineer - Infrastructure": {
+  "verdict": "UNCLEAR",
+  "why": "Describes public and private sector institutions generically without naming US state/local or federal buyers specifically tied to this role.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "4124ec26198a955d"
+ },
+ "palantir-technologies::Backend Software Engineer - Infrastructure, Foundations": {
+  "verdict": "UNCLEAR",
+  "why": "Describes public and private sector institutions generically without naming specific buyers for this role.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "a2802c300b2c77b5"
+ },
+ "palantir-technologies::Commercial Administrative Business Partner": {
+  "verdict": "UNCLEAR",
+  "why": "Internal administrative support role naming no external buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "d059721862dd6d4b"
+ },
+ "palantir-technologies::Commercial Contracts Specialist": {
+  "verdict": "B2B",
+  "why": "The role's own duties name support for commercial customer contracts specifically.",
+  "quote": "support our rapidly growing portfolio of commercial customers",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "c7da68e79245a1b0"
+ },
+ "palantir-technologies::Deal Team - Business Affairs": {
+  "verdict": "B2B",
+  "why": "The role's duties are defined around engaging and negotiating deals with commercial customers.",
+  "quote": "proactively engage with existing and prospective commercial customers, leading the structuring and negotiation of deal terms",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "d74fcbf9d08c0f33"
+ },
+ "palantir-technologies::Deployment Strategist": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions troops, healthcare policy, and refugee aid generically as customer examples but names no specific US state/local/education or federal buyer for this role; requires Korean language, suggesting international deployment.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "eb1a7a0405af7a45"
+ },
+ "palantir-technologies::Deployment Strategist - Intel": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Requiring an active Full Scope Poly clearance ties this role to intelligence community customers.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "bb7893ad8a1dffce"
+ },
+ "palantir-technologies::Deployment Strategist - Warp Speed": {
+  "verdict": "UNCLEAR",
+  "why": "Focused on revitalizing American manufacturing/industrial base with no named US state/local/education government buyer; requires U.S. Person status suggesting federal-adjacent work but no explicit federal agency or defense named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "1cf23e203f80082e"
+ },
+ "palantir-technologies::DevOps Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Internal infrastructure role with a clearance eligibility mention but no named buyer or customer for the work.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "efb3e7a904564e12"
+ },
+ "palantir-technologies::Forward Deployed AI Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Generic customer-facing AI engineering role with no named buyer or government/commercial segment.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "4387e42871f912eb"
+ },
+ "palantir-technologies::Forward Deployed Enablement Engineer - Customer Success": {
+  "verdict": "UNCLEAR",
+  "why": "Describes support for commercial customers generically without naming government buyers.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "f4d2333e6ca3db99"
+ },
+ "palantir-technologies::Forward Deployed Engineer - Mixed Reality": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Ties the role to battlefield, Warfighters, and Defense/Intel industry product lifecycles, all federal/defense markers.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "e9a39d56b3e6b239"
+ },
+ "palantir-technologies::Forward Deployed Reliability Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Generic mission-critical customer support role, no buyer named beyond citizenship requirement.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "c3e1a2b8a2c6c2f7"
+ },
+ "palantir-technologies::Forward Deployed Software Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No named government or commercial buyer beyond generic customer language.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "430598579f236a0b"
+ },
+ "palantir-technologies::Forward Deployed Software Engineer - Edge Autonomous Systems": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Requires an active or eligible US security clearance, a clear federal marker even though commercial uses are mentioned.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "c208100d8d727b11"
+ },
+ "palantir-technologies::Forward Deployed Software Engineer - Intel": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Requires an active Full Scope Poly clearance, an intelligence-community marker.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "555b29a552f7aa0b"
+ },
+ "palantir-technologies::Forward Deployed Software Engineer - Tactical Edge": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions generic customers and flight delays/money laundering examples, no specific SLED or federal buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "698e0cefa6a42462"
+ },
+ "palantir-technologies::Forward Deployed Software Engineer - Warp Speed": {
+  "verdict": "UNCLEAR",
+  "why": "Focused on industrial manufacturing customers, no government buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "79ab59dce1db5f6c"
+ },
+ "palantir-technologies::Forward Deployed Software Engineer, New Grad - Commercial": {
+  "verdict": "B2B",
+  "why": "Title explicitly marks this as a commercial role and describes hospital/factory/supply-chain customer settings, no government buyer named.",
+  "quote": "Forward Deployed Software Engineer, New Grad - Commercial",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "62483525ce86614a"
+ },
+ "palantir-technologies::Full Stack Software Engineer - Application Development": {
+  "verdict": "UNCLEAR",
+  "why": "Describes Foundry platform work generically for business customers without naming government buyers.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "574fe9905f2da428"
+ },
+ "palantir-technologies::Incident Management Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Generic incident response role serving unnamed customers, no buyer specified.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "399bf9c17846e77f"
+ },
+ "palantir-technologies::Information Security Engineer - Infrastructure Security": {
+  "verdict": "UNCLEAR",
+  "why": "Internal corporate security role with no named buyer or customer base.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "bd40537dc745d207"
+ },
+ "palantir-technologies::Information Security Engineer - Insider Risk": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Internal security role requiring an active TS/SCI clearance, a federal marker naming this specific job.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "c8905b68fc05ee2f"
+ },
+ "palantir-technologies::Mixed Reality Developer": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: The role's own words tie its work to the battlefield and defense/intel product lifecycles and require an active US security clearance.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "5a9288a435f4658d"
+ },
+ "palantir-technologies::Neurodivergent Fellowship": {
+  "verdict": "UNCLEAR",
+  "why": "A general recruitment fellowship naming no specific government or commercial buyer for the role's actual work.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "8c6a4b726c7303a9"
+ },
+ "palantir-technologies::People Partner": {
+  "verdict": "UNCLEAR",
+  "why": "Internal HR role with no buyer named in its own words.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "5c90c0fb46af6e4e"
+ },
+ "palantir-technologies::Platform Engineer - Identity Infrastructure": {
+  "verdict": "UNCLEAR",
+  "why": "Internal security/identity infrastructure role serving corporate and customer infrastructure broadly, naming no specific government or commercial buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "a47c839b48e5c690"
+ },
+ "palantir-technologies::Platform Intelligence Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Internal analytics role focused on Palantir's own business operations, naming no external buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "6045e750b21d30d9"
+ },
+ "palantir-technologies::Product Designer, Internship": {
+  "verdict": "UNCLEAR",
+  "why": "Generic design internship naming no specific buyer beyond visiting unnamed customer offices.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "256f6a2b06f05928"
+ },
+ "palantir-technologies::Product Designer, New Grad": {
+  "verdict": "UNCLEAR",
+  "why": "Generic design role naming no specific buyer beyond unnamed customers.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "47abc905c338f780"
+ },
+ "palantir-technologies::Revenue Accounting Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance role naming no specific buyer segment.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "2e1e391284afb3e8"
+ },
+ "palantir-technologies::Sales": {
+  "verdict": "UNCLEAR",
+  "why": "Sales role targeting unnamed large institutions, not naming SLED or federal buyers specifically, and this is a sales role regardless.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "25e47ba3cc86ecad"
+ },
+ "palantir-technologies::Senior Backend Software Engineer - Application Development": {
+  "verdict": "UNCLEAR",
+  "why": "Generic engineering role naming no specific buyer segment beyond unnamed customers and industries.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "543ab5b0816d6012"
+ },
+ "palantir-technologies::Senior Backend Software Engineer - Infrastructure": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions intelligence analysts only as one example among several user types (research scientists, aerospace engineers, economic forecasters) in general product-description language, not naming a specific public-sector or federal buyer for this job's own work; the rest is generic product/platform description shared across ads.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "4124ec26198a955d"
+ },
+ "palantir-technologies::Senior Front End Software Engineer - Application Development": {
+  "verdict": "UNCLEAR",
+  "why": "Describes Foundry application development generically without naming government or commercial customers specifically.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "8b15d2f212f6087c"
+ },
+ "palantir-technologies::Senior Identity Security Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: The role explicitly names US Government identity planes and requires a clearance, tying it to federal work.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "aca8ae506f5947dc"
+ },
+ "palantir-technologies::Senior Revenue Accountant": {
+  "verdict": "UNCLEAR",
+  "why": "A corporate finance role describing revenue recognition processes with no named buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "c63a5cb6f296d092"
+ },
+ "palantir-technologies::Senior Software Engineer - Autonomous Systems": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: The role builds C2 software for military missions and requires a security clearance.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "31ac4772203a400e"
+ },
+ "palantir-technologies::Senior Software Engineer - Observability": {
+  "verdict": "UNCLEAR",
+  "why": "A clearance requirement alone names no specific buyer; the role's own duties describe internal observability infrastructure with no government or commercial customer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "3a1ae8ad42efedc4"
+ },
+ "palantir-technologies::Senior Software Engineer, Network Infrastructure": {
+  "verdict": "UNCLEAR",
+  "why": "Internal network infrastructure role with no named buyer or government/commercial distinction.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "f7a6845b3c75908e"
+ },
+ "palantir-technologies::Senior Software Engineer, Substrate": {
+  "verdict": "UNCLEAR",
+  "why": "Internal infrastructure/Kubernetes platform role with no named buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "fa0b728dd750bb32"
+ },
+ "palantir-technologies::Site Reliability Operations Analyst - Commercial": {
+  "verdict": "B2B",
+  "why": "Title marks this as the Commercial line, naming private buyers for this specific role.",
+  "quote": "Site Reliability Operations Analyst - Commercial",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "388df0388f5d746d"
+ },
+ "palantir-technologies::Software Engineer - Apollo Platform": {
+  "verdict": "MIXED",
+  "why": "The role's own words name both commercial and government customers it serves.",
+  "quote": "powering deployment of software for both Palantir and its customers in the commercial and government space",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "4508ea4db8609dd9"
+ },
+ "palantir-technologies::Software Engineer - Apollo Systems": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: The role names military hardware (Army trucks) and highly regulated defense environments (IL-5) as part of what this job's infrastructure supports.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "9504047bd68d24a6"
+ },
+ "palantir-technologies::Software Engineer - Core Interfaces": {
+  "verdict": "UNCLEAR",
+  "why": "Describes generic cross-application frontend frameworks with no named buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "28669be17165e782"
+ },
+ "palantir-technologies::Software Engineer - Defense Applications": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Title and body explicitly tie this role to building applications for the US military.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "c08b251d45ad5b46"
+ },
+ "palantir-technologies::Software Engineer - Developer Productivity": {
+  "verdict": "UNCLEAR",
+  "why": "Internal developer-productivity role with no named buyer beyond generic mentions of developers across fields; no SLED or specific business customer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "5b1056cfa158a35c"
+ },
+ "palantir-technologies::Software Engineer - Edge": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Requires active US security clearance and serves frontline/defense-type customers, indicating federal/defense work.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "0a3504663e6b7151"
+ },
+ "palantir-technologies::Software Engineer - Edge AI Systems": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Explicitly supports defense sector customers and tactical military deployments, with a clearance requirement.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "88491498faf3fcab"
+ },
+ "palantir-technologies::Software Engineer - Environment Platform": {
+  "verdict": "UNCLEAR",
+  "why": "Internal infrastructure/platform role with no named government or business buyer in its own text.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "5ec777add4fd4ad6"
+ },
+ "palantir-technologies::Software Engineer - Frontend Developer Productivity": {
+  "verdict": "UNCLEAR",
+  "why": "Internal frontend infrastructure tooling role with no named buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "2d9a6c46d8ad69c3"
+ },
+ "palantir-technologies::Software Engineer - Mission Manager": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Role's own description ties it specifically to US Government customers and requires a security clearance.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "bd287ea0aa3fc802"
+ },
+ "palantir-technologies::Software Engineer, Internship": {
+  "verdict": "UNCLEAR",
+  "why": "General internship role naming only generic public/private sectors and various professions, no specific SLED buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "ccc8697c3d594908"
+ },
+ "palantir-technologies::Software Engineer, Internship - Defense Tech": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Builds Gotham defense capabilities used by militaries in command centers and battlefronts.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "01cf6201523861bd"
+ },
+ "palantir-technologies::Software Engineer, Internship - Infrastructure": {
+  "verdict": "UNCLEAR",
+  "why": "Internal infrastructure internship with no named government or business buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "a3c331f60c9a622f"
+ },
+ "palantir-technologies::Software Engineer, Internship - Production Infrastructure": {
+  "verdict": "FEDERAL",
+  "why": "Explicitly powers infrastructure for civil and defense agencies in highly sensitive environments and requires a clearance.",
+  "quote": "used by advanced civil and defense agencies worldwide to power their infrastructure in highly sensitive environments",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "a0b7d22a2135de3e"
+ },
+ "palantir-technologies::Software Engineer, New Grad": {
+  "verdict": "UNCLEAR",
+  "why": "General new-grad engineering role naming only generic public/private sectors and professions, no specific SLED buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "892f018e84447806"
+ },
+ "palantir-technologies::Software Engineer, New Grad - Defense": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Works on Gotham deployed at government and defense institutions, with a clearance requirement, naming defense/intelligence users.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "844eb90db99b07c8"
+ },
+ "palantir-technologies::Software Engineer, New Grad - Infrastructure": {
+  "verdict": "UNCLEAR",
+  "why": "Generic infrastructure engineering role with no mention of government, commercial, or defense buyers tied to this job.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "c968704b733cf640"
+ },
+ "palantir-technologies::Software Engineer, New Grad - Production Infrastructure": {
+  "verdict": "FEDERAL",
+  "why": "The role explicitly powers infrastructure for civil and defense agencies, warfighters and government workers, and requires eligibility for a US security clearance.",
+  "quote": "used by advanced civil and defense agencies worldwide to power their infrastructure in highly sensitive environments",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "08bbf5b4d5e83737"
+ },
+ "palantir-technologies::Support Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "This is an internal IT support role for Palantir's own offices and executives, naming no external buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "0a679294018cda70"
+ },
+ "palantir-technologies::Talent Coordinator": {
+  "verdict": "UNCLEAR",
+  "why": "Internal recruiting coordination role with no mention of any buyer or customer segment.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "c979da51d32fe8b3"
+ },
+ "palantir-technologies::Talent Strategist": {
+  "verdict": "UNCLEAR",
+  "why": "Internal recruiting role with no mention of any buyer or customer segment.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "e423d0171fd8003b"
+ },
+ "palantir-technologies::Technical Program Manager (TPM)": {
+  "verdict": "UNCLEAR",
+  "why": "Generic TPM role with no named buyer; mentions a security clearance as a value-add but not tied to defense work specifically.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "8a251e154a68bf8d"
+ },
+ "palantir-technologies::Technical Program Manager (TPM) - Defense": {
+  "verdict": "FEDERAL",
+  "why": "The role sits squarely in Palantir's defense vertical building products for the modern warfighter and militaries, with a clearance requirement.",
+  "quote": "Palantir's defense product vertical builds mission-critical products for the modern warfighter.",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "33c9bcbc605983e0"
+ },
+ "palantir-technologies::Technical Program Manager - Security": {
+  "verdict": "UNCLEAR",
+  "why": "Internal security engineering program management role with no named external buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "ff934e8ca05f0383"
+ },
+ "palantir-technologies::Technical Writer": {
+  "verdict": "UNCLEAR",
+  "why": "Generic technical writing role serving unspecified Palantir customers with no named buyer segment.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "e80f641f3efd4bc6"
+ },
+ "palantir-technologies::Web Application Developer - Defense": {
+  "verdict": "FEDERAL",
+  "why": "The role builds frontend applications for Palantir's defense offering used by militaries in command centers and battlefronts.",
+  "quote": "Palantir's defense product vertical builds mission-critical products for the modern warfighter.",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "482a2d2f7a103886"
+ },
+ "palantir-technologies::Web Design Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Internal marketing/communications role maintaining the company website, naming no buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "505d9dbd7d587176"
+ },
+ "palantir-technologies::Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial": {
+  "verdict": "B2B",
+  "why": "The title and track are explicitly designated Commercial, distinguishing it from government/defense internship tracks.",
+  "quote": "Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "7078e2e87776a982"
+ },
+ "palantir-technologies::Year at Palantir - Software Engineer, Internship": {
+  "verdict": "UNCLEAR",
+  "why": "Describes FDSE and Software Engineer tracks generically, naming products and generic customers but no specific US SLED or federal buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "7078e2e87776a982"
+ },
+ "palantir-technologies::Information Security Engineer, Internship": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: The requirement for a US security clearance ties this internal security role to federal/defense work, consistent with the federal markers defined for this company.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "95200552b3f13acc"
+ },
+ "palantir-technologies::International Tax Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance/tax role with no named buyers at all.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "bb8080806a618cde"
+ },
+ "palantir-technologies::Legal Operations Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Internal legal operations role, no buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "ffab186d06e0d246"
+ },
+ "palantir-technologies::Contract Operations": {
+  "verdict": "UNCLEAR",
+  "why": "Internal deal/contract operations role supporting sales and legal, no specific buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "51c760268b5417d0"
+ },
+ "palantir-technologies::Security Systems Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Physical security role protecting Palantir's own offices and people, not tied to any customer buyer; clearance only 'a plus'.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "67407f32597d984f"
+ },
+ "palantir-technologies::Software Engineer \u2013 Query Engines": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering role on Foundry's data infrastructure serving generic hospitals and supply chains, no specific SLED or federal buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "584ef298f8033dcd"
+ },
+ "palantir-technologies::Procurement Operations Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance/procurement operations role, no buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "843444d7b3d4c89b"
+ },
+ "palantir-technologies::Senior Manager, Corporate Accounting": {
+  "verdict": "UNCLEAR",
+  "why": "Internal corporate accounting role, no buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "c4deb5ca7624dd3a"
+ },
+ "palantir-technologies::Data Engineer - Talent Acquisition Operations": {
+  "verdict": "UNCLEAR",
+  "why": "Internal recruiting/data engineering role supporting Palantir's own hiring operations, no buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "56802e24b604cb2b"
+ },
+ "palantir-technologies::Compliance Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal security compliance role dealing with commercial and international frameworks, no specific SLED or federal buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "a69dc0777f444a0b"
+ },
+ "palantir-technologies::Meritocracy Fellowship": {
+  "verdict": "UNCLEAR",
+  "why": "Generic fellowship leading into forward-deployed or software teams, no specific buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "935a875b72535f3f"
+ },
+ "palantir-technologies::Physical Security Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal corporate physical security role protecting Palantir's own facilities and employees; no public buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "8cb0dd01ac4bfaef"
+ },
+ "palantir-technologies::Software Engineer, Internship - Query Engines": {
+  "verdict": "UNCLEAR",
+  "why": "Describes Foundry's data infrastructure and hospital examples generically without naming a government buyer for this role.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "167d74f7195faf99"
+ },
+ "palantir-technologies::Software Engineer, New Grad - Query Engines": {
+  "verdict": "UNCLEAR",
+  "why": "Same generic Foundry query engine work, no named government or public sector buyer tied to this role.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "6b2306bf9293a124"
+ },
+ "palantir-technologies::Forward Deployed Software Engineer, Internship - Warp Speed": {
+  "verdict": "B2B",
+  "why": "The role is tied to manufacturing customers on the factory floor, a commercial industrial base line, not government.",
+  "quote": "Warp Speed builds on years of excellence in manufacturing to resurrect & revitalize the American Industrial Base",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "ec12af29dc382651"
+ },
+ "palantir-technologies::Forward Deployed Software Engineer, New Grad - Warp Speed": {
+  "verdict": "B2B",
+  "why": "Same Warp Speed manufacturing line naming factory floor customers, a commercial buyer, not a government one.",
+  "quote": "Warp Speed builds on years of excellence in manufacturing to resurrect & revitalize the American Industrial Base",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "7bdf884f5cc6b6db"
+ },
+ "palantir-technologies::Talent Program Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal HR/talent and events role supporting Palantir's own employees, no buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "2b1624603b1e5ea7"
+ },
+ "palantir-technologies::Finance Operator": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance/legal operator role supporting the CFO's office, no buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "17ad8a66d5a15fa4"
+ },
+ "palantir-technologies::Finance Operator Intern": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance/legal intern role supporting the OCFO, no buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "55f31a31311506af"
+ },
+ "palantir-technologies::Regulatory Attorney": {
+  "verdict": "UNCLEAR",
+  "why": "Internal legal/compliance role focused on international regulatory jurisdictions, not naming US state or local buyers.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "815c1db4fc2dac9e"
+ },
+ "palantir-technologies::Sales Finance Operations Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance operations/tax role supporting Sales Finance processes, no buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "215a4bb931cbb7d6"
+ },
+ "palantir-technologies::Software Engineer - Applied AI, Defense Applications": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: The role builds AI agents for defense and intelligence users and requires a US security clearance.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "dea742d2e4c6736f"
+ },
+ "palantir-technologies::Talent Program and Events Strategist": {
+  "verdict": "UNCLEAR",
+  "why": "Internal recruiting/events strategy role for Palantir's own hiring programs, no buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "9b24d47d8fb7ce3e"
+ },
+ "palantir-technologies::Intellectual Property Counsel": {
+  "verdict": "UNCLEAR",
+  "why": "Internal legal/IP role with no named buyer or customer segment.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "1f0616cf4f0a24e8"
+ },
+ "palantir-technologies::Backend Software Engineer - Data Connectors": {
+  "verdict": "UNCLEAR",
+  "why": "Describes connector platform work for Foundry/AIP customers generically, no specific government or commercial buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "cc238a3f10af2525"
+ },
+ "palantir-technologies::Software Engineer, Internship - Sovereign AI Systems": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions security clearance as beneficial but not required, and high-stakes operational environments generically; no specific federal or SLED buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "01b9edb401373344"
+ },
+ "palantir-technologies::Software Engineer, Internship - Data Connectors": {
+  "verdict": "UNCLEAR",
+  "why": "Generic connector infrastructure work for Foundry customers, no specific buyer segment named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "c270ad0ecdb865b0"
+ },
+ "palantir-technologies::Senior Tax Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal corporate tax role, no buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "c9e9b8f432bfcbb5"
+ },
+ "palantir-technologies::Information Systems Security Engineer": {
+  "verdict": "FEDERAL",
+  "why": "The role's own words tie it to USG facilities, DoD compliance standards, and requires an active DoD clearance.",
+  "quote": "Apply STIGs/SRGs to operating systems and applications, ensuring compliance with DoD standards.",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "6a4fb2967809a921"
+ },
+ "palantir-technologies::Site Reliability Operations Analyst - Legal": {
+  "verdict": "UNCLEAR",
+  "why": "Internal operations/legal support role with no named buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "ebe77754aaa6f8ac"
+ },
+ "palantir-technologies::Software Engineer, Internship - Connectivity Platform and Product": {
+  "verdict": "UNCLEAR",
+  "why": "Generic connectivity product work for Foundry, no specific buyer segment named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "3d69395de17dfc23"
+ },
+ "palantir-technologies::Supply Chain Security Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal vendor/supply chain security role, no buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "a384c25374478828"
+ },
+ "palantir-technologies::International Accounting Senior Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance/accounting role, no buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "5b1aeada3ea751dd"
+ },
+ "palantir-technologies::Industrial Security Specialist": {
+  "verdict": "FEDERAL",
+  "why": "The role explicitly supports the DoD mission and USG accredited facilities, requiring an active DoD Top Secret clearance.",
+  "quote": "The Industrial Security Specialist will partner with our FSOs and broader Industrial Security Team to plan for the future in support of our Department of Defense (DoD) mission.",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "587901865e071b7f"
+ },
+ "palantir-technologies::Endpoint Systems Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Internal IT endpoint engineering role serving Palantir's own employees, no external buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "bd7ad7f75f615a17"
+ },
+ "palantir-technologies::Support Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Generic IT help desk support role with no naming of government, commercial, or any specific buyer/customer base.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "286cd4e435359fdf"
+ },
+ "palantir-technologies::Workplace Operations Lead": {
+  "verdict": "UNCLEAR",
+  "why": "Internal office operations role managing facilities and workplace experience; names no customer or buyer at all.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "78e419e717e164ab"
+ },
+ "palantir-technologies::Full Stack Software Engineer - Sovereign AI Platform": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The role's own description ties its work to enterprise AI customers, naming no government buyer for this job.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "a1457347b8843409"
+ },
+ "palantir-technologies::Sales Finance Strategist": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance/forecasting role; does not name any specific government or commercial buyer for the work.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "b52ffeed1a8374a2"
+ },
+ "palantir-technologies::Software Engineer - Connectivity Platform and Product": {
+  "verdict": "UNCLEAR",
+  "why": "Describes connecting customer systems to Foundry generically without naming government or commercial buyers specifically.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "886e4b2291e136fc"
+ },
+ "palantir-technologies::Software Engineer, New Grad - Privacy & Civil Liberties Engineering": {
+  "verdict": "FEDERAL",
+  "why": "The role's own words describe military operations and the Law of Armed Conflict as its core domain, tying it to defense customers.",
+  "quote": "Effective military operations should not be at odds with protecting civilians and upholding the Law of Armed Conflict",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "6e31e130b89872a6"
+ },
+ "palantir-technologies::Software Engineer, Internship - Privacy & Civil Liberties Engineering": {
+  "verdict": "FEDERAL",
+  "why": "Same team description naming military operations and national security as the work's domain, tying it to defense customers.",
+  "quote": "Effective military operations should not be at odds with protecting civilians and upholding the Law of Armed Conflict",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "57e9fab680a996c8"
+ },
+ "bidgely::Director, Project Management": {
+  "verdict": "UNCLEAR",
+  "why": "Describes customer onboarding/program management for strategic accounts but does not name government or public-sector buyers, only 'utility' customers generically.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "0b6b40dd1e2a2c44"
+ },
+ "bidgely::Senior Technical Program Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Focuses on utility implementation work but does not distinguish public/municipal utility buyers from private ones.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "6d9f541168b9440f"
+ },
+ "bidgely::Business Strategy & Growth Associate- AI Enablement": {
+  "verdict": "UNCLEAR",
+  "why": "Describes work across marketing, sales, and product tracks for utility customers generally, without naming public-sector or municipal buyers specifically.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "c8a19f938cb3dc93"
+ },
+ "bidgely::Head of Finance": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance leadership role; names no specific buyer segment, only company-wide financial operations.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "767e771134a7402d"
+ },
+ "bidgely::SVP & GM, Data Center": {
+  "verdict": "UNCLEAR",
+  "why": "Focuses on data centers, hyperscalers, and utility grid flexibility business but does not name government, municipal, or public-sector buyers.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "4db2f55bed054592"
+ },
+ "bidgely::Director of Product Marketing": {
+  "verdict": "UNCLEAR",
+  "why": "Product marketing role tied to sales and customers broadly, no mention of public-sector or government-specific buyers.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "84d07ea5c1df7464"
+ },
+ "bidgely::Production Support Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Support role for Bidgely's utility customers generally; no language naming municipal, public, or government utility buyers specifically.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "40ad63b12a410314"
+ },
+ "bidgely::CMO - Chief Marketing Officer": {
+  "verdict": "UNCLEAR",
+  "why": "Describes utility buyers broadly (executives in customer ops, IT, energy efficiency, grid planning) without naming public-sector or municipal utilities specifically.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "375541bc2a73fd1d"
+ },
+ "d2l::Professional Services and Support": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content is available beyond the title, which names no buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "d2l::Professional Services and Support Professional Services and Support": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content is available beyond the title, which names no buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "d2l::Sales Sales": {
+  "verdict": "UNCLEAR",
+  "why": "This is a generic department landing page listing many sub-teams (K-12, Higher Education, Corporate, etc.) without identifying a specific opening or role; it is not a single job tied to a specific buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "everlaw::Software Engineer I": {
+  "verdict": "UNCLEAR",
+  "why": "Generic engineering role with no mention of government, public sector, or specific buyer segments.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "ec550758d2c6771d"
+ },
+ "everlaw::Product Marketing Manager (Corporations)": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The role is explicitly scoped to in-house corporate legal teams and enterprise buyers, naming no government segment.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "11eba4c59a233f13"
+ },
+ "everlaw::Customer Success Manager I": {
+  "verdict": "B2B",
+  "why": "The role's book of business is explicitly plaintiff law firms and enterprise accounts, not government legal offices.",
+  "quote": "You'll partner with plaintiff U.S. law firms, from small and mid-market practices to select enterprise accounts",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "d456095dadfce577"
+ },
+ "everlaw::Software Engineer, Platform": {
+  "verdict": "FEDERAL",
+  "why": "The role's own words tie its compliance and environment scope to FedRAMP and federal environments, not state or local government.",
+  "quote": "Build and maintain log, metric, and alert infrastructure across commercial and federal environments using tools such as Datadog, Grafana, Prometheus, and PagerDuty",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "d9000e8a22afa525"
+ },
+ "everlaw::Director, Recruiting": {
+  "verdict": "UNCLEAR",
+  "why": "Internal corporate recruiting leadership role naming no specific buyer segment.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "5a38097bfcf80a47"
+ },
+ "everlaw::Senior Legal Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Role mentions government attorneys only as part of a general description of who uses the product team's output, not the role's own specific work with a named buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "0e8c8b10af3e9506"
+ },
+ "everlaw::Director, Engineering": {
+  "verdict": "UNCLEAR",
+  "why": "Generic engineering leadership role with no buyer segment named in its own words.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "2942c07cec5b456b"
+ },
+ "everlaw::Manager, Engineering": {
+  "verdict": "UNCLEAR",
+  "why": "Generic engineering management role with no buyer segment named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "6887a69232cc9e6b"
+ },
+ "everlaw::AI Automation Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Internal IT/automation role with no named external buyer or customer segment.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "ca3e4591b0d36023"
+ },
+ "everlaw::Senior Product Design Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions of government agencies and attorneys general appear only in the company's general mission description, not in the role's own specific duties.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "b450999cf37cc665"
+ },
+ "everlaw::Senior Recruiter, GTM": {
+  "verdict": "UNCLEAR",
+  "why": "Internal recruiting role for GTM and G&A functions, naming no public sector buyer.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "d8339eed980fd152"
+ },
+ "everlaw::Renewals Manager": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The role is framed entirely as a commercial renewal motion for scaled accounts with no government buyer named.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "6e15111417d72c3a"
+ },
+ "everlaw::Director, Sales Development": {
+  "verdict": "MIXED",
+  "why": "The role's own description names the SDR team's target buyers as law firms, corporations, and government entities, mixing private and public buyers.",
+  "quote": "opens doors with law firms, corporations, and government entities",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "20331bda2c0ef3eb"
+ },
+ "everlaw::Payroll Manager": {
+  "verdict": "UNCLEAR",
+  "why": "This is an internal payroll/finance role whose words name no buyer or customer segment.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "13b0bcc8ee152b40"
+ },
+ "everlaw::Field Events Associate": {
+  "verdict": "SLED",
+  "why": "The role's own duties explicitly own SLED events and focus on state and local government association conferences.",
+  "quote": "Own all SLED events from start to finish (35+ per year)",
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "292cd72c496ae9d9"
+ },
+ "everlaw::Staff Partner Success Manager": {
+  "verdict": "UNCLEAR",
+  "why": "This partner enablement role names partner types (resellers, MSPs, service providers) and internal teams but no public-sector buyer or customer segment.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": "9a3f126c6d42cc66"
+ },
+ "machinex::Supervisor of Electrical Installations": {
+  "verdict": "UNCLEAR",
+  "why": "Describes oversight of electrical installation projects and subcontractors without naming any buyer type.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "machinex::Artificial Intelligence Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Describes AI platform development work without naming any customer or buyer type.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "machinex::Engineer Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal software team management role with no mention of customers or buyer type.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "machinex::Senior Software Developer": {
+  "verdict": "UNCLEAR",
+  "why": "Describes internal software development duties with no mention of customer or buyer type.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "machinex::Parts and Service Representative": {
+  "verdict": "UNCLEAR",
+  "why": "Describes support for 'assigned customers' generically without naming municipal or private buyers.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "machinex::Electrical and High Technologies Service Technician (on the road) \u2013 US": {
+  "verdict": "UNCLEAR",
+  "why": "Describes service work at customer facilities generically without naming municipal or private buyer types.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "machinex::Field Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "Describes support for sorting facilities and deposit return customers without specifying municipal or private ownership.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "machinex::Mechanical Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "Describes maintenance and repair at customer sites across Canada without naming a buyer type.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "machinex::Electrical and High Technologies Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "Describes maintenance and repair work at customer sites without naming any specific buyer type.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "zeroeyes::Principal Engineer, DevOps & Infrastructure": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions FedRAMP/NIST compliance work but does not name SLED buyers specifically; this is internal infrastructure engineering with federal compliance focus, not tied to state/local/education customers.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "zeroeyes::Senior AI Engineer, Video Search (Applied Research & Product)": {
+  "verdict": "UNCLEAR",
+  "why": "Describes applied AI/ML research and engineering work with no mention of any buyer segment or customer type.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "zeroeyes::Senior Application Engineer (Web & Cross-Platform)": {
+  "verdict": "UNCLEAR",
+  "why": "Describes cross-platform application engineering work with no mention of any buyer segment or customer type.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "zeroeyes::Sr. Software Engineer: Applications": {
+  "verdict": "UNCLEAR",
+  "why": "Describes full-stack web application development work with no mention of any buyer segment or customer type.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
+  "ad_sha": ""
+ },
+ "zeroeyes::ZeroEyes Operations Center Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Describes reviewing AI-generated firearm alerts and escalating to customers and first responders generally, without naming specific SLED buyers like schools or government facilities.",
+  "quote": null,
+  "on": "2027-01-01",
+  "by": "agent:role-review-ci-2027-01-01",
   "ad_sha": ""
  }
 }

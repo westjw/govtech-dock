@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-30",
    "headline": "After November 3: Documenting Your Election Print Process",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://phoenixelectionprinting.com/blog/documenting-your-election-print-process"
@@ -13,7 +15,8 @@
    "date": "2026-11-03",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
-   "headline": "Your MOVE Act Ballot Mailing Deadline Checklist",
+   "headline": "The MOVE Act Explained: A Boards-of-Election Compliance Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://phoenixelectionprinting.com/blog/the-move-act-explained"
@@ -24,6 +27,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Absentee Ballot Tracking Best Practices for the Final Few Days Before the Election",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://phoenixelectionprinting.com/blog/absentee-ballot-tracking-best-practices"
@@ -34,6 +38,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Final Stretch: Quality-Control Steps in the Last 60 Days Before Election Day",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://phoenixelectionprinting.com/blog/quality-control-steps-60-days-before-election-day"
@@ -95,9 +100,11 @@
   },
   {
    "date": "2026-03-27",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Voter Information Cards That Actually Work: Design and Delivery Best Practices",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://phoenixelectionprinting.com/blog/voter-information-card-best-practices"
@@ -108,6 +115,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Inside Ballot Security: How Printing Choices Protect Election Integrity",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://phoenixelectionprinting.com/blog/how-printing-choices-protect-election-integrity"

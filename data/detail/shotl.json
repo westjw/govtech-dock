@@ -6,15 +6,18 @@
    "date_source": "time",
    "first_seen": "2026-12-02",
    "headline": "Fewer vehicles, firm pickup times: how Group commuting plans a shift",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shotl.com/blog/fewer-vehicles-firm-pickup-times-how-group-commuting-plans-a-shift"
   },
   {
    "date": "2026-10-16",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-17",
    "headline": "When your next rider has no app",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shotl.com/blog/when-your-next-rider-has-no-app"
@@ -25,6 +28,7 @@
    "date_source": "time",
    "first_seen": "2026-10-13",
    "headline": "Designing Subzones: Smarter Coverage Through Operational Partitioning",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shotl.com/blog/designing-subzones-smarter-coverage-through-operational-partitioning"
@@ -35,6 +39,7 @@
    "date_source": "time",
    "first_seen": "2026-10-13",
    "headline": "How to Include Demand Responsive Transport Software in a Public Tender",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shotl.com/blog/how-to-include-demand-responsive-transport-software-in-a-public-tender"
@@ -45,6 +50,7 @@
    "date_source": "time",
    "first_seen": "2026-10-13",
    "headline": "Aladino Bus Expands On-Demand Public Transport in Montagna Reggiana",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shotl.com/blog/aladino-bus-expands-ondemand-public-transport-in-montagna-reggiana"
@@ -55,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Train, Trail, mybuxi: The KIMM Project Redefining Alpine Mobility",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shotl.com/blog/train-trail-mybuxi-the-kimm-project-redefining-alpine-mobility"
@@ -65,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Tren, sendero y mybuxi: el proyecto KIMM que redefine la movilidad alpina",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shotl.com/es/blog/tren-sendero-y-mybuxi-el-proyecto-kimm-que-redefine-la-movilidad-alpina"
@@ -75,6 +83,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Tren, sender i mybuxi: el projecte KIMM que redefineix la mobilitat alpina",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shotl.com/ca/blog/tren-sender-i-mybuxi-el-projecte-kimm-que-redefineix-la-mobilitat-alpina"
@@ -85,6 +94,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Treno, sentiero, mybuxi: il progetto KIMM che ridefinisce la mobilit\u00e0 alpina",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shotl.com/it/blog/treno-sentiero-mybuxi-il-progetto-kimm-che-ridefinisce-la-mobilita-alpina"
@@ -95,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Dise\u00f1ar subzonas: una cobertura m\u00e1s inteligente mediante la partici\u00f3n operativa",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shotl.com/es/blog/disenar-subzonas-una-cobertura-mas-inteligente-mediante-la-particion-operativa"
@@ -105,6 +116,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Dissenyar subzones: una cobertura m\u00e9s intel\u00b7ligent mitjan\u00e7ant la partici\u00f3 operativa",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shotl.com/ca/blog/dissenyar-subzones-una-cobertura-mes-intel-ligent-mitjancant-la-particio-operativa"
@@ -115,6 +127,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Progettare le sottozone: una copertura pi\u00f9 intelligente grazie alla suddivisione operativa",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://shotl.com/it/blog/progettare-le-sottozone-una-copertura-piu-intelligente-grazie-alla-suddivisione-operativa"

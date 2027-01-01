@@ -5,15 +5,18 @@
    "date_source": "index-text",
    "first_seen": "2026-10-17",
    "headline": "Apporto Recognized in the 2026 Gartner\u00ae Magic Quadrant\u2122 for Desktop as a Service",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.apporto.com/news/apporto-recognized-in-the-2026-gartner-magic-quadrant-for-desktop-as-a-service"
   },
   {
    "date": "2025-10-27",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Apporto Launches AI Product Suite to Empower AI Tutoring and Academic Integrity in Higher Education",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.apporto.com/news/apporto-launches-ai-product-suite-to-empower-ai-tutoring-and-academic-integrity-in-higher-education"
@@ -29,9 +32,11 @@
   },
   {
    "date": "2025-08-13",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Apporto Recognized in the 2025 Gartner\u00ae Magic Quadrant\u2122 for Desktop as a Service (DaaS)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.apporto.com/news/apporto-recognized-in-the-2025-gartner-magic-quadrant-for-desktop-as-a-service-daas"
@@ -47,36 +52,44 @@
   },
   {
    "date": "2024-09-17",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Gartner Recognizes Apporto in the 2024 Magic Quadrant for Desktop as a Service (DaaS)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.apporto.com/news/gartner-recognizes-apporto-in-the-2024-magic-quadrant-for-desktop-as-a-service-daas"
   },
   {
    "date": "2024-08-14",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Apporto Joins IGEL Ready Program as a Technology Partner",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.apporto.com/news/apporto-joins-igel-ready-program-as-a-technology-partner"
   },
   {
    "date": "2024-08-13",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Apporto & 10ZiG Empower Workforces with Secure, Cost-Effective Virtual Desktop and Endpoint Combination Solution",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.apporto.com/news/apporto-10zig-empower-workforces-with-secure-cost-effective-virtual-desktop-and-endpoint-combination-solution"
   },
   {
    "date": "2024-07-15",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Apporto Named Preferred Partner by Microsoft for Azure Lab Services Transition",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.apporto.com/news/apporto-named-preferred-partner-by-microsoft-for-azure-lab-services-transition"

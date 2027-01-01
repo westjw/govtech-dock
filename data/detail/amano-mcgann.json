@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Amano McGann Introduces ONEflex Ticketless LPR \u2013 Bringing New Flexibility to Ticketless Parking",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
    "url": "https://amanomcgann.com/2026/09/oneflex-ticketless-lpr/"
@@ -64,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Amano McGann Announces Leadership Transition: Greg Brewer Appointed President & CEO Starting July 1st",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Appointed",
    "url": "https://amanomcgann.com/2025/07/greg-brewer-appointed-ceo-amano-mcgann/"
@@ -73,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Amano McGann and Parking Base Integration Now Available",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Now Available",
    "url": "https://amanomcgann.com/2024/07/aoparkingbaseintegration/"
@@ -82,6 +85,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Amano McGann and ParkChirp Announce Integration for Seamless Parking Reservations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://amanomcgann.com/2024/06/aopcintegration/"
@@ -91,6 +95,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Amano ONE Upgrade a Success at Cardone Corporate Center",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://amanomcgann.com/2023/10/cardonecorporatecenter/"

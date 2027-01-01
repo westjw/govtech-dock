@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2025-06-16",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "EverDriven Expands AI Video Safety Partnership with Powerfleet to Enhance Student Transportation Across 34 States",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fleetcomplete.com/company/newsroom/everdriven-expands-ai-video-safety-partnership-with-powerfleet-to-enhance-student-transportation-across-34-states/"
@@ -21,9 +23,11 @@
   },
   {
    "date": "2025-03-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Powerfleet Launches Unity\u2019s AI-Driven In-Warehouse Solutions in partnership with TELUS, Unlocking Major Growth Potential",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.fleetcomplete.com/company/newsroom/powerfleet-launches-unitys-ai-driven-in-warehouse-solutions-in-partnership-with-telus/"
@@ -40,45 +44,55 @@
   },
   {
    "date": "2024-04-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Powerfleet (formerly Fleet Complete) Launches Unified Solution for Managing EV Adoption in Mixed Fleets",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.fleetcomplete.com/company/newsroom/fleet-complete-launches-unified-solution-for-managing-ev-adoption-in-mixed-fleets/"
   },
   {
    "date": "2024-01-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Next Generation of OEM Telematics with Powerfleet (formerly Fleet Complete) and Mobilisights Data Platform Integration",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fleetcomplete.com/company/newsroom/the-next-generation-of-oem-telematics-with-fleet-complete-and-mobilisights-data-platform-integration/"
   },
   {
    "date": "2023-06-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Powerfleet (formerly Fleet Complete) Enhances Fleet Safety with Industry-Leading Live Streaming on its AI-Powered Dash Camera \u2013 VisionAI Hub",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fleetcomplete.com/company/newsroom/fleet-complete-enhances-fleet-safety-with-industry-leading-live-streaming-on-its-ai-powered-dash-camera-fc-vision/"
   },
   {
    "date": "2023-02-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "FC Vision AI Fleet Dash Camera has Earned FirstNet Trusted\u2122 Certification",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fleetcomplete.com/company/newsroom/fcvision-ai-fleet-dashcamera-has-earned-firstnet-trusted-certification/"
   },
   {
    "date": "2022-08-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Putting Fleets in the Fast Lane: AT&T Fleet Complete Launches FC Hub, a Suite of Next-gen Fleet Management Tools",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.fleetcomplete.com/company/newsroom/putting-fleets-in-the-fast-lane-att-fleet-complete-launches-fc-hub-a-suite-of-next-gen-fleet-management-tools/"
@@ -88,15 +102,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Powerfleet (formerly Fleet Complete) Empowers Safer Fleet Operations with its New Vision Smart Connected Dashcam Solution",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fleetcomplete.com/company/newsroom/fleet-complete-empowers-safer-fleet-operations-with-its-new-vision-smart-connected-dashcam-solution/"
   },
   {
    "date": "2022-04-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Powerfleet (formerly Fleet Complete) unveils Insights Solution Suite \u2013 a fully integrated, modernized platform featuring a full suite of fleet management tools",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "unveils",
    "url": "https://www.fleetcomplete.com/company/newsroom/fleet-complete-unveils-insights-solution-suite-a-fully-integrated-modernized-platform-featuring-a-full-suite-of-fleet-management-tools/"

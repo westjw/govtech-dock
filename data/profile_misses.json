@@ -1,0 +1,92 @@
+{
+ "calamp": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "clear-ballot-group": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "read 2 quotes words that are not on https://www.clearballot.com/"
+ },
+ "cognyte": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "read 1 quotes words that are not on https://www.cognyte.com/"
+ },
+ "cribl-inc": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "neither read could say who buys"
+ },
+ "dynatrace": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "neither read could say who buys"
+ },
+ "givepulse": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "hackerone": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "neither read could say who buys"
+ },
+ "invita-healthcare-technologies": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "ips-group": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "iworq-systems": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "lumu-technologies": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "oclc": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "paynearme": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "placer-ai": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "pluralsight": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "neither read could say who buys"
+ },
+ "recdesk": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "tomtom-international": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "the two reads disagree on who buys (business-first / mixed)"
+ },
+ "zagaran-software": {
+  "on": "2027-01-01",
+  "tries": 1,
+  "why": "read 2 quotes words that are not on https://zagaran.com/"
+ }
+}

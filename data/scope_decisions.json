@@ -11710,5 +11710,29 @@
    "company": "Skydio",
    "description": "As an Enterprise Account Manager (EAM) supporting the US Army at Skydio, you will be responsible for driving strategic growth and long-term adoption of Skydio solutions across Army organizations."
   }
+ },
+ "esri::Account Manager - Commercial": {
+  "in_scope": false,
+  "on": "2027-01-01",
+  "at": "2027-01-01T11:40:15-05:00",
+  "by": "agent:role-review-ci-2027-01-01",
+  "why": "B2B: The role is explicitly on Esri's Commercial team, which the profile lists as a non-government industry segment selling to businesses.",
+  "saw": {
+   "title": "Account Manager - Commercial",
+   "company": "Esri",
+   "description": "As an Account Manager on Esri\u2019s Commercial team, you\u2019ll build relationships with new and existing customers"
+  }
+ },
+ "esri::Sr. Account Manager - Commercial": {
+  "in_scope": false,
+  "on": "2027-01-01",
+  "at": "2027-01-01T11:40:15-05:00",
+  "by": "agent:role-review-ci-2027-01-01",
+  "why": "B2B: This role is explicitly on Esri's Commercial industry team, a non-government segment per the profile, with the ad referencing only commercial business and industry.",
+  "saw": {
+   "title": "Sr. Account Manager - Commercial",
+   "company": "Esri",
+   "description": "As a Senior Account Manager on Esri\u2019s Commercial team, you\u2019ll build strategic relationships with large, complex customers"
+  }
  }
 }

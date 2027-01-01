@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-16",
-   "headline": "Univastu Acquisition of Cambium Networks\u2019 ePMP, Enterprise and cnMaestro",
+   "headline": "Univastu Acquisition of Cambium Networks\u2019 ePMP, Enterprise, and cnMaestro",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Acquisition of",
    "url": "https://www.cambiumnetworks.com/blog/announcement-univastu-acquisition-of-cambium-networks-epmp-enterprise-and-cnmaestro/"

@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-23",
    "headline": "04 Ways to Move from Reactive to Predictive Decision Making in Oil and Gas",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.copperleaf.com/blog/four-ways-for-predictive-decision-making-in-oil-and-gas-apjmea/"
@@ -14,42 +15,51 @@
    "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "IFS Copperleaf ANZ Community Forum 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.copperleaf.com/blog/ifs-copperleaf-apj-community-forum-2026/"
   },
   {
    "date": "2026-10-19",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-20",
    "headline": "RIIO-ED3: When cybersecurity competes for capital",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.copperleaf.com/blog/riio-ed3-cybersecurity-capital-investment-planning/"
   },
   {
    "date": "2026-09-30",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Rail\u2019s Next Decade: Making the Right Choices When Everything Is a Priority",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.copperleaf.com/blog/rails-next-decade-making-the-right-choices-when-everything-is-a-priority/"
   },
   {
    "date": "2026-09-21",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Building Grid Resilience: How Utilities Can Make Smarter Investment Decisions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.copperleaf.com/blog/building-grid-resilience-how-utilities-can-make-smarter-investment-decisions/"
   },
   {
    "date": "2026-09-17",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Energy-Neutral Wastewater Treatment: Is It Achievable?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.copperleaf.com/blog/energy-neutral-wastewater-treatment-is-it-achievable/"
@@ -59,6 +69,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Asset Investment Planning Is Changing Faster Than Most Organizations Realize",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.copperleaf.com/blog/asset-investment-planning-is-changing-faster-than-most-organizations-realize/"
@@ -68,24 +79,29 @@
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "From Crisis to Control: Transforming Water Infrastructure Planning with IFS Copperleaf\u00ae",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.copperleaf.com/blog/water-infrastructure-planning-ifs-copperleaf/"
   },
   {
    "date": "2026-09-07",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-09",
    "headline": "Risk-Informed Capital Planning for Utilities: Moving Beyond Asset Age",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.copperleaf.com/blog/risk-informed-capital-planning-for-utilities-moving-beyond-asset-age/"
   },
   {
    "date": "2026-09-04",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-09",
    "headline": "From Regulatory Compliance to Regulatory Intelligence: The Next Evolution in Rail Investment Planning",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.copperleaf.com/blog/from-regulatory-compliance-to-regulatory-intelligence-the-next-evolution-in-rail-investment-planning/"

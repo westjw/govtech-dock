@@ -53,6 +53,7 @@
   },
   {
    "date": "2026-06-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Heading to ACE26: what\u2019s on our mind at BlueConduit",

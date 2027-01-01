@@ -43497,21 +43497,6 @@
    "source": "ats"
   },
   {
-   "id": "esri::Account Manager - Commercial::791b7cd3",
-   "opening_id": "esri::Account Manager - Commercial",
-   "company": "Esri",
-   "company_id": "esri",
-   "title": "Account Manager - Commercial",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Philadelphia, PA",
-   "url": "https://www.esri.com/careers/5336356007?gh_jid=5336356007",
-   "first_seen": "2027-01-01",
-   "source": "ats"
-  },
-  {
    "id": "esri::Account Manager - Native Nations::74c8e866",
    "opening_id": "esri::Account Manager - Native Nations",
    "company": "Esri",
@@ -43628,21 +43613,6 @@
    "is_us": true,
    "location": "Olympia, WA",
    "url": "https://www.esri.com/careers/5328751007?gh_jid=5328751007",
-   "first_seen": "2027-01-01",
-   "source": "ats"
-  },
-  {
-   "id": "esri::Sr. Account Manager - Commercial::7ccf6359",
-   "opening_id": "esri::Sr. Account Manager - Commercial",
-   "company": "Esri",
-   "company_id": "esri",
-   "title": "Sr. Account Manager - Commercial",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Redlands, CA",
-   "url": "https://www.esri.com/careers/5338814007?gh_jid=5338814007",
    "first_seen": "2027-01-01",
    "source": "ats"
   },
@@ -44545,36 +44515,6 @@
    "location": "Oakland, California, United States",
    "url": "https://job-boards.greenhouse.io/everlaw/jobs/4731124006",
    "first_seen": "2026-11-21",
-   "source": "ats"
-  },
-  {
-   "id": "everlaw::Director, Sales Development::6715620a",
-   "opening_id": "everlaw::Director, Sales Development",
-   "company": "Everlaw",
-   "company_id": "everlaw",
-   "title": "Director, Sales Development",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Oakland, California, United States",
-   "url": "https://job-boards.greenhouse.io/everlaw/jobs/4737268006",
-   "first_seen": "2026-12-22",
-   "source": "ats"
-  },
-  {
-   "id": "everlaw::Field Events Associate::4c3bd8b4",
-   "opening_id": "everlaw::Field Events Associate",
-   "company": "Everlaw",
-   "company_id": "everlaw",
-   "title": "Field Events Associate",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "Oakland, California, United States",
-   "url": "https://job-boards.greenhouse.io/everlaw/jobs/4738525006",
-   "first_seen": "2026-12-24",
    "source": "ats"
   },
   {
@@ -107168,21 +107108,6 @@
    "source": "ats"
   },
   {
-   "id": "palantir-technologies::Software Engineer - Apollo Platform::ac2e9e73",
-   "opening_id": "palantir-technologies::Software Engineer - Apollo Platform",
-   "company": "Palantir Technologies",
-   "company_id": "palantir-technologies",
-   "title": "Software Engineer - Apollo Platform",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Seattle, WA",
-   "url": "https://jobs.lever.co/palantir/afea07a8-2721-45e6-a9ca-6580f3f9783c",
-   "first_seen": "2026-08-23",
-   "source": "ats"
-  },
-  {
    "id": "palantir-technologies::Software Engineer - Apollo Systems::59a0f231",
    "opening_id": "palantir-technologies::Software Engineer - Apollo Systems",
    "company": "Palantir Technologies",
@@ -135319,21 +135244,6 @@
    "location": "New York, New York, United States",
    "url": "https://careers.snowflake.com/us/en/job/SNCOUS0E27F3CBDBB74425A526B606F664FF88EXTERNALENUSDFB5F245C9A2431ABDAF8D2A329B4D7D/Workplace-Coordinator",
    "first_seen": "2026-12-19",
-   "source": "ats"
-  },
-  {
-   "id": "social-news-desk::Account Executive, CivAll::7b64d72d",
-   "opening_id": "social-news-desk::Account Executive, CivAll",
-   "company": "Social News Desk",
-   "company_id": "social-news-desk",
-   "title": "Account Executive, CivAll",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "USA (Remote)",
-   "url": "https://jobs.ashbyhq.com/snd/c74fef8e-4001-4dbc-8371-e9306ff52de7",
-   "first_seen": "2027-01-01",
    "source": "ats"
   },
   {
@@ -173282,6 +173192,22 @@
    "first_seen": "2026-08-19"
   },
   {
+   "id": "everlaw::Director, Sales Development::6715620a",
+   "opening_id": "everlaw::Director, Sales Development",
+   "company_id": "everlaw",
+   "title": "Director, Sales Development",
+   "url": "https://job-boards.greenhouse.io/everlaw/jobs/4737268006",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "id": "everlaw::Field Events Associate::4c3bd8b4",
+   "opening_id": "everlaw::Field Events Associate",
+   "company_id": "everlaw",
+   "title": "Field Events Associate",
+   "url": "https://job-boards.greenhouse.io/everlaw/jobs/4738525006",
+   "first_seen": "2026-12-24"
+  },
+  {
    "id": "frontline-education::Director, Solutions Architecture::98449884",
    "opening_id": "frontline-education::Director, Solutions Architecture",
    "company_id": "frontline-education",
@@ -173354,6 +173280,14 @@
    "first_seen": "2026-12-16"
   },
   {
+   "id": "palantir-technologies::Software Engineer - Apollo Platform::ac2e9e73",
+   "opening_id": "palantir-technologies::Software Engineer - Apollo Platform",
+   "company_id": "palantir-technologies",
+   "title": "Software Engineer - Apollo Platform",
+   "url": "https://jobs.lever.co/palantir/afea07a8-2721-45e6-a9ca-6580f3f9783c",
+   "first_seen": "2026-08-23"
+  },
+  {
    "id": "peachjar::District Success Manager::4d20d884",
    "opening_id": "peachjar::District Success Manager",
    "company_id": "peachjar",
@@ -173376,6 +173310,14 @@
    "title": "Principal Product Designer",
    "url": "https://ats.rippling.com/schoolai/jobs",
    "first_seen": "2026-12-11"
+  },
+  {
+   "id": "social-news-desk::Account Executive, CivAll::7b64d72d",
+   "opening_id": "social-news-desk::Account Executive, CivAll",
+   "company_id": "social-news-desk",
+   "title": "Account Executive, CivAll",
+   "url": "https://jobs.ashbyhq.com/snd/c74fef8e-4001-4dbc-8371-e9306ff52de7",
+   "first_seen": "2027-01-01"
   },
   {
    "id": "transtrack-solutions-group::General Accountant, TransTrack::3863e267",

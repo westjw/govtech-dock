@@ -5,6 +5,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-24",
    "headline": "Hiab announces third-quarter results and corporate updates",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "updates",
    "url": "https://labriegroup.com/news/hiab-announces-third-quarter-results-and-corporate-updates"
@@ -64,6 +65,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Reliance Truck, Exclusive Distributor for Colorado",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://labriegroup.com/news/reliance-truck-exclusive-distributor-for-colorado"
@@ -73,6 +75,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Environmental Products Group now Distrbutor for the Carolinas",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://labriegroup.com/news/environmental-products-group-now-distrbutor-for-the-carolinas"
@@ -82,6 +85,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "New Exclusive Distributor in Western New York State",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://labriegroup.com/news/new-exclusive-distributor-in-western-new-york-state"

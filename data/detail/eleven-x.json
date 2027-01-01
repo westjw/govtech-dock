@@ -55,6 +55,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Arlington County\u2019s Innovative Performance Parking Project Receives Smart 20 Award",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eleven-x.com/company/news/arlington-countys-innovative-performance-parking-project-receives-smart-20-award/"
@@ -64,6 +65,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "One Parking Partners with Parking Logix and eleven-x for Optimal Parking Efficiency for the City of Delray Beach, FL",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eleven-x.com/company/news/one-parking-partners-with-parking-logix-and-eleven-x-for-optimal-parking-efficiency-for-the-city-of-delray-beach-fl/"
@@ -73,6 +75,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "eleven-x Awarded Sourcewell Contract for Parking and Curbside Management Solutions",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Awarded Sourcewell Contract",
    "url": "https://eleven-x.com/company/news/eleven-x-awarded-sourcewell-contract-for-parking-and-curbside-management-solutions/"
@@ -82,6 +85,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "eleven-x Unveils eXactnav to Provide Drivers With Easy Real-Time Parking Space Visibility and Navigation",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Unveils",
    "url": "https://eleven-x.com/company/news/eleven-x-unveils-exactnav-to-provide-drivers-with-easy-real-time-parking-space-visibility-and-navigation/"
@@ -91,6 +95,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "eleven-x\u2019s eXactpark\u2122 Smart Parking Solution wins 2023 IoT Evolution LPWAN Excellence Award",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eleven-x.com/company/news/eleven-xs-exactpark-smart-parking-solution-wins-2023-iot-evolution-lpwan-excellence-award/"
@@ -100,6 +105,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "The City of Kirkland, Washington Aims to Improve Parking Through Data from eleven-x\u2019s eXactpark Smart Parking Solution",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eleven-x.com/company/news/the-city-of-kirkland-washington-aims-to-improve-parking-through-data-from-eleven-xs-exactpark-smart-parking-solution/"
@@ -109,6 +115,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "HONK and eleven-x Collaborate to Enhance Parking Experience and Traffic Flow in the Town of Oakville",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eleven-x.com/company/news/honk-and-eleven-x-collaborate-to-enhance-parking-experience-and-traffic-flow-in-the-town-of-oakville/"

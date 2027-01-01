@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-08-26",
+   "date_printed": true,
    "date_source": "near-h1",
    "first_seen": "2026-12-31",
    "headline": "Data Center Construction: A Paradigm Shift for Critical Infrastructure",

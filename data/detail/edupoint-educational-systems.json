@@ -2,90 +2,110 @@
  "news": [
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Edupoint Honors Palm Springs Unified School District (CA) as the Company\u2019s 11th Annual \u2018Partner for Life\u2019",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edupoint.com/Company/News/edupoint-honors-palm-springs-unified-school-district-ca-as-the-companys-11th-annual-partner-for-life"
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-16",
    "headline": "Edupoint Recognizes District Innovation with 2026 Synergy Achievement Awards",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edupoint.com/Company/News/edupoint-recognizes-district-innovation-with-2026-synergy-achievement-awards"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "Edupoint\u2019s Synergy Education Platform Earns Platinum in THE Journal\u2019s 2026 Product of the Year Awards",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edupoint.com/Company/News/edupoints-synergy-education-platform-earns-platinum-in-the-journals-2026-product-of-the-year-awards"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Cumberland County School District (TN) Selects Synergy SIS to Replace Skyward SIS",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.edupoint.com/Company/News/cumberland-county-school-district-tn-selects-synergy-sis-to-replace-skyward-sis"
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Manchester City Schools (TN) Selects Synergy Education Platform to Replace Skyward SIS",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.edupoint.com/Company/News/manchester-city-schools-tn-selects-synergy-education-platform-to-replace-skyward-sis"
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "Sunnyside Unified School District (AZ) Selects Synergy Education Platform to Replace PowerSchool SIS",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.edupoint.com/Company/News/sunnyside-unified-school-district-az-selects-synergy-education-platform-to-replace-powerschool-sis"
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "Sumner County Schools (TN) Selects Synergy Education Platform to Replace Skyward SIS",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.edupoint.com/Company/News/sumner-county-schools-tn-selects-synergy-education-platform-to-replace-skyward-sis"
   },
   {
    "date": "2026-10-30",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-31",
    "headline": "Macon County Schools (TN) Selects Synergy Student Information System to Replace Skyward SIS",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.edupoint.com/Company/News/macon-county-schools-tn-selects-synergy-student-information-system-to-replace-skyward-sis"
   },
   {
    "date": "2026-10-21",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-22",
    "headline": "Charlottesville City Schools (VA) Selects Synergy Education Platform to Replace PowerSchool SIS and Canvas LMS",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.edupoint.com/Company/News/charlottesville-city-schools-va-selects-synergy-education-platform-to-replace-powerschool-sis-and-canvas-lms"
   },
   {
    "date": "2026-10-20",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Encinitas Union School District (CA) Selects Synergy Student Information System to Replace PowerSchool SIS",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.edupoint.com/Company/News/encinitas-union-school-district-ca-selects-synergy-student-information-system-to-replace-powerschool-sis"
