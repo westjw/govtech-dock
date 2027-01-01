@@ -268,6 +268,10 @@
    "at": "2027-01-01T08:09:12+00:00",
    "why": "a 429 again after its wait"
   },
+  "shadowdragon.io": {
+   "at": "2027-01-01T16:05:12+00:00",
+   "why": "a challenge"
+  },
   "simsushare.com": {
    "at": "2026-12-30T20:18:29+00:00",
    "why": "a challenge"
@@ -350,6 +354,10 @@
   },
   "virtra.com": {
    "at": "2027-01-01T08:02:52+00:00",
+   "why": "a challenge"
+  },
+  "virtual-peaker.com": {
+   "at": "2027-01-01T16:14:31+00:00",
    "why": "a challenge"
   },
   "vrsystems.com": {
