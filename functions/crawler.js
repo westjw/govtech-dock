@@ -382,7 +382,9 @@ platforms publish for them</li>
 <li>Company newsrooms and press pages, the articles they link to on the newsroom's own host name
 (less a leading <code>www.</code>), its subdomains and the domain it is a subdomain of (from
 <code>news.example.com</code>, articles on <code>example.com</code> too), and the news feeds they
-name. An article is followed through its redirects only while they stay on those hosts: one that
+name on the company's website host name (less a leading <code>www.</code>) or its subdomains, each
+followed through its redirects only while it stays on them; a feed of readers' comments is not
+read. An article is followed through its redirects only while they stay on those hosts: one that
 redirects anywhere else, to a press-release wire's site for one, is not followed there (nothing is
 sent to that site) and is not read. And, only when a person runs that program by hand, up to two of
 the articles a company's newsroom links to on its website's host name (less a leading

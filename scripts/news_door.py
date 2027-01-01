@@ -63,7 +63,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import news                                                     # noqa: E402
 
-RULES = {"5": "furniture", "7": "shared machine date", "8": "repeated headline"}
+RULES = {"5": "furniture", "7": "shared machine date", "8": "repeated headline",
+         "9": "a reader's comment"}
 
 
 def hold(store: dict, ids: list | None = None, dates: bool = False, skip=()) -> tuple[dict, dict]:

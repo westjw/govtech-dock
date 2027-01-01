@@ -172,9 +172,12 @@ def index_entry(rec: dict, prior: dict | None = None) -> dict:
     # for probed newsrooms only: reading every company's feeds four times a
     # day would be a new cost on 1,200 other sites, which is the owner's call.
     if entry.get("news_probe_method"):
-        fl = [f["url"] for f in rec.get("feed") or [] if f.get("url")]
-        if fl or prior.get("feeds"):
-            entry["feeds"] = fl or prior["feeds"]
+        import news as _news
+        fl = [f["url"] for f in rec.get("feed") or [] if f.get("url")
+              and not _news.is_comment_feed(f["url"])]
+        old = [u for u in prior.get("feeds") or [] if not _news.is_comment_feed(u)]
+        if fl or old:
+            entry["feeds"] = fl or old
     return entry
 
 
@@ -634,6 +637,8 @@ def reread_feeds(out: dict, urls: list, prior: dict) -> None:
         if not own_domain(u, site):
             raise OffSite(f"{u} is not on the company's own domain")
     fresh: list = []
+    import news as _news
+    urls = [u for u in urls if not _news.is_comment_feed(u)]
     for fu in list(dict.fromkeys(urls))[:PROBE_FEEDS + 1]:
         if not site or not own_domain(fu, site) or _out_of_time():
             continue
@@ -753,7 +758,7 @@ def read_feeds(out: dict, known: dict | None = None, ask: bool = True, *,
             if not pg.get("html"):
                 continue
             for fu in _feeds.feed_urls(pg["html"], pg["url"]):
-                if fu in seen_feeds:
+                if fu in seen_feeds:   # (feed_urls names no comments feed)
                     continue
                 seen_feeds.append(fu)
                 if not ask and fu not in (known or {}):
@@ -816,7 +821,13 @@ def visit(company: dict, news_depth: int = 1) -> dict:
         # the second hop: see hop_articles
         if news_depth and pg.get("html"):
             hop_articles(out, u, pg["html"])
-    read_feeds(out)
+    # THE FEEDS A PAGE NAMES ARE READ ON THE COMPANY'S OWN DOMAIN ONLY (2027-01-01). visit()
+    # called read_feeds(out) with no `may`, so the desk's "check news now", write_profiles
+    # and a first read sent requests to any feed a page declared on any host - a wire
+    # service's, a podcast host's - whose items the door then refused (rule 3) after the
+    # request was sent. News comes from the company's own domain; the probe and the watch
+    # sweep already held feeds to it (own_domain_only), and now this does too.
+    read_feeds(out, may=own_domain_only(site))
 
     if not out["news"]:
         # A REAL FINDING, and the one the news engine must not paper over.
@@ -969,6 +980,16 @@ class Spent(ats.AtsError):
 def own_domain(url: str, website: str) -> bool:
     import news                     # (news imports this module; asked lazily)
     return news.own_domain(url, website)
+
+
+def own_domain_only(site: str):
+    """A `may` for ats.follow: raises OffSite for any address, redirect hops included,
+    off the company's own domain (the website's host or a subdomain of it), before it is
+    sent - robots.txt included."""
+    def stay(u: str):
+        if not site or not own_domain(u, site):
+            raise OffSite(f"{u} is not on the company's own domain")
+    return stay
 
 
 def stop_reason(exc) -> str | None:

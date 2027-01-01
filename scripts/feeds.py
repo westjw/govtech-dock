@@ -59,6 +59,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import ats                                                      # noqa: E402
 import news                                                     # noqa: E402
+import privacy                                                  # noqa: E402
 
 # A <link rel="alternate" type="application/rss+xml"> in the head. Attribute
 # order varies, so the tag is matched first and its parts read out of it -
@@ -116,6 +117,9 @@ def feed_urls(html: str, base: str) -> list[str]:
         href = (m.group(1).replace("&amp;", "&").replace("&#x2F;", "/")
                 .replace("&#47;", "/").strip())
         u = up.urljoin(base, href)
+        # readers' comments, not the company's posts (news.is_comment_feed)
+        if news.is_comment_feed(u):
+            continue
         if u not in out:
             out.append(u)
     return out
@@ -163,7 +167,22 @@ def items(body: str, base: str, shape: str | None = None) -> list[dict]:
         raw = _text(el, "pubdate", "published", "updated", "date")
         if not (head and link):
             continue
-        out.append({"url": up.urljoin(base, link), "headline": head,
+        # AN ATOM REPLY OR A WORDPRESS COMMENT IS A READER'S, NOT THE COMPANY'S: an entry
+        # that says it is in reply to another (the threading extension's in-reply-to), or
+        # whose address is a comment's (news.is_comment). Structure, never words.
+        if any(ch.tag.split("}")[-1].lower() == "in-reply-to" for ch in el):
+            continue
+        url = up.urljoin(base, link)
+        if news.is_comment(url):
+            continue
+        # A FEED'S HEADLINE GETS THE PAGE'S TRIM AND THE REDACTION (2027-01-01). A card's
+        # headline went through cut_tail, which takes off the media-contact block a press
+        # release welds to its title, and a feed's did not; nor did privacy.redact. A title
+        # that still carries somebody's address or phone number after both is not kept.
+        head = privacy.redact(news.cut_tail(head))
+        if not head or privacy.contact_in(head):
+            continue
+        out.append({"url": url, "headline": head,
                     "date": news.parse_date(raw), "date_source": "feed"})
         if len(out) >= MAX_ITEMS:
             break

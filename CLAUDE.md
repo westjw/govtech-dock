@@ -4842,6 +4842,29 @@ Checks: `check_an_article_is_dated_by_its_own_node_and_its_own_headline`,
 `check_news_headline_is_the_articles_own_and_furniture_is_refused`,
 `check_the_news_door_command_only_takes_out`.
 
+**A reader's comment is not news, and a feed is read on the company's own domain
+(2027-01-01, found while designing the podcast pull).** Three things, each structural:
+- WordPress declares a comments feed (`/comments/feed/`, `?feed=comments-rss2`) on every
+  page, and `feeds.feed_urls` took it: twelve public items at STC Health and Vendor
+  Registry read "Comment on <post> by <a commenter>", a private person's name. Now
+  `news.is_comment_feed` is never named by feed_urls, never re-read by the watch sweep
+  (`reread_feeds`), never written into the index's `feeds`; `news.is_comment` (a
+  `#comment-<n>` fragment or `?replytocom=`) and an Atom `thr:in-reply-to` entry are not
+  items; the door refuses one as rule 9 and the shelf takes a stored one out
+  (`news_door.py --write` took the twelve). Never a headline word: a post about a
+  "comment period" stays.
+- `visit()` called `read_feeds(out)` with no `may`, so the desk's "check news now",
+  write_profiles and a first read ASKED any feed a page declared on any host - a wire's,
+  a podcast host's - and refused its items only afterwards (rule 3). It now passes
+  `fetch_profiles.own_domain_only(site)`, as the probe and the watch sweep already did,
+  at every redirect hop, robots.txt included. /crawler says so.
+- A feed's headline now gets `news.cut_tail` and `privacy.redact` like a card's, and a
+  title that still carries an address or a phone number after both is not kept.
+Checks: `check_news_never_keeps_a_readers_comment`,
+`check_feed_headlines_are_trimmed_and_redacted`,
+`check_visit_never_asks_a_feed_off_the_companys_domain` (14 mutants, all caught or
+removed as redundant).
+
 ## Press releases: a model reads the newsroom, the code keeps what it prints (owner, 2026-12-17)
 
 The owner's request, verbatim: "can you use api credits now, to start getting press

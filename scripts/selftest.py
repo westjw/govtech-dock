@@ -144853,6 +144853,166 @@ def check_the_probe_never_asks_off_domain_through_a_feed_or_an_article() -> int:
     return errors
 
 
+def _fp_comment_feed(host: str, who: str) -> str:
+    """A WordPress comments feed: each entry a reader's comment, at a #comment- anchor."""
+    return ('<?xml version="1.0"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>'
+            f'<item><title>Comment on Acme Wins Big County Contract For Transit by {who}</title>'
+            f'<link>{host}/news/acme-wins-big-county/#comment-2548</link>'
+            '<pubDate>Tue, 15 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>')
+
+
+def check_news_never_keeps_a_readers_comment() -> int:
+    """A COMMENT ON A POST IS NOT THE COMPANY'S STORY, AND IT CARRIES A PRIVATE PERSON'S
+    NAME (2027-01-01: twelve public items at STC Health and Vendor Registry read "Comment
+    on <post> by <a commenter>", read off the WordPress comments feed every page declares).
+    Judged by the address's structure, never by words: feed_urls never names a comments
+    feed, items() keeps no entry at a comment's address or in reply to another, the door
+    refuses one (rule 9) and the shelf takes a stored one out, the watch sweep never asks a
+    comments feed the index still names, and the index stops naming one. A post whose slug
+    says "comment" and a feed whose path says "comments-on" are still news."""
+    import feeds
+    import fetch_profiles as fp
+    import news
+    errors = 0
+    who = "A " + "Reader"
+    for u, want in (("https://x.example/comments/feed/", True),
+                    ("https://x.example/?feed=comments-rss2", True),
+                    ("https://x.example/feed/", False),
+                    ("https://x.example/news/comments-on-the-budget/feed/", False),
+                    ("https://x.example/comments/feeder/", False)):
+        if news.is_comment_feed(u) != want:
+            errors += fail(f"is_comment_feed({u!r}) is {not want}, want {want}")
+    for u, want in (("https://x.example/2020/04/17/post/#comment-2548", True),
+                    ("https://x.example/post/?replytocom=12", True),
+                    ("https://x.example/post/#comments", False),
+                    ("https://x.example/news/comment-period-opens/", False),
+                    ("https://x.example/post/#comment-abc", False)):
+        if news.is_comment(u) != want:
+            errors += fail(f"is_comment({u!r}) is {not want}, want {want}")
+    head = ('<html><head><link rel="alternate" type="application/rss+xml" href="/feed/">'
+            '<link rel="alternate" type="application/rss+xml" href="/comments/feed/">'
+            '<link rel="alternate" type="application/rss+xml" href="/news/acme/feed/">'
+            '</head></html>')
+    got = feeds.feed_urls(head, _NP_A + "/news")
+    if got != [f"{_NP_A}/feed/", f"{_NP_A}/news/acme/feed/"]:
+        errors += fail(f"feed_urls kept a comments feed or lost a post feed: {got}")
+    # an entry at a comment's address, and an Atom reply, are not items; the post is
+    atom = ('<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom" '
+            'xmlns:thr="http://purl.org/syndication/thread/1.0">'
+            f'<entry><title>Acme Wins Big County Contract For Transit</title>'
+            f'<link href="{_NP_A}/news/acme-wins-big-county"/><updated>2026-12-15T10:00:00Z</updated></entry>'
+            f'<entry><title>Great news, well done to the Acme team today</title>'
+            f'<link href="{_NP_A}/news/acme-wins-big-county/c1"/><updated>2026-12-16T10:00:00Z</updated>'
+            f'<thr:in-reply-to ref="{_NP_A}/news/acme-wins-big-county"/></entry></feed>')
+    urls = [i["url"] for i in feeds.items(atom, _NP_A + "/news/feed")]
+    if urls != [f"{_NP_A}/news/acme-wins-big-county"]:
+        errors += fail(f"items() kept an Atom reply or lost the post: {urls}")
+    if feeds.items(_fp_comment_feed(_NP_A, who), _NP_A + "/news/feed"):
+        errors += fail("items() kept an entry at a #comment- address")
+    c, today = _np_company(), "2026-12-20"
+    it = {"url": f"{_NP_A}/news/acme-wins-big-county/#comment-2548", "date": "2026-12-15",
+          "headline": f"Comment on Acme Wins Big County Contract For Transit by {who}"}
+    why = news.check_news_item(it, {"x": it["headline"]}, c, today) or ""
+    if not why.startswith("9."):
+        errors += fail(f"the door kept a reader's comment: {why!r}")
+    post = {**it, "url": f"{_NP_A}/news/acme-wins-big-county", "headline": "Acme Wins Big County Contract For Transit"}
+    kept, off = news.shelf_door([dict(it), dict(post)])
+    if [k["url"] for k in kept] != [post["url"]] or [o["why"][:2] for o in off] != ["9."]:
+        errors += fail(f"the shelf kept a stored comment or took the post: kept "
+                       f"{[k['url'] for k in kept]}, off {[o.get('why') for o in off]}")
+    # the watch sweep never asks a comments feed the committed index still names, and the
+    # index stops naming one
+    cf, own = f"{_NP_A}/comments/feed/", f"{_NP_A}/newsroom/feed.xml"
+    with _np_sandbox() as st:
+        st["web"].update({cf: (200, _fp_comment_feed(_NP_A, who)), own: (200, _np_feed(_NP_A))})
+        out = {"website": _NP_A}
+        fp.reread_feeds(out, [cf, own], {})
+        if cf in st["asked"] or own not in st["asked"]:
+            errors += fail(f"reread_feeds asked the comments feed ({cf in st['asked']}) or "
+                           f"not the company's own ({own in st['asked']})")
+        if any(who in json.dumps(f) for f in out.get("feed") or []):
+            errors += fail("reread_feeds kept a commenter's name")
+    errors += len(st["leaked"])
+    prior = {"news_probe_method": "path", "feeds": [cf, own]}
+    rec = {"id": c["id"], "website": _NP_A, "news": [{"url": f"{_NP_A}/newsroom", "html": "x"}],
+           "feed": [{"url": cf, "items": []}, {"url": own, "items": []}]}
+    for what, r in (("from the read", rec), ("carried from before", {**rec, "feed": []})):
+        e = fp.index_entry(dict(r), dict(prior))
+        if cf in (e.get("feeds") or []) or own not in (e.get("feeds") or []):
+            errors += fail(f"index_entry ({what}) names feeds {e.get('feeds')}")
+    return errors
+
+
+def check_feed_headlines_are_trimmed_and_redacted() -> int:
+    """A FEED'S HEADLINE GETS THE PAGE'S TRIM AND THE REDACTION (2027-01-01). A card's
+    headline went through news.cut_tail, which takes off the media-contact block a press
+    release welds to its title; a feed's did not, nor privacy.redact. So a feed title
+    "<headline> Media contact: <name> <address>" would reach news.json whole, and every
+    later news run would go red on check_no_person_in_the_repo. Now the tail is cut, an
+    address left is redacted, and a title still carrying an address or a phone number
+    after both is not kept."""
+    import feeds
+    import privacy
+    errors = 0
+    addr = "press" + "@" + "acme-fixture.example"
+    phone = "602" + "-555-" + "0187"
+    body = ('<?xml version="1.0"?><rss><channel>' + "".join(
+        f'<item><title>{t}</title><link>{_NP_A}/news/{i}</link>'
+        f'<pubDate>Tue, 15 Dec 2026 10:00:00 GMT</pubDate></item>'
+        for i, t in enumerate((
+            f"Acme Wins County Contract Media contact: Pat Doe {addr}",
+            f"Acme Opens Its County Office, questions to {addr}",
+            f"Acme Adds Transit Routes, call {phone} to ride"))) + '</channel></rss>')
+    got = {i["url"].rsplit("/", 1)[-1]: i["headline"] for i in feeds.items(body, _NP_A + "/news/feed")}
+    if got.get("0") != "Acme Wins County Contract":
+        errors += fail(f"a feed headline kept its media-contact tail: {got.get('0')!r}")
+    if got.get("1") is None or addr in got["1"] or privacy.REDACTED not in got["1"]:
+        errors += fail(f"a feed headline's address was not redacted: {got.get('1')!r}")
+    if "2" in got:
+        errors += fail(f"a feed headline carrying a phone number was kept: {got['2']!r}")
+    if any(privacy.contact_in(h) for h in got.values()):
+        errors += fail(f"a kept feed headline still carries contact data: {got}")
+    return errors
+
+
+def check_visit_never_asks_a_feed_off_the_companys_domain() -> int:
+    """visit() READS THE FEEDS A PAGE NAMES ON THE COMPANY'S OWN DOMAIN ONLY (2027-01-01).
+    It called read_feeds(out) with no `may`, so the desk's "check news now", write_profiles
+    and a first read sent requests to any feed a newsroom declared on any host - a wire
+    service's, a podcast host's - and to a comments feed; the door refused their items
+    (rule 3) only after the requests were sent. A newsroom declaring a wire feed, a podcast
+    host's feed, an own feed that redirects to a wire, and a comments feed: none of those
+    hosts is asked (robots.txt included) and the comments feed is not asked; the company's
+    own feed still is."""
+    import fetch_profiles as fp
+    errors = 0
+    wire, pod = "https://feeds.wire-probe-fixture.example", "https://feeds.pod-host-fixture.example"
+    own, moved, cf = f"{_NP_A}/news/feed/", f"{_NP_A}/press.xml", f"{_NP_A}/comments/feed/"
+    news_page = _np_page(_NP_A, 4).replace("</head>", "".join(
+        f'<link rel="alternate" type="application/rss+xml" href="{u}">'
+        for u in (f"{wire}/acme.xml", f"{pod}/acme-show.rss", moved, cf, own)) + "</head>")
+    with _np_sandbox() as st:
+        st["web"].update({
+            _NP_A: (200, f'<html><body><p>{"Acme Transit Software builds dispatch software for counties. " * 4}'
+                         f'</p><a href="{_NP_A}/news">News</a></body></html>'),
+            f"{_NP_A}/news": (200, news_page),
+            f"{wire}/acme.xml": (200, _np_feed(_NP_A)), f"{pod}/acme-show.rss": (200, _np_feed(_NP_A)),
+            moved: (301, "", f"{wire}/moved.xml"), f"{wire}/moved.xml": (200, _np_feed(_NP_A)),
+            cf: (200, _fp_comment_feed(_NP_A, "A " + "Reader")), own: (200, _np_feed(_NP_A))})
+        rec = fp.visit(_np_company(), news_depth=0)
+        off = [u for u in st["asked"] if _np_host(u) in (_np_host(wire), _np_host(pod))]
+        if off:
+            errors += fail(f"visit(): {len(off)} request(s) left the company's domain through a "
+                           f"feed: {off[:3]}")
+        if cf in st["asked"]:
+            errors += fail("visit() asked the comments feed")
+        if own not in st["asked"] or own not in [f.get("url") for f in rec.get("feed") or []]:
+            errors += fail(f"visit() did not read the company's own feed: feeds "
+                           f"{[f.get('url') for f in rec.get('feed') or []]}")
+    errors += len(st["leaked"])
+    return errors
+
+
 def check_the_probe_counts_every_request_and_caps_sitemaps() -> int:
     """AT MOST PROBE_REQUESTS REQUESTS A SITE BEFORE THE ARTICLE HOP, REDIRECT
     HOPS COUNTED (review of 2026-12-19: 13 counted, 39 sent where every
@@ -147397,7 +147557,9 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             # list too, on a fake web)
             ("Company newsrooms and press pages, the articles they link to on the newsroom's own host name "
              "(less a leading www.), its subdomains and the domain it is a subdomain of (from news.example.com, "
-             "articles on example.com too), and the news feeds they name. An article is followed through its "
+             "articles on example.com too), and the news feeds they name on the company's website host name "
+             "(less a leading www.) or its subdomains, each followed through its redirects only while it stays "
+             "on them; a feed of readers' comments is not read. An article is followed through its "
              "redirects only while they stay on those hosts: one that redirects anywhere else, to a "
              "press-release wire's site for one, is not followed there (nothing is sent to that site) and is "
              "not read. And, only when a person runs that program by hand, up to two of the articles a "
@@ -147406,7 +147568,9 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
              "off the newsroom",
              "fetch_profiles.visit (hop_articles) and revisit_news take articles through links(), which keeps "
              "fetch_profiles.same_site: the host less www., its subdomains and the domain it is a subdomain of, "
-             "and every hop of one through newsroom_hop; read_feeds; and news_reader.spot_check: "
+             "and every hop of one through newsroom_hop; read_feeds, which visit() gives own_domain_only and "
+             "reread_feeds its own stay(), and feeds.feed_urls, which names no news.is_comment_feed; and "
+             "news_reader.spot_check: "
              "news_reader.SPOT articles on the website's host or a subdomain of it, at every hop too, a program "
              "no workflow runs"),
             ("Conference and trade-show sites, and the sites of the associations that hold them",
@@ -156947,6 +157111,9 @@ def main() -> int:
     errors += check_the_watch_sweep_rereads_a_probed_feed()
     errors += check_a_refusal_anywhere_stops_the_probe()
     errors += check_the_probe_never_asks_off_domain_through_a_feed_or_an_article()
+    errors += check_news_never_keeps_a_readers_comment()
+    errors += check_feed_headlines_are_trimmed_and_redacted()
+    errors += check_visit_never_asks_a_feed_off_the_companys_domain()
     errors += check_the_probe_counts_every_request_and_caps_sitemaps()
     errors += check_the_probe_finds_a_blog_on_its_own_subdomain()
     errors += check_a_missing_subdomain_does_not_stop_the_probe()

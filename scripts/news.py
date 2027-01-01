@@ -412,6 +412,39 @@ TAIL = re.compile(
     r"|\s*-30-\s*$", re.I)
 
 
+# A COMMENT ON A POST IS NOT THE COMPANY'S STORY, AND IT CARRIES A PRIVATE PERSON'S NAME
+# (2027-01-01). WordPress declares a comments feed on every page beside the site's own
+# (<link rel=alternate ... href=".../comments/feed/">), and feed_urls took it: twelve public
+# items at STC Health and Vendor Registry read "Comment on <post> by <a commenter>". Judged
+# by the address's own structure, never by words: a comments feed is a `comments/feed`
+# path (or WordPress's ?feed=comments-rss2 form), and a comment is an address whose
+# fragment is WordPress's comment anchor (#comment-2548) or whose query is a reply form
+# (?replytocom=). feeds.feed_urls, feeds.items, fetch_profiles' feed readers and the door
+# (check_news_item, shelf_door) all ask these two.
+COMMENT_FEED_PATH = re.compile(r"(?:^|/)comments/feed(?:/|$)", re.I)
+COMMENT_FEED_QUERY = re.compile(r"(?:^|&)feed=comments-", re.I)
+COMMENT_ANCHOR = re.compile(r"comment-\d+", re.I)
+REPLY_QUERY = re.compile(r"(?:^|&)replytocom=", re.I)
+
+
+def is_comment_feed(url: str) -> bool:
+    """A feed of readers' comments (WordPress's comments feed), not of the company's posts."""
+    try:
+        s = up.urlsplit(url or "")
+    except ValueError:
+        return False
+    return bool(COMMENT_FEED_PATH.search(s.path or "") or COMMENT_FEED_QUERY.search(s.query or ""))
+
+
+def is_comment(url: str) -> bool:
+    """An address that is one reader's comment on a post, not a post."""
+    try:
+        s = up.urlsplit(url or "")
+    except ValueError:
+        return False
+    return bool(COMMENT_ANCHOR.fullmatch(s.fragment or "") or REPLY_QUERY.search(s.query or ""))
+
+
 def cut_tail(head: str) -> str:
     m = TAIL.search(head or "")
     return (head[:m.start()].strip() if m else (head or "")).strip(" |-\u2013\u2014")
@@ -1106,6 +1139,8 @@ def check_news_item(item: dict, texts: dict[str, str], company: dict,
         except ValueError:
             h = url[:80]
         return f"3. {h!r} is not the company's own domain"
+    if is_comment(url):
+        return "9. a reader's comment on a post, not the company's story"
     if len(head) < MIN_HEAD or len(head) > MAX_HEAD:
         return f"4. headline length {len(head)} is outside {MIN_HEAD}..{MAX_HEAD}"
     # A SECTION INDEX IS NOT AN ITEM. /resources/insights/ matches the article
@@ -1309,6 +1344,11 @@ def shelf_door(items: list) -> tuple[list, list]:
     `why`. Furniture and the shared-headline rules; rule 7 is cluster_door."""
     kept, refused = [], []
     for it in items:
+        # a reader's comment stored before the door knew one (is_comment) leaves the
+        # next time its list is put together, and news_door.py takes it out of the store
+        if is_comment(it.get("url") or ""):
+            refused.append({**it, "why": "9. a reader's comment on a post, not the company's story"})
+            continue
         why = furniture(it.get("headline") or "")
         # A REAL HEADLINE WITH THE CARD'S CHIP ON IT IS CLEANED, NOT REFUSED
         # (2026-12-24: YuJa's 16 college announcements and KYND's ten were due
