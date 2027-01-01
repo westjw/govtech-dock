@@ -34059,5 +34059,82 @@
   ],
   "read_on": "2026-12-31",
   "by": "agent:role-review-ci-2026-12-31"
+ },
+ "palantir-technologies": {
+  "does": "Sells software platforms for data integration, analytics and AI (Gotham, Foundry, AIP, Apollo) to government agencies, federal and defense among them, and to commercial businesses.",
+  "buyers_why": "Its own site would not read to the crawler (the nightly review tried it 7 times, 2026-12-20 to 2026-12-31), so no page was read. The owner, 2026-12-31, who knows the company: \"yeah thales and palantir are for sure mixed\". Its roles serve government customers and commercial ones, and each role is judged by its own words.",
+  "generic_title_rule": "A generic Palantir title (Software Engineer, Forward Deployed Engineer, Deployment Strategist) can serve government or commercial customers; a role ties to US state or local government or education only where its ad names those customers, and a title or ad naming defense, a clearance or a federal agency is federal.",
+  "buyers": "mixed",
+  "confidence": "high",
+  "gov_line": [],
+  "gov_markers": [
+   "state and local",
+   "state government",
+   "local government",
+   "public sector",
+   "municipal",
+   "public health",
+   "public safety",
+   "K-12",
+   "higher education"
+  ],
+  "non_gov_markers": [
+   "commercial",
+   "enterprise"
+  ],
+  "federal_markers": [
+   "Defense",
+   "DoD",
+   "US Government",
+   "USG",
+   "TS/SCI",
+   "Intelligence Community"
+  ],
+  "owner_said": {
+   "on": "2026-12-31",
+   "words": "yeah thales and palantir are for sure mixed"
+  },
+  "sources": [],
+  "read_on": "2026-12-31",
+  "by": "owner (his answer in chat; written by agent:session-2026-12-31)"
+ },
+ "thales": {
+  "does": "Sells aerospace, defence, security, digital identity and transport systems and software worldwide: avionics and air traffic management, defence electronics, cybersecurity and data protection, biometrics and identity documents, and rail signalling and fare collection.",
+  "buyers_why": "Its own site refused the crawler (an HTTP 403 challenge, 2026-12-31), so no page was read. The owner, 2026-12-31, who knows the company: \"yeah thales and palantir are for sure mixed\". It sells to governments (defence above all, many of them outside the US), to airlines, airports and transit operators, and to businesses; each role is judged by its own words.",
+  "generic_title_rule": "Most Thales roles are in defence, aerospace or outside the US; a role ties to US state or local government or education only where its ad names those customers (a state identity or licensing program, a transit or airport authority, a public safety agency).",
+  "buyers": "mixed",
+  "confidence": "high",
+  "gov_line": [],
+  "gov_markers": [
+   "state and local",
+   "public sector",
+   "state government",
+   "municipal",
+   "transit authority",
+   "airport authority",
+   "public safety",
+   "driver license"
+  ],
+  "non_gov_markers": [
+   "airline",
+   "commercial",
+   "enterprise",
+   "banking"
+  ],
+  "federal_markers": [
+   "Defense",
+   "Defence",
+   "DoD",
+   "TS/SCI",
+   "NATO",
+   "Ministry of Defence"
+  ],
+  "owner_said": {
+   "on": "2026-12-31",
+   "words": "yeah thales and palantir are for sure mixed"
+  },
+  "sources": [],
+  "read_on": "2026-12-31",
+  "by": "owner (his answer in chat; written by agent:session-2026-12-31)"
  }
 }
