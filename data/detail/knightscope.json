@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Executive Protection Should Follow the Person, Not the Calendar",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://knightscope.com/blog/executive-protection-should-follow-the-person-not-the-calendar-1"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Why Our Security Agents Are Owners",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://knightscope.com/blog/why-our-security-agents-are-owners"
@@ -26,6 +28,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Meet the Autonomous Security Force",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://knightscope.com/blog/meet-the-autonomous-security-force"
@@ -36,6 +39,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Who Owns Your Security Provider",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://knightscope.com/blog/who-owns-your-security-provider"
@@ -46,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "One Throat to Choke: The Operating Model Physical Security Forgot to Build",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://knightscope.com/blog/what-is-a-managed-service-provider"
@@ -56,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "When Security Coverage Stops Scaling",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://knightscope.com/blog/when-security-coverage-stops-scaling"
@@ -66,6 +72,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Why Guards Aren\u2019t Enough \u2013 and Technology Isn\u2019t Either",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://knightscope.com/blog/security-guards-technology-challenge"
@@ -75,6 +82,7 @@
    "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Knightscope Acquires Event Risk to Accelerate Autonomous Security Force Strategy",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Acquires",
    "url": "https://knightscope.com/blog/knightscope-acquires-event-risk"
@@ -85,6 +93,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What is an Autonomous Security Force?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://knightscope.com/blog/what-is-autonomous-security-force"
@@ -95,6 +104,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "5 Questions to Ask Before Deploying Blue Light Emergency Phones",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://knightscope.com/blog/5-questions-to-ask-before-deploying-blue-light-emergency-phones"

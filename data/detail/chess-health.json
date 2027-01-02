@@ -27,6 +27,7 @@
    "date_source": "time",
    "first_seen": "2026-10-31",
    "headline": "Navigating Changes to SAMHSA\u2019s Approach to MOUD and Harm Reduction",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chess.health/blog/samhsa-moud-guidance-what-you-need-to-know/"
@@ -48,6 +49,7 @@
    "date_source": "time",
    "first_seen": "2026-10-06",
    "headline": "Substance Use Disorder Prevention: A Guide to Early Identification and Intervention",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chess.health/blog/substance-use-disorder-prevention/"
@@ -58,6 +60,7 @@
    "date_source": "time",
    "first_seen": "2026-10-06",
    "headline": "The Rise of Cychlorphine, Kratom, and 7-OH: Why Prevention Is the First Line of Defense",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chess.health/blog/emerging-drugs-substance-use-prevention/"
@@ -78,6 +81,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-06",
    "headline": "Contingency Management for Substance Use Disorder",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chess.health/blog/contingency-management-for-substance-use-disorder/"
@@ -87,6 +91,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Meeting HEDIS POD Requirements",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chess.health/blog/meeting-hedis-pod-requirements/"
@@ -96,6 +101,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Digital Health Solutions for Substance Use Disorder",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chess.health/blog/digital-health-solutions-for-substance-use-disorder/"
@@ -116,6 +122,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Rural Health Transformation Is Here",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chess.health/blog/rural-health-transformation-is-here/"

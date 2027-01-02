@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2027-01-01",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-02",
+   "headline": "Building a Bus Replacement Plan Your Board Will Approve",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/building-a-bus-replacement-plan-your-board-will-approve"
+  },
+  {
    "date": "2026-12-31",
    "date_source": "near-h1",
    "first_seen": "2026-12-31",
@@ -109,16 +119,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/best-student-transportation-software-for-district-safety"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Best Field Trip Transportation Software for Schools",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/best-field-trip-transportation-software-for-schools"
   }
  ],
  "profile": {

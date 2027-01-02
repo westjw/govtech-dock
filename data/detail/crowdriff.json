@@ -64,6 +64,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Destination Marketing During The Olympics: Advertising Rules and Sports Content Ideas",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://crowdriff.com/resources/marketing-olympics-advertising-rules/"
@@ -83,6 +84,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Winter Storytelling Ideas to Capture the Season\u2019s Charm",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://crowdriff.com/resources/winter-storytelling-ideas-to-capture-the-seasons-charm/"
@@ -111,6 +113,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "5 Creative Ways Destinations Are Using CrowdRiff Galleries",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://crowdriff.com/resources/5-creative-ways-destinations-are-using-crowdriff-galleries/"

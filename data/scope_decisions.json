@@ -11734,5 +11734,17 @@
    "company": "Esri",
    "description": "As a Senior Account Manager on Esri\u2019s Commercial team, you\u2019ll build strategic relationships with large, complex customers"
   }
+ },
+ "idemia::Fintech & Payments Sales Manager": {
+  "in_scope": false,
+  "on": "2027-01-02",
+  "at": "2027-01-02T10:10:39-05:00",
+  "by": "agent:role-review-ci-2027-01-02",
+  "why": "B2B: This is explicitly the NORAM Payment Services team selling payment cards and issuance to issuers, fintechs, processors and resellers, matching the company's Secure Transactions business that is not SLED.",
+  "saw": {
+   "title": "Fintech & Payments Sales Manager",
+   "company": "IDEMIA",
+   "description": "identify, prioritize and win new accounts across issuers, fintechs, processors and channel/reseller partners throughout North America"
+  }
  }
 }

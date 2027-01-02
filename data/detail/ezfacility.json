@@ -6,24 +6,29 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "Introducing Rental Plans: Prepaid Rentals Made Simple",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.ezfacility.com/blog/introducing-rental-plans-prepaid-rentals-made-simple"
   },
   {
    "date": "2026-10-01",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "8 Sports Facility Management Mistakes (and the Data That Fixes Them)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ezfacility.com/blog/sports-facility-management-mistakes"
   },
   {
    "date": "2026-09-22",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Protect Your Customers\u2019 Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ezfacility.com/blog/protect-your-customers-data"
@@ -33,6 +38,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Top 6 Baseball Membership Communication Software: How To Choose The Right Platform For Your League Or Club",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ezfacility.com/blog/baseball-membership-communication-software"
@@ -61,18 +67,22 @@
   },
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "7 Benefits of Using Sports Management Software for Modern Sports Organizations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ezfacility.com/blog/benefits-of-using-sports-management-software"
   },
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "6 Mindbody Software Alternatives: The Best Options for 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ezfacility.com/blog/mindbody-software-alternatives"

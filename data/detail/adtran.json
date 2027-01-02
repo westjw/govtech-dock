@@ -6,6 +6,7 @@
    "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Australian Defence Science and Technology Group testing demonstrates Oscilloquartz sub-nanosecond GNSS-independent timing over 293km",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.adtran.com/en/newsroom/press-releases/20261209-australian-defence-science-and-technology-group-testing-demonstrates-oscilloquartz"
@@ -16,6 +17,7 @@
    "date_source": "time",
    "first_seen": "2026-12-01",
    "headline": "Sure advances 5G expansion across Guernsey, Jersey and the Isle of Man with Adtran and Fibre Technologies Ltd",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.adtran.com/en/newsroom/press-releases/20261201-sure-advances-5g-expansion-across-guernsey-jersey-and-the-isle-of-man-with-adtran"
@@ -26,6 +28,7 @@
    "date_source": "time",
    "first_seen": "2026-11-24",
    "headline": "Comsol Networks selects managed optical fiber network solution from Adtran and NEC XON to drive 5G growth in South Africa",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "selects",
    "url": "https://www.adtran.com/en/newsroom/press-releases/20261124-comsol-networks-selects-managed-optical-fiber-network-solution-from-adtran-and-nec-xon"
@@ -36,6 +39,7 @@
    "date_source": "time",
    "first_seen": "2026-11-19",
    "headline": "Ehime CATV expands public-sector connectivity in Japan with Adtran XGS-PON technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.adtran.com/en/newsroom/press-releases/20261119-ehime-catv-expands-public-sector-connectivity-in-japan-with-adtran-xgs-pon-technology"
@@ -46,6 +50,7 @@
    "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "Telia Estonia trials Adtran 50G PON technology to prepare for next-generation broadband services",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.adtran.com/en/newsroom/press-releases/20261110-telia-estonia-trials-adtran-50g-pon-technology-to-prepare-for-next-generation-broadband"
@@ -56,6 +61,7 @@
    "date_source": "time",
    "first_seen": "2026-10-08",
    "headline": "Adtran launches Mosaic One Agents to help teams easily scale operations",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launches",
    "url": "https://www.adtran.com/en/newsroom/press-releases/20261008-adtran-launches-mosaic-one-agents-to-help-teams-easily-scale-operations"
@@ -66,6 +72,7 @@
    "date_source": "time",
    "first_seen": "2026-10-07",
    "headline": "Oscilloquartz expands OSAinside\u2122 Series OSA 5400 TimeCard\u2122 with advanced server-integrated timing capabilities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.adtran.com/en/newsroom/press-releases/20261007-oscilloquartz-expands-osainside-series-osa-5400-timecard-with-advanced-server"
@@ -76,6 +83,7 @@
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Oscilloquartz and Iridium expand resilient positioning and navigation capabilities with new PNT service integration",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.adtran.com/en/newsroom/press-releases/20260928-oscilloquartz-and-iridium-expand-resilient-positioning-and-navigation-capabilities"

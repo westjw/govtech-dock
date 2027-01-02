@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "GeoViewer: The Complete Guide to Smarter Infrastructure Management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nobel-systems.com/post/geoviewer-the-complete-guide"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "The President of Nobel Systems CEO Selected to Join U.S. Business Delegation to Uzbekistan",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nobel-systems.com/post/usbusinessdelegation-to-uzbekistan"
@@ -81,6 +83,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nobel Systems Joins ACE26: Advancing the Future of Water Utility Management Through GIS Innovation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nobel-systems.com/post/ace26"

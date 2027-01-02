@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2027-01-01",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-02",
+   "headline": "CLEAR Concierge is Now Live at President Donald J. Trump International Airport",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/clear-concierge-is-now-live-at-president-donald-j-trump-international-airport"
+  },
+  {
    "date": "2026-12-30",
    "date_source": "near-h1",
    "first_seen": "2026-12-30",
@@ -105,16 +115,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/what-is-travel-tuesday"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "card-date",
-   "first_seen": "2026-12-19",
-   "headline": "CLEAR Airport Guide: Boston Logan International Airport",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/airport-guide-bos"
   }
  ],
  "profile": {

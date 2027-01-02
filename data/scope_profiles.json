@@ -34211,5 +34211,172 @@
   ],
   "read_on": "2027-01-01",
   "by": "agent:role-review-ci-2027-01-01"
+ },
+ "enhanced-voting": {
+  "does": "Sells election administration technology \u2014 electronic ballot delivery, accessible ballot marking, ballot duplication/remake hardware-software, results visualization, and vote-by-mail ballot tracking \u2014 to state and local election offices and jurisdictions.",
+  "buyers_why": "All products (Enhanced Ballot, Enhanced Results, Enhanced Remake, Ballot Scout) are built for election officials, counties, states, and local jurisdictions. Testimonials come from county and state election administrators (Hays County TX, Union County NJ, Washington State, Georgia Secretary of State, Oklahoma State Election Board). No commercial or consumer customer base is mentioned.",
+  "generic_title_rule": "A generic title like Account Executive at Enhanced Voting almost certainly targets state, county, or local election offices and jurisdictions\u2014the company's sole customer base\u2014rather than any commercial buyer.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "election officials",
+   "jurisdictions",
+   "states and localities",
+   "county election offices"
+  ],
+  "gov_markers": [
+   "election officials",
+   "county",
+   "state election board",
+   "jurisdiction",
+   "elections administrator",
+   "secretary of state",
+   "local election offices"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "UOCAVA voters",
+   "overseas military and civilian voters",
+   "federal ADA website accessibility requirements"
+  ],
+  "sources": [
+   {
+    "url": "https://www.enhancedvoting.com/",
+    "quote": "A state-of-the-art electronic ballot delivery solution for states and localities."
+   },
+   {
+    "url": "https://www.enhancedvoting.com/",
+    "quote": "Enhanced Voting has been a great partner with Georgia and our elections division as we work to continuously improve our processes for the counties, that run elections, and for the voters."
+   },
+   {
+    "url": "https://www.enhancedvoting.com/solutions/enhanced-ballot/",
+    "quote": "Designed for jurisdictions authorized to offer electronic return"
+   },
+   {
+    "url": "https://www.enhancedvoting.com/solutions/enhanced-remake/",
+    "quote": "See Enhanced Remake in action and discover how election officials across the country are simplifying ballot duplication with greater speed, transparency, and confidence."
+   }
+  ],
+  "read_on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02"
+ },
+ "intertalk": {
+  "does": "Designs and sells radio dispatch console software and IP-based dispatch systems (including the Enlite platform) that unify radio, telephony, and data communications, primarily for 911 centers, police and fire departments, and other public safety, utility, and transportation agencies.",
+  "buyers_why": "Pages repeatedly describe dispatch console systems for police and fire departments, 911 centers, public safety agencies, and transportation/utility agencies across North America; while railways and business enterprises are mentioned, the dominant and repeated framing is public safety and government dispatch, with its website proclaiming itself the vendor of choice for public safety, utility, and transportation agencies.",
+  "generic_title_rule": "A generic title like Account Executive at InterTalk almost certainly covers selling dispatch console systems to 911 centers, police/fire departments, and other public safety or government agencies, since this is the company's core and repeatedly emphasized customer base.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Public Safety Dispatch",
+   "Police Dispatch Console",
+   "Fire Dispatch Console"
+  ],
+  "gov_markers": [
+   "911 center",
+   "police department",
+   "fire department",
+   "public safety agency",
+   "emergency operations",
+   "utility agency",
+   "transportation agency"
+  ],
+  "non_gov_markers": [
+   "business enterprises",
+   "private enterprises",
+   "railways"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://intertalksystems.com/",
+    "quote": "Our custom console solutions are in use by police and fire departments, railways, and business enterprises, and we continue to be the two way radio console vendor of choice for public safety, utility, and transportation agencies across North America."
+   },
+   {
+    "url": "https://intertalksystems.com/industries/",
+    "quote": "From the mission-critical public safety realm to government applications or private enterprises, InterTalk successfully deploys our InterTalk Dispatch Console Systems and Enlite\u2122 Cloud Ready Dispatch across North America and the world."
+   }
+  ],
+  "read_on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02"
+ },
+ "planit-geo": {
+  "does": "Sells TreePlotter, an urban forestry and tree canopy inventory software suite, plus consulting services, primarily to municipalities and other community forestry/greenspace programs, with some offerings for tree care businesses, corporate and university campuses, and HOAs.",
+  "buyers_why": "Case studies and news items (Charlotte, Cape Coral, Ellensburg) show cities as core clients using TreePlotter for municipal tree canopy management, indicating a government-first core. But the homepage explicitly also targets tree care businesses, corporate/university campuses, and HOAs as distinct customer paths, making this a mixed buyer base rather than purely government.",
+  "generic_title_rule": "A generic title like Account Executive likely covers the full client range PlanIT Geo serves (cities/towns, parks departments, counties) alongside business, university, and HOA clients, unless a listing specifies a government/municipal or commercial focus.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Community Forestry",
+   "Urban Forestry Hub for greenspace managers"
+  ],
+  "gov_markers": [
+   "city",
+   "municipality",
+   "community forestry",
+   "greenspace managers",
+   "urban forestry program"
+  ],
+  "non_gov_markers": [
+   "tree care companies",
+   "corporate campus",
+   "university",
+   "medical campus",
+   "HOA",
+   "business"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://planitgeo.com/",
+    "quote": "PlanIT Geo is a full service urban forestry and software provider for greenspace managers and tree care companies around the world."
+   },
+   {
+    "url": "https://planitgeo.com/",
+    "quote": "Prioritize environmental stewardship on your corporate, university, medical campus, or HOA ."
+   },
+   {
+    "url": "https://planitgeo.com/about-us/",
+    "quote": "Ellensburg has been working to update its street tree program and identify ways to strengthen the management of its urban forest."
+   },
+   {
+    "url": "https://planitgeo.com/about-us/",
+    "quote": "This application (TreePlotter CANOPY) highlights our commitment to keeping our community informed and engaged in nurturing and preserving our vibrant tree canopy"
+   }
+  ],
+  "read_on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02"
+ },
+ "vialytics": {
+  "does": "AI-based road condition assessment and asset management software: a smartphone-mounted system that automatically photographs and analyzes pavement, paired with a web dashboard for planning and work orders, sold to municipal public works departments and other local government road authorities.",
+  "buyers_why": "Homepage and about page repeatedly reference municipalities, cities, towns, counties, and public works departments as customers (e.g. 'Used by 1,000+ Communities', quotes from 'Public Works Director'). No mention of private-sector or consumer customers anywhere on the pages.",
+  "generic_title_rule": "A generic title like 'Account Executive' at vialytics almost certainly targets city, county, or municipal public works departments, since the company's entire customer base described on its pages is local government communities.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "partner municipalities",
+   "Communities"
+  ],
+  "gov_markers": [
+   "municipality",
+   "public works",
+   "city",
+   "county",
+   "community",
+   "town"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.vialytics.com/",
+    "quote": "Trusted in 7 Countries. Used by 1,000+ Communities"
+   },
+   {
+    "url": "https://www.vialytics.com/about-us",
+    "quote": "Today, more than 1,000 partner municipalities use our system."
+   }
+  ],
+  "read_on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02"
  }
 }

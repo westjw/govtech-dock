@@ -6,6 +6,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Closing the Innovation Impact Gap: How Government Agencies Prove ROI on Citizen Engagement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ideascale.com/blog/closing-the-innovation-impact-gap-how-government-agencies-prove-roi-on-citizen-engagement/"
@@ -46,6 +47,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "IdeaScale Product Update: Reporting, Admin, and Custom Pages",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://ideascale.com/blog/ideascale-product-update-reporting-admin-and-custom-pages/"
@@ -55,6 +57,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What Bad Bunny Taught Us About Divergent Thinking",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ideascale.com/blog/what-bad-bunny-taught-us-about-divergent-thinking/"
@@ -64,6 +67,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "What Filmmaking Teaches Us About Innovation Discipline",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ideascale.com/blog/what-filmmaking-teaches-us-about-innovation-discipline/"
@@ -73,6 +77,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "What the Star Search Reboot Reveals About Innovation Gatekeeping",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ideascale.com/blog/what-the-star-search-reboot-reveals-about-innovation-gatekeeping/"
@@ -82,6 +87,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "Vibe-Coded Apps Are the New Domain Names",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Names",
    "url": "https://ideascale.com/blog/vibe-coded-apps-are-the-new-domain-names/"
@@ -91,6 +97,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "The Nebraska Principle: Why Transformative Ideas Die in Committee Rooms",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ideascale.com/blog/the-nebraska-principle/"
@@ -100,6 +107,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "Great Scott! The Myth of the Eureka Moment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ideascale.com/blog/the-myth-of-the-eureka-moment/"

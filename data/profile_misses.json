@@ -4,6 +4,11 @@
   "tries": 1,
   "why": "its own site would not read"
  },
+ "celona": {
+  "on": "2027-01-02",
+  "tries": 1,
+  "why": "neither read could say who buys"
+ },
  "clear-ballot-group": {
   "on": "2027-01-01",
   "tries": 1,
@@ -19,10 +24,30 @@
   "tries": 1,
   "why": "neither read could say who buys"
  },
+ "cusi": {
+  "on": "2027-01-02",
+  "tries": 1,
+  "why": "read 1 quotes words that are not on https://cusi.com/about/"
+ },
  "dynatrace": {
   "on": "2027-01-01",
   "tries": 1,
   "why": "neither read could say who buys"
+ },
+ "everdriven": {
+  "on": "2027-01-02",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "firescape-inc": {
+  "on": "2027-01-02",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "geocivix": {
+  "on": "2027-01-02",
+  "tries": 1,
+  "why": "its own site would not read"
  },
  "givepulse": {
   "on": "2027-01-01",
@@ -33,6 +58,11 @@
   "on": "2027-01-01",
   "tries": 1,
   "why": "neither read could say who buys"
+ },
+ "intermatic": {
+  "on": "2027-01-02",
+  "tries": 1,
+  "why": "the two reads disagree on who buys (business-first / unknown)"
  },
  "invita-healthcare-technologies": {
   "on": "2027-01-01",
@@ -54,6 +84,21 @@
   "tries": 1,
   "why": "its own site would not read"
  },
+ "mappedin": {
+  "on": "2027-01-02",
+  "tries": 1,
+  "why": "read 1 quotes words that are not on https://www.mappedin.com/resources/case-study/lumen-field/"
+ },
+ "modaxo": {
+  "on": "2027-01-02",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "moodle-us": {
+  "on": "2027-01-02",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
  "oclc": {
   "on": "2027-01-01",
   "tries": 1,
@@ -63,6 +108,11 @@
   "on": "2027-01-01",
   "tries": 1,
   "why": "its own site would not read"
+ },
+ "pelco-structural": {
+  "on": "2027-01-02",
+  "tries": 1,
+  "why": "the two reads disagree on who buys (mixed / unknown)"
  },
  "placer-ai": {
   "on": "2027-01-01",
@@ -74,8 +124,18 @@
   "tries": 1,
   "why": "neither read could say who buys"
  },
+ "prodata-ptexcellence": {
+  "on": "2027-01-02",
+  "tries": 1,
+  "why": "the two reads disagree on who buys (government-first / mixed)"
+ },
  "recdesk": {
   "on": "2027-01-01",
+  "tries": 1,
+  "why": "its own site would not read"
+ },
+ "sage": {
+  "on": "2027-01-02",
   "tries": 1,
   "why": "its own site would not read"
  },

@@ -24744,21 +24744,6 @@
    "source": "ats"
   },
   {
-   "id": "conduent::Business Analyst (MMIS)::8608dd5a",
-   "opening_id": "conduent::Business Analyst (MMIS)",
-   "company": "Conduent",
-   "company_id": "conduent",
-   "title": "Business Analyst (MMIS)",
-   "family": "data",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Atlanta, Georgia, United States",
-   "url": "https://careers.conduent.com/us/en/job/23943/Business-Analyst-MMIS",
-   "first_seen": "2026-11-28",
-   "source": "ats"
-  },
-  {
    "id": "conduent::Business Operations Analyst I::a022c640",
    "opening_id": "conduent::Business Operations Analyst I",
    "company": "Conduent",
@@ -24801,21 +24786,6 @@
    "location": "United States",
    "url": "https://careers.conduent.com/us/en/job/27227/Business-Solution-Architect",
    "first_seen": "2026-11-23",
-   "source": "ats"
-  },
-  {
-   "id": "conduent::Call Center Agent::9da18ae3",
-   "opening_id": "conduent::Call Center Agent",
-   "company": "Conduent",
-   "company_id": "conduent",
-   "title": "Call Center Agent",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Honolulu, Hawaii, United States",
-   "url": "https://careers.conduent.com/us/en/job/25721/Call-Center-Agent",
-   "first_seen": "2026-11-28",
    "source": "ats"
   },
   {
@@ -24891,21 +24861,6 @@
    "location": "Camden, New Jersey, United States",
    "url": "https://careers.conduent.com/us/en/job/27966/Customer-Experience-Associate-I",
    "first_seen": "2026-12-22",
-   "source": "ats"
-  },
-  {
-   "id": "conduent::Customer Relations Operations Manager::811472cd",
-   "opening_id": "conduent::Customer Relations Operations Manager",
-   "company": "Conduent",
-   "company_id": "conduent",
-   "title": "Customer Relations Operations Manager",
-   "family": "ops",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Montgomery, Alabama, United States",
-   "url": "https://careers.conduent.com/us/en/job/24138/Customer-Relations-Operations-Manager",
-   "first_seen": "2026-10-19",
    "source": "ats"
   },
   {
@@ -25149,21 +25104,6 @@
    "source": "ats"
   },
   {
-   "id": "conduent::Operations Claims Processing Manager::15b5b0f6",
-   "opening_id": "conduent::Operations Claims Processing Manager",
-   "company": "Conduent",
-   "company_id": "conduent",
-   "title": "Operations Claims Processing Manager",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Montgomery, Alabama, United States",
-   "url": "https://careers.conduent.com/us/en/job/24139/Operations-Claims-Processing-Manager",
-   "first_seen": "2026-09-06",
-   "source": "ats"
-  },
-  {
    "id": "conduent::Recruiter I::2a835c12",
    "opening_id": "conduent::Recruiter I",
    "company": "Conduent",
@@ -25251,21 +25191,6 @@
    "location": "Remote US, United States",
    "url": "https://careers.conduent.com/us/en/job/26885/Senior-Director-Client-Partner",
    "first_seen": "2026-11-28",
-   "source": "ats"
-  },
-  {
-   "id": "conduent::Senior Engineering Manager \u2013 Enterprise Integration & Healthcare Platforms::c5e531ac",
-   "opening_id": "conduent::Senior Engineering Manager \u2013 Enterprise Integration & Healthcare Platforms",
-   "company": "Conduent",
-   "company_id": "conduent",
-   "title": "Senior Engineering Manager \u2013 Enterprise Integration & Healthcare Platforms",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Atlanta, Georgia, United States",
-   "url": "https://careers.conduent.com/us/en/job/27317/Senior-Engineering-Manager-Enterprise-Integration-Healthcare-Platforms",
-   "first_seen": "2026-12-23",
    "source": "ats"
   },
   {
@@ -38611,21 +38536,6 @@
    "source": "ats"
   },
   {
-   "id": "droneshield::Customer Success Manager::953634f3",
-   "opening_id": "droneshield::Customer Success Manager",
-   "company": "DroneShield",
-   "company_id": "droneshield",
-   "title": "Customer Success Manager",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Warrenton, Virginia, United States",
-   "url": "https://www.droneshield.com/open-positions?gh_jid=4009723201",
-   "first_seen": "2026-11-18",
-   "source": "ats"
-  },
-  {
    "id": "droneshield::Director of Software Solutions::39cbb8c8",
    "opening_id": "droneshield::Director of Software Solutions",
    "company": "DroneShield",
@@ -42789,38 +42699,6 @@
    "url": "https://job-boards.greenhouse.io/energyhub/jobs/8985420002",
    "first_seen": "2026-12-23",
    "source": "ats"
-  },
-  {
-   "id": "enhanced-voting::Customer Success Specialist::2bc37f5a",
-   "opening_id": "enhanced-voting::Customer Success Specialist",
-   "company": "Enhanced Voting",
-   "company_id": "enhanced-voting",
-   "title": "Customer Success Specialist",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.enhancedvoting.com/about-us/careers/",
-   "first_seen": "2027-01-01",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "enhanced-voting::Software Developer::2bc37f5a",
-   "opening_id": "enhanced-voting::Software Developer",
-   "company": "Enhanced Voting",
-   "company_id": "enhanced-voting",
-   "title": "Software Developer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.enhancedvoting.com/about-us/careers/",
-   "first_seen": "2027-01-01",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "entrinsik-inc::ERP Report Analyst::ee09f1ad",
@@ -66592,21 +66470,6 @@
    "source": "ats"
   },
   {
-   "id": "idemia::Fintech & Payments Sales Manager::9872b5e9",
-   "opening_id": "idemia::Fintech & Payments Sales Manager",
-   "company": "IDEMIA",
-   "company_id": "idemia",
-   "title": "Fintech & Payments Sales Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Chantilly, US, 20151",
-   "url": "https://careers.idemia.com/job/Chantilly-Fintech-&-Payments-Sales-Manager-NC-20151/1464339833/",
-   "first_seen": "2027-01-02",
-   "source": "ats"
-  },
-  {
    "id": "idemia::Gestionnaire de Paie exp\u00e9riment\u00e9(e)-CDD 6 mois::07855fc0",
    "opening_id": "idemia::Gestionnaire de Paie exp\u00e9riment\u00e9(e)-CDD 6 mois",
    "company": "IDEMIA",
@@ -72513,22 +72376,6 @@
    "location": "",
    "url": "https://www.intermatic.com/about-us/Careers",
    "first_seen": "2026-12-26",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "intertalk::SENIOR ELECTRONICS TECHNICIAN::28544a9d",
-   "opening_id": "intertalk::SENIOR ELECTRONICS TECHNICIAN",
-   "company": "InterTalk",
-   "company_id": "intertalk",
-   "title": "SENIOR ELECTRONICS TECHNICIAN",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://ca.indeed.com/job/senior-electronics-technician-4bf0720c8ed30341",
-   "first_seen": "2026-12-12",
    "source": "ats",
    "read_by": "page-reader"
   },
@@ -126741,21 +126588,6 @@
    "source": "ats"
   },
   {
-   "id": "sand::Site Reliability Engineer::670a07bf",
-   "opening_id": "sand::Site Reliability Engineer",
-   "company": "SAND",
-   "company_id": "sand",
-   "title": "Site Reliability Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "USA",
-   "url": "https://job-boards.eu.greenhouse.io/sandtechholdingslimited/jobs/4990914101",
-   "first_seen": "2026-10-01",
-   "source": "ats"
-  },
-  {
    "id": "sand::Software Engineer::a796eefa",
    "opening_id": "sand::Software Engineer",
    "company": "SAND",
@@ -161966,21 +161798,6 @@
    "source": "ats"
   },
   {
-   "id": "verra-mobility::Field Services Technician I::85c70f78",
-   "opening_id": "verra-mobility::Field Services Technician I",
-   "company": "Verra Mobility",
-   "company_id": "verra-mobility",
-   "title": "Field Services Technician I",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "AZ_Mesa_Warehouse",
-   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4699921006",
-   "first_seen": "2026-09-26",
-   "source": "ats"
-  },
-  {
    "id": "verra-mobility::Fulfillment Coordinator I::ff93dd1c",
    "opening_id": "verra-mobility::Fulfillment Coordinator I",
    "company": "Verra Mobility",
@@ -161993,36 +161810,6 @@
    "location": "AZ_Mesa_HQ",
    "url": "https://job-boards.greenhouse.io/verramobility/jobs/4697996006",
    "first_seen": "2026-09-02",
-   "source": "ats"
-  },
-  {
-   "id": "verra-mobility::Implementation Consultant::5ac1ab51",
-   "opening_id": "verra-mobility::Implementation Consultant",
-   "company": "Verra Mobility",
-   "company_id": "verra-mobility",
-   "title": "Implementation Consultant",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "AZ_Phoenix_Office; Florida_Remote; Texas_Remote_Central",
-   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4721562006",
-   "first_seen": "2026-10-20",
-   "source": "ats"
-  },
-  {
-   "id": "verra-mobility::Lead Processing Specialist::3326da4d",
-   "opening_id": "verra-mobility::Lead Processing Specialist",
-   "company": "Verra Mobility",
-   "company_id": "verra-mobility",
-   "title": "Lead Processing Specialist",
-   "family": "ops",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "CA_Culver City_Office",
-   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4698385006",
-   "first_seen": "2026-10-31",
    "source": "ats"
   },
   {
@@ -162083,51 +161870,6 @@
    "location": "PA_Philadelphia_Depot",
    "url": "https://job-boards.greenhouse.io/verramobility/jobs/4728908006",
    "first_seen": "2026-11-18",
-   "source": "ats"
-  },
-  {
-   "id": "verra-mobility::Mobile Speed Operator I::5639ba7c",
-   "opening_id": "verra-mobility::Mobile Speed Operator I",
-   "company": "Verra Mobility",
-   "company_id": "verra-mobility",
-   "title": "Mobile Speed Operator I",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "PA_Philadelphia_Depot",
-   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4728910006",
-   "first_seen": "2026-10-07",
-   "source": "ats"
-  },
-  {
-   "id": "verra-mobility::Operations Supervisor::9d167cc0",
-   "opening_id": "verra-mobility::Operations Supervisor",
-   "company": "Verra Mobility",
-   "company_id": "verra-mobility",
-   "title": "Operations Supervisor",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "AZ_Mesa_HQ",
-   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4732709006",
-   "first_seen": "2026-12-22",
-   "source": "ats"
-  },
-  {
-   "id": "verra-mobility::Operations Supervisor-1::fcb969a8",
-   "opening_id": "verra-mobility::Operations Supervisor-1",
-   "company": "Verra Mobility",
-   "company_id": "verra-mobility",
-   "title": "Operations Supervisor-1",
-   "family": "ops",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "CA_Culver City_Office",
-   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4698491006",
-   "first_seen": "2026-11-04",
    "source": "ats"
   },
   {
@@ -162281,51 +162023,6 @@
    "source": "ats"
   },
   {
-   "id": "verra-mobility::Senior Manager Design and Engineering::650f844b",
-   "opening_id": "verra-mobility::Senior Manager Design and Engineering",
-   "company": "Verra Mobility",
-   "company_id": "verra-mobility",
-   "title": "Senior Manager Design and Engineering",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Arizona_Remote",
-   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4725902006",
-   "first_seen": "2026-11-12",
-   "source": "ats"
-  },
-  {
-   "id": "verra-mobility::Senior Oracle Cloud Database Administrator::75a2317b",
-   "opening_id": "verra-mobility::Senior Oracle Cloud Database Administrator",
-   "company": "Verra Mobility",
-   "company_id": "verra-mobility",
-   "title": "Senior Oracle Cloud Database Administrator",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "AZ_Mesa_HQ",
-   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4669900006",
-   "first_seen": "2026-09-02",
-   "source": "ats"
-  },
-  {
-   "id": "verra-mobility::Senior Oracle Database Administrator::65a2c003",
-   "opening_id": "verra-mobility::Senior Oracle Database Administrator",
-   "company": "Verra Mobility",
-   "company_id": "verra-mobility",
-   "title": "Senior Oracle Database Administrator",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "AZ_Mesa_HQ",
-   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4669914006",
-   "first_seen": "2026-09-02",
-   "source": "ats"
-  },
-  {
    "id": "verra-mobility::Senior Quality Assurance Analyst::9fa0895e",
    "opening_id": "verra-mobility::Senior Quality Assurance Analyst",
    "company": "Verra Mobility",
@@ -162367,21 +162064,6 @@
    "is_us": null,
    "location": "AZ_Mesa_HQ",
    "url": "https://job-boards.greenhouse.io/verramobility/jobs/4669898006",
-   "first_seen": "2026-09-02",
-   "source": "ats"
-  },
-  {
-   "id": "verra-mobility::Senior Software Developer::138ef595",
-   "opening_id": "verra-mobility::Senior Software Developer",
-   "company": "Verra Mobility",
-   "company_id": "verra-mobility",
-   "title": "Senior Software Developer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "AZ_Mesa_HQ",
-   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4669971006",
    "first_seen": "2026-09-02",
    "source": "ats"
   },
@@ -162502,36 +162184,6 @@
    "is_us": false,
    "location": "Australia_Melbour_Office",
    "url": "https://job-boards.greenhouse.io/verramobility/jobs/4692075006",
-   "first_seen": "2026-09-02",
-   "source": "ats"
-  },
-  {
-   "id": "verra-mobility::VP, Product Management::22ac5a24",
-   "opening_id": "verra-mobility::VP, Product Management",
-   "company": "Verra Mobility",
-   "company_id": "verra-mobility",
-   "title": "VP, Product Management",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "leadership",
-   "is_us": null,
-   "location": "AZ_Mesa_HQ",
-   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4700569006",
-   "first_seen": "2026-09-02",
-   "source": "ats"
-  },
-  {
-   "id": "verra-mobility::Vice President, Product Management::3ac47e2b",
-   "opening_id": "verra-mobility::Vice President, Product Management",
-   "company": "Verra Mobility",
-   "company_id": "verra-mobility",
-   "title": "Vice President, Product Management",
-   "family": "exec",
-   "quota_carrying": false,
-   "seniority": "leadership",
-   "is_us": null,
-   "location": "AZ_Mesa_HQ",
-   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4700571006",
    "first_seen": "2026-09-02",
    "source": "ats"
   },
@@ -163044,36 +162696,6 @@
    "location": "Somerville, Massachusetts, United States",
    "url": "https://job-boards.greenhouse.io/via99/jobs/4384339009",
    "first_seen": "2026-10-25",
-   "source": "ats"
-  },
-  {
-   "id": "vialytics::Customer Onboarding Manager::88e41c1a",
-   "opening_id": "vialytics::Customer Onboarding Manager",
-   "company": "vialytics",
-   "company_id": "vialytics",
-   "title": "Customer Onboarding Manager",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Annapolis, Maryland, US; Trenton, New Jersey, US; Pennsylvania, Pennsylvania, US; Washington, Washington DC, US",
-   "url": "https://career.vialytics.com/en-GB/jobs/8764197-customer-onboarding-manager",
-   "first_seen": "2027-01-01",
-   "source": "ats"
-  },
-  {
-   "id": "vialytics::Senior Office Manager, U.S.::1bf71582",
-   "opening_id": "vialytics::Senior Office Manager, U.S.",
-   "company": "vialytics",
-   "company_id": "vialytics",
-   "title": "Senior Office Manager, U.S.",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Somerset, USA, US",
-   "url": "https://career.vialytics.com/en-GB/jobs/8724644-senior-office-manager-u-s",
-   "first_seen": "2027-01-01",
    "source": "ats"
   },
   {
@@ -174244,6 +173866,70 @@
    "first_seen": "2026-08-19"
   },
   {
+   "id": "conduent::Business Analyst (MMIS)::8608dd5a",
+   "opening_id": "conduent::Business Analyst (MMIS)",
+   "company_id": "conduent",
+   "title": "Business Analyst (MMIS)",
+   "url": "https://careers.conduent.com/us/en/job/23943/Business-Analyst-MMIS",
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "conduent::Call Center Agent::9da18ae3",
+   "opening_id": "conduent::Call Center Agent",
+   "company_id": "conduent",
+   "title": "Call Center Agent",
+   "url": "https://careers.conduent.com/us/en/job/25721/Call-Center-Agent",
+   "first_seen": "2026-11-28"
+  },
+  {
+   "id": "conduent::Customer Relations Operations Manager::811472cd",
+   "opening_id": "conduent::Customer Relations Operations Manager",
+   "company_id": "conduent",
+   "title": "Customer Relations Operations Manager",
+   "url": "https://careers.conduent.com/us/en/job/24138/Customer-Relations-Operations-Manager",
+   "first_seen": "2026-10-19"
+  },
+  {
+   "id": "conduent::Operations Claims Processing Manager::15b5b0f6",
+   "opening_id": "conduent::Operations Claims Processing Manager",
+   "company_id": "conduent",
+   "title": "Operations Claims Processing Manager",
+   "url": "https://careers.conduent.com/us/en/job/24139/Operations-Claims-Processing-Manager",
+   "first_seen": "2026-09-06"
+  },
+  {
+   "id": "conduent::Senior Engineering Manager \u2013 Enterprise Integration & Healthcare Platforms::c5e531ac",
+   "opening_id": "conduent::Senior Engineering Manager \u2013 Enterprise Integration & Healthcare Platforms",
+   "company_id": "conduent",
+   "title": "Senior Engineering Manager \u2013 Enterprise Integration & Healthcare Platforms",
+   "url": "https://careers.conduent.com/us/en/job/27317/Senior-Engineering-Manager-Enterprise-Integration-Healthcare-Platforms",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "id": "droneshield::Customer Success Manager::953634f3",
+   "opening_id": "droneshield::Customer Success Manager",
+   "company_id": "droneshield",
+   "title": "Customer Success Manager",
+   "url": "https://www.droneshield.com/open-positions?gh_jid=4009723201",
+   "first_seen": "2026-11-18"
+  },
+  {
+   "id": "enhanced-voting::Customer Success Specialist::2bc37f5a",
+   "opening_id": "enhanced-voting::Customer Success Specialist",
+   "company_id": "enhanced-voting",
+   "title": "Customer Success Specialist",
+   "url": "https://www.enhancedvoting.com/about-us/careers/",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "id": "enhanced-voting::Software Developer::2bc37f5a",
+   "opening_id": "enhanced-voting::Software Developer",
+   "company_id": "enhanced-voting",
+   "title": "Software Developer",
+   "url": "https://www.enhancedvoting.com/about-us/careers/",
+   "first_seen": "2027-01-01"
+  },
+  {
    "id": "frontline-education::Director, Solutions Architecture::98449884",
    "opening_id": "frontline-education::Director, Solutions Architecture",
    "company_id": "frontline-education",
@@ -174316,6 +174002,14 @@
    "first_seen": "2026-12-16"
   },
   {
+   "id": "intertalk::SENIOR ELECTRONICS TECHNICIAN::28544a9d",
+   "opening_id": "intertalk::SENIOR ELECTRONICS TECHNICIAN",
+   "company_id": "intertalk",
+   "title": "SENIOR ELECTRONICS TECHNICIAN",
+   "url": "https://ca.indeed.com/job/senior-electronics-technician-4bf0720c8ed30341",
+   "first_seen": "2026-12-12"
+  },
+  {
    "id": "peachjar::District Success Manager::4d20d884",
    "opening_id": "peachjar::District Success Manager",
    "company_id": "peachjar",
@@ -174330,6 +174024,14 @@
    "title": "Customer Service Specialist",
    "url": "https://ats.rippling.com/rollkall-technologies-llc/jobs",
    "first_seen": "2026-12-17"
+  },
+  {
+   "id": "sand::Site Reliability Engineer::670a07bf",
+   "opening_id": "sand::Site Reliability Engineer",
+   "company_id": "sand",
+   "title": "Site Reliability Engineer",
+   "url": "https://job-boards.eu.greenhouse.io/sandtechholdingslimited/jobs/4990914101",
+   "first_seen": "2026-10-01"
   },
   {
    "id": "schoolai::Principal Product Designer::7e9d37a3",
@@ -174354,6 +174056,118 @@
    "title": "Senior Manager, Professional Services - TransTrack",
    "url": "https://modaxo.wd3.myworkdayjobs.com/en-US/TransTrack/job/Remote-United-States/Senior-Manager--Professional-Services---TransTrack_R60758",
    "first_seen": "2026-12-11"
+  },
+  {
+   "id": "verra-mobility::Field Services Technician I::85c70f78",
+   "opening_id": "verra-mobility::Field Services Technician I",
+   "company_id": "verra-mobility",
+   "title": "Field Services Technician I",
+   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4699921006",
+   "first_seen": "2026-09-26"
+  },
+  {
+   "id": "verra-mobility::Implementation Consultant::5ac1ab51",
+   "opening_id": "verra-mobility::Implementation Consultant",
+   "company_id": "verra-mobility",
+   "title": "Implementation Consultant",
+   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4721562006",
+   "first_seen": "2026-10-20"
+  },
+  {
+   "id": "verra-mobility::Lead Processing Specialist::3326da4d",
+   "opening_id": "verra-mobility::Lead Processing Specialist",
+   "company_id": "verra-mobility",
+   "title": "Lead Processing Specialist",
+   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4698385006",
+   "first_seen": "2026-10-31"
+  },
+  {
+   "id": "verra-mobility::Mobile Speed Operator I::5639ba7c",
+   "opening_id": "verra-mobility::Mobile Speed Operator I",
+   "company_id": "verra-mobility",
+   "title": "Mobile Speed Operator I",
+   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4728910006",
+   "first_seen": "2026-10-07"
+  },
+  {
+   "id": "verra-mobility::Operations Supervisor-1::fcb969a8",
+   "opening_id": "verra-mobility::Operations Supervisor-1",
+   "company_id": "verra-mobility",
+   "title": "Operations Supervisor-1",
+   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4698491006",
+   "first_seen": "2026-11-04"
+  },
+  {
+   "id": "verra-mobility::Operations Supervisor::9d167cc0",
+   "opening_id": "verra-mobility::Operations Supervisor",
+   "company_id": "verra-mobility",
+   "title": "Operations Supervisor",
+   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4732709006",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "id": "verra-mobility::Senior Manager Design and Engineering::650f844b",
+   "opening_id": "verra-mobility::Senior Manager Design and Engineering",
+   "company_id": "verra-mobility",
+   "title": "Senior Manager Design and Engineering",
+   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4725902006",
+   "first_seen": "2026-11-12"
+  },
+  {
+   "id": "verra-mobility::Senior Oracle Cloud Database Administrator::75a2317b",
+   "opening_id": "verra-mobility::Senior Oracle Cloud Database Administrator",
+   "company_id": "verra-mobility",
+   "title": "Senior Oracle Cloud Database Administrator",
+   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4669900006",
+   "first_seen": "2026-09-02"
+  },
+  {
+   "id": "verra-mobility::Senior Oracle Database Administrator::65a2c003",
+   "opening_id": "verra-mobility::Senior Oracle Database Administrator",
+   "company_id": "verra-mobility",
+   "title": "Senior Oracle Database Administrator",
+   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4669914006",
+   "first_seen": "2026-09-02"
+  },
+  {
+   "id": "verra-mobility::Senior Software Developer::138ef595",
+   "opening_id": "verra-mobility::Senior Software Developer",
+   "company_id": "verra-mobility",
+   "title": "Senior Software Developer",
+   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4669971006",
+   "first_seen": "2026-09-02"
+  },
+  {
+   "id": "verra-mobility::VP, Product Management::22ac5a24",
+   "opening_id": "verra-mobility::VP, Product Management",
+   "company_id": "verra-mobility",
+   "title": "VP, Product Management",
+   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4700569006",
+   "first_seen": "2026-09-02"
+  },
+  {
+   "id": "verra-mobility::Vice President, Product Management::3ac47e2b",
+   "opening_id": "verra-mobility::Vice President, Product Management",
+   "company_id": "verra-mobility",
+   "title": "Vice President, Product Management",
+   "url": "https://job-boards.greenhouse.io/verramobility/jobs/4700571006",
+   "first_seen": "2026-09-02"
+  },
+  {
+   "id": "vialytics::Customer Onboarding Manager::88e41c1a",
+   "opening_id": "vialytics::Customer Onboarding Manager",
+   "company_id": "vialytics",
+   "title": "Customer Onboarding Manager",
+   "url": "https://career.vialytics.com/en-GB/jobs/8764197-customer-onboarding-manager",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "id": "vialytics::Senior Office Manager, U.S.::1bf71582",
+   "opening_id": "vialytics::Senior Office Manager, U.S.",
+   "company_id": "vialytics",
+   "title": "Senior Office Manager, U.S.",
+   "url": "https://career.vialytics.com/en-GB/jobs/8724644-senior-office-manager-u-s",
+   "first_seen": "2027-01-01"
   }
  ]
 }

@@ -28225,5 +28225,1332 @@
   "on": "2027-01-01",
   "by": "agent:role-review-ci-2027-01-01",
   "ad_sha": ""
+ },
+ "idemia::Fintech & Payments Sales Manager": {
+  "verdict": "B2B",
+  "why": "This is explicitly the NORAM Payment Services team selling payment cards and issuance to issuers, fintechs, processors and resellers, matching the company's Secure Transactions business that is not SLED.",
+  "quote": "identify, prioritize and win new accounts across issuers, fintechs, processors and channel/reseller partners throughout North America",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02"
+ },
+ "verra-mobility::Fulfillment Coordinator I": {
+  "verdict": "UNCLEAR",
+  "why": "Generic warehouse fulfillment duties with no mention of which business line or customers it serves.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "8a8c146b613eb671"
+ },
+ "verra-mobility::Product Manager, Corporate Technology": {
+  "verdict": "UNCLEAR",
+  "why": "This is an internal corporate IT/ERP role supporting employees and business operations, naming no external buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "3293bb9993acdf1f"
+ },
+ "verra-mobility::Senior Oracle Cloud Database Administrator": {
+  "verdict": "MIXED",
+  "why": "The role's own words name both corporate and municipal customers for the databases it supports, plus GovCloud migrations.",
+  "quote": "architecting, implementing, securing, and optimizing Oracle Cloud-based database solutions utilized by our corporate and municipal customers",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "ef5cc992faa8018c"
+ },
+ "verra-mobility::Senior Oracle Database Administrator": {
+  "verdict": "MIXED",
+  "why": "The role's own words name both corporate and municipal clients as the databases it maintains.",
+  "quote": "maintaining and optimizing the databases that support our corporate and municipal clients",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "3814807a7b01c6d3"
+ },
+ "verra-mobility::Senior Quality Assurance Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "QA role described generically across core technology products with no named buyer or product line.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "601681dc262ee217"
+ },
+ "verra-mobility::Senior SQL Database Administrator": {
+  "verdict": "UNCLEAR",
+  "why": "Enterprise database administration role with no mention of government, municipal, or commercial customers.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "04396eda780fb33e"
+ },
+ "verra-mobility::Senior Software Developer": {
+  "verdict": "MIXED",
+  "why": "The role's own words tie its connected-vehicle work to both fleet customers and government agencies as collaborators/customers.",
+  "quote": "Working closely with automotive OEMs, technology partners, fleet customers, and government agencies",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "8148a08d40820df9"
+ },
+ "verra-mobility::Supervisor Field Services": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: The role's own words tie its field-service work to maintaining photo enforcement systems statewide, a government road-safety camera program.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "cf3e4bace63f043c"
+ },
+ "verra-mobility::VP, Product Management": {
+  "verdict": "SLED",
+  "why": "The role's own words tie it explicitly to the Government Solutions product portfolio and government customers.",
+  "quote": "VP of Product, Government Solutions to lead this transformation and own outcomes across our Government Solutions product portfolio",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "59ce681d741999a2"
+ },
+ "verra-mobility::Vice President, Product Management": {
+  "verdict": "SLED",
+  "why": "The role's own words tie it explicitly to the Government Solutions product portfolio and government customers.",
+  "quote": "VP of Product, Government Solutions to lead this transformation and own outcomes across our Government Solutions product portfolio",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "13a3a8f5b0e9c07f"
+ },
+ "verra-mobility::Sr. System Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Internal IT systems engineering role supporting company infrastructure, with no named external buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "c07310fa2244e7e1"
+ },
+ "verra-mobility::Sr. Systems Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Internal IT systems engineering role supporting company infrastructure, with no named external buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "c07310fa2244e7e1"
+ },
+ "verra-mobility::Client Support Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Back-office title and registration processing role with no buyer named; MVD work is ambiguous between commercial and government lines.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "1ee4716b3e794cff"
+ },
+ "verra-mobility::Processing Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Title and registration processing duties with no named buyer; could serve either commercial fleet or government line.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "1cd2e1f5b398eb1e"
+ },
+ "verra-mobility::Sr. Software Developer": {
+  "verdict": "UNCLEAR",
+  "why": "Describes enterprise application development generically, referencing company-wide commercial services description but no specific buyer for this role's own work.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "6223f8d7a8539441"
+ },
+ "verra-mobility::Field Services Technician I": {
+  "verdict": "SLED",
+  "why": "Installs and maintains photo enforcement equipment directly for a municipality in the Washington DC region, a government camera program.",
+  "quote": "installing, repairing, and maintaining digital photo enforcement equipment for a municipalities in the Washington DC Region",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "6f1c32097fadcd49"
+ },
+ "verra-mobility::Sr. Database Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Describes a multi-tenant database platform role with no buyer named, only generic mobility-products language.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "806aecba42a961cc"
+ },
+ "verra-mobility::Quality Assurance Architect": {
+  "verdict": "UNCLEAR",
+  "why": "Covers Platform, Credential and Violations portfolios generically without naming which buyers those serve.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "04eb2d6c35f472c8"
+ },
+ "verra-mobility::Software Developer": {
+  "verdict": "UNCLEAR",
+  "why": "Generic enterprise application development role with company background only, no named buyer for this job's work.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "fcf047f53c5019f2"
+ },
+ "verra-mobility::Director, Software Engineering": {
+  "verdict": "UNCLEAR",
+  "why": "Describes Platform portfolio engineering leadership in general terms; mentions 'government adjacent' as a preferred domain experience wish, not a defined buyer for this role's work.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "740d2dab818b9168"
+ },
+ "verra-mobility::Mobile Speed Operator I": {
+  "verdict": "SLED",
+  "why": "Deploys and operates automated red-light and speed enforcement units tied to jurisdictions and court deployment forms, part of the government camera program.",
+  "quote": "Complete court deployment forms accurately with necessary and/or required deployment data.",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "3e51808a163e9c59"
+ },
+ "verra-mobility::Affidavit Specialist I": {
+  "verdict": "UNCLEAR",
+  "why": "Processes citizen and customer requests per business rules but does not name a specific government buyer distinctly from the company's general description.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "b81a253ebfdd9fc1"
+ },
+ "verra-mobility::Implementation Consultant": {
+  "verdict": "SLED",
+  "why": "The role's duties are explicitly defined as implementing programs for state and local government clients.",
+  "quote": "support the implementation of complex, high-priority technology programs for state and local government clients",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "788ed3af3642d1fe"
+ },
+ "verra-mobility::DevOps Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Describes platform and release engineering work generically across mobility products with no named buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "deb6bfe95f52020d"
+ },
+ "verra-mobility::Regional Field Technician": {
+  "verdict": "UNCLEAR",
+  "why": "PARCS parking technology role for T2 Systems, but the ad names no government or business buyer for this specific role, only customer support generally.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "5eddba1c8cbf0b44"
+ },
+ "verra-mobility::Manager, Software Development": {
+  "verdict": "UNCLEAR",
+  "why": "This ad only carries the company's general description of both business lines; it does not tie this specific role to a government or commercial product.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "7546127992b89f26"
+ },
+ "verra-mobility::Affidavit Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Processes citizen and customer requests but the ad does not specify which business line (government cameras or commercial tolling) this role supports.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "26d42fa40d571d82"
+ },
+ "verra-mobility::Lead Processing Specialist": {
+  "verdict": "SLED",
+  "why": "The role is explicitly placed within the Government Solutions Event Processing department, naming the public-sector line directly.",
+  "quote": "Verra Mobility is currently hiring a Team Lead in our Government Solutions Event Processing department.",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "4552c22aac74f7ae"
+ },
+ "verra-mobility::Project Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Describes managing client implementations generically without naming whether clients are government or commercial.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "16fd4a233ff963d2"
+ },
+ "verra-mobility::Operations Supervisor-1": {
+  "verdict": "SLED",
+  "why": "The supervisor reports within the Government Solutions division for event processing, tying the job to that public-sector line.",
+  "quote": "within Verra Mobility\u2019s Government Solutions division",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "2a158dd48453ff63"
+ },
+ "verra-mobility::Manager, Global Payroll": {
+  "verdict": "UNCLEAR",
+  "why": "Internal payroll role; references to federal, state and local regulations are compliance/legal language, not buyers.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "535d09b072b94e95"
+ },
+ "verra-mobility::Senior Manager Design and Engineering": {
+  "verdict": "SLED",
+  "why": "The role's own duties cite consulting with municipal, county, state and federal officials and proven success in the state and local government market.",
+  "quote": "Proven success in the state & local government market sectors",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "ee94450fa6992a33"
+ },
+ "verra-mobility::Product Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Focuses on backoffice cloud data processing systems generically, without naming government or commercial buyers for this product area.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "3a8463b4bee184a4"
+ },
+ "verra-mobility::Mobile Speed Operator": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: The role deploys red-light and speed enforcement cameras to jurisdictions and completes court deployment forms, tying it to government road-safety camera programs.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "3e51808a163e9c59"
+ },
+ "verra-mobility::Talent Acquisition & HR Coordinator": {
+  "verdict": "UNCLEAR",
+  "why": "Internal HR and recruiting role with no buyer-facing work named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "8e57b280932c1c97"
+ },
+ "verra-mobility::Processing Specialist I": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: The role processes photo enforcement program events, the company's government road-safety camera product line.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "5e1f72764564637a"
+ },
+ "verra-mobility::Product Manager, Commercial Portfolio": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: Role is explicitly within the Commercial Products portfolio serving fleets and rental car companies, not government solutions.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "cbbaed376f3aa2c4"
+ },
+ "verra-mobility::Salesforce Developer": {
+  "verdict": "UNCLEAR",
+  "why": "Ad describes platform engineering work with no mention of which business line or customer base it serves.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "979ec566cb9864f0"
+ },
+ "verra-mobility::Client Support Desk": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: The role triages camera-related issues, tying it to the government road-safety camera programs rather than the commercial tolling business.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "d5338291fac1cc7c"
+ },
+ "verra-mobility::Equipment Repair Technician": {
+  "verdict": "UNCLEAR",
+  "why": "Ad gives no specifics on which equipment or customers it serves, only generic helpdesk support language.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "382cd41d8bef67c3"
+ },
+ "verra-mobility::Lead mobile Speed Operator": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: The role directly runs mobile speed enforcement operations, which are government road-safety camera programs, not the commercial fleet/rental line.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "fdc69f67c7793a42"
+ },
+ "verra-mobility::Senior Quality Assurance Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: The role's own words name T2 Systems, the parking management product line sold to municipalities, not the commercial toll/violation line.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "537c0ed4fd16b586"
+ },
+ "verra-mobility::Field Service Technician I": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: The role installs and tunes red-light and speed enforcement camera systems in cities, the government road-safety camera line.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "e1f525c014096b5d"
+ },
+ "verra-mobility::Customer Accountant I / Payment Specialist I": {
+  "verdict": "UNCLEAR",
+  "why": "Ad describes payment processing duties with no mention of which customer line (commercial or government) it serves.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "7ad50be4395aded4"
+ },
+ "verra-mobility::Operations Supervisor": {
+  "verdict": "SLED",
+  "why": "The role reports into the Government Solutions division's Event Processing operations manager, tying it to municipal/school-district camera programs.",
+  "quote": "within Verra Mobility\u2019s Government Solutions division",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "022928b21a49a9cf"
+ },
+ "verra-mobility::Processing Specialist 1": {
+  "verdict": "UNCLEAR",
+  "why": "Ad describes mail sorting and data entry for citations/violations without specifying whether the customers are commercial or government.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "9d41ead20210150b"
+ },
+ "sand::Data Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions government/regulated environments and compliance standards but does not name a specific US state/local or education buyer tied to this job's work, only generic regulated/public sector language.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "269275ba6fa7d985"
+ },
+ "sand::Data Scientist": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The role sits entirely within the Healthcare domain team working on clinical data and HIPAA compliance, naming no government buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "3e11278e51705b47"
+ },
+ "sand::Forward Deployed Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "General FDE role spanning water, energy, healthcare, telecom, Formula E and government without tying this specific job to a US state/local government or education buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "b27f59701554daf2"
+ },
+ "sand::Forward Deployed Engineer, Malawi": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Embedded within a foreign national Ministry of Health, this is another country's government, coded FEDERAL per the rules.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "25cc855d1b7737c9"
+ },
+ "sand::Forward Deployed Engineer, Tanzania": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Embedded within Tanzania's Ministry of Health, another country's government.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "1e38eccaeff614a0"
+ },
+ "sand::Healthcare Solutions Manager": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Role works with Sierra Leone's Ministry of Health and government stakeholders, a foreign government.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "11538c2cea46b063"
+ },
+ "sand::Operations Deployment Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Deployment work is tied to African governments and ministries (Malawi/Rwanda), a foreign government context.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "09a8d4e395173e22"
+ },
+ "sand::Platform Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: The platform explicitly serves ministries of health in African countries, foreign government users.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "e567245efd9aa080"
+ },
+ "sand::Senior Software Engineer": {
+  "verdict": "B2B",
+  "why": "Role is on the Telco Product team building telecom product features, naming no government buyer.",
+  "quote": "join our Telco Product team",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "77291f0fb95828ef"
+ },
+ "sand::Software Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions water/utilities exposure and public-sector/regulated environments generally but does not name a specific US state/local government or education buyer for this job.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "bb0eb9b32870ae2e"
+ },
+ "sand::Vice President, Africa": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: Role builds partnerships with African national governments and ministries, a foreign government context.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "10009ff0914d3c6e"
+ },
+ "sand::Vice President, Application Engineering": {
+  "verdict": "UNCLEAR",
+  "why": "MIXED not shown by the role's own words at a company held until read: Role explicitly runs application engineering across US Public and Private Sector work, naming both buyer types for this job.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "8d3f45bbe234d1ff"
+ },
+ "sand::Site Reliability Engineer": {
+  "verdict": "SLED",
+  "why": "The role's own words name its US customers as city governments, water utilities and public agencies, and describe working with a municipal CIO's security team.",
+  "quote": "Our US customers are city governments, water utilities and public agencies who will run their operations on these systems and audit how we deploy and manage them.",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "66079f3d1b9fd175"
+ },
+ "sand::Technical Lead": {
+  "verdict": "UNCLEAR",
+  "why": "The role describes client-facing technical delivery in a regulated critical-infrastructure environment but does not name a specific government or SLED buyer for this job.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "ea9f15de01863c94"
+ },
+ "sand::Principal Data Scientist": {
+  "verdict": "B2B",
+  "why": "The role is explicitly part of the telco domain team solving telecom industry problems, a private buyer, with no government buyer named.",
+  "quote": "join our telco team",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "364d3ff2ebb254bd"
+ },
+ "sand::Product Director": {
+  "verdict": "B2B",
+  "why": "The role's own words restrict its scope to validating the US private sector market.",
+  "quote": "The primary responsibility of this role is to validate the US private sector market for Sand's products",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "2fd9a40c73bb4fa4"
+ },
+ "sand::Cloud Security Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "This is an internal corporate security engineering role with no named buyer segment tied to its work.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "562b4d50a960f52e"
+ },
+ "sand::Data Engineer - Healthcare": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: The role builds migration pipelines for Delaware's state-designated health information exchange, a public agency, as its own concrete work.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "8768c2a93267b5aa"
+ },
+ "sand::AI Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The role is tied to the Utilities domain team serving water, energy and infrastructure operators as private clients, with no government buyer named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "401a164fc4da0781"
+ },
+ "explorance::Administrateur syst\u00e8me Linux / Linux System Administrator": {
+  "verdict": "UNCLEAR",
+  "why": "Internal CloudOps/infrastructure role with no buyer or product line named in its own words.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "03332c956ece5f9a"
+ },
+ "explorance::Analyste des op\u00e9rations de s\u00e9curit\u00e9 / Security Operations Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal SecOps role naming no specific customer segment or product line.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "a1c98debe19b680a"
+ },
+ "explorance::Architecte de solutions d'infrastructure / Infrastructure Solution Architect": {
+  "verdict": "UNCLEAR",
+  "why": "Infrastructure migration project for Blue's cloud hosting, but the work is internal platform architecture, not tied to a specific buyer type.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "88e32e0523a512d7"
+ },
+ "explorance::Consultant en impl\u00e9mentation / Implementation Consultant": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions the Blue platform and stakeholders like HR directors or faculty deans generically, but does not itself name higher education or university buyers as this job's customers.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "80d52914d43ae7f7"
+ },
+ "explorance::Coordonnateur(trice) des services de bureau et de la r\u00e9ception / Office Services & Reception Coordinator": {
+  "verdict": "UNCLEAR",
+  "why": "Internal office/facilities administrative role with no buyer named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "23ca3e6fecfd7cc0"
+ },
+ "explorance::Customer Support": {
+  "verdict": "UNCLEAR",
+  "why": "Generic enterprise software support role naming no specific higher-education or government buyer, mentions LMS/SIS/HRIS generically across customer types.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "415fb10a6a62ef51"
+ },
+ "explorance::Database Administrator": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text available to judge buyer focus.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "explorance::D\u00e9veloppeur Front-End Angular / Angular Front-End Developer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text available to judge buyer focus.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "explorance::D\u00e9veloppeur(se) back-end senior / Senior back-end developer": {
+  "verdict": "UNCLEAR",
+  "why": "Internal backend engineering role with no named buyer segment.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "60ebed1d46a78b68"
+ },
+ "explorance::Ing\u00e9nieur Solutions / Solution Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Solutions engineer/demo role for Explorance's software suites generally, naming no specific higher-education or government buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "db8a26882ba7abd6"
+ },
+ "explorance::Software Implementation Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Implementation role for Blue and enterprise software clients generally, without naming higher education, government, or SLED buyers specifically.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "8dfe3e143f5526a6"
+ },
+ "explorance::Support Ops": {
+  "verdict": "UNCLEAR",
+  "why": "Internal technical support operations role naming no specific customer segment.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "f87f4bb9265b6ba7"
+ },
+ "explorance::UI/UX Designer": {
+  "verdict": "UNCLEAR",
+  "why": "General UI/UX design role with only a 'nice-to-have' mention of higher education knowledge, not tied to an actual product line or buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "a154c88814b42f32"
+ },
+ "explorance::Administrateur(trice) de bases de donn\u00e9es PostgreSQL / PostgreSQL Database Administrator": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available beyond the title; no buyer words present.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "explorance::Vice-pr\u00e9sident(e), Assurance Qualit\u00e9 / Vice President, Quality Assurance": {
+  "verdict": "UNCLEAR",
+  "why": "Corporate/internal QA leadership role describing strategy and organization-building with no buyer or product-line words.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "b480d0a231949d80"
+ },
+ "explorance::Ing\u00e9nieur en assurance qualit\u00e9 (QA) / QA Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available beyond the title; no buyer words present.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "explorance::Sp\u00e9cialiste en marketing de contenu Intern ou Co-op/ Content Marketing Specialist - Intern Co-op": {
+  "verdict": "UNCLEAR",
+  "why": "General marketing/content internship for company-wide campaigns and an internal conference, with no buyer-specific words.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "ea0eeb6515f30b05"
+ },
+ "earth-networks::Field Engineer I": {
+  "verdict": "UNCLEAR",
+  "why": "Describes general field engineering of environmental monitoring systems without naming any specific buyer type.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "earth-networks::Material Handler / Quality Control Associate": {
+  "verdict": "UNCLEAR",
+  "why": "Warehouse and quality role with no mention of buyers or customer segments.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "earth-networks::Production Worker": {
+  "verdict": "UNCLEAR",
+  "why": "Manufacturing floor role with no reference to any customer type.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "earth-networks::Sr. Electronic Designer": {
+  "verdict": "UNCLEAR",
+  "why": "Hardware design role focused on manufacturability and production, no buyer named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "earth-networks::Electronics Technician": {
+  "verdict": "UNCLEAR",
+  "why": "Production and repair technician role with no customer or buyer named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "earth-networks::Technical Support Representative": {
+  "verdict": "UNCLEAR",
+  "why": "General tech support for customers and resellers without naming any public or private buyer segment.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "earth-networks::Technical Support Representative II": {
+  "verdict": "UNCLEAR",
+  "why": "Escalated tech support role naming customers and resellers generically, no specific buyer sector named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "earth-networks::Software Development Intern - Diver-Office/Field Product Update": {
+  "verdict": "UNCLEAR",
+  "why": "Internal software tooling project for Diver products, no buyer or customer sector named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "earth-networks::Software Development Intern - Smart Field Planning & Routing Tool": {
+  "verdict": "UNCLEAR",
+  "why": "Internal tooling project for the company's own field teams, no external buyer named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "earth-networks::Electronics Technologist CO-OP (3-6 month term)": {
+  "verdict": "UNCLEAR",
+  "why": "Service and production role referencing generic FTS customers, no specific buyer sector named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "bamboo-health::Optimization Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page available beyond the title, which names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "bamboo-health::Sr. Technical Project Lead": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page available beyond the title, which names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "bamboo-health::Senior Project Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page available beyond the title, which names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "bamboo-health::Director, Deal Desk": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page available beyond the title, which names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "bamboo-health::Market Development Representative (Medicaid)": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page available beyond the title; Medicaid alone does not specify state/local government versus health plan buyers.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "bamboo-health::Software Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page available beyond the title, which names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "bamboo-health::Network Engagement Lead": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page available beyond the title, which names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "selux::Warehouse Associate": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; title alone names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "selux::Project Manager/Customer Service - Inside Sales": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; title alone names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "selux::Manager, Technical Lighting Solutions": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; title alone names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "selux::Assembly Technician": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; title alone names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "selux::Field Service Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; title alone names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "selux::Manufacturing Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; title alone names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "selux::Machine Operator/Plasma Operator": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; title alone names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "amp::Production Operator": {
+  "verdict": "UNCLEAR",
+  "why": "Ad describes plant floor equipment operation duties at a facility without naming municipal or commercial buyers.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "fd4541311ba35b2e"
+ },
+ "amp::Sorter Operator": {
+  "verdict": "UNCLEAR",
+  "why": "Describes material sorting duties at a plant without naming whether the facility serves municipal or private customers.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "bc6fea15f1d01cd8"
+ },
+ "amp::Electrical & Controls Installation Technician": {
+  "verdict": "UNCLEAR",
+  "why": "Describes installation and troubleshooting of electrical/controls systems at AMP facilities without naming municipal or private buyers.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "36dd50d14efe79e2"
+ },
+ "amp::Software Engineer - Cloud": {
+  "verdict": "UNCLEAR",
+  "why": "Describes cloud platform work supporting facility operations and analytics without naming municipal or private customers.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "ef44739067086334"
+ },
+ "amp::Maintenance Mechanic Technician": {
+  "verdict": "UNCLEAR",
+  "why": "Describes facility maintenance duties without naming municipal or commercial buyers of the facility's output.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "a9e4d1c2307b8922"
+ },
+ "vetro::Sales Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Describes technical sales support across the platform generally, without naming government or commercial buyers specifically for this role.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "2cc68838b2c37909"
+ },
+ "vetro::Senior Product Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Describes full-stack engineering work on the general VETRO broadband platform with no naming of government or commercial buyers.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "0aa1477242f0494a"
+ },
+ "vetro::Technical Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Describes generic customer success and account management duties without naming government or specific commercial buyers.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "98aa8819f3264465"
+ },
+ "regroup-mass-notification::Sales Development Representative": {
+  "verdict": "UNCLEAR",
+  "why": "Generic SDR role selling to mid-market/enterprise SaaS B2B segments with no specific mention of government or education buyers.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "404b5c6fa0488235"
+ },
+ "regroup-mass-notification::Director of Engineering": {
+  "verdict": "UNCLEAR",
+  "why": "Internal engineering leadership role describing platform architecture and team management with no language naming government, education or other specific buyer segments.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "2ae576737ebb3423"
+ },
+ "becs-technology::Electronics Technician": {
+  "verdict": "UNCLEAR",
+  "why": "Internal production/manufacturing role with no mention of which product line or buyer segment it serves.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "greenpower-motor-company::Senior Electrical Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Generic EV electrical engineering role describing vehicle systems, compliance and testing without naming school districts, transit agencies or any specific buyer segment.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "transparent-language::Freelance: Foreign Language Content Contributor": {
+  "verdict": "UNCLEAR",
+  "why": "Generic freelance content-creation role with no mention of which buyer segment (government, library, education, or business) the content serves.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "hidden-level::Electrical Engineer - Digital Hardware": {
+  "verdict": "UNCLEAR",
+  "why": "Only a generic engineering title and location are available, with no mention of buyers or customers.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "labrie-group::Assembler": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond title and location; no buyer named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "labrie-group::Paint Prep": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond title and location; no buyer named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "labrie-group::Warehouse Order Picker for Work Orders": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond title and location; no buyer named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "labrie-group::Welder": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond title and location; no buyer named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "labrie-group::Business Analyst & Solution Architect": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond title and location; no buyer named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "conduent::Operations Claims Processing Manager": {
+  "verdict": "SLED",
+  "why": "Manages Medicaid claims processing operations tied to CMS and state Medicaid plan requirements, a state government program.",
+  "quote": "maintain compliance with CMS regulations and Medicaid State Plan requirements",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "f8af652a21530f90"
+ },
+ "conduent::Customer Relations Operations Manager": {
+  "verdict": "SLED",
+  "why": "Leads Alabama Medicaid customer relations operations for a state agency program.",
+  "quote": "Serve as the primary point of contact for Alabama Medicaid CPMS Customer Relations Operations.",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "b4e403eda23991bd"
+ },
+ "conduent::Senior Sales Business Development Consultant": {
+  "verdict": "UNCLEAR",
+  "why": "Generic BPO sales role with no government or state/local buyer named in the ad text.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "527eae8d7cb249ec"
+ },
+ "conduent::Business Solution Architect": {
+  "verdict": "UNCLEAR",
+  "why": "Generic enterprise solution architecture role with no named public-sector buyer or product line.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "0a7ee84e1bd58b71"
+ },
+ "conduent::Adjustments Transaction Processor": {
+  "verdict": "UNCLEAR",
+  "why": "Entry-level transaction processing role with no named buyer, only generic client/customer references.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "e9513fd6b502a4d7"
+ },
+ "conduent::Business Analyst (MMIS)": {
+  "verdict": "SLED",
+  "why": "Business analyst on a state Medicaid MMIS modernization program tied to state Medicaid policy and CMS certification.",
+  "quote": "Translate legacy MMIS claims, member, and finance behavior and state Medicaid policy into CMdS functional design, requirements, and acceptance criteria.",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "023e4c27d9615718"
+ },
+ "conduent::Call Center Agent": {
+  "verdict": "SLED",
+  "why": "Call center role requiring Medicaid experience supporting a Medicaid-related client program.",
+  "quote": "Two or more years Medicaid or medical insurance experience",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "58c01cd4f83e28f1"
+ },
+ "conduent::Corporate Brand Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal corporate marketing/brand role naming no specific buyer or government line.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "2d89ceaa473573f5"
+ },
+ "conduent::Delivery Manager Consultant \u2013 Loan Manager": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: Role is explicitly within Conduent's Consumer Financial Services business supporting loan/lease servicing clients, naming no public-sector buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "06d989902695f1ea"
+ },
+ "conduent::Director, Product Ownership \u2013 Commercial Products & Platforms": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: Role is explicitly scoped to Conduent's Shared Commercial Products portfolio with Commercial General Managers, naming no public-sector buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "7a925cea209b2217"
+ },
+ "conduent::Director, Rebate Product Program": {
+  "verdict": "UNCLEAR",
+  "why": "Rebate product strategy role focused on PBM/healthcare rebate operations without naming a state or local government buyer specifically.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "a0eed1bc27f18b31"
+ },
+ "conduent::External Communications Consultant": {
+  "verdict": "UNCLEAR",
+  "why": "Corporate PR/communications role naming no specific government buyer, only a general mention of public-sector services among many industries.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "d657067cca86c975"
+ },
+ "conduent::Microsoft Dynamics 365 Developer": {
+  "verdict": "UNCLEAR",
+  "why": "Generic CRM developer role names Sales, Customer Service, Marketing modules with no named public-sector buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "c422bc707670ed1f"
+ },
+ "conduent::Microsoft Dynamics 365 Senior Developer": {
+  "verdict": "UNCLEAR",
+  "why": "Same generic CRM developer ad with no named public-sector buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "50d76f8dee989217"
+ },
+ "conduent::Onsite- Call Center Agent": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions Medicaid or medical insurance experience as a qualification but does not say the role itself serves a government program; describes 'our client's customers' generically.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "8eb1af377f009917"
+ },
+ "conduent::Salesforce CRM Strategy & Enablement Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Role supports the company's internal commercial/sales organization, naming no government buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "75c902ed405af137"
+ },
+ "conduent::Senior Director, Client Partner": {
+  "verdict": "UNCLEAR",
+  "why": "Generic enterprise account growth role with no named public-sector client or buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "8e2538db8b95f3ec"
+ },
+ "conduent::Senior Manager, AI Transformation, Quality Engineering & Delivery Excellence": {
+  "verdict": "UNCLEAR",
+  "why": "Enterprise technology transformation role naming no specific government or commercial buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "3f19158eb583ab45"
+ },
+ "conduent::Senior Solution Architect - Finance & Accounting": {
+  "verdict": "UNCLEAR",
+  "why": "Finance and accounting outsourcing solution design role names no specific buyer type, public or private.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "56236c627d26ef13"
+ },
+ "conduent::Technical Delivery Manager - Provider Module": {
+  "verdict": "UNCLEAR",
+  "why": "Healthcare provider-management module role does not specify whether clients are government Medicaid programs or commercial health plans.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "ce9777d1d3e2b5b8"
+ },
+ "conduent::Demand Center Programs & Insights Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Internal sales enablement and customer insights role for the company's commercial organization, naming no specific buyer segment.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "c8d1bb9002eb1148"
+ },
+ "conduent::Director, Community Health Solutions": {
+  "verdict": "UNCLEAR",
+  "why": "Population health business role mentions IRS and PHAB accreditation requirements but no named state or local government buyer for this specific job's work.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "a3b00ca75b2832ca"
+ },
+ "conduent::IT Release Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Release management role names healthcare technology and Medicaid/MMIS only as one of several possible platform types, not a definitive buyer tie.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "51f70f863c9bbd21"
+ },
+ "conduent::Benefits Call Center Representative": {
+  "verdict": "UNCLEAR",
+  "why": "Call center role for 'members' regarding benefit plans does not name a government agency, employer type or public buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "28a4a208b8c2112d"
+ },
+ "conduent::Senior Delivery Management Analyst (HSP Product Delivery Manager)": {
+  "verdict": "UNCLEAR",
+  "why": "Describes a client-facing delivery role for the HSP platform but names no specific government or business buyer type.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "451e973dcca27b6a"
+ },
+ "conduent::Case/Contract Management Services Analyst I": {
+  "verdict": "B2B",
+  "why": "Supports GMLS and EA document retrieval with required automotive industry experience, naming a private industry buyer.",
+  "quote": "1 - 2 years automotive industry experience",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "f4bab9b1fe7308c6"
+ },
+ "conduent::Lockbox Operations Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Generic lockbox/mail processing role with bank operations experience preferred, naming no specific government or business buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "827905e683cdeb32"
+ },
+ "conduent::Customer Experience Associate I": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions toll payments and transponders but does not name a government transit authority or public agency as the buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "a358aefb1ba8ff7d"
+ },
+ "conduent::Senior Engineering Manager \u2013 Enterprise Integration & Healthcare Platforms": {
+  "verdict": "MIXED",
+  "why": "The role's own duties coordinate with federal/state agencies as well as managed care organizations and carriers, naming both public and private buyers.",
+  "quote": "Coordinate federal/state agencies, managed care organizations, carriers, administrators, healthcare partners, and downstream systems.",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "fde7666529757c85"
+ },
+ "conduent::Remote Technical Customer Service Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Generic technical customer support for unnamed client's customers with no buyer named.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "577610444e66af0a"
+ },
+ "conduent::Case/Contract Management Services Associate IV": {
+  "verdict": "B2B",
+  "why": "Supports GMLS and EA document retrieval with required automotive industry experience, naming a private industry buyer.",
+  "quote": "1\u20132 years of experience in the automotive industry.",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "285272bc10417968"
+ },
+ "conduent::Transaction Processor Associate II-Hybrid": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: Processes Medicaid/eligibility transactions referencing Access Health (Connecticut's exchange) and DSS (Connecticut's Department of Social Services), naming state agency programs this role directly serves.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "f0bf4bb21687d89d"
+ },
+ "droneshield::Field Service Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Describes field service duties to unnamed 'customer environments' without naming US state/local or education buyers specifically.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "f7806708cc1eadf0"
+ },
+ "droneshield::Solutions Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Pre-sales technical role with customers generally described; only mentions Defense, Aerospace, or Public Safety industries as preferred background, not a specific buyer tie for this job.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "a866f4d0ef6f6623"
+ },
+ "droneshield::Enterprise IT & Security Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "FEDERAL not shown by the role's own words, so unclear: The role's CMMC readiness work and Microsoft GCC experience tie it to federal defense-contractor compliance requirements, not state/local government.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "0ee7e8fd543f74a7"
+ },
+ "droneshield::Customer Success Manager": {
+  "verdict": "MIXED",
+  "why": "The role names the specific customer base it supports, explicitly including state and local government alongside federal and private-sector buyers.",
+  "quote": "The role will support customers across DroneShield\u2019s U.S. markets, including federal agencies, state and local government, law enforcement and first responders, critical infrastructure, airports, corrections, major venues, and other security-focused organizations.",
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": "c125e385e77997cc"
+ },
+ "tagmaster::Sales Coordinator": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text is available beyond the title, which names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "tagmaster::Software Developer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text is available beyond the title, which names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "tagmaster::Support Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text is available beyond the title, which names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
+ },
+ "tagmaster::Technical Support Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text is available beyond the title, which names no buyer.",
+  "quote": null,
+  "on": "2027-01-02",
+  "by": "agent:role-review-ci-2027-01-02",
+  "ad_sha": ""
  }
 }

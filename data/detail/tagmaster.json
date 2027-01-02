@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Curbside Operations: GTMS Solution in Spokane",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tagmasterna.com/news/press-releases/gtms-solution-deployed/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Community Engagement: TagMaster NA Proudly Supports Veterans in Parking as Sponsor",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tagmasterna.com/news/press-releases/veterans-in-parking/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Riverway at Rosemont Features TMNA\u2019s LPR Technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tagmasterna.com/news/press-releases/partners-titan-security/"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Car Wash: Express Pass LPR Technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tagmasterna.com/news/press-releases/expresspass-lpr/"
@@ -50,6 +54,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Enhanced User Experience: LPR at Lake Lanier Resort",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tagmasterna.com/news/press-releases/lake-lanier-resort/"
@@ -59,6 +64,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Fleet Efficiency: TagMaster NA in Washington State",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tagmasterna.com/news/press-releases/tagmaster-na-municipal-fleet-management-solution-deployed/"
@@ -68,6 +74,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "LPR Truck Scale Ticketing System",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tagmasterna.com/news/press-releases/lpr-truck-scale-ticketing-system/"
@@ -76,7 +83,8 @@
    "date": "2023-03-11",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Remote Gate Access using RFID, Cellular, and Solar Power",
+   "headline": "Effortless Gate Access: RFID Solution with Cellular Data Transmission",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tagmasterna.com/news/press-releases/remote-gate-access-using-rfid-cellular-and-solar-power/"
