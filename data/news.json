@@ -3552,7 +3552,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "none_found"
  },
  "accelerate-learning": {
   "checked_on": "2027-01-01",
@@ -6182,6 +6182,7 @@
     "date_source": "og:published",
     "first_seen": "2026-11-07",
     "headline": "How Human Expertise Transforms the HR Technology Experience",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.adp.com/spark/articles/2025/04/how-human-expertise-transforms-the-hr-technology-experience"
@@ -6200,6 +6201,7 @@
     "date_source": "og:published",
     "first_seen": "2026-11-07",
     "headline": "Beyond the Basics: Designing Employee Benefits Packages that Drive Engagement and Loyalty",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.adp.com/spark/articles/2024/03/beyond-the-basics-designing-employee-benefits-packages-that-drive-engagement-and-loyalty"
@@ -6209,6 +6211,7 @@
     "date_source": "og:published",
     "first_seen": "2026-11-07",
     "headline": "How Outsourcing Can Help You Offer the Most Important Benefits to Employees",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.adp.com/spark/articles/2018/12/how-outsourcing-can-help-you-offer-the-most-important-benefits-to-employees"
@@ -9607,7 +9610,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "unread"
  },
  "alpharoute": {
   "checked_on": "2027-01-01",
@@ -15204,7 +15207,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "none_found"
  },
  "armis": {
   "checked_on": "2027-01-01",
@@ -15647,6 +15650,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-10",
     "headline": "What to Expect When Transitioning to a Modern Fleet Management System",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/fleet/blog/what-to-expect-when-transitioning-to-a-modern-fleet-management-system/"
@@ -15656,6 +15660,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-10",
     "headline": "When Is It Time to Upgrade Your Fleet Management System?",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/fleet/blog/when-is-it-time-to-upgrade-your-fleet-management-system/"
@@ -15665,6 +15670,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-10",
     "headline": "What a Fully Connected Fleet Operation Actually Looks Like",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/fleet/blog/what-a-fully-connected-fleet-operation-actually-looks-like/"
@@ -15674,6 +15680,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-10",
     "headline": "How Better Maintenance Tracking Improves Downtime and Shop Efficiency",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/fleet/blog/how-better-maintenance-tracking-improves-downtime-and-shop-efficiency/"
@@ -15683,6 +15690,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-17",
     "headline": "What Makes a Well-Organized Fleet Maintenance Shop Actually Work",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/fleet/blog/what-makes-a-well-organized-fleet-maintenance-shop-actually-work/"
@@ -15692,6 +15700,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-16",
     "headline": "How Better Fleet Data Changes Day-to-Day Decision-Making",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/fleet/blog/how-better-fleet-data-changes-day-to-day-decision-making/"
@@ -15701,6 +15710,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-16",
     "headline": "Why Lack of Fleet Visibility Is Costing You More Than You Think",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/fleet/blog/why-lack-of-fleet-visibility-is-costing-you-more-than-you-think/"
@@ -15710,6 +15720,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-16",
     "headline": "How to Improve Coordination Between Fleet, Maintenance, and Operations Teams",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/fleet/blog/how-to-improve-coordination-between-fleet-maintenance-and-operations-teams/"
@@ -15719,6 +15730,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-11-06",
     "headline": "People Are Living Longer. Can Your Parks Keep Up?",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/eam/blog/people-are-living-longer-can-your-parks-keep-up/"
@@ -15728,6 +15740,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-26",
     "headline": "Where Fleet Costs Are Really Adding Up Behind the Scenes",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/fleet/blog/where-fleet-costs-are-really-adding-up-behind-the-scenes/"
@@ -15737,6 +15750,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-26",
     "headline": "Calculating the Real ROI of Facility and Asset Management Software",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/eam/blog/calculating-the-real-roi-of-facility-and-asset-management-software/"
@@ -15746,6 +15760,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-26",
     "headline": "How to Build an Asset Management Plan: A Step-by-Step Guide for Government Agencies",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/eam/blog/how-to-build-an-asset-management-plan/"
@@ -15755,6 +15770,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-26",
     "headline": "The Real Cost of Underutilized Fleet Assets",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/fleet/blog/the-real-cost-of-underutilized-fleet-assets/"
@@ -15764,6 +15780,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-10-13",
     "headline": "The Next Pickleball Is Already Here (Actually, There Are Three)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/eam/blog/the-next-pickleball-is-already-here-actually-there-are-three/"
@@ -15800,6 +15817,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-28",
     "headline": "From Reactive to Predictive: How AI and IoT Are Reshaping Facility Maintenance",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/eam/blog/from-reactive-to-predictive-how-ai-and-iot-are-reshaping-facility-maintenance/"
@@ -15809,6 +15827,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-28",
     "headline": "Local Government Asset Management: Common Challenges and How to Solve Them",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/eam/blog/local-government-asset-management-common-challenges-and-how-to-solve-them/"
@@ -15818,6 +15837,7 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-28",
     "headline": "GIS Asset Management for Parks: Mapping Trails, Fields, and Facilities",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/eam/blog/gis-asset-management-for-parks/"
@@ -15863,13 +15883,14 @@
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "The Hidden Patterns in Your Parks and Rec Maintenance Backlog",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.assetworks.com/eam/blog/the-hidden-patterns-in-your-parks-and-rec-maintenance-backlog/"
    }
   ],
-  "read_on": "2026-12-31",
-  "state": "unread"
+  "read_on": "2027-01-01",
+  "state": "items"
  },
  "asterra": {
   "checked_on": "2027-01-01",
@@ -17013,18 +17034,22 @@
    },
    {
     "date": "2026-12-17",
+    "date_printed": true,
     "date_source": "feed",
     "first_seen": "2026-12-19",
     "headline": "Bank of Ceylon goes Live with open finance API gateway to power secure, governed banking connectivity",
+    "headline_source": "article",
     "kind": "contract",
     "kind_rule": "goes Live with",
     "url": "https://www.aurionpro.com/news/bank-of-ceylon-goes-live-with-open-finance-api-gateway-to-power-secure-governed-banking-connectivity/"
    },
    {
     "date": "2026-12-16",
+    "date_printed": true,
     "date_source": "feed",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro Partners with Digital Trade Expert Merisa Lee Gimpel to Accelerate Global Trade Finance Innovation",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.aurionpro.com/news/aurionpro-partners-with-digital-trade-expert-merisa-lee-gimpel-to-accelerate-global-trade-finance-innovation/"
@@ -17040,18 +17065,22 @@
    },
    {
     "date": "2026-12-14",
+    "date_printed": true,
     "date_source": "feed",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro Secures US$7 Million Order from a Leading Southeast Asian Bank to Transform its Corporate Banking Platform",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.aurionpro.com/news/aurionpro-secures-us7-million-order-from-a-leading-southeast-asian-bank-to-transform-its-corporate-banking-platform/"
    },
    {
     "date": "2026-12-09",
+    "date_printed": true,
     "date_source": "feed",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro Bags Landmark \u20b9150 Crore Nagpur Metro Order, Further Cementing its Leadership in India\u2019s Metro AFC Solutions Market",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.aurionpro.com/news/aurionpro-bags-landmark-rs-150-crore-nagpur-metro-order-further-cementing-its-leadership-in-indias-metro-afc-solutions-market/"
@@ -17076,54 +17105,66 @@
    },
    {
     "date": "2026-12-01",
+    "date_printed": true,
     "date_source": "feed",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro Named Best Transaction Banking Platform at The Digital Banker\u2019s Global Transaction Banking Innovation Awards 2026",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.aurionpro.com/news/aurionpro-named-best-transaction-banking-platform-at-the-digital-bankers-global-transaction-banking-innovation-awards-2026/"
    },
    {
     "date": "2026-11-26",
+    "date_printed": true,
     "date_source": "feed",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro Named Among Forbes Asia\u2019s Best Under A Billion Companies for 2026",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.aurionpro.com/news/aurionpro-named-among-forbes-asias-best-under-a-billion-companies-for-2026/"
    },
    {
     "date": "2026-10-14",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Matkahuolto selects Aurionpro to advance seamless, sustainable public transport payments across Finland",
+    "headline_source": "article",
     "kind": "contract",
     "kind_rule": "selects",
     "url": "https://www.aurionpro.com/news/matkahuolto-selects-aurionpro-to-advance-seamless-sustainable-public-transport-payments-across-finland/"
    },
    {
     "date": "2026-10-05",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro Strengthens Data Centre Growth Momentum with \u20b9150 Crore Follow-on Order from Global Hyperscaler",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.aurionpro.com/news/aurionpro-strengthens-data-centre-growth-momentum-with-inr-150-crore-follow-on-order-from-global-hyperscaler/"
    },
    {
     "date": "2026-07-02",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Fenixys \u2013 an Aurionpro company signs agreement with Ajman Bank to advance Islamic treasury systems validation",
+    "headline_source": "article",
     "kind": "contract",
     "kind_rule": "signs agreement",
     "url": "https://www.aurionpro.com/news/aurionpro-partners-with-ajman-bank-to-advance-islamic-treasury-systems-validation/"
    },
    {
     "date": "2026-05-21",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Aurionpro announces one of its largest US market wins with USD 33 million fintech engagement",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.aurionpro.com/news/aurionpro-announces-one-of-its-largest-us-market-wins-with-usd-33-million-fintech-engagement/"
@@ -19012,7 +19053,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "none_found"
  },
  "badger-meter": {
   "checked_on": "2027-01-01",
@@ -22446,8 +22487,8 @@
     "url": "https://mybentek.com/press/bentek-wins-2026-lighthouse-tech-award-for-measurable-impact-in-public-sector-benefits-administration/"
    }
   ],
-  "read_on": "2026-12-31",
-  "state": "unread"
+  "read_on": "2027-01-01",
+  "state": "items"
  },
  "berkeley-varitronics-systems": {
   "checked_on": "2027-01-01",
@@ -26638,7 +26679,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "unread"
  },
  "boardbook": {
   "checked_on": "2027-01-01",
@@ -35274,8 +35315,8 @@
     "url": "https://catalisgov.com/portfolio/catalis-appoints-lisa-hasen-as-chief-marketing-officer/"
    }
   ],
-  "read_on": "2026-12-31",
-  "state": "unread"
+  "read_on": "2027-01-01",
+  "state": "none_found"
  },
  "cavnue": {
   "checked_on": "2027-01-01",
@@ -44625,7 +44666,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "unread"
  },
  "collabrios-health": {
   "checked_on": "2027-01-01",
@@ -47348,7 +47389,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "none_found"
+  "state": "unread"
  },
  "continuumcloud": {
   "checked_on": "2027-01-01",
@@ -50710,6 +50751,61 @@
     "url": "https://crimewatch.net/us/pa/lancaster/columbia-boro-pd/10552/post/happy-new-year-columbia-borough-police"
    },
    {
+    "date": "2027-01-01",
+    "date_printed": true,
+    "date_source": "json-ld",
+    "first_seen": "2027-01-01",
+    "headline": "York City Police Department and York County Drug Task Force Address Downtown Concerns",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/york/york-city-pd/8395/post/york-city-police-department-and-york-county-drug-task-force-address-downtown-concerns"
+   },
+   {
+    "date": "2027-01-01",
+    "date_printed": true,
+    "date_source": "json-ld",
+    "first_seen": "2027-01-01",
+    "headline": "Happy New Year from Upper Chichester Police",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/delaware/upper-chichester-twp-pd/216829/post/happy-new-year-upper-chichester-police-0"
+   },
+   {
+    "date": "2027-01-01",
+    "date_printed": true,
+    "date_source": "json-ld",
+    "first_seen": "2027-01-01",
+    "headline": "POLICE ACTIVITY DECEMBER 30 - 31, 2026!!!",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-30-31-2026"
+   },
+   {
+    "date": "2027-01-01",
+    "date_printed": true,
+    "date_source": "json-ld",
+    "first_seen": "2027-01-01",
+    "headline": "TOWNSHIP OFFICES CLOSED - NEW YEAR'S DAY",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/bucks/newtown-twp-pd/34824/post/township-offices-closed-new-years-day"
+   },
+   {
+    "date": "2026-12-31",
+    "date_printed": true,
+    "date_source": "json-ld",
+    "first_seen": "2027-01-01",
+    "headline": "New Year's Day Closure Reminder",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/erie/da/179411/post/new-years-day-closure-reminder"
+   },
+   {
     "date": "2026-12-30",
     "date_printed": true,
     "date_source": "json-ld",
@@ -50917,61 +51013,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://crimewatch.net/us/pa/delaware/brookhaven-boro-pd/379830/post/police-blotter-december-14-december-20"
-   },
-   {
-    "date": "2026-12-28",
-    "date_printed": true,
-    "date_source": "json-ld",
-    "first_seen": "2026-12-29",
-    "headline": "Happy New Year and Office Closure",
-    "headline_source": "article",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://crimewatch.net/us/pa/monroe/stroud-area-regional-pd/241426/post/happy-new-year-and-office-closure"
-   },
-   {
-    "date": "2026-12-28",
-    "date_printed": true,
-    "date_source": "json-ld",
-    "first_seen": "2026-12-31",
-    "headline": "New Year's Eve Celebration",
-    "headline_source": "article",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://crimewatch.net/us/pa/adams/gettysburg-boro-pd/118818/post/new-years-eve-celebration"
-   },
-   {
-    "date": "2026-12-26",
-    "date_printed": true,
-    "date_source": "json-ld",
-    "first_seen": "2026-12-26",
-    "headline": "POLICE ACTIVITY DECEMBER 24 & 25, 2026!!!",
-    "headline_source": "article",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-24-25-2026"
-   },
-   {
-    "date": "2026-12-26",
-    "date_printed": true,
-    "date_source": "json-ld",
-    "first_seen": "2026-12-26",
-    "headline": "THANK YOU MAMA RUSSO'S",
-    "headline_source": "article",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://crimewatch.net/us/pa/bucks/bensalem-pd/15488/post/thank-you-mama-russos-1"
-   },
-   {
-    "date": "2026-12-25",
-    "date_printed": true,
-    "date_source": "json-ld",
-    "first_seen": "2026-12-25",
-    "headline": "Merry Christmas and a Happy Holiday Season!",
-    "headline_source": "article",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://crimewatch.net/us/pa/delaware/brookhaven-boro-pd/379830/post/merry-christmas-and-happy-holiday-season"
    }
   ],
   "read_on": "2027-01-01",
@@ -53884,6 +53925,7 @@
     "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "New Rails, Old Mistakes: The Cybersecurity Gap in Greenfield Projects",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.cylus.com/post/new-rails-old-mistakes-the-cybersecurity-gap-in-greenfield-projects"
@@ -75497,7 +75539,8 @@
     "date": "2025-10-07",
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
-    "headline": "running multiple iterations of responsiveness and privilege prompts",
+    "headline": "Tips for Writing Effective Legal Prompts",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.everlaw.com/blog/tips-for-writing-effective-legal-prompts/"
@@ -75513,7 +75556,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "none_found"
+  "state": "items"
  },
  "everspot": {
   "checked_on": "2027-01-01",
@@ -77310,6 +77353,17 @@
   "checked_on": "2027-01-01",
   "items": [
    {
+    "date": "2027-01-01",
+    "date_printed": true,
+    "date_source": "json-ld",
+    "first_seen": "2027-01-01",
+    "headline": "Jivasoft\u2019s New Online Home: Extra Duty Solutions",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://extradutysolutions.com/news/jivasoft-transition/"
+   },
+   {
     "date": "2026-12-22",
     "date_source": "json-ld",
     "first_seen": "2026-12-22",
@@ -77527,15 +77581,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://extradutysolutions.com/insights/off-duty-program-audit-compliance/"
-   },
-   {
-    "date": "2026-09-09",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-11",
-    "headline": "Building Departmental Trust: Achieving Complete Fairness in Extra Duty Detail Allocation",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://extradutysolutions.com/insights/fair-off-duty-detail-scheduling/"
    }
   ],
   "read_on": "2027-01-01",
@@ -78428,9 +78473,11 @@
   "items": [
    {
     "date": "2026-03-18",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "FASTER Asset Solutions Expands Access to Fleet Technology Through Florida Sheriffs Association Cooperative Purchasing Program",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://fasterasset.com/press/faster-asset-solutions-expands-access-to-fleet-technology-through-florida-sheriffs-association-cooperative-purchasing-program"
@@ -78440,15 +78487,18 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Transit Technologies to Unveil New Innovations at TMAC 2025, Advancing the Future of Transit Operations",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "Unveil",
     "url": "https://fasterasset.com/press/transit-technologies-to-unveil-new-innovations-at-tmac-2025"
    },
    {
     "date": "2024-03-04",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "Transit Technologies Announces Strategic Acquisition to Enhance Mobility Solutions",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://fasterasset.com/press/transit-technologies-announces-strategic-acquisition-to-enhance-mobility-solutions"
@@ -78458,13 +78508,14 @@
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
     "headline": "FASTER Asset Solutions Reveals Exciting Announcements About the Future of FASTER",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://fasterasset.com/press/faster-asset-solutions-reveals-exciting-announcements-about-the-future-of-faster"
    }
   ],
   "read_on": "2027-01-01",
-  "state": "none_found"
+  "state": "items"
  },
  "faster-by-transit-technologies": {
   "checked_on": "2026-12-23",
@@ -81252,7 +81303,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "none_found"
  },
  "flashvote": {
   "checked_on": "2027-01-01",
@@ -82525,6 +82576,17 @@
   "checked_on": "2027-01-01",
   "items": [
    {
+    "date": "2027-01-01",
+    "date_printed": true,
+    "date_source": "json-ld",
+    "first_seen": "2027-01-01",
+    "headline": "Body Camera Redaction Compliance Now Extends Beyond Police",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://focalforensics.com/blog/body-camera-redaction-compliance"
+   },
+   {
     "date": "2026-12-31",
     "date_printed": true,
     "date_source": "json-ld",
@@ -82747,7 +82809,8 @@
     "date_printed": true,
     "date_source": "time",
     "first_seen": "2026-09-05",
-    "headline": "building a defensible video redaction fee policy",
+    "headline": "Redaction Fees for FOIA Requests: A Defensible Guide",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://focalforensics.com/blog/video-redaction-fees-foia-defensible"
@@ -82781,15 +82844,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://focalforensics.com/blog/the-future-of-transparency-why-video-redaction-is-no-longer-optional-for-public-agencies"
-   },
-   {
-    "date": "2025-10-01",
-    "date_source": "time",
-    "first_seen": "2026-09-05",
-    "headline": "October is Cybersecurity Awareness Month",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://focalforensics.com/blog/october-is-cybersecurity-awareness-month"
    }
   ],
   "read_on": "2027-01-01",
@@ -86297,8 +86351,8 @@
  "gatekeeper-systems": {
   "checked_on": "2027-01-01",
   "items": [],
-  "read_on": "2026-12-30",
-  "state": "unread"
+  "read_on": "2027-01-01",
+  "state": "none_found"
  },
  "ge-vernova": {
   "checked_on": "2027-01-01",
@@ -92790,7 +92844,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "none_found"
  },
  "gps-insight": {
   "checked_on": "2027-01-01",
@@ -104562,7 +104616,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "unread"
  },
  "imagetrend": {
   "checked_on": "2027-01-01",
@@ -125001,7 +125055,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "none_found"
  },
  "liberty-defense": {
   "checked_on": "2027-01-01",
@@ -128709,27 +128763,33 @@
   "items": [
    {
     "date": "2026-12-14",
+    "date_printed": true,
     "date_source": "card-date",
     "first_seen": "2026-12-14",
     "headline": "Houston METRO Deploys the Luminator Software Suite Across Up to 1,300 Buses to Centralize Passenger Information",
+    "headline_source": "article",
     "kind": "contract",
     "kind_rule": "METRO Deploys",
     "url": "https://luminator.com/news/houston-metro-deploys-luminator-software-suite"
    },
    {
     "date": "2026-12-08",
+    "date_printed": true,
     "date_source": "card-date",
     "first_seen": "2026-12-08",
     "headline": "Luminator Joins The Bus Coalition to Champion a Broader Focus on Bus Transit",
+    "headline_source": "article",
     "kind": "leadership",
     "kind_rule": "Joins The",
     "url": "https://luminator.com/news/luminator-joins-the-bus-coalition"
    },
    {
     "date": "2026-12-02",
+    "date_printed": true,
     "date_source": "card-date",
     "first_seen": "2026-12-02",
     "headline": "Luminator Extends Service Partnership with WMATA",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/luminator-extends-service-partnership-with-wmata"
@@ -128745,27 +128805,33 @@
    },
    {
     "date": "2026-11-19",
+    "date_printed": true,
     "date_source": "card-date",
     "first_seen": "2026-11-19",
     "headline": "Luminator Partners with Avail Technologies to Modernize HB Connect with a Fleet-Wide Destination Display Upgrade",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/luminator-partners-with-avail-in-a-fleet-wide-destination-display-upgrade"
    },
    {
     "date": "2026-10-01",
+    "date_printed": true,
     "date_source": "card-date",
     "first_seen": "2026-10-06",
     "headline": "Luminator Introduces First-of-Its-Kind AI Technology That Sees, Assesses, and Reports On Bus Stop Conditions and Cleanliness",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "Introduces",
     "url": "https://luminator.com/news/luminator-introduces-ai-enabled-bus-stop-condition-monitoring"
    },
    {
     "date": "2026-09-28",
+    "date_printed": true,
     "date_source": "card-date",
     "first_seen": "2026-09-28",
     "headline": "Luminator Announces Transformation Journey into a Digital Partner for Modern Transit",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/luminator-announces-transformation-journey-into-a-digital-partner"
@@ -128775,6 +128841,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-28",
     "headline": "Where Transit Technology Is Heading: From Devices to Decisions",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/where-transit-technology-is-heading-from-devices-to-decisions"
@@ -128793,6 +128860,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-28",
     "headline": "From Hardware to Digital Partner: Luminator Charts Its Next Chapter",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/from-hardware-to-digital-partner-luminator-charts-its-next-chapter"
@@ -128811,6 +128879,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Luminator Marks Milestone and More",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/luminator-marks-milestone-and-more"
@@ -128831,6 +128900,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Magnus Friberg on FIFA World Cup Lessons for Public Transport",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/magnus-friberg-on-fifa-world-cup-lessons-for-public-transport"
@@ -128840,6 +128910,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "The Next Chapter for Luminator",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/the-next-chapter-for-luminator"
@@ -128849,6 +128920,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "The Quiet Work of Keeping Transit Safe",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/the-quiet-work-of-keeping-transit-safe"
@@ -128858,6 +128930,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "The Standard We Set in the Spotlight",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/the-standard-we-set-in-the-spotlight"
@@ -128876,6 +128949,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Luminator Expands Onboard Video Offering in North America with RoadRunner Edge for Mid-Market Transit Fleets",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/luminator-expands-onboard-video-offering-in-north-america-with-roadrunner-edge-for-mid-market-transit-fleets"
@@ -128885,6 +128959,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Luminator Introduces RoadRunner Edge",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "Introduces",
     "url": "https://luminator.com/news/luminator-introduces-roadrunner-edge-1"
@@ -128905,6 +128980,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Staying Ahead of the Bus: Real-Time Transit Info You Can Trust",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/staying-ahead-of-the-bus-real-time-transit-info-you-can-trust"
@@ -128914,6 +128990,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Unlocking Safer Commutes: The Essential Role of Event Recording in Public Transit",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/unlocking-safer-commutes-the-essential-role-of-event-recording-in-public-transit"
@@ -128923,6 +129000,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Data to Decision: Improving Every Passenger Journey",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://luminator.com/news/data-to-decision-improving-every-passenger-journey"
@@ -131530,6 +131608,7 @@
   "items": [
    {
     "date": "2026-12-16",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-12-16",
     "headline": "VIVOTEK and March Networks\u2019 award-winning integration extends video-based business intelligence across Asia",
@@ -131540,6 +131619,7 @@
    },
    {
     "date": "2026-11-11",
+    "date_printed": true,
     "date_source": "json-ld",
     "first_seen": "2026-11-11",
     "headline": "March Networks and VIVOTEK Bring Connected Video Security to Canadian Transit at CUTA 2026",
@@ -133047,7 +133127,8 @@
     "date": "2026-11-17",
     "date_source": "near-h1",
     "first_seen": "2026-11-17",
-    "headline": "Investor Materials Investor Day 2026 Presentation",
+    "headline": "Investor Day 2026 Presentation",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://maymobility.com/en/resources/investor-day-2026-presentation"
@@ -133106,6 +133187,7 @@
     "date_source": "index-text",
     "first_seen": "2026-11-12",
     "headline": "Forterra and May Mobility Advance to Phase III of DIU\u2019s ROADS Challenge",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://maymobility.com/en/news/forterra-and-may-mobility-advance-to-phase-iii-of-dius-roads-challenge"
@@ -133123,7 +133205,8 @@
     "date": "2026-09-30",
     "date_source": "near-h1",
     "first_seen": "2026-11-19",
-    "headline": "Investor Materials May Mobility and ACP Holdings Acquisition Corp Business Combination Investor Presentation",
+    "headline": "May Mobility and ACP Holdings Acquisition Corp Business Combination Investor Presentation",
+    "headline_source": "article",
     "kind": "funding",
     "kind_rule": "Business Combination",
     "url": "https://maymobility.com/en/resources/may-mobility-and-acp-holdings-acquisition-corp-business-combination-investor-presentation"
@@ -133230,6 +133313,7 @@
     "date_source": "index-text",
     "first_seen": "2026-12-25",
     "headline": "ECARX and May Mobility to Scale Autonomous Ride-Hail Fleet",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://maymobility.com/en/news/ecarx-and-may-mobility-to-scale-autonomous-ride-hail-fleet"
@@ -134583,6 +134667,36 @@
   "checked_on": "2027-01-01",
   "items": [
    {
+    "date": "2027-01-01",
+    "date_source": "near-h1",
+    "first_seen": "2027-01-01",
+    "headline": "Your LMS Isn\u2019t Keeping Up: How to Evaluate What Comes Next",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://meridianks.com/blog/your-lms-isnt-keeping-up-how-to-evaluate-what-comes-next/"
+   },
+   {
+    "date": "2027-01-01",
+    "date_source": "near-h1",
+    "first_seen": "2027-01-01",
+    "headline": "When State Agency Training Systems Become an Administrative Burden",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://meridianks.com/blog/when-state-agency-training-systems-become-an-administrative-burden/"
+   },
+   {
+    "date": "2027-01-01",
+    "date_source": "near-h1",
+    "first_seen": "2027-01-01",
+    "headline": "The Hidden Operational Costs of a Legacy Federal LMS",
+    "headline_source": "article",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://meridianks.com/blog/the-hidden-operational-costs-of-a-legacy-federal-lms/"
+   },
+   {
     "date": "2026-12-22",
     "date_printed": true,
     "date_source": "json-ld",
@@ -134797,38 +134911,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://meridianks.com/blog/modernizing-public-safety-corrections-training/"
-   },
-   {
-    "date": "2026-06-23",
-    "date_printed": true,
-    "date_source": "json-ld",
-    "first_seen": "2026-10-13",
-    "headline": "Meridian Knowledge Solutions Achieves TX-RAMP Level 2 Certification",
-    "headline_source": "article",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://meridianks.com/blog/meridian-knowledge-solutions-achieves-tx-ramp-level-2-certification/"
-   },
-   {
-    "date": "2026-04-21",
-    "date_printed": true,
-    "date_source": "json-ld",
-    "first_seen": "2026-10-13",
-    "headline": "Meridian Knowledge Solutions and accessiBe Announce Partnership to Advance Accessibility for LMS Platforms",
-    "headline_source": "article",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://meridianks.com/blog/meridian-knowledge-solutions-and-accessibe-announce-partnership-to-advance-accessibility-for-lms-platforms/"
-   },
-   {
-    "date": "2026-03-25",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "The Configurability Guide: Choosing an LMS That Works for Complex Organizations",
-    "headline_source": "article",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://meridianks.com/resources/configurability-guide-choosing-lms-for-complex-organizations/"
    }
   ],
   "read_on": "2027-01-01",
@@ -135441,7 +135523,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "none_found"
  },
  "miller-mendel": {
   "checked_on": "2027-01-01",
@@ -136279,6 +136361,7 @@
     "date_source": "card-date",
     "first_seen": "2026-12-22",
     "headline": "Building the Future of Intelligent Mobility",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://miovision.com/blog/miovision-2026-wrapped/"
@@ -136288,6 +136371,7 @@
     "date_source": "card-date",
     "first_seen": "2026-12-16",
     "headline": "Clearing the Road Before You Roll Out: The Fire Chief\u2019s Guide to Quicker Station Exits",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "Roll Out",
     "url": "https://miovision.com/blog/fire-chiefs-guide-quicker-station-exits/"
@@ -136297,6 +136381,7 @@
     "date_source": "card-date",
     "first_seen": "2026-11-10",
     "headline": "Accelerating Traffic Analytics: The Technical Mechanics of Edge Processing with Miovision Scout Plus",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://miovision.com/blog/accelerating-traffic-analytics-the-technical-mechanics-of-edge-processing-with-miovision-scout-plus/"
@@ -136306,6 +136391,7 @@
     "date_source": "card-date",
     "first_seen": "2026-11-10",
     "headline": "Understanding Turning Movement Counts: The Vital Signs of Urban Intersections",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://miovision.com/blog/understanding-turning-movement-counts-the-vital-signs-of-urban-intersections/"
@@ -136315,6 +136401,7 @@
     "date_source": "card-date",
     "first_seen": "2026-11-04",
     "headline": "How AI and Emergency Vehicle Preemption (EVP) Data Are Transforming Safety, Speed, and Operational Insights for First Responders",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://miovision.com/blog/ai-first-responders-evp-insights/"
@@ -136354,6 +136441,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Navigating a Changing Mobility Landscape: Why Verifiable Video Traffic Data is Essential for Modern Cities",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://miovision.com/blog/navigating-a-changing-mobility-landscape-why-verifiable-video-traffic-data-is-essential-for-modern-cities/"
@@ -136363,6 +136451,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Introducing Miovision\u00ae Traffic Optimization",
+    "headline_source": "article",
     "kind": "product",
     "kind_rule": "Introducing",
     "url": "https://miovision.com/blog/introducing-miovision-traffic-optimization/"
@@ -136372,6 +136461,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Traffic Management in Smart Cities: How It Works & Why It Matters",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://miovision.com/blog/smart-city-traffic-optimization/"
@@ -136381,6 +136471,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Eliminating Bottlenecks: How Miovision & \u201cMateo\u201d Power the \u201cFreedom to Drive\u201d Initiative",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://miovision.com/blog/eliminating-bottlenecks-how-miovision-mateo-power-the-freedom-to-drive-initiative/"
@@ -136390,6 +136481,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "What is an Intelligent Traffic Management System (ITMS)",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://miovision.com/blog/intelligent-traffic-management/"
@@ -136444,6 +136536,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "February at Miovision: Establishing the Intelligent Transportation System",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://miovision.com/blog/february-2026-wrap-up/"
@@ -136453,6 +136546,7 @@
     "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Why Agentic AI is the Traffic Engineering Partner You\u2019ve Been Waiting For",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://miovision.com/blog/why-agentic-ai-is-the-traffic-engineering-partner-youve-been-waiting-for/"
@@ -138373,6 +138467,7 @@
   "items": [
    {
     "date": "2026-12-30",
+    "date_printed": true,
     "date_source": "near-h1",
     "first_seen": "2026-12-31",
     "headline": "Physical AI use cases: 8 examples across fleets and jobsites.",
@@ -139550,7 +139645,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "unread"
  },
  "muni-link": {
   "checked_on": "2027-01-01",
@@ -158639,7 +158734,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "none_found"
  },
  "peregrine": {
   "checked_on": "2027-01-01",
@@ -167102,7 +167197,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "none_found"
  },
  "pulse-for-good": {
   "checked_on": "2027-01-01",
@@ -170556,8 +170651,8 @@
     "url": "https://reachmedianetwork.com/resources/what-to-look-for-in-a-reliable-media-device/"
    }
   ],
-  "read_on": "2026-12-31",
-  "state": "unread"
+  "read_on": "2027-01-01",
+  "state": "items"
  },
  "reader-zone": {
   "checked_on": "2027-01-01",
@@ -175723,7 +175818,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "none_found"
  },
  "rideshark": {
   "checked_on": "2027-01-01",
@@ -179582,7 +179677,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "none_found"
  },
  "sand": {
   "checked_on": "2027-01-01",
@@ -180259,7 +180354,7 @@
   "checked_on": "2027-01-01",
   "items": [],
   "read_on": "2027-01-01",
-  "state": "none_found"
+  "state": "unread"
  },
  "schneider-geospatial": {
   "checked_on": "2027-01-01",
@@ -184596,7 +184691,7 @@
    }
   ],
   "read_on": "2027-01-01",
-  "state": "items"
+  "state": "unread"
  },
  "sharecare": {
   "checked_on": "2027-01-01",
@@ -198849,6 +198944,7 @@
     "date_source": "card-date",
     "first_seen": "2026-12-22",
     "headline": "500 Hours Saved in Two Months: Atlas, AI, and Automation",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.tanium.com/resources/convergeatlas500hours"
@@ -198858,6 +198954,7 @@
     "date_source": "card-date",
     "first_seen": "2026-12-22",
     "headline": "Zero Downtime, Zero Touch: Rebuilding Endpoint Operations Across a Health System",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.tanium.com/resources/convergeepmgmthealth"
@@ -198885,6 +198982,7 @@
     "date_source": "card-date",
     "first_seen": "2026-12-22",
     "headline": "97% Compliance, Zero Failures: Tanium Atlas-Enabled Autonomous Patching and Continuous Remediation",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.tanium.com/resources/convergepatching"
@@ -198933,6 +199031,7 @@
     "date_source": "card-date",
     "first_seen": "2026-12-21",
     "headline": "Enterprise-Grade IT Visibility for Everyone",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.tanium.com/resources/it-visibility-for-everyone-research"
@@ -198942,6 +199041,7 @@
     "date_source": "card-date",
     "first_seen": "2026-12-21",
     "headline": "The State of AI and Automation in IT and Security Operations",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.tanium.com/resources/aiautomationresearch"
@@ -203927,7 +204027,8 @@
     "date": "2025-09-29",
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
-    "headline": "a trial of smart ticketing systems",
+    "headline": "Tracsis Play Key Role in Next-Generation Rail Ticketing Trial",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://tracsis.com/news/tracsis-play-key-role-in-next-generation-rail-ticketing-trial"
@@ -206756,6 +206857,7 @@
   "items": [
    {
     "date": "2026-12-30",
+    "date_printed": true,
     "date_source": "near-h1",
     "first_seen": "2026-12-31",
     "headline": "December 2026 Product Releases",
@@ -206766,6 +206868,7 @@
    },
    {
     "date": "2026-12-30",
+    "date_printed": true,
     "date_source": "near-h1",
     "first_seen": "2026-12-31",
     "headline": "How Banks Can Build Payment Resiliency Into Stablecoin Infrastructure",
@@ -210774,6 +210877,7 @@
     "date_source": "time",
     "first_seen": "2026-11-11",
     "headline": "Counting People at Events: Camera or Anonymous Sensor?",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://varidx.io/blog/counting-people-at-events-camera-or-anonymous-sensor/"
@@ -210784,6 +210888,7 @@
     "date_source": "time",
     "first_seen": "2026-11-11",
     "headline": "How to Pay for Trail and People Counters",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://varidx.io/blog/how-to-fund-trail-counters/"
@@ -210794,6 +210899,7 @@
     "date_source": "time",
     "first_seen": "2026-11-11",
     "headline": "Trail Counters Compared: A Buyer's Guide for Parks",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://varidx.io/blog/trail-counter-buyers-guide/"
@@ -210804,6 +210910,7 @@
     "date_source": "time",
     "first_seen": "2026-11-06",
     "headline": "How Does Your Parks Department Compare? NRPA 2026 Data",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://varidx.io/blog/benchmarking-small-city-parks-with-nrpa-data/"
@@ -210814,6 +210921,7 @@
     "date_source": "time",
     "first_seen": "2026-11-06",
     "headline": "NRPA's 2026 Annual Report: 5 Takeaways for Small Cities",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://varidx.io/blog/nrpa-2026-annual-report-takeaways-for-small-cities/"
@@ -210824,6 +210932,7 @@
     "date_source": "time",
     "first_seen": "2026-11-07",
     "headline": "The City Is Talking. Can Your Systems Listen?",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://varidx.io/blog/the-city-is-talking-can-your-systems-listen/"
@@ -210844,6 +210953,7 @@
     "date_source": "time",
     "first_seen": "2026-11-06",
     "headline": "Where Cities Experience Innovation Before It Scales",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://varidx.io/blog/where-cities-experience-innovation-before-it-scales/"
@@ -210854,6 +210964,7 @@
     "date_source": "time",
     "first_seen": "2026-11-06",
     "headline": "Why Some Cities Feel Easier to Live In Than Others",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://varidx.io/blog/why-some-cities-feel-easier-to-live-in-than-others/"
@@ -210864,6 +210975,7 @@
     "date_source": "time",
     "first_seen": "2026-11-06",
     "headline": "How Cities Can Improve Operations Without Increasing Budgets",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://varidx.io/blog/how-cities-can-improve-operations-without-increasing-budgets/"
@@ -210957,7 +211069,7 @@
     "headline": "and best practices from the Vector Solutions team.",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.vectorsolutions.com/resources/blogs/"
+    "url": "https://vectorsolutions.com/resources/blogs/"
    },
    {
     "date": "2026-11-17",
@@ -213248,6 +213360,7 @@
    },
    {
     "date": "2026-04-23",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Versaterm Announces 2026 Innovation Award Winners",
@@ -219916,36 +220029,44 @@
   "items": [
    {
     "date": "2026-12-14",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-14",
     "headline": "5 Best AI Translation Tools for Live Events in 2027",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.wordly.ai/blog/best-ai-translation-tools"
    },
    {
     "date": "2026-12-14",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-14",
     "headline": "AI Translation vs Traditional Interpretation Costs in 2027",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.wordly.ai/blog/ai-translation-vs-interpretation-costs"
    },
    {
     "date": "2026-12-09",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-12-09",
     "headline": "Wordly\u2019s 2026 Year in Review: Milestones, Recognition, and New Features",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.wordly.ai/blog/wordly-2026-year-in-review"
    },
    {
     "date": "2026-11-18",
+    "date_printed": true,
     "date_source": "index-text",
     "first_seen": "2026-11-19",
     "headline": "Wordly Surpasses 8 Million Users and Earns Deloitte Technology Fast 500 Recognition",
+    "headline_source": "article",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.wordly.ai/blog/wordly-8-million-users-deloitte-fast-500"

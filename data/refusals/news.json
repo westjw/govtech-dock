@@ -129,7 +129,7 @@
    "why": "HTTP 403"
   },
   "geotab.com": {
-   "at": "2026-12-31T07:48:41+00:00",
+   "at": "2027-01-02T00:43:04+00:00",
    "why": "a 429 again after its wait"
   },
   "getnexar.com": {
@@ -306,6 +306,10 @@
   },
   "support.crashplan.com": {
    "at": "2027-01-01T00:25:46+00:00",
+   "why": "a challenge"
+  },
+  "support.everlaw.com": {
+   "at": "2027-01-02T00:45:34+00:00",
    "why": "a challenge"
   },
   "support.iamresponding.com": {
