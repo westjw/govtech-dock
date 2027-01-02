@@ -15,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Can your treasury prove what financial flexibility is worth?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kyriba.com/blog/financial-flexibility-liquidity-buffer/"
@@ -24,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "April Moh Named Gold Winner of B2B Marketer of the Year",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kyriba.com/news/april-moh-b2b-marketer-year/"

@@ -11,6 +11,16 @@
    "url": "https://eightfold.ai/blog/moving-fast-getting-it-right-ai-in-hr/"
   },
   {
+   "date": "2026-12-30",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Healthcare can\u2019t hire its way out of the clinical gap.",
+   "headline_source": "article",
+   "kind": "leadership",
+   "kind_rule": "hire",
+   "url": "https://eightfold.ai/blog/healthcare-cant-hire-its-way-out-of-the-clinical-gap/"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
@@ -34,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Build the workforce your future demands. Meet Workforce Intelligence.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://eightfold.ai/blog/meet-workforce-intelligence/"
@@ -100,15 +111,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eightfold.ai/blog/extending-workday-recruiting-with-deeper-candidate-insights/"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "feed",
-   "first_seen": "2026-12-19",
-   "headline": "How AI Interviewer fits into healthcare recruiting",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eightfold.ai/blog/ai-interviewer-workflows-healthcare-recruiting/"
   }
  ],
  "profile": {

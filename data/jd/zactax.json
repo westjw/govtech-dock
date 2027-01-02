@@ -1,0 +1,14 @@
+{
+ "ads": {
+  "https://zactax.com/careers/senior-software-engineer": {
+   "chars": 1885,
+   "ids": [
+    "zactax::Senior Software Engineer::ece21f7f"
+   ],
+   "read_on": "2027-01-02",
+   "sha": "6afe506aa90e06e1",
+   "source": "detail",
+   "text": "Technology\n\nFull Time\n\nFully Remote\n\nSenior\n\nDownload Job Description\n\n## **PLEASE DOWNLOAD AND READ THE FULL JOB DESCRIPTION BEFORE APPLYING**\n\nWe’re looking for a Senior Software Engineer to take ownership of a brand-new product category from the ground up. This is a greenfield role with real autonomy, ideal for someone who enjoys turning ideas into production-ready software and isn’t afraid to work independently.\n\nYou’ll start as the primary owner of a new product, making key technical decisions and driving implementation end to end. Once the product is established, you’ll integrate more closely with our broader suite of tools and products.\n\n## What You’ll Do\n\n- Design, build, and maintain a new greenfield product using Laravel\n- Develop modern, reactive frontends using Vue, React, and/or Livewire\n- Design and optimize databases using MySQL and/or PostgreSQL\n- Plan and execute work independently, from concept to deployment\n- Make architectural and technical decisions with minimal oversight\n- Collaborate with a small team while frequently working solo\n- Gradually integrate your work with existing products and systems\n\n## What We’re Looking For\n\n- Senior-level experience with Laravel in production environments\n- Strong experience with Vue, React, and/or Livewire\n- Solid understanding of MySQL and/or PostgreSQL\n- Experience with (and/or desire to learn) AI-assisted programming tools such as Claude Code\n- Proven ability to work independently and take ownership of projects\n- Self-starter mentality with strong motivation and follow-through\n- Comfortable operating in a small-team, fast-moving environment\n- Ability to balance “quick and practical” with scalable, maintainable code\n\n## Nice to Have\n\n- Experience owning or leading a product or major feature area\n- Familiarity with greenfield development and early-stage products\n- DevOps or deployment experience"
+  }
+ }
+}

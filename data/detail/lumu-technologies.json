@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "Lumu 2026 Product Recap: Autonomous SecOps for the Agentic Era",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://lumu.io/resources/lumu-2026-product-recap/"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "Accelerating SecOps with Lumu and CrowdStrike Next-Gen SIEM Integration",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://lumu.io/resources/lumu-crowdstrike-next-gen-siem-integration/"
@@ -14,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "Automate Threat Intelligence Triage in Claude with the Lumu Maltiverse MCP",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://lumu.io/resources/maltiverse-mcp-claude-threat-intel/"
@@ -23,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "2026 Frost Radar\u2122: Network Detection & Response",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://lumu.io/resources/2026-frost-radar-network-detection-response/"
@@ -50,6 +63,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "How Pembroke Park Town & Police Secured Their Network 24/7",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://lumu.io/resources/how-pembroke-park-automated-threat-detection/"
@@ -58,7 +72,8 @@
    "date": "2026-08-27",
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
-   "headline": "GigaOm Radar 2026: Network Detection & Response",
+   "headline": "2026 GigaOm Radar: Network Detection & Response",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://lumu.io/resources/gigaom-radar-ndr-2026/"
@@ -68,6 +83,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "K12 Webinar | From Technical Expert to Trusted Advisor: A Communication Framework for Influencing District Leadership",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://lumu.io/resources/k12-webinar-technical-expert-trusted-advisor/"
@@ -77,6 +93,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Lumu Discover \u2013 Uncover What Adversaries Know",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://lumu.io/resources/discover/"
@@ -86,6 +103,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "How Rockport Town and Schools Achieve Machine-Speed Cyber Defense",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://lumu.io/resources/rockport-automated-network-defense/"
@@ -95,18 +113,10 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Empowering Security Operations With Anthropic",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://lumu.io/resources/claude-lumu-integration/"
-  },
-  {
-   "date": "2026-04-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "How Meta Solutions Empowers Ohio Schools with Automated Visibility",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://lumu.io/resources/meta-solutions-lumu-itc-case-study/"
   }
  ],
  "profile": {

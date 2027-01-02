@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-03-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "FASTER Asset Solutions Expands Access to Fleet Technology Through Florida Sheriffs Association Cooperative Purchasing Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fasterasset.com/press/faster-asset-solutions-expands-access-to-fleet-technology-through-florida-sheriffs-association-cooperative-purchasing-program"
@@ -14,15 +16,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Transit Technologies to Unveil New Innovations at TMAC 2025, Advancing the Future of Transit Operations",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Unveil",
    "url": "https://fasterasset.com/press/transit-technologies-to-unveil-new-innovations-at-tmac-2025"
   },
   {
    "date": "2024-03-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Transit Technologies Announces Strategic Acquisition to Enhance Mobility Solutions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fasterasset.com/press/transit-technologies-announces-strategic-acquisition-to-enhance-mobility-solutions"
@@ -32,6 +37,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "FASTER Asset Solutions Reveals Exciting Announcements About the Future of FASTER",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fasterasset.com/press/faster-asset-solutions-reveals-exciting-announcements-about-the-future-of-faster"

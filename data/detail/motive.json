@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-30",
+   "date_printed": true,
    "date_source": "near-h1",
    "first_seen": "2026-12-31",
    "headline": "Physical AI use cases: 8 examples across fleets and jobsites.",

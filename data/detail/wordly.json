@@ -2,36 +2,44 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-14",
    "headline": "5 Best AI Translation Tools for Live Events in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wordly.ai/blog/best-ai-translation-tools"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-14",
    "headline": "AI Translation vs Traditional Interpretation Costs in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wordly.ai/blog/ai-translation-vs-interpretation-costs"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Wordly\u2019s 2026 Year in Review: Milestones, Recognition, and New Features",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wordly.ai/blog/wordly-2026-year-in-review"
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-11-19",
    "headline": "Wordly Surpasses 8 Million Users and Earns Deloitte Technology Fast 500 Recognition",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wordly.ai/blog/wordly-8-million-users-deloitte-fast-500"

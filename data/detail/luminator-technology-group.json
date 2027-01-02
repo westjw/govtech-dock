@@ -2,27 +2,33 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-14",
    "headline": "Houston METRO Deploys the Luminator Software Suite Across Up to 1,300 Buses to Centralize Passenger Information",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "METRO Deploys",
    "url": "https://luminator.com/news/houston-metro-deploys-luminator-software-suite"
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-08",
    "headline": "Luminator Joins The Bus Coalition to Champion a Broader Focus on Bus Transit",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Joins The",
    "url": "https://luminator.com/news/luminator-joins-the-bus-coalition"
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-12-02",
    "headline": "Luminator Extends Service Partnership with WMATA",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://luminator.com/news/luminator-extends-service-partnership-with-wmata"
@@ -38,27 +44,33 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-11-19",
    "headline": "Luminator Partners with Avail Technologies to Modernize HB Connect with a Fleet-Wide Destination Display Upgrade",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://luminator.com/news/luminator-partners-with-avail-in-a-fleet-wide-destination-display-upgrade"
   },
   {
    "date": "2026-10-01",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-10-06",
    "headline": "Luminator Introduces First-of-Its-Kind AI Technology That Sees, Assesses, and Reports On Bus Stop Conditions and Cleanliness",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
    "url": "https://luminator.com/news/luminator-introduces-ai-enabled-bus-stop-condition-monitoring"
   },
   {
    "date": "2026-09-28",
+   "date_printed": true,
    "date_source": "card-date",
    "first_seen": "2026-09-28",
    "headline": "Luminator Announces Transformation Journey into a Digital Partner for Modern Transit",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://luminator.com/news/luminator-announces-transformation-journey-into-a-digital-partner"
@@ -68,6 +80,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-28",
    "headline": "Where Transit Technology Is Heading: From Devices to Decisions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://luminator.com/news/where-transit-technology-is-heading-from-devices-to-decisions"
@@ -86,6 +99,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-28",
    "headline": "From Hardware to Digital Partner: Luminator Charts Its Next Chapter",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://luminator.com/news/from-hardware-to-digital-partner-luminator-charts-its-next-chapter"
@@ -104,6 +118,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Luminator Marks Milestone and More",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://luminator.com/news/luminator-marks-milestone-and-more"

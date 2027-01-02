@@ -34,7 +34,8 @@
    "date": "2026-11-17",
    "date_source": "near-h1",
    "first_seen": "2026-11-17",
-   "headline": "Investor Materials Investor Day 2026 Presentation",
+   "headline": "Investor Day 2026 Presentation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://maymobility.com/en/resources/investor-day-2026-presentation"
@@ -93,6 +94,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-12",
    "headline": "Forterra and May Mobility Advance to Phase III of DIU\u2019s ROADS Challenge",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://maymobility.com/en/news/forterra-and-may-mobility-advance-to-phase-iii-of-dius-roads-challenge"
@@ -110,7 +112,8 @@
    "date": "2026-09-30",
    "date_source": "near-h1",
    "first_seen": "2026-11-19",
-   "headline": "Investor Materials May Mobility and ACP Holdings Acquisition Corp Business Combination Investor Presentation",
+   "headline": "May Mobility and ACP Holdings Acquisition Corp Business Combination Investor Presentation",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Business Combination",
    "url": "https://maymobility.com/en/resources/may-mobility-and-acp-holdings-acquisition-corp-business-combination-investor-presentation"

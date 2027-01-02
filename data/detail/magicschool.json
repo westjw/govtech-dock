@@ -62,6 +62,7 @@
    "date_source": "time",
    "first_seen": "2026-09-09",
    "headline": "Features That Can Be Enabled/Disabled for Your Organization",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://help.magicschool.ai/en/articles/16786795-features-that-can-be-enabled-disabled-for-your-organization"
@@ -71,6 +72,7 @@
    "date_source": "time",
    "first_seen": "2026-10-24",
    "headline": "Using the MagicSchool Connector",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://help.magicschool.ai/en/articles/15786767-using-the-magicschool-connector"

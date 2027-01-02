@@ -6,6 +6,7 @@
    "date_source": "time",
    "first_seen": "2026-10-13",
    "headline": "ITO Health Launches HealthEligible to Help Rhode Island Families Access Benefits Before the Holidays",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.itohealth.org/press/healtheligible-launch"
@@ -56,6 +57,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Why We Should Stop Talking About Healthcare Costs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.itohealth.org/blog/why-we-should-stop-talking-about-healthcare-costs"
@@ -76,6 +78,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Human-centered design isn\u2019t enough",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.itohealth.org/blog/human-centered-design-isnt-enough"

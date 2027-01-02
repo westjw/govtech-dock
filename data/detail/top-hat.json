@@ -2,36 +2,44 @@
  "news": [
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Human Sexuality Textbooks: Which Is The Best?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tophat.com/blog/human-sexuality-textbooks/"
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Anatomy and Physiology Textbooks: Which Is The Best?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tophat.com/blog/anatomy-and-physiology-textbooks/"
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Top Hat Graded 2026: Minds in the Making",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tophat.com/blog/top-hat-graded-2026/"
   },
   {
    "date": "2026-10-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Deeper Learning in College: 7 Student Engagement Strategies From Jal Mehta",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tophat.com/blog/jal-mehta-student-engagement/"
@@ -41,33 +49,40 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Top Hat and the First Nations Child and Family Caring Society Announce 2026 Shannen\u2019s Dream Scholarship Recipients",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tophat.com/press-releases/shannens-dream-scholarship-2026/"
   },
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Bloom\u2019s Taxonomy: The Ultimate Guide [Free Download]",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tophat.com/blog/blooms-taxonomy/"
   },
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "9 Pedagogical Approaches for Higher Ed Explained [Plus: 40+ Free Strategies to Motivate Students]",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tophat.com/blog/pedagogy/"
   },
   {
    "date": "2026-08-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "25 Effective Instructional Strategies For Educators",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tophat.com/blog/instructional-strategies/"
@@ -77,6 +92,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Top Hat Earns Spot on TIME\u2019s World\u2019s Top EdTech Companies 2026 List",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tophat.com/press-releases/2026-time-world-top-edtech-companies/"
@@ -86,6 +102,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Top Hat and Wiley Partner to Enhance Student Engagement in Psychology and Anatomy & Physiology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tophat.com/press-releases/wiley-partnership/"
@@ -95,6 +112,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "UW\u2013Madison Saves Students $1M Annually While Scaling Active Learning with Top Hat",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://tophat.com/press-releases/university-wisconsin-madison-partnership/"
@@ -104,6 +122,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Top Hat Unveils AI-Powered Content Enhancer to Accelerate Title II Accessibility Compliance in Higher Ed",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Unveils",
    "url": "https://tophat.com/press-releases/ace-content-enhancer/"

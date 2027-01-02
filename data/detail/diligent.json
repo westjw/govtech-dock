@@ -67,6 +67,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "The ultimate guide to Diligent Elevate 2027: Everything you need to know",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diligent.com/resources/blog/diligent-elevate-faq"
@@ -105,6 +106,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Investors Back U.S. Directors at a Record 94.5% as Proposed Regulatory Changes Raise the Stakes for Board Accountability",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diligent.com/company/newsroom/record-level-support-for-director-reelections"

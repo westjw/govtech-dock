@@ -35,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Navigating California\u2019s 2027 SaaS Sales Tax",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.docusign.com/blog/california-saas-sales-tax-2027"
@@ -72,6 +73,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "How to Balance Speed and Security When 93% of Customers Would Lose Trust After a Data Mishap",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.docusign.com/blog/speed-security-digital-customer-experience"
@@ -81,6 +83,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-07",
    "headline": "How Georgetown University Modernized Campus Workflows to Drive Student Success",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.docusign.com/blog/how-georgetown-university-modernized-campus-workflows-to-drive-student-success"

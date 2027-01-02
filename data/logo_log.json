@@ -10074,5 +10074,23 @@
   "via": "apple-touch-icon",
   "url": "https://ramp.com/apple-touch-icon.png",
   "sha256": "61f4fbf3c7965cdae9a271f05308db61b507eb0cd9316e39f95356c0fc2309a5"
+ },
+ "helios-ed": {
+  "ok": true,
+  "note": "https://heliosed.com/wp-content/uploads/2015/05/cropped-Helios-MainLogo-New-Sun-192x192.gif",
+  "site": "https://heliosed.com/",
+  "on": "2027-01-02",
+  "via": "declared-icon",
+  "url": "https://heliosed.com/wp-content/uploads/2015/05/cropped-Helios-MainLogo-New-Sun-192x192.gif",
+  "sha256": "9c4e86849fc7912e2bf8990e0dd29808b5c91f2430eda1a401dd1de53ceced0c"
+ },
+ "opencivic": {
+  "ok": true,
+  "note": "https://www.opencivic.io/icon.png",
+  "site": "https://www.opencivic.io",
+  "on": "2027-01-02",
+  "via": "declared-icon",
+  "url": "https://www.opencivic.io/icon.png",
+  "sha256": "a193854b25fab8f59e7e911a40dabe86ba3df8e3aac55651a2986ed3b784f536"
  }
 }

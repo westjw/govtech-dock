@@ -21,6 +21,15 @@
    "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-leader-frost-radar-exposure-management/"
   },
   {
+   "date": "2026-12-26",
+   "date_source": "index-text",
+   "first_seen": "2027-01-01",
+   "headline": "December 2026 Patch Tuesday: 1,314 CVEs Include Four Zero-Days, 105 Critical Vulnerabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/patch-tuesday-analysis-december-2026/"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "index-text",
    "first_seen": "2026-12-24",
@@ -103,15 +112,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "index-text",
-   "first_seen": "2026-12-08",
-   "headline": "CrowdStrike Partners with CMU's CyLab to Advance the Science of Autonomous Cyber Defense",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-and-carnegie-mellon-cylab-autonomous-cyber-defense/"
   }
  ],
  "profile": {

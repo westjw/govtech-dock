@@ -6,6 +6,7 @@
    "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "A Christmas Carol for the Agentic Age",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.druidai.com/blog/a-christmas-carol-for-the-agentic-age"
@@ -46,6 +47,7 @@
    "date_source": "time",
    "first_seen": "2026-10-27",
    "headline": "Nobody called Jordan: Grading a higher-ed admissions AI agent",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.druidai.com/blog/nobody-called-jordan-grading-a-higher-ed-admissions-ai-agent"
@@ -86,6 +88,7 @@
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "The claim the dashboard missed: grading a P&C insurance AI agent",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.druidai.com/blog/the-claim-the-dashboard-missed-grading-a-pc-insurance-ai-agent"
@@ -96,6 +99,7 @@
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Healthcare call center automation: How agentic AI fixes patient access",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.druidai.com/blog/healthcare-call-center-automation"
@@ -106,6 +110,7 @@
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "AI governance in higher education: A framework for academic and operational AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.druidai.com/blog/ai-governance-in-higher-education"
@@ -116,6 +121,7 @@
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "How AI in college admissions covers what your staff can\u2019t",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.druidai.com/blog/ai-in-college-admissions"

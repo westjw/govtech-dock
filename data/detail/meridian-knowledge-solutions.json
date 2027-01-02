@@ -1,6 +1,36 @@
 {
  "news": [
   {
+   "date": "2027-01-01",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "Your LMS Isn\u2019t Keeping Up: How to Evaluate What Comes Next",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://meridianks.com/blog/your-lms-isnt-keeping-up-how-to-evaluate-what-comes-next/"
+  },
+  {
+   "date": "2027-01-01",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "When State Agency Training Systems Become an Administrative Burden",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://meridianks.com/blog/when-state-agency-training-systems-become-an-administrative-burden/"
+  },
+  {
+   "date": "2027-01-01",
+   "date_source": "near-h1",
+   "first_seen": "2027-01-01",
+   "headline": "The Hidden Operational Costs of a Legacy Federal LMS",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://meridianks.com/blog/the-hidden-operational-costs-of-a-legacy-federal-lms/"
+  },
+  {
    "date": "2026-12-22",
    "date_printed": true,
    "date_source": "json-ld",
@@ -96,33 +126,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://meridianks.com/blog/why-lms-rfps-fail-buyers-in-regulated-industries/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Meridian Knowledge Solutions Wins 2026 Training Magazine Network Choice Award for LMS",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://meridianks.com/blog/meridian-wins-2026-training-magazine-choice-award-for-lms/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "How Regulated Organizations Choose LMS Platforms in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://meridianks.com/blog/how-regulated-organizations-choose-lms-platforms-in-2026/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "The Operational Side of Learning Revenue for Associations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://meridianks.com/blog/the-operational-side-of-learning-revenue-for-associations/"
   }
  ],
  "profile": {

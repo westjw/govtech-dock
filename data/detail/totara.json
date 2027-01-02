@@ -15,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Totara Appoints Warwick Fletcher as CEO to Lead Next Phase of Global Growth",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as CEO",
    "url": "https://totara.com/articles/totara-appoints-warwick-fletcher-as-ceo-to-lead-next-phase-of-global-growth/"
@@ -31,9 +32,11 @@
   },
   {
    "date": "2026-09-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
    "headline": "Totara Achieves GovRAMP Authorized Status for Public-Sector Learning Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://totara.com/articles/totara-achieves-govramp-authorized-status-for-public-sector-learning-platform/"
@@ -43,6 +46,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
    "headline": "Totara Announces Winners of the Totara Awards 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://totara.com/articles/totara-announces-winners-of-the-totara-awards-2026/"
@@ -52,6 +56,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
    "headline": "SARD and Totara streamline medical appraisal and mandatory training with new system integration",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://totara.com/articles/sard-and-totara-streamline-medical-appraisal-and-mandatory-training-with-new-system-integration/"
@@ -78,9 +83,11 @@
   },
   {
    "date": "2026-04-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
    "headline": "Totara Announces 2026 Global Partner Award Winners",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://totara.com/articles/totara-announces-2026-global-partner-award-winners/"
@@ -99,7 +106,8 @@
    "date": "2026-01-29",
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
-   "headline": "Totara Unveils Compliance, Skills and AI Features in Latest Product Update",
+   "headline": "Totara Unveils Compliance, Skills and AI Features in Latest Product Update.",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Unveils",
    "url": "https://totara.com/articles/totara-unveils-compliance-skills-ai-features-product-update/"

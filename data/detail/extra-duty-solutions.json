@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2027-01-01",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "Jivasoft\u2019s New Online Home: Extra Duty Solutions",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://extradutysolutions.com/news/jivasoft-transition/"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -101,15 +112,6 @@
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://extradutysolutions.com/news/introducing-responder-one-partner-one-platform-one-mission/"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-26",
-   "headline": "Extra Duty Solutions Launches the Responder Platform, Bringing On-Duty and Extra Duty Scheduling Together in One Place",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://extradutysolutions.com/news/extra-duty-solutions-launches-the-responder-platform/"
   }
  ],
  "profile": {

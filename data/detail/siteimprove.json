@@ -1,6 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_printed": true,
+   "date_source": "time",
+   "first_seen": "2027-01-01",
+   "headline": "How to audit content for inclusivity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.siteimprove.com/blog/auditing-content-for-inclusivity/"
+  },
+  {
+   "date": "2026-12-29",
+   "date_printed": true,
+   "date_source": "time",
+   "first_seen": "2027-01-01",
+   "headline": "Common web accessibility mistakes automated checks miss, and how to fix them.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.siteimprove.com/blog/common-web-accessibility-mistakes/"
+  },
+  {
    "date": "2026-12-28",
    "date_printed": true,
    "date_source": "time",
@@ -97,26 +117,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.siteimprove.com/blog/government-website-compliance/"
-  },
-  {
-   "date": "2026-12-18",
-   "date_printed": true,
-   "date_source": "time",
-   "first_seen": "2026-12-21",
-   "headline": "SEO competitor analysis reports: What to include and how to present them",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.siteimprove.com/blog/competitor-analysis-seo-reports/"
-  },
-  {
-   "date": "2026-12-16",
-   "date_printed": true,
-   "date_source": "time",
-   "first_seen": "2026-12-19",
-   "headline": "Mobile app accessibility: How to find and fix issues early",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.siteimprove.com/blog/accessible-mobile-apps/"
   }
  ],
  "profile": {

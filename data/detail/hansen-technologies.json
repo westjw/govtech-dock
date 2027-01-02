@@ -2,18 +2,22 @@
  "news": [
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "The Future of Water: Moving from Reactive Operations to Predictive, AI-Powered Utilities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hansencx.com/insights/ai-powered-water-utilities/"
   },
   {
    "date": "2026-09-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Built for What\u2019s Next in North American Utilities: Latest Release of Hansen CIS",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hansencx.com/insights/hansen-cis-north-america-latest-release/"
@@ -23,15 +27,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Scaling AI Deployment | DTW 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hansencx.com/insights/ai-governance-in-telecoms-brian-cappellani-dtw-2026/"
   },
   {
    "date": "2026-08-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Solving BSS/OSS Challenges for Telcos | DTW26",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hansencx.com/insights/solving-bss-oss-challenges-for-telcos-dtw26/"
@@ -41,6 +48,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why AI is redefining customer experience in utilities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hansencx.com/insights/ai-customer-experience-utilities-industry/"
@@ -50,33 +58,40 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Telef\u00f3nica Germany & Hansen Agentic AI Governance at DTW26",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hansencx.com/insights/agentic-ai-governance-telecoms-telefonica-germany-hansen/"
   },
   {
    "date": "2026-07-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hansen CCB Release 2026: What It Is, Who It\u2019s For, and What\u2019s New",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hansencx.com/insights/hansen-ccb-release-2026-whats-new-customer-care-billing-platform/"
   },
   {
    "date": "2026-07-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Utility Modernization in Florida: Five Lessons from FMEA Utility Leaders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hansencx.com/insights/utility-modernization-florida-fmea-lessons/"
   },
   {
    "date": "2026-07-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Modernise to Monetise: Hansen\u2019s Takeaways from DTW Ignite 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hansencx.com/insights/modernise-to-monetise-hansens-takeaways-from-dtw-ignite-2026/"
@@ -86,6 +101,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beyond the Technology: What AWWA ACE Taught Me About the Future of Water",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hansencx.com/insights/future-of-water-utilities-awwa-ace/"

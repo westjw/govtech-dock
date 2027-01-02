@@ -2,18 +2,22 @@
  "news": [
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nelnet Campus Commerce and PayPal launch Digital Wallet Payments for Higher Education Tuition",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "launch",
    "url": "https://campuscommerce.com/news/nelnet-campus-commerce-and-paypal-launch-digital-wallet-payments-for-higher-education/"
   },
   {
    "date": "2026-07-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nelnet Campus Commerce Announces Partnership with Atrium Campus to Expand the Connected Campus Experience",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campuscommerce.com/news/nelnet-campus-commerce-announces-partnership-with-atrium-campus/"
@@ -22,7 +26,8 @@
    "date": "2026-06-12",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Read about Why Bismarck State College and the University of North Dakota Chose Nelnet Refunds Over a Bank-Model Platform",
+   "headline": "Why Bismarck State College and the University of North Dakota Chose Nelnet Refunds Over a Bank-Model Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campuscommerce.com/insights/case-study-bsc-and-und-nelnet-refunds/"
@@ -62,27 +67,33 @@
   },
   {
    "date": "2026-03-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Evan Claudeanos Named Managing Director of Product and Engineering at Nelnet Campus Commerce",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campuscommerce.com/news/evan-claudeanos-managing-director-of-product-and-engineering-nelnet-campus-commerce/"
   },
   {
    "date": "2025-11-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nelnet Campus Commerce Processed Over $602 Million in Title IV Refunds, Improving Transparency for Students",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campuscommerce.com/news/nelnet-campus-commerce-processed-millions-in-title-iv-refunds/"
   },
   {
    "date": "2025-10-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nelnet Campus Commerce Advances Project Horizon Following Successful Virtual Client Summit",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campuscommerce.com/news/nelnet-campus-commerce-advances-project-horizon/"
@@ -92,6 +103,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nelnet Campus Commerce to Host Virtual Summit, Showcasing Payment Innovation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campuscommerce.com/news/nelnet-campus-commerce-hosting-virtual-summit/"
@@ -101,15 +113,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nelnet Campus Commerce Launches Notify to Streamline Campus Communication",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://campuscommerce.com/news/nelnet-campus-commerce-launches-notify/"
   },
   {
    "date": "2025-04-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nelnet Expands Higher Education Footprint with Acquisition of Next Gen Web Solutions",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Acquisition of",
    "url": "https://campuscommerce.com/news/nelnet-expands-higher-education-footprint-with-next-gen-web-solutions/"

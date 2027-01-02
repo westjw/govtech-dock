@@ -12,6 +12,72 @@
    "url": "https://crimewatch.net/us/pa/lancaster/columbia-boro-pd/10552/post/happy-new-year-columbia-borough-police"
   },
   {
+   "date": "2027-01-01",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "York City Police Department and York County Drug Task Force Address Downtown Concerns",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/york/york-city-pd/8395/post/york-city-police-department-and-york-county-drug-task-force-address-downtown-concerns"
+  },
+  {
+   "date": "2027-01-01",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "Happy New Year from Upper Chichester Police",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/delaware/upper-chichester-twp-pd/216829/post/happy-new-year-upper-chichester-police-0"
+  },
+  {
+   "date": "2027-01-01",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "POLICE ACTIVITY DECEMBER 30 - 31, 2026!!!",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-30-31-2026"
+  },
+  {
+   "date": "2027-01-01",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "TOWNSHIP OFFICES CLOSED - NEW YEAR'S DAY",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/bucks/newtown-twp-pd/34824/post/township-offices-closed-new-years-day"
+  },
+  {
+   "date": "2026-12-31",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "New Year's Day Closure Reminder",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/erie/da/179411/post/new-years-day-closure-reminder"
+  },
+  {
+   "date": "2026-12-31",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-02",
+   "headline": "PAYSON 911 COMMUNICATIONS IS HIRING!",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/az/gila/payson-pd/281034/post/payson-911-communications-hiring"
+  },
+  {
    "date": "2026-12-30",
    "date_printed": true,
    "date_source": "json-ld",
@@ -65,72 +131,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/pa/berks/spring-twp-pd/20469/post/trash-recycling-collection-holiday"
-  },
-  {
-   "date": "2026-12-29",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-29",
-   "headline": "Upocoming Traffic Enforcement Detail Announced...",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/il/cook/summit-pd/191068/post/upocoming-traffic-enforcement-detail-announced"
-  },
-  {
-   "date": "2026-12-29",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-29",
-   "headline": "NEW YEAR'S EVE EVENT",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/chester/parkesburg-boro-pd/15924/post/new-years-eve-event"
-  },
-  {
-   "date": "2026-12-29",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-29",
-   "headline": "ONE EVENING. THREE HOURS. TWO DUI ARRESTS. ZERO TOLERANCE.",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/lancaster/lancaster-twp-pd/299349/post/one-evening-three-hours-two-dui-arrests-zero-tolerance"
-  },
-  {
-   "date": "2026-12-29",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-29",
-   "headline": "POLICE ACTIVITY DECEMBER 26 - 28, 2026!!!",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-26-28-2026"
-  },
-  {
-   "date": "2026-12-29",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-29",
-   "headline": "Megan's Law Community Notification",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/franklin/chambersburg-pd/21193/post/megans-law-community-notification-6"
-  },
-  {
-   "date": "2026-12-29",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-29",
-   "headline": "LBPD DAILY EVENT LOG 12/23/26 TO 12/28/26",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/lancaster/lititz-boro-pd/11450/post/lbpd-daily-event-log-122326-122826"
   }
  ],
  "profile": {

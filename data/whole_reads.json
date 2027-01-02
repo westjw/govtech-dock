@@ -2,7 +2,7 @@
  "_comment": "Written by scripts/build_board.py, never by hand: the rows of the last night each board in build_board.CARRY_BOARDS read whole (title, place, address and the employer's posted date, as its fetcher gave them), shown in place of a read that fails for at most build_board.CARRY_DAYS days after `read_on` (the owner, 2026-12-30: \"keep the last full read for Gainwell\").",
  "boards": {
   "gainwell-technologies": {
-   "read_on": "2027-01-01",
+   "read_on": "2027-01-02",
    "rows": [
     {
      "title": "Claims Specialist- Anchorage, AK (Hybrid)",
@@ -75,12 +75,6 @@
      "location": "TX, US",
      "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Application-Developer-%28Java%2C-C%2C-SQL%29-TX-99999/1459587600/",
      "posted": "2026-12-17"
-    },
-    {
-     "title": "Associate Professional Application Designer - (Hybrid - Gold River, CA)",
-     "location": "CA, US",
-     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Associate-Professional-Application-Designer-%28Hybrid-Gold-River%2C-CA%29-CA-99999/1447619000/",
-     "posted": "2026-12-05"
     },
     {
      "title": "Batch Developer (COBOL, UNIX/C/SQL)",
@@ -356,7 +350,7 @@
      "title": "Escalation & Resolution Specialist- West Sacramento, CA (Hybrid)",
      "location": "CA, US",
      "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Escalation-&-Resolution-Specialist-West-Sacramento%2C-CA-%28Hybrid%29-CA-99999/1456188600/",
-     "posted": "2026-12-04"
+     "posted": "2027-01-02"
     },
     {
      "title": "Experienced Integrated Delivery Program Manager",
@@ -572,7 +566,7 @@
      "title": "Lead Escalation & Resolution Specialist- West Sacramento, CA (Hybrid)",
      "location": "CA, US",
      "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Lead-Escalation-&-Resolution-Specialist-West-Sacramento%2C-CA-%28Hybrid%29-CA-99999/1456190000/",
-     "posted": "2026-12-04"
+     "posted": "2027-01-02"
     },
     {
      "title": "Medicaid Fraud, Waste & Abuse (FWA) Analyst",
@@ -632,7 +626,7 @@
      "title": "Pharmacist, Principal",
      "location": "LA, US",
      "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Pharmacist%2C-Principal-LA-99999/1431141400/",
-     "posted": "2026-12-04"
+     "posted": "2027-01-02"
     },
     {
      "title": "Pharmacy Technician Call Center - Remote US",
@@ -689,12 +683,6 @@
      "posted": "2026-12-24"
     },
     {
-     "title": "Prior Authorization Specialist - Remote US",
-     "location": "WI, US",
-     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Prior-Authorization-Specialist-Remote-US-WI-99999/1458057300/",
-     "posted": "2026-12-11"
-    },
-    {
      "title": "Product Advisor (NCPDP & Pharmacy Technology)",
      "location": "TX, US",
      "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Product-Advisor-%28NCPDP-&-Pharmacy-Technology%29-TX-99999/1452160700/",
@@ -717,12 +705,6 @@
      "location": "CA, US +1 more\u2026",
      "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Proposal-Production-Specialist-CA-99999/1401185000/",
      "posted": "2026-12-12"
-    },
-    {
-     "title": "Proposal Writer",
-     "location": "FL, US",
-     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Proposal-Writer-FL-99999/1398777400/",
-     "posted": "2026-12-25"
     },
     {
      "title": "Provider / Domain Lead Principal Application Architect",
@@ -833,16 +815,10 @@
      "posted": "2026-12-16"
     },
     {
-     "title": "Senior AI Engineer",
-     "location": "NC, US",
-     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-AI-Engineer-NC-99999/1442667000/",
-     "posted": "2026-12-18"
-    },
-    {
      "title": "Senior AWS Cloud Solutions Engineer",
      "location": "TX, US",
      "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-AWS-Cloud-Solutions%C2%A0Engineer-TX-99999/1456008900/",
-     "posted": "2026-12-04"
+     "posted": "2027-01-02"
     },
     {
      "title": "Senior Application DevOps Engineer",
@@ -1145,12 +1121,6 @@
      "posted": "2026-12-09"
     },
     {
-     "title": "Service Representative - Remote US",
-     "location": "WI, US",
-     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Service-Representative-Remote-US-WI-99999/1456803300/",
-     "posted": "2026-12-08"
-    },
-    {
      "title": "Sr. Batch Developer (Linux/C/SQL)",
      "location": "GA, US",
      "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Sr_-Batch-Developer-%28LinuxCSQL%29-GA-99999/1456896000/",
@@ -1187,12 +1157,6 @@
      "posted": "2026-12-27"
     },
     {
-     "title": "Tax Director",
-     "location": "IL, US",
-     "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Tax-Director-IL-99999/1447809600/",
-     "posted": "2027-01-01"
-    },
-    {
      "title": "Technical Project Manager",
      "location": "WI, US",
      "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Technical-Project-Manager-WI-99999/1460171600/",
@@ -1226,12 +1190,6 @@
      "title": "Advisor Risk",
      "location": "Bangalore, KA, IN, 560100",
      "url": "https://jobs.gainwelltechnologies.com/job/Bangalore-Advisor-Risk-KA-560100/1443491400/",
-     "posted": "2026-12-23"
-    },
-    {
-     "title": "Performance Test Engineer",
-     "location": "Bangalore, KA, IN, 560100",
-     "url": "https://jobs.gainwelltechnologies.com/job/Bangalore-Performance-Test-Engineer-KA-560100/1452209600/",
      "posted": "2026-12-23"
     },
     {
@@ -1421,18 +1379,6 @@
      "posted": "2026-12-12"
     },
     {
-     "title": "Financial Services Cash Clerk - Onsite Madison, WI",
-     "location": "Madison, WI, US, 53784-0001",
-     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Financial-Services-Cash-Clerk-Onsite-Madison%2C-WI-WI-53784-0001/1456000200/",
-     "posted": "2026-12-04"
-    },
-    {
-     "title": "Financial Services Premium Lead - Onsite Madison, WI",
-     "location": "Madison, WI, US, 53784-0001",
-     "url": "https://jobs.gainwelltechnologies.com/job/Madison-Financial-Services-Premium-Lead-Onsite-Madison%2C-WI-WI-53784-0001/1449372900/",
-     "posted": "2026-12-09"
-    },
-    {
      "title": "Senior Business Analyst (Medicaid Rate & Reimbursement)",
      "location": "Madison, WI, US, 53784-0001",
      "url": "https://jobs.gainwelltechnologies.com/job/Madison-Senior-Business-Analyst-%28Medicaid-Rate-&-Reimbursement%29-WI-53784-0001/1441886300/",
@@ -1592,7 +1538,7 @@
      "title": "Provider Enrollment Clerk - Tallahassee, FL - Hybrid",
      "location": "Tallahassee, FL, US, 32301-5020",
      "url": "https://jobs.gainwelltechnologies.com/job/Tallahassee-Provider-Enrollment-Clerk-Tallahassee%2C-FL-Hybrid-FL-32301-5020/1370228600/",
-     "posted": "2026-12-04"
+     "posted": "2027-01-02"
     },
     {
      "title": "Remote Healthcare Customer Service Representative - Topeka, KS",
@@ -1604,7 +1550,7 @@
      "title": "Call Center Representative - Tucker, GA (Hybrid)",
      "location": "Tucker, GA, US, 30084-7060",
      "url": "https://jobs.gainwelltechnologies.com/job/Tucker-Call-Center-Representative-Tucker%2C-GA-%28Hybrid%29-GA-30084-7060/1329600100/",
-     "posted": "2026-12-04"
+     "posted": "2027-01-02"
     },
     {
      "title": "Call Center Representative - Tucker, GA - Hybrid",

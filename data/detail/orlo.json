@@ -45,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Five lessons on how to effectively listen to your residents",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orlo.tech/blog/five-lessons-on-how-to-effectively-listen-to-your-residents/"
@@ -54,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
    "headline": "Reflections from BIG Social: is organic social a dead parrot or just resting?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orlo.tech/blog/is-organic-social-really-dead/"
@@ -63,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "What Mountain Rescue taught us about prevention and connection",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orlo.tech/blog/mountain-rescues-social-media-and-comms-strategy/"
@@ -72,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Guest blog. Cutting through the noise: My key takeaways from Orlo Big Social",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orlo.tech/blog/guest-blog-cutting-through-the-noise-my-key-takeaways-from-orlo-big-social/"
@@ -81,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Why the best protest comms starts with listening",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orlo.tech/blog/why-the-best-protest-comms-starts-with-listening/"
@@ -99,6 +104,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Google Alerts alternatives for public sector comms teams",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://orlo.tech/blog/google-alerts-alternatives-public-sector/"

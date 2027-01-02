@@ -1,6 +1,50 @@
 {
  "news": [
   {
+   "date": "2027-01-01",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "Assessment tools for staffing agencies: prove candidates can work with AI",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/assessment-tools-for-staffing-agencies"
+  },
+  {
+   "date": "2027-01-01",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "AI workforce assessment: how to measure your employees' AI skills",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-workforce-assessment"
+  },
+  {
+   "date": "2027-01-01",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "Codility vs TestGorilla: pricing, AI and which to choose",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/codility-vs-testgorilla"
+  },
+  {
+   "date": "2027-01-01",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "Codility vs CodeSignal: pricing, AI and which to choose",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/codility-vs-codesignal"
+  },
+  {
    "date": "2026-12-29",
    "date_printed": true,
    "date_source": "json-ld",
@@ -87,50 +131,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/how-to-measure-employee-engagement"
-  },
-  {
-   "date": "2026-12-28",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-28",
-   "headline": "Situational Interview Questions: 30 Examples, Strong Answers and a Scoring Rubric",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/situational-interview-questions"
-  },
-  {
-   "date": "2026-12-28",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-28",
-   "headline": "New Employee Orientation: What to Include and a Sample Agenda",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/new-employee-orientation"
-  },
-  {
-   "date": "2026-12-28",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-28",
-   "headline": "Employee Onboarding Checklist: Before Day One to Day 90",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/employee-onboarding-checklist"
-  },
-  {
-   "date": "2026-12-28",
-   "date_printed": true,
-   "date_source": "json-ld",
-   "first_seen": "2026-12-28",
-   "headline": "Employee Evaluation Examples: 32 Phrases and a Simple Template",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/employee-evaluation-examples"
   }
  ],
  "profile": {

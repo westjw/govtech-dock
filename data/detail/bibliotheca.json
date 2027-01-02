@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Bibliotheca Launches Its Redesigned Website for Libraries",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.bibliotheca.com/news/bibliotheca-launches-new-website/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "AI for Librarians: Where to Start and 5 Real Use Cases",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bibliotheca.com/blog/ai-for-librarians-use-cases/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "RFID in Libraries: What Changes After Conversion",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bibliotheca.com/blog/rfid-in-libraries-conversion/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "The Last Ten Feet: Security, Privacy, and Access at the Library Door",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bibliotheca.com/blog/library-security-gates-privacy/"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Inside Mesa Gateway, the World\u2019s Best New Public Library",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bibliotheca.com/blog/mesa-gateway-library-award/"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Bibliotheca Becomes Exclusive Global Distributor of IFLA Award-Winning Technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bibliotheca.com/news/digital-book-kiosk-exclusive-global-distribution/"
@@ -59,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Writing an AI Policy: What Worked at Two Libraries",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bibliotheca.com/blog/library-ai-policy-examples/"
@@ -68,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Bibliotheca to Exhibit at IFLA WLIC 2026 in Busan, South Korea",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bibliotheca.com/news/bibliotheca-ifla-wlic-2026/"
@@ -77,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Inside ALA 2026: What We Saw and Heard in Chicago",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bibliotheca.com/blog/ala-2026-recap/"
@@ -86,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Building Community Before the Challenge Arrives",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bibliotheca.com/blog/community-groups-book-challenges-freedom-to-read/"
@@ -95,6 +105,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Koha RFID Integration: Faster Circulation Workflows at the Library Desk",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bibliotheca.com/blog/koha-rfid-integration-circulation-workflows/"
@@ -104,6 +115,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Bibliotheca Integrates Library Market\u2019s LibraryCalendar with quickConnect",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bibliotheca.com/news/librarycalendar-quickconnect-integration/"

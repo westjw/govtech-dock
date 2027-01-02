@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2027-01-01",
+   "date_source": "index-text",
+   "first_seen": "2027-01-01",
+   "headline": "What California\u2019s new tax law means for your public sector team",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tricentis.com/blog/how-sb122-affects-your-pubsec-team"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -101,15 +110,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tricentis.com/resources/roundtable-2027-state-of-ai-in-qa"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-02",
-   "headline": "Oracle AI World 2026 recap: The key to confidence is tested business processes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tricentis.com/blog/oracle-ai-world-2026-recap"
   }
  ]
 }

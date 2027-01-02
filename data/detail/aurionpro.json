@@ -20,18 +20,22 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Bank of Ceylon goes Live with open finance API gateway to power secure, governed banking connectivity",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "goes Live with",
    "url": "https://www.aurionpro.com/news/bank-of-ceylon-goes-live-with-open-finance-api-gateway-to-power-secure-governed-banking-connectivity/"
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Aurionpro Partners with Digital Trade Expert Merisa Lee Gimpel to Accelerate Global Trade Finance Innovation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aurionpro.com/news/aurionpro-partners-with-digital-trade-expert-merisa-lee-gimpel-to-accelerate-global-trade-finance-innovation/"
@@ -47,18 +51,22 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Aurionpro Secures US$7 Million Order from a Leading Southeast Asian Bank to Transform its Corporate Banking Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aurionpro.com/news/aurionpro-secures-us7-million-order-from-a-leading-southeast-asian-bank-to-transform-its-corporate-banking-platform/"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Aurionpro Bags Landmark \u20b9150 Crore Nagpur Metro Order, Further Cementing its Leadership in India\u2019s Metro AFC Solutions Market",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aurionpro.com/news/aurionpro-bags-landmark-rs-150-crore-nagpur-metro-order-further-cementing-its-leadership-in-indias-metro-afc-solutions-market/"
@@ -83,27 +91,33 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Aurionpro Named Best Transaction Banking Platform at The Digital Banker\u2019s Global Transaction Banking Innovation Awards 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aurionpro.com/news/aurionpro-named-best-transaction-banking-platform-at-the-digital-bankers-global-transaction-banking-innovation-awards-2026/"
   },
   {
    "date": "2026-11-26",
+   "date_printed": true,
    "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Aurionpro Named Among Forbes Asia\u2019s Best Under A Billion Companies for 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aurionpro.com/news/aurionpro-named-among-forbes-asias-best-under-a-billion-companies-for-2026/"
   },
   {
    "date": "2026-10-14",
+   "date_printed": true,
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Matkahuolto selects Aurionpro to advance seamless, sustainable public transport payments across Finland",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "selects",
    "url": "https://www.aurionpro.com/news/matkahuolto-selects-aurionpro-to-advance-seamless-sustainable-public-transport-payments-across-finland/"

@@ -5,6 +5,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-22",
    "headline": "Building the Future of Intelligent Mobility",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://miovision.com/blog/miovision-2026-wrapped/"
@@ -14,6 +15,7 @@
    "date_source": "card-date",
    "first_seen": "2026-12-16",
    "headline": "Clearing the Road Before You Roll Out: The Fire Chief\u2019s Guide to Quicker Station Exits",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Roll Out",
    "url": "https://miovision.com/blog/fire-chiefs-guide-quicker-station-exits/"
@@ -23,6 +25,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-10",
    "headline": "Accelerating Traffic Analytics: The Technical Mechanics of Edge Processing with Miovision Scout Plus",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://miovision.com/blog/accelerating-traffic-analytics-the-technical-mechanics-of-edge-processing-with-miovision-scout-plus/"
@@ -32,6 +35,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-10",
    "headline": "Understanding Turning Movement Counts: The Vital Signs of Urban Intersections",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://miovision.com/blog/understanding-turning-movement-counts-the-vital-signs-of-urban-intersections/"
@@ -41,6 +45,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-04",
    "headline": "How AI and Emergency Vehicle Preemption (EVP) Data Are Transforming Safety, Speed, and Operational Insights for First Responders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://miovision.com/blog/ai-first-responders-evp-insights/"
@@ -80,6 +85,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Navigating a Changing Mobility Landscape: Why Verifiable Video Traffic Data is Essential for Modern Cities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://miovision.com/blog/navigating-a-changing-mobility-landscape-why-verifiable-video-traffic-data-is-essential-for-modern-cities/"
@@ -89,6 +95,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Introducing Miovision\u00ae Traffic Optimization",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://miovision.com/blog/introducing-miovision-traffic-optimization/"
@@ -98,6 +105,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Traffic Management in Smart Cities: How It Works & Why It Matters",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://miovision.com/blog/smart-city-traffic-optimization/"
@@ -107,6 +115,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Eliminating Bottlenecks: How Miovision & \u201cMateo\u201d Power the \u201cFreedom to Drive\u201d Initiative",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://miovision.com/blog/eliminating-bottlenecks-how-miovision-mateo-power-the-freedom-to-drive-initiative/"

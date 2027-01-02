@@ -1,6 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-31",
+   "date_source": "card-date",
+   "first_seen": "2027-01-01",
+   "headline": "Informative SaaS supply chain attacks: Control what trusted integrations can access A breached vendor can inherit access you approved. Learn how to limit OAuth, API-key, and third-party data exposure.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/saas-supply-chain-attacks-control-what-trusted-integrations-can-access.html"
+  },
+  {
+   "date": "2026-12-31",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "SaaS supply chain attacks: Control what trusted integrations can access",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/resources/blog/saas-supply-chain-attacks-control-what-trusted-integrations-can-access.html"
+  },
+  {
    "date": "2026-12-29",
    "date_source": "card-date",
    "first_seen": "2026-12-29",
@@ -98,26 +118,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/attackers-reply-to-bug-reports-in-github-to-trick-users-into-running-malware.html"
-  },
-  {
-   "date": "2026-12-23",
-   "date_source": "time",
-   "first_seen": "2026-12-23",
-   "headline": "Cybersecurity news Global advisories sound the AI alarm: Five Zero Trust steps to start now See what recent AI warnings from the UK, Canada, Australia, mean for your organization, and how enforced Zer",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/global-advisories-sound-the-ai-alarm-five-zero-trust-steps-to-start-now.html"
-  },
-  {
-   "date": "2026-12-23",
-   "date_printed": true,
-   "date_source": "time",
-   "first_seen": "2026-12-23",
-   "headline": "from the front line of Zero Trust",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/resources/blogs"
   }
  ],
  "profile": {

@@ -1,6 +1,17 @@
 {
  "news": [
   {
+   "date": "2027-01-01",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2027-01-01",
+   "headline": "Body Camera Redaction Compliance Now Extends Beyond Police",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://focalforensics.com/blog/body-camera-redaction-compliance"
+  },
+  {
    "date": "2026-12-31",
    "date_printed": true,
    "date_source": "json-ld",
@@ -120,17 +131,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://focalforensics.com/blog/body-camera-redaction-laws-2026"
-  },
-  {
-   "date": "2026-09-18",
-   "date_printed": true,
-   "date_source": "time",
-   "first_seen": "2026-09-28",
-   "headline": "Forensic Audio Enhancement: What It Can and Cannot Do",
-   "headline_source": "article",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://focalforensics.com/blog/forensic-audio-enhancement-limits"
   }
  ],
  "profile": {

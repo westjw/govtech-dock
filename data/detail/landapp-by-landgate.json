@@ -12,6 +12,7 @@
   },
   {
    "date": "2026-12-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "Largest Solar Farms in the U.S.",
@@ -22,6 +23,7 @@
   },
   {
    "date": "2026-12-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-29",
    "headline": "Largest Wind Farms in the U.S.",

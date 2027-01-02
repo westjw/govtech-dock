@@ -6,6 +6,7 @@
    "date_source": "time",
    "first_seen": "2026-12-21",
    "headline": "Brain Injury Rehabilitation: What to Expect",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/brain-injury-rehabilitation-what-to-expect/"
@@ -16,6 +17,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Does Frontal Lobe Damage Change Personality and Behavior?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/does-frontal-lobe-damage-change-personality-and-behavior/"
@@ -25,6 +27,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Chair Exercises For Seniors: A Caregiver\u2019s Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/chair-exercises-for-seniors-caregivers-guide/"
@@ -35,6 +38,7 @@
    "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "What Is the Rancho Los Amigos Scale?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/what-is-the-rancho-los-amigos-scale/"
@@ -45,6 +49,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "20 Questions To Ask Your Oncologist: A Caregiver\u2019s Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/20-questions-to-ask-your-oncologist-a-caregivers-guide/"
@@ -55,6 +60,7 @@
    "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Fall Risk Assessment: When And Why To Schedule One",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/fall-risk-assessment-when-and-why/"
@@ -65,6 +71,7 @@
    "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "How To Find Elder Care Services Near Me",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/how-to-find-elder-care-services-near-me/"
@@ -74,6 +81,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Top 10 Activities For Seniors With Dementia",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/top-10-activities-for-seniors-with-dementia/"
@@ -84,6 +92,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "The Patient Bill Of Rights Explained For Caregivers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/the-patient-bill-of-rights-explained-for-caregivers/"
@@ -94,6 +103,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Dementia And Being Mean To Family: What Helps And What Does Not",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/dementia-and-being-mean-to-family-what-helps-what-doesnt/"
@@ -114,6 +124,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "10 Signs Death Is Near In Dementia: A Caregiver\u2019s Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/10-signs-death-is-near-dementia-caregiver-guide/"
